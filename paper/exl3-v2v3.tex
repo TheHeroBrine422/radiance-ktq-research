@@ -32,17 +32,16 @@ Radeon AI PRO R9700 cards (gfx1201), and the evaluation discipline behind them. 
 1.5--9.0 bits per weight) keeps EXL3's codes and gives every tensor its own width, chosen by a sensitivity model with a
 depth-compounding term, an exact dynamic-programming solver and $\sim$1,450 measured evaluations.
 % #63 #68 #69 #70
-On the challenge's private corpus (snapshot of 4 Nov.) its KL at equal size is 8--29\% below the reference EXL3 ladder and
-15--35\% below IQR-V4 from 6\,bpw, but 5--19\% above IQR-V4 from 2.5 to 5\,bpw, and its f16 prefill is twice as slow as
-IQR-V4's. % board JSON, recomputed
+On the challenge's private corpus its KL at equal size is 8--29\% below the reference EXL3 ladder, level with its
+contemporary IQR-V3 from 2.5 to 5\,bpw ($-8$ to $+5\%$) and 11--37\% below it from 5.5\,bpw, and its f16 prefill is twice as
+slow as IQR-V3's. % board JSON 2026-11-21, recomputed
 \textbf{EXL3-V3} (released 20 Nov.; 16 sizes, 1.5--7.0\,bpw) moves to integer compute: int8 activations, an integer
 byte-sum (``mad'') codebook, fractional rates in 1/8-bit steps, a stride-interleaved head, a bundled vision tower and
 DFlash2 drafter, and TP2/TP4 serving. Its quantiser stack is block-normalised diagonal output Hessians, a joint SwiGLU scale
 refit and tile coordinate descent; allocations come from a refit sensitivity model and a streaming search scored on
 held-out slices. % #207 #177 #33-28 #104 #77 #173 #183 #203
-On the public corpus (scored positions only) V3's KL falls from 0.093 at 2.0\,bpw to 0.00078 at 7.0\,bpw; on our own
-selection slices it is 13--21\% below IQR-V4 at equal size, an in-sample comparison that the official board has not yet
-confirmed. % #208 #206
+On the public corpus (scored positions only) V3's KL falls from 0.093 at 2.0\,bpw to 0.00078 at 7.0\,bpw; on the
+challenge board it is 13--24\% below IQR-V4 at equal size from 2.5 to 7.0\,bpw (3--9\% fewer bits at equal KL). % #208 #206; board JSON 2026-11-21
 \textbf{V3.1} retrains only the stored per-channel scales by distillation on 14.8M scored rows per size: $-23\%$ KL on
 the public corpus at 2.0\,bpw, shrinking to $-4\%$ at 4.0, where a few chat documents with human-written assistant text
 decide the mean. % #234
@@ -79,81 +78,6 @@ hash \texttt{mul1}; V3: the integer \texttt{mad} hash, \S\ref{sec:kernels}). LDL
 feeds each 16-column block's error forward through the input Hessian $H_\text{in}$. Our driver wraps exllamav3's
 quantiser; the serving kernels are radiance plugins. \textbf{EXL3-V1}, our first entry, was a port of turboderp's
 published ladder to radiance; it established the serving path and the evaluation pipeline. % #74 #75
-
-\section{EXL3-V2: measured mixed widths}
-\textbf{Options per tensor.} (i) Every linear quantised by us at $K=1\ldots8$ on the published calibration Hessians
-(the sum of $xx^\top$ over every calib token); our tensors have $0.75$--$0.80\times$ the proxy error of the reference
-EXL3 tensors at $K=1$--$4$, the first and largest V2 gain (about 9 points of that edge are in-sample). % #63 #50
-(ii) The reference tensors where $\ge5$ bits. (iii) Lloyd--Max embedding levels under a 128-point Hadamard. (iv) bf16
-where it pays (33 tensors at 9.0\,bpw; a bf16 \emph{head} broke the model). % #64 #65 #66
-
-\textbf{Proxy error and sensitivity model.} For every (tensor, option),
-$e = \mathrm{tr}(\Delta W H_\text{in} \Delta W^\top)/\text{rows}$, with $W_q$ decoded bit for bit as the kernel serves
-it. The predicted KL of a mix is a recursion over depth,
-\[ P_l = P_{l-1}\,(1+\kappa_l X_l) + X_l,\qquad X_l=\textstyle\sum_{w\in l} s_w\, e_w^{\,q}, \]
-with $\log s_w$ piecewise linear in depth per tensor group, a compounding term $\kappa_l$, a factor per quantiser
-family and offsets per embedding level and calibration slice, fitted by least squares on log KL over $\sim$1,200
-measurements. Cross-validated log-RMSE 0.11--0.13, against 0.28 for the earlier symmetric global link.
-% #67 #68 #11; v2.md
-
-\textbf{Solver and search.} Because the recursion couples layers, each size is solved by exact dynamic programming (DP)
-over layers with 1\,MiB byte buckets rather than an independent knapsack. A streaming loop refits the model every
-$\sim$6 measurements and queues the model's best mix, Thompson samples, local search around the best measured mix and
-deliberately tilted explorations: $\sim$1,450 evaluations on two GPUs, 1.5--5 minutes each on 90--165K scored positions;
-local search mattered and the held-out score was flat after $\sim$500 steps at 2.75--4.5\,bpw. % #69 #70 #71
-Details: Appendix~\ref{app:v2}.
-
-\textbf{Data discipline.} The calibration corpus is split once into fixed pools that keep its category mix:
-\emph{fit}, \emph{search} (accept/reject), \emph{qad} (training and output-side statistics) and \emph{verify} (finals;
-Appendix~\ref{app:data}). V2's finals were picked on a verify slice not used in its search by paired bootstrap among the
-top candidates; best-of-many picks scored on fit slices were $\sim$3\% optimistic. The public corpus was never used for
-any choice. % #72
-
-\begin{figure}[t]\centering
-\includegraphics[width=\columnwidth]{board}
-\caption{Challenge leaderboard (private corpus, 1.05M of its 7.9M positions scored; board snapshot of 21 Nov.\ 2026,
-\texttt{results.json}): mean KL against size for EXL3-V3 and EXL3-V2 (ours), IQR-V4 / V3, unsloth UD and the official FP8.
-Reference ladder: turboderp's SC set.}\label{fig:board}
-\end{figure}
-
-\begin{table}[t]\centering\small
-\caption{Leaderboard mean KL (snapshot of 4 Nov.\ 2026). Other formats at the nearest size (bpw in brackets), where
-one lies within 0.17\,bpw; ref.\ EXL3 = turboderp's SC set.}\label{tab:board}
-\begin{tabular}{rlll}
-\toprule
-bpw & EXL3-V2 & IQR-V4 & ref.\ EXL3 (SC)\\
-\midrule
-1.98 & 0.1644 & --- & 0.2584 (1.94)\\
-2.49 & 0.0666 & 0.0611 (2.47) & --- \\
-3.00 & 0.0306 & 0.0224 (3.16) & 0.0349 (3.12)\\
-3.49 & 0.0171 & 0.0150 (3.47) & --- \\
-3.99 & 0.00828 & 0.00643 (4.14) & 0.00952 (4.07)\\
-4.50 & 0.00480 & 0.00444 (4.47) & --- \\
-5.00 & 0.00256 & 0.00223 (5.07) & 0.00260 (5.07)\\
-5.49 & 0.00153 & 0.00154 (5.43) & --- \\
-5.98 & 0.00091 & 0.00100 (6.06) & 0.00106 (6.02)\\
-7.00 & 0.00045 & 0.00068 (6.94) & --- \\
-8.00 & 0.00034 & 0.00046 (8.04) & --- \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\textbf{Results.} Fig.~\ref{fig:board}, Table~\ref{tab:board}. At equal size EXL3-V2's KL is 5--19\% above IQR-V4's from
-2.5 to 5.1\,bpw (about +5\% at 5.4) and 15--35\% below from 6\,bpw up; it is 8--29\% below the reference EXL3 ladder.
-Read sideways (log-KL interpolated in bpw), V2 is 1--3\% \emph{larger} than IQR-V4 at equal KL from 2.5 to 5.4\,bpw,
-2--7\% smaller than the reference EXL3 ladder, and the dynamic GGUF quants on the board need 15--20\% more bits than V2
-from 2.5 to 5.5\,bpw. % board JSON 2026-11-04, recomputed
-The weakness is speed (Fig.~\ref{fig:speed}): EXL3's f16 trellis kernel takes $\sim$8.0\,ms per layer on the board,
-against 3.8--4.2 for IQR-V4 (to 7.4\,bpw) and 3.7 for the official FP8 checkpoint.
-
-\begin{figure}[t]\centering
-\includegraphics[width=\columnwidth]{speed}
-\caption{Leaderboard trunk GEMM time per layer at 2,048 tokens (snapshot of 4 Nov.), and the design target set for
-EXL3-V3's int8 path before it was built (4.0--4.3\,ms, an estimate). Our own later harness reads the V3 A8 path at about
-IQR-V4's time at 4\,bpw (\S\ref{sec:perf}); EXL3-V3 has not been scored under the board's protocol. The drop at EXL3-V2
-9.0\,bpw is presumably its 33 bf16 tensors, which run on plain 16-bit GEMMs.}\label{fig:speed}
-\end{figure}
-% #184
 
 \section{Methodology}\label{sec:method}
 \textbf{Paired comparison.} Quants are compared on the same documents: the ratio of mean KL with a 95\% per-document
@@ -204,6 +128,86 @@ traces are scored whole. % LOG 11-07 (w66); #208; pools-v3.json
 
 \textbf{Runtime accounting.} Every experiment records its inference cost: none (codes or scales only), prefill, decode,
 or both. The board scores prefill; we also care about decode.
+
+\section{EXL3-V2: measured mixed widths}
+\textbf{Options per tensor.} (i) Every linear quantised by us at $K=1\ldots8$ on the published calibration Hessians
+(the sum of $xx^\top$ over every calib token); our tensors have $0.75$--$0.80\times$ the proxy error of the reference
+EXL3 tensors at $K=1$--$4$, the first and largest V2 gain (about 9 points of that edge are in-sample). % #63 #50
+(ii) The reference tensors where $\ge5$ bits. (iii) Lloyd--Max embedding levels under a 128-point Hadamard. (iv) bf16
+where it pays (33 tensors at 9.0\,bpw; a bf16 \emph{head} broke the model). % #64 #65 #66
+
+\textbf{Proxy error and sensitivity model.} For every (tensor, option),
+$e = \mathrm{tr}(\Delta W H_\text{in} \Delta W^\top)/\text{rows}$, with $W_q$ decoded bit for bit as the kernel serves
+it. The predicted KL of a mix is a recursion over depth,
+\[ P_l = P_{l-1}\,(1+\kappa_l X_l) + X_l,\qquad X_l=\textstyle\sum_{w\in l} s_w\, e_w^{\,q}, \]
+with $\log s_w$ piecewise linear in depth per tensor group, a compounding term $\kappa_l$, a factor per quantiser
+family and offsets per embedding level and calibration slice, fitted by least squares on log KL over $\sim$1,200
+measurements. Cross-validated log-RMSE 0.11--0.13, against 0.28 for the earlier symmetric global link.
+% #67 #68 #11; v2.md
+
+\textbf{Solver and search.} Because the recursion couples layers, each size is solved by exact dynamic programming (DP)
+over layers with 1\,MiB byte buckets rather than an independent knapsack. A streaming loop refits the model every
+$\sim$6 measurements and queues the model's best mix, Thompson samples, local search around the best measured mix and
+deliberately tilted explorations: $\sim$1,450 evaluations on two GPUs, 1.5--5 minutes each on 90--165K scored positions;
+local search mattered and the held-out score was flat after $\sim$500 steps at 2.75--4.5\,bpw. % #69 #70 #71
+Details: Appendix~\ref{app:v2}.
+
+\textbf{Data discipline.} The calibration corpus is split once into fixed pools that keep its category mix:
+\emph{fit}, \emph{search} (accept/reject), \emph{qad} (training and output-side statistics) and \emph{verify} (finals;
+Appendix~\ref{app:data}). V2's finals were picked on a verify slice not used in its search by paired bootstrap among the
+top candidates; best-of-many picks scored on fit slices were $\sim$3\% optimistic. The public corpus was never used for
+any choice. % #72
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{board}
+\caption{Challenge leaderboard (private corpus, 1.05M of its 7.9M positions scored; board snapshot of 21 Nov.\ 2026,
+\texttt{results.json}): mean KL against size for EXL3-V3 and EXL3-V2 (ours), IQR-V4 / V3, unsloth UD and the official FP8.
+Reference ladder: turboderp's SC set.}\label{fig:board}
+\end{figure}
+
+\begin{table}[t]\centering\small
+\caption{Leaderboard mean KL (board snapshot of 21 Nov.\ 2026). Left: EXL3-V2 with its contemporaries (IQR-V3, turboderp's
+SC set as the reference EXL3 ladder); right: the next generation (EXL3-V3, IQR-V4). Other formats at the nearest size (bpw in
+brackets), where one lies within 0.17\,bpw.}\label{tab:board}
+\setlength{\tabcolsep}{3pt}\footnotesize
+\begin{tabular}{rlll|ll}
+\toprule
+bpw & EXL3-V2 & IQR-V3 & ref.\ EXL3 (SC) & EXL3-V3 & IQR-V4\\
+\midrule
+1.98 & 0.1644 & --- & 0.2584 (1.94) & 0.0934 (2.00) & ---\\
+2.49 & 0.0666 & 0.0681 (2.46) & --- & 0.0448 (2.50) & 0.0611 (2.47)\\
+3.00 & 0.0306 & 0.0258 (3.15) & 0.0349 (3.12) & 0.0223 (3.00) & 0.0224 (3.16)\\
+3.49 & 0.0171 & 0.0170 (3.46) & --- & 0.0117 (3.50) & 0.0150 (3.47)\\
+3.99 & 0.00828 & 0.00762 (4.13) & 0.00952 (4.07) & 0.00629 (4.00) & 0.00643 (4.14)\\
+4.50 & 0.00480 & 0.00512 (4.46) & --- & 0.00352 (4.50) & 0.00444 (4.47)\\
+5.00 & 0.00256 & 0.00249 (5.06) & 0.00260 (5.07) & 0.00204 (5.00) & 0.00223 (5.07)\\
+5.49 & 0.00153 & 0.00182 (5.42) & --- & 0.00127 (5.50) & 0.00154 (5.43)\\
+5.98 & 0.00091 & 0.00106 (6.05) & 0.00106 (6.02) & 0.00083 (6.00) & 0.00100 (6.06)\\
+6.49 & 0.00060 & 0.00088 (6.37) & --- & 0.00064 (6.50) & 0.00081 (6.44)\\
+7.00 & 0.00045 & 0.00072 (6.94) & --- & 0.00057 (7.00) & 0.00068 (6.94)\\
+8.00 & 0.00034 & 0.00047 (8.04) & --- & --- & 0.00046 (8.04)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Results.} Fig.~\ref{fig:board}, Table~\ref{tab:board}. Against its contemporary IQR-V3, EXL3-V2's KL at equal size
+(log-KL interpolated in bpw) is level from 2.5 to 5\,bpw ($-8$ to $+5\%$, alternating) and 11--37\% lower from 5.5\,bpw up;
+read sideways that is within $\pm$2\% of IQR-V3's bits at equal KL to 5\,bpw and 2--12\% fewer from 5.5. It is 8--29\% below
+the reference EXL3 ladder (2--7\% fewer bits), and the dynamic GGUF quants on the board need 15--20\% more bits than V2 from
+2.5 to 5.5\,bpw. The next generation moved the frontier: EXL3-V3 is 13--24\% below IQR-V4 from 2.5 to 7.0\,bpw and 24--54\%
+below EXL3-V2 up to 4.5\,bpw; above $\sim$6.3\,bpw V2's larger sizes still read lower (V3's int8 activations set its floor,
+\S\ref{sec:kernels}). % board JSON 2026-11-21, recomputed
+The weakness is speed (Fig.~\ref{fig:speed}): EXL3's f16 trellis kernel takes $\sim$8.0\,ms per layer on the board,
+against 3.8--4.4 for IQR-V3 and 3.7 for the official FP8 checkpoint.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{speed}
+\caption{Leaderboard trunk GEMM time per layer at 2,048 tokens (snapshot of 4 Nov.), and the design target set for
+EXL3-V3's int8 path before it was built (4.0--4.3\,ms, an estimate). Our own later harness reads the V3 A8 path at about
+IQR-V4's time at 4\,bpw (\S\ref{sec:perf}); the board lists no GEMM time for EXL3-V3 yet. The drop at EXL3-V2
+9.0\,bpw is presumably its 33 bf16 tensors, which run on plain 16-bit GEMMs.}\label{fig:speed}
+\end{figure}
+% #184
 
 \section{EXL3-V3: format and kernels}\label{sec:kernels}
 V3 was released on 18--20 November 2026 as 16 containers (1.5--7.0\,bpw), each a single file with the bf16 vision tower and
