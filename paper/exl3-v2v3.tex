@@ -30,7 +30,7 @@ a measured allocation search (EXL3-V2), integer compute (EXL3-V3), scale-only di
 We describe three generations of EXL3 trellis quantisations of Qwen3.8-27B for the radiance inference engine on AMD
 Radeon AI PRO R9700 cards (gfx1201), and the evaluation discipline behind them. \textbf{EXL3-V2} (released; 16 sizes,
 1.5--9.0 bits per weight) keeps EXL3's codes and gives every tensor its own width, chosen by a sensitivity model with a
-depth-compounding term, an exact dynamic programme and $\sim$1,450 measured evaluations.
+depth-compounding term, an exact dynamic-programming solver and $\sim$1,450 measured evaluations.
 % #63 #68 #69 #70
 On the challenge's private corpus (snapshot of 4 Nov.) its KL at equal size is 8--29\% below the reference EXL3 ladder and
 15--35\% below IQR-V4 from 6\,bpw, but 5--19\% above IQR-V4 from 2.5 to 5\,bpw, and its f16 prefill is twice as slow as
@@ -96,7 +96,7 @@ family and offsets per embedding level and calibration slice, fitted by least sq
 measurements. Cross-validated log-RMSE 0.11--0.13, against 0.28 for the earlier symmetric global link.
 % #67 #68 #11; v2.md
 
-\textbf{Solver and search.} Because the recursion couples layers, each size is solved by an exact dynamic programme
+\textbf{Solver and search.} Because the recursion couples layers, each size is solved by exact dynamic programming (DP)
 over layers with 1\,MiB byte buckets rather than an independent knapsack. A streaming loop refits the model every
 $\sim$6 measurements and queues the model's best mix, Thompson samples, local search around the best measured mix and
 deliberately tilted explorations: $\sim$1,450 evaluations on two GPUs, 1.5--5 minutes each on 90--165K scored positions;
