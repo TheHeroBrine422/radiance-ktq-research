@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""figs.py -- figures for exl3-v2v3.tex from the repo's data files (run from /workspace/rad-local/paper/)."""
+"""figs.py -- figures for exl3-v2v3.tex from the repo's data files (run from the repo's paper/ directory by createpaper.sh)."""
 import json, collections, re
 import numpy as np
 import matplotlib
@@ -138,6 +138,7 @@ P27 = [  # label, ratio, z, group
     ("H_out bn, seed 2", 0.9762, -2.2, "hout"),
     ("H_out plain, seed 0", 0.983, -1.6, "hout"),
     ("H_out bn, K4, seed 0", 0.961, -2.5, "hout"),
+    ("H_out bn, K4, seed 1", 0.9672, None, "hout"),
     ("xcorp H_in, seed 0", 0.988, -1.2, "hin"),
     ("xcorp H_in, seed 1", 0.9971, -0.24, "hin"),
     ("swj, seed 0", 0.9346, -12.5, "swj"),
