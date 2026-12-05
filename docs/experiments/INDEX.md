@@ -389,4 +389,4 @@ Next free number: **277**.
 | 281 | w290a / w290b Sonnet check of triage pass 2 (200 v4 + 14 unclear, 10 % audit of the rest; halves c000–035 / c036–070) | process | none | done: 38 confirmed open items (21 + 17), ~13 medium; Qwen strict v4 precision 0.16–0.26; card value 7 didn't predict usefulness; list rad-local/audit/full7/triage/confirmed-v4-pass2.md | 12-05 | 12-05 | — |
 | 282 | w291 oot kernel pass 5a: fractional K in every kernel (nt_pass decode form / verify, prefill A8, rerank / embed, MoE, TP slices, sub-1) (Opus high, dad1 + box2 card 2) | kernels | P+D | running / open | 12-05 | — | experiments/291-* |
 | 283 | w293 oot kernel pass 5b: TP2 (all-reduce, sync, slice balance, launches) on box2 cards 2+3 (Opus high) | kernels | P+D | running / open | 12-05 | — | experiments/293-* |
-| 284 | w292 oot kernel pass 5c: general profile + roofline pass over all kernels, after w291 (Opus high) | kernels | P+D | queued | — | — | experiments/292-* |
+| 284 | w292 oot kernel pass 5c: general profile + roofline pass over all kernels on top of merged w291 + w293 (Opus high) | kernels | P+D | queued | — | — | experiments/292-* |
