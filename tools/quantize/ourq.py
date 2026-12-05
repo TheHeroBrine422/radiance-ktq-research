@@ -297,6 +297,8 @@ def quantize_group(hname, keys, seed0, log):
         GAIN[0] = next((float(m) for suf, m in GAINS.items() if key.endswith(suf)), 1.0)
         if a.sigma_reg_out is not None: qa["sigma_reg_out"] = a.sigma_reg_out
         hp = f"{a.hout}/{key}.safetensors" if a.hout else None
+        if hp and not os.path.exists(hp):
+            print(f"WARNING: --hout given but {hp} is missing: {key} quantized WITHOUT H_out", file=sys.stderr, flush=True)
         if hp and os.path.exists(hp):
             with safe_open(hp, "pt", device="cpu") as f:     # "hout_diag": a diagonal-only factor (collect.py YAQA_DIAG)
                 # kept on the CPU: prepare_H_out copies it to the card itself (a dense 17408^2 fp32 here is 1.2 GB of VRAM
