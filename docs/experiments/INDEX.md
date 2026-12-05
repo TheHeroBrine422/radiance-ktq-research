@@ -385,3 +385,4 @@ Next free number: **277**.
 | 277 | w286 oot kernel pass 4: fractional-K decode plan (w278: 12–13 % at every non-integer K) — reproduce in the real kernel, fix without a format change (Opus high) | kernels | decode | running / open | 12-05 | — | experiments/286-frac-decode |
 | 278 | w287 independent re-verification of w281 (plugin options) + w282 (PR rebases): v2.5.0 baseline test diff, range-diff, code review (Sonnet high) | infra | none | running / open | 12-05 | — | — |
 | 279 | w288 #260 free-then-requant: gold reads with per-doc HL CIs + seed 1 of ALT / CTL / ZERO / +gate (Sonnet high, box2 cards 0–2) | qad | none (method) | running / open | 12-05 | — | experiments/260-* |
+| 280 | w289 critic first batch, CPU part: E2/E3 depth buckets + JX31 blow-ups, Q3 / FV-E6 / HV-A1 snapshot reads, W1(b) L20 on 20 real tensors (colo), CV-C1 / B23 screens, code reads (Sonnet high) | analysis | none | running / open | 12-05 | — | — |
