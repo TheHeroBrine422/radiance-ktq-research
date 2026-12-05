@@ -394,3 +394,4 @@ Next free number: **277**.
 | 286 | w295 oot kernel pass 6a (sequential 1 of 3, branch hero/performance-optimizations-3 from ed1935f) (Opus high) | kernels | P+D | running / open | 12-05 | — | experiments/295-perf6 |
 | 287 | w298 #260 free-then-requant transfer to the 27B: MLP-down family at 2.50, ALT vs scales-only CTL (Sonnet high, box2 cards 0+1) | qad | none | running / open | 12-05 | — | experiments/298-alt-27b |
 | 288 | w299 psp (CV-C1) encoder on GPU + first whole-model KL read (27B 2.50, attention re-encoded) (Sonnet high, dad1 + colo) | quant | none | running / open | 12-05 | — | experiments/299-psp-kl |
+| 289 | w300 rebase oot -2 onto keptn main (c0ee73c, radiance 2.6.0) on wip/w300-rebase + full PR template verification + final PR text (Opus high; starts 5:11 PM CT) | kernels / infra | none | running / open | 12-05 | — | — |
