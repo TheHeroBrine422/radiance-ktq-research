@@ -390,3 +390,4 @@ Next free number: **277**.
 | 282 | w291 oot kernel pass 5a: fractional K in every kernel (nt_pass decode form / verify, prefill A8, rerank / embed, MoE, TP slices, sub-1) (Opus high, dad1 + box2 card 2) | kernels | P+D | running / open | 12-05 | — | experiments/291-* |
 | 283 | w293 oot kernel pass 5b: TP2 (all-reduce, sync, slice balance, launches) on box2 cards 2+3 (Opus high) | kernels | P+D | running / open | 12-05 | — | experiments/293-* |
 | 284 | w292 oot kernel pass 5c: general profile + roofline pass over all kernels on top of merged w291 + w293 (Opus high) | kernels | P+D | queued | — | — | experiments/292-* |
+| 285 | w294 encoder axes: CV-C1 wider blocks / lookahead / KL read, L20 stacking + encode / decode cost, Qronos sequential target, high-K table codebooks K5–8 (Opus medium) | quant / format | none (decode for L20 / tables) | running / open | 12-05 | — | experiments/294-encoder-axes |
