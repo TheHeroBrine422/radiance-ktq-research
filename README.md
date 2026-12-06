@@ -6,9 +6,17 @@ Mixed-K EXL3 quantization for [radiance](https://codeberg.org/StillDeadcode/radi
 K1–8 per tensor, a fitted sensitivity model plus an exact knapsack solver choosing the per-tensor mix, and the
 KLD evaluation and search pipeline around it. Built for the radiance quantization challenge (Qwen3.8-27B).
 
-**Released:** [EXL3-V2 containers](https://huggingface.co/Hero422/qwen3.8-27b-exl3-v2-rad), 16 sizes from 1.5 to
-9.0 bpw. Method: [`docs/design/archive/v2.md`](docs/design/archive/v2.md). Next: KTQ-V1 (formerly EXL3-V3) (integer compute, finer K;
-[`docs/design/v3.md`](docs/design/v3.md), [`docs/ROADMAP.md`](docs/ROADMAP.md)).
+## Where to find the quants
+
+- **[keptn42/radiance-ktq](https://codeberg.org/keptn42/radiance-ktq)** (Codeberg): the KTQ out-of-tree plugins for radiance
+  (`ktqi` kernels, dense + MoE arch plugins) that run KTQ quants, and keptn's KTQ quants of other models. Start here to run them.
+- **Our Qwen3.8-27B releases (Hugging Face):**
+  - [KTQ-V1 (formerly EXL3-V3)](https://huggingface.co/Hero422/qwen3.8-27b-exl3-v3-rad): int8 compute, fractional K, TP2 / TP4;
+    QAD-healed V3.1 files in its `v3.1-qad/` folder. Design: [`docs/design/v3.md`](docs/design/v3.md).
+  - [EXL3-V2](https://huggingface.co/Hero422/qwen3.8-27b-exl3-v2-rad): 16 sizes from 1.5 to 9.0 bpw.
+    Method: [`docs/design/archive/v2.md`](docs/design/archive/v2.md).
+  - [EXL3-V1](https://huggingface.co/Hero422/qwen3.8-27b-exl3-turboderp-ladder): the turboderp EXL3 ladder port.
+- **Next:** KTQ-V2 ([`docs/design/v4.md`](docs/design/v4.md), [`docs/ROADMAP.md`](docs/ROADMAP.md)).
 
 ## EXL3-V2 results
 
