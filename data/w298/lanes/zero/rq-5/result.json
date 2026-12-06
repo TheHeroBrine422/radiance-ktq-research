@@ -1,0 +1,1 @@
+{"key": "model.language_model.layers.45.mlp.down_proj", "K": 2.5, "layer": 45, "from_params": false, "quant_s": 30.8, "requant_rel_err": 0.03956984728574753, "new_vs_orig": 0.03956984728574753, "in_record_vs_orig": 0.03956984728574753, "target_vs_orig": 0.0}

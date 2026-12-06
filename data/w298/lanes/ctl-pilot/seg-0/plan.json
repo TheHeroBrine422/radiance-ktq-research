@@ -1,0 +1,1 @@
+{"monitor": [], "budgets": [1000000.0], "last": 100, "branches": {}, "fork_last": 79, "steps": 281, "e2e_from": 0, "share": {"xc8k": 686477, "calib": 214113, "tr32k": 105888}, "accum": 1, "wd": 0.0, "warmup": 8, "opt_steps": 100, "order_seed": 1000}
