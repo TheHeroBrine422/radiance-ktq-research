@@ -6,8 +6,8 @@ from a sensitivity model and an exact knapsack solve, refined by a KLD-driven se
 distillation (QAD) on top. It began as our entry in the radiance quantization challenge (Qwen3.8-27B). The goal now is a format
 and pipeline that quantize many models well at a reasonable cost.
 
-The runtime (kernels and arch plugins) lives in **[keptn42/radiance-ktq](https://codeberg.org/keptn42/radiance-ktq)**. This
-repo is the research side: quantizer, allocation and search, evaluation, experiments and their data.
+The runtime (kernels and arch plugins) lives in **[keptn42/radiance-ktq](https://codeberg.org/keptn42/radiance-ktq)**, keptn's
+out-of-tree repo, built with our kernels and qwen35 plugin. This repo is the research side: quantizer, allocation and search, evaluation, experiments and their data.
 
 ## Where to find the quants
 
@@ -149,8 +149,9 @@ Most scripts were written for our machines and still assume their layout; expect
 
 Code we derive from is listed in [NOTICE](NOTICE). Ideas and work this project builds on:
 
-- **keptn** — the radiance-ktq plugins (the KTQ runtime: merged dense + MoE kernels, arch plugins, many kernel improvements),
-  and quants of other models.
+- **keptn** — turned our KTQ plugins into the out-of-tree [radiance-ktq](https://codeberg.org/keptn42/radiance-ktq) repo,
+  wrote most of its arch plugins beyond qwen35 (e.g. gemma4, bailing, nemotronh, hy4flash, MoE), and quantizes other models.
+  (The `ktqi` kernels and the qwen35 arch plugin are mostly ours.)
 - **turboderp** — EXL3 and exllamav3 (format, trellis codes, quantiser); the EXL3-V1 ladder.
 - **Tseng et al., QTIP** — the computed-codebook trellis EXL3 is based on; **YAQA** — output-side Hessians (our
   diagonal H_out variant).
