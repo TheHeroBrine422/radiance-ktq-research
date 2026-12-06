@@ -1,0 +1,14 @@
+CARD=3,NSEQ=4,TP=1,CLIENT=lp h6 w-h6-q2-tp1-lp rel/q2.rad ram off 40960
+CARD=3,NSEQ=4,TP=1,CLIENT=lp fv w-fv-q2-tp1-lp rel/q2.rad ram off 40960
+CARD=3,NSEQ=4,TP=1,GREEDY=1 h6 w-h6-q2-tp1-A1 rel/q2.rad ram off 40960 --pf 8k,32k --dec1 0 --batches '' --runs 5
+CARD=3,NSEQ=4,TP=1,GREEDY=1 fv w-fv-q2-tp1-A1 rel/q2.rad ram off 40960 --pf 8k,32k --dec1 0 --batches '' --runs 5
+CARD=3,NSEQ=4,TP=1 fv w-fv-q2-tp1-A2 rel/q2.rad ram off 40960 --pf 8k,32k --dec1 0 --batches '' --runs 5
+CARD=3,NSEQ=4,TP=1 h6 w-h6-q2-tp1-A2 rel/q2.rad ram off 40960 --pf 8k,32k --dec1 0 --batches '' --runs 5
+CARD=3,NSEQ=4,TP=1 h6 w-h6-q2-tp1-A3 rel/q2.rad ram off 40960 --pf 8k,32k --dec1 0 --batches '' --runs 5
+CARD=3,NSEQ=4,TP=1 fv w-fv-q2-tp1-A3 rel/q2.rad ram off 40960 --pf 8k,32k --dec1 0 --batches '' --runs 5
+CARD=3,NSEQ=4,TP=1 fv w-fv-q2-tp1-A4 rel/q2.rad ram off 40960 --pf 8k,32k --dec1 0 --batches '' --runs 5
+CARD=3,NSEQ=4,TP=1 h6 w-h6-q2-tp1-A4 rel/q2.rad ram off 40960 --pf 8k,32k --dec1 0 --batches '' --runs 5
+CARD=3,NSEQ=4,TP=1 h6 w-h6-q4-tp1-A1 rel/q4.rad ram off 40960 --pf 8k,32k --dec1 0 --batches '' --runs 5
+CARD=3,NSEQ=4,TP=1 fv w-fv-q4-tp1-A1 rel/q4.rad ram off 40960 --pf 8k,32k --dec1 0 --batches '' --runs 5
+CARD=3,NSEQ=4,TP=1 fv w-fv-q4-tp1-A2 rel/q4.rad ram off 40960 --pf 8k,32k --dec1 0 --batches '' --runs 5
+CARD=3,NSEQ=4,TP=1 h6 w-h6-q4-tp1-A2 rel/q4.rad ram off 40960 --pf 8k,32k --dec1 0 --batches '' --runs 5

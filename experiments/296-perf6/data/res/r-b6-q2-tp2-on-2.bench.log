@@ -1,0 +1,9 @@
+r-b6-q2-tp2-on-2 decode ctx 0 run 0 (warm): prompt 106 ttft 50 ms prefill 2120 tok/s decode 154.8 tok/s step 20.06 ms x 3.18 tok
+r-b6-q2-tp2-on-2 decode ctx 0 run 1: prompt 105 ttft 51 ms prefill 2100 tok/s decode 162.7 tok/s step 20.08 ms x 3.28 tok
+r-b6-q2-tp2-on-2 decode ctx 0 run 2: prompt 104 ttft 51 ms prefill 2080 tok/s decode 132.0 tok/s step 20.11 ms x 2.66 tok
+r-b6-q2-tp2-on-2 decode ctx 0 run 3: prompt 104 ttft 51 ms prefill 2080 tok/s decode 149.0 tok/s step 20.13 ms x 3.05 tok
+r-b6-q2-tp2-on-2 batch 2 run 0 (warm): aggregate 220.5 tok/s, per stream 118.2, step 21.69 ms x 4.86 tok
+r-b6-q2-tp2-on-2 batch 2 run 1: aggregate 266.1 tok/s, per stream 137.9, step 21.85 ms x 5.84 tok
+r-b6-q2-tp2-on-2 batch 2 run 2: aggregate 231.1 tok/s, per stream 122.4, step 21.80 ms x 5.17 tok
+r-b6-q2-tp2-on-2 batch 2 run 3: aggregate 248.5 tok/s, per stream 127.0, step 21.91 ms x 5.50 tok
+bench rc=0

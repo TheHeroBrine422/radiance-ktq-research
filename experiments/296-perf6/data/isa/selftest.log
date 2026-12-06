@@ -1,0 +1,21 @@
+== rows.awk: wave32 VGPR quantum 24
+ok   vgpr 96 waves/SIMD
+ok   vgpr 97 waves/SIMD
+ok   vgpr 120 waves/SIMD
+ok   vgpr 121 waves/SIMD
+ok   vgpr 144 waves/SIMD
+ok   vgpr 145 waves/SIMD
+ok   vgpr 240 waves/SIMD
+ok   vgpr 241 waves/SIMD
+ok   vgpr 256 waves/SIMD
+== rows.awk: wave64 keeps quantum 8
+ok   vgpr 97 wave64 waves/SIMD
+== rows.awk: one row per kernel
+ok   two kernels, two rows
+== waterfall.awk: a loop is a back-edge, not any exec branch
+ok   forward branch after movrel
+ok   back-edge after movrel
+ok   movrel with no branch
+ok   kernel with no movrel, no row
+ok   flag does not carry into the next kernel
+all isa parser checks passed

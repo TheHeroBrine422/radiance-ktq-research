@@ -1,0 +1,15 @@
+re-tp2-b6-h6 prefill row (pos 0): 150 positions, top-20 bit-equal 1.0000, KL mean 0.000e+00 median 0.000e+00 p90 0.000e+00 p99 0.000e+00 max 0.000e+00, chosen-token |dlogprob| mean 0.000e+00 max 0.000e+00
+re-tp2-b6-h6 decode rows (pos 1+): 3450 positions, top-20 bit-equal 1.0000, KL mean 0.000e+00 median 0.000e+00 p90 0.000e+00 p99 0.000e+00 max 0.000e+00, chosen-token |dlogprob| mean 0.000e+00 max 0.000e+00
+re-tp2-b6-h6 prompts whose greedy tokens differ within the window: 0 / 150
+fv-tp1-mbt2048 prefill row (pos 0): 150 positions, top-20 bit-equal 0.0000, KL mean 3.885e-05 median 3.196e-05 p90 7.852e-05 p99 1.845e-04 max 2.168e-04, chosen-token |dlogprob| mean 4.783e-03 max 2.012e-02
+fv-tp1-mbt2048 decode rows (pos 1+): 3450 positions, top-20 bit-equal 1.0000, KL mean 0.000e+00 median 0.000e+00 p90 0.000e+00 p99 0.000e+00 max 0.000e+00, chosen-token |dlogprob| mean 0.000e+00 max 0.000e+00
+fv-tp1-mbt2048 prompts whose greedy tokens differ within the window: 0 / 150
+fv-tp1-mbt128 prefill row (pos 0): 150 positions, top-20 bit-equal 0.0133, KL mean 4.161e-05 median 3.228e-05 p90 8.023e-05 p99 1.495e-04 max 1.626e-04, chosen-token |dlogprob| mean 4.868e-03 max 1.662e-02
+fv-tp1-mbt128 decode rows (pos 1+): 3450 positions, top-20 bit-equal 1.0000, KL mean 0.000e+00 median 0.000e+00 p90 0.000e+00 p99 0.000e+00 max 0.000e+00, chosen-token |dlogprob| mean 0.000e+00 max 0.000e+00
+fv-tp1-mbt128 prompts whose greedy tokens differ within the window: 0 / 150
+ref-h6-tp1-vs-tp2 prefill row (pos 0): 150 positions, top-20 bit-equal 0.0000, KL mean 3.138e-03 median 2.019e-03 p90 7.331e-03 p99 2.190e-02 max 4.329e-02, chosen-token |dlogprob| mean 3.656e-02 max 3.123e-01
+ref-h6-tp1-vs-tp2 decode rows (pos 1+): 2899 positions, top-20 bit-equal 0.0000, KL mean 6.773e-04 median 9.479e-05 p90 1.094e-03 p99 5.562e-03 max 1.430e-01, chosen-token |dlogprob| mean 9.575e-03 max 2.690e-01
+ref-h6-tp1-vs-tp2 prompts whose greedy tokens differ within the window: 37 / 150
+ref-h6-vs-h6-mbt128 prefill row (pos 0): 150 positions, top-20 bit-equal 1.0000, KL mean 0.000e+00 median 0.000e+00 p90 0.000e+00 p99 0.000e+00 max 0.000e+00, chosen-token |dlogprob| mean 0.000e+00 max 0.000e+00
+ref-h6-vs-h6-mbt128 decode rows (pos 1+): 3450 positions, top-20 bit-equal 1.0000, KL mean 0.000e+00 median 0.000e+00 p90 0.000e+00 p99 0.000e+00 max 0.000e+00, chosen-token |dlogprob| mean 0.000e+00 max 0.000e+00
+ref-h6-vs-h6-mbt128 prompts whose greedy tokens differ within the window: 0 / 150

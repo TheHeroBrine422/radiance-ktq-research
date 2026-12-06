@@ -1,0 +1,4 @@
+TP=1 hs k1-hs-q2 rel/q2.rad ram 0
+TP=1 ks4 k1-ks4-q2 rel/q2.rad ram 0
+TP=2,CARD2=2 ps2 k2-ps2-q2 rel/q2.rad ram 0
+TP=2,CARD2=2 hs k2-hs-q2 rel/q2.rad ram 0

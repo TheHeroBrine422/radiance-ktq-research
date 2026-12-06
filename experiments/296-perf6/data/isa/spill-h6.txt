@@ -1,0 +1,40 @@
+ktqi.so: 1679 kernels | VGPR max 256 | spilling (VGPR or SGPR) 0 | scratch > 0 0
+libr4d_hy4flash.so: 990 kernels | VGPR max 255 | spilling (VGPR or SGPR) 36 | scratch > 0 97
+  SPILL 0 vgpr / 7 sgpr, 139 VGPRs, scratch 0 B: _ZN12_GLOBAL__N_128ar_ihc_junction_2rank_kernelILi4ELb1ELb1ELb1ELb1E8r4dchainEEvPtPKtN7r4d_ihc7JuncRowEmmmmmmlP15HIP_vector_typeIiLj4EEPKS8_PjSC_SC_iiijlPNS5_9JuncSplitEi
+  SPILL 0 vgpr / 4 sgpr, 164 VGPRs, scratch 0 B: _ZN12_GLOBAL__N_128ar_ihc_junction_2rank_kernelILi4ELb1ELb1ELb1ELb1E12R4dUnchainedEEvPtPKtN7r4d_ihc7JuncRowEmmmmmmlP15HIP_vector_typeIiLj4EEPKS8_PjSC_SC_iiijlPNS5_9JuncSplitEi
+  SPILL 0 vgpr / 7 sgpr, 139 VGPRs, scratch 0 B: _ZN12_GLOBAL__N_128ar_ihc_junction_2rank_kernelILi4ELb1ELb1ELb1ELb0E8r4dchainEEvPtPKtN7r4d_ihc7JuncRowEmmmmmmlP15HIP_vector_typeIiLj4EEPKS8_PjSC_SC_iiijlPNS5_9JuncSplitEi
+  SPILL 0 vgpr / 4 sgpr, 163 VGPRs, scratch 0 B: _ZN12_GLOBAL__N_128ar_ihc_junction_2rank_kernelILi4ELb1ELb1ELb1ELb0E12R4dUnchainedEEvPtPKtN7r4d_ihc7JuncRowEmmmmmmlP15HIP_vector_typeIiLj4EEPKS8_PjSC_SC_iiijlPNS5_9JuncSplitEi
+  SPILL 0 vgpr / 7 sgpr, 139 VGPRs, scratch 0 B: _ZN12_GLOBAL__N_128ar_ihc_junction_2rank_kernelILi4ELb1ELb1ELb0ELb1E8r4dchainEEvPtPKtN7r4d_ihc7JuncRowEmmmmmmlP15HIP_vector_typeIiLj4EEPKS8_PjSC_SC_iiijlPNS5_9JuncSplitEi
+  SPILL 0 vgpr / 4 sgpr, 164 VGPRs, scratch 0 B: _ZN12_GLOBAL__N_128ar_ihc_junction_2rank_kernelILi4ELb1ELb1ELb0ELb1E12R4dUnchainedEEvPtPKtN7r4d_ihc7JuncRowEmmmmmmlP15HIP_vector_typeIiLj4EEPKS8_PjSC_SC_iiijlPNS5_9JuncSplitEi
+  SPILL 0 vgpr / 7 sgpr, 139 VGPRs, scratch 0 B: _ZN12_GLOBAL__N_128ar_ihc_junction_2rank_kernelILi4ELb1ELb1ELb0ELb0E8r4dchainEEvPtPKtN7r4d_ihc7JuncRowEmmmmmmlP15HIP_vector_typeIiLj4EEPKS8_PjSC_SC_iiijlPNS5_9JuncSplitEi
+  SPILL 0 vgpr / 4 sgpr, 163 VGPRs, scratch 0 B: _ZN12_GLOBAL__N_128ar_ihc_junction_2rank_kernelILi4ELb1ELb1ELb0ELb0E12R4dUnchainedEEvPtPKtN7r4d_ihc7JuncRowEmmmmmmlP15HIP_vector_typeIiLj4EEPKS8_PjSC_SC_iiijlPNS5_9JuncSplitEi
+  SPILL 0 vgpr / 8 sgpr, 128 VGPRs, scratch 0 B: _ZN12_GLOBAL__N_128ar_ihc_junction_2rank_kernelILi8ELb1ELb1ELb1ELb1E8r4dchainEEvPtPKtN7r4d_ihc7JuncRowEmmmmmmlP15HIP_vector_typeIiLj4EEPKS8_PjSC_SC_iiijlPNS5_9JuncSplitEi
+  SPILL 0 vgpr / 5 sgpr, 198 VGPRs, scratch 0 B: _ZN12_GLOBAL__N_128ar_ihc_junction_2rank_kernelILi8ELb1ELb1ELb1ELb1E12R4dUnchainedEEvPtPKtN7r4d_ihc7JuncRowEmmmmmmlP15HIP_vector_typeIiLj4EEPKS8_PjSC_SC_iiijlPNS5_9JuncSplitEi
+  SPILL 0 vgpr / 8 sgpr, 128 VGPRs, scratch 0 B: _ZN12_GLOBAL__N_128ar_ihc_junction_2rank_kernelILi8ELb1ELb1ELb1ELb0E8r4dchainEEvPtPKtN7r4d_ihc7JuncRowEmmmmmmlP15HIP_vector_typeIiLj4EEPKS8_PjSC_SC_iiijlPNS5_9JuncSplitEi
+  SPILL 0 vgpr / 5 sgpr, 198 VGPRs, scratch 0 B: _ZN12_GLOBAL__N_128ar_ihc_junction_2rank_kernelILi8ELb1ELb1ELb1ELb0E12R4dUnchainedEEvPtPKtN7r4d_ihc7JuncRowEmmmmmmlP15HIP_vector_typeIiLj4EEPKS8_PjSC_SC_iiijlPNS5_9JuncSplitEi
+  SPILL 0 vgpr / 8 sgpr, 128 VGPRs, scratch 0 B: _ZN12_GLOBAL__N_128ar_ihc_junction_2rank_kernelILi8ELb1ELb1ELb0ELb1E8r4dchainEEvPtPKtN7r4d_ihc7JuncRowEmmmmmmlP15HIP_vector_typeIiLj4EEPKS8_PjSC_SC_iiijlPNS5_9JuncSplitEi
+  SPILL 0 vgpr / 5 sgpr, 198 VGPRs, scratch 0 B: _ZN12_GLOBAL__N_128ar_ihc_junction_2rank_kernelILi8ELb1ELb1ELb0ELb1E12R4dUnchainedEEvPtPKtN7r4d_ihc7JuncRowEmmmmmmlP15HIP_vector_typeIiLj4EEPKS8_PjSC_SC_iiijlPNS5_9JuncSplitEi
+  SPILL 0 vgpr / 8 sgpr, 128 VGPRs, scratch 0 B: _ZN12_GLOBAL__N_128ar_ihc_junction_2rank_kernelILi8ELb1ELb1ELb0ELb0E8r4dchainEEvPtPKtN7r4d_ihc7JuncRowEmmmmmmlP15HIP_vector_typeIiLj4EEPKS8_PjSC_SC_iiijlPNS5_9JuncSplitEi
+  SPILL 0 vgpr / 5 sgpr, 198 VGPRs, scratch 0 B: _ZN12_GLOBAL__N_128ar_ihc_junction_2rank_kernelILi8ELb1ELb1ELb0ELb0E12R4dUnchainedEEvPtPKtN7r4d_ihc7JuncRowEmmmmmmlP15HIP_vector_typeIiLj4EEPKS8_PjSC_SC_iiijlPNS5_9JuncSplitEi
+  SPILL 0 vgpr / 13 sgpr, 144 VGPRs, scratch 0 B: _ZN12_GLOBAL__N_128ar_ihc_junction_2rank_kernelILi8ELb0ELb1ELb1ELb1E8r4dchainEEvPtPKtN7r4d_ihc7JuncRowEmmmmmmlP15HIP_vector_typeIiLj4EEPKS8_PjSC_SC_iiijlPNS5_9JuncSplitEi
+  SPILL 0 vgpr / 9 sgpr, 162 VGPRs, scratch 0 B: _ZN12_GLOBAL__N_128ar_ihc_junction_2rank_kernelILi8ELb0ELb1ELb1ELb1E12R4dUnchainedEEvPtPKtN7r4d_ihc7JuncRowEmmmmmmlP15HIP_vector_typeIiLj4EEPKS8_PjSC_SC_iiijlPNS5_9JuncSplitEi
+  SPILL 0 vgpr / 13 sgpr, 143 VGPRs, scratch 0 B: _ZN12_GLOBAL__N_128ar_ihc_junction_2rank_kernelILi8ELb0ELb1ELb1ELb0E8r4dchainEEvPtPKtN7r4d_ihc7JuncRowEmmmmmmlP15HIP_vector_typeIiLj4EEPKS8_PjSC_SC_iiijlPNS5_9JuncSplitEi
+  SPILL 0 vgpr / 9 sgpr, 161 VGPRs, scratch 0 B: _ZN12_GLOBAL__N_128ar_ihc_junction_2rank_kernelILi8ELb0ELb1ELb1ELb0E12R4dUnchainedEEvPtPKtN7r4d_ihc7JuncRowEmmmmmmlP15HIP_vector_typeIiLj4EEPKS8_PjSC_SC_iiijlPNS5_9JuncSplitEi
+  SPILL 0 vgpr / 13 sgpr, 144 VGPRs, scratch 0 B: _ZN12_GLOBAL__N_128ar_ihc_junction_2rank_kernelILi8ELb0ELb1ELb0ELb1E8r4dchainEEvPtPKtN7r4d_ihc7JuncRowEmmmmmmlP15HIP_vector_typeIiLj4EEPKS8_PjSC_SC_iiijlPNS5_9JuncSplitEi
+  SPILL 0 vgpr / 9 sgpr, 162 VGPRs, scratch 0 B: _ZN12_GLOBAL__N_128ar_ihc_junction_2rank_kernelILi8ELb0ELb1ELb0ELb1E12R4dUnchainedEEvPtPKtN7r4d_ihc7JuncRowEmmmmmmlP15HIP_vector_typeIiLj4EEPKS8_PjSC_SC_iiijlPNS5_9JuncSplitEi
+  SPILL 0 vgpr / 10 sgpr, 143 VGPRs, scratch 68 B: _ZN12_GLOBAL__N_128ar_ihc_junction_2rank_kernelILi8ELb0ELb1ELb0ELb0E8r4dchainEEvPtPKtN7r4d_ihc7JuncRowEmmmmmmlP15HIP_vector_typeIiLj4EEPKS8_PjSC_SC_iiijlPNS5_9JuncSplitEi
+  SPILL 0 vgpr / 9 sgpr, 161 VGPRs, scratch 0 B: _ZN12_GLOBAL__N_128ar_ihc_junction_2rank_kernelILi8ELb0ELb1ELb0ELb0E12R4dUnchainedEEvPtPKtN7r4d_ihc7JuncRowEmmmmmmlP15HIP_vector_typeIiLj4EEPKS8_PjSC_SC_iiijlPNS5_9JuncSplitEi
+  SPILL 1 vgpr / 0 sgpr, 240 VGPRs, scratch 8 B: _ZN12_GLOBAL__N_118vit_gemm_wa_kernelILi1ELb1ELb1E12R4dUnchainedEEvPKtjS3_jPKvS3_jPtjiiij
+  SPILL 1 vgpr / 0 sgpr, 240 VGPRs, scratch 8 B: _ZN12_GLOBAL__N_118vit_gemm_wa_kernelILi2ELb1ELb1E12R4dUnchainedEEvPKtjS3_jPKvS3_jPtjiiij
+  SPILL 1 vgpr / 0 sgpr, 240 VGPRs, scratch 8 B: _ZN12_GLOBAL__N_118vit_gemm_wa_kernelILi0ELb1ELb1E12R4dUnchainedEEvPKtjS3_jPKvS3_jPtjiiij
+  SPILL 1 vgpr / 0 sgpr, 240 VGPRs, scratch 8 B: _ZN12_GLOBAL__N_118vit_gemm_wa_kernelILi1ELb0ELb1E12R4dUnchainedEEvPKtjS3_jPKvS3_jPtjiiij
+  SPILL 1 vgpr / 0 sgpr, 240 VGPRs, scratch 8 B: _ZN12_GLOBAL__N_118vit_gemm_wa_kernelILi2ELb0ELb1E12R4dUnchainedEEvPKtjS3_jPKvS3_jPtjiiij
+  SPILL 1 vgpr / 0 sgpr, 240 VGPRs, scratch 8 B: _ZN12_GLOBAL__N_118vit_gemm_wa_kernelILi0ELb0ELb1E12R4dUnchainedEEvPKtjS3_jPKvS3_jPtjiiij
+  SPILL 1 vgpr / 0 sgpr, 240 VGPRs, scratch 8 B: _ZN12_GLOBAL__N_118vit_gemm_wa_kernelILi1ELb1ELb0E12R4dUnchainedEEvPKtjS3_jPKvS3_jPtjiiij
+  SPILL 1 vgpr / 0 sgpr, 240 VGPRs, scratch 8 B: _ZN12_GLOBAL__N_118vit_gemm_wa_kernelILi2ELb1ELb0E12R4dUnchainedEEvPKtjS3_jPKvS3_jPtjiiij
+  SPILL 1 vgpr / 0 sgpr, 240 VGPRs, scratch 8 B: _ZN12_GLOBAL__N_118vit_gemm_wa_kernelILi0ELb1ELb0E12R4dUnchainedEEvPKtjS3_jPKvS3_jPtjiiij
+  SPILL 1 vgpr / 0 sgpr, 240 VGPRs, scratch 8 B: _ZN12_GLOBAL__N_118vit_gemm_wa_kernelILi1ELb0ELb0E12R4dUnchainedEEvPKtjS3_jPKvS3_jPtjiiij
+  SPILL 1 vgpr / 0 sgpr, 240 VGPRs, scratch 8 B: _ZN12_GLOBAL__N_118vit_gemm_wa_kernelILi2ELb0ELb0E12R4dUnchainedEEvPKtjS3_jPKvS3_jPtjiiij
+  SPILL 1 vgpr / 0 sgpr, 240 VGPRs, scratch 8 B: _ZN12_GLOBAL__N_118vit_gemm_wa_kernelILi0ELb0ELb0E12R4dUnchainedEEvPKtjS3_jPKvS3_jPtjiiij
+libr4d_qwen4moe.so: 168 kernels | VGPR max 118 | spilling (VGPR or SGPR) 0 | scratch > 0 0
+libr4d_ricursive.so: 18 kernels | VGPR max 186 | spilling (VGPR or SGPR) 0 | scratch > 0 0

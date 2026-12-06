@@ -1,0 +1,15 @@
+translation unit       movrel  loops  kernel
+r4d_ihc_bf16                6      6  <_ZN12_GLOBAL__N_114ihc_pre_kernelILi2ELb1ELb0E12R4dUnchainedEEvPKtPKfS5_S5_PtPfjfffmmmmj>:
+r4d_ihc_bf16                4      4  <_ZN12_GLOBAL__N_114ihc_pre_kernelILi2ELb0ELb0E12R4dUnchainedEEvPKtPKfS5_S5_PtPfjfffmmmmj>:
+r4d_ihc_bf16                8      8  <_ZN12_GLOBAL__N_114ihc_pre_kernelILi3ELb1ELb0E12R4dUnchainedEEvPKtPKfS5_S5_PtPfjfffmmmmj>:
+r4d_ihc_bf16                5      5  <_ZN12_GLOBAL__N_114ihc_pre_kernelILi3ELb0ELb0E12R4dUnchainedEEvPKtPKfS5_S5_PtPfjfffmmmmj>:
+r4d_ihc_bf16               10     10  <_ZN12_GLOBAL__N_114ihc_pre_kernelILi4ELb1ELb0E12R4dUnchainedEEvPKtPKfS5_S5_PtPfjfffmmmmj>:
+r4d_ihc_bf16                6      6  <_ZN12_GLOBAL__N_114ihc_pre_kernelILi4ELb0ELb0E12R4dUnchainedEEvPKtPKfS5_S5_PtPfjfffmmmmj>:
+r4d_ihc_bf16               12     12  <_ZN12_GLOBAL__N_114ihc_pre_kernelILi5ELb1ELb0E12R4dUnchainedEEvPKtPKfS5_S5_PtPfjfffmmmmj>:
+r4d_ihc_bf16                7      7  <_ZN12_GLOBAL__N_114ihc_pre_kernelILi5ELb0ELb0E12R4dUnchainedEEvPKtPKfS5_S5_PtPfjfffmmmmj>:
+r4d_ihc_bf16               14     14  <_ZN12_GLOBAL__N_114ihc_pre_kernelILi6ELb1ELb0E12R4dUnchainedEEvPKtPKfS5_S5_PtPfjfffmmmmj>:
+r4d_ihc_bf16                8      8  <_ZN12_GLOBAL__N_114ihc_pre_kernelILi6ELb0ELb0E12R4dUnchainedEEvPKtPKfS5_S5_PtPfjfffmmmmj>:
+r4d_ihc_bf16               16     16  <_ZN12_GLOBAL__N_114ihc_pre_kernelILi7ELb1ELb0E12R4dUnchainedEEvPKtPKfS5_S5_PtPfjfffmmmmj>:
+r4d_ihc_bf16                9      9  <_ZN12_GLOBAL__N_114ihc_pre_kernelILi7ELb0ELb0E12R4dUnchainedEEvPKtPKfS5_S5_PtPfjfffmmmmj>:
+r4d_model_bf16              3      2  <_ZN12_GLOBAL__N_118logits_gemm_kernelI8r4dchainEEvPKtS3_Pfjjjjj>:
+r4d_model_bf16              3      2  <_ZN12_GLOBAL__N_118logits_gemm_kernelI12R4dUnchainedEEvPKtS3_Pfjjjjj>:

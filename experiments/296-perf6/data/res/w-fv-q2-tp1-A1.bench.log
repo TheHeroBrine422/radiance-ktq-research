@@ -1,0 +1,21 @@
+w-fv-q2-tp1-A1 prefill ctx 8k run 0 (warm): prompt 8244 ttft 3303 ms prefill 2498 tok/s  step 21.63 ms x 1.00 tok
+w-fv-q2-tp1-A1 prefill ctx 8k run 1: prompt 8245 ttft 3301 ms prefill 2498 tok/s  step 21.67 ms x 1.00 tok
+w-fv-q2-tp1-A1 prefill ctx 8k run 2: prompt 8245 ttft 3316 ms prefill 2491 tok/s  step 20.82 ms x 1.00 tok
+w-fv-q2-tp1-A1 prefill ctx 8k run 3: prompt 8244 ttft 3319 ms prefill 2483 tok/s  step 20.93 ms x 1.00 tok
+w-fv-q2-tp1-A1 prefill ctx 8k run 4: prompt 8243 ttft 3323 ms prefill 2483 tok/s  step 21.39 ms x 1.00 tok
+w-fv-q2-tp1-A1 prefill ctx 8k run 5: prompt 8242 ttft 3329 ms prefill 2475 tok/s  step 21.14 ms x 1.00 tok
+w-fv-q2-tp1-A1 prefill ctx 32k run 0 (warm): prompt 32817 ttft 14883 ms prefill 2205 tok/s  step 25.73 ms x 1.00 tok
+w-fv-q2-tp1-A1 prefill ctx 32k run 1: prompt 32822 ttft 14903 ms prefill 2203 tok/s  step 25.42 ms x 1.00 tok
+w-fv-q2-tp1-A1 prefill ctx 32k run 2: prompt 32816 ttft 14909 ms prefill 2202 tok/s  step 25.07 ms x 1.00 tok
+w-fv-q2-tp1-A1 prefill ctx 32k run 3: prompt 32818 ttft 14923 ms prefill 2200 tok/s  step 25.09 ms x 1.00 tok
+w-fv-q2-tp1-A1 prefill ctx 32k run 4: prompt 32820 ttft 14924 ms prefill 2200 tok/s  step 24.83 ms x 1.00 tok
+w-fv-q2-tp1-A1 prefill ctx 32k run 5: prompt 32819 ttft 14937 ms prefill 2198 tok/s  step 24.81 ms x 1.00 tok
+w-fv-q2-tp1-A1 decode ctx 0 run 0 (warm): prompt 103 ttft 75 ms prefill 1471 tok/s decode 50.5 tok/s step 19.78 ms x 1.00 tok
+w-fv-q2-tp1-A1 decode ctx 0 run 1: prompt 106 ttft 75 ms prefill 1514 tok/s decode 50.6 tok/s step 19.74 ms x 1.00 tok
+w-fv-q2-tp1-A1 decode ctx 0 run 2: prompt 105 ttft 75 ms prefill 1500 tok/s decode 50.6 tok/s step 19.74 ms x 1.00 tok
+w-fv-q2-tp1-A1 decode ctx 0 run 3: prompt 105 ttft 74 ms prefill 1500 tok/s decode 50.6 tok/s step 19.76 ms x 1.00 tok
+w-fv-q2-tp1-A1 decode ctx 0 run 4: prompt 102 ttft 76 ms prefill 1457 tok/s decode 50.6 tok/s step 19.77 ms x 1.00 tok
+w-fv-q2-tp1-A1 decode ctx 0 run 5: prompt 107 ttft 75 ms prefill 1529 tok/s decode 50.6 tok/s step 19.78 ms x 1.00 tok
+bench rc=0
+greedy /data/q27/w296/res/w-fv-q2-tp1-A1.greedy.json [256, 256, 256, 256]
+greedy rc=0

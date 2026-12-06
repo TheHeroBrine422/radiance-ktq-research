@@ -1,0 +1,9 @@
+r-h6-q4-tp2-off-2 decode ctx 0 run 0 (warm): prompt 106 ttft 54 ms prefill 2120 tok/s decode 64.4 tok/s step 15.51 ms x 1.00 tok
+r-h6-q4-tp2-off-2 decode ctx 0 run 1: prompt 104 ttft 52 ms prefill 2080 tok/s decode 64.4 tok/s step 15.52 ms x 1.00 tok
+r-h6-q4-tp2-off-2 decode ctx 0 run 2: prompt 103 ttft 52 ms prefill 2060 tok/s decode 64.3 tok/s step 15.54 ms x 1.00 tok
+r-h6-q4-tp2-off-2 decode ctx 0 run 3: prompt 103 ttft 52 ms prefill 2060 tok/s decode 64.3 tok/s step 15.55 ms x 1.00 tok
+r-h6-q4-tp2-off-2 batch 4 run 0 (warm): aggregate 216.0 tok/s, per stream 54.8, step 18.15 ms x 4.00 tok
+r-h6-q4-tp2-off-2 batch 4 run 1: aggregate 216.7 tok/s, per stream 54.6, step 18.17 ms x 4.00 tok
+r-h6-q4-tp2-off-2 batch 4 run 2: aggregate 218.6 tok/s, per stream 54.7, step 18.17 ms x 4.00 tok
+r-h6-q4-tp2-off-2 batch 4 run 3: aggregate 218.4 tok/s, per stream 54.7, step 18.18 ms x 4.00 tok
+bench rc=0
