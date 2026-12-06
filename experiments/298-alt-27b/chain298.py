@@ -18,6 +18,7 @@ ap.add_argument("--layers", default="40-47"); ap.add_argument("--rows", default=
 ap.add_argument("--lr", default="1e-4"); ap.add_argument("--free-eff-lr", default="2e-4"); ap.add_argument("--train-layers", default="40-63")
 ap.add_argument("--V", default="12"); ap.add_argument("--seed0", type=int, default=1000); ap.add_argument("--fe-every", default="25")
 ap.add_argument("--card", default="0"); ap.add_argument("--runs", default="/data/q27/w298/runs")
+ap.add_argument("--snap-at", default="1.5e5,3e5,4e5,5e5,6e5", help="undecayed snapshots of each segment (candidates of the early stop, with the final decayed checkpoint)")
 ap.add_argument("--max-steps", default="0", help="smoke tests: stop each segment after N optimizer steps")
 ap.add_argument("--eval-golden", default="/data/q27/w217/slices/golden-j217"); ap.add_argument("--extra", default="", help="extra trainer flags")
 a = ap.parse_args()
@@ -43,10 +44,20 @@ def run(cmd, log, env=ENV):
     assert r.returncode == 0, f"failed rc={r.returncode}: {log}"
 
 
-def common(out, level):
+def common(out, level, snap="none"):
     return [PY, TRAINER, out, "--model", MODEL, "--level", f"{level}/trunk", "--chunks", f"@{IN}/chunks214.txt", "--calib", f"{Q}/challenge/golden/calib",
             "--pools", f"{IN}/pools214.json", "--pool", "train214", "--genmask", f"{IN}/genmask", "--head", f"{LEVEL0}/head", "--head-perm", f"{LEVEL0}/R16.npy",
-            "--ab", f"{LEVEL0}/ab.safetensors", "--build-lock", f"{W}/build.lock", "--monitor", "0", "--compile-scales", "--compile-ew", "--a8-int8", "--snap-at", "none"]
+            "--ab", f"{LEVEL0}/ab.safetensors", "--build-lock", f"{W}/build.lock", "--monitor", "0", "--compile-scales", "--compile-ew", "--a8-int8", "--snap-at", snap]
+
+
+def best_ckpt(out, final):
+    """the 0.8B recipe's early stop: of the segment's checkpoints (undecayed snapshots + the final decayed one) the one with the lowest fixed-eval KL (22 held-out calib qad docs, 21 k rows; not the judge)"""
+    rows = [json.loads(l) for l in open(f"{out}/fixed.jsonl")]
+    c = sorted((x["kl"], x["what"]) for x in rows if x["what"].startswith("ckpt "))
+    kl, what = c[0]; name = f"{out}/ckpt-" + what.split(" ", 1)[1]
+    assert os.path.exists(f"{name}/.done"), name
+    say(f"{os.path.basename(out)} early stop: " + ", ".join(f"{w.split(' ', 1)[1]} {k:.5f}" for k, w in sorted(c, key=lambda t: t[1])) + f" -> {os.path.basename(name)}")
+    return name
 
 
 def level_dir(i):          # i = number of requants applied (0 = the release); a level dir holding trunk/ (symlinked files)
@@ -77,7 +88,7 @@ if a.mode in ("alt", "ctl"):
         ck = f"{out}/ckpt-{Rn:.0e}"
         lv_in = level_dir(i) if a.mode == "alt" else LEVEL0
         if not os.path.exists(f"{ck}/.done"):
-            cmd = common(out, lv_in) + ["--budgets", R, "--V", a.V, "--Q", "1024", "--lr", a.lr, "--train-layers", a.train_layers, "--seed", a.seed0 + i,
+            cmd = common(out, lv_in, a.snap_at) + ["--budgets", R, "--V", a.V, "--Q", "1024", "--lr", a.lr, "--train-layers", a.train_layers, "--seed", a.seed0 + i,
                                         "--fixed-eval", "20000", "--fe-every", a.fe_every, "--save-every", "40"]
             if a.max_steps != "0": cmd += ["--max-steps", a.max_steps]
             if carry: cmd += ["--init", carry]
@@ -87,6 +98,7 @@ if a.mode in ("alt", "ctl"):
             run(cmd, f"{out}/stdout.log")
         assert os.path.exists(f"{ck}/.done") or a.max_steps != "0", ck
         if a.max_steps != "0" and not os.path.exists(f"{ck}/.done"): say("smoke: no checkpoint at --max-steps (stopped early), chain ends"); sys.exit(0)
+        ck = best_ckpt(out, ck)
         carry = strip_carry(f"{ck}/params.pt", f"{out}/carry.pt")
         if a.mode == "alt":
             rq = f"{RUN}/rq-{i}"
