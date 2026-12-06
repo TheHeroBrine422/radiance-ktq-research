@@ -1,0 +1,4 @@
+verify_oot.sh rc=0 | 10 ctest runs all-pass | 313 op(s) declared by more than one plugin, 0 disagree.;=== ALL OOT CHECKS PASSED ===;
+chain_scalar_audit_oot.py --check rc=0 | chained kernels 1368: keep s_dcache_inv 1278, skip it 90, of those with a scalar load behind the acquire 0
+qwen35_ktq_test: 2 Passed lines
+VERIFYC_DONE
