@@ -1,13 +1,13 @@
 # radiance-ktq-research
 
 Research, tools and data behind **KTQ** (Knapsack Trellis Quant) for [radiance](https://codeberg.org/StillDeadcode/radiance).
-A KTQ model is made of trellis-coded weights (EXL3-style), with a bit width chosen separately for each tensor. That choice comes
+A KTQ model is made of trellis-coded weights, with a bit width chosen separately for each tensor. That choice comes
 from a sensitivity model and an exact knapsack solve, refined by a KLD-driven search, with optional quantization-aware
 distillation (QAD) on top. It began as our entry in the radiance quantization challenge (Qwen3.8-27B). The goal now is a format
 and pipeline that quantize many models well at a reasonable cost.
 
 The runtime (kernels and arch plugins) lives in **[keptn42/radiance-ktq](https://codeberg.org/keptn42/radiance-ktq)**, keptn's
-out-of-tree repo, built with our kernels and qwen35 plugin. This repo is the research side: quantizer, allocation and search, evaluation, experiments and their data.
+out-of-tree repo. This repo is the research side: quantizer, allocation and search, evaluation, experiments and their data.
 
 ## Where to find the quants
 
