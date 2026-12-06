@@ -12,7 +12,8 @@ repo is the research side: quantizer, allocation and search, evaluation, experim
 ## Where to find the quants
 
 - **[keptn42/radiance-ktq](https://codeberg.org/keptn42/radiance-ktq)** (Codeberg): the KTQ out-of-tree plugins for radiance
-  (`ktqi` kernels, dense + MoE arch plugins) needed to run KTQ quants, plus keptn's KTQ quants of other models. Start here.
+  (`ktqi` kernels, dense + MoE arch plugins) needed to run KTQ quants. Start here.
+- **[keptn's models on Hugging Face](https://huggingface.co/keptn/models)**: KTQ quants of other models.
 - **Our Qwen3.8-27B releases (Hugging Face):**
   - [**KTQ-V1** (formerly EXL3-V3)](https://huggingface.co/Hero422/qwen3.8-27b-exl3-v3-rad): 16 sizes, 1.5–7.0 bpw.
     The QAD-healed **V3.1** files (2.00–4.00) are in its `v3.1-qad/` folder.
