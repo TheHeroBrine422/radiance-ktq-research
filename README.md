@@ -27,8 +27,8 @@ repo is the research side: quantizer, allocation and search, evaluation, experim
 | EXL3-V1 | turboderp's EXL3 ladder, ported to radiance | released 10-30 |
 | EXL3-V2 | mixed-K EXL3: integer K per tensor, f16 activations | released 11-01 |
 | **KTQ-V1** (formerly EXL3-V3) | int8 compute, one integer "mad" codebook, fractional K (⅛-bit steps), TP2 / TP4, vision tower + DFlash2 drafter in the file | released 11-20 |
-| KTQ-V1 + QAD (V3.1) | the same codes, with scales retrained by QAD against bf16 | released 12-02 (2.00–4.00) |
-| **KTQ-V2** (formerly EXL3-V4) | the next format: three tiers, any model, dense + MoE | in research ([`docs/design/v4.md`](docs/design/v4.md)) |
+| KTQ-V1 + QAD (V1.1) | the same codes, with scales retrained by QAD against bf16 | released 12-02 (2.00–4.00) |
+| **KTQ-V2** | the next format: three tiers, any model, dense + MoE | in research ([`docs/design/v4.md`](docs/design/v4.md)) |
 
 ## KTQ-V1 results (Qwen3.8-27B)
 
@@ -86,7 +86,7 @@ used for training or selection. These are our own reads, not the leaderboard (V3
 
 ### How KTQ-V1 is made
 
-- **Menu:** our EXL3 quant of every linear at 49 levels (K 0.5–6.0 in ⅛ steps, then 6.25–7.0 in ¼ steps), on the challenge's
+- **Menu:** our trellis quant of every linear at 49 levels (K 0.5–6.0 in ⅛ steps, then 6.25–7.0 in ¼ steps), on the challenge's
   calibration Hessians, with a joint SwiGLU scale refit (swj) for the gate / up pairs.
 - **Allocation:** a per-tensor sensitivity fit, priced with measured compute costs, then an exact knapsack solve per target
   size.
