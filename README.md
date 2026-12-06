@@ -1,139 +1,160 @@
 # radiance-ktq-research
 
-(Renamed 12-06 from `rad-exl3-mix`; our formats EXL3-V3 → KTQ-V1, EXL3-V4 → KTQ-V2. EXL3-V1 / V2 keep their names.)
+Research, tools and data behind **KTQ** (Knapsack Trellis Quant) for [radiance](https://codeberg.org/StillDeadcode/radiance).
+A KTQ model is made of trellis-coded weights (EXL3-style), with a bit width chosen separately for each tensor. That choice comes
+from a sensitivity model and an exact knapsack solve, refined by a KLD-driven search, with optional quantization-aware
+distillation (QAD) on top. It began as our entry in the radiance quantization challenge (Qwen3.8-27B). The goal now is a format
+and pipeline that quantize many models well at a reasonable cost.
 
-Mixed-K EXL3 quantization for [radiance](https://codeberg.org/StillDeadcode/radiance): our own EXL3 quants at
-K1–8 per tensor, a fitted sensitivity model plus an exact knapsack solver choosing the per-tensor mix, and the
-KLD evaluation and search pipeline around it. Built for the radiance quantization challenge (Qwen3.8-27B).
+The runtime (kernels and arch plugins) lives in **[keptn42/radiance-ktq](https://codeberg.org/keptn42/radiance-ktq)**. This
+repo is the research side: quantizer, allocation and search, evaluation, experiments and their data.
 
 ## Where to find the quants
 
 - **[keptn42/radiance-ktq](https://codeberg.org/keptn42/radiance-ktq)** (Codeberg): the KTQ out-of-tree plugins for radiance
-  (`ktqi` kernels, dense + MoE arch plugins) that run KTQ quants, and keptn's KTQ quants of other models. Start here to run them.
+  (`ktqi` kernels, dense + MoE arch plugins) needed to run KTQ quants, plus keptn's KTQ quants of other models. Start here.
 - **Our Qwen3.8-27B releases (Hugging Face):**
-  - [KTQ-V1 (formerly EXL3-V3)](https://huggingface.co/Hero422/qwen3.8-27b-exl3-v3-rad): int8 compute, fractional K, TP2 / TP4;
-    QAD-healed V3.1 files in its `v3.1-qad/` folder. Design: [`docs/design/v3.md`](docs/design/v3.md).
-  - [EXL3-V2](https://huggingface.co/Hero422/qwen3.8-27b-exl3-v2-rad): 16 sizes from 1.5 to 9.0 bpw.
-    Method: [`docs/design/archive/v2.md`](docs/design/archive/v2.md).
-  - [EXL3-V1](https://huggingface.co/Hero422/qwen3.8-27b-exl3-turboderp-ladder): the turboderp EXL3 ladder port.
-- **Next:** KTQ-V2 ([`docs/design/v4.md`](docs/design/v4.md), [`docs/ROADMAP.md`](docs/ROADMAP.md)).
+  - [**KTQ-V1** (formerly EXL3-V3)](https://huggingface.co/Hero422/qwen3.8-27b-exl3-v3-rad): 16 sizes, 1.5–7.0 bpw.
+    The QAD-healed **V3.1** files (2.00–4.00) are in its `v3.1-qad/` folder.
+  - [EXL3-V2](https://huggingface.co/Hero422/qwen3.8-27b-exl3-v2-rad): 16 sizes, 1.5–9.0 bpw.
+  - [EXL3-V1](https://huggingface.co/Hero422/qwen3.8-27b-exl3-turboderp-ladder): our port of turboderp's EXL3 ladder.
 
-## EXL3-V2 results
+## Versions
 
-Scores from the challenge leaderboard (private corpus, published 2026-11-01). Real bpw = file bytes × 8 /
-26,895,998,464. turboderp's EXL3 ladder (EXL3-V1) is interpolated to the same size along its own leaderboard entries.
-EXL3-V2 is 10–31% below it, level with IQR-V3 from 2.5 to 4.5 bpw and 11–37% below IQR-V3 from 5.5 bpw up (model
-card: comparison table).
+| name | what | status |
+|---|---|---|
+| EXL3-V1 | turboderp's EXL3 ladder, ported to radiance | released 10-30 |
+| EXL3-V2 | mixed-K EXL3: integer K per tensor, f16 activations | released 11-01 |
+| **KTQ-V1** (formerly EXL3-V3) | int8 compute, one integer "mad" codebook, fractional K (⅛-bit steps), TP2 / TP4, vision tower + DFlash2 drafter in the file | released 11-20 |
+| KTQ-V1 + QAD (V3.1) | the same codes, with scales retrained by QAD against bf16 | released 12-02 (2.00–4.00) |
+| **KTQ-V2** (formerly EXL3-V4) | the next format: three tiers, any model, dense + MoE | in research ([`docs/design/v4.md`](docs/design/v4.md)) |
 
-| size | real bpw | KLD | top-1 | EXL3-V1 at the same size |
+## KTQ-V1 results (Qwen3.8-27B)
+
+**Source:** the challenge [leaderboard](https://radiance.stilldeadco.de/leaderboard/#cat=all&m=kld_mean) (private corpus,
+updated 2026-11-21; snapshot `tools/search/lb/results-2026-12-06.json`). bpw = language-model bytes × 8 / 26,895,998,464. The
+vision tower and the drafter ride in the file but aren't counted.
+
+**Reference columns:**
+- IQR-V4 and EXL3-V2 are interpolated (log-KLD, linear in bpw) along their own board entries to the same size.
+- IQR-V4 starts at 2.47 bpw, so the smallest sizes have no IQR-V4 comparison.
+
+| size | bpw | KLD | top-1 | IQR-V4 at the same size | EXL3-V2 at the same size |
+|---|---|---|---|---|---|
+| 1.50 | 1.496 | **0.2338** | 82.5% | — | 0.505 (−54%) |
+| 1.75 | 1.746 | **0.1390** | 86.4% | — | 0.289 (−52%) |
+| 2.00 | 1.996 | **0.0934** | 89.1% | — | 0.161 (−42%) |
+| 2.50 | 2.496 | **0.0448** | 92.5% | 0.0587 (**−24%**) | 0.0660 (−32%) |
+| 2.75 | 2.740 | **0.0320** | 93.7% | 0.0395 (**−19%**) | 0.0453 (−29%) |
+| 3.00 | 2.996 | **0.0223** | 94.7% | 0.0277 (**−20%**) | 0.0306 (−27%) |
+| 3.25 | 3.246 | **0.0162** | 95.5% | 0.0200 (**−19%**) | 0.0229 (−29%) |
+| 3.50 | 3.496 | **0.0117** | 96.2% | 0.0144 (**−19%**) | 0.0171 (−31%) |
+| 3.75 | 3.746 | **0.00866** | 96.7% | 0.0100 (**−13%**) | 0.0119 (−27%) |
+| 4.00 | 3.996 | **0.00629** | 97.2% | 0.00750 (**−16%**) | 0.00826 (−24%) |
+| 4.50 | 4.496 | **0.00352** | 97.9% | 0.00432 (**−19%**) | 0.00480 (−27%) |
+| 5.00 | 4.996 | **0.00204** | 98.4% | 0.00241 (**−15%**) | 0.00256 (−20%) |
+| 5.50 | 5.496 | **0.00127** | 98.8% | 0.00148 (**−14%**) | 0.00152 (−17%) |
+| 6.00 | 5.996 | **0.000827** | 99.0% | 0.00105 (**−21%**) | 0.000899 (−8%) |
+| 6.50 | 6.496 | **0.000641** | 99.1% | 0.000795 (**−19%**) | 0.000600 (+7%) |
+| 7.00 | 6.996 | **0.000567** | 99.2% | 0.000666 (**−15%**) | 0.000450 (+26%) |
+
+**How it compares:**
+- **Against IQR-V4:** KTQ-V1 is 13–24% lower KLD at every size where both exist.
+- **Against EXL3-V2:** KTQ-V1 is lower up to 6.0 bpw. At 6.5–7.0, V2's f16 activations win, since int8 compute sets a floor
+  there.
+- **Speed:** int8 compute roughly doubles prefill over V2, and the mad codebook cuts dequant cost in decode.
+
+### KTQ-V1 + QAD (V3.1)
+
+The V3.1 files keep the same codes, size and speed as KTQ-V1; only the scales are retrained by QAD against bf16 (~14.8M scored
+positions). The table gives mean KL per scored position, V3 → V3.1, with the paired per-document 95% CI. Neither read set was
+used for training or selection. These are our own reads, not the leaderboard (V3.1 isn't on the board).
+
+| size | public V3 → V3.1 | ratio [95% CI] | new gap text V3 → V3.1 | ratio [95% CI] |
 |---|---|---|---|---|
-| 1.50 | 1.494 | **0.51233** | 73.4% | — |
-| 1.75 | 1.738 | **0.29688** | 79.4% | 0.41 (**-28%**) |
-| 2.00 | 1.988 | **0.16439** | 84.9% | 0.226 (**-27%**) |
-| 2.50 | 2.494 | **0.06660** | 90.2% | 0.0902 (**-26%**) |
-| 3.00 | 2.999 | **0.03063** | 93.6% | 0.0444 (**-31%**) |
-| 3.50 | 3.498 | **0.01712** | 95.4% | 0.0247 (**-31%**) |
-| 4.00 | 3.998 | **0.00828** | 96.7% | 0.0109 (**-24%**) |
-| 4.50 | 4.500 | **0.00480** | 97.6% | 0.00549 (**-13%**) |
-| 5.00 | 5.000 | **0.00256** | 98.2% | 0.00286 (**-10%**) |
-| 5.50 | 5.492 | **0.00153** | 98.6% | 0.00173 (**-11%**) |
-| 6.00 | 5.981 | **0.000914** | 99.0% | 0.00108 (**-15%**) |
-| 6.50 | 6.495 | **0.000602** | 99.2% | — |
-| 7.00 | 7.001 | **0.000450** | 99.3% | — |
-| 7.50 | 7.316 | **0.000393** | 99.3% | — |
-| 8.00 | 8.001 | **0.000341** | 99.4% | — |
-| 9.00 | 9.001 | **0.000283** | 99.4% | — |
+| 2.00 | 0.0912 → 0.0700 | **0.767** [0.634, 0.859] | 0.1314 → 0.1042 | **0.793** [0.722, 0.850] |
+| 2.50 | 0.0407 → 0.0368 | **0.904** [0.865, 0.930] | 0.0646 → 0.0551 | **0.853** [0.781, 0.906] |
+| 3.00 | 0.0209 → 0.0198 | **0.948** [0.919, 0.965] | 0.0376 → 0.0326 | **0.867** [0.785, 0.940] |
+| 3.50 | 0.0111 → 0.0104 | **0.936** [0.875, 0.980] | 0.0200 → 0.0180 | **0.901** [0.842, 0.969] |
+| 4.00 | 0.00613 → 0.00591 | **0.964** [0.941, 0.988] | 0.0106 → 0.0103 | **0.963** [0.950, 0.974] |
 
-Data behind it: `data/v2/` (every measurement, proxy tables, the final fit, the picks), mixes: `releases/v2/mixes/`.
+- **Public** is the challenge's public corpus (596 documents).
+- **New gap text** is 356 never-used public documents (long, multilingual, agentic / tool, code).
+- The gain also holds through the decode-like small-batch path ([#297](docs/experiments/INDEX.md)).
+- Details: [`releases/v3.1/README-v31-section.md`](releases/v3.1/README-v31-section.md).
+
+### How KTQ-V1 is made
+
+- **Menu:** our EXL3 quant of every linear at 49 levels (K 0.5–6.0 in ⅛ steps, then 6.25–7.0 in ¼ steps), on the challenge's
+  calibration Hessians, with a joint SwiGLU scale refit (swj) for the gate / up pairs.
+- **Allocation:** a per-tensor sensitivity fit, priced with measured compute costs, then an exact knapsack solve per target
+  size.
+- **Search:** a streaming local search over whole mixes on held-out pools, with per-document bootstrap and slice rotation.
+  The final picks came from a fresh 2.8M-position slice; the public corpus never entered any decision.
+- **Pipeline:** `tools/pipeline/` (package `rxq`). `config/v3.toml` pins the settings, each with the evidence behind it.
+  Design: [`docs/design/v3.md`](docs/design/v3.md).
+
+## EXL3-V2 results (Qwen3.8-27B)
+
+Leaderboard (private corpus). EXL3-V1 (turboderp's ladder) is interpolated to the same size.
+
+| size | bpw | KLD | top-1 | EXL3-V1 at the same size |
+|---|---|---|---|---|
+| 1.50 | 1.494 | 0.51233 | 73.4% | — |
+| 2.00 | 1.988 | 0.16439 | 84.9% | 0.226 (−27%) |
+| 2.50 | 2.494 | 0.06660 | 90.2% | 0.0902 (−26%) |
+| 3.00 | 2.999 | 0.03063 | 93.6% | 0.0444 (−31%) |
+| 3.50 | 3.498 | 0.01712 | 95.4% | 0.0247 (−31%) |
+| 4.00 | 3.998 | 0.00828 | 96.7% | 0.0109 (−24%) |
+| 4.50 | 4.500 | 0.00480 | 97.6% | 0.00549 (−13%) |
+| 5.00 | 5.000 | 0.00256 | 98.2% | 0.00286 (−10%) |
+| 6.00 | 5.981 | 0.000914 | 99.0% | 0.00108 (−15%) |
+| 7.00 | 7.001 | 0.000450 | 99.3% | — |
+| 8.00 | 8.001 | 0.000341 | 99.4% | — |
+| 9.00 | 9.001 | 0.000283 | 99.4% | — |
+
+- **Remaining sizes:** 1.75, 5.5, 6.5 and 7.5 are on the [model card](https://huggingface.co/Hero422/qwen3.8-27b-exl3-v2-rad).
+- **Data:** `data/v2/`. The mixes are in `releases/v2/mixes/`.
+- **How the containers were built:** [`releases/v2/BUILD.md`](releases/v2/BUILD.md).
+
+## KTQ-V2 (in research)
+
+**Plan:** [`docs/design/v4.md`](docs/design/v4.md). It has three tiers:
+1. **IQ8R.** No calibration data; for new or unpopular models.
+2. **An easy-settings PTQ ladder.** A full 27B ladder in ≤ 50 card-hours, excluding statistics collection, that anyone can run
+   with their own corpus.
+3. **Hard, compute-heavy or arch-specific methods,** such as QAD, more search, longer trellis windows and arch-specific
+   treatment. These are for the most popular models.
+
+**Experiments:** every experiment has a numbered row in [`docs/experiments/INDEX.md`](docs/experiments/INDEX.md) (the status
+lives there), with a dated log in `docs/experiments/log/` and untested ideas in `docs/experiments/BACKLOG.md`.
+
+## Repository layout
 
 | dir | contents |
 |---|---|
-| `tools/` | maintained, reusable code (each dir has a README): `quantize/` (our EXL3 quantizer `ourq.py`, embedding quant, level fits, `exl3-patches/`), `pipeline/` (the V3 production quantizer, package `rxq`; `config/v3.toml` pins the freeze settings with their evidence), `e3/` (CPU trellis proxy toolkit + the quantizer kernels `rxq` builds at run time), `mix/` (`hproxy`, `radmix` reflink container mixer, paired bootstrap), `store/` (tensor store), `knapsack/` (knap3 / knap4 / knap5 solvers), `levels/` (ladder drivers), `search/` (`kfit2.py` sensitivity model, streaming search `auto/`, the V3 search driver `v3/`, leaderboard tools `lb/`), `eval/` (KLD scoring helpers, golden builders, RULER long-context harness `ruler/`, radiance KLD-path patches), `proxy2b/` (0.8B / 2B proxy harness), `qad/` (the QAD code lineage: trainers, queue `qadq/`), `decision-upload/` |
-| `experiments/` | one folder per [INDEX](docs/experiments/INDEX.md) number that has code: `experiments/<NNN-slug>/` (old worker dirs are sub-folders); the INDEX `folder` column links them |
-| `releases/` | what was published: `v1/`, `v2/`, `v3/` (build / verify / publish scripts, model cards), `v3.1/`, `datasets/` |
-| `corpora/` | corpus builders and provenance: `xcorp/`, `xgap/`, `audit/`, calib pools + the provenance ledger (`pools/`), DS4.1-F pools (`ds41/`), slice pickers (`slices/`, `pickers/`) |
-| `data/` | result tables, one folder per topic (`data/<topic>`; `data/README.md` maps topics to INDEX numbers) |
-| `docs/` | experiment tracker and logs (`experiments/`: INDEX, BACKLOG, monthly `log/`), design notes (`design/`, `design/archive/`), research surveys, side work (`side/`), archive |
-| `paper/` | the (out-of-date, LLM-written) EXL3-V2 / V3 paper draft |
+| `tools/` | maintained code, each dir with a README: `quantize/` (our EXL3 quantizer `ourq.py`, embedding quant, `exl3-patches/`), `pipeline/` (the KTQ-V1 production quantizer `rxq`), `e3/` (CPU trellis proxy toolkit + quantizer kernels), `mix/` (`hproxy`, `radmix` container mixer, paired bootstrap), `store/`, `knapsack/`, `levels/`, `search/` (sensitivity model, streaming search, leaderboard tools `lb/`), `eval/` (KLD scoring, golden builders, RULER harness), `proxy2b/` (0.8B / 2B proxy harness), `qad/` (QAD trainers and queue) |
+| `experiments/` | one folder per INDEX number that has code (`experiments/<NNN-slug>/`) |
+| `releases/` | what was published: `v1/`, `v2/`, `v3/`, `v3.1/` (build / verify / publish scripts, model cards), `datasets/` |
+| `corpora/` | corpus builders and provenance: `xcorp/`, `xgap/`, calib pools + ledger (`pools/`), DS4.1-F pools (`ds41/`), slice pickers |
+| `data/` | result tables, one folder per topic (`data/README.md` maps topics to INDEX numbers) |
+| `docs/` | experiment tracker (`experiments/`), design docs (`design/`), surveys, archive; map in [`docs/README.md`](docs/README.md) |
+| `paper/` | an early, out-of-date LLM-written draft about EXL3-V2 / V3 |
 
-## How a released container is assembled
-
-The released containers are on Hugging Face; this documents how they were built. Every V2 container is a weight-by-weight mix (`tools/mix/radmix.cpp`, reflinks: no copy) of a base container and donors:
-- **base:** EXL3-V1's 4.00 container, `q38-27b-sc4.00-e4.rad` (= `qwen3.8-27b-exl3-4.00bpw.rad` in the
-  [EXL3-V1 repo](https://huggingface.co/Hero422/qwen3.8-27b-exl3-turboderp-ladder)); tensors a mix does not name
-  (3 of the 16 mixes keep its embedding) come from it;
-- **`${RXM_MODELS}/q38-27b-*.rad`:** other EXL3-V1 containers (sc/plain = the repo's SC / `-plain` files; e3–e6 =
-  3–6-bit embedding) and `q38-27b-bf16.rad` (`rad-convert` of the bf16 checkpoint, no recipe);
-- **`${RXM_OURS}/ours-K<k>.rad`, `hd-K<k>.rad`:** our quants, made by step 1 below (not published: ~200 GB).
-
-```
-tools/mix/build.sh                       # builds tools/mix/radmix (and hproxy, headdec); needs RXM_RADIANCE and RXM_PLUGIN
-export RXM_OURS=... RXM_MODELS=...
-envsubst < releases/v2/mixes/qwen3.8-27b-exl3-v2-4.00bpw.mix > /tmp/4.00.mix
-tools/mix/radmix out-4.00.rad $RXM_MODELS/q38-27b-sc4.00-e4.rad /tmp/4.00.mix
-```
-
-Byte-identical output needs the exact base container we used (our local `q38-27b-sc4.00-e4.rad`, 13,693,493,248
-bytes; the EXL3-V1 4.00 file on the leaderboard is 13,679,634,145 bytes; we have not checked which tensors differ)
-and our original `ours-K*` containers; re-quantizing them is not guaranteed to be bit-reproducible.
-
-## Run the pipeline
-
-Needs: AMD RDNA4 card(s) with ROCm; radiance 1.13.0 + the `qc-exl3-ladder` plugins
-([PR #292](https://codeberg.org/StillDeadcode/radiance/pulls/292)) and a server build with the KLD recorder
-(`tools/eval/radiance-patches/`); exllamav3 1.6.3 in a torch-ROCm venv with `tools/quantize/exllamav3-quantize-head-memory.patch`
-(`tools/quantize/exllamav3-environment.txt`); the challenge dataset `StillDeadcode/qwen3.8-27b-quant-challenge` (calib
-Hessians, corpus, bf16 golden); the bf16 checkpoint `Qwen/Qwen3.8-27B`.
-
-1. **Quantize** every linear at K1–8: `tools/quantize/ourq.py -K k -o OUT` (resumable per layer), container with
-   `tools/quantize/ourconv.sh` (both driven by `tools/quantize/ourchain2.sh`). Heads: `--only-head`. ~40–80 min per K per card.
-2. **Proxy table:** `tools/mix/build.sh`, then `tools/mix/hproxy CKPT HESS out.jsonl tag=container.rad ...`.
-3. **Slices:** pools in `corpora/pools/pools.json`; `corpora/pickers/calib_slice.py` picks documents of a pool,
-   `corpora/pickers/golden_pick.py` cuts the matching golden and corpus.
-4. **Evaluate a mix:** `tools/mix/radmix` + `tools/eval/gold2.sh` (KLD + top-1 + per-row scores), or the queue workers
-   `tools/search/auto/evalq2.sh`.
-5. **Fit + solve:** `tools/search/kfit2.py KNAPDIR TARGETS` (env `KFIT_*`, see its header) writes the mixes and a report.
-6. **Stream:** `tools/search/auto/auto.sh` with `state/stream` (fit → queue → evaluate, unattended); final:
-   `tools/search/auto/finalsel.py` (candidates on the held-out slice) + `tools/search/auto/vpick.py` (paired-bootstrap picks).
-
-The scripts were written for one GPU box and still assume its layout (next section); expect to adapt paths.
-
-## Paths
-
-Machine paths are environment variables. The defaults are the layout of the GPU box everything ran on, so nothing
-needs setting there.
-
-| variable | default | what |
-|---|---|---|
-| `RXM_WORK` | `/root` | work dir on the GPU box: `auto/`, `knap/`, `evq/`, `golden-*/`, `corpus/`, `challenge/`, card locks |
-| `RXM_MODELS` | `$RXM_WORK/models/final` | EXL3-V1 containers (`q38-27b-<tag>.rad`) and their recipes (`<tag>.recipe`, as in `releases/v1/results/*.recipe`) |
-| `RXM_OURS` | `/data/ours` | our K1–8 containers (`ours-K<k>.rad`, `hd-K<k>.rad`) |
-| `RXM_MIX` | `/data/mix` | scratch for mixed containers (`radmix` output) |
-| `RXM_RADIANCE` | `$RXM_WORK/install-card` | radiance install (`bin/rad-convert`, `share/radiance`) |
-| `RXM_PLUGIN` | `$RXM_WORK/radiance-hero/plugin/exl3import` | the exl3import plugin of the qc-exl3-ladder plugins (EXL3 host decoder for `tools/mix/build.sh`) |
-| `RXM_KLDBIN0` | `$RXM_WORK/radiance-kldgold` | the KLD-recorder build used by `tools/eval/gold2.sh` when `BIN` is not set |
-| `RXM_KLDBIN` | `$RXM_WORK/radiance-kldgold-fast` | radiance server built with the KLD recorder (`tools/eval/radiance-patches/`) |
-| `RXM_CKPT` | `/data/workspace/models/qwen38-27b-bf16` | bf16 checkpoint |
-| `RXM_CONVDIR` | `/workspace` | rad-convert's working dir (reads `models/qwen38-27b-bf16` from it) |
-| `RXM_VENV` | `/data/venv-exl3` | Python venv with torch (ROCm) + exllamav3 |
-| `RXM_TEMPLATE` | turboderp's SC 4.00 `config.json` | template config for our exports |
-| `RXM_LOGS` | `/workspace/logs` | logs of the CPU sweeps (`tools/e3`) |
-
-Scripts also expect the GPU box's flat layout under `$RXM_WORK`: `hproxy/` (= `tools/mix/`), `ourq/` (= `quantize/`),
-`knap/` (`tools/search/kfit2.py` + its data), `auto/` (= `tools/search/auto/`), `gold2.sh`, `golden_pick.py`, `aggscore.py`.
-`releases/v1/` keeps its original absolute paths: it is the record of what ran.
-
-Names: EXL3-V1 = the turboderp port; EXL3-V2 = mixed-K EXL3 on the f16-activation kernel; KTQ-V1 (formerly EXL3-V3) = integer compute; KTQ-V2 (formerly EXL3-V4) = the planned next format.
+Most scripts were written for our machines and still assume their layout; expect to adapt paths. Names: the repo was
+`rad-exl3-mix` until 2026-12-06. Older docs and logs use the old names: EXL3-V3 = KTQ-V1, EXL3-V4 = KTQ-V2.
 
 ## Credits
 
 Code we derive from is listed in [NOTICE](NOTICE). Ideas and work this project builds on:
 
+- **keptn** — the radiance-ktq plugins (the KTQ runtime: merged dense + MoE kernels, arch plugins, many kernel improvements),
+  and quants of other models.
 - **turboderp** — EXL3 and exllamav3 (format, trellis codes, quantiser); the EXL3-V1 ladder.
 - **Tseng et al., QTIP** — the computed-codebook trellis EXL3 is based on; **YAQA** — output-side Hessians (our
   diagonal H_out variant).
-- **Deadcode** — radiance, the quantization challenge, and the IQR whitepapers (two-pass prefill, act order and bf16
-  row-scale ideas we tested).
+- **Deadcode** — radiance, the quantization challenge and its leaderboard, and the IQR whitepapers (two-pass prefill, act order
+  and bf16 row-scale ideas we tested).
 - **Dylan Johnston (Dyluhn)** — radiance-exl3, which our first EXL3 kernels were based on (see NOTICE).
 - **Code 000** — early EXL3 kernels, a lot of the research we read, and window residency (radiance #412), which our
   D-LSA runtime option builds on.
