@@ -19,3 +19,9 @@ flock /data/q27/locks/card0.lock $PY code/experiments/298-alt-27b/chain298.py al
 flock /data/q27/locks/card1.lock $PY code/experiments/298-alt-27b/chain298.py ctl --mode ctl --layers 40-47 --rows 1e6 --lr 1e-4 --card 1 --runs /data/q27/w298/runs
 ```
 Restart-safe: finished segments / requants are skipped by their `.done` / `DONE` markers, a trainer resumes from its `state.pt`.
+
+## Result (12-06; details `/workspace/rad-local/workers/out/w298.md`)
+j217 KL / scored row: BASE (release) 0.04753, CTL (scales-only, layers 40–63) 0.04269, ALT (free-then-requant of the MLP-down tensors of L40–47 + the same scales) 0.04677, ZERO = BASE bit for bit.
+ALT vs CTL: HL 0.9947 (0.9888–1.0005), ratio of means 1.0955, tail guard fired (a few blow-up documents) → pass rule not met (inconclusive; negative on the mean).
+Final-lane command lines: `chain298.py {alt,ctl} --mode {alt,ctl} --layers 40-47 --rows 7e5 --lr 1e-4 [--free-eff-lr 1e-4] --extra "--clip-gnorm 3"` (early stop over the default snapshots), `--mode zero`, `--mode base`; partial reads `--layers 40-(39+k) --eval-suffix=-k<k>`.
+Analysis: `python3 paired298.py ../../data/w298/evals ../../data/w298/paired`, `python3 kcurve298.py ../../data/w298/evals ../../data/w298/kcurve.md`, `python3 summ298.py ../../data/w298/lanes alt ctl`.

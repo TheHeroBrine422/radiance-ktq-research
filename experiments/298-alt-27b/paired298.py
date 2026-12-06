@@ -17,7 +17,7 @@ import robust_paired as RP
 S, N = {}, None
 for l in sorted(os.listdir(a.runs)):
     p = f"{a.runs}/{l}/eval/eval.json"
-    if not os.path.exists(p): p = f"{a.runs}/{l}.eval.json"
+    if l.endswith(".eval.json"): p, l = f"{a.runs}/{l}", l[:-len(".eval.json")]
     if not os.path.exists(p): continue
     d = json.load(open(p))["docs"]
     s = np.array([x["kl_sum"] for x in d]); n = np.array([x["rows"] for x in d])
