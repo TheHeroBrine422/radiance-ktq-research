@@ -11,7 +11,8 @@ rebased by the lead onto PR #150 `afe284d`). Results and reasoning: the w296 rep
 |---|---|---|
 | `b6` | `afe284d` | the new -2 (PR #150), base of the rebased -3 |
 | `h6` | `423e238` | -3 as rebased (w295's commits on `afe284d`) |
-| `fv` | `h6` + FV-A3 (working tree, then the commit) | qwen35_ktq: the last layer on a step's output rows only (prefill) |
+| `fv` / `fin` | `bf16035` (FV-A3 on `h6`) | qwen35_ktq: the last layer on a step's output rows only (prefill); `fin` = its verify_oot tree (`verifyc.sh`) |
+| `h6q` | `h6`'s qwen35_ktq.so built by `bq.sh` | byte-identical to `home-h6`'s (md5): the bq path builds the same plugin |
 | `fvd` | `fv` + debug prints | found the test-pin problem (below); not a result |
 
 `home-NAME` = full install (`inst.sh`) for b6 / h6; `home-fv` = `home-h6` with `architectures/qwen35_ktq.so` from `bq.sh fv`
@@ -32,7 +33,8 @@ The harness is w295's (`experiments/295-perf6/`, tag `archive/exp/w295`), paths 
 | `pairsum.py` | interleaved A / B pairs of bench61 rows -> per-unit ratio, mean, min / max |
 | `list-re.txt` | the head split's re-read on 2.6.0 (TP2 b6 vs h6, lp, TP1 one pair) |
 | `list-fvA.txt`, `list-fvB.txt`, `list-fvT.txt` | FV-A3 first queue: **ran with FV-A3 off** (the test pin bug): kept as an A/A read of the e2e noise (`v-*` tags) |
-| `list-fv2A.txt`, `list-fv2B.txt`, `list-fvT.txt` (`w-*` tags) | FV-A3: lp at MBT 2048 / 128, interleaved prefill pairs (8k / 32k, 2.00 / 4.00), DFlash2 on, TP2 |
+| `list-fv2A.txt`, `list-fv2B.txt`, `list-fv2C.txt`, `list-fvT.txt` (`w-*` tags) | FV-A3: lp at MBT 2048 / 128, interleaved prefill pairs (8k / 32k, 2.00 / 4.00), DFlash2 on, TP2 |
+| `verifyc.sh` | the CPU half of verify.sh (verify_oot + chain audit) for a head whose HIP is unchanged |
 | `chain*.sh` | the box2 drivers as run (restartable; chain1 builds + verify, later ones the e2e queues) |
 
 ## Rerun
@@ -49,4 +51,5 @@ ssh box2: python3 pairsum.py res r b6 h6; python3 pairsum.py res w h6 fv; python
 ## Data
 
 `data/verify/` verify / chain audit summaries, `data/isa/` libr4d/isa outputs (res.sh table, waterfall, spill read, rescmp),
-`data/radisa/` radisa vs base compare + its run log, `data/res/` bench61 rows (+ yaml, greedy, lp), `data/*.txt` the A/B summaries.
+`data/radisa/` radisa vs base compare + its run log, `data/res/` bench61 rows (+ yaml, greedy, lp; `*.skip` = rows not run), `data/e2e-re.txt`
+(head split b6 -> h6), `data/e2e-fv.txt` (FV-A3 h6 -> fv), `data/aa-noise.txt` (the queue that ran with FV-A3 off: A/A), `data/lp.txt` (lp293 reads).
