@@ -49,12 +49,13 @@ t0 = time.time()
 if not os.path.exists(tfile):
     Q = "/data/q27"; CODE = os.path.normpath(os.path.join(HERE, "..", ".."))
     rocm = f"{Q}/venv/lib/python3.14/site-packages/_rocm_sdk_devel"
-    env = dict(os.environ, ROCR_VISIBLE_DEVICES=a.card, HIP_VISIBLE_DEVICES=a.card, ROCM_HOME=rocm, ROCM_PATH=rocm, PYTORCH_ROCM_ARCH="gfx1201",
+    env = dict(os.environ, ROCR_VISIBLE_DEVICES=a.card, ROCM_HOME=rocm, ROCM_PATH=rocm, PYTORCH_ROCM_ARCH="gfx1201",
                TORCH_EXTENSIONS_DIR=f"{Q}/w298/build", EXL3_QT_OPTIMIZED="1", OMP_NUM_THREADS="4", MAX_JOBS="8", RXQ_RXM=CODE,
                RXQ_EXL3_SRC=f"{Q}/w250/stage/exl3/exllamav3/exllamav3_ext", RXQ_REFIT_CPU_FALLBACK="1",
                PYTHONPATH=f"{CODE}/tools/pipeline:{Q}/w250/stage/exl3:{Q}/w250/pylib", PATH=f"{Q}/venv/bin:" + os.environ["PATH"])
     cmd = [sys.executable, "-m", "rxq", "quant", "--keys", key, "-K", repr(K) if K != int(K) else str(int(K)), "--ckpt", ck, "--hess", a.hess,
            "--hout", a.hout, "-o", f"{a.work}/q", "--device", "0", "--save-wq"]
+    env.pop("HIP_VISIBLE_DEVICES", None); env.pop("CUDA_VISIBLE_DEVICES", None)      # ROCR_VISIBLE_DEVICES alone picks the card (both set = indexed twice: card 1 failed)
     print(">>", " ".join(cmd), flush=True)
     r = subprocess.run(cmd, env=env); assert r.returncode == 0, "rxq quant failed"
 assert os.path.exists(tfile), tfile
