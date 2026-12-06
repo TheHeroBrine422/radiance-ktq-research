@@ -1,0 +1,13 @@
+w-fv-q2-tp1-don3 prefill ctx 8k run 0 (warm): prompt 8245 ttft 3348 ms prefill 2461 tok/s  step 32.12 ms x 5.00 tok
+w-fv-q2-tp1-don3 prefill ctx 8k run 1: prompt 8243 ttft 3352 ms prefill 2461 tok/s  step 33.55 ms x 2.00 tok
+w-fv-q2-tp1-don3 prefill ctx 8k run 2: prompt 8244 ttft 3371 ms prefill 2446 tok/s  step 32.61 ms x 2.00 tok
+w-fv-q2-tp1-don3 prefill ctx 8k run 3: prompt 8243 ttft 3381 ms prefill 2439 tok/s  step 32.43 ms x 2.00 tok
+w-fv-q2-tp1-don3 decode ctx 0 run 0 (warm): prompt 104 ttft 75 ms prefill 1486 tok/s decode 80.8 tok/s step 31.53 ms x 2.55 tok
+w-fv-q2-tp1-don3 decode ctx 0 run 1: prompt 106 ttft 75 ms prefill 1514 tok/s decode 92.0 tok/s step 31.47 ms x 2.90 tok
+w-fv-q2-tp1-don3 decode ctx 0 run 2: prompt 101 ttft 75 ms prefill 1443 tok/s decode 102.5 tok/s step 31.47 ms x 3.24 tok
+w-fv-q2-tp1-don3 decode ctx 0 run 3: prompt 108 ttft 75 ms prefill 1543 tok/s decode 94.1 tok/s step 31.48 ms x 2.97 tok
+w-fv-q2-tp1-don3 batch 2 run 0 (warm): aggregate 160.4 tok/s, per stream 82.0, step 34.31 ms x 5.51 tok
+w-fv-q2-tp1-don3 batch 2 run 1: aggregate 140.0 tok/s, per stream 72.1, step 34.37 ms x 4.91 tok
+w-fv-q2-tp1-don3 batch 2 run 2: aggregate 151.6 tok/s, per stream 81.7, step 34.11 ms x 5.15 tok
+w-fv-q2-tp1-don3 batch 2 run 3: aggregate 134.7 tok/s, per stream 81.5, step 33.62 ms x 4.52 tok
+bench rc=0

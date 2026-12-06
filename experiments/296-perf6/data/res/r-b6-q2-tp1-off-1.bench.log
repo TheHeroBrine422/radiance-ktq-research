@@ -1,0 +1,15 @@
+r-b6-q2-tp1-off-1 prefill ctx 2k run 0 (warm): prompt 2101 ttft 856 ms prefill 2472 tok/s  step 20.88 ms x 1.00 tok
+r-b6-q2-tp1-off-1 prefill ctx 2k run 1: prompt 2101 ttft 826 ms prefill 2562 tok/s  step 20.67 ms x 1.00 tok
+r-b6-q2-tp1-off-1 prefill ctx 2k run 2: prompt 2101 ttft 832 ms prefill 2531 tok/s  step 19.75 ms x 1.00 tok
+r-b6-q2-tp1-off-1 prefill ctx 2k run 3: prompt 2101 ttft 832 ms prefill 2531 tok/s  step 19.93 ms x 1.00 tok
+r-b6-q2-tp1-off-1 decode ctx 0 run 0 (warm): prompt 102 ttft 78 ms prefill 1275 tok/s decode 50.8 tok/s step 19.68 ms x 1.00 tok
+r-b6-q2-tp1-off-1 decode ctx 0 run 1: prompt 103 ttft 81 ms prefill 1288 tok/s decode 50.4 tok/s step 19.82 ms x 1.00 tok
+r-b6-q2-tp1-off-1 decode ctx 0 run 2: prompt 106 ttft 80 ms prefill 1325 tok/s decode 50.1 tok/s step 19.98 ms x 1.00 tok
+r-b6-q2-tp1-off-1 decode ctx 0 run 3: prompt 104 ttft 76 ms prefill 1486 tok/s decode 50.1 tok/s step 19.96 ms x 1.00 tok
+r-b6-q2-tp1-off-1 batch 4 run 0 (warm): aggregate 131.3 tok/s, per stream 34.4, step 28.64 ms x 4.00 tok
+r-b6-q2-tp1-off-1 batch 4 run 1: aggregate 136.5 tok/s, per stream 34.6, step 28.72 ms x 4.00 tok
+r-b6-q2-tp1-off-1 batch 4 run 2: aggregate 132.6 tok/s, per stream 33.7, step 29.54 ms x 4.00 tok
+r-b6-q2-tp1-off-1 batch 4 run 3: aggregate 135.1 tok/s, per stream 34.3, step 29.03 ms x 4.00 tok
+bench rc=0
+greedy /data/q27/w296/res/r-b6-q2-tp1-off-1.greedy.json [256, 256, 256, 256]
+greedy rc=0

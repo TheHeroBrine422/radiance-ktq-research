@@ -1,0 +1,9 @@
+selftest rc=0
+res rc=0
+waterfall rc=0
+spillelf rc=0
+radisa: 18 files
+radisa rc=1
+rescmp rc=0
+radisa-cmp rc=0
+ISA296 DONE

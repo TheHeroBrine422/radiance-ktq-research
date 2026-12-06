@@ -1,0 +1,62 @@
+[1/50] PASS          1.39 s  /hero/q27/w296/src-h6/plugins/ktqi/embed_tq.hip
+[2/50] PASS          1.95 s  /hero/q27/w296/src-h6/plugins/ktqi/ktqi_a8_gemm.hip
+[3/50] PASS          2.15 s  /hero/q27/w296/src-h6/plugins/ktqi/embed_ktqi.hip
+[4/50] NO_KERNELS    1.36 s  /hero/q27/w296/src-h6/plugins/ktqi/tests/bench_twopass.hip
+[5/50] NO_KERNELS    1.28 s  /hero/q27/w296/src-h6/plugins/ktqi/tests/embed_ktqi_gpu_test.hip
+[6/50] PASS          2.21 s  /hero/q27/w296/src-h6/plugins/ktqi/ktqi_rerank.hip
+[7/50] NO_KERNELS    1.23 s  /hero/q27/w296/src-h6/plugins/ktqi/tests/test_ks.hip
+[8/50] PASS          1.50 s  /hero/q27/w296/src-h6/plugins/ktqi/tests/test_aq.hip
+[9/50] NO_KERNELS    1.23 s  /hero/q27/w296/src-h6/plugins/ktqi/tests/test_r16.hip
+[10/50] PASS          3.19 s  /hero/q27/w296/src-h6/plugins/ktqi/tests/ktqi_gpu_test.hip
+[11/50] NO_KERNELS    1.24 s  /hero/q27/w296/src-h6/plugins/ktqi/tests/test_rerank.hip
+[12/50] NO_KERNELS    2.62 s  /hero/q27/w296/src-h6/plugins/ktqi/tests/test_moe.hip
+[13/50] NO_KERNELS    1.31 s  /hero/q27/w296/src-h6/plugins/ktqi/tests/test_twopass.hip
+[14/50] NO_KERNELS    2.26 s  /hero/q27/w296/src-h6/plugins/libr4d_hy4flash/r4d_ar_entry.hip
+[15/50] PASS          2.80 s  /hero/q27/w296/src-h6/plugins/libr4d_hy4flash/r4d_attn_kv_sink_h256.hip
+[16/50] PASS          1.17 s  /hero/q27/w296/src-h6/plugins/libr4d_hy4flash/r4d_dfly.hip
+[17/50] PASS         10.98 s  /hero/q27/w296/src-h6/plugins/ktqi/ktqi_a8_prep.hip
+[18/50] PASS          1.94 s  /hero/q27/w296/src-h6/plugins/libr4d_hy4flash/r4d_dsa.hip
+[19/50] PASS          1.56 s  /hero/q27/w296/src-h6/plugins/libr4d_hy4flash/r4d_idx_score_bf16.hip
+[20/50] PASS          6.57 s  /hero/q27/w296/src-h6/plugins/libr4d_hy4flash/r4d_idx_pool_gated_f32.hip
+[21/50] NO_KERNELS    1.03 s  /hero/q27/w296/src-h6/plugins/libr4d_hy4flash/r4d_keyed.hip
+[22/50] PASS          7.31 s  /hero/q27/w296/src-h6/plugins/libr4d_hy4flash/r4d_mla_kv_bf16.hip
+[23/50] PASS         47.95 s  /hero/q27/w296/src-h6/plugins/libr4d_hy4flash/r4d_ihc_bf16.hip
+[24/50] PASS         60.67 s  /hero/q27/w296/src-h6/plugins/libr4d_hy4flash/r4d_engram_bf16.hip
+[25/50] PASS          5.85 s  /hero/q27/w296/src-h6/plugins/libr4d_hy4flash/r4d_moe_gather_i8g.hip
+[26/50] PASS         19.06 s  /hero/q27/w296/src-h6/plugins/libr4d_hy4flash/r4d_model_bf16.hip
+[27/50] PASS         13.10 s  /hero/q27/w296/src-h6/plugins/libr4d_hy4flash/r4d_qsa_select_bf16.hip
+[28/50] PASS         10.85 s  /hero/q27/w296/src-h6/plugins/libr4d_hy4flash/r4d_qsa_work_pool_tail_bf16.hip
+[29/50] PASS          4.22 s  /hero/q27/w296/src-h6/plugins/libr4d_hy4flash/r4d_quant_act_fp8.hip
+[30/50] PASS        120.11 s  /hero/q27/w296/src-h6/plugins/libr4d_hy4flash/r4d_ar_ihc_junction.hip
+[31/50] NO_KERNELS    2.42 s  /hero/q27/w296/src-h6/plugins/libr4d_hy4flash/tests/libr4d_hy4flash_gpu_test.hip
+[32/50] PASS          8.00 s  /hero/q27/w296/src-h6/plugins/libr4d_qwen4moe/r4d_ar_hc_junction.hip
+[33/50] PASS         51.19 s  /hero/q27/w296/src-h6/plugins/libr4d_hy4flash/r4d_rowtopk_bf16.hip
+[34/50] PASS          7.79 s  /hero/q27/w296/src-h6/plugins/libr4d_qwen4moe/r4d_dflash_conv_fused.hip
+[35/50] PASS          2.77 s  /hero/q27/w296/src-h6/plugins/libr4d_qwen4moe/r4d_hc_junction_bf16.hip
+[36/50] PASS          9.84 s  /hero/q27/w296/src-h6/plugins/libr4d_qwen4moe/r4d_qsa_score_h16_bf16.hip
+[37/50] PASS        160.80 s  /hero/q27/w296/src-h6/plugins/ktqi/ktqi_moe_mad_frac.hip
+[38/50] NO_KERNELS    2.24 s  /hero/q27/w296/src-h6/plugins/libr4d_qwen4moe/tests/libr4d_qwen4moe_gpu_test.hip
+[39/50] PASS         14.52 s  /hero/q27/w296/src-h6/plugins/libr4d_qwen4moe/r4d_qsa_work_pool_tail_bf16.hip
+[40/50] PASS          2.60 s  /hero/q27/w296/src-h6/plugins/libr4d_ricursive/r4d_dflash_conv_t4_g16_bf16.hip
+[41/50] PASS         81.39 s  /hero/q27/w296/src-h6/plugins/libr4d_hy4flash/r4d_vit_bf16.hip
+[42/50] PASS          2.25 s  /hero/q27/w296/src-h6/plugins/libr4d_ricursive/r4d_swiglu_clamped.hip
+[43/50] PASS          2.17 s  /hero/q27/w296/src-h6/plugins/libr4d_ricursive/r4d_valres.hip
+[44/50] PASS         15.74 s  /hero/q27/w296/src-h6/plugins/libr4d_ricursive/r4d_attn_paged_gqa10.hip
+[45/50] NO_KERNELS    1.69 s  /hero/q27/w296/src-h6/plugins/libr4d_ricursive/tests/libr4d_ricursive_gpu_test.hip
+[46/50] PASS         54.02 s  /hero/q27/w296/src-h6/plugins/libr4d_qwen4moe/r4d_hc_bf16.hip
+[47/50] PASS        328.60 s  /hero/q27/w296/src-h6/plugins/ktqi/ktqi_nt_mad_frac.hip
+[48/50] FAIL        525.60 s  /hero/q27/w296/src-h6/plugins/ktqi/ktqi_nt_mad_int.hip
+[49/50] FAIL        533.19 s  /hero/q27/w296/src-h6/plugins/ktqi/ktqi_moe_mad_int.hip
+[50/50] PASS        564.83 s  /hero/q27/w296/src-h6/plugins/libr4d_hy4flash/r4d_mla_sink.hip
+radisa check-all summary
+  files       50
+  kernels     2879
+  PASS 36  FAIL 2  INCOMPLETE 0  NO_KERNELS 12
+  findings    3 error(s), 251 warning(s), 5074 note(s)
+  slowest files
+       564.83 s  PASS       /hero/q27/w296/src-h6/plugins/libr4d_hy4flash/r4d_mla_sink.hip
+       533.19 s  FAIL       /hero/q27/w296/src-h6/plugins/ktqi/ktqi_moe_mad_int.hip
+       525.60 s  FAIL       /hero/q27/w296/src-h6/plugins/ktqi/ktqi_nt_mad_int.hip
+       328.60 s  PASS       /hero/q27/w296/src-h6/plugins/ktqi/ktqi_nt_mad_frac.hip
+       160.80 s  PASS       /hero/q27/w296/src-h6/plugins/ktqi/ktqi_moe_mad_frac.hip
+  -> exit 1 (--fail-on error)

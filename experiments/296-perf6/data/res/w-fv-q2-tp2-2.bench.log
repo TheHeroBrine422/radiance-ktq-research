@@ -1,0 +1,17 @@
+w-fv-q2-tp2-2 prefill ctx 2k run 0 (warm): prompt 2098 ttft 499 ms prefill 4196 tok/s  step 12.95 ms x 1.00 tok
+w-fv-q2-tp2-2 prefill ctx 2k run 1: prompt 2099 ttft 491 ms prefill 4284 tok/s  step 12.98 ms x 1.00 tok
+w-fv-q2-tp2-2 prefill ctx 2k run 2: prompt 2099 ttft 491 ms prefill 4284 tok/s  step 11.90 ms x 1.00 tok
+w-fv-q2-tp2-2 prefill ctx 2k run 3: prompt 2099 ttft 492 ms prefill 4284 tok/s  step 12.20 ms x 1.00 tok
+w-fv-q2-tp2-2 prefill ctx 8k run 0 (warm): prompt 8243 ttft 1943 ms prefill 4249 tok/s  step 13.62 ms x 1.00 tok
+w-fv-q2-tp2-2 prefill ctx 8k run 1: prompt 8242 ttft 1946 ms prefill 4248 tok/s  step 13.82 ms x 1.00 tok
+w-fv-q2-tp2-2 prefill ctx 8k run 2: prompt 8246 ttft 1949 ms prefill 4229 tok/s  step 12.95 ms x 1.00 tok
+w-fv-q2-tp2-2 prefill ctx 8k run 3: prompt 8244 ttft 1947 ms prefill 4228 tok/s  step 12.83 ms x 1.00 tok
+w-fv-q2-tp2-2 prefill ctx 32k run 0 (warm): prompt 32820 ttft 8516 ms prefill 3857 tok/s  step 15.76 ms x 1.00 tok
+w-fv-q2-tp2-2 prefill ctx 32k run 1: prompt 32820 ttft 8528 ms prefill 3852 tok/s  step 16.01 ms x 1.00 tok
+w-fv-q2-tp2-2 prefill ctx 32k run 2: prompt 32820 ttft 8532 ms prefill 3848 tok/s  step 15.15 ms x 1.00 tok
+w-fv-q2-tp2-2 prefill ctx 32k run 3: prompt 32818 ttft 8533 ms prefill 3847 tok/s  step 15.24 ms x 1.00 tok
+w-fv-q2-tp2-2 decode ctx 0 run 0 (warm): prompt 108 ttft 50 ms prefill 2160 tok/s decode 82.1 tok/s step 12.17 ms x 1.00 tok
+w-fv-q2-tp2-2 decode ctx 0 run 1: prompt 103 ttft 50 ms prefill 2060 tok/s decode 82.1 tok/s step 12.18 ms x 1.00 tok
+w-fv-q2-tp2-2 decode ctx 0 run 2: prompt 106 ttft 50 ms prefill 2120 tok/s decode 82.0 tok/s step 12.18 ms x 1.00 tok
+w-fv-q2-tp2-2 decode ctx 0 run 3: prompt 107 ttft 50 ms prefill 2140 tok/s decode 82.0 tok/s step 12.19 ms x 1.00 tok
+bench rc=0

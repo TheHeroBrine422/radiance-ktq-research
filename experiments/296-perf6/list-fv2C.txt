@@ -1,0 +1,4 @@
+CARD=3,NSEQ=4,TP=1 h6 w-h6-q2-tp1-don3 rel/q2.rad ram on 40960 --pf 8k --dec1 0 --batches 2 --runs 3
+CARD=3,NSEQ=4,TP=1 fv w-fv-q2-tp1-don3 rel/q2.rad ram on 40960 --pf 8k --dec1 0 --batches 2 --runs 3
+CARD=3,NSEQ=4,TP=1 fv w-fv-q2-tp1-A5 rel/q2.rad ram off 40960 --pf 8k,32k --dec1 0 --batches '' --runs 5
+CARD=3,NSEQ=4,TP=1 h6 w-h6-q2-tp1-A5 rel/q2.rad ram off 40960 --pf 8k,32k --dec1 0 --batches '' --runs 5

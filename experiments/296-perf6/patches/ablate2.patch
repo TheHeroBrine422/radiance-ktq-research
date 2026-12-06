@@ -1,0 +1,122 @@
+diff --git a/plugins/ktqi/ktqi_a8_prep.hip b/plugins/ktqi/ktqi_a8_prep.hip
+index d82a128..911e831 100644
+--- a/plugins/ktqi/ktqi_a8_prep.hip
++++ b/plugins/ktqi/ktqi_a8_prep.hip
+@@ -415,6 +415,14 @@ extern "C" int ktqi_aq_actq(const KtqiAqArgs* a, void* stream) {
+   return hipLaunchKernel(fn, grid, dim3(256), args, 0, (hipStream_t)stream) == hipSuccess ? RAD_OK : RAD_E_DEVICE;
+ }
+ 
++#ifdef KTQI_ABLATE   // w295 timing ablation: an empty launch in place of an op
++__global__ void ktqi_abl_empty_kernel() {}
++extern "C" int ktqi_abl_empty(void* stream) {
++  return hipLaunchKernel((const void*)ktqi_abl_empty_kernel, dim3(1), dim3(64), nullptr, 0, (hipStream_t)stream) == hipSuccess
++             ? RAD_OK : RAD_E_DEVICE;
++}
++#endif
++
+ // ============================================================================= wdec8
+ // One wave a (16-row tile, 64-k supertile) of the chunk, row tiles fastest (a block's eight waves read eight adjacent
+ // tiles of the k-major record): the four 16 x 16 tiles decoded by the rate policy straight to their int8 indices (mad's q)
+diff --git a/plugins/ktqi/nt.c b/plugins/ktqi/nt.c
+index 3c2b0e8..9095bc0 100644
+--- a/plugins/ktqi/nt.c
++++ b/plugins/ktqi/nt.c
+@@ -25,6 +25,40 @@
+ #include <stdlib.h>
+ #include <string.h>
+ 
++
++#ifdef KTQI_ABLATE   /* w295 timing ablation (experiment builds only): env KTQI_ABL = a '+' list of
++                        aq1 (skip every 1-row ktqi_actq), aqs (skip 1-row silu_mul sites), aqr (skip 1-row rmsnorm sites),
++                        aq1e (1-row ktqi_actq -> one empty launch), n<N> (skip 1-row ktqi_dense of N outputs), e<N> (empty launch) */
++#include <stdio.h>
++int ktqi_abl_empty(void* stream);
++static const char* abl_env(void) { static const char* e = (const char*)1; if (e == (const char*)1) e = getenv("KTQI_ABL"); return e; }
++static int abl_has(const char* tok) {
++    const char* e = abl_env();
++    if (!e) return 0;
++    const size_t n = strlen(tok);
++    for (const char* p = e; (p = strstr(p, tok)); p += n)
++        if ((p == e || p[-1] == '+') && (p[n] == 0 || p[n] == '+')) return 1;
++    return 0;
++}
++/* d<N>: busy-wait N x 100 ns on the host in each ktqi_dense / ktqi_actq launch (is the host on the step's critical path?);
++   t: the host time of each launch (incl. hipLaunchKernel), mean a call every 20000 calls to stderr */
++#include <time.h>
++static double abl_now(void) { struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts); return ts.tv_sec * 1e6 + ts.tv_nsec * 1e-3; }
++static int abl_delay_ns(void) {
++    static int d = -1;
++    if (d < 0) { const char* e = abl_env(); const char* p = e ? strstr(e, "d") : 0; d = 0;
++                 if (p && (p == e || p[-1] == '+')) d = 100 * atoi(p + 1); }
++    return d;
++}
++static void abl_spin(void) { const int d = abl_delay_ns(); if (d > 0) { const double t0 = abl_now(); while (abl_now() - t0 < d * 1e-3) {} } }
++static double abl_tsum[2]; static long abl_tn[2];
++static void abl_tick(int k, double t0) {
++    abl_tsum[k] += abl_now() - t0;
++    if (++abl_tn[k] % 20000 == 0) fprintf(stderr, "KTQI_ABL t: %s %.3f us a launch (host) over %ld\n", k ? "actq" : "dense", abl_tsum[k] / abl_tn[k], abl_tn[k]);
++}
++static int abl_n(char c, int64_t N) { char t[32]; snprintf(t, sizeof t, "%c%lld", c, (long long)N); return abl_has(t); }
++#endif
++
+ #ifndef KTQI_NPW
+ #define KTQI_NPW 2   /* column tiles a wave (the shipped arm) */
+ #endif
+@@ -307,11 +341,15 @@ static int act_kind(const RadArgs* a) {
+     return ac && ktq_act_parse(ac, &m) == 0 ? m.kind : KTQ_ACT_F16;
+ }
+ 
+-int ktqi_nt_launch(const RadArgs* a, RadStream s) {
++static int nt_launch_body(const RadArgs* a, RadStream s) {
+     KtqiGemm q;
+     int cb = 0;
+     const int rc = fill(a, &q, &cb);
+     if (rc != RAD_OK) return rc;
++#ifdef KTQI_ABLATE
++    if (q.g.T == 1 && abl_n('n', q.g.y_cols)) return RAD_OK;
++    if (q.g.T == 1 && abl_n('e', q.g.y_cols)) return ktqi_abl_empty(s);
++#endif
+     const int kind = act_kind(a);
+     /* AQ: a producer that wrote the planes may have left `a` stale (ktqi_abi.h), so aq is never passed over here */
+     const RadTensor* aq = a->n_t > KTQI_OPD_AQ ? rad_arg_in(a, KTQI_OPD_AQ) : 0;
+@@ -556,7 +594,7 @@ int ktqi_nt_unrelayout(const RadParam* p, int n_p, int operand, const RadEncodin
+ /* x [M, K] f16 | bf16 ([M, 2K] bf16 for silu_mul), s0 .. s(planes - 1) f16 [K], out u8 [>= M, >= ktqi_aq_row_bytes(K,
+  * planes)], pitch % 4; pre rmsnorm: g f32 | bf16 [K]; pre mul: x2 bf16 [M, K]; h (optional) bf16 [M, K]; res = 1 (pre
+  * rmsnorm, version 5): res and xo bf16 [M, K]. */
+-int ktqi_aq_launch(const RadArgs* a, RadStream s) {
++static int aq_launch_body(const RadArgs* a, RadStream s) {
+     int64_t M, K;
+     int planes, pre;
+     int rc = ktqi_aq_parse(a->p, a->n_p, &M, &K, &planes, &pre);
+@@ -638,6 +676,12 @@ int ktqi_aq_launch(const RadArgs* a, RadStream s) {
+     q.pre = pre;
+     q.form = form;
+     q.chain = rad_param_geti(a->p, a->n_p, "chain", 0) != 0;
++#ifdef KTQI_ABLATE
++    if (T == 1 && (abl_has("aq1") || (pre == KTQI_AQ_PRE_SILU_MUL && abl_has("aqs")) ||
++                   (pre == KTQI_AQ_PRE_RMSNORM && abl_has("aqr"))))
++        return RAD_OK;
++    if (T == 1 && abl_has("aq1e")) return ktqi_abl_empty(s);
++#endif
+     return ktqi_aq_actq(&q, s);
+ }
+ 
+@@ -735,3 +779,18 @@ int ktqi_aq_shape(const RadParam* p, int n_p, int operand, RadOpdDesc* out) {
+     }
+     return RAD_OK;
+ }
++
++int ktqi_nt_launch(const RadArgs* a, RadStream s) {
++    const double t0 = abl_has("t") ? abl_now() : 0;
++    abl_spin();
++    const int rc = nt_launch_body(a, s);
++    if (t0) abl_tick(0, t0);
++    return rc;
++}
++int ktqi_aq_launch(const RadArgs* a, RadStream s) {
++    const double t0 = abl_has("t") ? abl_now() : 0;
++    abl_spin();
++    const int rc = aq_launch_body(a, s);
++    if (t0) abl_tick(1, t0);
++    return rc;
++}

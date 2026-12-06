@@ -1,0 +1,12 @@
+res.sh rows 2871 (2679 names); metadata-read kernels 2855; without a matching res.sh row: 8
+  MISMATCH ('libr4d_hy4flash.so', '_ZN12_GLOBAL__N_125qsa_work_pool_tail_kernelILi4ELb1E8r4dchainEEvPKtPKiS5_PtS5_S5_PKfS8_S8_PKvS5_PiSB_SB_S6_ii', (173, 0, 0), None)
+  MISMATCH ('libr4d_hy4flash.so', '_ZN12_GLOBAL__N_125qsa_work_pool_tail_kernelILi4ELb1E12R4dUnchainedEEvPKtPKiS5_PtS5_S5_PKfS8_S8_PKvS5_PiSB_SB_', (171, 0, 0), None)
+  MISMATCH ('libr4d_hy4flash.so', '_ZN12_GLOBAL__N_125qsa_work_pool_tail_kernelILi4ELb0E8r4dchainEEvPKtPKiS5_PtS5_S5_PKfS8_S8_PKvS5_PiSB_SB_S6_ii', (173, 0, 0), None)
+  MISMATCH ('libr4d_hy4flash.so', '_ZN12_GLOBAL__N_125qsa_work_pool_tail_kernelILi4ELb0E12R4dUnchainedEEvPKtPKiS5_PtS5_S5_PKfS8_S8_PKvS5_PiSB_SB_', (171, 0, 0), None)
+  MISMATCH ('libr4d_hy4flash.so', '_ZN12_GLOBAL__N_125qsa_work_pool_tail_kernelILi1ELb1E8r4dchainEEvPKtPKiS5_PtS5_S5_PKfS8_S8_PKvS5_PiSB_SB_S6_ii', (53, 0, 0), None)
+  MISMATCH ('libr4d_hy4flash.so', '_ZN12_GLOBAL__N_125qsa_work_pool_tail_kernelILi1ELb1E12R4dUnchainedEEvPKtPKiS5_PtS5_S5_PKfS8_S8_PKvS5_PiSB_SB_', (51, 0, 0), None)
+  MISMATCH ('libr4d_hy4flash.so', '_ZN12_GLOBAL__N_125qsa_work_pool_tail_kernelILi1ELb0E8r4dchainEEvPKtPKiS5_PtS5_S5_PKfS8_S8_PKvS5_PiSB_SB_S6_ii', (57, 0, 0), None)
+  MISMATCH ('libr4d_hy4flash.so', '_ZN12_GLOBAL__N_125qsa_work_pool_tail_kernelILi1ELb0E12R4dUnchainedEEvPKtPKiS5_PtS5_S5_PKfS8_S8_PKvS5_PiSB_SB_', (55, 0, 0), None)
+res.sh rows with spill > 0: 36; with scratch > 0: 97
+  RADISA-vs-res.sh r4d_ar_ihc_junction.hip _ZN12_GLOBAL__N_128ar_ihc_junction_2rank_kernelILi8ELb0ELb1ELb0ELb0E8r4dchainEEvPtPKtN7r4d_ihc7JuncR radisa spills 11 res.sh [(143, 68, 10)]
+radisa REGISTER_SPILL rows 36: spill count agrees with a res.sh row 35, disagrees 1; res.sh spilling kernels radisa has no spill row for: 0

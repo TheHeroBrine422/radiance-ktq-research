@@ -1,0 +1,19 @@
+w-h6-q2-tp1-A3 prefill ctx 8k run 0 (warm): prompt 8239 ttft 3386 ms prefill 2438 tok/s  step 22.20 ms x 1.00 tok
+w-h6-q2-tp1-A3 prefill ctx 8k run 1: prompt 8239 ttft 3396 ms prefill 2430 tok/s  step 21.88 ms x 1.00 tok
+w-h6-q2-tp1-A3 prefill ctx 8k run 2: prompt 8244 ttft 3420 ms prefill 2411 tok/s  step 21.20 ms x 1.00 tok
+w-h6-q2-tp1-A3 prefill ctx 8k run 3: prompt 8242 ttft 3418 ms prefill 2410 tok/s  step 20.90 ms x 1.00 tok
+w-h6-q2-tp1-A3 prefill ctx 8k run 4: prompt 8246 ttft 3413 ms prefill 2418 tok/s  step 20.70 ms x 1.00 tok
+w-h6-q2-tp1-A3 prefill ctx 8k run 5: prompt 8244 ttft 3415 ms prefill 2418 tok/s  step 21.73 ms x 1.00 tok
+w-h6-q2-tp1-A3 prefill ctx 32k run 0 (warm): prompt 32820 ttft 15338 ms prefill 2141 tok/s  step 25.53 ms x 1.00 tok
+w-h6-q2-tp1-A3 prefill ctx 32k run 1: prompt 32819 ttft 15330 ms prefill 2142 tok/s  step 25.75 ms x 1.00 tok
+w-h6-q2-tp1-A3 prefill ctx 32k run 2: prompt 32818 ttft 15315 ms prefill 2144 tok/s  step 25.46 ms x 1.00 tok
+w-h6-q2-tp1-A3 prefill ctx 32k run 3: prompt 32817 ttft 15318 ms prefill 2144 tok/s  step 25.09 ms x 1.00 tok
+w-h6-q2-tp1-A3 prefill ctx 32k run 4: prompt 32822 ttft 15295 ms prefill 2147 tok/s  step 24.72 ms x 1.00 tok
+w-h6-q2-tp1-A3 prefill ctx 32k run 5: prompt 32820 ttft 15315 ms prefill 2144 tok/s  step 25.30 ms x 1.00 tok
+w-h6-q2-tp1-A3 decode ctx 0 run 0 (warm): prompt 104 ttft 76 ms prefill 1486 tok/s decode 50.4 tok/s step 19.83 ms x 1.00 tok
+w-h6-q2-tp1-A3 decode ctx 0 run 1: prompt 108 ttft 76 ms prefill 1543 tok/s decode 50.6 tok/s step 19.75 ms x 1.00 tok
+w-h6-q2-tp1-A3 decode ctx 0 run 2: prompt 106 ttft 76 ms prefill 1514 tok/s decode 50.6 tok/s step 19.77 ms x 1.00 tok
+w-h6-q2-tp1-A3 decode ctx 0 run 3: prompt 105 ttft 75 ms prefill 1500 tok/s decode 50.5 tok/s step 19.80 ms x 1.00 tok
+w-h6-q2-tp1-A3 decode ctx 0 run 4: prompt 106 ttft 75 ms prefill 1514 tok/s decode 50.5 tok/s step 19.80 ms x 1.00 tok
+w-h6-q2-tp1-A3 decode ctx 0 run 5: prompt 105 ttft 75 ms prefill 1500 tok/s decode 50.5 tok/s step 19.81 ms x 1.00 tok
+bench rc=0

@@ -1,0 +1,105 @@
+files: base 49, head 49; only in base [], only in head []
+
+## file status (base -> head)
+ktqi_a8_prep.hip: PASS {'info': 104, 'review': 4} -> PASS {'info': 108, 'review': 4}
+ktqi_nt_mad_int.hip: FAIL {'error': 1, 'info': 933, 'review': 4} -> FAIL {'error': 1, 'info': 935, 'review': 4}
+test_aq.hip: PASS {'info': 1} -> PASS {'info': 2}
+
+## errors
+[base] ktqi_moe_mad_int.hip void ktqi_moe_auto_kernel<RateInt<6, 0>, 2, 1, false, false, r4dchain>(KtqiMoe) MISSING_ALU_WAIT
+[base] ktqi_moe_mad_int.hip void ktqi_moe_auto_kernel<RateInt<7, 0>, 2, 1, false, false, r4dchain>(KtqiMoe) MISSING_ALU_WAIT
+[base] ktqi_nt_mad_int.hip void ktqi_gemm_t2_kernel<0>(KtqiGemm) LDS_STORE_BEFORE_BARRIER
+[head] ktqi_moe_mad_int.hip void ktqi_moe_auto_kernel<RateInt<6, 0>, 2, 1, false, false, r4dchain>(KtqiMoe) MISSING_ALU_WAIT
+[head] ktqi_moe_mad_int.hip void ktqi_moe_auto_kernel<RateInt<7, 0>, 2, 1, false, false, r4dchain>(KtqiMoe) MISSING_ALU_WAIT
+[head] ktqi_nt_mad_int.hip void ktqi_gemm_t2_kernel<0>(KtqiGemm) LDS_STORE_BEFORE_BARRIER
+
+## warnings (review) per rule, base -> head; kernels whose count of a rule changed
+ALU_WAIT_TTMP: 108 -> 108
+REGISTER_SPILL: 36 -> 36
+SCRATCH_USE: 84 -> 84
+UNINITIALIZED_READ: 23 -> 23
+  ktqi_nt_mad_int.hip void ktqi_gemm_nt_kernel<RateInt<1, 0>, 2, 1, false, 1, true, false, R4dUnchained, false>(KtqiGemm): {} -> {'ALU_WAIT_TTMP': 1}
+  ktqi_nt_mad_int.hip void ktqi_gemm_nt_kernel<RateInt<1, 0>, 2, 1, false, 1, true, true, R4dUnchained, false>(KtqiGemm): {} -> {'ALU_WAIT_TTMP': 1}
+  ktqi_nt_mad_int.hip void ktqi_gemm_nt_kernel<RateInt<5, 0>, 2, 1, true, 1, true, false, R4dUnchained, false>(KtqiGemm): {'ALU_WAIT_TTMP': 1} -> {}
+  ktqi_nt_mad_int.hip void ktqi_gemm_nt_kernel<RateInt<5, 0>, 2, 1, true, 1, true, true, R4dUnchained, false>(KtqiGemm): {'ALU_WAIT_TTMP': 1} -> {}
+  ktqi_nt_mad_int.hip void ktqi_gemm_nt_kernel<RateInt<6, 0>, 2, 1, true, 1, true, false, R4dUnchained, false>(KtqiGemm): {'ALU_WAIT_TTMP': 1} -> {}
+  ktqi_nt_mad_int.hip void ktqi_gemm_nt_kernel<RateInt<6, 0>, 2, 1, true, 1, true, true, R4dUnchained, false>(KtqiGemm): {'ALU_WAIT_TTMP': 1} -> {}
+  ktqi_nt_mad_int.hip void ktqi_gemm_nt_kernel<RateInt<7, 0>, 2, 1, true, 1, true, false, R4dUnchained, false>(KtqiGemm): {} -> {'ALU_WAIT_TTMP': 1}
+  ktqi_nt_mad_int.hip void ktqi_gemm_nt_kernel<RateInt<7, 0>, 2, 1, true, 1, true, true, R4dUnchained, false>(KtqiGemm): {} -> {'ALU_WAIT_TTMP': 1}
+  test_aq.hip bench_empty_kernel(): absent -> {}
+
+## review / error findings by kernel family (file, kernel template name, rule): base -> head; only changed rows
+
+## REGISTER_SPILL rows
+[base] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<4, true, true, true, true, r4dchain>(unsigned short*, unsigned short cons: 0 VGPR / 7 SGPR spills to scratch (0 bytes per lane)
+[base] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<4, true, true, true, true, R4dUnchained>(unsigned short*, unsigned short : 0 VGPR / 4 SGPR spills to scratch (0 bytes per lane)
+[base] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<4, true, true, true, false, r4dchain>(unsigned short*, unsigned short con: 0 VGPR / 7 SGPR spills to scratch (0 bytes per lane)
+[base] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<4, true, true, true, false, R4dUnchained>(unsigned short*, unsigned short: 0 VGPR / 4 SGPR spills to scratch (0 bytes per lane)
+[base] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<4, true, true, false, true, r4dchain>(unsigned short*, unsigned short con: 0 VGPR / 7 SGPR spills to scratch (0 bytes per lane)
+[base] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<4, true, true, false, true, R4dUnchained>(unsigned short*, unsigned short: 0 VGPR / 4 SGPR spills to scratch (0 bytes per lane)
+[base] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<4, true, true, false, false, r4dchain>(unsigned short*, unsigned short co: 0 VGPR / 7 SGPR spills to scratch (0 bytes per lane)
+[base] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<4, true, true, false, false, R4dUnchained>(unsigned short*, unsigned shor: 0 VGPR / 4 SGPR spills to scratch (0 bytes per lane)
+[base] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<8, true, true, true, true, r4dchain>(unsigned short*, unsigned short cons: 0 VGPR / 8 SGPR spills to scratch (0 bytes per lane)
+[base] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<8, true, true, true, true, R4dUnchained>(unsigned short*, unsigned short : 0 VGPR / 5 SGPR spills to scratch (0 bytes per lane)
+[base] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<8, true, true, true, false, r4dchain>(unsigned short*, unsigned short con: 0 VGPR / 8 SGPR spills to scratch (0 bytes per lane)
+[base] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<8, true, true, true, false, R4dUnchained>(unsigned short*, unsigned short: 0 VGPR / 5 SGPR spills to scratch (0 bytes per lane)
+[base] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<8, true, true, false, true, r4dchain>(unsigned short*, unsigned short con: 0 VGPR / 8 SGPR spills to scratch (0 bytes per lane)
+[base] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<8, true, true, false, true, R4dUnchained>(unsigned short*, unsigned short: 0 VGPR / 5 SGPR spills to scratch (0 bytes per lane)
+[base] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<8, true, true, false, false, r4dchain>(unsigned short*, unsigned short co: 0 VGPR / 8 SGPR spills to scratch (0 bytes per lane)
+[base] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<8, true, true, false, false, R4dUnchained>(unsigned short*, unsigned shor: 0 VGPR / 5 SGPR spills to scratch (0 bytes per lane)
+[base] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<8, false, true, true, true, r4dchain>(unsigned short*, unsigned short con: 0 VGPR / 13 SGPR spills to scratch (0 bytes per lane)
+[base] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<8, false, true, true, true, R4dUnchained>(unsigned short*, unsigned short: 0 VGPR / 9 SGPR spills to scratch (0 bytes per lane)
+[base] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<8, false, true, true, false, r4dchain>(unsigned short*, unsigned short co: 0 VGPR / 13 SGPR spills to scratch (0 bytes per lane)
+[base] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<8, false, true, true, false, R4dUnchained>(unsigned short*, unsigned shor: 0 VGPR / 9 SGPR spills to scratch (0 bytes per lane)
+[base] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<8, false, true, false, true, r4dchain>(unsigned short*, unsigned short co: 0 VGPR / 13 SGPR spills to scratch (0 bytes per lane)
+[base] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<8, false, true, false, true, R4dUnchained>(unsigned short*, unsigned shor: 0 VGPR / 9 SGPR spills to scratch (0 bytes per lane)
+[base] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<8, false, true, false, false, r4dchain>(unsigned short*, unsigned short c: 0 VGPR / 11 SGPR spills to scratch (68 bytes per lane)
+[base] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<8, false, true, false, false, R4dUnchained>(unsigned short*, unsigned sho: 0 VGPR / 9 SGPR spills to scratch (0 bytes per lane)
+[base] r4d_vit_bf16.hip void (anonymous namespace)::vit_gemm_wa_kernel<1, true, true, R4dUnchained>(unsigned short const*, unsigned int, unsigned short co: 1 VGPR / 0 SGPR spills to scratch (8 bytes per lane)
+[base] r4d_vit_bf16.hip void (anonymous namespace)::vit_gemm_wa_kernel<2, true, true, R4dUnchained>(unsigned short const*, unsigned int, unsigned short co: 1 VGPR / 0 SGPR spills to scratch (8 bytes per lane)
+[base] r4d_vit_bf16.hip void (anonymous namespace)::vit_gemm_wa_kernel<0, true, true, R4dUnchained>(unsigned short const*, unsigned int, unsigned short co: 1 VGPR / 0 SGPR spills to scratch (8 bytes per lane)
+[base] r4d_vit_bf16.hip void (anonymous namespace)::vit_gemm_wa_kernel<1, false, true, R4dUnchained>(unsigned short const*, unsigned int, unsigned short c: 1 VGPR / 0 SGPR spills to scratch (8 bytes per lane)
+[base] r4d_vit_bf16.hip void (anonymous namespace)::vit_gemm_wa_kernel<2, false, true, R4dUnchained>(unsigned short const*, unsigned int, unsigned short c: 1 VGPR / 0 SGPR spills to scratch (8 bytes per lane)
+[base] r4d_vit_bf16.hip void (anonymous namespace)::vit_gemm_wa_kernel<0, false, true, R4dUnchained>(unsigned short const*, unsigned int, unsigned short c: 1 VGPR / 0 SGPR spills to scratch (8 bytes per lane)
+[base] r4d_vit_bf16.hip void (anonymous namespace)::vit_gemm_wa_kernel<1, true, false, R4dUnchained>(unsigned short const*, unsigned int, unsigned short c: 1 VGPR / 0 SGPR spills to scratch (8 bytes per lane)
+[base] r4d_vit_bf16.hip void (anonymous namespace)::vit_gemm_wa_kernel<2, true, false, R4dUnchained>(unsigned short const*, unsigned int, unsigned short c: 1 VGPR / 0 SGPR spills to scratch (8 bytes per lane)
+[base] r4d_vit_bf16.hip void (anonymous namespace)::vit_gemm_wa_kernel<0, true, false, R4dUnchained>(unsigned short const*, unsigned int, unsigned short c: 1 VGPR / 0 SGPR spills to scratch (8 bytes per lane)
+[base] r4d_vit_bf16.hip void (anonymous namespace)::vit_gemm_wa_kernel<1, false, false, R4dUnchained>(unsigned short const*, unsigned int, unsigned short : 1 VGPR / 0 SGPR spills to scratch (8 bytes per lane)
+[base] r4d_vit_bf16.hip void (anonymous namespace)::vit_gemm_wa_kernel<2, false, false, R4dUnchained>(unsigned short const*, unsigned int, unsigned short : 1 VGPR / 0 SGPR spills to scratch (8 bytes per lane)
+[base] r4d_vit_bf16.hip void (anonymous namespace)::vit_gemm_wa_kernel<0, false, false, R4dUnchained>(unsigned short const*, unsigned int, unsigned short : 1 VGPR / 0 SGPR spills to scratch (8 bytes per lane)
+[head] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<4, true, true, true, true, r4dchain>(unsigned short*, unsigned short cons: 0 VGPR / 7 SGPR spills to scratch (0 bytes per lane)
+[head] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<4, true, true, true, true, R4dUnchained>(unsigned short*, unsigned short : 0 VGPR / 4 SGPR spills to scratch (0 bytes per lane)
+[head] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<4, true, true, true, false, r4dchain>(unsigned short*, unsigned short con: 0 VGPR / 7 SGPR spills to scratch (0 bytes per lane)
+[head] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<4, true, true, true, false, R4dUnchained>(unsigned short*, unsigned short: 0 VGPR / 4 SGPR spills to scratch (0 bytes per lane)
+[head] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<4, true, true, false, true, r4dchain>(unsigned short*, unsigned short con: 0 VGPR / 7 SGPR spills to scratch (0 bytes per lane)
+[head] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<4, true, true, false, true, R4dUnchained>(unsigned short*, unsigned short: 0 VGPR / 4 SGPR spills to scratch (0 bytes per lane)
+[head] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<4, true, true, false, false, r4dchain>(unsigned short*, unsigned short co: 0 VGPR / 7 SGPR spills to scratch (0 bytes per lane)
+[head] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<4, true, true, false, false, R4dUnchained>(unsigned short*, unsigned shor: 0 VGPR / 4 SGPR spills to scratch (0 bytes per lane)
+[head] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<8, true, true, true, true, r4dchain>(unsigned short*, unsigned short cons: 0 VGPR / 8 SGPR spills to scratch (0 bytes per lane)
+[head] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<8, true, true, true, true, R4dUnchained>(unsigned short*, unsigned short : 0 VGPR / 5 SGPR spills to scratch (0 bytes per lane)
+[head] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<8, true, true, true, false, r4dchain>(unsigned short*, unsigned short con: 0 VGPR / 8 SGPR spills to scratch (0 bytes per lane)
+[head] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<8, true, true, true, false, R4dUnchained>(unsigned short*, unsigned short: 0 VGPR / 5 SGPR spills to scratch (0 bytes per lane)
+[head] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<8, true, true, false, true, r4dchain>(unsigned short*, unsigned short con: 0 VGPR / 8 SGPR spills to scratch (0 bytes per lane)
+[head] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<8, true, true, false, true, R4dUnchained>(unsigned short*, unsigned short: 0 VGPR / 5 SGPR spills to scratch (0 bytes per lane)
+[head] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<8, true, true, false, false, r4dchain>(unsigned short*, unsigned short co: 0 VGPR / 8 SGPR spills to scratch (0 bytes per lane)
+[head] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<8, true, true, false, false, R4dUnchained>(unsigned short*, unsigned shor: 0 VGPR / 5 SGPR spills to scratch (0 bytes per lane)
+[head] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<8, false, true, true, true, r4dchain>(unsigned short*, unsigned short con: 0 VGPR / 13 SGPR spills to scratch (0 bytes per lane)
+[head] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<8, false, true, true, true, R4dUnchained>(unsigned short*, unsigned short: 0 VGPR / 9 SGPR spills to scratch (0 bytes per lane)
+[head] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<8, false, true, true, false, r4dchain>(unsigned short*, unsigned short co: 0 VGPR / 13 SGPR spills to scratch (0 bytes per lane)
+[head] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<8, false, true, true, false, R4dUnchained>(unsigned short*, unsigned shor: 0 VGPR / 9 SGPR spills to scratch (0 bytes per lane)
+[head] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<8, false, true, false, true, r4dchain>(unsigned short*, unsigned short co: 0 VGPR / 13 SGPR spills to scratch (0 bytes per lane)
+[head] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<8, false, true, false, true, R4dUnchained>(unsigned short*, unsigned shor: 0 VGPR / 9 SGPR spills to scratch (0 bytes per lane)
+[head] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<8, false, true, false, false, r4dchain>(unsigned short*, unsigned short c: 0 VGPR / 11 SGPR spills to scratch (68 bytes per lane)
+[head] r4d_ar_ihc_junction.hip void (anonymous namespace)::ar_ihc_junction_2rank_kernel<8, false, true, false, false, R4dUnchained>(unsigned short*, unsigned sho: 0 VGPR / 9 SGPR spills to scratch (0 bytes per lane)
+[head] r4d_vit_bf16.hip void (anonymous namespace)::vit_gemm_wa_kernel<1, true, true, R4dUnchained>(unsigned short const*, unsigned int, unsigned short co: 1 VGPR / 0 SGPR spills to scratch (8 bytes per lane)
+[head] r4d_vit_bf16.hip void (anonymous namespace)::vit_gemm_wa_kernel<2, true, true, R4dUnchained>(unsigned short const*, unsigned int, unsigned short co: 1 VGPR / 0 SGPR spills to scratch (8 bytes per lane)
+[head] r4d_vit_bf16.hip void (anonymous namespace)::vit_gemm_wa_kernel<0, true, true, R4dUnchained>(unsigned short const*, unsigned int, unsigned short co: 1 VGPR / 0 SGPR spills to scratch (8 bytes per lane)
+[head] r4d_vit_bf16.hip void (anonymous namespace)::vit_gemm_wa_kernel<1, false, true, R4dUnchained>(unsigned short const*, unsigned int, unsigned short c: 1 VGPR / 0 SGPR spills to scratch (8 bytes per lane)
+[head] r4d_vit_bf16.hip void (anonymous namespace)::vit_gemm_wa_kernel<2, false, true, R4dUnchained>(unsigned short const*, unsigned int, unsigned short c: 1 VGPR / 0 SGPR spills to scratch (8 bytes per lane)
+[head] r4d_vit_bf16.hip void (anonymous namespace)::vit_gemm_wa_kernel<0, false, true, R4dUnchained>(unsigned short const*, unsigned int, unsigned short c: 1 VGPR / 0 SGPR spills to scratch (8 bytes per lane)
+[head] r4d_vit_bf16.hip void (anonymous namespace)::vit_gemm_wa_kernel<1, true, false, R4dUnchained>(unsigned short const*, unsigned int, unsigned short c: 1 VGPR / 0 SGPR spills to scratch (8 bytes per lane)
+[head] r4d_vit_bf16.hip void (anonymous namespace)::vit_gemm_wa_kernel<2, true, false, R4dUnchained>(unsigned short const*, unsigned int, unsigned short c: 1 VGPR / 0 SGPR spills to scratch (8 bytes per lane)
+[head] r4d_vit_bf16.hip void (anonymous namespace)::vit_gemm_wa_kernel<0, true, false, R4dUnchained>(unsigned short const*, unsigned int, unsigned short c: 1 VGPR / 0 SGPR spills to scratch (8 bytes per lane)
+[head] r4d_vit_bf16.hip void (anonymous namespace)::vit_gemm_wa_kernel<1, false, false, R4dUnchained>(unsigned short const*, unsigned int, unsigned short : 1 VGPR / 0 SGPR spills to scratch (8 bytes per lane)
+[head] r4d_vit_bf16.hip void (anonymous namespace)::vit_gemm_wa_kernel<2, false, false, R4dUnchained>(unsigned short const*, unsigned int, unsigned short : 1 VGPR / 0 SGPR spills to scratch (8 bytes per lane)
+[head] r4d_vit_bf16.hip void (anonymous namespace)::vit_gemm_wa_kernel<0, false, false, R4dUnchained>(unsigned short const*, unsigned int, unsigned short : 1 VGPR / 0 SGPR spills to scratch (8 bytes per lane)
