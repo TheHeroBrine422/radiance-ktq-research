@@ -11,7 +11,7 @@
 # One unit = one hold of /data/yb/gpu.lock (< 15 min, timeout per run). VRAM capped at VRAM_CAP_GB (7.2) by
 # capq.py. Scratch /tmp/w50 (code copy at a fixed path, so the stamps compare); outputs /tmp/w50/out/<arm>.
 set -u
-U=${1:?check|time}; R=/workspace/rad-exl3-mix; X=/tmp/w50; C=$X/code; O=$X/out
+U=${1:?check|time}; R=/workspace/radiance-ktq-research; X=/tmp/w50; C=$X/code; O=$X/out
 SRC=/data/src/exllamav3/exllamav3/exllamav3_ext W=/data/p27b
 mkdir -p $C/quantize $O $X/run; ln -sfn $R/v3 $C/v3
 L="model.language_model.layers"; printf "$L.3.self_attn.q_proj\n$L.19.self_attn.q_proj\n$L.43.self_attn.q_proj\n" > $X/only.txt

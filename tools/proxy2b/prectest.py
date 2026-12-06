@@ -11,7 +11,7 @@ The precision a mode needs: its error well below the estimator's own sampling no
 agree at cos >= 0.997, #33-09, i.e. relative differences ~1e-2)."""
 import argparse, json, os, sys, time
 import numpy as np, torch
-sys.path.insert(0, "/workspace/rad-exl3-mix/experiments/033-yaqa-output-hessians/yaqa")
+sys.path.insert(0, "/workspace/radiance-ktq-research/experiments/033-yaqa-output-hessians/yaqa")
 import bf16x
 
 ap = argparse.ArgumentParser()

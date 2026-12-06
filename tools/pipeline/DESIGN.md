@@ -1,9 +1,9 @@
-# rxq (`tools/pipeline/`): the V3 quantizer as one pipeline (design, 2026-11-06; merged into rad-exl3-mix 2026-11-07)
+# rxq (`tools/pipeline/`): the V3 quantizer as one pipeline (design, 2026-11-06; merged into radiance-ktq-research 2026-11-07)
 
 Decided 2026-11-06 (user + Code 000): quantizer tooling lives outside radiance; radiance keeps the runtime and eval
 primitives (plugin, KLD modes, mix assembly). This repo is the encoder, the post-quantization fits, the knapsack
 driver and (later) QAD, as one Python pipeline whose unit of work is a job that rad-quant-at-home can hand out.
-The research record stays in rad-exl3-mix; every setting here points at its evidence there.
+The research record stays in radiance-ktq-research; every setting here points at its evidence there.
 
 Status of this document (2026-11-07, w76): S1-S5, the job unit, the level passes and S7 / S8 are implemented in rxq and
 checked bit-identical against the research tools (PORTING.md), except the Σdy² collection (collect.py: a two-card GPU
@@ -70,8 +70,8 @@ prints the post passes a level gets under the settings.
 - Outputs are input dirs for S2 (`hessians/`, `hout/<id>/`), part of the datapack rad-quant-at-home serves.
 
 ### S2 tensor quant (`rxq/quant.py`, `rxq/engine.py`; GPU)
-The ladder's quantizer, unchanged: exllamav3 fork eb5a2139 (patch series in rad-exl3-mix tools/quantize/exl3-patches),
-kernels swapped in at run time from rad-exl3-mix tools/e3 (exl3frac, exl3cb, exl3frac2 = qtf2), driven as ourq.py drives
+The ladder's quantizer, unchanged: exllamav3 fork eb5a2139 (patch series in radiance-ktq-research tools/quantize/exl3-patches),
+kernels swapped in at run time from radiance-ktq-research tools/e3 (exl3frac, exl3cb, exl3frac2 = qtf2), driven as ourq.py drives
 it. Per tensor:
 1. **load:** bf16 weight (`(in, out)` fp32), the group's H_in (or the asym G from `hin/`), optional `wpre` target
    transform (asym: W F), optional H_out diagonal;
@@ -140,7 +140,7 @@ Frozen-code scale healing per level; after the freeze, beside the ladder. Re-run
 ### S7 library + knapsack + search hand-off (`rxq/knap.py`; CPU)
 - **library:** the levels that exist, named as the knapsack names its options (i8-K2.375, i4-K1, m1-K6.5): dir, K,
   codebook, stamps, swj applied, packed donor.
-- **solve:** knap5.py (rad-exl3-mix tools/knapsack/reprice, the 11-07 re-pricing solver: knap4 + the V3R menu) run in
+- **solve:** knap5.py (radiance-ktq-research tools/knapsack/reprice, the 11-07 re-pricing solver: knap4 + the V3R menu) run in
   place from a symlink tree, switches from the settings file's `[knap]` (pricing, outside the stamp) and the
   library (KN_I4 / KN_I8 / KN_M1 = the levels present; KN_SWJ when swj is on; KN_CD only if `[knap].cd_factor` is set).
   With the 11-07 ladder as the library it reproduces w63's main-arm solve byte for byte (tests/check_knap.py).
@@ -201,7 +201,7 @@ keys; `--planes svh` restricts what may differ inside it) or whose arm is identi
 **Contract with rad-quant-at-home** (coordinate by files; w47 owns that repo): its `quant_layer` job type runs
 `ourq.py --layers L-L` and requires `rowerr.npz`; an `rxq.quant` job type would run `python -m rxq job SPEC -o OUT`
 (per tensor, `--save-wq` for the rowerr claim) and accept `t-<key>.safetensors` + `log.jsonl` + `job.json`. Proposed
-in `/workspace/rad-local/workers/w52/rqah-jobtype.md` (rad-exl3-mix), not edited into that repo.
+in `/workspace/rad-local/workers/w52/rqah-jobtype.md` (radiance-ktq-research), not edited into that repo.
 
 ## 4. The settings file (`config/v3.toml`)
 
@@ -252,7 +252,7 @@ refused until implemented. `[knap]` (pricing switches for S7) is outside the sta
   codes are stored in natural order with the natural signs (w84 G2: route A == route B bit for bit). `rxq levelargs`
   turns it off for ourq levels (ourq never reorders). `tools/blkorder27.sh` re-makes w84's p0perm readers on card 0.
 - **CPU stand-in** (`rxq/cpukern.py`, test only): dry runs of the whole job path without a card (tests above; colo dry run
-  on real 27B tensors: rad-exl3-mix `/workspace/rad-local/workers/w86/`).
+  on real 27B tensors: radiance-ktq-research `/workspace/rad-local/workers/w86/`).
 
 ## 5. Open items for the lead
 1. **Run the prepared GPU checks** (w76 had no GPU): `tools/gpucheck27.sh cd` (tile CD on the real quantizer: rxq ==
@@ -273,6 +273,6 @@ refused until implemented. `[knap]` (pricing switches for S7) is outside the sta
    peak VRAM to 7.1 GiB. The ladder's K ≥ 4 levels and donor hours need re-pricing.
 5. **Not ported:** collect.py (the Σdy² backward: GPU-only, wrapped by rxq/hout.py); the per-mix asym driver (waits for
    #105); kfit2's refit driver (S7 uses the existing model file); sub-1 pricing in the knapsack (`[knap].sub1_ratios`).
-6. **Vendoring:** rxq imports the kernels from a rad-exl3-mix checkout (RXQ_RXM) and the exllamav3 fork (PYTHONPATH,
+6. **Vendoring:** rxq imports the kernels from a radiance-ktq-research checkout (RXQ_RXM) and the exllamav3 fork (PYTHONPATH,
    RXQ_EXL3_SRC); the knapsack solver and the research tools the checks compare against also come from RXQ_RXM. For
    the volunteer release: vendor exl3frac2 / exl3cb / exl3frac into this repo and pin the fork as a patch series.

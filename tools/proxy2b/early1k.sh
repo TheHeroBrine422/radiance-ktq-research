@@ -8,5 +8,5 @@ pgrep -f "[y]aqaBrun.sh" | xargs -r kill; sleep 1
 pgrep -f "[y]aqaB.py /data/models" | xargs -r kill; sleep 5
 echo "$(date -u +%T) stopped at: $(grep '^seq' $O/collect1.log | tail -1)"
 mv $O/collect1.log $O/collect0.log
-(setsid nohup /workspace/rad-exl3-mix/experiments/033-yaqa-output-hessians/proxy2b/yaqaBrun.sh < /dev/null >> /data/logs/yaqaBrun.log 2>&1 &)
+(setsid nohup /workspace/radiance-ktq-research/experiments/033-yaqa-output-hessians/proxy2b/yaqaBrun.sh < /dev/null >> /data/logs/yaqaBrun.log 2>&1 &)
 echo "$(date -u +%T) chain restarted"

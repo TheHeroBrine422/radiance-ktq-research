@@ -1,4 +1,4 @@
-# rxq — the V3 quantizer pipeline (`tools/pipeline/` of rad-exl3-mix)
+# rxq — the V3 quantizer pipeline (`tools/pipeline/` of radiance-ktq-research)
 
 The V3 quantizer pipeline for EXL3 trellis codes (Qwen3.8-27B first; model-agnostic in time): input statistics,
 per-tensor trellis quantization with LDLQ, post-quantization scale fits, and the level assembly that the knapsack and
@@ -6,17 +6,17 @@ packer consume. One Python package (`rxq`), one settings file (`config/v3.toml`)
 that a compute-donation queue (rad-quant-at-home) can hand out.
 
 - **DESIGN.md** — stages, the job unit, the settings and their evidence, open items.
-- **PORTING.md** — what was ported from the research scripts (rad-exl3-mix) and how each port was checked.
+- **PORTING.md** — what was ported from the research scripts (radiance-ktq-research) and how each port was checked.
 - **PROFILE.md** — where the quantizer's time goes, per stage and family, and the ranked optimization targets.
 
 ## Run
 
-Needs: python ≥ 3.11, torch with CUDA or ROCm, the exllamav3 fork (rad-exl3-mix `tools/quantize/exl3-patches/`) on
-`PYTHONPATH`, a rad-exl3-mix checkout for the run-time kernels.
+Needs: python ≥ 3.11, torch with CUDA or ROCm, the exllamav3 fork (radiance-ktq-research `tools/quantize/exl3-patches/`) on
+`PYTHONPATH`, a radiance-ktq-research checkout for the run-time kernels.
 
 ```
-export PYTHONPATH=/path/to/rad-exl3-mix/tools/pipeline:/path/to/exllamav3-fork
-export RXQ_RXM=/path/to/rad-exl3-mix RXQ_EXL3_SRC=/path/to/exllamav3-fork/exllamav3/exllamav3_ext
+export PYTHONPATH=/path/to/radiance-ktq-research/tools/pipeline:/path/to/exllamav3-fork
+export RXQ_RXM=/path/to/radiance-ktq-research RXQ_EXL3_SRC=/path/to/exllamav3-fork/exllamav3/exllamav3_ext
 export TORCH_EXTENSIONS_DIR=/path/to/torch_ext     # kernel build cache
 # one layer at K2.5, the settings file's defaults (= the ladder's quantizer)
 python -m rxq quant --layers 10-10 -K 2.5 --ckpt MODEL --hess HESSIANS -o out/K2.5/L10

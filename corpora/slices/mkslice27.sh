@@ -11,7 +11,7 @@
 # Restartable: a finished part (kld.json) is skipped; .part dirs are rebuilt. Exits non-zero on the first failure.
 set -u
 : ${RXM_WORK:=/root}
-: ${CODE:?staged rad-exl3-mix tree (corpora/pools/ledger.jsonl at the commit the slices are built from)}
+: ${CODE:?staged radiance-ktq-research tree (corpora/pools/ledger.jsonl at the commit the slices are built from)}
 : ${OUT:=/data/slices}
 : ${PY:=python3}
 : ${CORPUS:=/data/challenge/corpus/calib.jsonl} ${GOLD:=/data/challenge/golden/calib} ${N:=/data/night1105}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""check_cpu.py OUTDIR -- bit-identity of the CPU-side ports against the rad-exl3-mix originals, on data on the 4070
+"""check_cpu.py OUTDIR -- bit-identity of the CPU-side ports against the radiance-ktq-research originals, on data on the 4070
 box (0.8B statistics, the 27B hconv H_out snapshots). CPU only. Each check prints PASS / FAIL and a reason; the last
 line is "CPU CHECKS n/m PASS".
   (files compared by content: tensors torch.equal + metadata dict; header bytes vary by process)
@@ -12,7 +12,7 @@ import filecmp, glob, json, os, shutil, subprocess, sys
 
 import torch
 
-R = "/workspace/rad-exl3-mix"
+R = "/workspace/radiance-ktq-research"
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from rxq import stats, swj, asym  # noqa: E402
 

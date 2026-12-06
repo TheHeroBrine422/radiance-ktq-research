@@ -1,5 +1,5 @@
 # V3 quantizer settings: the one file the freeze pins. Every result-affecting setting of the pipeline is here, with its
-# evidence: the experiment number in rad-exl3-mix docs/experiments/INDEX.md, its status there, and the rule / result
+# evidence: the experiment number in radiance-ktq-research docs/experiments/INDEX.md, its status there, and the rule / result
 # file. 2026-11-07 (w76): the adopted settings are ON (H_out at K >= 4, tile CD on attn_qg, sub-1 input damping 0.05,
 # swj at every level, C9 alpha on the writers); the one still open is a switch, off (writers asym, #105). With the
 # quant switches off (tile_cd, hout, apply_sub1_damping) the file reproduces the 11-06 ladder quantizer (ourq.py with
@@ -58,7 +58,7 @@ schedule = "group"             # blocks only: "group" (anti-diagonals inside eve
 
 # ------------------------------------------------------------------------------------------------ per-tensor quant
 [quant]
-# exllamav3 fork eb5a2139 (= upstream a3bfbfd0 + rad-exl3-mix tools/quantize/exl3-patches 0001-0007) driven exactly as
+# exllamav3 fork eb5a2139 (= upstream a3bfbfd0 + radiance-ktq-research tools/quantize/exl3-patches 0001-0007) driven exactly as
 # ourq.py does (rxq/engine.py installs the same kernel swaps and patches).
 qtf2 = true                    # #37 done: qtf2 fractional quantizer, bit-identical on the old rates, 1/8 steps, sub-1
 scaled_hessian = true          # ladder setting since 11-01 (exllamav3 scaled_hessian: P diag(su) H diag(su) P per tensor);
@@ -207,7 +207,7 @@ n_layers = 64
 
 # ------------------------------------------------------------------------------- S7 knapsack (pricing, not in the stamp)
 [knap]
-# rxq.knap's knap5 run (rad-exl3-mix tools/knapsack/reprice/knap5.py, the 11-07 re-pricing solver; paths relative to the tree's
+# rxq.knap's knap5 run (radiance-ktq-research tools/knapsack/reprice/knap5.py, the 11-07 re-pricing solver; paths relative to the tree's
 # tools/knapsack/nf, the repo checkout by default). These are the w63 "main" arm's switches (tools/knapsack/reprice/mkjobs2.py; data
 # data/levels/reprice/swj2/out): tests/check_knap.py reproduces its 2.5 bpw solve byte for byte. The V3R menu's level
 # lists come from the library of levels that exist (rxq.knap library), not from here.

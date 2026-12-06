@@ -1,5 +1,5 @@
 """qtf2i4check.py QTF2DIR OUTDIR -- the qtf2 i4 build (w53's script, 11-06; copied into tools/pipeline/tests by w76 with the
-paths from the environment: RXQ_RXM = the rad-exl3-mix tree (kernels), RXQ_EXL3_SRC = the fork's exllamav3_ext; QTF2DIR
+paths from the environment: RXQ_RXM = the radiance-ktq-research tree (kernels), RXQ_EXL3_SRC = the fork's exllamav3_ext; QTF2DIR
 = <RXQ_RXM>/tools/e3/exl3frac2 now that qtf2-i4.patch is applied there).
   1. exactness, as qtf2check.py: old kernel (exl3cb "i4": quantize_tiles_frac at the fork's quarter / half rates,
      quantize_tiles at integer K1-4)
@@ -11,7 +11,7 @@ import json, os, sys
 import torch
 
 QD, OUT = sys.argv[1], sys.argv[2]
-R = os.environ.get("RXQ_RXM", "/workspace/rad-exl3-mix")
+R = os.environ.get("RXQ_RXM", "/workspace/radiance-ktq-research")
 sys.path[:0] = [QD, f"{R}/tools/e3/exl3frac", f"{R}/tools/e3/exl3cb"]
 import exl3cb, exl3frac2
 SRC = os.environ.get("RXQ_EXL3_SRC", "/data/src/exllamav3/exllamav3/exllamav3_ext")

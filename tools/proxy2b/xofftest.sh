@@ -2,10 +2,10 @@
 # xofftest.sh -- YAQA_XOFF=1 (inputs parked on the host) must give bit-identical diagonals to the default, 0.8B, 24 seqs.
 M=/data/models/qwen35-08b O=/data/yb/xofftest W=/data/c08work; mkdir -p $O $W/challenge/golden; ln -sfn /data/challenge/calib-meta $W/challenge/golden/calib
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True VRAM_CAP_GB=7.2
-C="RXM_WORK=$W RXM_CKPT=$M YAQA_POOLS=/workspace/rad-exl3-mix/corpora/pools/pools-v3.json YAQA_FP32=1 YAQA_DIAG=1 YAQA_DIAG_EXTRA=1 YAQA_GENMASK=1 YAQA_SEED=0 YAQA_SNAP=24 YAQA_SAVE_EVERY=24"
+C="RXM_WORK=$W RXM_CKPT=$M YAQA_POOLS=/workspace/radiance-ktq-research/corpora/pools/pools-v3.json YAQA_FP32=1 YAQA_DIAG=1 YAQA_DIAG_EXTRA=1 YAQA_GENMASK=1 YAQA_SEED=0 YAQA_SNAP=24 YAQA_SAVE_EVERY=24"
 cd /tmp
 for a in off on b16; do [ -d $O/$a/hdiag-snap24-dy ] && continue; rm -rf $O/$a
-  env $C YAQA_XOFF=$(case $a in on) echo 1;; b16) echo bf16;; *) echo 0;; esac) python3 /workspace/rad-exl3-mix/experiments/033-yaqa-output-hessians/yaqa/collect.py $O/$a 24 2048 > $O/$a.log 2>&1
+  env $C YAQA_XOFF=$(case $a in on) echo 1;; b16) echo bf16;; *) echo 0;; esac) python3 /workspace/radiance-ktq-research/experiments/033-yaqa-output-hessians/yaqa/collect.py $O/$a 24 2048 > $O/$a.log 2>&1
   grep "^seq 23\|^DONE" $O/$a.log | tail -2 | cut -c1-200; done
 python3 - <<'PY'
 import glob

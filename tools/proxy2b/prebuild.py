@@ -3,7 +3,7 @@
 ourq.py installs them, into $TORCH_EXTENSIONS_DIR, so the first quantization does not pay for it."""
 import os, sys, time
 import torch
-E = "/workspace/rad-exl3-mix/tools/e3"
+E = "/workspace/radiance-ktq-research/tools/e3"
 for d in ("exl3frac", "exl3cb", "exl3frac2"): sys.path.insert(0, f"{E}/{d}")
 src = sys.argv[1]; t0 = time.time()
 import exl3frac; exl3frac.install(src); print(f"exl3frac {time.time() - t0:.0f}s", flush=True)

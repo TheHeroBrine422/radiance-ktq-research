@@ -10,7 +10,7 @@ Raw outputs of every check: `data/w52-2026-11-06/` (`result.txt` lists the GPU u
 at 18:58 UTC come from editing the driver while bash was reading it, no command ran: the C unit's real run is in the
 BCD block).
 
-| stage | rxq | original (rad-exl3-mix) | check | result |
+| stage | rxq | original (radiance-ktq-research) | check | result |
 |---|---|---|---|---|
 | S2 tensor quant | `quant.py`, `engine.py` | `tools/quantize/ourq.py` (ladder settings: i8, qtf2, scaled H, σ 0.025 / 0.005) | `tools/run4070.sh A`: 27B layer 10 (6 tensors) + layer 39 q/k/v/o at K2.5, one per-tensor job each, vs hconv `q-none` (ourq, 11-04) | **PASS 10/10** (trellis, suh, svh, marker torch.equal; proxy_err, g_scale, σ, out_scales equal). ffn_down first came out with 17 / 17,408 suh and 1 / 5,120 svh entries 1 f16 ulp off (codes equal): its refit falls back to the CPU on this card and the BLAS thread count differed (4 vs hconv's default); rerun at the default count: identical (unit B, `a2-check.txt`) |
 | S2 with H_out | same (`--hout`, ldlq_2hess) | ourq `--hout DIR --sigma-reg-out 0.01` | `run4070.sh D`: 27B L10 in_proj_z / gate, L39 o_proj vs hconv `q-bn1664` | **PASS 2/2 comparable** (in_proj_z as a j > 0 group member, gate_proj: all tensors equal through ldlq_2hess). L39 o_proj: no reference tensors (hconv's bn1664 arm never wrote layer 39, it OOM'd in that layer's MLP); its proxy_err equals the reference log's to all 17 digits |
@@ -28,7 +28,7 @@ CPU checks only (w76 had no GPU; the 4070 was off limits): colo (`/data/work/w13
 Raw outputs: `data/w76-2026-11-07/`. The 0.8B (Qwen3.5-0.8B bf16, downloaded to colo) runs on transformers' torch GDN
 path (P2B_BLOCK=causal_conv1d,fla) with a synthetic corpus (random token ids: no calib document read, no ledger use).
 
-| stage | rxq | original (rad-exl3-mix) | check | result |
+| stage | rxq | original (radiance-ktq-research) | check | result |
 |---|---|---|---|---|
 | S4 swj level pass | `swjfit.py` on `forward.py` | `experiments/104-swj-27b/yaqa-swj27/swjfit27.py` | `tests/check_levelpass.py swj / swjc`: 0.8B, :wq source (gate / up + 3% noise), 3 stages, a checkpoint after every document (resume path), --no-cache and the fresh-cache forward | **PASS** both (50 files each, swjfit.json equal; `data/w76-2026-11-07/levelpass.txt`) |
 | S5 sibling moments | `sibmom.py` | `experiments/105-writers-asym-27b/yaqa-asym27/sibmom27.py` | `check_levelpass.py sib`: 0.8B, every layer, --wq siblings, 256-token windows | **PASS** (73 files: moments, half/, windows.json, done markers) |

@@ -3,8 +3,8 @@
 # straight 40-seq run; (2) with YAQA_SHORT=256: 40 straight = 20 + resumed 20, and the -long / -dy-long files exist.
 export VRAM_CAP_GB=${VRAM_CAP_GB:-6} PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 W=/data/c08work; export RXM_WORK=$W RXM_CKPT=/data/models/qwen38-27b-bf16 RXM_CKPT=/data/models/qwen35-08b
-export YAQA_POOLS=/workspace/rad-exl3-mix/corpora/pools/pools-v3.json YAQA_FP32=1 YAQA_DIAG=1 YAQA_SEED=0
-C=/workspace/rad-exl3-mix/experiments/033-yaqa-output-hessians/yaqa/collect.py O=/data/c08short; rm -rf $O; mkdir -p $O; cd /tmp
+export YAQA_POOLS=/workspace/radiance-ktq-research/corpora/pools/pools-v3.json YAQA_FP32=1 YAQA_DIAG=1 YAQA_SEED=0
+C=/workspace/radiance-ktq-research/experiments/033-yaqa-output-hessians/yaqa/collect.py O=/data/c08short; rm -rf $O; mkdir -p $O; cd /tmp
 YAQA_SNAP=20,40 YAQA_SAVE_EVERY=1000 python3 $C $O/noshort 40 2048 > $O/noshort.log 2>&1
 YAQA_SHORT=256 YAQA_DIAG_EXTRA=1 YAQA_SNAP=20,40 YAQA_SAVE_EVERY=1000 python3 $C $O/straight 40 2048 > $O/straight.log 2>&1
 YAQA_SHORT=256 YAQA_DIAG_EXTRA=1 YAQA_SNAP=20 YAQA_SAVE_EVERY=20 python3 $C $O/resumed 20 2048 > $O/r1.log 2>&1

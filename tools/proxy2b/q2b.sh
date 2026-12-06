@@ -13,5 +13,5 @@ SRC=/data/src/exllamav3/exllamav3/exllamav3_ext
 mkdir -p /tmp/q2b-run && cd /tmp/q2b-run   # not -I: PYTHONPATH carries the in-place exllamav3 build; run from an empty dir
 PYTHONPATH=/data/src/exllamav3 RXM_WORK=$W RXM_CKPT=${Q2B_CKPT:-${CK[$M]}} RXM_TEMPLATE=$W/template.json \
   TORCH_EXTENSIONS_DIR=/data/torch_ext PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
-  python3 /workspace/rad-exl3-mix/tools/quantize/ourq.py -K $K -o $O --device 0 --layers 0-23 --codebook $CB --qtf2 \
+  python3 /workspace/radiance-ktq-research/tools/quantize/ourq.py -K $K -o $O --device 0 --layers 0-23 --codebook $CB --qtf2 \
   --frac-ext $SRC $([ -z "$NOSH" ] && echo --scaled-hessian) --sigma-reg 0.025 --sigma-reg-in $SIGIN --save-wq "$@"

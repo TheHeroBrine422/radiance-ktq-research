@@ -2,7 +2,7 @@
 # night4070.sh -- the 4070 queue for the night of 2026-11-02/03 (no gpubox), one job after another (VRAM cap 7.2 GB).
 # Each step is idempotent; a failed step is logged and the queue moves on. Stop: touch /data/yb/night.stop (after the
 # current step). Order: what feeds the 27B run first.
-P=/workspace/rad-exl3-mix/proxy2b X=$P/exp L=/data/yb/night4070.log
+P=/workspace/radiance-ktq-research/proxy2b X=$P/exp L=/data/yb/night4070.log
 log() { echo "$(date -u +%T) $*" | tee -a $L; }
 while pgrep -f "^/bin/bash $P/[y]aqaFact1[12].sh" > /dev/null; do sleep 60; done
 step() { [ -f /data/yb/night.stop ] && { log "stop file: $1 not started"; exit 0; }

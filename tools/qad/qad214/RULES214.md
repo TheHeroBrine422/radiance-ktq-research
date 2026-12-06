@@ -59,7 +59,7 @@ extra xcorp chunk(s) and its own amendment first. Report the curve.
 ## Reported (headline first, `out/w214.md`)
 Per arm and checkpoint: ratio vs unhealed with CI, documents better / worse, per-category read (descriptive); the unhealed KL per size; training
 curves (running train KL, fixed eval on held-out calib docs from the training pool, report only, never a pick); card-hours; the loader / packer checks;
-the data deviations above. Raw results → `rad-exl3-mix/data/qad214/`. Not decided here: V3.1 recipe, adoption, any publication.
+the data deviations above. Raw results → `radiance-ktq-research/data/qad214/`. Not decided here: V3.1 recipe, adoption, any publication.
 
 ## Cards / hosts
 box2 HIP cards 0–3 only (`/data/q27/locks/card<N>.lock`; card lock, then ram.lock shared for training / scoring; the packer's copy takes no GPU). RAM

@@ -8,7 +8,7 @@ w164 did not touch the live search (driver, coordinator, guard, hosts). This fil
 | `tools/search/v3/earlystop-strata.patch` | the hosts: `tools/pipeline/rxrun/hostd.py` (strata in the early-stop block), `tools/pipeline/rxrun/earlystop.py` (= `seqrule.py`), `tools/search/v3/seqrule.py`, `tools/search/v3/pickstat.py`, tests | `git apply --check -p1` on a copy of the ds8 tree (`/data/q27/srch183/code`); on the patched copy: `test_picks.py` 18/18, `test_hostd_es.py` ALL PASS, `test_strata186.py` (pure) ALL PASS |
 | `tools/search/v3/driver-strata.patch` | the driver: `tools/search/v3/driver.py` (against ds8's copy, which keeps its #183 decode / monitor lines), `slices.py`, `README.md`, `strata186.py`, `test_strata186.py` | `git apply --check -p1` on ds8's driver / slices / README; the patched copy parses |
 
-The same change is in the repo at HEAD (#186-02), so the VM's driver tree (`/workspace/rad-exl3-mix`, which the running
+The same change is in the repo at HEAD (#186-02), so the VM's driver tree (`/workspace/radiance-ktq-research`, which the running
 driver imports from) already has it. Old slices are unchanged by it: `test_picks.py` `old_slice_unchanged_recorded`
 pins the HEAD numbers, and an unstratified 36k-step comparison gave zero mismatches.
 
@@ -34,7 +34,7 @@ pins the HEAD numbers, and an unstratified 36k-step comparison gave zero mismatc
    `/proc/<pid>/cwd`. Eval units already running keep their code; new units import the new tree. Restart when no unit is in
    flight, or accept that in-flight units are lost (they are restartable). The lead decides the moment.
 5. **Driver** (VM): when the driver is between decisions (`status.txt` quiet, outstanding evals drained or accepted as
-   lost), stop PID 370668 and start it again with the same command from `/workspace/rad-exl3-mix`:
+   lost), stop PID 370668 and start it again with the same command from `/workspace/radiance-ktq-research`:
    `python3 tools/search/v3/driver.py /workspace/rad-local/workers/lead-srch/run/driver.json`. It resumes from `state.jsonl`.
    Check `driver.log` for the first decision lines after the restart.
 6. **Registry** (driver stopped, between steps 5 and 7): add the six staged entries to the live `registry.json` without copying

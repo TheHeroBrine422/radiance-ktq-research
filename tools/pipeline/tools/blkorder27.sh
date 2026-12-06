@@ -4,7 +4,7 @@
 # up, L3 q / k / v / gate / up) quantized by `rxq quant` with w84's p0 settings (rxq levelargs of the control
 # /data/v3ladder2/K2.5, quant.tile_cd off, as w84.sh) and the block order on, compared tensor by tensor (trellis, suh,
 # svh, mul1) with w84's /data/w84/p0/q-perm (made by blkorder84.py via w84q.py). CPU twin: tests/check_blkorder84.py.
-# Staging: the rad-exl3-mix tree (tools/pipeline/ with this change) under $CODE, as w84.sh. Locks: card0.lock, ram.lock shared.
+# Staging: the radiance-ktq-research tree (tools/pipeline/ with this change) under $CODE, as w84.sh. Locks: card0.lock, ram.lock shared.
 #   CODE=/data/w86/code bash blkorder27.sh            -> $OUT/result.txt, last line "BLKORDER27 PASS n/9" or FAIL
 set -u
 : ${RXM_WORK:=/root}; CODE=${CODE:-/data/w86/code}; OUT=${OUT:-/data/w86/blk27}; PY=${PY:-/data/venv-exl3/bin/python}

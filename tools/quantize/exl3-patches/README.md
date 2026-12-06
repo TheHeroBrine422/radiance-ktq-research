@@ -19,7 +19,7 @@ by w86: upstream `a3bfbfd0` + 0001–0008 = `eb5a2139` + 0008, tree `8b6ab82b`. 
 (HEAD `6242f7ae`, applied by the lead after the freeze review); 0009 since 11-09 (HEAD `b0052f7c`; `git am` of 0001–0009 on a3bfbfd0 = the fork's tree, checked)):
 
     git clone https://github.com/turboderp-org/exllamav3 && cd exllamav3 && git checkout a3bfbfd0
-    git am /path/to/rad-exl3-mix/tools/quantize/exl3-patches/000*.patch
+    git am /path/to/radiance-ktq-research/tools/quantize/exl3-patches/000*.patch
 
 The fractional (qtf2) trellis kernels and the codebook builds that `ourq.py --qtf2 / --codebook` compile at run
 time are in this repo: `tools/e3/exl3frac2/`, `tools/e3/exl3frac/`, `tools/e3/exl3cb/`. Python environment:

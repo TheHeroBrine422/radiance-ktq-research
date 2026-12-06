@@ -141,4 +141,4 @@ chunks of ≥ 2048 tokens (`--max-num-batched-tokens`).
 - [radiance](https://codeberg.org/StillDeadcode/radiance) (Deadcode) for the engine and the quantization challenge;
   [radiance-exl3](https://github.com/Dyluhn/radiance-exl3) (Dyluhn) and PR #284 (Code000) for the EXL3 kernels our
   plugin builds on.
-- Tooling (quantiser driver, mixer, search, evaluation): [rad-exl3-mix](https://github.com/TheHeroBrine422/rad-exl3-mix).
+- Tooling (quantiser driver, mixer, search, evaluation): [radiance-ktq-research](https://github.com/TheHeroBrine422/radiance-ktq-research).

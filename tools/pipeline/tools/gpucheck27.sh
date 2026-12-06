@@ -21,12 +21,12 @@
 #        per-writer in-job C9 time (log.jsonl rxq.c9_s)                                                     (~5 min)
 #   all  cd, i4, then c9 (one hold of the card each)
 # Stage (from the VM; a private tree, nothing live is touched):
-#   cd /workspace/rad-exl3-mix; I=/workspace/rad-local/bin/ssh-gpubox.sh; D=$(mktemp -d); mkdir -p $D/tools/e3 $D/tools/quantize $D/tools/store
+#   cd /workspace/radiance-ktq-research; I=/workspace/rad-local/bin/ssh-gpubox.sh; D=$(mktemp -d); mkdir -p $D/tools/e3 $D/tools/quantize $D/tools/store
 #   cp -r tools/pipeline $D/tools/ && cp -r tools/e3/exl3frac2 tools/e3/exl3frac tools/e3/exl3cb tools/e3/tilecd $D/tools/e3/ && cp tools/quantize/ourq.py $D/tools/quantize/ && cp tools/store/*.py $D/tools/store/
 #   find $D -name __pycache__ -prune -exec rm -rf {} +
 #   tar -C $D -cf - . | $I 'mkdir -p /data/w76chk/code && tar -C /data/w76chk/code -xf -' && rm -rf $D
 # Run: $I 'cd /data/w76chk && nohup bash /data/w76chk/code/tools/pipeline/tools/gpucheck27.sh all > run.out 2>&1 < /dev/null &'
-# Results: /data/w76chk/result.txt (copy it and the *.txt / *.log into rad-exl3-mix data/w76-2026-11-07/gpu/).
+# Results: /data/w76chk/result.txt (copy it and the *.txt / *.log into radiance-ktq-research data/w76-2026-11-07/gpu/).
 set -u
 U=${1:?cd|i4|c9|all}; CODE=${CODE:-/data/w76chk/code} O=${O:-/data/w76chk}; mkdir -p $O
 : ${RXM_WORK:=/root}

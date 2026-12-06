@@ -1,15 +1,15 @@
 #!/bin/bash
 # calib1.sh -- the 2B calibration study (CALIBRATION.md), unattended: search golden, quants, evals, comparisons.
 # Waits for setup08 (the 0.8B Hessians) to leave the GPU. Out /data/cal2b/, summary /data/cal2b/result.txt.
-P=/workspace/rad-exl3-mix/proxy2b M=/data/models/qwen35-2b O=/data/cal2b G=/data/g2b-search1
+P=/workspace/radiance-ktq-research/proxy2b M=/data/models/qwen35-2b O=/data/cal2b G=/data/g2b-search1
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 mkdir -p $O; log() { echo "$(date -u +%T) $*" | tee -a $O/result.txt; }
 while pgrep -f "hcollect.py|setup08.sh" > /dev/null; do sleep 30; done
 if [ ! -f $G/kld.json ]; then
-  D=$(POOLS=/workspace/rad-exl3-mix/corpora/pools/pools.json python3 /workspace/rad-exl3-mix/corpora/pickers/calib_slice.py /data/challenge/corpus/calib.jsonl 300000 2048 1 search 2>$O/slice.txt)
+  D=$(POOLS=/workspace/radiance-ktq-research/corpora/pools/pools.json python3 /workspace/radiance-ktq-research/corpora/pickers/calib_slice.py /data/challenge/corpus/calib.jsonl 300000 2048 1 search 2>$O/slice.txt)
   python3 $P/mkgold.py $M /data/challenge/calib-meta $G $D > $O/gold.log 2>&1; log "golden: $(cat $O/slice.txt)"
 fi
-( cd /tmp/pb && PYTHONPATH=/data/src/exllamav3 TORCH_EXTENSIONS_DIR=/data/torch_ext python3 /workspace/rad-exl3-mix/tools/e3/exl3frac2/qtf2check.py /data/src/exllamav3/exllamav3/exllamav3_ext 1024 > $O/qtf2check.log 2>&1 )
+( cd /tmp/pb && PYTHONPATH=/data/src/exllamav3 TORCH_EXTENSIONS_DIR=/data/torch_ext python3 /workspace/radiance-ktq-research/tools/e3/exl3frac2/qtf2check.py /data/src/exllamav3/exllamav3/exllamav3_ext 1024 > $O/qtf2check.log 2>&1 )
 log "qtf2check: $(grep -c '"exact"' $O/qtf2check.log) exact rows, $(grep '"exact"' $O/qtf2check.log | grep -vc '"idx_diff": 0, "val_diff": 0') nonzero; tail: $(tail -1 $O/qtf2check.log | cut -c1-150)"
 python3 -c "
 for l in range(24):

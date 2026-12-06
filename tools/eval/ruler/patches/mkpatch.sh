@@ -6,7 +6,7 @@
 # README.md tasks/kv.py tasks/kv/kvjudge.py tasks/kv/models | tar -x -C W; git init + commit; git apply <patch>).
 set -e
 P="$(dirname "$(readlink -f "$0")")"; W=${W:-/tmp/w66-ar}
-(echo '# Copy of rad-exl3-mix tools/eval/ruler/rlib.py (the RULER harness library; the harness is the source: copy, do not edit).'
+(echo '# Copy of radiance-ktq-research tools/eval/ruler/rlib.py (the RULER harness library; the harness is the source: copy, do not edit).'
  cat "$P/../rlib.py") > "$W/tasks/kv/rlib.py"
 cd "$W" && git add -A && git diff --cached --binary > "$P/autoresearch-v3-kv-t2.patch"
 git diff --cached --stat

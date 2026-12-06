@@ -7,9 +7,9 @@
 # Data: the calib golden's qad-pool windows (as on the 27B), pools-v3.
 export VRAM_CAP_GB=${VRAM_CAP_GB:-7.2} PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 W=/data/c08work; mkdir -p $W/challenge/golden; ln -sfn /data/challenge/calib-meta $W/challenge/golden/calib
-export RXM_WORK=$W RXM_CKPT=/data/models/qwen35-08b YAQA_POOLS=/workspace/rad-exl3-mix/corpora/pools/pools-v3.json
+export RXM_WORK=$W RXM_CKPT=/data/models/qwen35-08b YAQA_POOLS=/workspace/radiance-ktq-research/corpora/pools/pools-v3.json
 export YAQA_FP32=1 YAQA_DIAG=1 YAQA_SEED=0
-C=/workspace/rad-exl3-mix/experiments/033-yaqa-output-hessians/yaqa/collect.py O=/data/c08test; rm -rf $O; mkdir -p $O; cd /tmp
+C=/workspace/radiance-ktq-research/experiments/033-yaqa-output-hessians/yaqa/collect.py O=/data/c08test; rm -rf $O; mkdir -p $O; cd /tmp
 DIAG_CHECK=23.mlp.down_proj YAQA_GATE=1 python3 $C $O/gate 2 2048 > $O/gate.log 2>&1; grep -E "gate check|^seq|Error" $O/gate.log | tail -4
 YAQA_SNAP=20,40 YAQA_SAVE_EVERY=1000 python3 $C $O/straight 40 2048 > $O/straight.log 2>&1; tail -n 2 $O/straight.log
 YAQA_SNAP=20 YAQA_SAVE_EVERY=20 python3 $C $O/resumed 20 2048 > $O/res1.log 2>&1

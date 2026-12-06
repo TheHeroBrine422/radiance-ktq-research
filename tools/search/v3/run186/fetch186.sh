@@ -3,7 +3,7 @@
 # fetch186.sh [ARM...] -- copy the scored arms' rows files from ds8 (refs/w163-<arm>-diag186.json.rows) into
 # data/lc186/rows/<arm>.rows and the census / radmix / score logs into data/lc186/logs/. Arms not yet scored are skipped.
 # Run on the VM from anywhere; ssh helper: /workspace/rad-local/bin/ssh-ds8.sh.
-REPO=/workspace/rad-exl3-mix/data/lc186; SSH=/workspace/rad-local/bin/ssh-ds8.sh
+REPO=/workspace/radiance-ktq-research/data/lc186; SSH=/workspace/rad-local/bin/ssh-ds8.sh
 mkdir -p $REPO/rows $REPO/logs
 ARMS=${*:-pick uni E-t2875 E-bf16 H-u4 A-bf16ab L0-K2.5 L8-K2.5 ATT-K2.5 GDN-K2.5 ATT-early ATTout-early ATT-L3 ATT-L7 ATTnoout-early ATT-late FFN-early SSMout-early}
 for A in $ARMS; do

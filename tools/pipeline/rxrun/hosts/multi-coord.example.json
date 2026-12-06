@@ -1,6 +1,6 @@
 {
  "root": "/workspace/rad-local/multi/v3",
- "settings": "/workspace/rad-exl3-mix/pipeline/config/v3.toml",
+ "settings": "/workspace/radiance-ktq-research/pipeline/config/v3.toml",
  "passes": [
   "1",
   "2",
