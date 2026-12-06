@@ -1,4 +1,4 @@
-# Native fused EXL3-V3 quantizer (radiance libquant): planning
+# Native fused KTQ-V1 (formerly EXL3-V3) quantizer (radiance libquant): planning
 
 Status: **planning draft, 2026-11-20** — open questions for the user marked **[Q]**; nothing started. Intended builder: one Fable
 (low or medium) agent after the plan is agreed. First targets: 27B equivalence → Qwen3.6-35B-A3B (real MoE, one card) →
@@ -23,7 +23,7 @@ fused GPU encoder runs ~60M values/s at L=16 on an L40S → ~40 min of trellis s
 - `--imatrix` (diagonal importances, expert popularity), GPU device lists, multi-file checkpoints, fp8 / MXFP4 source readers
   (DS4.1-F converts already).
 
-## What our format needs (EXL3-V3 / exl3i, frozen in `qc-exl3-v3`)
+## What our format needs (KTQ-V1 / exl3i, frozen in `qc-exl3-v3`)
 
 | feature | ours | libquant today |
 |---|---|---|

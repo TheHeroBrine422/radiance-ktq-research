@@ -1,4 +1,4 @@
-# DeepSeek-V4.1-Flash-1017 in EXL3-V3: design notes
+# DeepSeek-V4.1-Flash-1017 in KTQ-V1 (formerly EXL3-V3): design notes
 
 Status: draft, 2026-11-20 (lead + user discussion). Target: `deepseek-ai/DeepSeek-V4.1-Flash-1017` (the post-tuned release, not the
 original V4.1-Flash), served by radiance on 4× R9700 (box2, 128 GB VRAM) with host-RAM expert offload. Engine base and phases:

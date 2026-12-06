@@ -1,6 +1,6 @@
-# QAD on EXL3-V3 / KTQ-V1 quants — handoff (Hero, 12-05; for keptn trying it on Qwen4-35B-A3B)
+# QAD on KTQ-V1 (formerly EXL3-V3) quants — handoff (Hero, 12-05; for keptn trying it on Qwen4-35B-A3B)
 
-What we did on Qwen3.8-27B (EXL3-V3 → V3.1), what worked, what didn't, the code, and what we'd change for an MoE. Numbers cite
+What we did on Qwen3.8-27B (KTQ-V1 → V3.1), what worked, what didn't, the code, and what we'd change for an MoE. Numbers cite
 `docs/experiments/INDEX.md` rows; details are in `docs/experiments/log/2026-11.md` / `2026-12.md` and `docs/design/archive/qad-v31.md`.
 
 ## 1. What V3.1 is (shipped, HF `Hero422/qwen3.8-27b-exl3-v3-rad`)
@@ -30,7 +30,7 @@ NVIDIA's NVFP4 QAD report (notes at the end of `docs/design/archive/qad-ideas.md
 weight lr 1e-6…1e-5 (RL-heavy models up to 1e-5–1e-4), 0.3–6B tokens to converge (2.5B for their 30B-A3B MoE), robust to data choice. Their
 lrs are *weight* lrs — not comparable to our log-scale lr above.
 
-## 3. Code (repo `rad-exl3-mix`, Apache-2.0)
+## 3. Code (repo `radiance-ktq-research`, Apache-2.0)
 - Trainer: **`tools/qad/qad220/qad220.py`** (README in that dir: every flag, defaults = the V3.1 recipe). Student = `tools/qad/qad/qmodel.py`
   (EXL3 records decoded with frozen codes, trainable `r` / `c`), data loader `tools/qad/qad181/data181.py`, outputs `scales/<key>.safetensors`
   + `params.pt` (folded back into the container by our pack step).

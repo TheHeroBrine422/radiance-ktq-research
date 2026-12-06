@@ -1,11 +1,13 @@
-# rad-exl3-mix
+# radiance-ktq-research
+
+(Renamed 12-06 from `rad-exl3-mix`; our formats EXL3-V3 → KTQ-V1, EXL3-V4 → KTQ-V2. EXL3-V1 / V2 keep their names.)
 
 Mixed-K EXL3 quantization for [radiance](https://codeberg.org/StillDeadcode/radiance): our own EXL3 quants at
 K1–8 per tensor, a fitted sensitivity model plus an exact knapsack solver choosing the per-tensor mix, and the
 KLD evaluation and search pipeline around it. Built for the radiance quantization challenge (Qwen3.8-27B).
 
 **Released:** [EXL3-V2 containers](https://huggingface.co/Hero422/qwen3.8-27b-exl3-v2-rad), 16 sizes from 1.5 to
-9.0 bpw. Method: [`docs/design/archive/v2.md`](docs/design/archive/v2.md). Next: EXL3-V3 (integer compute, finer K;
+9.0 bpw. Method: [`docs/design/archive/v2.md`](docs/design/archive/v2.md). Next: KTQ-V1 (formerly EXL3-V3) (integer compute, finer K;
 [`docs/design/v3.md`](docs/design/v3.md), [`docs/ROADMAP.md`](docs/ROADMAP.md)).
 
 ## EXL3-V2 results
@@ -113,7 +115,7 @@ Scripts also expect the GPU box's flat layout under `$RXM_WORK`: `hproxy/` (= `t
 `knap/` (`tools/search/kfit2.py` + its data), `auto/` (= `tools/search/auto/`), `gold2.sh`, `golden_pick.py`, `aggscore.py`.
 `releases/v1/` keeps its original absolute paths: it is the record of what ran.
 
-Names: EXL3-V1 = the turboderp port; EXL3-V2 = mixed-K EXL3 on the f16-activation kernel; EXL3-V3 = integer compute.
+Names: EXL3-V1 = the turboderp port; EXL3-V2 = mixed-K EXL3 on the f16-activation kernel; KTQ-V1 (formerly EXL3-V3) = integer compute; KTQ-V2 (formerly EXL3-V4) = the planned next format.
 
 ## Credits
 

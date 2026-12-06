@@ -1,5 +1,7 @@
 # Experiment index
 
+> **12-06:** the repo was renamed `rad-exl3-mix` → `radiance-ktq-research` and our formats **EXL3-V3 = KTQ-V1, EXL3-V4 = KTQ-V2** (EXL3-V1 / V2 keep their names; keptn's plugin `exl3i` is now `ktqi`). Rows, logs and reports below keep the names they were written with.
+
 One row per experiment; the details are in `LOG.md` (search for the number, e.g. `#58-03`). Status words and numbering:
 `README.md`. Bulk-numbered on 2026-11-02 from the old trackers (#1–#62, roughly by date) and `docs/design/v2.md` (V2
 wins, #63–#73). Positive and negative results both get rows: the status column says which.

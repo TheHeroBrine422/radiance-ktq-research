@@ -4,8 +4,8 @@ Current as of 2026-11-07. Design detail for V3: `docs/design/v3.md`; experiments
 BACKLOG).
 
 **Names (user, 2026-11-04):** EXL3-V1 = the turboderp-ladder port (released); EXL3-V2 = mixed-K EXL3 on the
-f16-activation kernel (released); **EXL3-V3** = the next release: integer compute, a new quantizer stack and a finer
-ladder; **V3 extras** = optional add-ons built on V3's tooling; **V4** = the release line after V3 (QAD on V3
+f16-activation kernel (released); **KTQ-V1 (formerly EXL3-V3)** = the next release: integer compute, a new quantizer stack and a finer
+ladder; **V3 extras** = optional add-ons built on V3's tooling; **V4 (= KTQ-V2, formerly EXL3-V4)** = the release line after V3 (QAD on V3
 checkpoints, then KV / LSA / MoE work as it lands). Older notes' "V3.5" and "V5" labels map onto V3 extras / V4;
 most V3.5 items moved into V3 on 2026-11-04.
 
@@ -17,7 +17,7 @@ most V3.5 items moved into V3 on 2026-11-04.
   exact knapsack DP; streaming mix search on calib fit slices, final pick on a held-out verify slice; the public
   corpus was not used. Board `gemm_us` ~8,050 µs (9.0: 7,331). No further V2 work (user).
 
-## EXL3-V3 (in progress)
+## KTQ-V1 (in progress)
 
 **Name (tentative, 2026-11-05): KTQ (Knapsack Trellis Quantisation).** V3 is no longer loadable by exllamav3
 (int8 / int4-rounded codebooks, own encoding), so it ships under its own name, as a QTIP-family trellis format derived

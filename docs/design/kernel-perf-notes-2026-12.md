@@ -1,4 +1,4 @@
-# EXL3-V3 kernel performance: collected notes and open items (lead, 12-03, for w256)
+# KTQ-V1 (formerly EXL3-V3) kernel performance: collected notes and open items (lead, 12-03, for w256)
 
 Gathered from the docs, old worker reports, the backlog / TODO archives and the user's own requests in session history. Each item:
 where it came from, and what is known. Nothing here is decided; it's the worker's starting list.
@@ -62,4 +62,4 @@ where it came from, and what is known. Nothing here is decided; it's the worker'
 ## Where things are
 - keptn's tree: `/workspace/forks/radiance-exl3-oot` (branch `hero/performance-optimizations` off keptn `main` 6e3f284 = exl3-2.4.1-r3.2).
 - Our old tree (reference for what we had): `/workspace/forks/radiance-exl3v3` (`exl3-v3`), frozen `qc-exl3-v3` 9a20d9be.
-- w253 harness (build scripts, bench53.py, regress53.py, speed tables): `rad-exl3-mix/experiments/242-oot-equivalence/`, data `data/w253/`.
+- w253 harness (build scripts, bench53.py, regress53.py, speed tables): `radiance-ktq-research/experiments/242-oot-equivalence/`, data `data/w253/`.

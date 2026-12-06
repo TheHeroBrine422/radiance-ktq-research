@@ -1,4 +1,4 @@
-# Evaluation data for EXL3-V3 (decided 2026-11-04)
+# Evaluation data for KTQ-V1 (formerly EXL3-V3) (decided 2026-11-04)
 
 Why: V2's search reused one calib search pool, and best-of-many picks scored on reused slices were ~3% optimistic on
 held-out data. V3's menu is far larger (66 levels, f16 / A8 / A4 modes, A1, sub-1, fast and accurate variants), so the
@@ -123,7 +123,7 @@ The challenge scores mean KLD vs the bf16 model on a **private** corpus drawn li
   | verify | 856 | checking finished mixes, QAD before/after. Routine checks only: every reuse bakes in a little noise, so never iterate against it | rich, express, lua, requests (lua and requests moved from qad on 11-01) |
 
   - **Pool file: `pools-v3.json`, the only one to use.** On iceman `/root/challenge/pools-v3.json`; copy in
-    `/workspace/rad-exl3-mix/corpora/pools/`. `pool[i]` is the pool of calib document `i`. Read-only: never regenerate.
+    `/workspace/radiance-ktq-research/corpora/pools/`. `pool[i]` is the pool of calib document `i`. Read-only: never regenerate.
     History: `pools.json` (made by `mkpools.py`) was the original; on 2026-11-01 the user moved 11 qad docs to
     verify for ver3/ver4 (record `corpora/pools/amend-2026-11-01.json`). Token counts before the move: fit 0.92M,
     search 1.42M, qad 5.74M, verify 2.18M.
@@ -166,7 +166,7 @@ The challenge scores mean KLD vs the bf16 model on a **private** corpus drawn li
   xcorp redrawn every round + ~35% fresh calib search-pool documents; same sign required on both parts;
   `docs/design/eval-data.md`); retire any slice that has decided many pairs. Audits: 2026-11-08, 2026-11-10, 2026-11-13 (w141; next due ~11-15, and before the first ver4 read of the finals if that comes first).
 - **Report uncertainty.** Compare models paired on the same documents, with a per-document bootstrap interval
-  (`/workspace/rad-exl3-mix/tools/mix/paired.py`, `/workspace/rad-exl3-mix/tools/search/abreport.py`). On ~100k-position slices the paired SE is ~±1.5%; do
+  (`/workspace/radiance-ktq-research/tools/mix/paired.py`, `/workspace/radiance-ktq-research/tools/search/abreport.py`). On ~100k-position slices the paired SE is ~±1.5%; do
   not treat smaller differences as real. Small slices cap documents at 8k tokens — long-context behavior needs
   whole traces (TP2 for >~170k at high bpw).
 - Never train or calibrate on the public corpus.

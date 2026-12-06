@@ -24,7 +24,7 @@ k of a ladder (ell_c); it ranks about the same and needs every ladder member.
 3. For each tensor: score = <G_sum, W_quant - W_bf16> computed in fp64. Rank by score (bigger = more KL recoverable).
 4. Optional: also compute it against other widths (W_quant at K vs K+1) to price "one more bit" per tensor.
 
-Reference code (repo `rad-exl3-mix`): `experiments/240-qad-ready-format-fields/phase0.py` (`grad` mode = steps 1–3,
+Reference code (repo `radiance-ktq-research`): `experiments/240-qad-ready-format-fields/phase0.py` (`grad` mode = steps 1–3,
 `swap` mode = the measured swaps used to validate it), `analyze0.py` (the comparison tables). The model wrapper is that folder's
 `w250lib.py` (`heal.Teacher`, the student's `lin` dict of linears).
 
