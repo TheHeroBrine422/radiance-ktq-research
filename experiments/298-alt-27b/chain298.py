@@ -19,6 +19,7 @@ ap.add_argument("--lr", default="1e-4"); ap.add_argument("--free-eff-lr", defaul
 ap.add_argument("--V", default="12"); ap.add_argument("--seed0", type=int, default=1000); ap.add_argument("--fe-every", default="25")
 ap.add_argument("--card", default="0"); ap.add_argument("--runs", default="/data/q27/w298/runs")
 ap.add_argument("--snap-at", default="1.5e5,3e5,4e5,5e5,6e5", help="undecayed snapshots of each segment (candidates of the early stop, with the final decayed checkpoint)")
+ap.add_argument("--eval-suffix", default="", help="partial-chain read: --layers A-B shorter than the lane's, finished segments are skipped, the eval goes to RUN/eval<suffix>")
 ap.add_argument("--max-steps", default="0", help="smoke tests: stop each segment after N optimizer steps")
 ap.add_argument("--eval-golden", default="/data/q27/w217/slices/golden-j217"); ap.add_argument("--extra", default="", help="extra trainer flags")
 a = ap.parse_args()
@@ -123,7 +124,7 @@ elif a.mode == "zero":
             if not os.path.lexists(d): os.symlink(os.path.realpath(f"{LEVEL0}/{f}"), d)
         say(f"requant {i} (layer {l}): " + open(f"{rq}/result.json").read())
 
-ev = f"{RUN}/eval"
+ev = f"{RUN}/eval{a.eval_suffix}"
 if not os.path.exists(f"{ev}/DONE"):
     os.makedirs(ev, exist_ok=True)
     cmd = common(ev, final_level()) + ["--eval-only", a.eval_golden, "--Q", "1024"]
