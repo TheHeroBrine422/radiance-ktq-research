@@ -401,3 +401,4 @@ Next free number: **277**.
 | 293 | w305 decision-model PR #789: add Meteor-v1.5-27B / GLiDE-0.4B (+ check adjudex-0.8b-v7), full per-model verification vs reference code, 27B on real cards, readout TP2 (Sonnet high) | infra | none | running / open | 12-06 | — | — |
 | 294 | w296 oot kernel pass 6b (sequential 2 of 3) on hero/performance-optimizations-3 (rebased onto PR #150 head; rebuild + re-check first) (Opus medium) | kernels | P+D | running / open | 12-06 | — | experiments/296-perf6 |
 | 295 | w306 overnight trial of the break-day queue + 27B free-tensor LR probe (4–5 lrs, reads every 250k rows) aligned to the 0.8B map (Sonnet high, box2 HIP 0+1) | qad | none | running / open | 12-06 | — | experiments/306-alt-lr-probe |
+| 296 | w307 KTQ rename of the research repo's living content (rad-exl3-mix → radiance-ktq-research; EXL3-V3 → KTQ-V1, EXL3-V4 → KTQ-V2) on exp/w307-rename (Sonnet high) | infra | none | running / open | 12-06 | — | — |
