@@ -1,0 +1,9 @@
+model	file	tp	profile	c	ctx	cat	n_pairs	A_tok_s	B_tok_s	ratio_A_over_B	diff_mean	ci95_lo	ci95_hi	verdict	A_acc_len	A_accept	gap_p99_ratio	note
+qwen3.8-27b	qwen3.8-27b-exl3-v3-4.00bpw.rad	1	default	1	4096	code	3	101.23	84.98	1.1912	16.25	-58.18	90.68	within noise	3.908	0.415	0.997	paired by prompt + seed; arms run back to back, not interleaved in time
+qwen3.8-27b	qwen3.8-27b-exl3-v3-4.00bpw.rad	1	default	4	4096	code	3	225.36	258.15	0.873	-32.79	-92.1	26.53	within noise	2.872	0.267	0.994	paired by prompt + seed; arms run back to back, not interleaved in time
+qwen3.8-27b	qwen3.8-27b-exl3-v3-4.00bpw.rad	1	default	1	4096	mix	3	63.78	62.86	1.0146	0.92	-26.43	28.26	within noise	2.446	0.207	0.996	paired by prompt + seed; arms run back to back, not interleaved in time
+qwen3.8-27b	qwen3.8-27b-exl3-v3-4.00bpw.rad	1	default	4	4096	mix	3	198.45	224.34	0.8846	-25.88	-103.39	51.63	within noise	2.523	0.218	0.991	paired by prompt + seed; arms run back to back, not interleaved in time
+qwen3.8-27b	qwen3.8-27b-exl3-v3-4.00bpw.rad	1	default	16	4096	mix	3	296.85	273.97	1.0835	22.88	-44.46	90.23	within noise	2.702	0.243	0.996	paired by prompt + seed; arms run back to back, not interleaved in time
+qwen3.8-27b	qwen3.8-27b-exl3-v3-4.00bpw.rad	1	default	1	4096	prose	3	78.4	66.11	1.1859	12.29	6.03	18.55	pays	3.016	0.288	0.995	paired by prompt + seed; arms run back to back, not interleaved in time
+qwen3.8-27b	qwen3.8-27b-exl3-v3-4.00bpw.rad	1	default	1	32768	mix	3	72.77	67.74	1.0744	5.04	-10.86	20.93	within noise	3.06	0.294	0.994	paired by prompt + seed; arms run back to back, not interleaved in time
+qwen3.8-27b	qwen3.8-27b-exl3-v3-4.00bpw.rad	1	default	1	131072	mix	3	55.57	58.86	0.9441	-3.29	-31.87	25.29	within noise	2.964	0.281	0.998	paired by prompt + seed; arms run back to back, not interleaved in time
