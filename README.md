@@ -16,7 +16,7 @@ out-of-tree repo. This repo is the research side: quantizer, allocation and sear
 - **[keptn's models on Hugging Face](https://huggingface.co/keptn/models)**: KTQ quants of other models.
 - **Our Qwen3.8-27B releases (Hugging Face):**
   - [**KTQ-V1** (formerly EXL3-V3)](https://huggingface.co/Hero422/qwen3.8-27b-exl3-v3-rad): 16 sizes, 1.5–7.0 bpw.
-    The QAD-healed **V3.1** files (2.00–4.00) are in its `v3.1-qad/` folder.
+    The QAD-healed **KTQ-V1.1** files (formerly V3.1; 2.00–4.00) are in its `v3.1-qad/` folder.
   - [EXL3-V2](https://huggingface.co/Hero422/qwen3.8-27b-exl3-v2-rad): 16 sizes, 1.5–9.0 bpw.
   - [EXL3-V1](https://huggingface.co/Hero422/qwen3.8-27b-exl3-turboderp-ladder): our port of turboderp's EXL3 ladder.
 
@@ -65,7 +65,7 @@ vision tower and the drafter ride in the file but aren't counted.
   there.
 - **Speed:** int8 compute roughly doubles prefill over V2, and the mad codebook cuts dequant cost in decode.
 
-### KTQ-V1 + QAD (V3.1)
+### KTQ-V1.1 (KTQ-V1 + QAD; formerly V3.1)
 
 The V3.1 files keep the same codes, size and speed as KTQ-V1; only the scales are retrained by QAD against bf16 (~14.8M scored
 positions). The table gives mean KL per scored position, V3 → V3.1, with the paired per-document 95% CI. Neither read set was
