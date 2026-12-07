@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""figs.py -- figures for exl3-v2v3.tex from the repo's data files (run from the repo's paper/ directory by createpaper.sh)."""
+"""figs.py -- figures for ktq-paper.tex from the repo's data files (run from the repo's paper/ directory by createpaper.sh)."""
 import json, collections, re
 import numpy as np
 import matplotlib
@@ -14,17 +14,17 @@ def save(f, name):
     f.tight_layout(); f.savefig(f"fig/pdf/{name}.pdf"); f.savefig(f"fig/png/{name}.png", dpi=600); plt.close(f)
 
 # 1. board frontier
-d = json.load(open(f"{R}/tools/search/lb/results-2026-11-21.json")); P = d["params"]
+d = json.load(open(f"{R}/tools/search/lb/results-2026-12-06.json")); P = d["params"]
 ser = collections.defaultdict(list)
 for e in d["entries"]:
     n, g = e["name"], e.get("group", "")
     b, k = e["bytes"] * 8 / P, e["scores"].get("kld_mean")
     if k is None: continue
-    lab = {"exl3v3": "EXL3-V3 (ours)", "exl3v2": "EXL3-V2 (ours)", "iqr4": "IQR-V4", "iqr3": "IQR-V3", "ud": "unsloth UD (GGUF)"}.get(g)
+    lab = {"exl3v3": "KTQ-V1 (ours)", "exl3v2": "EXL3-V2 (ours)", "iqr4": "IQR-V4", "iqr3": "IQR-V3", "ud": "unsloth UD (GGUF)"}.get(g)
     if g == "exl3" and n.startswith("EXL3-SC"): lab = "EXL3 reference (SC)"
     if lab: ser[lab].append((b, k, e.get("gemm_us")))
 f, ax = plt.subplots(figsize=(W1, 2.6))
-sty = {"EXL3-V3 (ours)": ("C4", "D", "-"), "EXL3-V2 (ours)": ("C0", "o", ":"), "IQR-V4": ("C3", "s", "-"), "IQR-V3": ("C1", "s", ":"),
+sty = {"KTQ-V1 (ours)": ("C4", "D", "-"), "EXL3-V2 (ours)": ("C0", "o", ":"), "IQR-V4": ("C3", "s", "-"), "IQR-V3": ("C1", "s", ":"),
        "EXL3 reference (SC)": ("C2", "^", "--"), "unsloth UD (GGUF)": ("0.5", "x", "")}
 for lab, pts in ser.items():
     pts.sort(); x, y = [p[0] for p in pts], [p[1] for p in pts]
@@ -40,7 +40,7 @@ for lab in ("EXL3-V2 (ours)", "IQR-V4", "IQR-V3"):
     pts = sorted(p for p in ser[lab] if p[2]); c, m, _ = sty[lab]
     ax.plot([p[0] for p in pts], [p[2] / 1000 for p in pts], "-", color=c, marker=m, ms=3, lw=1, label=lab)
 ax.axhline(fp["gemm_us"] / 1000, color="k", ls="--", lw=0.8, label="official FP8")
-ax.axhspan(4.0, 4.3, color="C0", alpha=0.15, label="EXL3-V3 fast: target (est.)")
+ax.axhspan(4.0, 4.3, color="C0", alpha=0.15, label="KTQ-V1 fast: target (est.)")
 ax.set_xlabel("bits per weight"); ax.set_ylabel("GEMM ms / layer"); ax.set_ylim(0, 9)
 ax.legend(loc="center", bbox_to_anchor=(0.5, 0.66), ncol=2, fontsize=6); save(f, "speed")
 
@@ -162,3 +162,23 @@ ax.set_yticks(range(len(P27))); ax.set_yticklabels([p[0] for p in P27[::-1]], fo
 ax.set_xlabel("KL ratio vs paired control"); ax.set_xlim(0.89, 1.035); ax.grid(axis="y", alpha=0)
 save(f, "pairs27")
 print("figures written")
+
+# 8. KTQ-V1 against IQR-V4 and EXL3-V2 at equal size (leaderboard; log-KL interpolated linearly in bpw along each reference's own
+#    entries, no extrapolation): the table of the README, as a LaTeX fragment (fig/tab_ktq1.tex)
+import math
+def pts(group):
+    return sorted((e["bytes"] * 8 / P, e["scores"]["kld_mean"]) for e in d["entries"] if e.get("group") == group and e["scores"].get("kld_mean"))
+def at(ref, b):
+    for (b0, k0), (b1, k1) in zip(ref, ref[1:]):
+        if b0 <= b <= b1: return math.exp(math.log(k0) + (math.log(k1) - math.log(k0)) * (b - b0) / (b1 - b0))
+def fmt(k): return f"{k:#.3g}"
+iqr4, v2 = pts("iqr4"), pts("exl3v2")
+lines = []
+for e in sorted((e for e in d["entries"] if e.get("group") == "exl3v3" and e["scores"].get("kld_mean")), key=lambda e: e["bytes"]):
+    b, k, t1 = e["bytes"] * 8 / P, e["scores"]["kld_mean"], e["scores"]["top1"]
+    nm = e["name"].split("-")[2].replace("bpw", "")
+    def cell(ref):
+        r = at(ref, b)
+        return "---" if r is None else f"{fmt(r)} (${100 * (k / r - 1):+.0f}\\%$)".replace("$-", "$-")
+    lines.append(f"{nm} & {b:.3f} & \\textbf{{{fmt(k)}}} & {100 * t1:.1f}\\% & {cell(iqr4)} & {cell(v2)}")
+open("fig/tab_ktq1.tex", "w").write("\\\\\n".join(lines))  # rows joined by \\ ; the last \\ is in the .tex (a trailing \\ before \bottomrule breaks after \input)
