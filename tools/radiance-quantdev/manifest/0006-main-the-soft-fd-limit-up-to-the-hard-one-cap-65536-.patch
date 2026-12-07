@@ -1,0 +1,42 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hero <caleb@calebgj.io>
+Date: Tue, 17 Nov 2026 21:34:08 +0000
+Subject: [PATCH] main: the soft fd limit up to the hard one (cap 65536): a
+ manifest over ~600 donor files opens one descriptor per donor plus its
+ O_DIRECT reader (w201, 'Too many open files' at startup for the 2.0 mix)
+
+(cherry picked from commit fdca043b9f4899a4c78c931ea2743cd75d5f9beb)
+---
+ core/main.cpp | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/core/main.cpp b/core/main.cpp
+index 12feef00..a7ea5b37 100644
+--- a/core/main.cpp
++++ b/core/main.cpp
+@@ -10,6 +10,8 @@
+ #include <cstring>
+ #include <string>
+ 
++#include <sys/resource.h>
++
+ namespace {
+ 
+ /* The command line before 2.0 configured one model with flags. It is refused with the same
+@@ -24,6 +26,16 @@ int refuse_flags(int argc, char** argv) {
+ }  // namespace
+ 
+ int main(int argc, char** argv) {
++    /* w201: a manifest keeps one descriptor per donor file (its reads) and the load opens one O_DIRECT reader per donor
++     * as well, so a mix over ~600 level files passes a 1024 soft limit ("Too many open files" at startup). The soft limit
++     * goes up to the hard one, capped at 65536. */
++    {
++        struct rlimit rl;
++        if (getrlimit(RLIMIT_NOFILE, &rl) == 0 && rl.rlim_cur < rl.rlim_max) {
++            const rlim_t want = rl.rlim_max < 65536 ? rl.rlim_max : 65536;
++            if (want > rl.rlim_cur) { rl.rlim_cur = want; setrlimit(RLIMIT_NOFILE, &rl); }
++        }
++    }
+     std::string path;
+     bool check = false;
+     for (int i = 1; i < argc; ++i) {

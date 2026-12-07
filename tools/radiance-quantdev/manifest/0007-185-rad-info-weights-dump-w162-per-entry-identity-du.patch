@@ -1,0 +1,117 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hero <caleb@calebgj.io>
+Date: Sun, 15 Nov 2026 01:04:41 +0000
+Subject: [PATCH] #185 rad-info --weights-dump (w162): per-entry identity dump
+ (name, quantizer, options with src= masked, encoding, shape, layer / expert /
+ slot, plane bytes), --only NAMES
+
+The per-weight identity check of a final/ weight against its pack: one weight must dump the same header and the same
+plane bytes whichever container serves it (search/v3/run183/vload/cmp_dumps.py compares two dumps by name). Used for
+the identity runs of #185 step 4; --image-dump is unchanged.
+
+(cherry picked from commit 64735054ef25e940a67f25c25a02ef05323186b3)
+---
+ tools/rad_info.cpp | 61 +++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 60 insertions(+), 1 deletion(-)
+
+diff --git a/tools/rad_info.cpp b/tools/rad_info.cpp
+index a55ecf10..81e28252 100644
+--- a/tools/rad_info.cpp
++++ b/tools/rad_info.cpp
+@@ -16,6 +16,7 @@
+ #include <cstdio>
+ #include <cstring>
+ #include <map>
++#include <set>
+ #include <utility>
+ #include <vector>
+ 
+@@ -35,6 +36,8 @@ void usage() {
+         "      --bytes        print the file's size in bytes (a manifest's served size) and stop\n"
+         "      --image-dump OUT  write the file's bytes as radmix lays them out (for a manifest: the\n"
+         "                     mix file radmix would write; cmp against it is the identity test) and stop\n"
++        "      --weights-dump OUT  every entry's identity and plane bytes (--only NAMES: those names, one per\n"
++        "                     line); src= masked. The per-weight identity test of a final/ weight vs its pack\n"
+         "      --vocab        print the vocab summary and its normaliser chain, and stop\n"
+         "      --profile N    print the top N entries of the expert profile (default 20, 0 = all)\n"
+         "      --recipe       print the recipe the container was converted with, and stop\n"
+@@ -522,8 +525,47 @@ static int dump_image(const RadFile& f, const std::string& out) {
+     return 0;
+ }
+ 
++/* --weights-dump OUT [--only NAMES] (#185, w162): every entry (or those named in NAMES, one per line), in directory order:
++ * a header line per entry (name, quantizer, options with the src= path masked, the encoding's scheme and transform, rank
++ * and shape, layer, expert, slot, plane roles), then its planes' bytes. The identity check of a final/ weight against its
++ * pack: one weight must dump the same bytes whichever container serves it. */
++static int dump_weights(const RadFile& f, const std::string& out, const std::set<std::string>* only) {
++    FILE* o = std::fopen(out.c_str(), "wb");
++    if (!o) { std::perror(out.c_str()); return 1; }
++    bool ok = true;
++    std::vector<uint8_t> buf;
++    for (int64_t i = 0; i < f.entry_count() && ok; ++i) {
++        const RadFileEntry& e = f.entry(i);
++        const std::string name = f.str(e.name);
++        if (only && !only->count(name)) continue;
++        const RadEncoding& enc = f.encoding_at(e.enc);
++        std::string opts = f.str(e.options);
++        if (opts.find("src=") != std::string::npos) opts = opts.substr(0, opts.find("src=")) + "src=*";
++        std::string line = "W " + name + "\t" + f.str(e.quantizer) + "\t" + opts + "\t" + enc.scheme + "/" + enc.transform +
++                           "\trank " + std::to_string(e.rank) + " shape";
++        for (uint32_t d = 0; d < e.rank; ++d) line += " " + std::to_string(e.shape[d]);
++        line += "\tlayer " + std::to_string(e.layer) + " expert " + std::to_string(e.expert) + " slot " + std::to_string(e.slot) +
++                "\tplanes";
++        for (uint32_t k = 0; k < e.n_planes; ++k) {
++            const RadFilePlane& p = f.plane(e, (int)k);
++            line += std::string(" ") + enc.plane[k].role + ":" + std::to_string(p.bytes);
++        }
++        line += "\n";
++        if (std::fwrite(line.data(), 1, line.size(), o) != line.size()) ok = false;
++        for (uint32_t k = 0; k < e.n_planes && ok; ++k) {
++            const RadFilePlane& p = f.plane(e, (int)k);
++            buf.resize((size_t)p.bytes);
++            if (p.bytes && f.read_at(buf.data(), (int64_t)p.bytes, (int64_t)p.offset) < 0) ok = false;
++            if (ok && std::fwrite(buf.data(), 1, buf.size(), o) != buf.size()) ok = false;
++        }
++    }
++    if (std::fclose(o) != 0) ok = false;
++    if (!ok) { std::fprintf(stderr, "rad-info: --weights-dump %s failed\n", out.c_str()); return 1; }
++    return 0;
++}
++
+ int main(int argc, char** argv) {
+-    std::string path, image_dump;
++    std::string path, image_dump, weights_dump, only_file;
+     bool verbose = false, only_meta = false, only_vocab = false, only_recipe = false;
+     bool plugins = false, only_bytes = false;
+     std::string home = rad_home();
+@@ -551,6 +593,8 @@ int main(int argc, char** argv) {
+         else if (a == "--planes") planes_glob = next("--planes");
+         else if (a == "--plugins") plugins = true;
+         else if (a == "--image-dump") image_dump = next("--image-dump");
++        else if (a == "--weights-dump") weights_dump = next("--weights-dump");
++        else if (a == "--only") only_file = next("--only");
+         else if (a == "--bytes") only_bytes = true;
+         else if (a == "--home") home = next("--home");
+         else if (!a.empty() && a[0] == '-') {
+@@ -566,6 +610,21 @@ int main(int argc, char** argv) {
+     int s = f.open(path.c_str());
+     if (s < 0) return 1;
+     if (!image_dump.empty()) return dump_image(f, image_dump);
++    if (!weights_dump.empty()) {
++        std::set<std::string> names;
++        if (!only_file.empty()) {
++            std::FILE* nf = std::fopen(only_file.c_str(), "r");
++            if (!nf) { std::perror(only_file.c_str()); return 1; }
++            char b[1024];
++            while (std::fgets(b, sizeof b, nf)) {
++                std::string n = b;
++                while (!n.empty() && (n.back() == '\n' || n.back() == '\r' || n.back() == ' ')) n.pop_back();
++                if (!n.empty()) names.insert(n);
++            }
++            std::fclose(nf);
++        }
++        return dump_weights(f, weights_dump, only_file.empty() ? nullptr : &names);
++    }
+     if (only_bytes) { std::printf("%lld\n", (long long)f.size()); return 0; }
+ 
+     if (only_recipe) {
