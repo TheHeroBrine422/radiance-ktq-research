@@ -204,3 +204,6 @@ Candidates for v4 §1 "one combined set of kernels" [V4 cand. N8]; status open f
 - **Acceptance length as a standard read** for every quant candidate (c1–c8 is the typical use, with the drafter on); v4.md §1, B20.
 - **Drafter quantization** (DFlash2 / MTP drafters): quantize the drafter itself (KTQ / IQ8R), measure acceptance + speed; never tried.
 - **Drafter fine-tuning against the quantized trunk** (re-align the drafter to the quant's hidden states / outputs) if a recipe hurts acceptance.
+- **Acceptance is corpus-dependent** (code ≫ prose / chat): every acceptance read reports per category on a fixed labelled public mix.
+- **Spec decode at high concurrency** (user 12-07): is the drafter net positive or negative at c16 (and c8)? If negative, ship drafter-less
+  or lighter-drafter variants / runtime-flag guidance for heavily concurrent users. First data: w310's ON / OFF factor (#299).
