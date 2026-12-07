@@ -17,41 +17,50 @@
 % Every quantitative claim carries a LaTeX comment "% #NNN" with the experiment number in docs/experiments/INDEX.md
 % (the only place experiment status lives); "% LOG mm-dd" points to a dated entry in docs/experiments/log/.
 
-\title{\textbf{Mixed-width EXL3 for Qwen3.8-27B on AMD RDNA4:\\
-a measured allocation search (EXL3-V2), integer compute (KTQ-V1), scale-only distillation (V1.1) and the kernels under them}\\[6pt]
-\normalsize\colorbox{orange!20}{\textbf{Draft --- LLM-assisted, updated 4 December 2026; our own measurements, not peer reviewed}}}
+\title{\textbf{KTQ (Knapsack Trellis Quant) for Qwen3.8-27B on AMD RDNA4:\\
+measured mixed widths (EXL3-V2), integer compute (KTQ-V1, formerly EXL3-V3), scale-only distillation (KTQ-V1.1), the pipeline
+behind them and KTQ-V2 in research}\\[6pt]
+\normalsize\colorbox{orange!20}{\textbf{Draft --- LLM-assisted, updated 7 December 2026; our own measurements, not peer reviewed}}}
 \author{Hero422\\\small\url{https://github.com/TheHeroBrine422/radiance-ktq-research}}
-\date{4 December 2026}
+\date{7 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We describe three generations of EXL3 trellis quantisations of Qwen3.8-27B for the radiance inference engine on AMD
-Radeon AI PRO R9700 cards (gfx1201), and the evaluation discipline behind them. \textbf{EXL3-V2} (released; 16 sizes,
+We describe our trellis quantisations of Qwen3.8-27B for the radiance inference engine on AMD Radeon AI PRO R9700 cards
+(gfx1201), the pipeline that makes them, and the evaluation discipline behind them. \textbf{EXL3-V2} (released; 16 sizes,
 1.5--9.0 bits per weight) keeps EXL3's codes and gives every tensor its own width, chosen by a sensitivity model with a
 depth-compounding term, an exact dynamic-programming solver and $\sim$1,450 measured evaluations.
 % #63 #68 #69 #70
-On the challenge's private corpus its KL at equal size is 8--29\% below the reference EXL3 ladder, level with its
-contemporary IQR-V3 from 2.5 to 5\,bpw ($-8$ to $+5\%$) and 11--37\% below it from 5.5\,bpw, and its f16 prefill is twice as
-slow as IQR-V3's. % board JSON 2026-11-21, recomputed
-\textbf{KTQ-V1} (released 20 Nov.; 16 sizes, 1.5--7.0\,bpw) moves to integer compute: int8 activations, an integer
-byte-sum (``mad'') codebook, fractional rates in 1/8-bit steps, a stride-interleaved head, a bundled vision tower and
-DFlash2 drafter, and TP2/TP4 serving. Its quantiser stack is block-normalised diagonal output Hessians, a joint SwiGLU scale
-refit and tile coordinate descent; allocations come from a refit sensitivity model and a streaming search scored on
-held-out slices. % #207 #177 #33-28 #104 #77 #173 #183 #203
-On the public corpus (scored positions only) KTQ-V1's KL falls from 0.093 at 2.0\,bpw to 0.00078 at 7.0\,bpw; on the
-challenge board it is 13--24\% below IQR-V4 at equal size from 2.5 to 7.0\,bpw (3--9\% fewer bits at equal KL). % #208 #206; board JSON 2026-11-21
-\textbf{V1.1} retrains only the stored per-channel scales by distillation on 14.8M scored rows per size: $-23\%$ KL on
-the public corpus at 2.0\,bpw, shrinking to $-4\%$ at 4.0, where a few chat documents with human-written assistant text
-decide the mean. % #234
-Two kernel passes lowered batch-1 decode step time by 13--24\% and DFlash2 batch-4 step time by up to 40\%, measured against
-the community out-of-tree build's \texttt{main} (part of it a recovered regression), at unchanged stored bytes. % #243 #256
-Throughout we use paired per-document bootstrap intervals, state the seed floor, mark differences that one read cannot
-resolve, and list the negative results.
+\textbf{KTQ-V1} (Knapsack Trellis Quant; formerly EXL3-V3; released 20 Nov.; 16 sizes, 1.5--7.0\,bpw) moves to integer
+compute: int8 activations, an integer byte-sum (``mad'') codebook, fractional rates in 1/8-bit steps, a stride-interleaved
+head, a bundled vision tower and DFlash2 drafter, and TP2/TP4 serving. Its quantiser stack is block-normalised diagonal
+output Hessians, a joint SwiGLU scale refit and tile coordinate descent; allocations come from a refit sensitivity model, an
+exact knapsack and a streaming search scored on held-out slices. % #207 #177 #33-28 #104 #77 #173 #183 #203
+On the challenge leaderboard (private corpus) KTQ-V1's KL at equal size is 13--24\% below IQR-V4's from 2.5 to 7.0\,bpw and
+17--32\% below EXL3-V2's from 2.5 to 5.5\,bpw (V2 is lower at 6.5--7.0\,bpw, where int8 compute sets a floor); on the public
+corpus (scored positions only) its KL falls from 0.093 at 2.0\,bpw to 0.00078 at 7.0\,bpw. % #208 #206; lb/results-2026-12-06.json
+\textbf{KTQ-V1.1} (called V3.1 in earlier drafts, logs and set names) retrains only the stored per-channel scales by
+distillation on 14.8M scored rows per size: $-23\%$ KL on the public corpus at 2.0\,bpw, shrinking to $-4\%$ at 4.0, where a
+few chat documents with human-written assistant text decide the mean; the gain holds on the small-row decode-like path. % #234 #297
+Kernel passes lowered batch-1 decode step time by 13--24\% and DFlash2 batch-4 step time by up to 40\% against the
+community out-of-tree build's \texttt{main} (part of it a recovered regression), with later passes taking TP2 decode of the
+2.0\,bpw file from 70.4 to 79.6\,tok/s, all at unchanged stored bytes. % #243 #256 #282 #283 #284
+We lay out the pipeline step by step and summarise what we have measured toward \textbf{KTQ-V2}, with every unconfirmed result
+labelled. Throughout we use paired per-document bootstrap intervals, state the seed floor, mark differences that one read
+cannot resolve, and list the negative results.
 \end{abstract}
 
 \section{Setting}
+\textbf{Names.} KTQ is Knapsack Trellis Quant. On 6 December 2026 our formats were renamed: EXL3-V3 is now \textbf{KTQ-V1} (the
+QAD-healed V3.1 is \textbf{KTQ-V1.1}) and the planned EXL3-V4 is \textbf{KTQ-V2}; EXL3-V1 and EXL3-V2 were exllamav3-based
+ladders and keep their names. The tracker, logs, experiment titles and Hugging Face repository names still use the old
+names (the KTQ-V1 files are in \texttt{Hero422/qwen3.8-27b-exl3-v3-rad}). The research repository is
+\texttt{radiance-ktq-research}; the runtime is keptn's out-of-tree repository \texttt{codeberg.org/keptn42/radiance-ktq},
+which holds our kernels (\texttt{ktqi}, formerly \texttt{exl3i}) and the qwen35 plugin, keptn's own plugins for other
+architectures and the MoE kernels. % README; AGENTS.md Names; INDEX header
+
 \textbf{Task.} The radiance quantisation challenge~\cite{challenge} scores a quantised Qwen3.8-27B by its mean KL
 divergence to the bf16 model (teacher-forced, bf16 KV cache, the reference's top-512 distribution) on a private corpus
 drawn like two published ones (\emph{calib}: 10.26M tokens, 4,789 documents; \emph{public}: 1.69M tokens, 596
@@ -76,7 +85,7 @@ $W_q = \mathrm{diag}(s_u)\,H\,Q\,H\,\mathrm{diag}(s_v)$. Each $16\times16$ tile 
 16-bit state advances by $K$ bits per weight and a computed codebook maps the state to a value (EXL3-V1/V2: a byte-sum
 hash \texttt{mul1}; KTQ-V1: the integer \texttt{mad} hash, \S\ref{sec:kernels}). LDLQ~\cite{quip} (block GPTQ~\cite{gptq})
 feeds each 16-column block's error forward through the input Hessian $H_\text{in}$. Our driver wraps exllamav3's
-quantiser; the serving kernels are radiance plugins. \textbf{EXL3-V1}, our first entry, was a port of turboderp's
+quantiser; the serving kernels are radiance plugins (now the \texttt{ktqi} kernels of the \texttt{radiance-ktq} repository). \textbf{EXL3-V1}, our first entry, was a port of turboderp's
 published ladder to radiance; it established the serving path and the evaluation pipeline. % #74 #75
 
 \section{Methodology}\label{sec:method}
@@ -230,7 +239,8 @@ integer codebook up to $K7.5$ at its priced cost. % #126; v3.toml; #94 note 11-0
 is $\times1.0014$; on searched mixes, A8 against f16 rows reads $\times0.99$--$1.01$ at 2.5--3.5\,bpw but
 $\times1.05$--$1.07$ at 5--6\,bpw. % #26 #122 #172
 In the out-of-tree build kernel selection is by launch rows: 1--16 rows use the decode form on f16 rows, 17--128 a staged-slab form (f16 rows;
-int8 rows are opt-in), and 129 rows and up the A8 path. % #256 (PERFORMANCE.md)
+int8 verify rows are used automatically in the \texttt{qwen35\_ktq} plugin up to 5.1\,bpw since pass 3b, \S\ref{sec:perf}), and 129 rows
+and up the A8 path. % #256 #263
 
 \textbf{Int4 activations (A4) are out.} RDNA4's int4 matrix instruction multiplies int4 by int4, so A4 needs int4-grid
 weights. An A4 path was built and tested byte-exact, but quality was the obstacle: A4 on every MLP tensor failed its 0.8B
@@ -595,7 +605,22 @@ bpw & decode b1 & DF b4 & prefill 2K & TTFT\\
 (Table~\ref{tab:perf}) batch-1 decode with DFlash2 off is $\times0.77$--$0.87$ of \texttt{main} at 2--6\,bpw (TP2:
 $\times0.89$--$0.90$), and DFlash2 at batch 4 $\times0.60$--$0.67$. Int8 verify rows pay from 17 rows up to $K4$ and from 32--64
 rows at $K5/6$, at a KL cost of $+1\%$ (4.0), $+4$--$5\%$ (5.0) and $+13$--$15\%$ (6.0), a roughly constant $5\times10^{-5}$ to
-$10^{-4}$ absolute; it is opt-in. The one-pass table has no reversed second pass yet, and TP4 was not measured. % #256
+$10^{-4}$ absolute; it was opt-in at this point. The one-pass table has no reversed second pass yet, and TP4 was not measured. % #256
+
+\textbf{Passes 3b--6 (R9700, byte-identical files).} Pass 3b (\#263) re-verified the pass-3 changes on the out-of-tree repository's renamed main; int8
+verify rows became automatic per plugin (\texttt{qwen35\_ktq} up to 5.1\,bpw; the environment variable was removed) with KL rows
+identical to the old switch at 4, 5 and 6\,bpw; the move from radiance 2.4.1 to 2.5.0 shifted KL by $-0.8$ to $+1.4\%$ (CIs cover 1),
+which is unexplained. Pass 4 (\#277) found that a fractional-$K$ decode plan loaded four words per tile instead of two (it cost
+12--13\% at every non-integer $K$ in a microbenchmark, \#271; $+8.6$ to $+11\%$ for one row in the real kernel, \#277) and fixed it without a format change: batch-1 decode $\times0.964$ / $0.962$ / $0.986$
+at 2.0 / 2.5 / 4.0\,bpw with DFlash2 off, unchanged with DFlash2 on. Pass 5 (\#282--\#284) went through every kernel at fractional $K$
+(plain instead of non-temporal weight loads where they lose; 16-row $K4.25$ $+8.5\%\to+4.5\%$), TP2 (fused all-reduce plus norm,
+no prefetch beside the collective: decode $-8$ to $-11\%$ per step at batch 1, 2.00\,bpw 70.4 $\to$ 78.5\,tok/s) and a roofline
+pass (a four-stage GEMV at two-word fractional $K$, a spill fix for int8 verify at 49--128 rows: $-2$ to $-11\%$ at
+$K5.125$--$7.875$; TP2 2.00\,bpw 78.2 $\to$ 79.6\,tok/s). Pass 6 (\#286, \#294) split the TP2 head across ranks (decode
+$\times0.967$ at 2.00 and 4.00\,bpw; top-20 logprobs bit-equal) and skipped last-layer rows outside the output in prefill
+(8K prefill $\times1.018$ at TP1, $\times1.011$ at TP2; first-token KL $4\times10^{-5}$, rounding-level); several ideas were null
+(an RMSNorm-fused activation-quant kernel: faster alone, null end to end). A full profiling map over TP, batch, context, bpw
+and six models (\#299) is running and will plan the next pass. % #263 #277 #282 #283 #284 #286 #294 #299
 
 \section{Negative and null results}
 Table~\ref{tab:neg} lists them with their measured cost. Four patterns stand out. First, replacing the calibration input
@@ -731,8 +756,8 @@ arXiv:2210.17323.
 \bibitem{lsa} Prefrontal-AI, latent sparse attention (D-LSA), arXiv:2610.42147.
 \bibitem{ruler} C.-P.~Hsieh et al., RULER: what's the real context size of your long-context language models?,
 arXiv:2404.06654.
-\bibitem{ootrepo} keptn, \emph{radiance-exl3-oot} (out-of-tree EXL3 plugins for radiance),
-\url{https://codeberg.org/keptn42/radiance-exl3-oot}.
+\bibitem{ootrepo} keptn, \emph{radiance-ktq} (out-of-tree plugins for radiance; formerly radiance-exl3-oot),
+\url{https://codeberg.org/keptn42/radiance-ktq}.
 \bibitem{houtdata} Hero422, 27B $\Sigma dy^2$ diagonals,
 \url{https://huggingface.co/datasets/Hero422/qwen3.8-27b-hout-diag}.
 \end{thebibliography}
