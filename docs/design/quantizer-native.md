@@ -4,6 +4,9 @@ Status: **planning draft, 2026-11-20** — open questions for the user marked **
 (low or medium) agent after the plan is agreed. First targets: 27B equivalence → Qwen3.6-35B-A3B (real MoE, one card) →
 DS4.1-F-1017 routed experts + trunk.
 
+**Portability (user 12-07):** encoder + statistics must build for NVIDIA too (plain HIP → CUDA via hipcc, no serving-runtime deps); we
+test on RDNA4 only (maybe a 4070 smoke), keptn tests / tunes on rented NVIDIA. Serving stays RDNA4.
+
 ## Why
 
 Our quantizer today is Python + the exllamav3 fork (`tools/quantize/ourq.py`, `tools/quantize/exl3-patches/`) plus our own CPU tools (`tools/e3/`,
