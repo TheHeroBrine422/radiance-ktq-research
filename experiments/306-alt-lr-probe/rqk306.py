@@ -19,7 +19,7 @@ ENV = dict(os.environ, PYTHONPATH=f"{IN}/pylib-fla", QAD_PIPELINE=f"{CODE}/tools
            PYTHONDONTWRITEBYTECODE="1", TORCHINDUCTOR_COMPILE_THREADS="1", ROCR_VISIBLE_DEVICES=a.card, CARD=a.card,
            PYTORCH_HIP_ALLOC_CONF="garbage_collection_threshold:0.9,max_split_size_mb:256", MALLOC_MMAP_THRESHOLD_="1048576", MALLOC_TRIM_THRESHOLD_="67108864",
            PATH=f"{Q}/venv/bin:" + os.environ["PATH"])
-ENV.pop("HIP_VISIBLE_DEVICES", None); ENV.pop("CUDA_VISIBLE_DEVICES", None)
+ENV["RQ_ALLOW_K_CHANGE"] = "1"; ENV.pop("HIP_VISIBLE_DEVICES", None); ENV.pop("CUDA_VISIBLE_DEVICES", None)
 PY = f"{Q}/venv/bin/python"
 
 
@@ -33,7 +33,13 @@ if not os.path.exists(f"{rq}/DONE"):
     os.makedirs(lv, exist_ok=True)
     run([PY, f"{CODE}/experiments/306-alt-lr-probe/requant306.py", "--key", KEY, "--level-in", f"{LEVEL0}/trunk", "--level-out", f"{lv}/trunk", "--work", rq,
          *(["--params", f"{ck}/params.pt"] if ck else []), "--K", a.K, "--card", a.card], f"{OUT}/rq.log")
-for f in ("head", "R16.npy", "ab.safetensors", "map214.json"):
+mp = f"{lv}/map214.json"
+if not os.path.exists(mp):                      # the map's per-weight rate follows the new K (a copy; the level's own map is untouched)
+    m = json.load(open(f"{LEVEL0}/map214.json"))
+    for w in m["weights"].values():
+        if KEY in w.get("keys", []): w["rate"] = a.K
+    json.dump(m, open(mp + ".part", "w"), indent=1); os.replace(mp + ".part", mp)
+for f in ("head", "R16.npy", "ab.safetensors"):
     d = f"{lv}/{f}"
     if not os.path.lexists(d): os.symlink(os.path.realpath(f"{LEVEL0}/{f}"), d)
 print("requant:", open(f"{rq}/result.json").read(), flush=True)

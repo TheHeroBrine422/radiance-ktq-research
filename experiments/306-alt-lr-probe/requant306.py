@@ -75,7 +75,9 @@ def swap_level(lin, lout, tensors):
     for k, v in tensors.items():
         assert k in old, (k, "not in the layer file")
         if k.endswith(".mul1"): assert old[k].dtype == v.dtype and old[k].numel() == v.numel() == 1; continue     # the codebook marker: [1] in the level, a scalar in a job file
-        assert old[k].dtype == v.dtype and old[k].shape == v.shape, (k, old[k].dtype, v.dtype, old[k].shape, v.shape)
+        same = old[k].dtype == v.dtype and old[k].shape == v.shape
+        kchg = os.environ.get("RQ_ALLOW_K_CHANGE") == "1" and k.endswith(".trellis") and old[k].dtype == v.dtype and old[k].shape[:-1] == v.shape[:-1]
+        assert same or kchg, (k, old[k].dtype, v.dtype, old[k].shape, v.shape)     # K change (lead 12-07, rqk306): only the trellis's last dim (16·K) may differ
         old[k] = v
     save_file(old, os.path.join(lout, lf + ".part"), metadata=md or {}); os.replace(os.path.join(lout, lf + ".part"), os.path.join(lout, lf))
 
