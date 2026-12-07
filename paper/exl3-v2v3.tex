@@ -18,7 +18,7 @@
 % (the only place experiment status lives); "% LOG mm-dd" points to a dated entry in docs/experiments/log/.
 
 \title{\textbf{Mixed-width EXL3 for Qwen3.8-27B on AMD RDNA4:\\
-a measured allocation search (EXL3-V2), integer compute (EXL3-V3), scale-only distillation (V3.1) and the kernels under them}\\[6pt]
+a measured allocation search (EXL3-V2), integer compute (KTQ-V1), scale-only distillation (V1.1) and the kernels under them}\\[6pt]
 \normalsize\colorbox{orange!20}{\textbf{Draft --- LLM-assisted, updated 4 December 2026; our own measurements, not peer reviewed}}}
 \author{Hero422\\\small\url{https://github.com/TheHeroBrine422/radiance-ktq-research}}
 \date{4 December 2026}
@@ -35,14 +35,14 @@ depth-compounding term, an exact dynamic-programming solver and $\sim$1,450 meas
 On the challenge's private corpus its KL at equal size is 8--29\% below the reference EXL3 ladder, level with its
 contemporary IQR-V3 from 2.5 to 5\,bpw ($-8$ to $+5\%$) and 11--37\% below it from 5.5\,bpw, and its f16 prefill is twice as
 slow as IQR-V3's. % board JSON 2026-11-21, recomputed
-\textbf{EXL3-V3} (released 20 Nov.; 16 sizes, 1.5--7.0\,bpw) moves to integer compute: int8 activations, an integer
+\textbf{KTQ-V1} (released 20 Nov.; 16 sizes, 1.5--7.0\,bpw) moves to integer compute: int8 activations, an integer
 byte-sum (``mad'') codebook, fractional rates in 1/8-bit steps, a stride-interleaved head, a bundled vision tower and
 DFlash2 drafter, and TP2/TP4 serving. Its quantiser stack is block-normalised diagonal output Hessians, a joint SwiGLU scale
 refit and tile coordinate descent; allocations come from a refit sensitivity model and a streaming search scored on
 held-out slices. % #207 #177 #33-28 #104 #77 #173 #183 #203
-On the public corpus (scored positions only) V3's KL falls from 0.093 at 2.0\,bpw to 0.00078 at 7.0\,bpw; on the
+On the public corpus (scored positions only) KTQ-V1's KL falls from 0.093 at 2.0\,bpw to 0.00078 at 7.0\,bpw; on the
 challenge board it is 13--24\% below IQR-V4 at equal size from 2.5 to 7.0\,bpw (3--9\% fewer bits at equal KL). % #208 #206; board JSON 2026-11-21
-\textbf{V3.1} retrains only the stored per-channel scales by distillation on 14.8M scored rows per size: $-23\%$ KL on
+\textbf{V1.1} retrains only the stored per-channel scales by distillation on 14.8M scored rows per size: $-23\%$ KL on
 the public corpus at 2.0\,bpw, shrinking to $-4\%$ at 4.0, where a few chat documents with human-written assistant text
 decide the mean. % #234
 Two kernel passes lowered batch-1 decode step time by 13--24\% and DFlash2 batch-4 step time by up to 40\%, measured against
@@ -74,7 +74,7 @@ sweeps, and a 12\,GB consumer GPU for experiments on Qwen3.5-0.8B, which shares 
 sides, with per-channel scales $s_u$ (input) and $s_v$ (output), so that
 $W_q = \mathrm{diag}(s_u)\,H\,Q\,H\,\mathrm{diag}(s_v)$. Each $16\times16$ tile of $Q$ is coded by a bitshift trellis: a
 16-bit state advances by $K$ bits per weight and a computed codebook maps the state to a value (EXL3-V1/V2: a byte-sum
-hash \texttt{mul1}; V3: the integer \texttt{mad} hash, \S\ref{sec:kernels}). LDLQ~\cite{quip} (block GPTQ~\cite{gptq})
+hash \texttt{mul1}; KTQ-V1: the integer \texttt{mad} hash, \S\ref{sec:kernels}). LDLQ~\cite{quip} (block GPTQ~\cite{gptq})
 feeds each 16-column block's error forward through the input Hessian $H_\text{in}$. Our driver wraps exllamav3's
 quantiser; the serving kernels are radiance plugins. \textbf{EXL3-V1}, our first entry, was a port of turboderp's
 published ladder to radiance; it established the serving path and the evaluation pipeline. % #74 #75
@@ -109,14 +109,14 @@ Every 27B setting is therefore tested on at least two seed pairs, with rules on 
 arms with different heads and embeddings and read a 1\% effect as 22\%; it was withdrawn. % #104
 
 \textbf{How many documents decide a read.} On our report-only sets of 300--360 documents a read is decided by 17--42
-effective documents and a V3.1-against-V3 difference by 3--24; per-document differences have a heavy tail (Hill index 0.7--1.3, i.e.\
+effective documents and a V1.1-against-KTQ-V1 difference by 3--24; per-document differences have a heavy tail (Hill index 0.7--1.3, i.e.\
 infinite variance), the paired bootstrap interval covers the full-set answer only 42--91\% of the time on 50--100
 chat-style documents, and a deterministic small change has a CI half-width of 1.1--3.0\%. Candidates worth 0.3--2.6\%
 therefore cannot be settled by one such read. We report a single-best-document robustness column beside the ratios.
 % #258 #259 #241; preliminary (CPU analyses on stored per-document sums)
 
 \textbf{Held-out discipline.} Tune on fit data, judge on held-out data; never iterate against a verify set; public
-corpora are report-only. For V3.1 the project lead relaxed the verification set to $\sim$1M calibration rows and released the
+corpora are report-only. For V1.1 the project lead relaxed the verification set to $\sim$1M calibration rows and released the
 rest of calib into training (LOG 11-26); the final reads are held-out sets drawn from sources not used anywhere else.
 Hessians are collected over all of calib, verify documents included, by decision; the resulting bias is averaged over
 the whole corpus and judged small.
@@ -161,18 +161,18 @@ any choice. % #72
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{board}
 \caption{Challenge leaderboard (private corpus, 1.05M of its 7.9M positions scored; board snapshot of 21 Nov.\ 2026,
-\texttt{results.json}): mean KL against size for EXL3-V3 and EXL3-V2 (ours), IQR-V4 / V3, unsloth UD and the official FP8.
+\texttt{results.json}): mean KL against size for KTQ-V1 and EXL3-V2 (ours), IQR-V4 / IQR-V3, unsloth UD and the official FP8.
 Reference ladder: turboderp's SC set.}\label{fig:board}
 \end{figure}
 
 \begin{table}[t]\centering\small
 \caption{Leaderboard mean KL (board snapshot of 21 Nov.\ 2026). Left: EXL3-V2 with its contemporaries (IQR-V3, turboderp's
-SC set as the reference EXL3 ladder); right: the next generation (EXL3-V3, IQR-V4). Other formats at the nearest size (bpw in
+SC set as the reference EXL3 ladder); right: the next generation (KTQ-V1, IQR-V4). Other formats at the nearest size (bpw in
 brackets), where one lies within 0.17\,bpw.}\label{tab:board}
 \setlength{\tabcolsep}{3pt}\footnotesize
 \begin{tabular}{rlll|ll}
 \toprule
-bpw & EXL3-V2 & IQR-V3 & ref.\ EXL3 (SC) & EXL3-V3 & IQR-V4\\
+bpw & EXL3-V2 & IQR-V3 & ref.\ EXL3 (SC) & KTQ-V1 & IQR-V4\\
 \midrule
 1.98 & 0.1644 & --- & 0.2584 (1.94) & 0.0934 (2.00) & ---\\
 2.49 & 0.0666 & 0.0681 (2.46) & --- & 0.0448 (2.50) & 0.0611 (2.47)\\
@@ -194,8 +194,8 @@ bpw & EXL3-V2 & IQR-V3 & ref.\ EXL3 (SC) & EXL3-V3 & IQR-V4\\
 (log-KL interpolated in bpw) is level from 2.5 to 5\,bpw ($-8$ to $+5\%$, alternating) and 11--37\% lower from 5.5\,bpw up;
 read sideways that is within $\pm$2\% of IQR-V3's bits at equal KL to 5\,bpw and 2--12\% fewer from 5.5. It is 8--29\% below
 the reference EXL3 ladder (2--7\% fewer bits), and the dynamic GGUF quants on the board need 15--20\% more bits than V2 from
-2.5 to 5.5\,bpw. The next generation moved the frontier: EXL3-V3 is 13--24\% below IQR-V4 from 2.5 to 7.0\,bpw and 24--54\%
-below EXL3-V2 up to 4.5\,bpw; above $\sim$6.3\,bpw V2's larger sizes still read lower (V3's int8 activations set its floor,
+2.5 to 5.5\,bpw. The next generation moved the frontier: KTQ-V1 is 13--24\% below IQR-V4 from 2.5 to 7.0\,bpw and 24--54\%
+below EXL3-V2 up to 4.5\,bpw; above $\sim$6.3\,bpw V2's larger sizes still read lower (KTQ-V1's int8 activations set its floor,
 \S\ref{sec:kernels}). % board JSON 2026-11-21, recomputed
 The weakness is speed (Fig.~\ref{fig:speed}): EXL3's f16 trellis kernel takes $\sim$8.0\,ms per layer on the board,
 against 3.8--4.4 for IQR-V3 and 3.7 for the official FP8 checkpoint.
@@ -203,14 +203,14 @@ against 3.8--4.4 for IQR-V3 and 3.7 for the official FP8 checkpoint.
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{speed}
 \caption{Leaderboard trunk GEMM time per layer at 2,048 tokens (snapshot of 4 Nov.), and the design target set for
-EXL3-V3's int8 path before it was built (4.0--4.3\,ms, an estimate). Our own later harness reads the V3 A8 path at about
-IQR-V4's time at 4\,bpw (\S\ref{sec:perf}); the board lists no GEMM time for EXL3-V3 yet. The drop at EXL3-V2
+KTQ-V1's int8 path before it was built (4.0--4.3\,ms, an estimate). Our own later harness reads the KTQ-V1 A8 path at about
+IQR-V4's time at 4\,bpw (\S\ref{sec:perf}); the board lists no GEMM time for KTQ-V1 yet. The drop at EXL3-V2
 9.0\,bpw is presumably its 33 bf16 tensors, which run on plain 16-bit GEMMs.}\label{fig:speed}
 \end{figure}
 % #184
 
-\section{EXL3-V3: format and kernels}\label{sec:kernels}
-V3 was released on 18--20 November 2026 as 16 containers (1.5--7.0\,bpw), each a single file with the bf16 vision tower and
+\section{KTQ-V1: format and kernels}\label{sec:kernels}
+KTQ-V1 was released on 18--20 November 2026 as 16 containers (1.5--7.0\,bpw), each a single file with the bf16 vision tower and
 the DFlash2 drafter merged in, plus a host-embedding variant that keeps the token table in bf16 in host memory.
 % #207 #174-03 #197; releases/v3.1/HF-README
 Compared with V2: integer compute, the mad codebook, a larger and finer menu, a different head, and TP serving.
@@ -280,13 +280,13 @@ unbiased and deterministic); 7.0\,bpw fits two cards at 262,144 tokens. DFlash2 
 bundled container; image answer KL against bf16 is $\times1.0 / 1.3 / 1.6$ the text figure at $K2.5 / 4 / 6$, and A8
 alone gives $\times1.7$ (images are perturbation-sensitive; nothing singles out text-only Hessians). % #209 #211 #180 #182
 
-\section{EXL3-V3: quantiser stack as shipped}
+\section{KTQ-V1: quantiser stack as shipped}
 The frozen settings are pinned in one file (Appendix~\ref{app:settings}); Table~\ref{tab:stack} gives each with its status.
 Numbers are the 0.8B proxy (paired, 2--3 seeds) unless marked 27B. ``Base'' is our tuned one-sided quant (per-family
 damping, scaled Hessian). \S\ref{sec:27b} collects the 27B confirmations.
 
 \begin{table}[t]\centering\small
-\caption{Quantiser settings of the V3 ladder, by experiment number.}\label{tab:stack}
+\caption{Quantiser settings of the KTQ-V1 ladder, by experiment number.}\label{tab:stack}
 \begin{tabular}{@{}p{0.52\columnwidth}p{0.4\columnwidth}@{}}
 \toprule
 setting & status\\
@@ -363,13 +363,13 @@ inputs their \emph{already quantised} siblings produce: on the 0.8B this gave $0
 and stacked on $H_\text{out}$ and swj (whole 0.8B stack: Fig.~\ref{fig:stack}). The correction is specific to the
 sibling codes it was computed on, so it must run last, and in a mixed-width mix writers corrected on one width placed next
 to siblings of another are 8--24\% \emph{worse} than plain writers. On the 27B it did not pay: per-level writers 1.0067
-(negative), and a per-mix pass (D0) gave 0.983 [0.964, 1.005] on calib-style documents. Writers are plain in V3.
+(negative), and a per-mix pass (D0) gave 0.983 [0.964, 1.005] on calib-style documents. Writers are plain in KTQ-V1.
 % #87 #87-02 #87-08 #111 #105 #165
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{stack}
 \caption{0.8B proxy exploration: cumulative KL ratio against the tuned base as each step is added (mean of two seeds,
-measured, not multiplied). Of these steps V3 ships $H_\text{out}$ and swj; the writers did not transfer to the 27B and
+measured, not multiplied). Of these steps KTQ-V1 ships $H_\text{out}$ and swj; the writers did not transfer to the 27B and
 scale healing became the 27B distillation of \S\ref{sec:qad}.}\label{fig:stack}
 \end{figure}
 
@@ -423,7 +423,7 @@ cheap estimator appears. % #33-28 #33-24
 \item \textbf{Sequential writers: not shipped} (above).
 \end{itemize}
 
-\section{Allocation, search and the V3 release}\label{sec:alloc}
+\section{Allocation, search and the KTQ-V1 release}\label{sec:alloc}
 \textbf{Menu and model.} The knapsack menu has the trunk levels at $K\ge1$ (49 levels $K0.125$--$7.5$ were built), 62 head plans, 37 trellis
 embeddings and the \texttt{ssm\_ab} donors; each option is priced from measured A8 compute costs. The V2 sensitivity model
 was refit as kfit3 and then extended with one offset per (label, size) and a part curvature (M1), cutting the weighted
@@ -450,7 +450,7 @@ The long traces read below the short-document mean at every size scored whole (2
 degradation. % #208; releases/v3.1/HF-README
 
 \begin{table}[t]\centering\small
-\caption{EXL3-V3 release ladder: KL against bf16 and top-1 agreement on the public corpus (596 documents, 1.17M scored
+\caption{KTQ-V1 release ladder: KL against bf16 and top-1 agreement on the public corpus (596 documents, 1.17M scored
 positions). 1.5 and 1.75 are research points.}\label{tab:v3}
 \begin{tabular}{rrrr}
 \toprule
@@ -477,24 +477,24 @@ bpw (LM) & GiB & KL & top-1\\
 \end{table}
 % GiB includes the 2.58 GB vision tower + drafter; bpw excludes them. #208 #207
 
-\textbf{Against V2.} On the same 594 public documents, re-scored with each release's own engine, V3 is 20\%, 22\% and 16\%
+\textbf{Against V2.} On the same 594 public documents, re-scored with each release's own engine, KTQ-V1 is 20\%, 22\% and 16\%
 below V2 at 5.0, 5.5 and 6.0\,bpw, and 25\% \emph{above} V2 at 7.0\,bpw (V2 7.0 is the better file). Below 5\,bpw V2 is not a
 relevant baseline. At 245K-token context the long-trace column tracks the short-document one at every size. % HF card; #208
 
 \textbf{Against IQR-V4.} On our own 2.8M-position selection slice, IQR-V4's thirteen files read $+14$ to $+27\%$ worse
-than V3's picks before trimming and V3's KL is 13--21\% lower at equal size (0.13--0.55\,bpw fewer at equal quality). This
-is an \emph{in-sample} comparison for V3 (the picks were made on that slice), the slice reads 8--10\% harder than the board,
+than KTQ-V1's picks before trimming and KTQ-V1's KL is 13--21\% lower at equal size (0.13--0.55\,bpw fewer at equal quality). This
+is an \emph{in-sample} comparison for KTQ-V1 (the picks were made on that slice), the slice reads 8--10\% harder than the board,
 and the official score on the private corpus is still outstanding. A competitor check of a KL-guided IQR variant (a pull
 request to the engine; its own build, text-plane bits) read $-7$, $-12$ and $-24\%$ against IQR-V4 at about 3, 4 and
 5.5\,bpw, and $+16\%$, $+1\%$ and $-11\%$ against our \emph{pre-final} incumbents at those sizes, with decode 14--29\%
 slower and prefill about half of IQR-V4's. % #206 #194 #197
 Replacing our head by IQR's vocabulary-weighted head on our trunks matched ours at equal bytes. % #228
 
-\section{V3.1: scale-only distillation}\label{sec:qad}
-V3.1 keeps every code of the V3 file of the same size and retrains only the stored per-row and per-column scales
+\section{V1.1: scale-only distillation}\label{sec:qad}
+V1.1 keeps every code of the KTQ-V1 file of the same size and retrains only the stored per-row and per-column scales
 (log multipliers on $s_u$ and $s_v$ of every trunk tensor),
 by distillation against the bf16 model: forward KL to the stored bf16 top-512 distribution on scored positions,
-Adam with $\beta_2=0.99$, one epoch, with the quantised model's A8 activations in the loop (a real int8 forward). The format, size and speed are unchanged, so a V3.1 file is a drop-in replacement. % #165 #247; qad-ideas
+Adam with $\beta_2=0.99$, one epoch, with the quantised model's A8 activations in the loop (a real int8 forward). The format, size and speed are unchanged, so a V1.1 file is a drop-in replacement. % #165 #247; qad-ideas
 
 \textbf{Recipe.} The pilot on a $K2.5$ level compared several arms; scales-only on KL (arm A) won (verify 0.8955
 [0.879, 0.910], an xcorp slice 0.896 [0.850, 0.938]); block-MSE terms, norm gains, head scales, 8K windows, adapters and a
@@ -512,7 +512,7 @@ plan with at most one deep trace per rank after out-of-memory failures in deep w
 resume. % #227 #229 #233 #234
 
 \begin{table}[t]\centering\small
-\caption{V3.1 / V3 KL ratio (host-embedding files; paired per-document bootstrap 95\% CI), report-only sets never used
+\caption{V1.1 / KTQ-V1 KL ratio (host-embedding files; paired per-document bootstrap 95\% CI), report-only sets never used
 for training or choices. ``Public'': the challenge's public corpus (596 documents). ``New'': 356 documents from public
 sources not used anywhere in our pipeline. Bold: CI excludes 1.}\label{tab:v31}
 \begin{tabular}{rll}
@@ -529,7 +529,7 @@ bpw & public & new sources\\
 \end{table}
 % #234 #241; data/v31final/public-and-vram-2026-12-03.txt; jn/analysis-headline.md
 
-\textbf{Results.} V3.1 is better at every size on both sets (Table~\ref{tab:v31}); the gain shrinks with size from $-23\%$
+\textbf{Results.} V1.1 is better at every size on both sets (Table~\ref{tab:v31}); the gain shrinks with size from $-23\%$
 (2.0\,bpw, public) to $-4\%$ (4.0). On a third set of deliberately unusual text (rare scripts, math, legal, structured
 data, poetry, 137K--196K-token documents) the ratio runs from 0.871 at 2.0 to 0.985 at 4.0, no category worse beyond noise.
 The vram-embedding files read the same ratios within 0.03. On the calibration-style read set JV31 (422 verify documents) the
@@ -537,7 +537,7 @@ ratios are 0.820, 0.865, 0.929, 0.979 and 0.941 at 2.0--4.0 (the 3.5 and 4.0 int
 drawn from the training sources (JX31) 0.707, 0.659, 0.899, 0.815 and 1.002; part of JX31's gain is source familiarity
 (JN-gap at 2.5 reads 0.853, not 0.659). % #234 #241
 \textbf{Mean against median.} The mean is not the whole story. In the training-distribution learning curve (not held out)
-the final mean ratio against V3 is $0.72$, $0.78$, $0.86$, $0.84$ and $1.03$ at 2.0--4.0\,bpw while the median document's
+the final mean ratio against KTQ-V1 is $0.72$, $0.78$, $0.86$, $0.84$ and $1.03$ at 2.0--4.0\,bpw while the median document's
 is $0.82$, $0.89$, $0.94$, $0.96$ and $0.98$, with 165, 161, 159, 148 and 130 of 166 documents better; the median
 document's gain was still falling at 14.5M rows at every size (it grows as rows$^{0.4\text{--}0.6}$). % snapshots-j217.tsv; #265
 At 4.0\,bpw the mean wanders around 1 because one or two chat documents whose assistant turns are human- or
@@ -557,11 +557,11 @@ code-gradient probe. Teacher text helped model-written text but nothing on calib
 Stored bytes are unchanged by every pass; whole-model KL is judged against the reference within the rounding-level tier
 (about 0.1\% relative with the paired CI covering 1; byte identity as a bonus).
 
-\textbf{Pass 1 (V3 plugin, \#164, \#175, \#179).} Compile-time fractional lane plans, a K-split decode, fused decode and
+\textbf{Pass 1 (KTQ-V1 plugin, \#164, \#175, \#179).} Compile-time fractional lane plans, a K-split decode, fused decode and
 the A8 two-pass prefill, then an ISA lint and small-op fusion: end-to-end decode at $K4.125$ with a $K7$ head went from
-49.0 to 32.4\,ms per step (IQR-V4 S at the nearest size: 25.4--25.7 on the same card, so V3 was still about a quarter slower),
+49.0 to 32.4\,ms per step (IQR-V4 S at the nearest size: 25.4--25.7 on the same card, so KTQ-V1 was still about a quarter slower),
 8K prefill 2,390--2,404\,tok/s against 2,529 for IQR-V4 S at the 210\,W cap, with equal per-op time in a profile. Our
-harness read V3's A8 \texttt{gemm\_us} at about IQR-V4's ($\sim$3,970\,\textmu s at $K4$ on the board's scale). % #164 #175 #184
+harness read KTQ-V1's A8 \texttt{gemm\_us} at about IQR-V4's ($\sim$3,970\,\textmu s at $K4$ on the board's scale). % #164 #175 #184
 
 \textbf{Pass 2 (out-of-tree build, \#243).} The community out-of-tree plugin repository~\cite{ootrepo} serves the same
 containers byte for byte (KL rows identical on eight files). Against \emph{its} \texttt{main}, our
@@ -569,13 +569,13 @@ containers byte for byte (KL rows identical on eight files). Against \emph{its} 
 RX 9070 XT, 2.00\,bpw), batch-4 DFlash2 to $\times0.59$ ($\times0.54$ with int8 verify rows), prefill $+3$--$6\%$ and time
 to first token $\times0.56$--$0.76$. Part of the decode gain is recovering a launch-bound regression in that
 \texttt{main} (its batch-1 decode was 1.33$\times$ slower than our frozen build), which is a ratio against
-\texttt{main}, not against the V3 release build. Quality: prefill and 65--128-row verify are rounding-level; 17--64-row
+\texttt{main}, not against the KTQ-V1 release build. Quality: prefill and 65--128-row verify are rounding-level; 17--64-row
 verify reads $+0.18\%$ (2.0) / $+0.23\%$ (3.0), mostly one erratic document per size, accepted by the project lead.
 % #243 #242
 
 \begin{table}[t]\centering\small
 \caption{Pass 3 against \texttt{main} (ratios; below 1 is faster for step time and TTFT, above 1 for prefill tok/s). R9700 32\,GB
-at the 210\,W cap, TP1, one pass of 2--3 timed runs, V3 host-embedding files; absolute step times (DFlash2 off, ctx 0):
+at the 210\,W cap, TP1, one pass of 2--3 timed runs, KTQ-V1 host-embedding files; absolute step times (DFlash2 off, ctx 0):
 26.10 $\to$ 20.99\,ms (2.0), 32.65 $\to$ 26.44 (4.0), 41.30 $\to$ 35.77 (6.0).}\label{tab:perf}
 \begin{tabular}{rrrrr}
 \toprule
@@ -666,10 +666,10 @@ V = 4 hash codes, wider windows (\#254, \#262) & never reach mad $L16$ at $K2$/$
 \end{tabularx}
 \end{table*}
 
-\section{Ongoing work: toward EXL3-V4 (preliminary)}\label{sec:v4}
-\textbf{Scope.} V4 is a proposal for radiance's own ``official'' format, not a new leaderboard entry. Tiers by model
-popularity: an RTN IQ8R tier needing no calibration, a tier-2 PTQ of the V3 / IQR-V4 class, optionally a finer
-allocation, and QAD for the most popular models only. V4 ships as PTQ first with a format that is \emph{QAD-ready}
+\section{Ongoing work: toward KTQ-V2 (preliminary)}\label{sec:v4}
+\textbf{Scope.} KTQ-V2 is a proposal for radiance's own ``official'' format, not a new leaderboard entry. Tiers by model
+popularity: an RTN IQ8R tier needing no calibration, a tier-2 PTQ of the KTQ-V1 / IQR-V4 class, optionally a finer
+allocation, and QAD for the most popular models only. KTQ-V2 ships as PTQ first with a format that is \emph{QAD-ready}
 (fields that cost nothing at initialisation), builds its kernels on the community out-of-tree plugins (dense and MoE
 in one set; \S\ref{sec:perf}), and aims at a shared, versioned calibration corpus for others to use. Compute discipline:
 a recipe too expensive to run for many models is not a recipe. % v4.md §1--2; #249 #250
@@ -685,13 +685,13 @@ control, one seed per arm, no paired CI yet). % #240 #253
 K$_\text{eff}$ at $K2$ (window $L24$ to $L16$; i.i.d.\ test against mad $L16$) and would halve the dequant ALU at $K\le2$,
 which is 65\% of the 2.0\,bpw pick's trunk weights; mad $L16$ is within 0.001--0.006\,bit of an ideal random table, so quality ideas on codes are
 worth $\le0.04$\,bit. % #262 #254 #235
-\item \emph{Allocation.} The 16 V3 picks are well described by one 336-number shape plus a per-family offset per size
+\item \emph{Allocation.} The 16 KTQ-V1 picks are well described by one 336-number shape plus a per-family offset per size
 (residual SD 0.15\,bit), which suggests anchor searches at a few sizes plus shifted allocations and a short QAD;
 the redteam read cautions that the regularity may come from our own allocator, and that most candidates worth
 0.3--2.6\% cannot be read on one 50--100-document set. % #257 #258
 \item \emph{QAD scaling.} The median document's gain grows with rows$^{0.4\text{--}0.6}$ at every size with no plateau at
 14.5M rows; the usable learning rate is capped by a few blow-up documents. % #265
-\item \emph{Re-tests.} V3 settings adopted at or below the noise floor ($H_\text{out}$ at $\le K3.5$, the residual block
+\item \emph{Re-tests.} KTQ-V1 settings adopted at or below the noise floor ($H_\text{out}$ at $\le K3.5$, the residual block
 order, scale-refit polish, mad-only heads, the swj cap at $K4.5$) are queued for a re-test on stored per-document data with a
 heavy-tail-aware statistic, then one ablation read each. % v4.md §5A; #258 #264
 \item \emph{Kernels.} A third pass (two-pass MoE prefill, a per-$K$ start row for int8 verify) is running. % #263
@@ -700,14 +700,14 @@ heavy-tail-aware statistic, then one ablation read each. % v4.md §5A; #258 #264
 \section{Runtime options and infrastructure}
 \textbf{Planned: latent sparse attention.} D-LSA~\cite{lsa} would let each query in the 16 full-attention layers read
 only part of the cache through a released 6.3\,MB fp32 map, as an off-by-default runtime option for 256K--750K-token
-contexts. Components have been ported and unit-tested against the reference, but it is not part of the V3 release and we
+contexts. Components have been ported and unit-tested against the reference, but it is not part of the KTQ-V1 release and we
 report no end-to-end measurement. % docs/side/lsa.md; no INDEX row
 
-\textbf{Donated compute and the ladder.} The V3 ladder was built through a restartable local driver that runs per-tensor
+\textbf{Donated compute and the ladder.} The KTQ-V1 ladder was built through a restartable local driver that runs per-tensor
 jobs on persistent quantiser workers (about 370 $K2.5$ jobs per hour on one R9700 at three processes, byte-identical to
 one process per job), on the same hosts as the search; the donor-compute design rad-quant-at-home (a job queue that accepts a
 result by score: the server decodes the codes and checks the Hessian-weighted proxy error against a band) exists as public
-infrastructure but was not used for the V3 ladder. % #143 #158 #160
+infrastructure but was not used for the KTQ-V1 ladder. % #143 #158 #160
 
 \section*{Acknowledgements}
 turboderp (EXL3, exllamav3); Deadcode (radiance, the challenge, IQR); keptn (the out-of-tree plugin repository
@@ -749,10 +749,10 @@ and calibration slice. The DP uses 1\,MiB byte buckets with nearest rounding and
 multiple-choice knapsack, used first, was exact only on hull points and could not take the directional term. Search
 queue kinds: the mean model's mix per size; Thompson mixes; local search around the best measured mix; exploration under
 tilted sensitivities; targeted swaps for options without direct data. Shares between kinds adapt to how often each beats
-its producing fit. The final fit under-predicted K1-dominated swaps by 20\% (36\% cross-validated), so V3's model gives K1
+its producing fit. The final fit under-predicted K1-dominated swaps by 20\% (36\% cross-validated), so KTQ-V1's model gives K1
 its own factor. % #13 #44 #70 #71
 
-\subsection{Quantiser settings as shipped (V3 ladder)}\label{app:settings}
+\subsection{Quantiser settings as shipped (KTQ-V1 ladder)}\label{app:settings}
 \begin{center}\small
 \begin{tabularx}{\textwidth}{lX}
 \toprule
@@ -775,7 +775,7 @@ rotation seed & 0 for shipped quants; other seeds only to measure noise\\
 \bottomrule
 \end{tabularx}\end{center}
 
-\subsection{V3.1 distillation settings}\label{app:qad}
+\subsection{V1.1 distillation settings}\label{app:qad}
 \begin{center}\small
 \begin{tabularx}{\textwidth}{lX}
 \toprule
@@ -798,12 +798,12 @@ pool / slice & role & documents & notes\\
 \midrule
 fit & model fitting, 0.8B swj statistics & 551 & \\
 search & accept/reject, goldens, early stopping & 583 & 2 long ($\sim$250K-token) documents\\
-qad & $H_\text{out}$ collection, swj fit, V3.1 distillation & 2,799 & \\
-verify & finals only (V2--V3); partly released into V3.1 training (LOG 11-26) & 856 & 4 long documents\\
+qad & $H_\text{out}$ collection, swj fit, V1.1 distillation & 2,799 & \\
+verify & finals only (EXL3-V2, KTQ-V1); partly released into V1.1 training (LOG 11-26) & 856 & 4 long documents\\
 \midrule
 xcorp & statistics only: 96M tokens rebuilt from calib's upstream sources & --- & line-level deduplicated against calib and public\\
-xgap & labelled superset for V3.1 (new public sources, 28 code languages, multilingual, long) & 89,610 & 179M tokens (\#217)\\
-JN-calib / JN-gap / JN-ood & report-only V3.1 reads, 13-gram deduplicated against all our corpora & 349 / 356 / 305 & \#241\\
+xgap & labelled superset for V1.1 (new public sources, 28 code languages, multilingual, long) & 89,610 & 179M tokens (\#217)\\
+JN-calib / JN-gap / JN-ood & report-only V1.1 reads, 13-gram deduplicated against all our corpora & 349 / 356 / 305 & \#241\\
 \bottomrule
 \end{tabularx}\end{center}
 Pools keep the corpus's category mix and are fixed once; one amendment (1 Nov.) moved 11 qad documents to verify. A ledger
@@ -843,7 +843,7 @@ V2 search & $\sim$1,450 evaluations, 1.5--5\,min each, two R9700\\
 one 27B ladder level & $\sim$37\,min on one R9700 with $H_\text{out}$ on the block-diagonal path (about 190\,min dense), plus CPU packing; swj fit $\sim$31 card-hours over the ladder (21 with 8 sources per pass)\\
 ladder throughput & 20 $K2.5$ jobs: 211 jobs/h per process, 370 jobs/h with three persistent workers on one card (\#143)\\
 27B $\Sigma dy^2$ collection & 1,077\,min for 1,923 sequences on two cards (fp32)\\
-V3.1 QAD & $\sim$7--8\,h of four R9700 per size, 14.8M scored rows\\
+V1.1 QAD & $\sim$7--8\,h of four R9700 per size, 14.8M scored rows\\
 0.8B quant + evaluation & a few minutes per arm on a 12\,GB GPU\\
 \bottomrule
 \end{tabularx}\end{center}
