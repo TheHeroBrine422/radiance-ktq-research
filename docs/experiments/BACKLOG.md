@@ -199,3 +199,8 @@ Candidates for v4 §1 "one combined set of kernels" [V4 cand. N8]; status open f
 - Proxy negatives to reconsider at 27B · old BACKLOG:419-432 · stale / done (#88, #33-22, #78-03).
 - Mining-review leftovers (11-05) · old BACKLOG:270-277 · stale (consumed; kernel ideas in `design/kernel-opts.md`).
 - Learned A8 clip ratios · old BACKLOG:811 · downgraded: #26.
+
+## Speculative decoding (user 12-07)
+- **Acceptance length as a standard read** for every quant candidate (c1–c8 is the typical use, with the drafter on); v4.md §1, B20.
+- **Drafter quantization** (DFlash2 / MTP drafters): quantize the drafter itself (KTQ / IQ8R), measure acceptance + speed; never tried.
+- **Drafter fine-tuning against the quantized trunk** (re-align the drafter to the quant's hidden states / outputs) if a recipe hurts acceptance.
