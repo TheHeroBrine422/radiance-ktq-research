@@ -3,16 +3,17 @@
 
 Non-LFS files (LICENSE, NOTICE, README, small licences) have only a git blob sha1, so for those the size is compared
 and the blob sha1 is checked against `git hash-object`-style sha1 of the local copy when LOCAL_DIR is given.
-Token from /workspace/.hf_token (never printed). Prints one line per file and a summary; exit 1 on any mismatch/missing.
+Token from /workspace/.env HF_TOKEN (never printed). Prints one line per file and a summary; exit 1 on any mismatch/missing.
 """
 import json
 import os
 import sys
+import subprocess
 import urllib.request
 
 manifest = sys.argv[1]
 repo = sys.argv[2] if len(sys.argv) > 2 else "Hero422/radiance-decision-models"
-tok = open("/workspace/.hf_token").read().strip()
+tok = subprocess.run(["/workspace/rad-local/bin/token.sh", "HF_TOKEN"], capture_output=True, text=True, check=True).stdout.strip()
 
 
 def get_all(url):
