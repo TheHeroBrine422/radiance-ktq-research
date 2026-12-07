@@ -5,6 +5,7 @@
 | [`ROADMAP.md`](ROADMAP.md) | plans by release (V3, V3 extras, V4 = QAD and after), research method and infrastructure, data | current |
 | [`design/v3.md`](design/v3.md) | the KTQ-V1 (formerly EXL3-V3) design: int8 / int4 compute, ladder and codebooks, quantizer stack, production pipeline, embedding, head, solver, search, order of work | current (2026-11-07), open decisions marked **[decide]** |
 | [`design/v4.md`](design/v4.md) | KTQ-V2 (formerly EXL3-V4) candidate experiments (draft, 12-02): PTQ candidates from KL-IQR V2, PR #758, backlog, finals lessons; QAD-ready format fields; test protocol |
+| [`design/v4-pipeline.md`](design/v4-pipeline.md) | the whole KTQ pipeline as a flowchart (inputs → statistics → encode → allocation → search → healing → assembly → runtime → evaluation), per step: cost, tier, measured evidence (INDEX #s), open levers; where the chances look best (12-07) |
 | [`design/quantizer-native.md`](design/quantizer-native.md) | native fused KTQ-V1 quantizer in radiance libquant: what exists, what our format needs, open questions, staged plan | planning draft (2026-11-20) |
 | [`design/dsv4.1f.md`](design/dsv4.1f.md) | DeepSeek-V4.1-Flash-1017 in KTQ-V1: scope, parameter / decode-read inventory, the four quantization targets, offload model, routed-expert codebook frontier, encoder plan | draft (2026-11-20) |
 | [`design/eval-data.md`](design/eval-data.md) | V3's evaluation and statistics data: roles of calib / xcorp / own traces / RULER, goldens, self-generated text, xcorp as a statistics source | current (2026-11-07) |
