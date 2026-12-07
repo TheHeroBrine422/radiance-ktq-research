@@ -1,0 +1,578 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hero <caleb@calebgj.io>
+Date: Thu, 5 Nov 2026 00:36:35 +0000
+Subject: [PATCH] docs: --kld-serve, the record field, scripts/kldgold.py;
+ DESIGN-kld-serve.md
+
+GUIDE lists the two flags and the request field; TOOLS has the section on
+recording references while serving (what changes, the cost, crash safety);
+kldgold.py validates a sparse reference row by row and merges several.
+DESIGN-kld-serve.md: the design, its risks, what was tested and what needs a
+card.
+
+(cherry picked from commit d70a73f99c91d2c7ac3980cb5eaf9e787dddbbf7)
+---
+ DESIGN-kld-serve.md | 252 ++++++++++++++++++++++++++++++++++++++++++++
+ docs/TOOLS.md       |  64 +++++++++++
+ scripts/README.md   |   1 +
+ scripts/kldgold.py  | 208 ++++++++++++++++++++++++++++++++++++
+ 4 files changed, 525 insertions(+)
+ create mode 100644 DESIGN-kld-serve.md
+ create mode 100755 scripts/kldgold.py
+
+diff --git a/DESIGN-kld-serve.md b/DESIGN-kld-serve.md
+new file mode 100644
+index 00000000..fa0d7fb4
+--- /dev/null
++++ b/DESIGN-kld-serve.md
+@@ -0,0 +1,252 @@
++# Per-request teacher distributions from a serving engine (`--kld-serve`)
++
++Branch `qc-kld-serve`, on radiance 1.17.0. A server that serves users as usual can also record,
++for the requests that ask, the reference rows `--kld-record --kld-top K` writes: at every position
++of the request (its prompt and the tokens it generated), the K most likely tokens with their exact
++log-probabilities, the mass of the rest, the next token's NLL and the row's entropy. One golden
++directory per tag; each request's rows are appended whole or not at all.
++
++## What `--kld-record` does today (the path reused)
++
++- `Request::score` asks for a logits row at every prompt position. `BatchBuilder::build` appends
++  one `out_ids` row per token of a scoring entry's prefill chunk, after the sampler's rows, on
++  trunk passes only (`draft_pass == 0 && tok_shift == 0`). The sampler and the card's acceptance
++  never see them.
++- The plugin sizes its logits buffer from `RadBuildCtx::max_out_rows` (`max_tok + max_seqs` in KL
++  mode, 0 otherwise; `Geom::max_logit_rows` takes the larger).
++- After the step, `Engine::score_rows` copies the scored rows of every rank's vocabulary shard to
++  pinned host memory and hands them to `Kld::score`, which picks the head and sums the row on the
++  CPU (`Kld::record_row`; worker threads, blocking the step loop) and `pwrite`s each row at its
++  final offset.
++- KL mode turns off pipelining (a pass issued ahead would overwrite the rows before the copy),
++  speculation and the prefix cache for the whole run.
++
++**Note for the lead:** in 1.17.0 the KL recorder does its top-K on the CPU from full f32 rows;
++`r4d_rowtopk_bf16` is used only by the DFlash/DSpark drafters' coarse heads, not by
++`--kld-record`. The server path reuses the KL recorder's CPU code (bit-identical rows by
++construction). A device top-K would need a new op in the plugin's graph behind the head; it is left
++as a follow-up (below).
++
++## Design: a scoring pass per recorded request
++
++A recorded request runs exactly like any other request. When it has finished, the HTTP handler
++submits one internal **scoring pass**: a `Request` whose prompt is the finished sequence (prompt
++plus generated tokens), `max_tokens = 1`, greedy, `score = true`, with the original request's
++priority, LoRA adapter and control vector. The pass is a prefill like a KL-mode document. Its rows
++are computed by the KL recorder's code and written to a per-request staging file. Once the pass has
++finished, the handler appends the staged rows to the tag's golden and answers.
++
++`max_tokens: 0` together with `record` skips generation: only the scoring pass runs. That is the
++golden-recording case (a corpus document per request), and it costs one prefill, as
++`--kld-record` does.
++
++Why a separate pass rather than scoring the request's own prefill and decode steps:
++
++- **Non-recorded requests and the recorded request's own generation are untouched.** They keep
++  the prefix cache, speculation, pipelining and every scheduling decision they had. Only the
++  scoring pass is special.
++- **Every row is a trunk prefill row**, which is what `--kld-ref` later compares against
++  (candidates are scored by prefill). Decode rows under speculation would need the verify rows of
++  accepted drafts only, a tree's paths, rows issued ahead with card-side acceptance, and MTP or
++  DFlash passes that share the logits buffer. A prefill pass avoids all of that: with speculation
++  on, the drafter's passes are `draft_pass != 0` and are never scored, so the rows are always the
++  target model's.
++- **Preemption, chunked prefill and concurrency** are then the KL mode's, which already handles
++  them: a span names `(request, pos0, n)`, and a row recomputed after a preemption overwrites its
++  staged copy.
++
++Cost: a generating recorded request pays one more prefill of prompt + output. Prefill is
++cheap per token next to decode, so this matters only when the prompt is much longer than the
++output. The golden case (`max_tokens: 0`) pays nothing extra.
++
++## Changes, and what they mean for requests that do not record
++
++Everything is gated by the new flag `--kld-serve DIR` (off by default). With the flag off, no code
++path changes: every new branch tests `Config::kld_serve` or `Request::score`, which only KL mode
++and scoring passes set.
++
++1. **Config** (`core/rad_core.h`, `core/config.cpp`): `--kld-serve DIR` and `--kld-serve-rows N`
++   (default 512), the most scored rows one step carries. Refused together with `--kld-record`,
++   `--kld-ref` or `--calib-corpus`.
++2. **Logits buffer** (`engine_bringup.cpp`, `batch.cpp` carve): with the flag, `max_out_rows` =
++   the sampler's own maximum, `min(max_seqs * (1 + spec), max_tok)`, plus `N`. KL mode is unchanged.
++   *Cost with the flag on, for every request:* `N` more f32 logits rows on each rank (512 rows ×
++   124160 columns × 4 B = 254 MiB a rank for Qwen3.8 at TP2 with a sharded head, 508 MiB with
++   the whole vocabulary on each rank), taken from the KV pool's budget, and `N` more `out_ids`
++   slots in the staging arrays. A step without a scoring pass computes exactly the rows it did
++   before (`n_out` is unchanged, so the head does no extra work). **Caveat:** the head op is
++   declared with `M` in `[1, max_logit_rows]`. A larger upper bound can add kernel bands above
++   the old one, and if a library resolves a band at its upper bound, the head kernel chosen for
++   large-M steps can change. On libref, rows do not depend on the kernel or M, and the test checks
++   that outputs are byte-identical with and without the flag. **On a card this needs a GPU check**
++   (same request with the flag off and on, compare logprobs).
++3. **Scheduler** (`core/sched/scheduler.cpp`):
++   - a scoring pass takes **no prefix-cache hit** and no tier restore (`admit_one`: the lookup is
++     skipped when `Request::score`). It is still published to the cache when it finishes, like any
++     prefill;
++   - **per-step cap**: the scoring passes in one step take at most `N` prefill tokens together
++     (`plan_chunk` clamps a scoring pass's budget to what is left of `N`, rounded to the chunk
++     quantum). A pass that finds the cap spent waits for the next step without holding up the
++     requests behind it (the running walk skips it, and admission asks the next request). This
++     bounds the logits rows, the pinned host buffer and the step-loop stall;
++   - **no step issued ahead behind a step that carries scored rows** (`step_next_locked` returns
++     null when the step's plan holds a scoring entry). Only those steps lose the one step of
++     overlap. KL mode has pipelining off anyway.
++4. **Engine** (`core/engine.cpp`, `core/engine_kld.cpp`):
++   - the scored rows are copied to pinned host memory **on each rank's stream right behind the
++     model pass and ahead of the sampler and any drafter pass** (beside `issue_scored_rows`, the
++     `/v1/systemone` path). A drafter that writes the shared logits buffer, or a step issued
++     ahead, can then no longer overwrite them. KL mode uses the same copy now: same bytes, issued
++     earlier;
++   - after collection, `score_rows` syncs the other ranks' streams and hands the rows to the KL
++     recorder (KL mode) or to the scoring passes' jobs (server). Rows are processed before the
++     commit that finishes a request, so the request's rows are all staged by the time its sink
++     reports done;
++   - the pinned buffer is `N` rows a rank, allocated at startup;
++   - a recording error in a serving step (I/O, a row count that disagrees with the plan) cancels
++     the scoring passes of that step and keeps the engine running. In KL mode it still stops the
++     run.
++5. **Rows** (`core/kld.cpp`): `Kld::record_row`'s sparse branch moves into a free function
++   `kld_top_row`, which both the KL recorder and the server's jobs call: the same arithmetic,
++   bit for bit.
++6. **Store** (`core/kld_serve.{h,cpp}`, new): `KldStore` holds `DIR/<tag>/`, `KldJob` one scoring
++   pass's staging (`DIR/<tag>/.staging/<n>.part`, sized at creation, rows `pwrite`n at their
++   offset, a seen-mark per row).
++7. **Server** (`core/server/oai.cpp`, `server.cpp`): the `record` field, the scoring pass, the
++   commit, and a `record` block in the response.
++
++### The request
++
++```json
++POST /v1/completions
++{"prompt": [token ids] | "text", "max_tokens": 0,
++ "record": {"top": 512, "tag": "calib-verify", "source": "rich",
++            "score_from": 0, "gen": [[lo, hi], ...]}}
++```
++
++- `top` (1 to `min(8192, n_vocab)`) and `tag` (`[A-Za-z0-9._-]`, at most 64 characters, not
++  starting with `.`) are required. A tag keeps one `top` and one model for its whole life.
++- `source` is the document's `source` in `kld.json`, default the tag. `score_from` is as in a KL
++  corpus.
++- `gen` optionally gives the half-open token-position ranges whose *predicted* token is marked
++  in `gen.u8` (rows predicting a position in a range get 1). By default these are the generated
++  tokens, so a `max_tokens: 0` request marks nothing; a corpus client passes the document's
++  assistant spans.
++- `/v1/completions` and `/v1/chat/completions` in the OpenAI shape, non-streaming. Each prompt ×
++  `n` choice is one document, and they commit together. Refused with 400 when the server was
++  started without `--kld-serve`, with `stream`, with media, with `n` > 1 together with
++  `max_tokens: 0`, in another API shape, or with bad fields (an unknown `record.*` key, a tag
++  that keeps another `top`).
++- Response: the usual body plus `"record": {"tag", "docs": [{"doc", "row0", "rows", "tokens"}]}`.
++  With `max_tokens: 0`: `{"object": "kld.record", "model", "record", "usage"}`.
++- The prompt is tokenised as `/v1/completions` tokenises (with the tokenizer's BOS rule). For
++  goldens that must match an existing corpus token for token, send token ids.
++
++### The golden directory
++
++`DIR/<tag>/` holds `kld.json`, `tokens.i32`, `top.bin`, `rows.f32` (`radiance-kld-top-1`, exactly
++as `--kld-record --kld-top K` writes them, so `--kld-ref DIR/<tag>` reads it directly) plus
++`gen.u8` (one byte a row, our tools' mask). Each `docs[]` entry also has `id` (the HTTP request's
++id), `tag`, `choice` and `created`. `corpus` is `kld-serve:<tag>`, `corpus_fnv1a64` the FNV-1a of
++`tokens.i32`.
++
++**Crash safety.** A commit, under the tag's lock: check every row of every job was written; append
++each job's rows from staging to the four data files; `fsync`; write `kld.json.tmp`, `fsync`,
++rename over `kld.json`, `fsync` the directory. `kld.json` is the only record of what is valid.
++When a tag is opened (first use after a start), its files are truncated to the sizes `kld.json`
++gives, and `.staging/` is emptied. A crash at any point therefore leaves either the old golden or
++the new one. One HTTP request's documents commit together, all or none.
++
++`scripts/kldgold.py validate DIR` checks a golden (sizes against the manifest, docs that follow
++on, finite and sorted heads, `Σ p_head + tail ≈ 1`, NLL ≥ 0). `scripts/kldgold.py merge OUT DIR...`
++concatenates goldens with the same `top`, vocabulary and model.
++
++## Cost for recorded requests
++
++- One prefill of prompt + output. Its steps carry at most `N` scored rows: a device-to-host copy of
++  `N × V_rank × 4` bytes a rank (254 MiB at `N` = 512, TP2, sharded head) and CPU work of about
++  `N` × (a heap pass and a vectorised sum pass over V) spread over the recorder's worker threads.
++  Every request batched in that step waits for both, since the step loop blocks as in KL mode.
++  `--kld-serve-rows` sets the trade-off: a smaller `N` means shorter stalls and more steps.
++- Staging disk: `rows × (8K + 12)` bytes until the commit (4 KiB a row at K = 512), then the same
++  again in the golden. The commit copies the staging file once.
++- Pinned host: `N × V_rank × 4` bytes a rank, allocated once at startup.
++
++## Risks and limits
++
++- **GPU head kernel bands** (above): the flag may change the head kernel at large M for everyone;
++  verify byte-identical outputs on the card.
++- **Not bit-exact with `--kld-record` on a card**: GEMM results depend on M (split-K, tiles), and
++  the scoring pass's chunks and batch neighbours differ from a KL run's. Expect differences at
++  rounding level (mean KL around 1e-6 between the two). On libref, rows are independent of the
++  schedule, and the test requires byte equality.
++- Steps with scored rows lose pipelining and block on the CPU top-K, so concurrent decode rows see
++  that step's latency (bounded by `N`).
++- Media prompts are refused (the scoring pass would need the encoded media; possible later).
++  Streaming is refused (the record status belongs in the final answer).
++- The model string in a tag's manifest is the `--model` argument; a server restarted with the
++  same model under another path cannot append to an old tag (refused, by name).
++- One store per process. Two servers must not share a `DIR`; the store does not lock across
++  processes. An advisory `flock` on `DIR/.lock` refuses a second server.
++
++## Follow-ups (not in this branch)
++
++- Device-side top-K (`r4d_rowtopk_bf16` behind the head, on the scored rows only), so that only
++  `N × K × 8` bytes cross PCIe and the CPU only sums the tail; this needs the plugin to declare
++  the op beside the head and the tail-mass reduction.
++- Asynchronous row processing (a second pinned buffer and a worker), so a scored step does not
++  stall the loop on the top-K.
++- Scoring the request's own prefill rows in place of the separate pass, for long prompts with
++  short outputs (it saves the second prompt prefill, but needs the prefix-cache hit off for the
++  recorded request itself).
++
++## Status (2026-11-05)
++
++Implemented as designed above. Commits on `qc-kld-serve`, in order: the shared row function, the
++store and its unit test, the engine/scheduler/server path, the end-to-end tests, the docs and
++`scripts/kldgold.py`.
++
++Tested on the host backend (colo, `-DRAD_WITH_HIP=OFF`, Release):
++
++- `tests/kld_serve_test` (new, fast tier). The store's rows equal `Kld`'s `--kld-top` rows byte
++  for byte, with other chunks and a row put twice; its golden scores zero through `--kld-ref`'s
++  reader; gen.u8; an incomplete or failed job is not committed; bytes past the manifest are cut on
++  reopen and the staging is emptied; a tag keeps its `top` and model; bad tags, heads and
++  sequences are refused; a second store on one directory is refused.
++- `tests/engine_e2e_test`, four new cases on the tiny qwen35 (hybrid: gated delta net plus
++  attention):
++  - `kld_serve_records_the_rows_kld_record_writes`: four documents recorded at once with
++    `max_tokens: 0`, scoring passes capped at 64 rows a step, one document's prompt already in
++    the prefix cache (a plain request is shown to hit it). The served golden equals
++    `--kld-record --kld-top 32` **byte for byte** (tokens, top.bin, rows.f32), and `--kld-ref`
++    against it gives mean KL 0 and top-1 agreement 1. Mutation check: with the prefix-hit guard
++    removed, this case fails ("1 of 129 positions came back").
++  - `kld_serve_records_across_two_ranks`: `--tp 2`, byte-equal to a two-rank `--kld-record`.
++  - `kld_serve_scoring_passes_survive_preemption`: a small KV pool preempts scoring passes
++    (`vllm:num_preemptions_total` > 0), rows still byte-equal.
++  - `kld_serve_records_a_generating_request_and_changes_no_other`: with speculation on
++    (`--num-speculative-tokens 4`), a request without `record` answers byte for byte as on a
++    server without the flag (tokens and logprobs); a generating recorded request stores prompt +
++    8 tokens, gen.u8 marks exactly the generated rows, and its rows equal a `max_tokens: 0`
++    record of the same sequence; stream, a wrong `top` for the tag, a bad tag and an unknown
++    field are refused; `record` without `--kld-serve` is a 400 naming `record`.
++- Existing suites: the whole `e2e` label passes (all of `engine_e2e_test`, including every KL-mode
++  case, whose row copy moved into the rank thread). `ctest -L fast` passes except `images_test`
++  and `videos_test`, which fail on colo because the build has no FFmpeg ("this build has no media
++  decoder", the configure line says "no libavformat"). That is the environment, not this branch.
++  `trigger_test` failed once on a CPU-timing check under colo's load and passes when rerun alone.
++
++Needs a card (the lead):
++
++1. Byte-identity with the flag on: the same greedy request with logprobs on a server with and
++   without `--kld-serve` (the head's `M` range grows by `--kld-serve-rows`, which can change the
++   head kernel's bands at large M).
++2. Tolerance against `--kld-record` on the card: a slice recorded both ways (e.g. 20 calib-verify
++   documents, `max_tokens: 0`, token ids), `--kld-ref` of one golden against a candidate scored
++   with the other, or `scripts/kldgold.py`'s row checks plus mean |Δ NLL|. Expect rounding-level
++   differences only (M-dependent GEMMs), around 1e-6 nats mean KL.
++3. Cost: the step-loop stall of a scored step at `--kld-serve-rows` 256/512/1024 (D2H of the rows
++   plus CPU top-K), against decode latency of concurrent users; and the VRAM the flag takes from
++   the KV pool (the startup report's split).
++4. TP2 bf16 27B: a recorded golden of a few long documents (the per-rank column copy and the
++   sharded head).
+diff --git a/docs/TOOLS.md b/docs/TOOLS.md
+index 1a026a74..bad26720 100644
+--- a/docs/TOOLS.md
++++ b/docs/TOOLS.md
+@@ -140,3 +140,67 @@ Configured under a model entry in `radiance.yaml`:
+ - **`calib-corpus` / `calib-dir`** — Records activation Hessians/Grams for GPTQ/IQR calibration.
+ - **`kld-record` / `kld-ref`** — Measures KL divergence between a reference container and a quantised container.
+ - **`kld-progress: FILE`** — `kld-ref` appends one JSON line to `FILE` as each document's last position is scored (`doc`, `source`, `row0`, `rows`, `kl_sum`, `top1`, `kl_off`, `t`) and the document's per-position KL (f32) to `FILE.kl`, in the order documents finish, so a watcher can stop a run early. The report and `FILE.rows` are unchanged.
++- **`kld-serve: DIR` / `kld-serve-rows: N`** — Serve as usual, and let a request ask for its reference rows with `record`, appended to `DIR/<tag>` in `kld-record` + `kld-top`'s form (see below). Off by default.
++
++---
++
++## Recording references while serving
++
++```
++radiance --model BF16.rad ... --kld-serve DIR [--kld-serve-rows 512]        a server, as usual
++POST /v1/completions {"prompt": [ids], "max_tokens": 0,
++                      "record": {"top": 512, "tag": "calib-verify", "source": "rich"}}
++```
++
++A server started with `--kld-serve DIR` serves every request as before, and records the reference
++rows of those that carry `record`: at every position of the request, its prompt and the tokens it
++generated, the `top` most likely tokens with exact log-probabilities, the mass of the rest, the
++next token's NLL and the row's entropy. These are the rows `--kld-record --kld-top` writes, from
++the same code. They are appended to `DIR/<tag>/`, a sparse reference that `--kld-ref DIR/<tag>`
++reads as it is, plus `gen.u8` (one byte a row). A request without `record` is unaffected: it takes
++the prefix cache, speculation and the step pipeline as before, and on the host backend its answer
++is byte for byte that of a server without the flag.
++
++A recorded request runs as any other. Once it has finished, the server runs its whole sequence
++through one more prefill, a scoring pass with the request's priority, adapter and control vector,
++and appends the rows. Then it answers, with a `record` block (`tag`, `top`, and per choice the
++document's index, first row, rows and tokens). `max_tokens: 0` generates nothing and records the
++prompt, for one prefill: that is how a corpus is recorded as a golden, one document per request,
++as many in flight as `--max-num-seqs` allows. Send token ids to keep the corpus's own
++tokenisation.
++
++The fields: `top` (1 to 8192) and `tag` (`[A-Za-z0-9._-]`, at most 64 characters, not starting
++with `.`) are required. A tag keeps one `top` and one model; a request that disagrees is refused.
++`source` names the document in `kld.json` (default: the tag). `score_from` is the first position
++recorded, as in a KL corpus. `gen` lists token-position ranges `[lo, hi)`, and gen.u8 marks the
++rows that predict a token in one of them (default: the generated tokens). Every manifest document
++also carries the request's `id`, its `choice`, the `tag` and `created`. Refused with 400: a server
++without the flag, `stream`, media, `n` > 1 with `max_tokens: 0`, and the API shapes other than
++OpenAI's.
++
++What the scoring pass changes:
++
++- It takes no prefix-cache hit (every position needs its row), and no step is issued ahead behind
++  a step that carries its rows.
++- The scoring passes in one step take at most `--kld-serve-rows` prompt tokens together. That
++  bounds the extra logits rows (`N` f32 rows a rank, 254 MiB at `N` = 512 for a 248320-token
++  vocabulary over two ranks), the pinned host block of the same size, and the time the step spends
++  copying them back and picking each row's head on the CPU, which every request in that step
++  waits for.
++- With the flag on, the head is declared for `N` more rows (`RadBuildCtx::max_out_rows`). A step
++  without scored rows computes the rows it did before. On a card, check once that a request's
++  logprobs are the same with and without the flag, since a kernel library may pick another head
++  kernel for the largest steps.
++
++A recorded request's rows land whole or not at all. They are staged in `DIR/<tag>/.staging/` as
++the scoring pass runs, then appended to the four data files, synced, and `kld.json` is replaced by
++a rename. Opening a tag (the first request after a start) cuts every data file back to what its
++`kld.json` names and empties the staging, so a crash at any point leaves the golden as it was
++before the request or after it. A directory serves one server at a time (`DIR/.lock`).
++
++`scripts/kldgold.py validate DIR` checks a reference. The manifest and sizes come first, then
++every row, with numpy: ids inside the vocabulary and distinct, a sorted finite head, head mass plus
++tail equal to 1, and an NLL equal to minus the next token's head log-probability wherever that
++token is in the head. That last check catches rows appended out of step with their tokens.
++`scripts/kldgold.py merge OUT DIR...` concatenates references of one form, head size and model into
++a new one.
+diff --git a/scripts/README.md b/scripts/README.md
+index a0aae70d..670082e7 100644
+--- a/scripts/README.md
++++ b/scripts/README.md
+@@ -50,6 +50,7 @@ need `curl` and `jq`; `cardclock.py`, `agentreplay.py` and `stampgaps.py` need `
+ | `kv-stage-parity-64k.sh` | The prefill stage: streaming off against `kv-resident: 32768` on a ~64k-token document, so every chunk past 32 768 tokens takes the one-layer stage; byte-identical output, the staged copies checked in layer order, and both arms' VRAM split printed. A run that takes the ring instead fails. |
+ | `statsdump.py` | Records `/stats` to a JSONL file, one row per poll (`--every`, default 1 s), so the dashboard's figures can be read back over time on a machine without a Prometheus scraper. A row is the engine's snapshot verbatim plus the poll's time `t` and the gap since the last good poll `dt_s`; nothing is derived. The file is appended to and rotated at `--max-mib` (default 256, five generations). A failed poll leaves no row; a run that wrote no row, or can no longer write its file, exits 1. The key is taken from `--api-key` or `RADIANCE_API_KEY`. |
+ | `stampgaps.py` | Reads the CSV that `RADIANCE_AQL_STAMP=N` writes (every dispatch of one recorded pass in N on card 0, start and end) and prints per kind of pass (told apart by tape length) the median wall, the busy time as the union over the queues, the idle share, the gap before an ordered start (p50, p90, sum) and the kernels by share of the dispatch time. The idle share is what chained launches could win at most, the gaps what they would remove. Stamping costs throughput of its own when passes are short (one in 50: 0.3 % at one GLM-5.3 stream, 4 % at eight), so take N larger at high concurrency. |
++| `kldgold.py` | Checks a sparse KL reference (`--kld-record --kld-top`, or a tag `--kld-serve` appends to) and merges several into one: the manifest and the files' sizes, then every row (numpy): ids, a sorted head, head plus tail mass equal to 1, and the NLL against the next token's head log-probability, which catches rows out of step with their tokens. A merge writes its manifest last. |
+ | `oracle.sh` | Every op compared against libref on the operands the model issued, which rad-kbench cannot do: its operands are its own (dense, rank 2), while the engine's are arena slices and weights loaded from a file. Starts its own server on :8302. Read it for `MISMATCH` lines, and for `NOT CHECKED` lines naming rows whose weight layout has no published inverse and so cannot be compared. |
+ | `expert_stats_report.py` | Reads the file `--expert-stats` writes and prints, per routed layer, the share of selections taken by the top 5/10/20 % of experts, the Gini coefficient, the experts never selected, and decode against prefill: each one's top-20 % share, the share of decode selections landing on prefill's top-20 % experts, the Jaccard overlap and the total-variation distance. The self-check line compares each layer's selections with its observed tokens × top_k, which is exact unless the drain lost histograms. Read it before spending expert bits or pinning a hot set: a layer's total is the same at every layer (top-k routing), so the totals rank nothing — the concentration and the decode/prefill disagreement do. Two layers with the same total can need opposite spending. |
+ 
+diff --git a/scripts/kldgold.py b/scripts/kldgold.py
+new file mode 100755
+index 00000000..69482710
+--- /dev/null
++++ b/scripts/kldgold.py
+@@ -0,0 +1,208 @@
++#!/usr/bin/env python3
++# kldgold.py -- check and merge sparse KL references (radiance-kld-top-1): the goldens
++# `--kld-record --kld-top N` writes, and the per-tag ones `--kld-serve DIR` appends to.
++#
++#   scripts/kldgold.py validate DIR [--rows N]     every check below; exit 1 on the first failure
++#   scripts/kldgold.py merge OUT DIR [DIR ...]      DIRs' documents, in order, into a new OUT
++#
++# validate reads the manifest and the files' sizes (standard library only), then the rows
++# themselves with numpy, chunked, so a 40 GB top.bin is read once in a bounded footprint
++# (--rows N checks the first N rows only):
++#   - kld.json names the form, the vocabulary and the head size; its documents follow on (each
++#     row0 is the previous one's row0 plus its rows) and add up to `rows`;
++#   - tokens.i32, top.bin, rows.f32 (and gen.u8 when present) are exactly the sizes it names;
++#   - every token id and head id is inside the vocabulary, a head's ids are distinct, its
++#     log-probabilities finite, at most 0 and in non-increasing order;
++#   - the row's columns are finite, NLL and entropy >= 0 (to rounding), the tail mass in [0, 1],
++#     and the head's mass plus the tail is 1 (to 1e-3);
++#   - where a row's next token is in its head, the recorded NLL is minus its log-probability: a
++#     golden whose rows were appended out of step with its tokens fails here.
++#
++# merge refuses references of another form, head size or vocabulary, and of another model unless
++# --any-model is given. OUT must not exist; its kld.json is written last, so an interrupted merge
++# leaves a directory nothing reads as a reference. gen.u8 is carried when every input has one.
++import argparse, json, os, shutil, sys
++
++FORM = "radiance-kld-top-1"
++
++
++def fail(msg):
++    print(f"kldgold: {msg}", file=sys.stderr)
++    sys.exit(1)
++
++
++def manifest(d):
++    p = os.path.join(d, "kld.json")
++    if not os.path.exists(p):
++        fail(f"{d}: no kld.json -- not a reference, or its recording never committed")
++    m = json.load(open(p))
++    if m.get("format") != FORM:
++        fail(f"{d}: format {m.get('format')!r}, not {FORM}")
++    rows = tok = 0
++    for i, doc in enumerate(m["docs"]):
++        n, sf = doc["tokens"], doc["score_from"]
++        if doc["row0"] != rows or n - 1 - sf < 1:
++            fail(f"{d}: document {i} does not follow on (row0 {doc['row0']}, expected {rows})")
++        rows += n - 1 - sf
++        tok += n
++    if rows != m["rows"]:
++        fail(f"{d}: documents add up to {rows} rows, kld.json says {m['rows']}")
++    return m, tok
++
++
++def sizes(d, m, tok):
++    top = m["top"]
++    want = {"tokens.i32": tok * 4, "top.bin": m["rows"] * top * 8, "rows.f32": m["rows"] * 12}
++    if os.path.exists(os.path.join(d, "gen.u8")):
++        want["gen.u8"] = m["rows"]
++    for f, n in want.items():
++        p = os.path.join(d, f)
++        have = os.path.getsize(p) if os.path.exists(p) else -1
++        if have != n:
++            fail(f"{d}/{f} is {have} bytes, kld.json names {n}")
++    return "gen.u8" in want
++
++
++def validate(a):
++    d = a.dir
++    m, tok = manifest(d)
++    has_gen = sizes(d, m, tok)
++    top, V, R = m["top"], m["n_vocab"], m["rows"]
++    try:
++        import numpy as np
++    except ImportError:
++        print(f"{d}: manifest and sizes ok ({len(m['docs'])} documents, {R} rows); numpy missing, "
++              "rows not read")
++        return
++    toks = np.memmap(os.path.join(d, "tokens.i32"), np.int32, "r")
++    if toks.size and (toks.min() < 0 or toks.max() >= V):
++        fail(f"{d}: a token id outside the {V}-token vocabulary")
++    tb = np.memmap(os.path.join(d, "top.bin"), np.uint8, "r").reshape(R, top * 8)
++    rw = np.memmap(os.path.join(d, "rows.f32"), np.float32, "r").reshape(R, 3)
++    # the next token of every row, in row order
++    nxt = np.empty(R, np.int64)
++    t0 = 0
++    for doc in m["docs"]:
++        n, sf, r0 = doc["tokens"], doc["score_from"], doc["row0"]
++        nxt[r0:r0 + n - 1 - sf] = toks[t0 + sf + 1:t0 + n]
++        t0 += n
++    limit = min(R, a.rows) if a.rows else R
++    chunk = max(1, (64 << 20) // (top * 8))
++    nll_err = 0.0
++    for lo in range(0, limit, chunk):
++        hi = min(limit, lo + chunk)
++        e = np.asarray(tb[lo:hi]).view(np.int32).reshape(hi - lo, top, 2)
++        ids, lp = e[:, :, 0], e[:, :, 1].view(np.float32)
++        col = np.asarray(rw[lo:hi])
++        if ids.min() < 0 or ids.max() >= V:
++            fail(f"{d}: rows {lo}..{hi}: a head id outside the vocabulary")
++        s = np.sort(ids, axis=1)
++        if top > 1 and (s[:, 1:] == s[:, :-1]).any():
++            fail(f"{d}: rows {lo}..{hi}: a head names a token twice")
++        if not np.isfinite(lp).all() or (lp > 1e-6).any():
++            fail(f"{d}: rows {lo}..{hi}: a head log-probability is not finite or above 0")
++        if top > 1 and (lp[:, 1:] > lp[:, :-1]).any():
++            fail(f"{d}: rows {lo}..{hi}: a head is not in non-increasing order")
++        if not np.isfinite(col).all() or (col[:, 0] < -1e-4).any() or (col[:, 1] < -1e-4).any() \
++                or (col[:, 2] < 0).any() or (col[:, 2] > 1 + 1e-6).any():
++            fail(f"{d}: rows {lo}..{hi}: an NLL, entropy or tail mass out of range")
++        mass = np.exp(lp.astype(np.float64)).sum(axis=1) + col[:, 2]
++        bad = np.abs(mass - 1) > 1e-3
++        if bad.any():
++            r = lo + int(np.argmax(bad))
++            fail(f"{d}: row {r}: the head and tail hold {mass[r - lo]:.6f} of the mass, not 1")
++        hit = ids == nxt[lo:hi, None]
++        rows_hit = hit.any(axis=1)
++        if rows_hit.any():
++            lp_next = np.where(hit, lp, 0).sum(axis=1)[rows_hit]
++            err = np.abs(col[rows_hit, 0] + lp_next)
++            nll_err = max(nll_err, float(err.max()))
++            if err.max() > 1e-3:
++                r = lo + int(np.flatnonzero(rows_hit)[int(np.argmax(err))])
++                fail(f"{d}: row {r}: NLL {col[r - lo, 0]:.5f}, but the head gives the next token "
++                     f"log p {float(lp_next[int(np.argmax(err))]):.5f} -- rows out of step with "
++                     "their tokens?")
++    g = ""
++    if has_gen:
++        gen = np.fromfile(os.path.join(d, "gen.u8"), np.uint8)
++        g = f", gen.u8 marks {int((gen != 0).sum())}"
++    print(f"{d}: ok -- {len(m['docs'])} documents, {R} rows ({limit} read), top {top}, "
++          f"vocabulary {V}, model {m.get('model')!r}, worst NLL mismatch {nll_err:.2e}{g}")
++
++
++def fnv1a(path, h=1469598103934665603):
++    with open(path, "rb") as f:
++        while True:
++            b = f.read(1 << 20)
++            if not b:
++                return h
++            for c in b:
++                h = ((h ^ c) * 1099511628211) & 0xFFFFFFFFFFFFFFFF
++
++
++def merge(a):
++    if os.path.exists(a.out):
++        fail(f"{a.out} exists; merge into a new directory")
++    ins = []
++    for d in a.dirs:
++        m, tok = manifest(d)
++        ins.append((d, m, sizes(d, m, tok)))
++    m0 = ins[0][1]
++    for d, m, _ in ins[1:]:
++        for k in ("format", "top", "n_vocab"):
++            if m[k] != m0[k]:
++                fail(f"{d}: {k} {m[k]!r}, {ins[0][0]} has {m0[k]!r}")
++        if m.get("model") != m0.get("model") and not a.any_model:
++            fail(f"{d}: recorded by {m.get('model')!r}, {ins[0][0]} by {m0.get('model')!r} "
++                 "(--any-model to merge anyway)")
++    gen = all(g for _, _, g in ins)
++    os.makedirs(a.out)
++    docs, rows = [], 0
++    files = ["tokens.i32", "top.bin", "rows.f32"] + (["gen.u8"] if gen else [])
++    outs = {f: open(os.path.join(a.out, f), "wb") for f in files}
++    for d, m, _ in ins:
++        for f in files:
++            with open(os.path.join(d, f), "rb") as src:
++                shutil.copyfileobj(src, outs[f], 16 << 20)
++        for doc in m["docs"]:
++            nd = dict(doc)
++            nd["row0"] = rows + doc["row0"]
++            nd["from"] = d
++            docs.append(nd)
++        rows += m["rows"]
++    for f in outs.values():
++        f.flush()
++        os.fsync(f.fileno())
++        f.close()
++    mm = {k: v for k, v in m0.items() if k not in ("docs", "rows")}
++    mm["model"] = m0.get("model") if not a.any_model else sorted({m.get("model") for _, m, _ in ins})
++    mm["corpus"] = "merge:" + ",".join(a.dirs)
++    mm["corpus_fnv1a64"] = "%016x" % fnv1a(os.path.join(a.out, "tokens.i32"))
++    mm["rows"] = rows
++    mm["docs"] = docs
++    tmp = os.path.join(a.out, "kld.json.tmp")
++    with open(tmp, "w") as f:
++        json.dump(mm, f, indent=1)
++        f.write("\n")
++        f.flush()
++        os.fsync(f.fileno())
++    os.rename(tmp, os.path.join(a.out, "kld.json"))
++    print(f"{a.out}: {len(docs)} documents, {rows} rows from {len(ins)} references")
++
++
++def main():
++    ap = argparse.ArgumentParser(description="check and merge sparse KL references")
++    sub = ap.add_subparsers(dest="cmd", required=True)
++    v = sub.add_parser("validate")
++    v.add_argument("dir")
++    v.add_argument("--rows", type=int, default=0, help="read only the first N rows")
++    g = sub.add_parser("merge")
++    g.add_argument("out")
++    g.add_argument("dirs", nargs="+")
++    g.add_argument("--any-model", action="store_true")
++    a = ap.parse_args()
++    validate(a) if a.cmd == "validate" else merge(a)
++
++
++if __name__ == "__main__":
++    main()

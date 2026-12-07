@@ -1,0 +1,203 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hero <caleb@calebgj.io>
+Date: Thu, 5 Nov 2026 00:36:08 +0000
+Subject: [PATCH] kld: the sparse row as kld_top_row, shared by --kld-record
+ --kld-top and its callers
+
+Kld::record_row's --kld-top branch moved, unchanged in arithmetic, into a free
+function the server's recorded requests will call too, so both write the same
+bytes. kld_workers() is the recorder's worker count.
+
+(cherry picked from commit c10318706c8c025688dccd6a90110f4139fe4191)
+---
+ core/kld.cpp | 102 ++++++++++++++++++++++++++++-----------------------
+ core/kld.h   |  16 ++++++++
+ 2 files changed, 72 insertions(+), 46 deletions(-)
+
+diff --git a/core/kld.cpp b/core/kld.cpp
+index 4a0189f3..0886d35b 100644
+--- a/core/kld.cpp
++++ b/core/kld.cpp
+@@ -93,11 +93,6 @@ std::string now_iso() {
+     return buf;
+ }
+ 
+-int worker_count() {
+-    const unsigned h = std::thread::hardware_concurrency();
+-    return (int)std::clamp<unsigned>(h > 2 ? h - 2 : 1, 1, 32);
+-}
+-
+ /* The q-quantile by linear interpolation between order statistics, numpy's default. */
+ double quantile(const std::vector<float>& sorted, double q) {
+     if (sorted.empty()) return 0.0;
+@@ -152,7 +147,7 @@ inline float logit_at(const std::vector<KldShard>& sh, int64_t at, int64_t id) {
+     return -std::numeric_limits<float>::infinity();
+ }
+ 
+-struct TopEntry { int32_t id; float lp; };
++using TopEntry = KldTop;
+ 
+ /* The head's order: a min-heap on log p, so an entry leaves only for a strictly larger one and a
+  * tie keeps the lower id, which is the candidate's argmax rule. */
+@@ -235,6 +230,50 @@ RowSums row_sums(const float* l, int64_t n, float m, float thr, const uint8_t* m
+ 
+ }  /* namespace */
+ 
++int kld_workers() {
++    const unsigned h = std::thread::hardware_concurrency();
++    return (int)std::clamp<unsigned>(h > 2 ? h - 2 : 1, 1, 32);
++}
++
++/* The sparse row: the head picked by logit (one compare a token, the order log p has), then every
++ * sum in one vectorised pass (row_sums). The head's smallest logit splits off the tail, so the
++ * tail's mass is summed over the tokens outside the head rather than taken as one minus the head,
++ * which would cancel to noise on a confident position. */
++void kld_top_row(const std::vector<KldShard>& sh, int64_t at, int32_t next, int top_n,
++                 KldTop* top, float rows[3]) {
++    int n_top = 0;
++    /* The head kept exactly (worse() is its heap order), holding logits until lse is known. */
++    for (const KldShard& s : sh) {
++        const float* l = s.rows + at * s.width;
++        for (int64_t i = 0; i < s.width; ++i) {
++            if (n_top < top_n) {
++                top[n_top++] = { (int32_t)(s.vocab0 + i), l[i] };
++                std::push_heap(top, top + n_top, worse);
++            } else if (l[i] > top[0].lp) {
++                std::pop_heap(top, top + n_top, worse);
++                top[n_top - 1] = { (int32_t)(s.vocab0 + i), l[i] };
++                std::push_heap(top, top + n_top, worse);
++            }
++        }
++    }
++    std::sort(top, top + n_top, worse);
++    const float m = top[0].lp, thr = top[n_top - 1].lp;
++    double S = 0, T = 0, rest = 0;
++    int64_t eq = 0;
++    for (const KldShard& s : sh) {
++        const RowSums o = row_sums(s.rows + at * s.width, s.width, m, thr, nullptr);
++        S += o.s; T += o.t; rest += o.rest; eq += o.eq;
++    }
++    /* The tokens at the threshold that the head left out (a tie keeps the lower ids). */
++    for (int t = 0; t < n_top; ++t) eq -= top[t].lp == thr;
++    rest += (double)eq * (double)exp_le0(thr - m);
++    const double lse = (double)m + std::log(S);
++    for (int t = 0; t < n_top; ++t) top[t].lp = (float)((double)top[t].lp - lse);
++    rows[0] = (float)(lse - (double)logit_at(sh, at, next));
++    rows[1] = (float)(std::log(S) - T / S);
++    rows[2] = (float)(rest / S);
++}
++
+ struct Kld::Scratch {
+     std::vector<uint16_t> f16;
+     std::vector<TopEntry> top;
+@@ -603,7 +642,7 @@ int Kld::score(const std::vector<KldSpan>& spans, const std::vector<KldShard>& s
+             }
+         }
+     };
+-    const int nt = (int)std::min<size_t>((size_t)worker_count(), jobs.size());
++    const int nt = (int)std::min<size_t>((size_t)kld_workers(), jobs.size());
+     std::vector<std::thread> th;
+     th.reserve((size_t)nt);
+     for (int t = 0; t < nt; ++t) th.emplace_back(work);
+@@ -658,47 +697,16 @@ int Kld::progress(const std::vector<KldSpan>& spans) {
+     return RAD_OK;
+ }
+ 
+-/* The reference row: log-softmax over the whole vocabulary, summed in double.
+- *
+- * The sparse form picks its head by logit (one compare a token, the order log p has), then takes
+- * every sum in one vectorised pass (row_sums). The head's smallest logit splits off the tail, so
+- * the tail's mass is summed over the tokens outside the head rather than taken as one minus the
+- * head, which would cancel to noise on a confident position. */
++/* The reference row: log-softmax over the whole vocabulary, summed in double. The sparse form is
++ * kld_top_row's. */
+ void Kld::record_row(const Job& j, const std::vector<KldShard>& sh, Scratch& w) {
+     TopEntry* top = w.top.data();
+-    int n_top = 0;
+-    double lse = 0, ent = 0, tail = 0;
++    float rows[3];
+     if (sparse_) {
+-        /* The head kept exactly (worse() is its heap order), holding logits until lse is known. */
+-        for (const KldShard& s : sh) {
+-            const float* l = s.rows + j.at * s.width;
+-            for (int64_t i = 0; i < s.width; ++i) {
+-                if (n_top < top_) {
+-                    top[n_top++] = { (int32_t)(s.vocab0 + i), l[i] };
+-                    std::push_heap(top, top + n_top, worse);
+-                } else if (l[i] > top[0].lp) {
+-                    std::pop_heap(top, top + n_top, worse);
+-                    top[n_top - 1] = { (int32_t)(s.vocab0 + i), l[i] };
+-                    std::push_heap(top, top + n_top, worse);
+-                }
+-            }
+-        }
+-        std::sort(top, top + n_top, worse);
+-        const float m = top[0].lp, thr = top[n_top - 1].lp;
+-        double S = 0, T = 0, rest = 0;
+-        int64_t eq = 0;
+-        for (const KldShard& s : sh) {
+-            const RowSums o = row_sums(s.rows + j.at * s.width, s.width, m, thr, nullptr);
+-            S += o.s; T += o.t; rest += o.rest; eq += o.eq;
+-        }
+-        /* The tokens at the threshold that the head left out (a tie keeps the lower ids). */
+-        for (int t = 0; t < n_top; ++t) eq -= top[t].lp == thr;
+-        rest += (double)eq * (double)exp_le0(thr - m);
+-        lse  = (double)m + std::log(S);
+-        ent  = std::log(S) - T / S;
+-        tail = rest / S;
+-        for (int t = 0; t < n_top; ++t) top[t].lp = (float)((double)top[t].lp - lse);
++        kld_top_row(sh, j.at, j.next, top_, top, rows);
+     } else {
++        int n_top = 0;
++        double ent = 0;
+         float m = -std::numeric_limits<float>::infinity();
+         for (const KldShard& s : sh) {
+             const float* l = s.rows + j.at * s.width;
+@@ -709,7 +717,7 @@ void Kld::record_row(const Job& j, const std::vector<KldShard>& sh, Scratch& w)
+             const float* l = s.rows + j.at * s.width;
+             for (int64_t i = 0; i < s.width; ++i) sum += std::exp(l[i] - m);
+         }
+-        lse = (double)m + std::log(sum);
++        const double lse = (double)m + std::log(sum);
+         for (const KldShard& s : sh) {
+             const float* l = s.rows + j.at * s.width;
+             for (int64_t i = 0; i < s.width; ++i) {
+@@ -729,8 +737,10 @@ void Kld::record_row(const Job& j, const std::vector<KldShard>& sh, Scratch& w)
+             }
+         }
+         std::sort(top, top + n_top, worse);
++        rows[0] = (float)(lse - (double)logit_at(sh, j.at, j.next));
++        rows[1] = (float)ent;
++        rows[2] = 0.0f;
+     }
+-    const float rows[3] = { (float)(lse - (double)logit_at(sh, j.at, j.next)), (float)ent, (float)tail };
+     const int64_t r = j.row;
+     const size_t top_b = (size_t)top_ * sizeof(TopEntry), rows_b = (size_t)rows_w_ * 4;
+     if ((!sparse_ && !pwrite_all(fd_logp_, w.f16.data(), (size_t)n_vocab_ * 2, r * n_vocab_ * 2)) ||
+diff --git a/core/kld.h b/core/kld.h
+index 18eecf40..773bb200 100644
+--- a/core/kld.h
++++ b/core/kld.h
+@@ -93,6 +93,22 @@ static constexpr int kKldTop = 16;
+ /* The largest --kld-top: a row of the sparse form is 8 bytes a token. */
+ static constexpr int kKldTopMax = 8192;
+ 
++/* One entry of top.bin: a token and its log-probability. */
++struct KldTop {
++    int32_t id;
++    float   lp;
++};
++
++/* One row of the sparse form from a step's shards: row `at` of every shard, the `top` most likely
++ * tokens into `head` (most likely first, a tie keeping the lower id) and into `rows` the next
++ * token's NLL, the row's entropy and the mass outside the head. Both --kld-record --kld-top and
++ * the server's recorded requests (core/kld_serve.h) write their rows with this. */
++void kld_top_row(const std::vector<KldShard>& shards, int64_t at, int32_t next, int top,
++                 KldTop* head, float rows[3]);
++
++/* The worker threads a step's rows are spread over. */
++int kld_workers();
++
+ class Kld {
+ public:
+     Kld();

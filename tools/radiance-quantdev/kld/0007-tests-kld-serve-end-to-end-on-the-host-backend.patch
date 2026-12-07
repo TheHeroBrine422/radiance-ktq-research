@@ -1,0 +1,299 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hero <caleb@calebgj.io>
+Date: Thu, 5 Nov 2026 00:36:35 +0000
+Subject: [PATCH] tests: --kld-serve end to end on the host backend
+
+Four cases on the tiny qwen35: a corpus recorded through the server
+(max_tokens 0, four at once, 64-row chunks, a prompt the prefix cache holds)
+equals --kld-record --kld-top byte for byte and scores zero through
+--kld-ref; the same at two ranks; under preemption by recompute; and a
+generating request with speculation on, whose rows equal a record of its
+whole sequence, beside a request without record that answers as on a server
+without the flag, and the refusals.
+
+(cherry picked from commit 9e69d81b449dfc4c664cc27f43934b254259778b)
+---
+ tests/engine_e2e_test.cpp | 270 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 270 insertions(+)
+
+diff --git a/tests/engine_e2e_test.cpp b/tests/engine_e2e_test.cpp
+index 1fd19f0f..54aa5440 100644
+--- a/tests/engine_e2e_test.cpp
++++ b/tests/engine_e2e_test.cpp
+@@ -3209,6 +3209,276 @@ TEST(rotated_generator_lora_changes_pixels_and_leaves_base_requests_exact) {
+     CHECK_EQ(server.stop(), 0);
+ }
+ 
++/* ================================================================== --kld-serve */
++
++namespace {
++
++/* A recording's documents by source: their tokens and the bytes of their top.bin and rows.f32
++ * rows. */
++struct RecDoc {
++    std::vector<int32_t> tokens;
++    std::string top, rows, gen;
++    int64_t score_from = 0;
++};
++std::map<std::string, RecDoc> rec_docs(const std::string& dir, bool with_gen = false) {
++    std::map<std::string, RecDoc> out;
++    const json m = json::parse(tiny::read_text(dir + "/kld.json"), nullptr, false);
++    if (!m.is_object()) return out;
++    const int64_t top_b = m["top"].get<int64_t>() * 8;
++    const std::string tok = tiny::read_text(dir + "/tokens.i32"), tb = tiny::read_text(dir + "/top.bin"),
++                      rw = tiny::read_text(dir + "/rows.f32"),
++                      gn = with_gen ? tiny::read_text(dir + "/gen.u8") : std::string();
++    int64_t t0 = 0;
++    for (const json& d : m["docs"]) {
++        RecDoc r;
++        const int64_t n = d["tokens"].get<int64_t>(), row0 = d["row0"].get<int64_t>();
++        r.score_from = d["score_from"].get<int64_t>();
++        const int64_t rows = n - 1 - r.score_from;
++        r.tokens.resize((size_t)n);
++        std::memcpy(r.tokens.data(), tok.data() + t0 * 4, (size_t)n * 4);
++        r.top = tb.substr((size_t)(row0 * top_b), (size_t)(rows * top_b));
++        r.rows = rw.substr((size_t)(row0 * 12), (size_t)(rows * 12));
++        if (with_gen) r.gen = gn.substr((size_t)row0, (size_t)rows);
++        out[d["source"].get<std::string>()] = std::move(r);
++        t0 += n;
++    }
++    return out;
++}
++
++json record_req(const std::vector<int32_t>& prompt, int max_tokens, const std::string& tag,
++                const std::string& source, int top = 32) {
++    json b = { { "prompt", prompt }, { "max_tokens", max_tokens }, { "temperature", 0.0 },
++               { "record", { { "top", top }, { "tag", tag }, { "source", source } } } };
++    if (max_tokens > 0) b["ignore_eos"] = true;
++    return b;
++}
++
++}  /* namespace */
++
++/* A corpus recorded through a server -- every document a `max_tokens: 0` request, four at once,
++ * their scoring passes chunked at 64 rows a step and one of them a prompt the prefix cache already
++ * holds -- gives exactly the rows --kld-record --kld-top writes for it, and the golden scores zero
++ * against the model through --kld-ref. libref's rows do not depend on how a step is made up
++ * (above), so equality is to the byte. */
++TEST(kld_serve_records_the_rows_kld_record_writes) {
++    World& w = world();
++    REQUIRE(w.ok);
++    tiny::TempDir d("e2e_kldserve");
++    Ran ref = radiance(w.qwen35, { "--kld-record", d / "ref", "--kld-corpus", w.corpus_short,
++                                   "--kld-top", "32", "--max-num-batched-tokens", "512",
++                                   "--max-num-seqs", "1" });
++    REQUIRE_RAN(ref);
++    const std::map<std::string, RecDoc> want = rec_docs(d / "ref");
++    REQUIRE_EQ(want.size(), (size_t)4);
++
++    Server s;
++    REQUIRE(s.start(w.qwen35, { "--kld-serve", d / "serve", "--kld-serve-rows", "64",
++                                "--max-num-seqs", "4", "--checkpoint-interval", "64" }));
++    /* d0's prompt in the prefix cache first, where a plain request does take the hit: its scoring
++     * pass must not. */
++    int status = 0;
++    const json warm = json{ { "prompt", want.at("d0").tokens }, { "max_tokens", 2 } };
++    post(s.port, "/v1/completions", warm, &status);
++    CHECK_EQ(status, 200);
++    const json hit = post(s.port, "/v1/completions", warm, &status);
++    CHECK(hit.is_object() &&
++          hit.value(json::json_pointer("/usage/prompt_tokens_details/cached_tokens"), 0) > 0);
++    std::vector<std::string> names;
++    Call calls[4];
++    int k = 0;
++    for (const auto& [src, doc] : want) {
++        names.push_back(src);
++        REQUIRE(calls[k++].send(s.port, "POST", "/v1/completions",
++                                record_req(doc.tokens, 0, "corpus", src).dump()));
++    }
++    for (int i = 0; i < 4; ++i) {
++        std::string body;
++        const int st = calls[i].read(&body);
++        CHECK_EQ(st, 200);
++        const json r = json::parse(body, nullptr, false);
++        if (st != 200) fprintf(stderr, "    %s: %d %s\n", names[(size_t)i].c_str(), st, body.c_str());
++        REQUIRE(r.is_object() && r.contains("record"));
++        CHECK(r["object"] == "kld.record");
++        CHECK_EQ(r["record"]["docs"][0]["rows"].get<int64_t>(),
++                 (int64_t)want.at(names[(size_t)i]).tokens.size() - 1);
++    }
++    const std::map<std::string, RecDoc> got = rec_docs(d / "serve/corpus");
++    REQUIRE_EQ(got.size(), (size_t)4);
++    for (const auto& [src, doc] : want) {
++        const RecDoc& g = got.at(src);
++        CHECK(g.tokens == doc.tokens);
++        CHECK_EQ(g.top.size(), doc.top.size());
++        const bool same = g.top == doc.top && g.rows == doc.rows;
++        if (!same) fprintf(stderr, "    %s: the served rows differ from --kld-record's\n", src.c_str());
++        CHECK(same);
++    }
++    CHECK(s.output().find("recorded") != std::string::npos);
++    CHECK_EQ(s.stop(), 0);
++
++    tiny::TempDir o("e2e_kldserve_ref");
++    Ran sc = radiance(w.qwen35, { "--kld-ref", d / "serve/corpus", "--kld-out", o / "kld.json" });
++    REQUIRE_RAN(sc);
++    const json rep = json::parse(tiny::read_text(o / "kld.json"), nullptr, false);
++    REQUIRE(rep.is_object() && rep.contains("all"));
++    CHECK(rep["all"]["kld"]["mean"].get<double>() < 1e-9);
++    CHECK_EQ(rep["all"]["top1_agreement"].get<double>(), 1.0);
++}
++
++namespace {
++
++/* Every document of `corp` recorded at once through `s` into `tag` (max_tokens 0), each answer
++ * 200; the documents of the tag by source. */
++std::map<std::string, RecDoc> record_all(Server& s, const std::map<std::string, RecDoc>& docs,
++                                         const std::string& dir, const std::string& tag) {
++    std::vector<std::unique_ptr<Call>> calls;
++    for (const auto& [src, doc] : docs) {
++        calls.push_back(std::make_unique<Call>());
++        CHECK(calls.back()->send(s.port, "POST", "/v1/completions",
++                                 record_req(doc.tokens, 0, tag, src).dump()));
++    }
++    for (auto& c : calls) {
++        std::string body;
++        const int st = c->read(&body);
++        if (st != 200) fprintf(stderr, "    %d %s\n", st, body.c_str());
++        CHECK_EQ(st, 200);
++    }
++    return rec_docs(dir + "/" + tag);
++}
++
++bool same_rows(const std::map<std::string, RecDoc>& want, const std::map<std::string, RecDoc>& got) {
++    bool ok = want.size() == got.size();
++    for (const auto& [src, doc] : want) {
++        auto it = got.find(src);
++        const bool same = it != got.end() && it->second.tokens == doc.tokens &&
++                          it->second.top == doc.top && it->second.rows == doc.rows;
++        if (!same) fprintf(stderr, "    %s: the served rows differ from --kld-record's\n", src.c_str());
++        ok = ok && same;
++    }
++    return ok;
++}
++
++}  /* namespace */
++
++/* Two ranks: each copies its own vocabulary columns of the scored rows, and the rows are those a
++ * two-rank --kld-record writes, to the byte. */
++TEST(kld_serve_records_across_two_ranks) {
++    World& w = world();
++    REQUIRE(w.ok);
++    tiny::TempDir d("e2e_kldserve_tp2");
++    const std::vector<std::string> env = { "RADIANCE_HOST_DEVICES=2" };
++    Ran ref = radiance(w.qwen35, { "--tp", "2", "--kld-record", d / "ref", "--kld-corpus",
++                                   w.corpus_short, "--kld-top", "32", "--max-num-batched-tokens",
++                                   "512", "--max-num-seqs", "1" }, env);
++    REQUIRE_RAN(ref);
++    const std::map<std::string, RecDoc> want = rec_docs(d / "ref");
++    Server s;
++    REQUIRE(s.start(w.qwen35, { "--tp", "2", "--kld-serve", d / "serve", "--kld-serve-rows", "128",
++                                "--max-num-seqs", "4" }, env));
++    CHECK(same_rows(want, record_all(s, want, d / "serve", "tp2")));
++    CHECK_EQ(s.stop(), 0);
++}
++
++/* A KV pool smaller than the scoring passes in flight preempts some of them by recompute: a
++ * preempted pass is prefilled again from its first token and its rows are put again. They must
++ * still be --kld-record's, and the server must have preempted. */
++TEST(kld_serve_scoring_passes_survive_preemption) {
++    World& w = world();
++    REQUIRE(w.ok);
++    tiny::TempDir d("e2e_kldserve_pre");
++    Ran ref = radiance(w.qwen35_kv, { "--kld-record", d / "ref", "--kld-corpus", w.corpus,
++                                      "--kld-top", "32", "--max-num-batched-tokens", "512",
++                                      "--max-num-seqs", "1" });
++    REQUIRE_RAN(ref);
++    const std::map<std::string, RecDoc> want = rec_docs(d / "ref");
++    REQUIRE_EQ(want.size(), (size_t)6);
++    std::vector<std::string> args = { "--kld-serve", d / "serve" };
++    for (const std::string& a : small_pool_args()) args.push_back(a);
++    auto pool_at = [&](int mib) -> int64_t {
++        Server probe;
++        probe.quiet = true;
++        std::vector<std::string> pa = small_pool_args();
++        if (!probe.start(w.qwen35_kv, pa, device_env(mib))) return -1;
++        return pool_tokens(probe.output());
++    };
++    int64_t pool = 0;
++    std::string why;
++    const int mib = small_device(pool_at, 420, 420 + 400 + 150 + 220, false, &pool, &why);
++    if (!mib) fprintf(stderr, "    no small pool: %s\n", why.c_str());
++    REQUIRE(mib > 0);
++    Server s;
++    REQUIRE(s.start(w.qwen35_kv, args, device_env(mib)));
++    CHECK(same_rows(want, record_all(s, want, d / "serve", "pre")));
++    const double n = metric(s.port, "vllm:num_preemptions_total");
++    if (!(n > 0))
++        fprintf(stderr, "    %d MiB, a pool of %lld tokens, preempted %g times\n", mib,
++                (long long)pool, n);
++    CHECK(n > 0);
++    CHECK_EQ(s.stop(), 0);
++}
++
++/* A generating request with `record` answers as it would without, plus where its rows landed: the
++ * prompt and every generated token, gen.u8 marking the rows that predict a generated token, the
++ * rows those of a `max_tokens: 0` record of the same sequence. A request without `record` gets
++ * byte for byte the answer a server without --kld-serve gives. */
++TEST(kld_serve_records_a_generating_request_and_changes_no_other) {
++    World& w = world();
++    REQUIRE(w.ok);
++    tiny::TempDir d("e2e_kldserve_gen");
++    const std::vector<int32_t> p = prompt_ids(41, 90);
++    const json plain_req = completion(p, 16, 0.0, 0, 3);
++    Server plain;
++    REQUIRE(plain.start(w.qwen35, { "--num-speculative-tokens", "4" }));
++    const json a = post(plain.port, "/completion", plain_req);
++    int status = 0;
++    const json no_rec = post(plain.port, "/v1/completions", record_req(p, 4, "x", "x"), &status);
++    CHECK_EQ(status, 400);
++    CHECK(no_rec.is_object() && no_rec["error"]["param"] == "record");
++    CHECK_EQ(plain.stop(), 0);
++
++    Server s;
++    REQUIRE(s.start(w.qwen35, { "--num-speculative-tokens", "4", "--kld-serve", d / "serve" }));
++    const json b = post(s.port, "/completion", plain_req);
++    CHECK(tokens_of(a).size() == 16);
++    CHECK(a["completion_probabilities"] == b["completion_probabilities"]);
++    CHECK(tokens_of(a) == tokens_of(b));
++
++    const json g = post(s.port, "/v1/completions", record_req(p, 8, "gen", "g"), &status);
++    CHECK_EQ(status, 200);
++    REQUIRE(g.is_object() && g.contains("record") && g.contains("choices"));
++    CHECK_EQ(g["usage"]["completion_tokens"].get<int64_t>(), (int64_t)8);
++    CHECK_EQ(g["record"]["docs"][0]["tokens"].get<int64_t>(), (int64_t)p.size() + 8);
++    const std::map<std::string, RecDoc> gen = rec_docs(d / "serve/gen", true);
++    REQUIRE_EQ(gen.size(), (size_t)1);
++    const RecDoc& gd = gen.at("g");
++    CHECK(std::equal(p.begin(), p.end(), gd.tokens.begin()));
++    REQUIRE_EQ(gd.gen.size(), p.size() + 8 - 1);
++    for (size_t r = 0; r < gd.gen.size(); ++r) CHECK_EQ((int)gd.gen[r], r + 1 >= p.size() ? 1 : 0);
++
++    post(s.port, "/v1/completions", record_req(gd.tokens, 0, "again", "g"), &status);
++    CHECK_EQ(status, 200);
++    const std::map<std::string, RecDoc> again = rec_docs(d / "serve/again");
++    REQUIRE_EQ(again.size(), (size_t)1);
++    CHECK(again.at("g").top == gd.top && again.at("g").rows == gd.rows);
++
++    /* What a recorded request may not be. */
++    json bad = record_req(p, 4, "gen", "g");
++    bad["stream"] = true;
++    const json r1 = post(s.port, "/v1/completions", bad, &status);
++    CHECK_EQ(status, 400);
++    bad = record_req(p, 4, "gen", "g", 16);           /* the tag keeps 32 */
++    post(s.port, "/v1/completions", bad, &status);
++    CHECK_EQ(status, 400);
++    bad = record_req(p, 4, "../up", "g");
++    post(s.port, "/v1/completions", bad, &status);
++    CHECK_EQ(status, 400);
++    bad = record_req(p, 4, "gen", "g");
++    bad["record"]["colour"] = "red";
++    post(s.port, "/v1/completions", bad, &status);
++    CHECK_EQ(status, 400);
++    (void)r1;
++    CHECK_EQ(s.stop(), 0);
++}
++
+ /* Qwen-Image on the host backend with libavx alone, no reference library loaded: every op the
+  * generator declares has a libavx row, the picture comes back, a seed repeats it byte for byte, and
+  * it agrees with libref's within rounding (the two libraries round the DiT's and the decoder's

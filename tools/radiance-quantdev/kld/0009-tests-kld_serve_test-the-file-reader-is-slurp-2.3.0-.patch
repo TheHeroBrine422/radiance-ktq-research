@@ -1,0 +1,79 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hero <caleb@calebgj.io>
+Date: Fri, 27 Nov 2026 09:17:06 +0000
+Subject: [PATCH] tests/kld_serve_test: the file reader is slurp (2.3.0's
+ rad::read_file made read_file ambiguous under using namespace rad)
+
+---
+ tests/kld_serve_test.cpp | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/tests/kld_serve_test.cpp b/tests/kld_serve_test.cpp
+index e00cf6b7..26ac4970 100644
+--- a/tests/kld_serve_test.cpp
++++ b/tests/kld_serve_test.cpp
+@@ -72,7 +72,7 @@ struct Shards {
+ const std::vector<int32_t> kDocA = [] { std::vector<int32_t> t(40); for (int i = 0; i < 40; ++i) t[i] = (i * 37) % V; return t; }();
+ const std::vector<int32_t> kDocB = [] { std::vector<int32_t> t(25); for (int i = 0; i < 25; ++i) t[i] = (i * 91 + 5) % V; return t; }();
+ 
+-std::string read_file(const std::string& path) {
++std::string slurp(const std::string& path) {
+     std::ifstream in(path, std::ios::binary);
+     return std::string((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+ }
+@@ -156,12 +156,12 @@ TEST(a_served_record_holds_the_rows_kld_record_writes) {
+     CHECK_EQ(out[1].row0, (int64_t)31);
+ 
+     for (const char* f : { "tokens.i32", "top.bin", "rows.f32" }) {
+-        const std::string a = read_file(t.path + "/ref/" + f), b = read_file(t.path + "/serve/g/" + f);
++        const std::string a = slurp(t.path + "/ref/" + f), b = slurp(t.path + "/serve/g/" + f);
+         CHECK(!a.empty() && a == b);
+         if (a != b) fprintf(stderr, "    %s differs\n", f);
+     }
+-    const json ref = json::parse(read_file(t.path + "/ref/kld.json"));
+-    const json got = json::parse(read_file(t.path + "/serve/g/kld.json"));
++    const json ref = json::parse(slurp(t.path + "/ref/kld.json"));
++    const json got = json::parse(slurp(t.path + "/serve/g/kld.json"));
+     for (const char* k : { "format", "model", "n_vocab", "top", "rows" }) CHECK(ref[k] == got[k]);
+     REQUIRE_EQ(got["docs"].size(), (size_t)2);
+     for (size_t d = 0; d < 2; ++d)
+@@ -178,7 +178,7 @@ TEST(a_served_record_holds_the_rows_kld_record_writes) {
+         CHECK_OK(k.score({ { (uint64_t)id, 0, n, 0 } }, sh.s));
+     }
+     CHECK_OK(k.finish());
+-    const json rep = json::parse(read_file(t.path + "/rep.json"));
++    const json rep = json::parse(slurp(t.path + "/rep.json"));
+     CHECK(std::fabs(rep["all"]["kld"]["mean"].get<double>()) < 1e-7);
+     CHECK_EQ(rep["all"]["positions"].get<int64_t>(), (int64_t)55);
+ }
+@@ -198,7 +198,7 @@ TEST(gen_marks_the_rows_predicting_its_ranges) {
+     std::vector<KldCommitted> out;
+     std::string why;
+     CHECK_OK(st.commit({ j }, &out, &why));
+-    const std::string g = read_file(t.path + "/g/gen.u8");
++    const std::string g = slurp(t.path + "/g/gen.u8");
+     REQUIRE_EQ(g.size(), (size_t)31);
+     for (int64_t r = 0; r < 31; ++r) {
+         const int64_t next = 8 + r + 1;
+@@ -256,7 +256,7 @@ TEST(an_unfinished_commit_is_cut_when_the_tag_reopens) {
+         std::string why;
+         CHECK_OK(st.commit({ ja }, &out, &why));
+     }
+-    const std::string before = read_file(t.path + "/g/top.bin");
++    const std::string before = slurp(t.path + "/g/top.bin");
+     for (const char* f : { "top.bin", "rows.f32", "tokens.i32", "gen.u8" }) {
+         std::ofstream o(t.path + "/g/" + f, std::ios::binary | std::ios::app);
+         o << std::string(100, 'x');
+@@ -277,10 +277,10 @@ TEST(an_unfinished_commit_is_cut_when_the_tag_reopens) {
+     REQUIRE_EQ(out.size(), (size_t)1);
+     CHECK_EQ(out[0].doc, (int64_t)1);
+     CHECK_EQ(out[0].row0, (int64_t)31);
+-    const std::string after = read_file(t.path + "/g/top.bin");
++    const std::string after = slurp(t.path + "/g/top.bin");
+     CHECK_EQ(after.size(), (size_t)(55 * kTop * 8));
+     CHECK(after.compare(0, before.size(), before) == 0);
+-    const json m = json::parse(read_file(t.path + "/g/kld.json"));
++    const json m = json::parse(slurp(t.path + "/g/kld.json"));
+     CHECK_EQ(m["rows"].get<int64_t>(), (int64_t)55);
+     Kld k;   /* --kld-ref reads it: sizes and documents agree with the manifest */
+     CHECK_OK(k.score_against(t.path + "/g", "", V, "m"));
