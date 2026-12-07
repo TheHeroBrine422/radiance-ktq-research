@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""figs.py -- figures for exl3-v2v3.tex from the repo's data files (run from /workspace/rad-local/paper/)."""
+"""figs.py -- figures for exl3-v2v3.tex from the repo's data files (run from the repo's paper/ directory by createpaper.sh)."""
 import json, collections, re
 import numpy as np
 import matplotlib
@@ -14,17 +14,17 @@ def save(f, name):
     f.tight_layout(); f.savefig(f"fig/pdf/{name}.pdf"); f.savefig(f"fig/png/{name}.png", dpi=600); plt.close(f)
 
 # 1. board frontier
-d = json.load(open(f"{R}/tools/search/lb/results-2026-11-04.json")); P = d["params"]
+d = json.load(open(f"{R}/tools/search/lb/results-2026-11-21.json")); P = d["params"]
 ser = collections.defaultdict(list)
 for e in d["entries"]:
     n, g = e["name"], e.get("group", "")
     b, k = e["bytes"] * 8 / P, e["scores"].get("kld_mean")
     if k is None: continue
-    lab = {"exl3v2": "EXL3-V2 (ours)", "iqr4": "IQR-V4", "iqr3": "IQR-V3", "ud": "unsloth UD (GGUF)"}.get(g)
+    lab = {"exl3v3": "EXL3-V3 (ours)", "exl3v2": "EXL3-V2 (ours)", "iqr4": "IQR-V4", "iqr3": "IQR-V3", "ud": "unsloth UD (GGUF)"}.get(g)
     if g == "exl3" and n.startswith("EXL3-SC"): lab = "EXL3 reference (SC)"
     if lab: ser[lab].append((b, k, e.get("gemm_us")))
 f, ax = plt.subplots(figsize=(W1, 2.6))
-sty = {"EXL3-V2 (ours)": ("C0", "o", "-"), "IQR-V4": ("C3", "s", "-"), "IQR-V3": ("C1", "s", ":"),
+sty = {"EXL3-V3 (ours)": ("C4", "D", "-"), "EXL3-V2 (ours)": ("C0", "o", ":"), "IQR-V4": ("C3", "s", "-"), "IQR-V3": ("C1", "s", ":"),
        "EXL3 reference (SC)": ("C2", "^", "--"), "unsloth UD (GGUF)": ("0.5", "x", "")}
 for lab, pts in ser.items():
     pts.sort(); x, y = [p[0] for p in pts], [p[1] for p in pts]
@@ -138,6 +138,7 @@ P27 = [  # label, ratio, z, group
     ("H_out bn, seed 2", 0.9762, -2.2, "hout"),
     ("H_out plain, seed 0", 0.983, -1.6, "hout"),
     ("H_out bn, K4, seed 0", 0.961, -2.5, "hout"),
+    ("H_out bn, K4, seed 1", 0.9672, None, "hout"),
     ("xcorp H_in, seed 0", 0.988, -1.2, "hin"),
     ("xcorp H_in, seed 1", 0.9971, -0.24, "hin"),
     ("swj, seed 0", 0.9346, -12.5, "swj"),
