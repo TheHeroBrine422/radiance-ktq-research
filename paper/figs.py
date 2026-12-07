@@ -180,5 +180,5 @@ for e in sorted((e for e in d["entries"] if e.get("group") == "exl3v3" and e["sc
     def cell(ref):
         r = at(ref, b)
         return "---" if r is None else f"{fmt(r)} (${100 * (k / r - 1):+.0f}\\%$)".replace("$-", "$-")
-    lines.append(f"{nm} & {b:.3f} & \\textbf{{{fmt(k)}}} & {100 * t1:.1f}\\% & {cell(iqr4)} & {cell(v2)}\\\\")
-open("fig/tab_ktq1.tex", "w").write("\n".join(lines) + "\n")
+    lines.append(f"{nm} & {b:.3f} & \\textbf{{{fmt(k)}}} & {100 * t1:.1f}\\% & {cell(iqr4)} & {cell(v2)}")
+open("fig/tab_ktq1.tex", "w").write("\\\\\n".join(lines))  # rows joined by \\ ; the last \\ is in the .tex (a trailing \\ before \bottomrule breaks after \input)

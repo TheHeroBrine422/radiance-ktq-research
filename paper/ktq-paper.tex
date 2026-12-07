@@ -9,6 +9,8 @@
 \usepackage{enumitem}
 \usepackage{tabularx}
 \usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
 \usepackage[hidelinks]{hyperref}
 \setlist{nosep,leftmargin=1.2em}
 \setlength{\tabcolsep}{4pt}
@@ -87,6 +89,79 @@ hash \texttt{mul1}; KTQ-V1: the integer \texttt{mad} hash, \S\ref{sec:kernels}).
 feeds each 16-column block's error forward through the input Hessian $H_\text{in}$. Our driver wraps exllamav3's
 quantiser; the serving kernels are radiance plugins (now the \texttt{ktqi} kernels of the \texttt{radiance-ktq} repository). \textbf{EXL3-V1}, our first entry, was a port of turboderp's
 published ladder to radiance; it established the serving path and the evaluation pipeline. % #74 #75
+
+\section{The pipeline, end to end}\label{sec:pipeline}
+Fig.~\ref{fig:pipeline} maps every step from a bf16 checkpoint to a served quant. KTQ-V1 was built this way; the
+KTQ-V2 plan (\S\ref{sec:v4}) keeps the structure and asks which steps can be made cheaper or better. The tiers are those of
+the KTQ-V2 plan: \textbf{T1} is IQ8R (round-to-nearest at about 8\,bpw, no statistics); \textbf{T2} is an easy-settings PTQ
+ladder with a budget of at most 50 card-hours for a full 27B ladder, statistics collection excluded; \textbf{T3} is
+hard, compute-heavy or architecture-specific work (QAD, more search, longer trellis windows) for the most popular models.
+Result labels are used strictly: \emph{measured} is a tracker entry with a confidence interval; \emph{unconfirmed} is positive
+but rests on one slice or seed; \emph{untested} has no data. % v4-pipeline.md (12-07); v4.md §1
+
+\begin{figure*}[t]\centering
+\input{fig/pipeline.tex}
+\caption{The KTQ pipeline. Orange boxes are tier-3-only steps (the output-side statistic needs a backward pass); yellow boxes
+are tier 3 as built for KTQ-V1, while tier 2 would use at most an anchor search plus shifted sizes. Solid arrows are data flow;
+dashed arrows are feedback: an alternating train--re-search schedule (an idea, untested) and the KL reads that judge healing and the assembled mixes.
+Step numbers match the paragraphs below.}\label{fig:pipeline}
+\end{figure*}
+
+\textbf{0. Inputs.} The bf16 checkpoint and a calibration corpus (calib, the broader xgap and xcorp sets). The KTQ-V1.1 gains
+were largest on text unlike calib, which suggests the PTQ was under-calibrated off distribution (\#234). Levers: one shared
+public corpus (planned), mixed Hessians from calib and xgap (earlier blends read $\sim$0.99, \#101; now one factor of an
+ongoing screen, \#298). % #234 #101 #298
+
+\textbf{1. Statistics (not counted in the T2 budget).} The input Gram matrix $H_\text{in}$ of every linear comes from
+radiance's built-in collector at about the cost of one forward pass over the corpus. The diagonal output statistic
+$H_\text{out}=\Sigma\,dy^2$ needs a backward pass, which radiance does not have, so it is T3 (fp32, 1,077\,min for 1,923 sequences
+on two cards). bf16 goldens (reference logits) are one forward per read set. Measured: $H_\text{out}$ is $\sim-2\%$ at
+$K2.5$ and $-1.4\%$ (geometric mean 0.9865, inconclusive) in a mixed-$K$ splice (\#128); a screen re-tests it as one factor of
+a 12-run factorial (\#298, reads pending). Untested on the 27B: gen-masked $H_\text{in}$. % #33-24 #33-28 #128 #298
+
+\textbf{2. Encode the menu.} Each tensor is rotated (128-point Hadamard with the residual-stream block order, \#117), coded by
+LDLQ with a Viterbi trellis search (mad codebook, 16-bit window, eighth-bit $K$), and its scales refitted (C9 gain refit,
+the post-LDLQ refit, and for gate/up pairs the joint SwiGLU refit swj); the head and embedding are quantised separately.
+One level of the 27B costs about 37 minutes on one R9700 with $H_\text{out}$ on the block-diagonal path (190 minutes
+dense); KTQ-V1 built 49 levels, which makes this the largest T2 cost item. Measured: swj $-6.5\%$ at $K2.5$ (\#104); C9 off
+reads $+1.0$ to $+1.4\%$ so it stays (\#298); turning the \#138 refit \emph{off} reads $-0.8\%$ on three pools at uniform
+$K2.5$ (unconfirmed on the mixed pick, \S\ref{sec:v4}); swj moments on scored rows only are null (\#298); the psp encoder
+(\S\ref{sec:v4}) costs 13--30$\times$ the encode time (\#288); a 20-bit trellis window costs $+0.014$ to $+0.028$\,bit at
+every $K$ on real tensors but needs a record field (\#280). Levers: native fused quantiser (decides whether T2 fits the
+budget), per-slab $K$, per-output bias, a codebook per $K$. % #115 #104 #298 #288 #280 #117
+
+\textbf{3. Allocation.} A per-tensor sensitivity fit gives the predicted KL cost of each (tensor, level); an exact knapsack
+(dynamic programming over layers) then picks levels for each target size, priced with measured compute costs. This costs CPU
+minutes plus the reads that calibrate the fit. Measured: the shipped menu is within 0.16\% of a continuous allocation (\#224);
+the per-tensor shape matters (\S\ref{sec:v4}, A1). Tier-2 candidates: allocation from gradient prices equalised per byte, or
+forward-only $\pm\tfrac12$-bit probes (51\,s per probe, single-probe reliability $\sim$0.4; first correlation with gradient
+prices 0.20 [$-0.03$, 0.41]: inconclusive, \#298). Untested: drafter acceptance as a constraint; a per-expert $K$ for MoE. % #224 #297 #298
+
+\textbf{4. Search (T3).} A streaming local search over whole mixes on held-out pools, with per-document bootstrap and slice
+rotation, then a final selection on a fresh slice (for KTQ-V1: 130 candidates per size on xcorp slices, survivors on a
+2.8M-position slice). It costs thousands of mix evaluations. Its gain over the knapsack start is 5.6\% [4.0, 7.0\%] at
+1.5--5\,bpw and nothing at 5.5--6.5 (\#172); most of the value is the per-tensor shape that a better prior could capture
+(A1, \S\ref{sec:v4}). Lever: an anchor search at a few sizes plus shifted sizes. % #172 #203 #297
+
+\textbf{5. Healing (T3).} \emph{Scale QAD} (KTQ-V1.1, \S\ref{sec:qad}): $-23\%$ KL at 2.00\,bpw down to $-4\%$ at 4.00 on the
+public set, about 7--8 hours of four R9700s per size. \emph{Free-then-requant} trains selected tensors densely against bf16 and
+re-encodes them (measured on the 0.8B, a first 27B tensor unconfirmed; \S\ref{sec:v4}). Untested: whether gains add up across
+tensors, which families pay most, and an alternating train--re-search schedule. % #234 #279 #295
+
+\textbf{6. Assembly.} A \texttt{.rad} container per size holds the trunk, head and embedding (resident or host-memory
+embedding) and the bf16 vision tower and DFlash2 drafter. A host-memory embedding is $-5.3$ / $-3.0$ / $+0.4\%$ KL at
+2.5 / 4.0 / 5.5\,bpw and frees 0.23--1.04\,GiB of VRAM (\#174-03, \#197). KTQ-V2 plans container fields that are free in PTQ
+and give QAD more freedom (QAD-ready fields), a window-length field for L20, an optional per-output bias, and a codebook id
+per record. % #174 #197 #240 v4.md §5C
+
+\textbf{7. Runtime.} Prefill runs an int8-activation (A8) GEMM, decode a mad-dequant GEMV; TP1, TP2 and TP4. Measured: int8
+compute roughly doubles prefill over EXL3-V2; the kernel passes are in \S\ref{sec:perf}. Next: a profiling map over TP, batch
+size, context, bpw and six models (\#299), then a planned kernel pass; MoE kernels; TP2 all-reduce at one row. % #299
+
+\textbf{8. Evaluation.} KL against bf16 on scored positions only; paired per-document comparison (ratio of means with a
+bootstrap interval; newer reads add the typical-document Hodges--Lehmann ratio and a tail guard, \#267) on two pools; fresh pools for
+QAD-type decisions; public data report-only (\S\ref{sec:method}). In-trainer
+reads run 2--3\% above served reads, fine for screens but not for finals. % #267 #272 #297
 
 \section{Methodology}\label{sec:method}
 \textbf{Paired comparison.} Quants are compared on the same documents: the ratio of mean KL with a 95\% per-document
@@ -487,14 +562,36 @@ bpw (LM) & GiB & KL & top-1\\
 \end{table}
 % GiB includes the 2.58 GB vision tower + drafter; bpw excludes them. #208 #207
 
+\textbf{On the leaderboard.} Table~\ref{tab:ktq1} gives KTQ-V1's 16 entries on the challenge board (private corpus; board
+updated 21 Nov.\ 2026, snapshot \texttt{tools/search/lb/results-2026-12-06.json}) with IQR-V4 and EXL3-V2 interpolated to the
+same size (log-KL linear in bpw along each reference's own entries, no extrapolation). bpw is language-model bytes
+$\times8/26{,}895{,}998{,}464$; the vision tower and the drafter ride in the file but are not counted. IQR-V4 starts at
+2.47\,bpw, so the three smallest sizes have no IQR-V4 comparison. KTQ-V1 is 13--24\% below IQR-V4 at every size where both
+exist and below EXL3-V2 up to 6.0\,bpw; at 6.5--7.0\,bpw V2's f16 activations read lower because int8 compute sets a floor.
+Int8 compute roughly doubles prefill over EXL3-V2, and the mad codebook cuts dequant cost in decode (\S\ref{sec:kernels},
+\S\ref{sec:perf}). % lb/results-2026-12-06.json (figs.py -> fig/tab_ktq1.tex); #207 #177
+
+\begin{table}[t]\centering\small
+\caption{KTQ-V1 on the leaderboard (mean KL, top-1 agreement) against IQR-V4 and EXL3-V2 at the same size, interpolated; in
+brackets KTQ-V1's KL relative to the reference. Generated by \texttt{paper/figs.py} from the board snapshot.}\label{tab:ktq1}
+\setlength{\tabcolsep}{3pt}\footnotesize
+\begin{tabular}{rrrrll}
+\toprule
+size & bpw & KL & top-1 & IQR-V4 & EXL3-V2\\
+\midrule
+\input{fig/tab_ktq1.tex}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \textbf{Against V2.} On the same 594 public documents, re-scored with each release's own engine, KTQ-V1 is 20\%, 22\% and 16\%
 below V2 at 5.0, 5.5 and 6.0\,bpw, and 25\% \emph{above} V2 at 7.0\,bpw (V2 7.0 is the better file). Below 5\,bpw V2 is not a
 relevant baseline. At 245K-token context the long-trace column tracks the short-document one at every size. % HF card; #208
 
 \textbf{Against IQR-V4.} On our own 2.8M-position selection slice, IQR-V4's thirteen files read $+14$ to $+27\%$ worse
 than KTQ-V1's picks before trimming and KTQ-V1's KL is 13--21\% lower at equal size (0.13--0.55\,bpw fewer at equal quality). This
-is an \emph{in-sample} comparison for KTQ-V1 (the picks were made on that slice), the slice reads 8--10\% harder than the board,
-and the official score on the private corpus is still outstanding. A competitor check of a KL-guided IQR variant (a pull
+is an \emph{in-sample} comparison for KTQ-V1 (the picks were made on that slice) and the slice reads 8--10\% harder than the
+board; the out-of-sample read is the leaderboard above. A competitor check of a KL-guided IQR variant (a pull
 request to the engine; its own build, text-plane bits) read $-7$, $-12$ and $-24\%$ against IQR-V4 at about 3, 4 and
 5.5\,bpw, and $+16\%$, $+1\%$ and $-11\%$ against our \emph{pre-final} incumbents at those sizes, with decode 14--29\%
 slower and prefill about half of IQR-V4's. % #206 #194 #197
@@ -524,7 +621,8 @@ resume. % #227 #229 #233 #234
 \begin{table}[t]\centering\small
 \caption{V1.1 / KTQ-V1 KL ratio (host-embedding files; paired per-document bootstrap 95\% CI), report-only sets never used
 for training or choices. ``Public'': the challenge's public corpus (596 documents). ``New'': 356 documents from public
-sources not used anywhere in our pipeline. Bold: CI excludes 1.}\label{tab:v31}
+sources not used anywhere in our pipeline. Bold: CI excludes 1. These are our own reads; KTQ-V1.1 is not on the
+leaderboard.}\label{tab:v31}
 \begin{tabular}{rll}
 \toprule
 bpw & public & new sources\\
@@ -546,6 +644,13 @@ The vram-embedding files read the same ratios within 0.03. On the calibration-st
 ratios are 0.820, 0.865, 0.929, 0.979 and 0.941 at 2.0--4.0 (the 3.5 and 4.0 intervals include 1), and on a held-out slice
 drawn from the training sources (JX31) 0.707, 0.659, 0.899, 0.815 and 1.002; part of JX31's gain is source familiarity
 (JN-gap at 2.5 reads 0.853, not 0.659). % #234 #241
+\textbf{Decode-like path.} The gain also holds when the model runs through the small-row path that decoding uses (\#297, E1;
+rule written before the data: the typical-document ratio on the small-row path within 0.02 of the A8 path's). At 2.50\,bpw,
+V1.1 / KTQ-V1 (Hodges--Lehmann ratio of per-document KL, 90\% CI) on two pools the V1.1 finals never trained on: pool 1 reads
+0.8009 [0.7612, 0.8298] through the A8 path and 0.8084 [0.7686, 0.8384] through $\le$64-row launches; pool 2 reads 0.8611
+against 0.8604. Both pools pass. Caveats: $\le$64-row launches are a lower bound on, not the same as, the one-row GEMV (radiance
+refuses fewer than 64 rows), and it is one build. % #297 (E1); LOG 12-06
+
 \textbf{Mean against median.} The mean is not the whole story. In the training-distribution learning curve (not held out)
 the final mean ratio against KTQ-V1 is $0.72$, $0.78$, $0.86$, $0.84$ and $1.03$ at 2.0--4.0\,bpw while the median document's
 is $0.82$, $0.89$, $0.94$, $0.96$ and $0.98$, with 165, 161, 159, 148 and 130 of 166 documents better; the median
