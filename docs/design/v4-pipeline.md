@@ -184,6 +184,9 @@ flowchart TD
 - **Rules:** KLD on scored positions only, paired per-document HL plus a tail guard on two pools, fresh pools for QAD-type decisions
   (user 12-06), public data report-only.
 - **Lever:** cheaper reads (in-trainer reads run 2–3% above served; fine for screens, not for finals).
+- **MoE / QSA noise floor (user 12-07, keptn's Qwen4-35B-A3B table):** radiance bf16 itself reads 0.0136 KL on eval160 (routing flips
+  from QSA + MoE), so a 6.5-bpw quant at 0.0148 is only +0.0011 above it. Rank MoE quants by **excess over the bf16 floor** (or on a set
+  read against radiance's own bf16, like keptn's wikitext2 column), and report the floor with every MoE read (as the DS4.1-F lessons say).
 
 ## Where the chances look best (lead's read, 12-07)
 
