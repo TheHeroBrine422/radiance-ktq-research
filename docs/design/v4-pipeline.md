@@ -108,8 +108,8 @@ flowchart TD
   - a radiance gradient hook, which would also feed allocation (open problem, v4 §1).
 
 ### 2 · Encode the menu
-- **Cost:** ~37 min per K level per card without H_out, ~3.2 h with it (v3.md, PROFILE.md). V1 built 49 levels plus swj. This is the
-  biggest T2 cost item.
+- **Cost:** ~37 min per K level per card with H_out on the block-diagonal LDLQ path (#115; ~32 min one-sided, ~190 min on the old dense
+  H_out path), plus ~1,600 s CPU packing. V1 built 49 levels plus swj. This is the biggest T2 cost item.
 - **Measured:**
   - swj −6.5% at K2.5 (#85 / #104);
   - C9 keeps +1.0–1.4% (#298 P1a iv);

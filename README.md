@@ -140,7 +140,7 @@ lives there), with a dated log in `docs/experiments/log/` and untested ideas in 
 | `corpora/` | corpus builders and provenance: `xcorp/`, `xgap/`, calib pools + ledger (`pools/`), DS4.1-F pools (`ds41/`), slice pickers |
 | `data/` | result tables, one folder per topic (`data/README.md` maps topics to INDEX numbers) |
 | `docs/` | experiment tracker (`experiments/`), design docs (`design/`), surveys, archive; map in [`docs/README.md`](docs/README.md) |
-| `paper/` | an early, out-of-date LLM-written draft about EXL3-V2 / V3 |
+| `paper/` | the method paper (`ktq-paper.pdf`, LLM-written, refreshed every few days): pipeline, KTQ-V1 results, KTQ-V2 research |
 
 Most scripts were written for our machines and still assume their layout; expect to adapt paths. Names: the repo was
 `rad-exl3-mix` until 2026-12-06. Older docs and logs use the old names: EXL3-V3 = KTQ-V1, EXL3-V4 = KTQ-V2.
