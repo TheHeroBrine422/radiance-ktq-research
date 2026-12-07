@@ -7,7 +7,7 @@ means, docs better / worse, tail guard. Ratios < 1 = B better."""
 import argparse, json, os, sys
 import numpy as np
 ap = argparse.ArgumentParser(); ap.add_argument("runs"); ap.add_argument("out"); ap.add_argument("--base", required=True)
-ap.add_argument("--robust", default="/workspace/forks/rad-exl3-mix-w274/tools/mix"); a = ap.parse_args(); sys.path.insert(0, a.robust)
+ap.add_argument("--robust", default="/workspace/forks/radiance-ktq-research-w274/tools/mix"); a = ap.parse_args(); sys.path.insert(0, a.robust)
 import robust_paired as RP
 d = json.load(open(a.base))["docs"]; BS = np.array([x["kl_sum"] for x in d]); BN = np.array([x["rows"] for x in d]); n_all = len(d)
 def full(rec):
