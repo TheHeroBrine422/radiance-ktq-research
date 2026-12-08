@@ -1,0 +1,19 @@
+08:41:10 cpu start HALF-IDX (@mem 6, MemAvailable 66 GB)
+08:41:10 card2 start SMOKE-gate12 (@mem 40, MemAvailable 66 GB)
+08:41:10 HALF-IDX done 0s
+08:46:10 card0 start E-base (@mem 35, MemAvailable 61 GB)
+08:55:52 E-base done 582s
+08:55:52 card0 start E-down44 (@mem 35, MemAvailable 57 GB)
+09:02:36 SMOKE-gate12 done 1286s
+09:02:36 card2 start D-down44 (@mem 35, MemAvailable 61 GB)
+09:05:12 E-down44 done 559s
+09:05:12 card0 start SMOKE-rq-gate12 (@mem 12, MemAvailable 61 GB)
+09:05:17 SMOKE-rq-gate12 attempt 1 rc=1
+09:05:41 SMOKE-rq-gate12 attempt 2 rc=1
+09:06:05 SMOKE-rq-gate12 attempt 3 rc=1
+09:06:25 SMOKE-rq-gate12 FAILED 73s
+09:06:25 card0 start T-gate12 (@mem 40, MemAvailable 60 GB)
+09:10:31 card1 start SMOKE-rq-gate12 (@mem 12, MemAvailable 49 GB)
+09:11:57 D-down44 done 561s
+09:11:57 card2 start T-gate44 (@mem 40, MemAvailable 56 GB)
+09:12:49 SMOKE-rq-gate12 done 139s

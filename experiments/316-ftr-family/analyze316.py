@@ -66,7 +66,9 @@ def main():
             if rq: r["rq"][p] = paired(base[p], rq)
             if dn: r["dense"][p] = paired(base[p], dn)
             if rq and dn: r["rq_vs_dense"][p] = paired(dn, rq)
-        r["label"] = label(r["rq"].get("cxA"), r["rq"].get("xcA")); res[tag] = r
+        r["label"] = label(r["rq"].get("cxA"), r["rq"].get("xcA"))
+        if not r["rq"] and not r["dense"]: continue                      # an arm nothing was read for yet
+        res[tag] = r
         for p in POOLS:
             x = r["rq"].get(p)
             if not x: continue
