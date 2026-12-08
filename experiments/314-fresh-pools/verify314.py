@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright 2026 Hero422. Licensed under the Apache License, Version 2.0 (see LICENSE).
-"""verify314.py POOL [--chat N] (box2) -- w314: check a recorded fresh-pool golden /data/q27/pools314/POOL/golden: counts (docs, rows, tokens, file sizes), finiteness of rows.f32 / top.bin, gen mask (length, 0 / 1,
+"""verify314.py POOL [--chat N] (box2) -- w314: check a recorded fresh-pool golden /data/q27/pools314/POOL/golden: counts (docs, rows, tokens, file sizes), finiteness of rows.f32 (3 floats a row) / top.bin (512 x (int32 id, float32 logprob) a row), gen mask (length, 0 / 1,
 plain documents all ones, chat documents: scored tokens only inside assistant turns, one scored span per assistant turn), top-512 probability mass, and a printed spot check of N chat documents (first / last scored span text).
 Writes /data/q27/pools314/POOL/verify.json and prints a summary. Only reads the golden (no GPU)."""
 import json, os, re, sys
@@ -14,8 +14,8 @@ tk = AutoTokenizer.from_pretrained(TKP); S = tk.convert_tokens_to_ids("<|im_star
 tok = np.memmap(f"{G}/tokens.i32", np.int32, "r"); gen = np.fromfile(f"{G}/gen.u8", np.uint8)
 out = {"pool": pool, "docs": len(docs), "rows": rows, "tokens": int(sum(d["tokens"] for d in docs)), "corpus_fnv1a64": m.get("corpus_fnv1a64"), "n_vocab": m["n_vocab"], "top": m["top"]}
 sz = {f: os.path.getsize(f"{G}/{f}") for f in ("tokens.i32", "rows.f32", "top.bin", "gen.u8")}
-out["sizes_ok"] = sz["tokens.i32"] == 4 * out["tokens"] and sz["rows.f32"] == 4 * rows and sz["top.bin"] == rows * m["top"] * 8 and sz["gen.u8"] == rows
-rf = np.fromfile(f"{G}/rows.f32", np.float32); out["rows_finite"] = bool(np.isfinite(rf).all()); out["rows_min"] = float(rf.min()); out["rows_max"] = float(rf.max()); out["rows_mean_all"] = float(rf.mean())
+out["sizes_ok"] = sz["tokens.i32"] == 4 * out["tokens"] and sz["rows.f32"] == 12 * rows and sz["top.bin"] == rows * m["top"] * 8 and sz["gen.u8"] == rows
+rf = np.fromfile(f"{G}/rows.f32", np.float32).reshape(rows, 3); out["rows_finite"] = bool(np.isfinite(rf).all()); out["rows_col_min"] = rf.min(0).tolist(); out["rows_col_max"] = rf.max(0).tolist(); out["rows_col_mean_all"] = rf.mean(0).tolist()
 top = np.memmap(f"{G}/top.bin", np.uint8, "r").reshape(rows, m["top"], 8)
 idx = np.linspace(0, rows - 1, 2000).astype(int); t = np.asarray(top[idx]).reshape(-1, 8)
 ids = t[:, :4].copy().view(np.int32).ravel(); lp = t[:, 4:].copy().view(np.float32).ravel()

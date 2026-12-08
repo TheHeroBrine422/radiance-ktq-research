@@ -81,7 +81,7 @@ S.SOURCES.clear()
 MC4 = ["af", "sw", "cy", "eu", "is", "lv", "lt", "et", "sl", "sk", "sq", "mk", "be", "az", "uz", "gl", "eo", "mt", "ga", "ceb", "ha", "yo", "zu", "so", "mg", "ku", "la", "gd", "sn", "xh"]
 for l in MC4:
     S.SOURCES[f"mc4_{l}"] = dict(repo="allenai/c4", pat=rf"multilingual/c4-{l}\.tfrecord-0000[0-5]-of-\d+\.json\.gz", reader="jsonl", adapter="mc4", lang=l, set_use={"ood": "nonenglish"}, per_file=45, max_files=1, min_tok=150, max_tok=16000, max_bytes=25_000_000)
-S.SOURCES["rosetta"] = dict(repo="christopher/rosetta-code", pat=r"data/train-.*\.parquet", reader="parquet", adapter="rosetta", set_use={"ood": "code"}, per_file=400, max_files=1, min_tok=300, max_tok=16000, row_groups=True)
+S.SOURCES["rosetta"] = dict(repo="christopher/rosetta-code", pat=r"data/train-.*\.parquet", reader="parquet", adapter="rosetta", set_use={"ood": "code"}, per_file=4000, max_files=1, min_tok=300, max_tok=16000, row_groups=True)      # whole file: the rows are sorted by task, a few row groups would cover a few tasks
 S.SOURCES["leangt"] = dict(repo="AI-MO/NuminaMath-LEAN", pat=r"data/train-.*\.parquet", reader="parquet", adapter="leangt", set_use={"ood": "formal"}, per_file=600, max_files=1, min_tok=250, max_tok=16000, row_groups=True)
 S.SOURCES["cfcots"] = dict(repo="open-r1/codeforces-cots", pat=r"solutions/train-0000[0-9]-of-00010\.parquet", reader="parquet", adapter="cfcots", set_use={"ood": "chat-reasoning"}, per_file=60, max_files=4, min_tok=500, max_tok=16000, row_groups=True)
 for sub, n in (("Qwen3", 44), ("Kimi-K2", 40), ("OSS", 47)):

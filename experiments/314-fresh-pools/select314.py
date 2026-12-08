@@ -219,15 +219,19 @@ def build_ood():
     docs = []
     for cat, pred, n, key, per in OOD_Q:
         pool = [c for c in cands if pred(c["sid"]) and c["tokens"] <= CAP]
-        rr = RR(pool, key, a.seed * 13 + sum(map(ord, cat))); got = 0; per_k = collections.Counter(); tried = 0
+        rr = RR(pool, key, a.seed * 13 + sum(map(ord, cat))); got = 0; per_k = collections.Counter(); tried = 0; seen_task = set()
         while got < n and not rr.empty() and tried < 30 * n:
             c = rr.next(); tried += 1
             if c is None: break
             if per_k[key(c)] >= per: continue
+            tk_ = c.get("extra", {}).get("task")
+            if tk_ is not None and tk_ in seen_task: continue                         # Rosetta Code: one solution per task
             rec = {"id": c["uid"], "source": c["source"] + ("" if c["sid"].startswith(("mc4_", "toucan_")) else ""), "category": cat, "cell": cat, "kind": c["kind"], "prompt": c["prompt"], "lic": c.get("lic"), "lang": c.get("lang"), "tokens_orig": c["tokens"]}
             if c["sid"].startswith(("toucan_", "toolace", "rosetta")): rec["source"] = c["source"] + "/" + c["sid"] if c["sid"] != "rosetta" else c["source"]
             d = try_accept(rec, "ood", False, False, part="ood", sid=c["sid"])
-            if d: docs.append(d); got += 1; per_k[key(c)] += 1
+            if d:
+                docs.append(d); got += 1; per_k[key(c)] += 1
+                if tk_ is not None: seen_task.add(tk_)
         print(f"ood {cat}: {got}/{n} (tried {tried}, pool {len(pool)}; {collections.Counter(d['sid'].split('_')[0] for d in docs if d['category'] == cat).most_common(6)})", flush=True)
     return docs
 

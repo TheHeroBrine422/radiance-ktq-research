@@ -12,18 +12,18 @@
   "k": 1,
   "file": "xg-fin.c1.jsonl",
   "docs": 94,
-  "tokens": 400435,
+  "tokens": 400911,
   "max_tokens": 9155,
-  "rows": 400341,
-  "gen_rows": 319629
+  "rows": 400817,
+  "gen_rows": 320105
  },
  {
   "k": 2,
   "file": "xg-fin.c2.jsonl",
   "docs": 173,
-  "tokens": 123068,
+  "tokens": 129562,
   "max_tokens": 1775,
-  "rows": 122895,
-  "gen_rows": 106498
+  "rows": 129389,
+  "gen_rows": 112992
  }
 ]
