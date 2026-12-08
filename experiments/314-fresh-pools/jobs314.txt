@@ -1,2 +1,2 @@
-# sched314 jobs: TAB-separated TAG<TAB>command. One job records the three goldens in a row on cards 2,3 (the card pair is taken inside run314.py by blocking flock).
-GOLD-all	@cpu unset HIP_VISIBLE_DEVICES CARD; W314_PAIR=2,3 /data/q27/venv/bin/python -I /data/q27/w314/code/experiments/314-fresh-pools/run314.py cx xc ood
+# sched314 jobs: TAB-separated TAG<TAB>command. One job records the three goldens in a row on cards 0,1 (first attempt 2,3: see the box2 incident in the report; the card pair is taken inside run314.py by blocking flock).
+GOLD-all	@cpu unset HIP_VISIBLE_DEVICES CARD; W314_PAIR=0,1 /data/q27/venv/bin/python -I /data/q27/w314/code/experiments/314-fresh-pools/run314.py cx xc ood

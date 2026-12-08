@@ -18,7 +18,7 @@ Ledger: `corpora/pools/ledger.jsonl` (role `judge`, use `golden-f314cx|xc|ood`; 
 | 2 | `src314.py SID... [--cap N]` (`fetch314.sh`, `refetch314.sh` after Hub 429s) -> `cand/<sid>.jsonl` (F-OOD candidates; reuses w252's `src252.py` machinery) | colo, `W252_OUT=/data/xgap/w314` |
 | 3 | `select314.py sets` -> `sets/<pool>/docs/xg-fin.c<k>.jsonl` (+ meta, chunks, stats), `<pool>.manifest.jsonl`, `<pool>.halves.json`. Needs the w252 dedup index `/data/xgap/w252/dd-index.npz` (`../241-jn-read-sets/dd252.py`), the xgap manifest `/data/xgap/v1`, `in/verify209-uses.json` (verify_v31 minus final-pick sets with ledger use counts) | colo |
 | 4 | tar of `sets/` -> box2 `/data/q27/w314/<pool>/docs` | VM relay |
-| 5 | `sched314.py jobs314.txt --cards 0` (a copy of w309's `sched309.py`; one `@cpu` job) -> `run314.py cx xc ood`: card pair 2,3 by blocking flock + ram lock, then w232's `chain232.py` (TP2 record, merge, `genmask181 make`, `check232`) | box2; golden `/data/q27/pools314/<pool>/golden` (+ `corpus.jsonl`, `gen.u8`, `docs/`) |
+| 5 | `sched314.py jobs314.txt --cards 0` (a copy of w309's `sched309.py`; one `@cpu` job) -> `run314.py cx xc ood`: card pair (jobs314.txt: 0,1; the first two attempts on 2,3 coincided with two box2 reboots, see the report) by blocking flock + ram lock, then w232's `chain232.py` (TP2 record, merge, `genmask181 make`, `check232`) | box2; golden `/data/q27/pools314/<pool>/golden` (+ `corpus.jsonl`, `gen.u8`, `docs/`) |
 | 6 | `verify314.py <pool> --chat 5` -> `/data/q27/pools314/<pool>/verify.json` | box2 |
 | 7 | `ledger314.py REPO` -> roles + ledger lines (idempotent) | VM |
 
