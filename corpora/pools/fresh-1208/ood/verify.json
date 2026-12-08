@@ -1,0 +1,94 @@
+{
+ "pool": "ood",
+ "docs": 300,
+ "rows": 934197,
+ "tokens": 934497,
+ "corpus_fnv1a64": "eee4454990c58d5b",
+ "n_vocab": 248320,
+ "top": 512,
+ "sizes_ok": true,
+ "rows_finite": true,
+ "rows_col_min": [
+  0.0,
+  7.288048338655387e-14,
+  4.2318534288818754e-20
+ ],
+ "rows_col_max": [
+  41.86325454711914,
+  11.057814598083496,
+  0.8742362260818481
+ ],
+ "rows_col_mean_all": [
+  1.837157130241394,
+  0.9278976917266846,
+  0.004819879308342934
+ ],
+ "top_ids_ok": true,
+ "top_lp_finite": true,
+ "top_lp_le0": true,
+ "top512_mass_mean": 0.9951347708702087,
+ "top512_mass_min": 0.7315731048583984,
+ "gen_values_ok": true,
+ "gen_rows": 762604,
+ "plain_docs": 200,
+ "plain_docs_with_unscored_rows": 0,
+ "chat_docs": 100,
+ "chat_docs_with_mask_problems": 0,
+ "spot_check": [
+  {
+   "doc": 0,
+   "source": "open-r1/codeforces-cots",
+   "tokens": 15826,
+   "assistant_turns": 1,
+   "scored_tokens": 15168,
+   "bad_turns": 0,
+   "first_scored": "<think>\nOkay, let's try to figure out this problem. So the task is to determine if we can make all elements",
+   "last_scored_tail": "    \n    return 0;\n}\n```<|im_end|>\n",
+   "token_before_first_scored": "$.<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "doc": 1,
+   "source": "open-r1/codeforces-cots",
+   "tokens": 15764,
+   "assistant_turns": 1,
+   "scored_tokens": 14612,
+   "bad_turns": 0,
+   "first_scored": "<think>\nOkay, let's tackle this problem. So the problem is about simulating a landslide on a mountain where certain conditions",
+   "last_scored_tail": "\n\n    return 0;\n}\n```<|im_end|>\n",
+   "token_before_first_scored": "$.<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "doc": 2,
+   "source": "open-r1/codeforces-cots",
+   "tokens": 15321,
+   "assistant_turns": 1,
+   "scored_tokens": 14143,
+   "bad_turns": 0,
+   "first_scored": "<think>\nOkay, let's see. We need to find a permutation of the points such that the polyline is non-self-inter",
+   "last_scored_tail": "\n    return 0;\n}\n```<|im_end|>\n",
+   "token_before_first_scored": ":<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "doc": 3,
+   "source": "Agent-Ark/Toucan-1.5M/toucan_kimi-k2",
+   "tokens": 15119,
+   "assistant_turns": 16,
+   "scored_tokens": 969,
+   "bad_turns": 0,
+   "first_scored": "<think>\n\n</think>\n\nI'll help you find ML libraries and locate random forest classifier information. Let me start by checking what documentation",
+   "last_scored_tail": "LLM systems rather than traditional machine learning algorithms.<|im_end|>\n",
+   "token_before_first_scored": "?<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "doc": 4,
+   "source": "open-r1/codeforces-cots",
+   "tokens": 15103,
+   "assistant_turns": 1,
+   "scored_tokens": 14546,
+   "bad_turns": 0,
+   "first_scored": "<think>\nOkay, let's try to figure out how to solve this problem. So the problem is about processing multiple queries on",
+   "last_scored_tail": "\n\n    return 0;\n}\n```<|im_end|>\n",
+   "token_before_first_scored": "```<|im_end|>\n<|im_start|>assistant\n"
+  }
+ ]
+}
