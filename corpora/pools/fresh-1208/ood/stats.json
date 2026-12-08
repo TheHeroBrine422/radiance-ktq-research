@@ -1,0 +1,81 @@
+{
+ "pool": "ood",
+ "docs": 300,
+ "tokens": 927527,
+ "gen_rows": 755634,
+ "max_tokens": 15826,
+ "cut_docs": 0,
+ "halves": {
+  "A": {
+   "docs": 151,
+   "tokens": 468594,
+   "gen_rows": 395508
+  },
+  "B": {
+   "docs": 149,
+   "tokens": 458933,
+   "gen_rows": 360126
+  }
+ },
+ "categories": {
+  "chat-reasoning": {
+   "docs": 40,
+   "tokens": 369674,
+   "gen_rows": 340315
+  },
+  "chat-tools": {
+   "docs": 60,
+   "tokens": 215929,
+   "gen_rows": 73595
+  },
+  "code": {
+   "docs": 45,
+   "tokens": 27657,
+   "gen_rows": 27612
+  },
+  "formal": {
+   "docs": 40,
+   "tokens": 21790,
+   "gen_rows": 21750
+  },
+  "nonenglish": {
+   "docs": 60,
+   "tokens": 75870,
+   "gen_rows": 75810
+  },
+  "prose": {
+   "docs": 55,
+   "tokens": 216607,
+   "gen_rows": 216552
+  }
+ },
+ "chunks": [
+  {
+   "k": 0,
+   "file": "xg-fin.c0.jsonl",
+   "docs": 33,
+   "tokens": 404024,
+   "max_tokens": 15826,
+   "rows": 403991,
+   "gen_rows": 329507
+  },
+  {
+   "k": 1,
+   "file": "xg-fin.c1.jsonl",
+   "docs": 94,
+   "tokens": 400435,
+   "max_tokens": 9155,
+   "rows": 400341,
+   "gen_rows": 319629
+  },
+  {
+   "k": 2,
+   "file": "xg-fin.c2.jsonl",
+   "docs": 173,
+   "tokens": 123068,
+   "max_tokens": 1775,
+   "rows": 122895,
+   "gen_rows": 106498
+  }
+ ]
+}
