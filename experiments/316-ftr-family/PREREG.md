@@ -12,11 +12,12 @@ w214 plan = qad + fit pools, never verify, never the fresh pools; the same data 
 | full-attention q / k / v / o | self_attn.{q,k,v,o}_proj at **L11 / L43** (full attention is l % 4 == 3; L12 / L44 are GDN) | o: C9 (alpha -1) |
 | GDN in_proj (qkv) / out_proj | linear_attn.in_proj_qkv, linear_attn.out_proj at **L12 / L44** | out_proj: C9 (alpha 3) |
 | MLP down | mlp.down_proj at L12 / L44 (**L44 = w306's existing 2.0 M-row lr 1e-4 arm, re-encoded then; trained WITHOUT --clip-doc, not retrained**) | none (alpha 0) |
-| MLP gate + up | mlp.gate_proj **and** mlp.up_proj of one layer (L12 / L44) freed TOGETHER: the swj-coupled pair of one container weight `ffn_gate_up` | swj fitted on the new pair through the SwiGLU (rxq.swjfit, release settings) |
-Interpretation flag: "gate / up" is read as ONE family (the pair), not as two single-tensor families (a single freed tensor would need the other one's plain re-encode for the swj source); it frees two tensors and
-more weights than the others (reported with the weights count). in_proj_z is not screened ("others if cheap": not run).
-16 arms = 15 trained + the reused down44. Tensors identical to the shipped file outside the arm's layer-file keys by construction (`requant316.py` rewrites only the arm's keys; checked: result.json).
-Pipeline check (before the arms): a re-encode of the ORIGINAL weight of 8 tensors reproduces the shipped record / suh / svh byte for byte (`zero/`; gate / up svh differs by design: swj).
+| MLP gate / MLP up | mlp.gate_proj and mlp.up_proj at L12 / L44, **one tensor per arm** (two families) | swj re-run on the arm's tensor + its pair partner (plain re-encode of the partner's original weight = the shipped codes) through the SwiGLU (rxq.swjfit, release settings, one pass for the four arms) |
+Interpretation flag: "gate / up" is read as TWO families (gate, up: one tensor each). A first version freed the gate + up pair together (one container weight, 178 M weights) and ran out of the 32 GB card at the
+recipe's memory (peak 30.9 GiB, OOM at step 6: the trunk's int8 codes take ~25 GB); single tensors (89 M weights) fit as down44 did (29 GiB). The partner's svh in a gate / up arm differs from the shipped file by the swj refit
+(joint fit: c_u is the closed form given c_g). in_proj_z is not screened ("others if cheap": not run).
+18 arms = 17 trained + the reused down44. Tensors identical to the shipped file outside the arm's layer-file keys by construction (`requant316.py` rewrites only the arm's keys; checked: result.json).
+Pipeline check (before the arms): a re-encode of the ORIGINAL weight of 7 tensors (o43 out44 qkv12 q11 v43 k43 down12) reproduces the shipped record / suh / svh byte for byte (`zero/`), the gate / up re-encode (L12) reproduces record and suh (svh differs by the swj: 7-8 % mean).
 
 ## 2. Reads
 Judge pools: w314's fresh pools **F-CX half A (decides)** and **F-XC half A (confirms)**; **half B is never read**; F-OOD not used. In-trainer forward (a8-int8, compiled scales, as w298 / w306), KL on the scored gen rows
@@ -37,7 +38,7 @@ price m_dkl (K2.5 -> K2.0 swap, j217 slice `results/probes.tsv`, jc228 slice `pr
 KL-per-bit: every arm keeps the tensor's shipped K, so bits are unchanged (stated, not measured separately).
 
 ## 4. Known limits (written before the data)
-One seed, one depth pair, one tensor per family (two for gate / up), 2.0 M rows (keeps ~2/3 of the 10 M gain in w306), lr 1e-4 absolute for all families (not tuned per family: families with a smaller sigma are effectively
+One seed, one depth pair, one tensor per family, 2.0 M rows (keeps ~2/3 of the 10 M gain in w306), lr 1e-4 absolute for all families (not tuned per family: families with a smaller sigma are effectively
 at a higher lr / sigma), single-tensor gains are small (w306: -1.4 ... -2.3 % typical document at the best lr for L44 down), so some arms will be inside the CIs; the fresh pools hold 150 / 152 documents a half
 (CI width ~ +-1.5 % in w306's reads on 83 docs). The swj fit for gate / up is a re-run on a different card than the release's (w308: 94 % of channels identical to the shipped svh, the rest within 1.4 %), so the gate / up arms
 also carry that scale noise (a zero-arm read is not run). The L44 down arm differs from the others by no --clip-doc. Teacher / fresh-pool documents with ledger status as in w314 (F-CX holds 115 verify_v31 documents:

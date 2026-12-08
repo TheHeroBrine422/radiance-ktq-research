@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright 2026 Hero422. Licensed under the Apache License, Version 2.0 (see LICENSE).
-"""probe316.py TAG [--rows 2e6] [--free-lr 1e-4] [--clip-doc 3] --card N (w316) -- one FTR family arm (fam316.py: q11, o43, gu12, ..): free the arm's tensor(s) of the shipped 2.50 level
+"""probe316.py TAG [--rows 2e6] [--free-lr 1e-4] [--clip-doc 3] --card N (w316) -- one FTR family arm (fam316.py: q11, o43, gate12, ..): free the arm's tensor of the shipped 2.50 level
 from the ORIGINAL weight, train ONLY those weights (Adam at the absolute weight lr, peak; warmup 8 + cosine to 0; clip-gnorm 3; --clip-doc 3) on w306's 2 M-row plan (w214 plan, seed 1000, V 12 x Q 1024,
 qad + fit pools; never verify / the fresh pools), scales and every other tensor frozen at the shipped codes. No judge reads here (the fresh pools are read after the re-encode by ev316.py);
 the calib fixed-eval (21 k rows) is read every 25 steps (OUT/fixed.jsonl). Restartable: the trainer resumes from OUT/state.pt, a finished arm is skipped (OUT/ckpt-<rows>/.done). Run under the card's flock (sched316.py does)."""

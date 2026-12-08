@@ -8,7 +8,8 @@ Target: with --params, the freed master weights KEY:m of a qad316 checkpoint (fp
 a re-encode of the untouched weight; = the release's job output, used to check this pipeline against the shipped file).
 The release's post passes that fold into svh after the job (settings post.*) are applied to the new tensors so that the swap is the shipped form:
   writers (o_proj, out_proj; C9 alpha -1 / 3): the job's c9-KEY file, svh *= c  (rxq.swj.apply_level's arithmetic: (svh.float() * c.float()).half());
-  gate / up: swj (output scales fitted through the SwiGLU on the frozen codes): needs --swj SWJDIR/<name>/scales/KEY.safetensors from rxq.swjfit over the PLAIN re-encode; without --swj
+  gate / up: swj (output scales fitted jointly through the SwiGLU on the frozen codes): the arm's tensor AND its pair partner (re-encoded plain from the ORIGINAL weight = the shipped codes) get the
+  refitted scales from --swj SWJDIR/<name>/scales/KEY.safetensors (rxq.swjfit over the PLAIN re-encodes; the partner's svh therefore differs from the shipped file by the swj refit); without --swj
   the script stops after the jobs and writes WORK/lv-plain (the level with the PLAIN job tensors swapped = swjfit's source) and WORK/QDONE.
 Output: WORK/result.json (per key: requant_rel_err = |decode - target|^2 / |target|^2, the same vs the original weight, the shipped record's own error vs the original, and the byte identity of
 record / suh / svh against the level_in tensors), WORK/DONE, LEVEL_OUT. Restartable (job files are skipped when present)."""
@@ -29,11 +30,13 @@ ap.add_argument("--card", default="0")
 a = ap.parse_args()
 os.makedirs(a.work, exist_ok=True)
 if os.path.exists(f"{a.work}/DONE"): print("done already"); sys.exit(0)
-arm = fam316.arm(a.tag, a.map); keys, layer, post = arm["keys"], arm["layer"], arm["post"]
+arm = fam316.arm(a.tag, a.map); keys, layer, post = arm["keys"], arm["layer"], arm["post"]; partner = arm["partner"]     # partner: the other member of the gate / up swj pair
 K = a.K or arm["K"]; assert K, "no K"
 idx = json.load(open(f"{a.model}/model.safetensors.index.json"))["weight_map"]
 w_orig = {}
 for key in keys:
+    with safe_open(f"{a.model}/{idx[key + '.weight']}", "pt") as f: w_orig[key] = f.get_tensor(key + ".weight")
+for key in partner:
     with safe_open(f"{a.model}/{idx[key + '.weight']}", "pt") as f: w_orig[key] = f.get_tensor(key + ".weight")
 ck = a.model; tgt = dict(w_orig)
 if a.params:
@@ -48,21 +51,27 @@ if a.params:
     del z
 Q = "/data/q27"; CODE = os.path.normpath(os.path.join(HERE, "..", ".."))
 t0 = time.time()
+rocm = f"{Q}/venv/lib/python3.14/site-packages/_rocm_sdk_devel"
+env = dict(os.environ, ROCR_VISIBLE_DEVICES=a.card, ROCM_HOME=rocm, ROCM_PATH=rocm, PYTORCH_ROCM_ARCH="gfx1201",
+           TORCH_EXTENSIONS_DIR=f"{Q}/w316/build", EXL3_QT_OPTIMIZED="1", OMP_NUM_THREADS="4", MAX_JOBS="8", RXQ_RXM=CODE,
+           RXQ_EXL3_SRC=f"{Q}/w250/stage/exl3/exllamav3/exllamav3_ext", RXQ_REFIT_CPU_FALLBACK="1",
+           PYTHONPATH=f"{CODE}/tools/pipeline:{Q}/w250/stage/exl3:{Q}/w250/pylib", PATH=f"{Q}/venv/bin:" + os.environ["PATH"])
+env.pop("HIP_VISIBLE_DEVICES", None); env.pop("CUDA_VISIBLE_DEVICES", None)      # ROCR_VISIBLE_DEVICES alone picks the card (both set = indexed twice)
 for key in keys:
     if os.path.exists(f"{a.work}/q/t-{key}.safetensors"): continue
-    rocm = f"{Q}/venv/lib/python3.14/site-packages/_rocm_sdk_devel"
-    env = dict(os.environ, ROCR_VISIBLE_DEVICES=a.card, ROCM_HOME=rocm, ROCM_PATH=rocm, PYTORCH_ROCM_ARCH="gfx1201",
-               TORCH_EXTENSIONS_DIR=f"{Q}/w316/build", EXL3_QT_OPTIMIZED="1", OMP_NUM_THREADS="4", MAX_JOBS="8", RXQ_RXM=CODE,
-               RXQ_EXL3_SRC=f"{Q}/w250/stage/exl3/exllamav3/exllamav3_ext", RXQ_REFIT_CPU_FALLBACK="1",
-               PYTHONPATH=f"{CODE}/tools/pipeline:{Q}/w250/stage/exl3:{Q}/w250/pylib", PATH=f"{Q}/venv/bin:" + os.environ["PATH"])
     cmd = [sys.executable, "-m", "rxq", "quant", "--keys", key, "-K", repr(K) if K != int(K) else str(int(K)), "--ckpt", ck, "--hess", a.hess,
            "--hout", a.hout, "-o", f"{a.work}/q", "--device", "0", "--save-wq"]
-    env.pop("HIP_VISIBLE_DEVICES", None); env.pop("CUDA_VISIBLE_DEVICES", None)      # ROCR_VISIBLE_DEVICES alone picks the card (both set = indexed twice)
     print(">>", " ".join(cmd), flush=True)
     r = subprocess.run(cmd, env=env); assert r.returncode == 0, "rxq quant failed"
     assert os.path.exists(f"{a.work}/q/t-{key}.safetensors"), key
+for key in partner:                                  # the pair's other member: the plain re-encode of its ORIGINAL weight (= the shipped codes; the swj source needs it plain), jobs in WORK/qp
+    if os.path.exists(f"{a.work}/qp/t-{key}.safetensors"): continue
+    cmd = [sys.executable, "-m", "rxq", "quant", "--keys", key, "-K", repr(K) if K != int(K) else str(int(K)), "--ckpt", a.model, "--hess", a.hess,
+           "--hout", a.hout, "-o", f"{a.work}/qp", "--device", "0", "--save-wq"]
+    print(">>", " ".join(cmd), flush=True); r = subprocess.run(cmd, env=env); assert r.returncode == 0, "rxq quant (partner) failed"
 tq = time.time() - t0
 new = {key: load_file(f"{a.work}/q/t-{key}.safetensors") for key in keys}
+for key in partner: new[key] = load_file(f"{a.work}/qp/t-{key}.safetensors")
 for key in keys: print("t- file", key, {k.replace(key + ".", ""): (tuple(v.shape), str(v.dtype)) for k, v in new[key].items()}, flush=True)
 
 
@@ -83,15 +92,15 @@ def swap_level(lin, lout, tensors):
     save_file(old, os.path.join(lout, lf + ".part"), metadata=md or {}); os.replace(os.path.join(lout, lf + ".part"), os.path.join(lout, lf))
 
 
-def flat(d): return {k: v for key in keys for k, v in d[key].items()}
+def flat(d): return {k: v for key in keys + partner for k, v in d[key].items()}
 
 
 if post == "swj" and not a.swj:
     swap_level(a.level_in, f"{a.work}/lv-plain", flat(new)); open(f"{a.work}/QDONE", "w").close()
     print("REQUANT316 jobs done, plain level in", f"{a.work}/lv-plain", f"({tq:.0f} s): run rxq.swjfit over it, then rerun with --swj", flush=True); sys.exit(0)
 
-fin = {key: dict(new[key]) for key in keys}; folded = {}
-for key in keys:
+fin = {key: dict(new[key]) for key in keys + partner}; folded = {}
+for key in keys + partner:
     if post == "c9":
         p = f"{a.work}/q/c9-{key}.safetensors"
         assert os.path.exists(p), f"{p}: no C9 file (the job computes it for writers)"
@@ -114,7 +123,7 @@ from rxq import deq
 dev = "cuda"
 res = {"tag": a.tag, "keys": keys, "K": K, "layer": layer, "from_params": bool(a.params), "post": post, "quant_s": round(tq, 1), "per_key": {}}
 lv_in, lv_out = deq.Level(a.level_in, dev), deq.Level(a.level_out, dev)
-for key in keys:
+for key in keys + partner:
     r = {"folded": folded.get(key)}
     try:
         wt = tgt[key].float().to(dev); wo = w_orig[key].float().to(dev); wn = lv_out.get(key); wr = lv_in.get(key)
