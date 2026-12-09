@@ -111,18 +111,22 @@ def w308_busy():
 
 
 def monitor():
-    """lead 12-09: trainer slots 3 -> 4 once no w308 job has run for 5 min (or w308 logs SCHED DONE); MemAvailable < 20 GB on 3 consecutive 20 s ticks -> one slot fewer (min 1), for good"""
+    """lead 12-09: trainer slots = 4 while no w308 job runs (none for 15 ticks = 5 min, so a gap between two w308 jobs does not count), 3 as soon as one runs; minus one for good
+    per RAM-guard drop (MemAvailable < 20 GB on 3 consecutive 20 s ticks; LOWERED keeps one line per drop), never below 1"""
     low = idle = 0
-    if not os.path.exists(SLOTS): open(SLOTS, "w").write("3\n")
     while True:
-        m = mem_available_gb(); n = train_slots()
+        m = mem_available_gb(); n = train_slots() if os.path.exists(SLOTS) else 0
+        drops = len(open(LOWERED).read().splitlines()) if os.path.exists(LOWERED) else 0
         low = low + 1 if m < 20 else 0
-        if low >= 3 and n > 1:
-            open(SLOTS, "w").write(f"{n - 1}\n"); open(LOWERED, "w").write(time.strftime("%F %T") + f" {n} -> {n - 1}, MemAvailable {m:.0f} GB\n")
-            print(time.strftime("%T"), f"TRAIN SLOTS {n} -> {n - 1} (MemAvailable {m:.0f} GB < 20 on 3 ticks)", flush=True); low = 0
-        idle = 0 if w308_busy() else idle + 1
-        if n == 3 and idle >= 15 and not os.path.exists(LOWERED):                  # w308 idle for 15 ticks (5 min: longer than its scheduler's gap between jobs)
-            open(SLOTS, "w").write("4\n"); print(time.strftime("%T"), "TRAIN SLOTS 3 -> 4 (no w308 job for 5 min)", flush=True)
+        if low >= 3:
+            drops += 1; low = 0
+            open(LOWERED, "a").write(time.strftime("%F %T") + f" drop {drops}, MemAvailable {m:.0f} GB\n")
+            print(time.strftime("%T"), f"RAM GUARD: MemAvailable {m:.0f} GB < 20 on 3 ticks -> one trainer slot fewer for good ({drops} drop(s))", flush=True)
+        busy = w308_busy(); idle = 0 if busy else idle + 1
+        want = max(1, (4 if idle >= 15 else 3) - drops)
+        if want != n:
+            open(SLOTS, "w").write(f"{want}\n")
+            print(time.strftime("%T"), f"TRAIN SLOTS {n} -> {want} (w308 job running: {busy}, idle ticks {idle}, RAM drops {drops})", flush=True)
         time.sleep(20)
 
 
