@@ -33,7 +33,7 @@ json.dump({"name": a.name, "tags": tags, "size": a.size, "level": a.level or f"{
 def cmd(V):
     c = [f"{Q}/venv/bin/python", f"{CODE}/experiments/323-break-queue/qad323.py", OUT, "--model", MODEL, "--level", a.level or f"{LV}/trunk", "--chunks", f"@{IN}/chunks214.txt",
          "--calib", f"{Q}/challenge/golden/calib", "--pools", f"{IN}/pools214.json", "--pool", "train214", "--genmask", f"{IN}/genmask", "--head", f"{LV}/head",
-         "--head-perm", f"{LV}/R16.npy", "--ab", f"{LV}/ab.safetensors", "--build-lock", f"{W}/build.lock", "--monitor", "0", "--compile-scales", "--compile-ew",
+         "--head-perm", f"{LV}/R16.npy", "--ab", f"{LV}/ab.safetensors", "--build-lock", f"{Q}/locks/trainbuild.lock", "--monitor", "0", "--compile-scales", "--compile-ew",
          "--a8-int8", "--snap-at", "none", "--budgets", a.rows, "--V", V, "--Q", "1024", "--lr", "1e-4", "--warmup", "8", "--decay-shape", "cosine-all",
          "--seed", a.seed, "--fixed-eval", "20000", "--fe-every", "25", "--save-every", "40", "--clip-gnorm", "3", "--clip-doc", a.clip_doc,
          "--free-key", ",".join(fam323.keys(tags, a.size)), "--free-eff-lr", a.free_lr, "--train-tensors", fam323.regex(tags)]

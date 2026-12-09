@@ -88,6 +88,43 @@ def ram_ok(gb, extra_gb=0.0):
     return mem_available_gb() - recent_reserve() - extra_gb >= max(FLOOR, gb + HEADROOM)
 
 
+SLOTS = f"{W}/train-slots"           # lead 12-09: the trainer slot count (@slot=train), 3 while w308's queue has work, 4 after; the RAM guard lowers it for good
+LOWERED = f"{W}/train-slots.lowered"
+W308 = "/data/q27/w308"
+
+
+def train_slots():
+    try: return max(1, int(open(SLOTS).read().split()[0]))
+    except (OSError, ValueError, IndexError): return 3
+
+
+def w308_busy():
+    """a w308 job is running: any process whose command line names /data/q27/w308/ or /hero/q27/w308/ other than its scheduler, forkserver and resume.sh"""
+    if "SCHED DONE" in (open(f"{W308}/logs/sched.log").read()[-4000:] if os.path.exists(f"{W308}/logs/sched.log") else ""): return False
+    for pid in os.listdir("/proc"):
+        if not pid.isdigit(): continue
+        try: c = open(f"/proc/{pid}/cmdline", "rb").read().replace(b"\0", b" ").decode(errors="replace")
+        except OSError: continue
+        if ("/q27/w308/" in c) and not any(x in c for x in ("sched308", "forkserver", "resume.sh")): return True
+    return False
+
+
+def monitor():
+    """lead 12-09: trainer slots 3 -> 4 once no w308 job has run for 5 min (or w308 logs SCHED DONE); MemAvailable < 20 GB on 3 consecutive 20 s ticks -> one slot fewer (min 1), for good"""
+    low = idle = 0
+    if not os.path.exists(SLOTS): open(SLOTS, "w").write("3\n")
+    while True:
+        m = mem_available_gb(); n = train_slots()
+        low = low + 1 if m < 20 else 0
+        if low >= 3 and n > 1:
+            open(SLOTS, "w").write(f"{n - 1}\n"); open(LOWERED, "w").write(time.strftime("%F %T") + f" {n} -> {n - 1}, MemAvailable {m:.0f} GB\n")
+            print(time.strftime("%T"), f"TRAIN SLOTS {n} -> {n - 1} (MemAvailable {m:.0f} GB < 20 on 3 ticks)", flush=True); low = 0
+        idle = 0 if w308_busy() else idle + 1
+        if n == 3 and idle >= 15 and not os.path.exists(LOWERED):                  # w308 idle for 15 ticks (5 min: longer than its scheduler's gap between jobs)
+            open(SLOTS, "w").write("4\n"); print(time.strftime("%T"), "TRAIN SLOTS 3 -> 4 (no w308 job for 5 min)", flush=True)
+        time.sleep(20)
+
+
 def worker(card):
     if os.path.exists(f"{W}/STOP"): return False
     for tag, cmd in pending():
@@ -108,6 +145,7 @@ def worker(card):
         ok = ram_ok(gb)
         if ok and slot:                                              # NAME or NAME:N (N lock files slot-NAME-0 .. N-1: at most N jobs of the slot at once; the lock lives while this worker holds `sl`)
             name, _, n_ = slot.partition(":"); sl = None
+            if name == "train": n_ = str(train_slots())
             for k_ in range(int(n_ or 1)):
                 f_ = open(f"{W}/slot-{name}-{k_}.lock", "w")
                 try: fcntl.flock(f_, fcntl.LOCK_EX | fcntl.LOCK_NB); sl = f_; break
@@ -154,6 +192,7 @@ def loop(card):
 if __name__ == "__main__":
     import multiprocessing as mp
     ps = [mp.Process(target=loop, args=(int(c),)) for c in a.cards.split(",")]
+    mon = mp.Process(target=monitor, daemon=True); mon.start()
     for p in ps: p.start()
     for p in ps: p.join()
     print("SCHED DONE", flush=True)

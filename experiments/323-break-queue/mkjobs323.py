@@ -3,7 +3,7 @@
 """mkjobs323.py > jobs.txt (w323) -- the break queue for sched323.py: TAG<TAB>command, file order = priority (PREREG.md lists every arm with its control and pass rule).
 Kinds: SMOKE-* (each new code path once; the real jobs of a kind wait for its smoke marker), item 1 (mix re-encodes refit on / off), item 2 (release level reads), item 4 + 4a-4d (FTR
 placement, pairs, order swaps, chains, compensation-reach windows, N tensors at once), item 3 (seed 2), item 5 (10M rows), item 6 (tail-safe objectives), item 7 (FTR at 4.00), item 9
-(A2 gradient prices at uniform K3 / K2), item 11 (filler). An FTR arm = T (train; @slot=train:2, @mem=40) -> D (dense-end read) -> R.. (re-encode each freed tensor in turn at the shipped
+(A2 gradient prices at uniform K3 / K2), item 11 (filler). An FTR arm = T (train; @slot=train = 3 trainers, 4 once w308 is idle, sched323 monitor; @mem=40; builds serialized by locks/trainbuild.lock) -> D (dense-end read) -> R.. (re-encode each freed tensor in turn at the shipped
 K; gate / up: plain -> S swj -> A assembly) -> E (read of the re-encoded level) -> CLN (deletes state.pt / params.pt; keeps the trained tensors rq-*/ckpt/t.safetensors and the levels)."""
 import sys
 sys.path.insert(0, __file__.rsplit("/", 1)[0] if "/" in __file__ else ".")
@@ -30,7 +30,7 @@ def arm(name, tags, size="2.50", base=None, rows="2e6", seed="1000", clip="3", b
     lin, lneed = LEVEL[base] if base else (f"{Q}/w214/lv/{size}/trunk", f"{Q}/w214/lv/{size}/trunk")
     oom = f"{RUNS}/{name}/OOM"; sk = f"@skipif={oom}"
     xb = f" --bf16-layers {bf16}" if bf16 else ""
-    J(f"T-{name}", f"@needs={SM['T']},{lneed} @slot=train:2 @mem=40 {E}/probe323.py {name} --tags {','.join(tags)} --size {size} --level {lin} --rows {rows} --seed {seed} "
+    J(f"T-{name}", f"@needs={SM['T']},{lneed} @slot=train @mem=40 {E}/probe323.py {name} --tags {','.join(tags)} --size {size} --level {lin} --rows {rows} --seed {seed} "
                    f"--clip-doc {clip}{xb} --card $CARD" + (f' --extra "{extra}"' if extra else ""))
     c = ck(name, rows)
     if dense:
@@ -81,7 +81,7 @@ for size in ("2.50", "4.00"):
     for a_ in arms1:
         r, s = a_.split("-s"); M = f"{W}/mix/{size}/{a_}"
         for c_ in range(4):
-            J(f"Q-{size}-{a_}-c{c_}", f"@needs={SM['Q']} @mem=6 unset HIP_VISIBLE_DEVICES; export ROCR_VISIBLE_DEVICES=$CARD; {PP}; $PY $CODE/experiments/323-break-queue/quantmix323.py {size} {M}/jobs "
+            J(f"Q-{size}-{a_}-c{c_}", f"@needs={SM['Q']} @slot=quant:1 @mem=6 unset HIP_VISIBLE_DEVICES; export ROCR_VISIBLE_DEVICES=$CARD; {PP}; $PY $CODE/experiments/323-break-queue/quantmix323.py {size} {M}/jobs "
                                       f"--first {16 * c_} --last {16 * c_ + 15} --config {CFG[r]} --seed-offset {s} --card 0")
         J(f"ASM-{size}-{a_}", f"@cpu @mem=3 @needs=" + ",".join(f"{QD}/Q-{size}-{a_}-c{c_}.done" for c_ in range(4)) +
               f" {PP}; RXQ_CONFIG={CFG[r]} $PY -m rxq assemble {M}/level {M}/jobs --template /data/q27/models/qwen38-27b-bf16/config.json --layers 64")
