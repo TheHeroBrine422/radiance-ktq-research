@@ -100,7 +100,8 @@ def train_slots():
 
 def w308_busy():
     """a w308 job is running: any process whose command line names /data/q27/w308/ or /hero/q27/w308/ other than its scheduler, forkserver and resume.sh"""
-    if "SCHED DONE" in (open(f"{W308}/logs/sched.log").read()[-4000:] if os.path.exists(f"{W308}/logs/sched.log") else ""): return False
+    tail = open(f"{W308}/logs/sched.log").read()[-400:].strip().splitlines() if os.path.exists(f"{W308}/logs/sched.log") else []
+    if tail and "SCHED DONE" in tail[-1]: return False                      # its LAST line only (earlier runs left SCHED DONE lines in the log)
     for pid in os.listdir("/proc"):
         if not pid.isdigit(): continue
         try: c = open(f"/proc/{pid}/cmdline", "rb").read().replace(b"\0", b" ").decode(errors="replace")
