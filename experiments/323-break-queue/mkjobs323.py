@@ -84,7 +84,7 @@ for size in ("2.50", "4.00"):
             J(f"Q-{size}-{a_}-c{c_}", f"@needs={SM['Q']} @slot=quant:1 @mem=6 unset HIP_VISIBLE_DEVICES; export ROCR_VISIBLE_DEVICES=$CARD; {PP}; $PY $CODE/experiments/323-break-queue/quantmix323.py {size} {M}/jobs "
                                       f"--first {16 * c_} --last {16 * c_ + 15} --config {CFG[r]} --seed-offset {s} --card 0")
         J(f"ASM-{size}-{a_}", f"@cpu @mem=3 @needs=" + ",".join(f"{QD}/Q-{size}-{a_}-c{c_}.done" for c_ in range(4)) +
-              f" {PP}; RXQ_CONFIG={CFG[r]} $PY -m rxq assemble {M}/level {M}/jobs --template /data/q27/models/qwen38-27b-bf16/config.json --layers 64")
+              f" {PP}; RXQ_CONFIG={CFG[r]} $PY $CODE/experiments/323-break-queue/asm323.py {size} {M}/level {M}/jobs")
     J(f"SWJ-{size}", "@mem=25 @needs=" + ",".join(f"{QD}/ASM-{size}-{a_}.done" for a_ in arms1) + f" bash $CODE/experiments/323-break-queue/swj323.sh {W}/mix/{size}/swj "
           + " ".join(f"{a_}={W}/mix/{size}/{a_}/level:level" for a_ in arms1))
     for a_ in arms1:
