@@ -420,5 +420,5 @@ Next free number: **317**.
 | 312 | w326 sliding-grid FTR pass: per round 4 down (n+16i) + 3 GDN out_proj + 1 attn o_proj (n+8+16i) trained jointly against the current level, re-encode, read every round | QAD / FTR | none | running | 12-10 | — | — | exp/w326 |
 | 313 | w327 allocation from proxy_err_2s (keptn's f2s) on the 27B at 2.50 / 4.00, reads on dad1 | allocation | none | running | 12-10 | — | — | exp/w327 |
 | 314 | w328 quant-dev patch series (manifest + kld) rebased to radiance 2.7.0, exl3i→ktqi, GPU tests on dad1 | tooling | none | running | 12-10 | — | — | exp/w328 |
-| 315 | w329 paper refresh (fresh pools, refit-off, FTR interim, passes 6–7) | docs | n/a | running | 12-10 | — | — | exp/w329 |
+| 315 | w329 paper refresh (fresh pools, refit-off, FTR interim, passes 6–7) | docs | n/a | **done 12-10**: paper 21 pp (fresh pools, FTR interim + sliding-grid plan described, QAD-delta / Qronos closed, passes 6–7, profiling protocol); merged to main. Stale already: refit-off on the shipped mix (w323: −0.7…−1.2 % same-seed at 2.50) and psp seed-1 real (#304) → next refresh | 12-10 | 12-10 | — | exp/w329 |
 | 316 | w330 watchdog triage via radiance /v1/decisions | tooling | n/a | running | 12-10 | — | — | rad-local/pi-ext/watchdog |
