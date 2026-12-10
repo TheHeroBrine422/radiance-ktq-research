@@ -1,0 +1,46 @@
+{
+ "tensors_shippedK_in_2_3": 317,
+ "loo_K2.5_from_chord": {
+  "n": 317,
+  "median_abs": 0.0012483769310747128,
+  "p90_abs": 0.003944582675042163,
+  "max_abs": 0.050066439420162534
+ },
+ "mean_K2.5_chord_bias": 0.00022035486515952857,
+ "K3_from_family_slope": {
+  "n": 317,
+  "median_abs": 0.00231646086074333,
+  "p90_abs": 0.007351211397187196,
+  "max_abs": 0.11401004415110139
+ },
+ "K3_from_own_slope": {
+  "n": 317,
+  "median_abs": 0.00250143699130434,
+  "p90_abs": 0.007842730454425628,
+  "max_abs": 0.10818824059622911
+ },
+ "slope_lo_family": {
+  "linear_attn.in_proj_qkv": -2.032155278798819,
+  "linear_attn.in_proj_z": -2.03203858798984,
+  "linear_attn.out_proj": -2.0063242532873433,
+  "mlp.gate_proj": -2.005797985533981,
+  "mlp.up_proj": -2.003925333298559,
+  "mlp.down_proj": -1.9934591723229511,
+  "self_attn.q_proj": -2.023509366388943,
+  "self_attn.k_proj": -2.022465331170962,
+  "self_attn.v_proj": -2.0243741594128437,
+  "self_attn.o_proj": -2.0123045558205126
+ },
+ "slope_hi_family": {
+  "linear_attn.in_proj_qkv": -2.0199580814135656,
+  "linear_attn.in_proj_z": -2.017824963010132,
+  "linear_attn.out_proj": -2.007321811276234,
+  "mlp.gate_proj": -2.0064618713961284,
+  "mlp.up_proj": -2.0055909458397343,
+  "mlp.down_proj": -2.000921788724906,
+  "self_attn.q_proj": -2.012430480921603,
+  "self_attn.k_proj": -2.0137607999491864,
+  "self_attn.v_proj": -2.030811810251433,
+  "self_attn.o_proj": -2.0095122047725633
+ }
+}
