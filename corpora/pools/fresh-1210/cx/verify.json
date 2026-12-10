@@ -1,0 +1,94 @@
+{
+ "pool": "cx",
+ "docs": 301,
+ "rows": 782485,
+ "tokens": 782786,
+ "corpus_fnv1a64": "40b87281dc37a936",
+ "n_vocab": 248320,
+ "top": 512,
+ "sizes_ok": true,
+ "rows_finite": true,
+ "rows_col_min": [
+  0.0,
+  8.342756384519155e-17,
+  1.708261573977975e-20
+ ],
+ "rows_col_max": [
+  41.35760498046875,
+  10.981939315795898,
+  0.8639827370643616
+ ],
+ "rows_col_mean_all": [
+  1.5972974300384521,
+  1.224467158317566,
+  0.006524861324578524
+ ],
+ "top_ids_ok": true,
+ "top_lp_finite": true,
+ "top_lp_le0": true,
+ "top512_mass_mean": 0.9928768277168274,
+ "top512_mass_min": 0.5063869953155518,
+ "gen_values_ok": true,
+ "gen_rows": 749924,
+ "plain_docs": 182,
+ "plain_docs_with_unscored_rows": 0,
+ "chat_docs": 119,
+ "chat_docs_with_mask_problems": 0,
+ "spot_check": [
+  {
+   "doc": 45,
+   "source": "wildchat",
+   "tokens": 4401,
+   "assistant_turns": 2,
+   "scored_tokens": 1597,
+   "bad_turns": 0,
+   "first_scored": "<think>\n\n</think>\n\nRevised and Polished CV Experiences:\n\nShengdi International Architecture & Engineering Design Co., Ltd",
+   "last_scored_tail": " organizing the team to deliver project designs.\n-<|im_end|>\n",
+   "token_before_first_scored": ")<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "doc": 47,
+   "source": "wildchat",
+   "tokens": 4182,
+   "assistant_turns": 3,
+   "scored_tokens": 251,
+   "bad_turns": 0,
+   "first_scored": "<think>\n\n</think>\n\nCurrently, we are facing territorial disputes in the South China Sea, conflicts between Russia and Ukraine, and the",
+   "last_scored_tail": " plants, such as the snake plant, aloe<|im_end|>\n",
+   "token_before_first_scored": ".<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "doc": 50,
+   "source": "wildchat",
+   "tokens": 4019,
+   "assistant_turns": 3,
+   "scored_tokens": 1670,
+   "bad_turns": 0,
+   "first_scored": "<think>\n\n</think>\n\nTreasury of the Abbey Church of St Denis: The Treasury of the Abbey Church of St Denis was a",
+   "last_scored_tail": " evolve and address the complex histories of the nation.<|im_end|>\n",
+   "token_before_first_scored": "ion<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "doc": 54,
+   "source": "wildchat",
+   "tokens": 3606,
+   "assistant_turns": 2,
+   "scored_tokens": 2508,
+   "bad_turns": 0,
+   "first_scored": "<think>\n\n</think>\n\nВаш скрипт для загрузки видео выглядит неплохо, но существует возможность его оптимизации и улучшения.",
+   "last_scored_tail": " в очередь, и получать наилучшее качество видео.<|im_end|>\n",
+   "token_before_first_scored": "()<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "doc": 56,
+   "source": "wildchat",
+   "tokens": 3155,
+   "assistant_turns": 4,
+   "scored_tokens": 3045,
+   "bad_turns": 0,
+   "first_scored": "<think>\n\n</think>\n\nTheme: Artificial Intelligence and the Role of Humanity\n\nBoth Androids (the overall concept of artificial humanoid beings",
+   "last_scored_tail": " against the consequences of tampering with artificial life.<|im_end|>\n",
+   "token_before_first_scored": " theme<|im_end|>\n<|im_start|>assistant\n"
+  }
+ ]
+}

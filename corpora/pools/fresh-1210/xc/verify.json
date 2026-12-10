@@ -1,0 +1,94 @@
+{
+ "pool": "xc",
+ "docs": 304,
+ "rows": 710756,
+ "tokens": 711060,
+ "corpus_fnv1a64": "de8bb147e32da5a3",
+ "n_vocab": 248320,
+ "top": 512,
+ "sizes_ok": true,
+ "rows_finite": true,
+ "rows_col_min": [
+  0.0,
+  1.5250377593785738e-14,
+  9.787484704828135e-20
+ ],
+ "rows_col_max": [
+  44.201683044433594,
+  11.113367080688477,
+  0.8808802962303162
+ ],
+ "rows_col_mean_all": [
+  1.8123482465744019,
+  1.120113492012024,
+  0.006162874400615692
+ ],
+ "top_ids_ok": true,
+ "top_lp_finite": true,
+ "top_lp_le0": true,
+ "top512_mass_mean": 0.9940419793128967,
+ "top512_mass_min": 0.39147621393203735,
+ "gen_values_ok": true,
+ "gen_rows": 627770,
+ "plain_docs": 222,
+ "plain_docs_with_unscored_rows": 0,
+ "chat_docs": 82,
+ "chat_docs_with_mask_problems": 0,
+ "spot_check": [
+  {
+   "doc": 1,
+   "source": "smoltalk2/s1k",
+   "tokens": 16004,
+   "assistant_turns": 1,
+   "scored_tokens": 15779,
+   "bad_turns": 0,
+   "first_scored": "<think>\nOkay, let's see. I have this decomposition reaction: 2 N2O5(g) decomposes into",
+   "last_scored_tail": " is:\n\n\\boxed{230}<|im_end|>\n",
+   "token_before_first_scored": "?<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "doc": 2,
+   "source": "openthoughts3",
+   "tokens": 15923,
+   "assistant_turns": 1,
+   "scored_tokens": 15775,
+   "bad_turns": 0,
+   "first_scored": "<think>\nAlright, so the problem is to find the smallest positive integer n such that the sum of the reciprocals of",
+   "last_scored_tail": " is \\(\\boxed{180}\\).<|im_end|>\n",
+   "token_before_first_scored": "$.<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "doc": 4,
+   "source": "smoltalk2/longalign",
+   "tokens": 15715,
+   "assistant_turns": 1,
+   "scored_tokens": 1083,
+   "bad_turns": 0,
+   "first_scored": "<think>\nOkay, let's look at this code to figure out how the Timestamp field in the file header is set. The",
+   "last_scored_tail": " value is propagated to relevant debug structures as well.<|im_end|>\n",
+   "token_before_first_scored": "?<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "doc": 6,
+   "source": "openthoughts3",
+   "tokens": 15514,
+   "assistant_turns": 1,
+   "scored_tokens": 15349,
+   "bad_turns": 0,
+   "first_scored": "<think>\nOkay, so I need to solve this system of equations involving tangent functions and trigonometric identities. Hmm, let",
+   "last_scored_tail": "\\[\n\\boxed{2}\n\\]<|im_end|>\n",
+   "token_before_first_scored": "$.<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "doc": 7,
+   "source": "openthoughts3",
+   "tokens": 15263,
+   "assistant_turns": 1,
+   "scored_tokens": 15162,
+   "bad_turns": 0,
+   "first_scored": "<think>\nOkay, so I have this equation here: (2x + 3)/(x² - 4) =",
+   "last_scored_tail": "\\[\n\\boxed{-1}\n\\]<|im_end|>\n",
+   "token_before_first_scored": "?<|im_end|>\n<|im_start|>assistant\n"
+  }
+ ]
+}

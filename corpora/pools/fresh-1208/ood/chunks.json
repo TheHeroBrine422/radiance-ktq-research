@@ -1,0 +1,29 @@
+[
+ {
+  "k": 0,
+  "file": "xg-fin.c0.jsonl",
+  "docs": 33,
+  "tokens": 404024,
+  "max_tokens": 15826,
+  "rows": 403991,
+  "gen_rows": 329507
+ },
+ {
+  "k": 1,
+  "file": "xg-fin.c1.jsonl",
+  "docs": 94,
+  "tokens": 400911,
+  "max_tokens": 9155,
+  "rows": 400817,
+  "gen_rows": 320105
+ },
+ {
+  "k": 2,
+  "file": "xg-fin.c2.jsonl",
+  "docs": 173,
+  "tokens": 129562,
+  "max_tokens": 1775,
+  "rows": 129389,
+  "gen_rows": 112992
+ }
+]

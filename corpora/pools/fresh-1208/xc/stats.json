@@ -1,0 +1,107 @@
+{
+ "pool": "xc",
+ "docs": 304,
+ "tokens": 684148,
+ "gen_rows": 604859,
+ "max_tokens": 15889,
+ "cut_docs": 4,
+ "halves": {
+  "A": {
+   "docs": 152,
+   "tokens": 328877,
+   "gen_rows": 302596
+  },
+  "B": {
+   "docs": 152,
+   "tokens": 355271,
+   "gen_rows": 302263
+  }
+ },
+ "categories": {
+  "books": {
+   "docs": 10,
+   "tokens": 66065,
+   "gen_rows": 66055
+  },
+  "chat": {
+   "docs": 32,
+   "tokens": 47960,
+   "gen_rows": 44584
+  },
+  "code": {
+   "docs": 54,
+   "tokens": 64882,
+   "gen_rows": 64828
+  },
+  "encyclopedic": {
+   "docs": 16,
+   "tokens": 20770,
+   "gen_rows": 20754
+  },
+  "legal": {
+   "docs": 5,
+   "tokens": 9219,
+   "gen_rows": 9214
+  },
+  "long": {
+   "docs": 9,
+   "tokens": 122152,
+   "gen_rows": 82180
+  },
+  "math": {
+   "docs": 22,
+   "tokens": 44256,
+   "gen_rows": 44234
+  },
+  "multilingual": {
+   "docs": 40,
+   "tokens": 57137,
+   "gen_rows": 57097
+  },
+  "qa": {
+   "docs": 22,
+   "tokens": 19288,
+   "gen_rows": 19266
+  },
+  "reasoning": {
+   "docs": 18,
+   "tokens": 90832,
+   "gen_rows": 83693
+  },
+  "science": {
+   "docs": 8,
+   "tokens": 68671,
+   "gen_rows": 68663
+  },
+  "tools": {
+   "docs": 28,
+   "tokens": 37507,
+   "gen_rows": 8922
+  },
+  "web": {
+   "docs": 40,
+   "tokens": 35409,
+   "gen_rows": 35369
+  }
+ },
+ "chunks": [
+  {
+   "k": 0,
+   "file": "xg-fin.c0.jsonl",
+   "docs": 45,
+   "tokens": 400934,
+   "max_tokens": 15889,
+   "rows": 400889,
+   "gen_rows": 359395
+  },
+  {
+   "k": 1,
+   "file": "xg-fin.c1.jsonl",
+   "docs": 259,
+   "tokens": 283214,
+   "max_tokens": 3809,
+   "rows": 282955,
+   "gen_rows": 245464
+  }
+ ]
+}

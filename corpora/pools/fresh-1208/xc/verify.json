@@ -1,0 +1,94 @@
+{
+ "pool": "xc",
+ "docs": 304,
+ "rows": 683844,
+ "tokens": 684148,
+ "corpus_fnv1a64": "f093d876d89e88c3",
+ "n_vocab": 248320,
+ "top": 512,
+ "sizes_ok": true,
+ "rows_finite": true,
+ "rows_col_min": [
+  0.0,
+  4.999102057334261e-15,
+  1.5014155298450005e-20
+ ],
+ "rows_col_max": [
+  43.676448822021484,
+  11.081009864807129,
+  0.8637616634368896
+ ],
+ "rows_col_mean_all": [
+  2.0471339225769043,
+  1.2110602855682373,
+  0.006705400068312883
+ ],
+ "top_ids_ok": true,
+ "top_lp_finite": true,
+ "top_lp_le0": true,
+ "top512_mass_mean": 0.9910644292831421,
+ "top512_mass_min": 0.2594517767429352,
+ "gen_values_ok": true,
+ "gen_rows": 604859,
+ "plain_docs": 222,
+ "plain_docs_with_unscored_rows": 0,
+ "chat_docs": 82,
+ "chat_docs_with_mask_problems": 0,
+ "spot_check": [
+  {
+   "doc": 4,
+   "source": "smoltalk2/longalign",
+   "tokens": 15096,
+   "assistant_turns": 1,
+   "scored_tokens": 1716,
+   "bad_turns": 0,
+   "first_scored": "<think>\nOkay, let's tackle this question. The user is asking about two Egyptian-themed Masonic rites mentioned alongside the Mis",
+   "last_scored_tail": " revolutionary traditions of the 19th century.<|im_end|>\n",
+   "token_before_first_scored": "?<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "doc": 5,
+   "source": "smoltalk2/s1k",
+   "tokens": 14110,
+   "assistant_turns": 1,
+   "scored_tokens": 13841,
+   "bad_turns": 0,
+   "first_scored": "<think>\nOkay, so I have this problem here about complex-valued functions and something called the S operator, which is defined",
+   "last_scored_tail": "{-4\\pi^2}\n\\]<|im_end|>\n",
+   "token_before_first_scored": " .<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "doc": 6,
+   "source": "openthoughts3",
+   "tokens": 14030,
+   "assistant_turns": 1,
+   "scored_tokens": 13951,
+   "bad_turns": 0,
+   "first_scored": "<think>\nAlright, so I need to find the center of a circle that has two tangent points at (3, 0",
+   "last_scored_tail": "boxed{(5, 1)}\n\\]<|im_end|>\n",
+   "token_before_first_scored": ".<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "doc": 10,
+   "source": "smoltalk2/longalign",
+   "tokens": 12267,
+   "assistant_turns": 1,
+   "scored_tokens": 3172,
+   "bad_turns": 0,
+   "first_scored": "<think>\nOkay, the user is having an issue with their SQL query where the sum of two fields gives different results when they",
+   "last_scored_tail": " of whether a group has matching subquery rows.<|im_end|>\n",
+   "token_before_first_scored": "?<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "doc": 11,
+   "source": "openthoughts3",
+   "tokens": 11607,
+   "assistant_turns": 1,
+   "scored_tokens": 11474,
+   "bad_turns": 0,
+   "first_scored": "<think>\nOkay, let me try to figure this problem out step by step. So, we have two polynomials, p",
+   "last_scored_tail": " \\) is \\(\\boxed{4}\\).<|im_end|>\n",
+   "token_before_first_scored": "$.<|im_end|>\n<|im_start|>assistant\n"
+  }
+ ]
+}

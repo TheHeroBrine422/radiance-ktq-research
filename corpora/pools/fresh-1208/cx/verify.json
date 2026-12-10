@@ -1,0 +1,94 @@
+{
+ "pool": "cx",
+ "docs": 300,
+ "rows": 706632,
+ "tokens": 706932,
+ "corpus_fnv1a64": "0aa5ef3e0dee34cc",
+ "n_vocab": 248320,
+ "top": 512,
+ "sizes_ok": true,
+ "rows_finite": true,
+ "rows_col_min": [
+  0.0,
+  2.5855115320445226e-15,
+  5.931374514906778e-21
+ ],
+ "rows_col_max": [
+  47.34900665283203,
+  11.172456741333008,
+  0.880719780921936
+ ],
+ "rows_col_mean_all": [
+  2.0067861080169678,
+  1.1215410232543945,
+  0.006154700648039579
+ ],
+ "top_ids_ok": true,
+ "top_lp_finite": true,
+ "top_lp_le0": true,
+ "top512_mass_mean": 0.9937570691108704,
+ "top512_mass_min": 0.2512645125389099,
+ "gen_values_ok": true,
+ "gen_rows": 632175,
+ "plain_docs": 189,
+ "plain_docs_with_unscored_rows": 0,
+ "chat_docs": 111,
+ "chat_docs_with_mask_problems": 0,
+ "spot_check": [
+  {
+   "doc": 0,
+   "source": "nemotron-swe",
+   "tokens": 16336,
+   "assistant_turns": 7,
+   "scored_tokens": 819,
+   "bad_turns": 0,
+   "first_scored": "<think>\n\n</think>\n\nI'll help you implement the necessary changes to fix the image creation function validation issue. Let me start by",
+   "last_scored_tail": ".py\n</parameter>\n</function>\n</tool_call><|im_end|>",
+   "token_before_first_scored": ".<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "doc": 3,
+   "source": "nemotron-swe",
+   "tokens": 16055,
+   "assistant_turns": 18,
+   "scored_tokens": 1486,
+   "bad_turns": 0,
+   "first_scored": "<think>\n\n</think>\n\nI'll help you implement the necessary changes to fix the issue with `add_notfound_view` crashing when",
+   "last_scored_tail": "/\n</parameter>\n</function>\n</tool_call><|im_end|>",
+   "token_before_first_scored": ".<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "doc": 12,
+   "source": "openthoughts3",
+   "tokens": 14042,
+   "assistant_turns": 1,
+   "scored_tokens": 13498,
+   "bad_turns": 0,
+   "first_scored": "<think>\nOkay, so the user is asking about a specific equivalence between divergent integrals, particularly those diverging at different",
+   "last_scored_tail": "gences under the theory's symmetries.<|im_end|>\n",
+   "token_before_first_scored": "$.<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "doc": 14,
+   "source": "openthoughts3",
+   "tokens": 13831,
+   "assistant_turns": 1,
+   "scored_tokens": 13692,
+   "bad_turns": 0,
+   "first_scored": "<think>\nAlright, let's see. Alice and Bob are playing this game where they have to come up with the smallest positive",
+   "last_scored_tail": "\\[\n\\boxed{6}\n\\]<|im_end|>\n",
+   "token_before_first_scored": "!)<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "doc": 29,
+   "source": "wildchat",
+   "tokens": 7548,
+   "assistant_turns": 6,
+   "scored_tokens": 7425,
+   "bad_turns": 0,
+   "first_scored": "<think>\n\n</think>\n\nCreating a high-concurrent server using the C++ language incorporates multiple aspects, including TCP and UDP protocols,",
+   "last_scored_tail": " when using these structures and functions in your code.<|im_end|>\n",
+   "token_before_first_scored": " code<|im_end|>\n<|im_start|>assistant\n"
+  }
+ ]
+}
