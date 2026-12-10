@@ -1,0 +1,245 @@
+{
+ "round": 2,
+ "offset": 8,
+ "tags": [
+  "down8",
+  "down24",
+  "down40",
+  "down56",
+  "out17",
+  "o31",
+  "out48",
+  "out0"
+ ],
+ "level": "/data/q27/w326/pass1/r02/lv/trunk",
+ "peak_gib": 28.9,
+ "train_wall_s": 8069,
+ "train_s": 8319,
+ "requant_s": 231,
+ "read_s": 556,
+ "vs_base": {
+  "cxA": {
+   "docs": 150,
+   "hl": 1.0067998072064708,
+   "ci": [
+    0.9925264479027873,
+    1.0224821700091025
+   ],
+   "rom": 2.002788753037165,
+   "gt1.5": 13,
+   "gt2": 9,
+   "better": 72,
+   "worse": 78,
+   "guard_fired": true,
+   "guard_reasons": [
+    "excess mass beyond 1.5x = 88.54 % > 0.5 %",
+    "9 documents above 2.0x (> 1)",
+    "13 documents above 1.5x (> 2)"
+   ],
+   "excess_mass": 0.8853643825972443,
+   "kl_a": 0.06652889691115359,
+   "kl_b": 0.13324332648562737,
+   "max_abs_doc_diff": 10991.516536712646
+  },
+  "xcA": {
+   "docs": 152,
+   "hl": 0.9703487469798754,
+   "ci": [
+    0.9549897523170557,
+    0.9829210834396196
+   ],
+   "rom": 0.9865022395164107,
+   "gt1.5": 0,
+   "gt2": 0,
+   "better": 96,
+   "worse": 56,
+   "guard_fired": false,
+   "guard_reasons": [],
+   "excess_mass": 0.0,
+   "kl_a": 0.04086349416215637,
+   "kl_b": 0.04031192850543303,
+   "max_abs_doc_diff": 62.10496520996094
+  }
+ },
+ "vs_prev": {
+  "cxA": {
+   "docs": 150,
+   "hl": 1.0432525905792056,
+   "ci": [
+    1.0310336228261017,
+    1.057801919809755
+   ],
+   "rom": 1.9597011877879176,
+   "gt1.5": 14,
+   "gt2": 7,
+   "better": 36,
+   "worse": 114,
+   "guard_fired": true,
+   "guard_reasons": [
+    "excess mass beyond 1.5x = 80.01 % > 0.5 %",
+    "7 documents above 2.0x (> 1)",
+    "14 documents above 1.5x (> 2)"
+   ],
+   "excess_mass": 0.8001192967184829,
+   "kl_a": 0.06799165470529235,
+   "kl_b": 0.13324332648562737,
+   "max_abs_doc_diff": 10873.725296020508
+  },
+  "xcA": {
+   "docs": 152,
+   "hl": 1.0431483795937933,
+   "ci": [
+    1.0341994009422468,
+    1.0524472567269134
+   ],
+   "rom": 1.0490494264996566,
+   "gt1.5": 2,
+   "gt2": 1,
+   "better": 37,
+   "worse": 115,
+   "guard_fired": false,
+   "guard_reasons": [],
+   "excess_mass": 0.0008180526001892353,
+   "kl_a": 0.03842710122814812,
+   "kl_b": 0.04031192850543303,
+   "max_abs_doc_diff": 80.27117156982422
+  }
+ },
+ "tail": {
+  "cx_tail": {
+   "cx-0033": 14.1946,
+   "cx-0037": 7.3957,
+   "cx-0046": 6.6097,
+   "cx-0049": 10.5012
+  },
+  "cx_tail_gm": 9.239098583205346,
+  "xc_worst5": [
+   [
+    "xc-0086",
+    1.2324
+   ],
+   [
+    "xc-0245",
+    1.2162
+   ],
+   [
+    "xc-0148",
+    1.1778
+   ],
+   [
+    "xc-0077",
+    1.1655
+   ],
+   [
+    "xc-0289",
+    1.1423
+   ]
+  ]
+ },
+ "requant": {
+  "down8": {
+   "model.language_model.layers.8.mlp.down_proj": {
+    "folded": null,
+    "requant_rel_err": 0.033567480742931366,
+    "new_vs_orig": 0.03959009051322937,
+    "in_record_vs_orig": 0.0335647352039814,
+    "target_vs_orig": 0.006157787051051855,
+    "decode_vs_in_rel": 0.07070101797580719,
+    "trellis_identical_to_in": false,
+    "suh_identical_to_in": false,
+    "svh_identical_to_in": false
+   }
+  },
+  "down24": {
+   "model.language_model.layers.24.mlp.down_proj": {
+    "folded": null,
+    "requant_rel_err": 0.054423291236162186,
+    "new_vs_orig": 0.06013951823115349,
+    "in_record_vs_orig": 0.05440700054168701,
+    "target_vs_orig": 0.00590744661167264,
+    "decode_vs_in_rel": 0.1091921329498291,
+    "trellis_identical_to_in": false,
+    "suh_identical_to_in": false,
+    "svh_identical_to_in": false
+   }
+  },
+  "down40": {
+   "model.language_model.layers.40.mlp.down_proj": {
+    "folded": null,
+    "requant_rel_err": 0.04006986692547798,
+    "new_vs_orig": 0.04599549248814583,
+    "in_record_vs_orig": 0.040058743208646774,
+    "target_vs_orig": 0.006050796248018742,
+    "decode_vs_in_rel": 0.08288117498159409,
+    "trellis_identical_to_in": false,
+    "suh_identical_to_in": false,
+    "svh_identical_to_in": false
+   }
+  },
+  "down56": {
+   "model.language_model.layers.56.mlp.down_proj": {
+    "folded": null,
+    "requant_rel_err": 0.012707185931503773,
+    "new_vs_orig": 0.017919909209012985,
+    "in_record_vs_orig": 0.012699614278972149,
+    "target_vs_orig": 0.005254006944596767,
+    "decode_vs_in_rel": 0.030158309265971184,
+    "trellis_identical_to_in": false,
+    "suh_identical_to_in": false,
+    "svh_identical_to_in": false
+   }
+  },
+  "out17": {
+   "model.language_model.layers.17.linear_attn.out_proj": {
+    "folded": "c9",
+    "requant_rel_err": 0.047141753137111664,
+    "new_vs_orig": 0.05022357404232025,
+    "in_record_vs_orig": 0.047158971428871155,
+    "target_vs_orig": 0.0029449963476508856,
+    "decode_vs_in_rel": 0.08960983157157898,
+    "trellis_identical_to_in": false,
+    "suh_identical_to_in": false,
+    "svh_identical_to_in": false
+   }
+  },
+  "o31": {
+   "model.language_model.layers.31.self_attn.o_proj": {
+    "folded": "c9",
+    "requant_rel_err": 0.022144801914691925,
+    "new_vs_orig": 0.02468971349298954,
+    "in_record_vs_orig": 0.022132964804768562,
+    "target_vs_orig": 0.0025759015697985888,
+    "decode_vs_in_rel": 0.04581116884946823,
+    "trellis_identical_to_in": false,
+    "suh_identical_to_in": false,
+    "svh_identical_to_in": false
+   }
+  },
+  "out48": {
+   "model.language_model.layers.48.linear_attn.out_proj": {
+    "folded": "c9",
+    "requant_rel_err": 0.02672763168811798,
+    "new_vs_orig": 0.02986697107553482,
+    "in_record_vs_orig": 0.026727478951215744,
+    "target_vs_orig": 0.0030667446553707123,
+    "decode_vs_in_rel": 0.05395873636007309,
+    "trellis_identical_to_in": false,
+    "suh_identical_to_in": false,
+    "svh_identical_to_in": false
+   }
+  },
+  "out0": {
+   "model.language_model.layers.0.linear_attn.out_proj": {
+    "folded": "c9",
+    "requant_rel_err": 0.030935674905776978,
+    "new_vs_orig": 0.0337618850171566,
+    "in_record_vs_orig": 0.03106093220412731,
+    "target_vs_orig": 0.0027488386258482933,
+    "decode_vs_in_rel": 0.06093384698033333,
+    "trellis_identical_to_in": false,
+    "suh_identical_to_in": false,
+    "svh_identical_to_in": false
+   }
+  }
+ }
+}

@@ -1,0 +1,1 @@
+{"what": "main", "step": 1, "rows": 9753, "lr": 1.25e-05, "train_kl": 0.04638303339475242, "ema": 0.04638303339475242, "by": {"calib": 0.035085259343757, "xc8k": 0.05152374812778779}, "n": {"calib": 3050, "xc8k": 6703}, "prefix_tok": 0, "wall": 27.3, "pos_s": 357.2, "peak_gib": 27.91, "accum": 1, "gnorm": 0.067069, "clip_doc": 0, "clip": null}
