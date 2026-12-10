@@ -33,7 +33,7 @@ POOLS = {"cxA": f"{Q}/pools314/cx/golden", "xcA": f"{Q}/pools314/xc/golden"}
 ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=("run", "table"))
 ap.add_argument("--rounds", default="1-8"); ap.add_argument("--card", default=os.environ.get("CARD", "0")); ap.add_argument("--pass", dest="pas", default="pass1")
 ap.add_argument("--size", default="2.50"); ap.add_argument("--rows", default="2e6"); ap.add_argument("--seed0", type=int, default=1000, help="round k trains with data-order seed seed0 + k - 1")
-ap.add_argument("--offload", default="adam"); ap.add_argument("--V", default="12"); ap.add_argument("--max-steps", default="0")
+ap.add_argument("--offload", default="host"); ap.add_argument("--V", default="12"); ap.add_argument("--max-steps", default="0")
 ap.add_argument("--tags", default=None); ap.add_argument("--docs", type=int, default=0); ap.add_argument("--check-base", action="store_true")
 ap.add_argument("--base-reads", default=None, help="default: w323's reads/base<size>"); ap.add_argument("--stop-gain", type=float, default=0.003)
 ap.add_argument("--keep-params", action="store_true", help="keep ckpt params.pt / state.pt after the round (smoke)")
