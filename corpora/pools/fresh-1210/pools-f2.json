@@ -1,0 +1,16 @@
+{
+ "_doc": "w338 (12-10): the fresh judge pools F2-CX / F2-XC (INDEX #324) and the roles of every judge slice from now on (user decision 12-10 after w337's audit: F-CX A / F-XC A were read 186x each). Half lists: fresh-1210/<pool>/halves.json (xg_id lists, documents of the recorded golden in xg_id order); goldens on box2 under /data/q27/pools338/<pool>/golden. No half B is ever read for a decision.",
+ "pools": {
+  "F2-CX": {"golden": "/data/q27/pools338/cx/golden", "halves": "corpora/pools/fresh-1210/cx/halves.json", "ledger_use": "golden-f338cx", "source": "xgap-v1 holdout documents never used by any golden / training set / judge / w314 pool"},
+  "F2-XC": {"golden": "/data/q27/pools338/xc/golden", "halves": "corpora/pools/fresh-1210/xc/halves.json", "ledger_use": "golden-f338xc", "source": "xcorp-v1 documents (calib category mix, no agentic) with no window in any golden / training token file and no w314 pool document"}
+ },
+ "roles": {
+  "F2-CX A": "DECIDES (pass 2 of the sliding grid, the re-search, the KTQ-V2 anchors): picks and gates are made on it",
+  "F2-XC A": "CONFIRMS: a pick made on F2-CX A must hold here (paired HL ratio, 90 % document-bootstrap CI, tail guard); never used to pick",
+  "F-CX A": "descriptive only (read 186x as a decider: paired same-protocol comparisons stay valid, absolute gains of picked arms are selection-biased)",
+  "F-XC A": "report-only (read 186x as a confirmer)",
+  "F-OOD A": "report-only",
+  "LC-A / LC-B (w335)": "LC-A report-only (w335's gate); LC-B one-shot at the end per w335's pre-registration",
+  "F2-CX B / F2-XC B (and F-CX B / F-XC B / F-OOD B)": "FINAL VERIFY ONLY: read once per final candidate set (KTQ-V2 candidates vs V1 / V1.1), never to choose between arms; if a B half is ever used for a choice it is relabelled spent"
+ }
+}
