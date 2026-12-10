@@ -9,16 +9,16 @@
   flow/.style={-{Stealth[length=4pt]}, thick},
   fb/.style={-{Stealth[length=4pt]}, thick, dashed, gray!70!black},
   node distance=0.52cm and 0.44cm]
-\node[stage] (s0) {\textbf{0 Inputs}\\ bf16 checkpoint\\ calibration corpus: calib, xgap, xcorp\\ (shared public corpus: planned)};
+\node[stage] (s0) {\textbf{0 Inputs}\\ bf16 checkpoint\\ calibration corpus: calib, xgap, xcorp\\ fresh judge pools F-CX / F-XC / F-OOD\\ (shared public corpus: planned)};
 \node[stage, right=of s0] (s1) {\textbf{1 Statistics}\\ $H_\text{in}$: input Gram per linear (radiance collector)\\ bf16 goldens (reference logits)\\ $H_\text{out}$: diagonal $\Sigma dy^2$ (backward pass; T3)};
 \node[stage, right=of s1] (s2) {\textbf{2 Encode the menu}\\ per tensor $\times$ $K$ (49 levels)\\ Hadamard rotation + block order\\ LDLQ + Viterbi trellis (mad, L16, $\tfrac18$-bit $K$)\\ scale fits: C9, refit, swj\\ head, embedding separately};
 \node[stage, right=of s2] (s3) {\textbf{3 Allocation}\\ per-tensor sensitivity fit\\ (idea: gradient prices, forward probes)\\ exact knapsack per target size, priced with measured compute cost};
 \node[stage, t3b, right=of s3] (s4) {\textbf{4 Search} (T3)\\ streaming local search on held-out pools\\ per-document bootstrap, slice rotation\\ final selection on a fresh slice};
-\node[stage, t3, below=of s4] (s5) {\textbf{5 Healing} (T3)\\ scale QAD (KTQ-V1.1)\\ free-then-requant: train freed tensors dense, re-encode\\ alternating train $\leftrightarrow$ re-search (idea)};
+\node[stage, t3, below=of s4] (s5) {\textbf{5 Healing} (T3)\\ scale QAD (KTQ-V1.1)\\ free-then-requant: train freed tensors dense, re-encode\\ sliding-grid train $\leftrightarrow$ re-search (planned)};
 \node[stage, below=of s3] (s6) {\textbf{6 Assembly}\\ \texttt{.rad} container per size: trunk, head, embedding\\ + bf16 vision tower + DFlash2 drafter\\ stamps; QAD-ready fields (planned)};
 \node[stage, below=of s2] (s7) {\textbf{7 Runtime}\\ prefill: int8-activation (A8) GEMM\\ decode: mad-dequant GEMV\\ TP1 / TP2 / TP4, DFlash2 drafter};
 \node[stage, below=of s1, minimum height=2.3cm] (key) {\textbf{Tiers}\\ T1: IQ8R, no statistics\\ T2: easy-settings PTQ ladder, $\le$50 card-h (statistics excluded)\\ T3: compute-heavy / arch-specific\\ orange: T3 only; yellow: T3 as built, T2 = anchor + shift};
-\node[ev, anchor=north] (s8) at ($(s2.south |- key.south)+(0,-0.55)$) {\textbf{8 Evaluation:} KL against bf16 on scored positions $\cdot$ paired per-document ratios with a tail guard, two pools $\cdot$ leaderboard and public sets read once at the end};
+\node[ev, anchor=north] (s8) at ($(s2.south |- key.south)+(0,-0.55)$) {\textbf{8 Evaluation:} KL against bf16 on scored positions $\cdot$ paired per-document HL ratios with a tail guard on fresh pools (half A decides, never half B) $\cdot$ leaderboard and public sets read once at the end};
 \draw[flow] (s0) -- (s1); \draw[flow] (s1) -- (s2); \draw[flow] (s2) -- (s3); \draw[flow] (s3) -- (s4);
 \draw[flow] (s4) -- (s5); \draw[flow] (s5) -- (s6); \draw[flow] (s6) -- (s7);
 \draw[flow] (s4.south west) -- (s6.north east);
