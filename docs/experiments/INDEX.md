@@ -15,7 +15,7 @@ negligible (embedding lookup) · `P` = prefill compute (`gemm_us`, scored by the
 but the user cares and may test it) · `P+D` = both (`?` = expected, not yet timed) · `speed` = the experiment is
 itself a speed measurement · `n/a` = no model change (eval, data, tooling).
 
-Next free number: **328**.
+Next free number: **330**.
 
 | # | title | area | runtime | status | started | updated | result | folder |
 |---|---|---|---|---|---|---|---|---|
@@ -433,3 +433,5 @@ Next free number: **328**.
 | 325 | w339 why grid round 2 reversed round 1: code/state audit, dense vs rq, round 2 alone on shipped, training curves, F2 reads; then lr ÷ 4 (± long-chat rows) rerun if no bug | QAD / FTR | none | running | 12-10 | — | — | exp/w339 |
 | 326 | Ideas pass 2026-12-10 (lenses heal / measure / redteam / crossarea / faraway, Opus medium; critic Opus high to follow) centred on FTR compounding + the long-chat harm | ideas | — | **done 12-10**: 5 lenses (~260 ideas) + critic (Opus high) → `critic.md`: round 2 = no-headroom schedule (all 8 tensors 0–1 layers from round 1's; conf 0.8) + a training instability (2× grad norm from step 1, out0 ≈ 75 % of it; conf 0.7); three lens claims refuted (grid trains no scales; 1,024-token segments; re-encode not the cause); wildchat-style foreign text fragile even single-turn (conf 0.5); ΔW is H-rank-1-dominated (out44 0.75, down12 0.54). Plan E0–E10 (17 card-h unconditional, ≤ 31) + revised FTR recipe (one sparse round per pass, offset-4 second round only through a gate, edge-writer gradient guard, fixed-eval monitor + abort, ≥ 25 % unseen rows) — recipe is the user's call | 12-10 | — | — | rad-local/papers/runs/2026-12-10/ |
 | 327 | w340 critic plan E0 (monitor retro), E2 (ΔW rank / shrink surgery), E3, E4 (FTR × V1.1 splice), E5 (N-sp4 / N-sp8 density + replication, host offload), E7 (FTR at 4.00 + free re-encode arm), E9-diag | QAD / FTR | none | running | 12-10 | — | — | exp/w340 |
+| 328 | w341 FTR tail fix by data: foreign (Qwen4-written) / self (27B-written) / calib multi-turn stratum up to 16k tokens; dose 10 % / 20 % on the S-down44-up44 stack (critic E8, now unconditional per the user) | QAD / FTR | none | running | 12-10 | — | — | exp/w341 |
+| 329 | Ideas pass 2026-12-10b: whole-log mining (9 overlapping 20 % windows of the Oct–Dec log + 1 full-log reader, Opus high via pi -p, log in the system prompt), then stage-2 lenses + critic on the merged leads | ideas | — | running | 12-10 | — | — | rad-local/papers/runs/2026-12-10b/ |
