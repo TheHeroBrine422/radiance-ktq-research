@@ -164,7 +164,7 @@ Extend the class record with the class's rate and replace `c = e & 3` by a range
 slot j = e − class_lo[c]). Each workgroup already owns one expert's run, so its class and rate are workgroup-uniform:
 - **B1, buckets in one rate band (first version):** `RateFrac` already reads m at run time (`ktqi_plan_tab.e[m >> 1]`), and one
   instantiation serves a whole band: m 18–62 (K 1.125–3.875, JOIN), 66–84 (K 4.125–5.25), 86–126. A layer whose buckets are e.g.
-  K 2.25 / 3.0 / 3.75 runs **one kernel, no extra launch, no extra code**; cost = the frac-vs-int policy difference (integer K uses
+  K 2.25 / 2.875 / 3.75 runs **one kernel, no extra launch, no extra code**; cost = the frac-vs-int policy difference (integer K uses
   `RateInt`, whose addressing folds) and the per-class m read. Whether `RateFrac` (and its plan table) can serve integer m (m % 16
   == 0, today refused at launch) is an open question for keptn; if yes, B1 covers all K inside a band.
 - **B2, buckets across bands or integer + fractional:** a workgroup-uniform switch over ≤ 2–3 rate policies inside one kernel. No
