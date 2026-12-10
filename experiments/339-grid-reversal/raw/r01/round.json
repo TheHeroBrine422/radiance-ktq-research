@@ -1,0 +1,245 @@
+{
+ "round": 1,
+ "offset": 0,
+ "tags": [
+  "down0",
+  "down16",
+  "down32",
+  "down48",
+  "out9",
+  "out24",
+  "o39",
+  "out56"
+ ],
+ "level": "/data/q27/w326/pass1/r01/lv/trunk",
+ "peak_gib": 28.9,
+ "train_wall_s": 7698,
+ "train_s": 7953,
+ "requant_s": 228,
+ "read_s": 544,
+ "vs_base": {
+  "cxA": {
+   "docs": 150,
+   "hl": 0.9576022219562208,
+   "ci": [
+    0.945500061997218,
+    0.9685071112311108
+   ],
+   "rom": 1.021986803660554,
+   "gt1.5": 10,
+   "gt2": 6,
+   "better": 112,
+   "worse": 38,
+   "guard_fired": true,
+   "guard_reasons": [
+    "excess mass beyond 1.5x = 8.30 % > 0.5 %",
+    "6 documents above 2.0x (> 1)",
+    "10 documents above 1.5x (> 2)"
+   ],
+   "excess_mass": 0.0830212213426597,
+   "kl_a": 0.06652889691115359,
+   "kl_b": 0.06799165470529235,
+   "max_abs_doc_diff": 985.6882095336914
+  },
+  "xcA": {
+   "docs": 152,
+   "hl": 0.9302601694853836,
+   "ci": [
+    0.9156769822568884,
+    0.9432500718974708
+   ],
+   "rom": 0.9403772735552165,
+   "gt1.5": 0,
+   "gt2": 0,
+   "better": 133,
+   "worse": 19,
+   "guard_fired": false,
+   "guard_reasons": [],
+   "excess_mass": 0.0,
+   "kl_a": 0.04086349416215637,
+   "kl_b": 0.03842710122814812,
+   "max_abs_doc_diff": 36.56589889526367
+  }
+ },
+ "vs_prev": {
+  "cxA": {
+   "docs": 150,
+   "hl": 0.9576022219562208,
+   "ci": [
+    0.945500061997218,
+    0.9685071112311108
+   ],
+   "rom": 1.021986803660554,
+   "gt1.5": 10,
+   "gt2": 6,
+   "better": 112,
+   "worse": 38,
+   "guard_fired": true,
+   "guard_reasons": [
+    "excess mass beyond 1.5x = 8.30 % > 0.5 %",
+    "6 documents above 2.0x (> 1)",
+    "10 documents above 1.5x (> 2)"
+   ],
+   "excess_mass": 0.0830212213426597,
+   "kl_a": 0.06652889691115359,
+   "kl_b": 0.06799165470529235,
+   "max_abs_doc_diff": 985.6882095336914
+  },
+  "xcA": {
+   "docs": 152,
+   "hl": 0.9302601694853836,
+   "ci": [
+    0.9156769822568884,
+    0.9432500718974708
+   ],
+   "rom": 0.9403772735552165,
+   "gt1.5": 0,
+   "gt2": 0,
+   "better": 133,
+   "worse": 19,
+   "guard_fired": false,
+   "guard_reasons": [],
+   "excess_mass": 0.0,
+   "kl_a": 0.04086349416215637,
+   "kl_b": 0.03842710122814812,
+   "max_abs_doc_diff": 36.56589889526367
+  }
+ },
+ "tail": {
+  "cx_tail": {
+   "cx-0033": 1.1414,
+   "cx-0037": 1.3517,
+   "cx-0046": 3.6495,
+   "cx-0049": 5.7576
+  },
+  "cx_tail_gm": 2.3861395526609264,
+  "xc_worst5": [
+   [
+    "xc-0298",
+    1.2298
+   ],
+   [
+    "xc-0077",
+    1.2077
+   ],
+   [
+    "xc-0256",
+    1.1948
+   ],
+   [
+    "xc-0048",
+    1.1776
+   ],
+   [
+    "xc-0067",
+    1.1087
+   ]
+  ]
+ },
+ "requant": {
+  "down0": {
+   "model.language_model.layers.0.mlp.down_proj": {
+    "folded": null,
+    "requant_rel_err": 0.08621930330991745,
+    "new_vs_orig": 0.09238359332084656,
+    "in_record_vs_orig": 0.08619653433561325,
+    "target_vs_orig": 0.006242918316274881,
+    "decode_vs_in_rel": 0.16818685829639435,
+    "trellis_identical_to_in": false,
+    "suh_identical_to_in": false,
+    "svh_identical_to_in": false
+   }
+  },
+  "down16": {
+   "model.language_model.layers.16.mlp.down_proj": {
+    "folded": null,
+    "requant_rel_err": 0.09405792504549026,
+    "new_vs_orig": 0.09997951239347458,
+    "in_record_vs_orig": 0.09402734041213989,
+    "target_vs_orig": 0.006243964657187462,
+    "decode_vs_in_rel": 0.18264827132225037,
+    "trellis_identical_to_in": false,
+    "suh_identical_to_in": false,
+    "svh_identical_to_in": false
+   }
+  },
+  "down32": {
+   "model.language_model.layers.32.mlp.down_proj": {
+    "folded": null,
+    "requant_rel_err": 0.0457589365541935,
+    "new_vs_orig": 0.050894781947135925,
+    "in_record_vs_orig": 0.045728329569101334,
+    "target_vs_orig": 0.0052672503516077995,
+    "decode_vs_in_rel": 0.09245283156633377,
+    "trellis_identical_to_in": false,
+    "suh_identical_to_in": false,
+    "svh_identical_to_in": false
+   }
+  },
+  "down48": {
+   "model.language_model.layers.48.mlp.down_proj": {
+    "folded": null,
+    "requant_rel_err": 0.03493073210120201,
+    "new_vs_orig": 0.04003556817770004,
+    "in_record_vs_orig": 0.03492746129631996,
+    "target_vs_orig": 0.005192146170884371,
+    "decode_vs_in_rel": 0.07246711105108261,
+    "trellis_identical_to_in": false,
+    "suh_identical_to_in": false,
+    "svh_identical_to_in": false
+   }
+  },
+  "out9": {
+   "model.language_model.layers.9.linear_attn.out_proj": {
+    "folded": "c9",
+    "requant_rel_err": 0.03821564465761185,
+    "new_vs_orig": 0.04123998433351517,
+    "in_record_vs_orig": 0.03822232410311699,
+    "target_vs_orig": 0.002914045937359333,
+    "decode_vs_in_rel": 0.07384840399026871,
+    "trellis_identical_to_in": false,
+    "suh_identical_to_in": false,
+    "svh_identical_to_in": false
+   }
+  },
+  "out24": {
+   "model.language_model.layers.24.linear_attn.out_proj": {
+    "folded": "c9",
+    "requant_rel_err": 0.030447285622358322,
+    "new_vs_orig": 0.033419445157051086,
+    "in_record_vs_orig": 0.03045479953289032,
+    "target_vs_orig": 0.0028822962194681168,
+    "decode_vs_in_rel": 0.05966346338391304,
+    "trellis_identical_to_in": false,
+    "suh_identical_to_in": false,
+    "svh_identical_to_in": false
+   }
+  },
+  "o39": {
+   "model.language_model.layers.39.self_attn.o_proj": {
+    "folded": "c9",
+    "requant_rel_err": 0.0662740170955658,
+    "new_vs_orig": 0.0688430517911911,
+    "in_record_vs_orig": 0.06627070903778076,
+    "target_vs_orig": 0.002615557750687003,
+    "decode_vs_in_rel": 0.12995143234729767,
+    "trellis_identical_to_in": false,
+    "suh_identical_to_in": false,
+    "svh_identical_to_in": false
+   }
+  },
+  "out56": {
+   "model.language_model.layers.56.linear_attn.out_proj": {
+    "folded": "c9",
+    "requant_rel_err": 0.01565176621079445,
+    "new_vs_orig": 0.018542487174272537,
+    "in_record_vs_orig": 0.015643488615751266,
+    "target_vs_orig": 0.002873906632885337,
+    "decode_vs_in_rel": 0.033148810267448425,
+    "trellis_identical_to_in": false,
+    "suh_identical_to_in": false,
+    "svh_identical_to_in": false
+   }
+  }
+ }
+}
