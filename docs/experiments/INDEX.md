@@ -425,4 +425,4 @@ Next free number: **321**.
 | 317 | w331 FTR / psp tail: which documents get worse, recurring or noise, mechanism, tail-safe objective proposals (CPU) | analysis | none | running | 12-10 | — | — | exp/w331 |
 | 318 | w332 drafter (DFlash2) acceptance read per category for KTQ levels on dad1 (reusable tool) | eval | none (measurement) | running | 12-10 | — | — | exp/w332 |
 | 319 | w333 KTQ-V2 MoE kernel design sketch for per-expert K (B17) | kernels / design | — | running | 12-10 | — | — | exp/w333 |
-| 320 | w334 Tenstorrent block-float (bfp2/4/8, ± Hadamard) proxy-error simulation on the 27B vs KTQ (user's radiance-tt side project; CPU colo) | other | — | running | 12-10 | — | — | rad-local/research/tt-bfp |
+| 320 | w334 Tenstorrent block-float (bfp2/4/8, ± Hadamard) proxy-error simulation on the 27B vs KTQ (user's radiance-tt side project; CPU colo) | other | — | stopped 12-10 at launch (user: Tenstorrent is very low priority) | 12-10 | — | — | rad-local/research/tt-bfp |
