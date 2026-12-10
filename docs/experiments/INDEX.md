@@ -15,7 +15,7 @@ negligible (embedding lookup) · `P` = prefill compute (`gemm_us`, scored by the
 but the user cares and may test it) · `P+D` = both (`?` = expected, not yet timed) · `speed` = the experiment is
 itself a speed measurement · `n/a` = no model change (eval, data, tooling).
 
-Next free number: **322**.
+Next free number: **324**.
 
 | # | title | area | runtime | status | started | updated | result | folder |
 |---|---|---|---|---|---|---|---|---|
@@ -427,3 +427,5 @@ Next free number: **322**.
 | 319 | w333 KTQ-V2 MoE kernel design sketch for per-expert K (B17) | kernels / design | — | **done 12-10** (design + usage-only model, merged: docs/design/ktq-v2-moe-kernels.md): 2–4 K buckets per layer, ONE launch per projection with a per-class rate, built on keptn's _mod4 class records (bucket from the scatter sort order, not e&3); v1 = TP1 + EP, ≤ 4 buckets (768 B kernarg). Kept share of free per-expert gain 2/3/4/5 buckets: 0.67/0.85/0.92/0.95 (K3); per-bucket launches would cost 1.3–5 % of a Gemma-26B decode step. **Finding: at equal file bytes, hot experts get more bits → 12–18 % more expert bytes read per token at decode; in the model the gain at equal READ bytes is ~0** → per-expert K trades VRAM for decode speed; allocation reads must report KL at equal file bytes AND equal read bytes. Shared experts: own K, outside buckets. Next: bucket arms + read-bytes column in a simulated per-expert allocation test on Gemma-4-26B; ktqi MoE profiling first | 12-10 | 12-10 | — | exp/w333 |
 | 320 | w334 Tenstorrent block-float (bfp2/4/8, ± Hadamard) proxy-error simulation on the 27B vs KTQ (user's radiance-tt side project; CPU colo) | other | — | stopped 12-10 at launch (user: Tenstorrent is very low priority) | 12-10 | — | — | rad-local/research/tt-bfp |
 | 321 | w335 long-chat (LC) panel (~40 fresh public long multi-turn chats, halves) + step-0 read of FTR arms, then P1: long multi-turn calib chats in the FTR training mix (out44, S-down44-up44) | QAD / FTR | none | running | 12-10 | — | — | exp/w335 |
+| 322 | w336 psp as the FTR re-encoder (requant path option; 3 trained tensors psp-rq vs plain-rq) | QAD / FTR | none (encoder) | running | 12-10 | — | — | exp/w336 |
+| 323 | w337 KTQ-V2 plan consolidation (v4.md, v4-pipeline.md) + overfit audit of the 12-07→12-10 slice use | docs / audit | n/a | running | 12-10 | — | — | exp/w337 |
