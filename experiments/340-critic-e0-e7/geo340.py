@@ -8,7 +8,7 @@ sqrt(v1' H_fit v1 - (mu . v1)^2) / |mu . v1|. Pass (critic, written before): cos
 E9 (does Adam put dW in chat-only directions?): rho(X) = ||X||^2_{H_chat} / ||X||^2_{H_train} with ||X||^2_H = tr(X H X'), H per token (= E[x x']);
 H_train = H_fit (same collector, primary) and the calib Hessian / rows (secondary). X = dW (out44: w316 master; stack: down44 w306 master, up44 w323's bf16 master),
 the shipped 2.50 code error (hin340's werr), and the step-0 gradient direction if a run saved it (w316 / w323 save only norms in grad0.json: reported as not available).
-Pass (critic): rho(dW) >= 2 x rho(code error) on out44 and on both stack tensors."""
+Pass (critic): rho(dW) >= 2 x rho(code error) on out44 and on both stack tensors. Arithmetic in fp32 (eigh, products), sums in fp64."""
 import json, os, sys
 import torch
 from safetensors import safe_open
@@ -27,10 +27,12 @@ MASTER = {"out44": ("params", f"{Q}/w316/runs/out44/ckpt-2e+06/params.pt"), "dow
 
 
 def calib_h(t):
+    """the calib Hessian / rows, fp32, unpacked row by row (no triu_indices: 2.4 GB of indices for the 17,408-wide down_proj input)"""
     with safe_open(f"{HESS}/{HN[t]}.safetensors", "pt", device="cpu") as f:
-        n = int(f.metadata()["k"]); rows = int(f.metadata()["rows"]); u = f.get_tensor("hessian_upper").double()
-    iu = torch.triu_indices(n, n); H = torch.zeros(n, n, dtype=torch.float64); H[iu[0], iu[1]] = u; del u, iu
-    return (H + H.T - torch.diag(H.diagonal())) / rows
+        n = int(f.metadata()["k"]); rows = int(f.metadata()["rows"]); u = f.get_tensor("hessian_upper")
+    H = torch.empty(n, n, dtype=torch.float32); o = 0
+    for i in range(n): H[i, i:] = u[o:o + n - i]; H[i:, i] = u[o:o + n - i]; o += n - i
+    del u; H /= rows; return H
 
 
 def top_eig(H):
@@ -38,20 +40,20 @@ def top_eig(H):
 
 
 def grp(g, t):
-    z = torch.load(f"{E}/{g}/{t}.pt", map_location="cpu"); return z["H"].double(), z["mu"].double(), z["n"]
+    z = torch.load(f"{E}/{g}/{t}.pt", map_location="cpu"); return z["H"].float(), z["mu"].float(), z["n"]
 
 
 def orig(key):
-    with safe_open(f"{MODEL}/{idx[key + '.weight']}", "pt", device="cpu") as f: return f.get_tensor(key + ".weight").double()
+    with safe_open(f"{MODEL}/{idx[key + '.weight']}", "pt", device="cpu") as f: return f.get_tensor(key + ".weight").float()
 
 
 def master(t):
     kind, p = MASTER[t]
-    if kind == "params": return torch.load(p, map_location="cpu", weights_only=False)["state"][KEY[t] + ":m"].double()
-    with safe_open(p, "pt", device="cpu") as f: return f.get_tensor(KEY[t] + ".weight").double()
+    if kind == "params": return torch.load(p, map_location="cpu", weights_only=False)["state"][KEY[t] + ":m"].float()
+    with safe_open(p, "pt", device="cpu") as f: return f.get_tensor(KEY[t] + ".weight").float()
 
 
-def hn2(X, H): return float(((X @ H) * X).sum())
+def hn2(X, H): return float(((X @ H) * X).double().sum())
 
 
 out = {"e3": {}, "e9": {}}
@@ -67,7 +69,7 @@ for t in ("out44", "o43", "out12", "down12"):
 out["e3_pass"] = sum(r["pass"] for r in out["e3"].values()) >= 3
 for t in ("out44", "down44", "up44"):
     Hc = calib_h(t); Hf, _, _ = grp("fit", t); Hch, _, nch = grp("chat", t)
-    W = orig(KEY[t]); D = master(t) - W; Er = torch.load(f"{E}/werr-{t}.pt", map_location="cpu")["E"].double()
+    W = orig(KEY[t]); D = master(t) - W; Er = torch.load(f"{E}/werr-{t}.pt", map_location="cpu")["E"].float()
     r = {"chat_rows": nch}
     for nm, X in (("dW", D), ("code_err", Er), ("W", W)):
         r[nm] = {"rho_fit": hn2(X, Hch) / hn2(X, Hf), "rho_calib": hn2(X, Hch) / hn2(X, Hc)}

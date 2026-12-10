@@ -5,8 +5,8 @@ forward = rxq.hin's: transformers' Qwen3_5DecoderLayer, use_cache False, each wi
 
 Groups (docs.json, written by this script once, from calib's kld.json / gen.u8 and pools-v3.json; the first 8,192 tokens of a document = the FTR row cap):
   fit  = calib fit-pool documents in index order until >= 100k tokens (E3's "0.1M fit rows"; also H_fit, E9's training-side reference);
-  chat = 50 calib multi-turn chats (>= 3 scored assistant turns in gen.u8) from the fit / search / qad pools, never verify: every wildchat one (35), then
-         smoltalk2/everyday and smoltalk2/multi-turn-reasoning in index order (E9's H_chat). LC (xcorp) and F2 (xgap) documents are not calib documents.
+  chat = 50 calib multi-turn chats (>= 3 scored assistant turns in gen.u8) from the fit / search / qad pools, never verify: every wildchat one (27 qualify), then
+         smoltalk2/everyday / multi-turn-reasoning in index order (23, all multi-turn-reasoning) (E9's H_chat). LC (xcorp) and F2 (xgap) documents are not calib documents.
 Per group and linear input: S = sum x x^T (fp32 addmm per 4096 rows, as rxq.hin), s = sum x, n = tokens -> OUT/<group>/<name>.pt {"H": S / n (fp32), "mu": s / n (fp64), "n"}.
 Inputs: L12 out_proj (out12), L12 down_proj (down12), L43 o_proj (o43), L44 out_proj (out44), L44 gate/up (post_attention.input: up44), L44 down_proj (down44).
 Also OUT/werr-<tag>.pt: the shipped 2.50 dequantized weight minus the bf16 original (E9's code-error X) for out44 / down44 / up44.
