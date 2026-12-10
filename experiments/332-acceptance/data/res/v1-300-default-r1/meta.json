@@ -1,0 +1,35 @@
+{
+ "tag": "v1-300-default-r1",
+ "profile": "default",
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "min_p": 0.0,
+  "presence_penalty": 0.0,
+  "repetition_penalty": 1.0
+ },
+ "think": {
+  "chat_template_kwargs": {
+   "enable_thinking": true
+  },
+  "reasoning_effort": "xhigh"
+ },
+ "max_tokens": 768,
+ "file": "/data/w241/rel/qwen3.8-27b-exl3-v3-3.00bpw.rad",
+ "size_bytes": 14812123136,
+ "sdk": "/data/w332/sdk270",
+ "home": "/data/w332/home-r063",
+ "yaml": "memory:\n  host-headroom-mib: 4096\nserver:\n  host: 127.0.0.1\n  port: 8332\n  kernels: \"libr4d,libavx,ktqi,spechub\"\nmodels:\n  qwen3.8-27b:\n    model: /data/w241/rel/qwen3.8-27b-exl3-v3-3.00bpw.rad\n    tp: 1\n    kv-cache-dtype: bf16\n    max-model-len: 4096\n    max-num-seqs: 2\n",
+ "utc_start": "2026-12-10T12:27:08Z",
+ "seed_base": 332,
+ "load_s": 4.0,
+ "speculation": "I speculation: 'dflash2' proposes 7 token(s) in ONE block pass over 8 row(s) (mask id 248070, window 2048); prompt lookup fills in for any sequence it declines",
+ "kv": "I kv: the cache can grow to 1.20 GiB a card -- 8192 tokens of context, 2.0 sessions at 4096, 64.00 KiB a token at kv-cache-dtype bf16 -- with every block it lends the experts taken back; 594.75 MiB of that is per-sequence state, and nothing is lent: it is all the cache's",
+ "vram_split": "I   vram split                         weights 10.56 GiB (experts 0 B of it), KV cache 1.20 GiB, a card",
+ "weights_by_tier": "I   weights by tier                    VRAM 10.56 GiB, host pool 2.37 GiB, container on disk 0 B, mapped 0 B (rank 0)",
+ "draft_policy": "I draft policy: block drafter depth 7, draft-max-lanes 0, draft-min-accept 0.00; prefix cache on, hit_holes_draft yes: a prefix hit ends 2048 tokens before the prompt's end so the drafter's window is recomputed (radiance:draft_refill_tokens_total), drafter window 2048",
+ "kernel_options": "radiance: qwen35_ktq: note: kernel options: 3.000 bpw over 384 surveyed weight(s); int8_verify on (automatic; on to 5.10 bpw)",
+ "run_s": 1017.2,
+ "utc_end": "2026-12-10T12:44:10Z"
+}

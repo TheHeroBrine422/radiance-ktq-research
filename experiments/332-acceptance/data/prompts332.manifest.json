@@ -1,0 +1,38 @@
+{
+ "seed": 332,
+ "n_per_category": 30,
+ "sources": {
+  "code": [
+   "openai/openai_humaneval",
+   "7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544"
+  ],
+  "math": [
+   "HuggingFaceH4/MATH-500",
+   "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be"
+  ],
+  "chat": [
+   "HuggingFaceH4/mt_bench_prompts",
+   "e3a795c5e9a82ee40611c416b8a7786c73198991"
+  ],
+  "agentic": [
+   "gorilla-llm/Berkeley-Function-Calling-Leaderboard",
+   "61fc0608cfd831fcfbbaa676ebdfef0ed963eeda"
+  ],
+  "prose": [
+   "wikimedia/wikipedia 20231101.en",
+   "b04c8d1ceb2f5cd4588862100d08de323dccfbaa"
+  ],
+  "multilingual": [
+   "CohereLabs/aya_evaluation_suite",
+   "e69f652e99144bf9e5019caa6c940fa1e9a24ba3"
+  ]
+ },
+ "counts": {
+  "code": 30,
+  "math": 30,
+  "chat": 30,
+  "agentic": 30,
+  "prose": 30,
+  "multilingual": 30
+ }
+}
