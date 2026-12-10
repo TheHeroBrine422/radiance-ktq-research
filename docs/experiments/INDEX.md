@@ -15,7 +15,7 @@ negligible (embedding lookup) · `P` = prefill compute (`gemm_us`, scored by the
 but the user cares and may test it) · `P+D` = both (`?` = expected, not yet timed) · `speed` = the experiment is
 itself a speed measurement · `n/a` = no model change (eval, data, tooling).
 
-Next free number: **321**.
+Next free number: **322**.
 
 | # | title | area | runtime | status | started | updated | result | folder |
 |---|---|---|---|---|---|---|---|---|
@@ -426,3 +426,4 @@ Next free number: **321**.
 | 318 | w332 drafter (DFlash2) acceptance read per category for KTQ levels on dad1 (reusable tool) | eval | none (measurement) | running | 12-10 | — | — | exp/w332 |
 | 319 | w333 KTQ-V2 MoE kernel design sketch for per-expert K (B17) | kernels / design | — | running | 12-10 | — | — | exp/w333 |
 | 320 | w334 Tenstorrent block-float (bfp2/4/8, ± Hadamard) proxy-error simulation on the 27B vs KTQ (user's radiance-tt side project; CPU colo) | other | — | stopped 12-10 at launch (user: Tenstorrent is very low priority) | 12-10 | — | — | rad-local/research/tt-bfp |
+| 321 | w335 long-chat (LC) panel (~40 fresh public long multi-turn chats, halves) + step-0 read of FTR arms, then P1: long multi-turn calib chats in the FTR training mix (out44, S-down44-up44) | QAD / FTR | none | running | 12-10 | — | — | exp/w335 |
