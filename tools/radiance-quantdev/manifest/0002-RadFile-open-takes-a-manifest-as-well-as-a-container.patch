@@ -1,0 +1,705 @@
+From 92da848c706ee98639651efd7794f01b473ccfa2 Mon Sep 17 00:00:00 2001
+From: Hero <caleb@calebgj.io>
+Date: Sat, 14 Nov 2026 23:44:41 +0000
+Subject: [PATCH 02/10] RadFile::open takes a manifest as well as a container:
+ a text file whose first line (after '#' comments) is `base PATH`, then
+ radmix's mixfile lines (`<weight> <donor>`, `add`, `drop`, `act`).
+ open_manifest builds the image radmix would write, line for line
+ (mix/radmix.cpp): BASE's pre-data region, then the new string blob,
+ directory, planes, encodings and metadata, then the data section from a pool
+ boundary, each weight at the next RAD_ALIGN_UNIT. The head is anonymous
+ memory; each weight's bytes are mapped from its donor file (MAP_PRIVATE, at
+ the donor's own offset, page for page). So validate(), index_experts() and
+ every base_ + offset accessor work unchanged. read_at, drop_range and the new
+ open_direct / read_direct go to the donor that holds the bytes.
+ drop_blob_cache does nothing for a manifest: the donors are shared packs that
+ the next candidate reads again.
+
+rad-info --bytes prints the served file's size; rad-info --image-dump OUT writes the bytes as radmix lays them out
+(gaps zero), so cmp against radmix's output is the identity check.
+
+Test: format_test a_manifest_serves_each_weight_from_its_donor_in_radmixs_layout (replace, drop, add, act, the
+directory order, every plane through the mapping and read_at, two refused manifests).
+
+(cherry picked from commit da385bc59b05dbfd9f1f72cb410a6ddbb4e99fe0)
+---
+ core/format/radfile.cpp | 347 +++++++++++++++++++++++++++++++++++++++-
+ core/format/radfile.h   |  34 ++++
+ tests/format_test.cpp   |  80 +++++++++
+ tools/rad_info.cpp      |  45 +++++-
+ 4 files changed, 499 insertions(+), 7 deletions(-)
+
+diff --git a/core/format/radfile.cpp b/core/format/radfile.cpp
+index 719cf2c3..35578a80 100644
+--- a/core/format/radfile.cpp
++++ b/core/format/radfile.cpp
+@@ -3,6 +3,8 @@
+  * touches both.
+  */
+ #include "radfile.h"
++#include "../device/directio.h"
++#include "../../plugin/exl3import/include/exl3_act.h"
+ 
+ #include <algorithm>
+ #include <cerrno>
+@@ -11,6 +13,8 @@
+ #include <cstring>
+ #include <dirent.h>
+ #include <fcntl.h>
++#include <map>
++#include <memory>
+ #include <sys/mman.h>
+ #include <sys/stat.h>
+ #include <sys/sysmacros.h>
+@@ -37,6 +41,7 @@ void RadFile::close() {
+     if (base_) ::munmap(base_, (size_t)size_);
+     if (fd_ >= 0) ::close(fd_);
+     base_ = nullptr; size_ = 0; fd_ = -1;
++    src_.clear(); pieces_.clear(); head_bytes_ = 0; dio_.reset();
+     hdr_ = nullptr; meta_ = nullptr; dir_ = nullptr; planes_ = nullptr; encs_ = nullptr;
+     prof_ = nullptr;
+     vocab_ = VocabSection{};
+@@ -47,6 +52,7 @@ void RadFile::close() {
+ }
+ 
+ int RadFile::read_at(void* dst, int64_t bytes, int64_t off) const {
++    if (is_virtual()) return read_virtual(dst, bytes, off, false);
+     if (fd_ < 0) { RAD_ERR("read_at on a closed container"); return RAD_E_STATE; }
+     if (off < 0 || bytes < 0 || off > size_ || bytes > size_ - off) {
+         RAD_ERR("read_at [%lld, %lld) is outside the %lld-byte container",
+@@ -128,6 +134,7 @@ int64_t RadFile::keep_cached(const void* p, int64_t n) {
+ }
+ 
+ void RadFile::drop_blob_cache() const {
++    if (is_virtual()) return;                  /* the donors are shared packs: the next candidate reads them again */
+     if (!base_ || !hdr_ || fd_ < 0) return;
+     const int64_t tables = (int64_t)hdr_->data_off < size_ ? (int64_t)hdr_->data_off : size_;
+     if (tables >= size_) return;
+@@ -142,6 +149,17 @@ void RadFile::drop_blob_cache() const {
+ /* Advisory, with no madvise: the load reads with pread and never maps these pages. The one region
+  * read through the mapping (a Tier::Mapped table) is never passed here. */
+ void RadFile::drop_range(int64_t off, int64_t bytes) const {
++    if (is_virtual()) {
++        while (bytes > 0) {
++            if (off < head_bytes_) { const int64_t n = std::min(bytes, head_bytes_ - off); off += n; bytes -= n; continue; }
++            const Piece* pc = piece_at(off);
++            if (!pc) return;
++            const int64_t n = std::min(bytes, (int64_t)(pc->v0 + pc->len - (uint64_t)off));
++            src_[pc->src]->drop_range((int64_t)(pc->src_off + ((uint64_t)off - pc->v0)), n);
++            off += n; bytes -= n;
++        }
++        return;
++    }
+     if (fd_ < 0 || bytes <= 0) return;
+     ::posix_fadvise(fd_, (off_t)off, (off_t)bytes, POSIX_FADV_DONTNEED);
+ }
+@@ -149,6 +167,7 @@ void RadFile::drop_range(int64_t off, int64_t bytes) const {
+ int RadFile::open(const char* path) {
+     close();
+     if (!path || !*path) return RAD_E_INVAL;
++    if (rad_is_manifest(path)) return open_manifest(path);
+     path_ = path;
+ 
+     fd_ = ::open(path, O_RDONLY | O_CLOEXEC);
+@@ -184,19 +203,23 @@ int RadFile::open(const char* path) {
+     if ((int64_t)hdr_->str_off >= blob_end && blob_end < size_)
+         ::madvise(base_ + (blob_end & ~(int64_t)(RAD_ALIGN_UNIT - 1)),
+                   (size_t)(size_ - (blob_end & ~(int64_t)(RAD_ALIGN_UNIT - 1))), MADV_WILLNEED);
+-    s = index_experts();
++    s = index_all();
+     if (s < 0) { close(); return s; }
++    return RAD_OK;
++}
++
++int RadFile::index_all() {
++    const int s = index_experts();
++    if (s < 0) return s;
+ 
+     by_name_.reserve((size_t)hdr_->dir_count * 2);
+     for (int64_t i = 0; i < (int64_t)hdr_->dir_count; ++i)
+         if (!by_name_.emplace(std::string_view(str(dir_[i].name)), i).second) {
+             RAD_ERR("%s: '%s' is in the directory twice (rows %lld and %lld); a lookup by name "
+-                    "would serve only the first", path, str(dir_[i].name),
++                    "would serve only the first", path_.c_str(), str(dir_[i].name),
+                     (long long)by_name_[std::string_view(str(dir_[i].name))], (long long)i);
+-            close();
+             return RAD_E_FORMAT;
+         }
+-
+     return RAD_OK;
+ }
+ 
+@@ -654,6 +677,322 @@ const char* RadFile::get_s(const char* key, const char* dflt) const {
+     return dflt;
+ }
+ 
++/* ================================================================== manifests (#185, w162) */
++
++bool rad_is_manifest(const char* path) {
++    FILE* f = std::fopen(path, "rb");
++    if (!f) return false;
++    char buf[1 << 16];                         /* a manifest's `base` line comes first, after any comments */
++    const size_t n = std::fread(buf, 1, sizeof buf, f);
++    std::fclose(f);
++    if (n >= 4) {
++        uint32_t magic = 0;
++        std::memcpy(&magic, buf, 4);
++        if (magic == RAD_MAGIC) return false;
++    }
++    for (size_t p = 0; p < n; ) {
++        size_t e = p;
++        while (e < n && buf[e] != '\n') ++e;
++        if (e == p || buf[p] == '#') { p = e + 1; continue; }
++        return e - p >= 5 && std::memcmp(buf + p, "base ", 5) == 0;
++    }
++    return false;
++}
++
++namespace {
++
++/* A manifest's relative path is taken from the manifest's own directory. */
++std::string manifest_path(const std::string& manifest, const std::string& p) {
++    if (p.empty() || p[0] == '/') return p;
++    const size_t s = manifest.rfind('/');
++    return s == std::string::npos ? p : manifest.substr(0, s + 1) + p;
++}
++
++uint64_t up(uint64_t x, uint64_t a) { return (x + a - 1) / a * a; }
++
++}  /* namespace */
++
++/* The layout is radmix's (mix/radmix.cpp), line for line: BASE's pre-data region, then the new string blob, directory,
++ * planes, encodings and (when there are act lines or drops) metadata, then the data section from a pool boundary,
++ * each weight at the next RAD_ALIGN_UNIT. Where radmix copies a weight's bytes, this maps them: the image's data region
++ * is a set of page-aligned file mappings (one per weight, at the offset radmix writes it to). Checked against radmix's
++ * own output byte for byte (tools/rad_info --image-dump; the w162 identity test). */
++int RadFile::open_manifest(const char* path) {
++    close();
++    path_ = path;
++    std::FILE* f = std::fopen(path, "r");
++    if (!f) { RAD_ERR("%s: %s", path, std::strerror(errno)); return RAD_E_IO; }
++    std::string base_path;
++    std::map<std::string, std::string> mix, act, add;
++    std::map<std::string, int> drop;
++    char line[2048];
++    while (std::fgets(line, sizeof line, f)) {
++        if (line[0] == '#') continue;
++        char a[512], b[1024], c[64];
++        if (std::sscanf(line, "base %1023s", b) == 1) { base_path = b; continue; }
++        if (std::sscanf(line, "act %1023s %63s", b, c) == 2) { act[b] = c; continue; }
++        if (std::sscanf(line, "add %511s %1023s", a, b) == 2) { add[a] = b; continue; }
++        if (std::sscanf(line, "drop %511s", a) == 1) { drop[a] = 1; continue; }
++        if (std::sscanf(line, "%511s %1023s", a, b) != 2) continue;
++        mix[a] = b;
++    }
++    std::fclose(f);
++    if (base_path.empty()) { RAD_ERR("%s: a manifest starts with `base PATH`", path); return RAD_E_FORMAT; }
++
++    /* the sources: src_[0] is BASE, each donor opened once (a container, validated as any other) */
++    std::map<std::string, size_t> src_of;
++    auto source = [&](const std::string& raw, size_t* idx) -> int {
++        const std::string p = manifest_path(path, raw);
++        auto it = src_of.find(p);
++        if (it != src_of.end()) { *idx = it->second; return RAD_OK; }
++        auto r = std::make_unique<RadFile>();
++        const int rc = r->open(p.c_str());
++        if (rc < 0) return rc;
++        if (r->is_virtual()) { RAD_ERR("%s: a manifest's source is a manifest too", p.c_str()); return RAD_E_FORMAT; }
++        *idx = src_.size(); src_of[p] = *idx; src_.push_back(std::move(r));
++        return RAD_OK;
++    };
++    size_t b0 = 0;
++    if (int rc = source(base_path, &b0)) { close(); return rc; }
++    const RadFile& B = *src_[0];
++    const RadFileHeader& bh = B.header();
++
++    for (auto& kv : mix) if (!B.find(kv.first)) { RAD_ERR("%s: base has no weight %s", path, kv.first.c_str()); close(); return RAD_E_NOTFOUND; }
++    for (auto& kv : add) if (B.find(kv.first) || mix.count(kv.first)) { RAD_ERR("%s: add: base already has %s", path, kv.first.c_str()); close(); return RAD_E_INVAL; }
++    for (auto& kv : drop) {
++        if (!B.find(kv.first)) { RAD_ERR("%s: drop: base has no weight %s", path, kv.first.c_str()); close(); return RAD_E_NOTFOUND; }
++        if (mix.count(kv.first)) { RAD_ERR("%s: drop: %s is also mixed in", path, kv.first.c_str()); close(); return RAD_E_INVAL; }
++    }
++    for (auto& kv : act) {
++        if (!(B.find(kv.first) && !drop.count(kv.first)) && !add.count(kv.first)) {
++            RAD_ERR("%s: act: the mix has no weight %s", path, kv.first.c_str()); close(); return RAD_E_INVAL;
++        }
++        if (exl3_act_parse(kv.second.c_str(), nullptr) != 0) {
++            RAD_ERR("%s: act %s %s: not an activation mode (f16, a8t, a8g<N>)", path, kv.first.c_str(), kv.second.c_str());
++            close(); return RAD_E_INVAL;
++        }
++    }
++
++    std::string strs(B.str(0), bh.str_bytes);
++    auto intern = [&](const char* s) -> rad_stroff {
++        if (!*s) return 0;
++        size_t p = strs.find(std::string(s) + '\0');
++        if (p != std::string::npos && (p == 0 || strs[p - 1] == 0)) return (rad_stroff)p;
++        p = strs.size(); strs += s; strs += '\0'; return (rad_stroff)p;
++    };
++    std::vector<RadEncoding> encs;
++    for (int64_t i = 0; i < (int64_t)bh.enc_count; ++i) encs.push_back(B.encoding_at(i));
++    auto enc_of = [&](const RadEncoding& e) -> uint32_t {
++        for (size_t i = 0; i < encs.size(); ++i) if (!std::memcmp(&encs[i], &e, sizeof e)) return (uint32_t)i;
++        encs.push_back(e); return (uint32_t)encs.size() - 1;
++    };
++
++    /* the directory: each entry from its source, offsets assigned below */
++    struct Pick { const RadFile* s; const RadFileEntry* e; size_t si; };
++    std::vector<Pick> picks; std::vector<RadFileEntry> dir; std::vector<RadFilePlane> planes;
++    auto place = [&](size_t si, const RadFileEntry* e, rad_stroff name) {
++        const RadFile* s = src_[si].get();
++        RadFileEntry d = *e;
++        d.name = name;
++        d.quantizer = intern(s->str(e->quantizer));
++        d.options = intern(s->str(e->options));
++        d.enc = enc_of(s->encoding_at(e->enc));
++        d.plane_first = planes.size();
++        for (uint32_t p = 0; p < e->n_planes; ++p) planes.push_back(s->plane(*e, (int)p));   /* offsets fixed below */
++        dir.push_back(d); picks.push_back({s, e, si});
++    };
++    auto layer_of = [](const std::string& n) {   /* "blk.N." or "" */
++        if (n.compare(0, 4, "blk.")) return std::string();
++        size_t p = n.find('.', 4);
++        return p == std::string::npos ? std::string() : n.substr(0, p + 1);
++    };
++    /* each added weight goes after the last kept BASE weight of its layer (else at the end) */
++    std::map<uint64_t, std::vector<std::string>> after;   /* BASE index -> added names placed after it */
++    std::vector<std::string> at_end;
++    for (auto& kv : add) {
++        const std::string ly = layer_of(kv.first);
++        int64_t last = -1;
++        for (uint64_t i = 0; i < bh.dir_count && !ly.empty(); ++i) {
++            const std::string n = B.str(B.entry((int64_t)i).name);
++            if (!drop.count(n) && layer_of(n) == ly) last = (int64_t)i;
++        }
++        if (last >= 0) after[(uint64_t)last].push_back(kv.first); else at_end.push_back(kv.first);
++    }
++    auto place_added = [&](const std::string& name) -> int {
++        size_t si = 0;
++        if (int rc = source(add[name], &si)) return rc;
++        const RadFileEntry* e = src_[si]->find(name);
++        if (!e) { RAD_ERR("%s: add: %s has no weight %s", path, add[name].c_str(), name.c_str()); return RAD_E_NOTFOUND; }
++        place(si, e, intern(name.c_str()));
++        return RAD_OK;
++    };
++    for (uint64_t i = 0; i < bh.dir_count; ++i) {
++        const RadFileEntry& be = B.entry((int64_t)i);
++        const std::string name = B.str(be.name);
++        if (!drop.count(name)) {
++            size_t si = 0; const RadFileEntry* e = &be;
++            auto m = mix.find(name);
++            if (m != mix.end()) {
++                if (int rc = source(m->second, &si)) return rc;
++                e = src_[si]->find(name);
++                if (!e) { RAD_ERR("%s: %s has no weight %s", path, m->second.c_str(), name.c_str()); return RAD_E_NOTFOUND; }
++                if (e->rank != be.rank || std::memcmp(e->shape, be.shape, sizeof be.shape)) {
++                    RAD_ERR("%s: %s: shape differs in %s", path, name.c_str(), m->second.c_str()); return RAD_E_FORMAT;
++                }
++            }
++            place(si, e, be.name);
++        }
++        auto a = after.find(i);
++        if (a != after.end()) for (auto& n : a->second) if (int rc = place_added(n)) return rc;
++    }
++    for (auto& n : at_end) if (int rc = place_added(n)) return rc;
++
++    /* the metadata: BASE's (its string offsets are valid in the new blob, which starts with BASE's), the act keys
++     * set; a new table only when there are act lines or drops */
++    std::vector<RadFileKV> meta;
++    for (int64_t i = 0; i < (int64_t)bh.meta_count; ++i) meta.push_back(B.meta_at(i));
++    size_t n_meta_dropped = 0;
++    for (auto& kv : drop) {   /* a dropped weight's activation key goes with it */
++        const std::string key = std::string(EXL3_ACT_KEY_PREFIX) + kv.first;
++        for (size_t i = 0; i < meta.size(); )
++            if (!std::strcmp(strs.c_str() + meta[i].key, key.c_str())) { meta.erase(meta.begin() + i); ++n_meta_dropped; } else ++i;
++    }
++    const bool new_meta = !act.empty() || n_meta_dropped > 0;
++    for (auto& kv : act) {
++        const std::string key = std::string(EXL3_ACT_KEY_PREFIX) + kv.first;
++        RadFileKV v{}; v.key = intern(key.c_str()); v.type = RAD_P_STR; v.v.s = intern(kv.second.c_str());
++        bool set = false;
++        for (auto& m : meta) if (!std::strcmp(strs.c_str() + m.key, key.c_str())) { m = v; set = true; }
++        if (!set) meta.push_back(v);
++    }
++
++    /* layout: BASE's pre-data region, then the new tables, then the data */
++    const uint64_t pre = bh.data_off;
++    uint64_t o = up(pre, 256);
++    RadFileHeader h = bh;
++    h.str_off = o; h.str_bytes = strs.size();                     o = up(o + strs.size(), 256);
++    h.dir_off = o; h.dir_count = dir.size();                      o = up(o + dir.size() * sizeof(RadFileEntry), 256);
++    h.plane_off = o; h.plane_count = planes.size();               o = up(o + planes.size() * sizeof(RadFilePlane), 256);
++    h.enc_off = o; h.enc_count = encs.size();                     o = up(o + encs.size() * sizeof(RadEncoding), 256);
++    if (new_meta) { h.meta_off = o; h.meta_count = meta.size(); o = up(o + meta.size() * sizeof(RadFileKV), 256); }
++    h.data_off = up(o, RAD_ALIGN_POOL);
++    uint64_t cur = h.data_off;
++    for (size_t i = 0; i < dir.size(); ++i) {
++        RadFileEntry& d = dir[i]; const RadFileEntry* e = picks[i].e;
++        cur = up(cur, RAD_ALIGN_UNIT);
++        for (uint32_t p = 0; p < d.n_planes; ++p) planes[d.plane_first + p].offset = cur + (planes[d.plane_first + p].offset - e->offset);
++        d.offset = cur; cur += d.bytes;
++    }
++    h.data_bytes = up(cur, RAD_ALIGN_UNIT) - h.data_off;
++    h.file_bytes = h.data_off + h.data_bytes;
++    for (const Pick& p : picks)
++        if (p.e->offset % RAD_ALIGN_UNIT) { RAD_ERR("%s: a weight's data is not RAD_ALIGN_UNIT-aligned in %s", path, p.s->path()); close(); return RAD_E_FORMAT; }
++
++    /* the image: the head in anonymous memory (BASE's pre-data bytes, the tables), the data mapped from the donors */
++    void* m = ::mmap(nullptr, (size_t)h.file_bytes, PROT_NONE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
++    if (m == MAP_FAILED) { RAD_ERR("%s: mmap of the %llu-byte image: %s", path, (unsigned long long)h.file_bytes, std::strerror(errno)); close(); return RAD_E_IO; }
++    base_ = (uint8_t*)m; size_ = (int64_t)h.file_bytes; head_bytes_ = (int64_t)h.data_off;
++    if (::mmap(base_, (size_t)h.data_off, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, -1, 0) == MAP_FAILED) {
++        RAD_ERR("%s: mmap of the image head: %s", path, std::strerror(errno)); close(); return RAD_E_IO;
++    }
++    std::memcpy(base_, B.base(), (size_t)pre);
++    std::memcpy(base_ + h.str_off, strs.data(), strs.size());
++    std::memcpy(base_ + h.dir_off, dir.data(), dir.size() * sizeof(RadFileEntry));
++    std::memcpy(base_ + h.plane_off, planes.data(), planes.size() * sizeof(RadFilePlane));
++    std::memcpy(base_ + h.enc_off, encs.data(), encs.size() * sizeof(RadEncoding));
++    if (new_meta) std::memcpy(base_ + h.meta_off, meta.data(), meta.size() * sizeof(RadFileKV));
++    std::memcpy(base_, &h, sizeof h);
++    ::mprotect(base_, (size_t)h.data_off, PROT_READ);
++
++    pieces_.clear();
++    for (size_t i = 0; i < dir.size(); ++i)
++        pieces_.push_back(Piece{dir[i].offset, up(dir[i].bytes, RAD_ALIGN_UNIT), picks[i].e->offset, (uint32_t)picks[i].si});
++    for (const Piece& p : pieces_) {
++        const RadFile& s = *src_[p.src];
++        const uint64_t ssz = (uint64_t)s.size();
++        /* the file's pages up to its end (a page past EOF cannot be mapped); the rest of the piece is zero */
++        const uint64_t fl = p.src_off < ssz ? std::min<uint64_t>(p.len, up(ssz - p.src_off, RAD_ALIGN_UNIT)) : 0;
++        if (fl && ::mmap(base_ + p.v0, (size_t)fl, PROT_READ, MAP_PRIVATE | MAP_FIXED, s.raw_fd(), (off_t)p.src_off) == MAP_FAILED) {
++            RAD_ERR("%s: mmap of %s at %llu: %s", path, s.path(), (unsigned long long)p.src_off, std::strerror(errno));
++            close(); return RAD_E_IO;
++        }
++        if (p.len > fl && ::mmap(base_ + p.v0 + fl, (size_t)(p.len - fl), PROT_READ, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, -1, 0) == MAP_FAILED) {
++            RAD_ERR("%s: zero pages of the image: %s", path, std::strerror(errno));
++            close(); return RAD_E_IO;
++        }
++    }
++
++    int s = validate();
++    if (s < 0) { close(); return s; }
++    s = index_all();
++    if (s < 0) { close(); return s; }
++    return RAD_OK;
++}
++
++const RadFile::Piece* RadFile::piece_at(int64_t off) const {
++    auto it = std::upper_bound(pieces_.begin(), pieces_.end(), (uint64_t)off,
++                               [](uint64_t x, const Piece& p) { return x < p.v0; });
++    if (it == pieces_.begin()) return nullptr;
++    --it;
++    return (uint64_t)off < it->v0 + it->len ? &*it : nullptr;
++}
++
++/* read_at / read_direct on the image: the head from memory, each data piece from the donor that holds it. Past a
++ * donor's end (the padding of its last block) the bytes are zero, as the mapping's are. */
++int RadFile::read_virtual(void* dst, int64_t bytes, int64_t off, bool direct) const {
++    if (off < 0 || bytes < 0 || off > size_ || bytes > size_ - off) {
++        RAD_ERR("read_at [%lld, %lld) is outside the %lld-byte container",
++                (long long)off, (long long)(off + bytes), (long long)size_);
++        return RAD_E_FORMAT;
++    }
++    uint8_t* p = (uint8_t*)dst;
++    while (bytes > 0) {
++        if (off < head_bytes_) {
++            const int64_t n = std::min(bytes, head_bytes_ - off);
++            std::memcpy(p, base_ + off, (size_t)n);
++            p += n; off += n; bytes -= n;
++            continue;
++        }
++        const Piece* pc = piece_at(off);
++        if (!pc) { RAD_ERR("%s: no data at image offset %lld", path_.c_str(), (long long)off); return RAD_E_FORMAT; }
++        const int64_t n = std::min(bytes, (int64_t)(pc->v0 + pc->len - (uint64_t)off));
++        const int64_t so = (int64_t)(pc->src_off + ((uint64_t)off - pc->v0));
++        const RadFile& s = *src_[pc->src];
++        const int64_t avail = so < s.size() ? std::min(n, s.size() - so) : 0;
++        if (avail > 0) RAD_TRY(direct ? s.read_direct(p, so, avail) : s.read_at(p, avail, so));
++        std::memset(p + avail, 0, (size_t)(n - avail));
++        p += n; off += n; bytes -= n;
++    }
++    return RAD_OK;
++}
++
++int RadFile::open_direct(int flags) {
++    if (is_virtual()) {
++        for (auto& s : src_) { const int rc = s->open_direct(flags); if (rc < 0) return rc; }
++        return RAD_OK;
++    }
++    if (fd_ < 0) return RAD_E_STATE;
++    auto d = std::make_shared<DirectFile>();
++    const int rc = d->open(path_.c_str(), flags);
++    if (rc < 0) return rc;
++    dio_ = std::move(d);
++    return RAD_OK;
++}
++
++int RadFile::read_direct(void* dst, int64_t off, int64_t bytes) const {
++    if (is_virtual()) return read_virtual(dst, bytes, off, true);
++    if (!dio_) { RAD_ERR("%s: read_direct before open_direct", path_.c_str()); return RAD_E_STATE; }
++    return dio_->read_at(dst, off, bytes);
++}
++
++bool RadFile::direct_io() const {
++    if (is_virtual()) {
++        for (auto& s : src_) if (!s->direct_io()) return false;
++        return true;
++    }
++    return dio_ && dio_->direct();
++}
++
+ /* ================================================================== writer */
+ 
+ RadWriter::~RadWriter() { if (began_) abort(); }
+diff --git a/core/format/radfile.h b/core/format/radfile.h
+index 2a386e5a..70a9979f 100644
+--- a/core/format/radfile.h
++++ b/core/format/radfile.h
+@@ -17,6 +17,8 @@
+ #include "../rad_internal.h"
+ 
+ #include <functional>
++#include <map>
++#include <memory>
+ #include <string>
+ #include <string_view>
+ #include <unordered_map>
+@@ -26,6 +28,8 @@
+ 
+ namespace rad {
+ 
++class DirectFile;
++
+ /* ================================================================== vocab */
+ /* The vocab's mutable side (VocabBuild, the tokenizer.json interpreter, the serialiser) belongs to
+  * core/text (spec §12). The container's half of the contract:
+@@ -91,6 +95,23 @@ public:
+      * reason logged; short reads and EINTR are retried. */
+     int read_at(void* dst, int64_t bytes, int64_t off) const;
+ 
++    /* A manifest in place of a container (#185, w162). open() takes one when the file starts with `base `:
++     * a text file whose first line (after any '#' comments) is `base PATH` and whose other lines are radmix's mixfile (`<weight>
++     * <donor>`, `add <weight> <donor>`, `drop <weight>`, `act <weight> <mode>`; '#' comments; a relative path is
++     * taken from the manifest's directory). The reader then serves the file radmix writes for that mix, without
++     * writing it: the head (BASE's pre-data region, then the new tables) is in memory, and each weight's bytes are
++     * mapped from its donor at the offset radmix would copy them to, page for page. Every accessor above works on
++     * it as on a container; read_at, drop_range and the direct reads go to the donor that holds the bytes.
++     * drop_blob_cache does nothing: the donors are shared packs that the next candidate reads again. */
++    bool is_virtual() const { return !src_.empty(); }
++    /* The loader's direct reads (one reader per source file when virtual). open_direct, then read_direct for
++     * [off, off + bytes) of the image: block-aligned except at the end of a source's file, as DirectFile reads. */
++    int  open_direct(int flags);
++    int  read_direct(void* dst, int64_t off, int64_t bytes) const;
++    /* Whether every read goes O_DIRECT (false: drop_range after each read, as a buffered fallback needs). */
++    bool direct_io() const;
++    int  raw_fd() const { return fd_; }
++
+     /* Strings. Offset 0 is the empty string; every offset was bounds-checked at open. */
+     const char* str(rad_stroff off) const {
+         return (const char*)(base_ + hdr_->str_off + (off < str_bytes_ ? off : 0));
+@@ -156,12 +177,22 @@ public:
+ private:
+     int  validate();
+     int  index_experts();
++    int  index_all();                    /* index_experts and the by-name table: after validate() */
++    int  open_manifest(const char* path);
++    int  read_virtual(void* dst, int64_t bytes, int64_t off, bool direct) const;
++    /* One run of the data region that one donor holds: image [v0, v0 + len) is that donor's file from src_off. */
++    struct Piece { uint64_t v0, len, src_off; uint32_t src; };
++    const Piece* piece_at(int64_t off) const;
+ 
+     std::string path_;
+     uint8_t*    base_ = nullptr;
+     int64_t     size_ = 0;
+     std::vector<std::pair<int64_t, int64_t>> keep_;   /* keep_cached: (blob offset, bytes) */
+     int         fd_   = -1;
++    std::vector<std::unique_ptr<RadFile>> src_;   /* virtual: src_[0] is BASE, then each donor once */
++    std::vector<Piece>                    pieces_; /* virtual: the data region, in image order */
++    int64_t                               head_bytes_ = 0;   /* virtual: the image's pre-data head (data_off) */
++    std::shared_ptr<DirectFile>           dio_;   /* normal: the loader's direct reader (open_direct) */
+ 
+     const RadFileHeader*  hdr_  = nullptr;
+     const RadFileKV*      meta_ = nullptr;
+@@ -191,6 +222,9 @@ bool rad_blob_range(const uint8_t* base, int64_t size, const void* p, int64_t n,
+ std::vector<std::pair<int64_t, int64_t>> rad_keep_complement(
+     int64_t tables, int64_t size, std::vector<std::pair<int64_t, int64_t>> keep);
+ 
++/* True when the file at `path` is a manifest (starts with `base `), not a container. */
++bool rad_is_manifest(const char* path);
++
+ /* ================================================================== writer */
+ /* Streaming writer: the blob is never held in RAM (a checkpoint may be 100 GB). The tables
+  * (strings, directory, planes, encodings, vocab, profile) are in memory; ~50k directory rows for a
+diff --git a/tests/format_test.cpp b/tests/format_test.cpp
+index 7282b767..6ef59257 100644
+--- a/tests/format_test.cpp
++++ b/tests/format_test.cpp
+@@ -2739,4 +2739,84 @@ TEST(header_bit63_and_shape_plane_overflows_are_refused) {
+     expect_refusals(p, cases);
+ }
+ 
++/* #185 (w162): a manifest serves the file radmix writes for its mix, without writing it. A donor's weight replaces the
++ * base's (its encoding and planes come along), a drop leaves its weight and act key out, an add appends a weight the
++ * base lacks, an act line sets the key, and every other base weight and key stays. Directory order is radmix's: the
++ * base's order with the replaced weights in place, the added weights last (no layer prefix). Every plane is the bytes
++ * its source holds, read through the mapping and through read_at. */
++TEST(a_manifest_serves_each_weight_from_its_donor_in_radmixs_layout) {
++    const RadWriter::Weight a = mkw("a.weight", plain_bf16(), 96, 64, -1, -1, 0);
++    const RadWriter::Weight b = mkw("b.weight", plain_bf16(), 64, 64, -1, -1, 0);
++    const RadWriter::Weight c = mkw("c.weight", plain_bf16(), 40, 64, -1, -1, 0);
++    const RadWriter::Weight d = mkw("d.weight", plain_bf16(), 48, 64, -1, -1, 0);
++    const std::string base = radtest::tmp_path("mfbase");
++    const std::string donor = radtest::tmp_path("mfdonor");
++    {
++        RadWriter w;
++        REQUIRE(w.begin(base.c_str()) >= 0);
++        w.set_arch("radtest");
++        const Planes pa = planes_of(a, 1), pb = planes_of(b, 2), pc = planes_of(c, 3);
++        REQUIRE(w.add_weight(a, pa.ptr.data()) >= 0);
++        REQUIRE(w.add_weight(b, pb.ptr.data()) >= 0);
++        REQUIRE(w.add_weight(c, pc.ptr.data()) >= 0);
++        w.meta_s("exl3.act.b.weight", "f16");
++        REQUIRE(w.finish() >= 0);
++    }
++    {
++        RadWriter w;
++        REQUIRE(w.begin(donor.c_str()) >= 0);
++        w.set_arch("radtest");
++        const Planes pa = planes_of(a, 4), pd = planes_of(d, 5);
++        REQUIRE(w.add_weight(a, pa.ptr.data()) >= 0);
++        REQUIRE(w.add_weight(d, pd.ptr.data()) >= 0);
++        REQUIRE(w.finish() >= 0);
++    }
++    const std::string man = write_tmp("mfman", "# a comment\nbase " + base + "\na.weight " + donor +
++                                               "\ndrop c.weight\nadd d.weight " + donor +
++                                               "\nact a.weight a8g128\n");
++    REQUIRE(!man.empty());
++
++    RadFile f;
++    REQUIRE(f.open(man.c_str()) >= 0);
++    CHECK(f.is_virtual());
++    CHECK_EQ(f.size() % (int64_t)RAD_ALIGN_UNIT, (int64_t)0);
++    REQUIRE_EQ(f.entry_count(), (int64_t)3);
++    CHECK_EQ(std::string(f.str(f.entry(0).name)), std::string("a.weight"));
++    CHECK_EQ(std::string(f.str(f.entry(1).name)), std::string("b.weight"));
++    CHECK_EQ(std::string(f.str(f.entry(2).name)), std::string("d.weight"));
++    CHECK(f.find("c.weight") == nullptr);
++    const RadFileEntry* ea = f.find("a.weight");
++    const RadFileEntry* eb = f.find("b.weight");
++    const RadFileEntry* ed = f.find("d.weight");
++    REQUIRE(ea && eb && ed);
++    CHECK(planes_match(f, *ea, a, 4));     /* the donor's bytes, not the base's */
++    CHECK(planes_match(f, *eb, b, 2));
++    CHECK(planes_match(f, *ed, d, 5));
++    for (const RadFileEntry* e : {ea, eb, ed}) {
++        CHECK_EQ(e->offset % (uint64_t)RAD_ALIGN_UNIT, (uint64_t)0);
++        /* read_at over the entry's first plane agrees with the mapping */
++        const RadFilePlane& p0 = f.plane(*e, 0);
++        std::vector<uint8_t> got((size_t)p0.bytes);
++        CHECK_OK(f.read_at(got.data(), (int64_t)p0.bytes, (int64_t)p0.offset));
++        CHECK(std::memcmp(got.data(), f.data(p0), got.size()) == 0);
++    }
++    const char* act = f.get_s("exl3.act.a.weight");
++    CHECK(act != nullptr && std::string(act) == "a8g128");
++    const char* keep = f.get_s("exl3.act.b.weight");
++    CHECK(keep != nullptr && std::string(keep) == "f16");
++    f.close();
++
++    /* the same file as a container is not virtual; a bad mix line is refused as radmix refuses it */
++    RadFile plain;
++    REQUIRE(plain.open(base.c_str()) >= 0);
++    CHECK(!plain.is_virtual());
++    plain.close();
++    const std::string nodrop = write_tmp("mfnodrop", "base " + base + "\ndrop nosuch.weight\n");
++    RadFile g;
++    CHECK_EQ(g.open(nodrop.c_str()), (int)RAD_E_NOTFOUND);
++    const std::string badact = write_tmp("mfbadact", "base " + base + "\nact a.weight a9\n");
++    RadFile h;
++    CHECK_EQ(h.open(badact.c_str()), (int)RAD_E_INVAL);
++}
++
+ RAD_TEST_MAIN()
+diff --git a/tools/rad_info.cpp b/tools/rad_info.cpp
+index 3115531e..1c277ed5 100644
+--- a/tools/rad_info.cpp
++++ b/tools/rad_info.cpp
+@@ -27,11 +27,14 @@ void usage() {
+     std::printf(
+         "rad-info -- print what a .rad container holds\n"
+         "\n"
+-        "usage: rad-info [options] <model.rad>\n"
++        "usage: rad-info [options] <model.rad | manifest>\n"
+         "       rad-info --plugins [--home DIRS]\n"
+         "\n"
+         "  -v, --verbose      list every tensor, not just the per-unit summary\n"
+         "      --meta         print the metadata table and stop\n"
++        "      --bytes        print the file's size in bytes (a manifest's served size) and stop\n"
++        "      --image-dump OUT  write the file's bytes as radmix lays them out (for a manifest: the\n"
++        "                     mix file radmix would write; cmp against it is the identity test) and stop\n"
+         "      --vocab        print the vocab summary and its normaliser chain, and stop\n"
+         "      --profile N    print the top N entries of the expert profile (default 20, 0 = all)\n"
+         "      --recipe       print the recipe the container was converted with, and stop\n"
+@@ -493,10 +496,42 @@ int print_planes(const RadFile& f, const std::string& glob) {
+ 
+ }  /* namespace */
+ 
++/* --image-dump OUT (#185, w162): the file's bytes laid out as radmix writes them: the head as is, then every entry's
++ * bytes at its offset, zeros in the gaps (radmix's copy leaves them zero). For a manifest that is the mix file radmix
++ * would have written; cmp against it is the identity check of the virtual container. */
++static int dump_image(const RadFile& f, const std::string& out) {
++    FILE* o = std::fopen(out.c_str(), "wb");
++    if (!o) { std::perror(out.c_str()); return 1; }
++    std::vector<std::pair<int64_t, int64_t>> ext;
++    for (int64_t i = 0; i < f.entry_count(); ++i) {
++        const RadFileEntry& e = f.entry(i);
++        ext.push_back({(int64_t)e.offset, (int64_t)(e.offset + e.bytes)});
++    }
++    std::sort(ext.begin(), ext.end());
++    std::vector<uint8_t> buf(1 << 24, 0);
++    int64_t pos = 0;
++    bool ok = true;
++    auto to = [&](int64_t end, bool data) {       /* [pos, end): file bytes or zeros */
++        while (ok && pos < end) {
++            const int64_t k = std::min<int64_t>((int64_t)buf.size(), end - pos);
++            if (data && f.read_at(buf.data(), k, pos) < 0) ok = false;
++            if (!data) std::memset(buf.data(), 0, (size_t)k);
++            if (ok && std::fwrite(buf.data(), 1, (size_t)k, o) != (size_t)k) ok = false;
++            pos += k;
++        }
++    };
++    to((int64_t)f.header().data_off, true);
++    for (const auto& r : ext) { to(r.first, false); to(r.second, true); }
++    to(f.size(), false);
++    if (std::fclose(o) != 0) ok = false;
++    if (!ok) { std::fprintf(stderr, "rad-info: --image-dump %s failed\n", out.c_str()); return 1; }
++    return 0;
++}
++
+ int main(int argc, char** argv) {
+-    std::string path;
++    std::string path, image_dump;
+     bool verbose = false, only_meta = false, only_vocab = false, only_recipe = false;
+-    bool plugins = false;
++    bool plugins = false, only_bytes = false;
+     std::string home = rad_home();
+     int  top = 20;
+     int64_t unref_min = -1;
+@@ -521,6 +556,8 @@ int main(int argc, char** argv) {
+         }
+         else if (a == "--planes") planes_glob = next("--planes");
+         else if (a == "--plugins") plugins = true;
++        else if (a == "--image-dump") image_dump = next("--image-dump");
++        else if (a == "--bytes") only_bytes = true;
+         else if (a == "--home") home = next("--home");
+         else if (!a.empty() && a[0] == '-') {
+             std::fprintf(stderr, "rad-info: unrecognised argument '%s'. Try --help.\n", a.c_str());
+@@ -534,6 +571,8 @@ int main(int argc, char** argv) {
+     RadFile f;
+     int s = f.open(path.c_str());
+     if (s < 0) return 1;
++    if (!image_dump.empty()) return dump_image(f, image_dump);
++    if (only_bytes) { std::printf("%lld\n", (long long)f.size()); return 0; }
+ 
+     if (only_recipe) {
+         const char* r = f.str(f.header().recipe);

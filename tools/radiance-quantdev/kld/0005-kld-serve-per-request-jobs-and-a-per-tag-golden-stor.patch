@@ -1,0 +1,984 @@
+From 7a2e610c3e92d8c51ff972749fce0481ef28ae61 Mon Sep 17 00:00:00 2001
+From: Hero <caleb@calebgj.io>
+Date: Thu, 5 Nov 2026 00:36:08 +0000
+Subject: [PATCH 5/9] kld-serve: per-request jobs and a per-tag golden store
+
+KldJob stages one scoring pass's rows (staging file, a seen-mark per row);
+KldStore appends a request's jobs to DIR/<tag> in radiance-kld-top-1 form plus
+gen.u8, all or none: data appended and synced, kld.json replaced by a rename;
+opening a tag cuts the data files back to its manifest and empties the staging.
+A tag keeps one head size and one model; DIR is flock'd against a second
+server. kld_serve_test checks the rows against Kld's byte for byte, the
+crash and refusal paths.
+
+(cherry picked from commit ff82088a805c29a0a4d3ee078b46047416791ed7)
+---
+ core/kld_serve.cpp       | 461 +++++++++++++++++++++++++++++++++++++++
+ core/kld_serve.h         | 157 +++++++++++++
+ tests/kld_serve_test.cpp | 325 +++++++++++++++++++++++++++
+ 3 files changed, 943 insertions(+)
+ create mode 100644 core/kld_serve.cpp
+ create mode 100644 core/kld_serve.h
+ create mode 100644 tests/kld_serve_test.cpp
+
+diff --git a/core/kld_serve.cpp b/core/kld_serve.cpp
+new file mode 100644
+index 00000000..063199ff
+--- /dev/null
++++ b/core/kld_serve.cpp
+@@ -0,0 +1,461 @@
++/* kld_serve.cpp -- see kld_serve.h. */
++#include "kld_serve.h"
++
++#include "rad_internal.h"
++
++#include <nlohmann/json.hpp>
++
++#include <algorithm>
++#include <cerrno>
++#include <cstring>
++#include <ctime>
++#include <fstream>
++#include <thread>
++
++#include <dirent.h>
++#include <fcntl.h>
++#include <sys/file.h>
++#include <sys/stat.h>
++#include <unistd.h>
++
++namespace rad {
++
++using json = nlohmann::ordered_json;
++
++namespace {
++
++constexpr const char* kFormatTop = "radiance-kld-top-1";   /* core/kld.cpp's sparse form */
++
++uint64_t fnv1a(const void* p, size_t n, uint64_t h = 1469598103934665603ull) {
++    const auto* b = static_cast<const uint8_t*>(p);
++    for (size_t i = 0; i < n; ++i) { h ^= b[i]; h *= 1099511628211ull; }
++    return h;
++}
++
++bool pwrite_all(int fd, const void* p, size_t n, int64_t off) {
++    const auto* b = static_cast<const char*>(p);
++    while (n) {
++        const ssize_t w = ::pwrite(fd, b, n, (off_t)off);
++        if (w < 0 && errno == EINTR) continue;
++        if (w <= 0) return false;
++        b += w; n -= (size_t)w; off += w;
++    }
++    return true;
++}
++
++bool pread_all(int fd, void* p, size_t n, int64_t off) {
++    auto* b = static_cast<char*>(p);
++    while (n) {
++        const ssize_t r = ::pread(fd, b, n, (off_t)off);
++        if (r < 0 && errno == EINTR) continue;
++        if (r <= 0) return false;
++        b += r; n -= (size_t)r; off += r;
++    }
++    return true;
++}
++
++/* `n` bytes of `src` from `from` to `dst` at `to`, through a bounded buffer. */
++bool copy_range(int src, int64_t from, int dst, int64_t to, int64_t n, std::vector<char>& buf) {
++    while (n > 0) {
++        const size_t k = (size_t)std::min<int64_t>(n, (int64_t)buf.size());
++        if (!pread_all(src, buf.data(), k, from) || !pwrite_all(dst, buf.data(), k, to)) return false;
++        from += (int64_t)k; to += (int64_t)k; n -= (int64_t)k;
++    }
++    return true;
++}
++
++bool fsync_dir(const std::string& dir) {
++    const int fd = ::open(dir.c_str(), O_RDONLY | O_DIRECTORY);
++    if (fd < 0) return false;
++    const bool ok = ::fsync(fd) == 0;
++    ::close(fd);
++    return ok;
++}
++
++std::string now_iso() {
++    char buf[32];
++    const std::time_t t = std::time(nullptr);
++    std::tm tm{};
++    gmtime_r(&t, &tm);
++    std::strftime(buf, sizeof buf, "%Y-%m-%dT%H:%M:%SZ", &tm);
++    return buf;
++}
++
++int64_t file_size(int fd) {
++    struct stat st{};
++    return ::fstat(fd, &st) == 0 ? (int64_t)st.st_size : -1;
++}
++
++}  /* namespace */
++
++/* ------------------------------------------------------------------ a job */
++KldJob::~KldJob() {
++    if (fd_ >= 0) ::close(fd_);
++    if (!path_.empty()) ::unlink(path_.c_str());
++}
++
++void KldJob::put(int64_t p, const KldTop* head, const float rows[3]) {
++    const int64_t r = p - spec_.score_from;
++    if (r < 0 || r >= this->rows()) return;
++    const int64_t top_b = (int64_t)spec_.top * (int64_t)sizeof(KldTop);
++    if (!pwrite_all(fd_, head, (size_t)top_b, r * top_b) ||
++        !pwrite_all(fd_, rows, 12, this->rows() * top_b + r * 12)) {
++        fail();
++        return;
++    }
++    if (!seen_[(size_t)r]) {
++        seen_[(size_t)r] = 1;
++        done_.fetch_add(1, std::memory_order_relaxed);
++    }
++}
++
++void kld_put_rows(const std::vector<KldJobSpan>& spans, const std::vector<KldShard>& shards) {
++    struct Row { KldJob* job; int64_t p, at; int32_t next; };
++    std::vector<Row> rows;
++    int top = 0;
++    for (const KldJobSpan& s : spans) {
++        if (!s.job || s.job->failed()) continue;
++        const KldJobSpec& sp = s.job->spec();
++        const int64_t n = (int64_t)sp.tokens.size();
++        for (int64_t j = 0; j < s.n; ++j) {
++            const int64_t p = s.pos0 + j;
++            if (p < sp.score_from || p >= n - 1) continue;
++            rows.push_back({ s.job, p, s.row0 + j, sp.tokens[(size_t)(p + 1)] });
++        }
++        top = std::max(top, sp.top);
++    }
++    if (rows.empty()) return;
++    std::atomic<size_t> next{0};
++    auto work = [&] {
++        std::vector<KldTop> head((size_t)top);
++        float r3[3];
++        for (size_t i; (i = next.fetch_add(1, std::memory_order_relaxed)) < rows.size();) {
++            const Row& r = rows[i];
++            kld_top_row(shards, r.at, r.next, r.job->spec().top, head.data(), r3);
++            r.job->put(r.p, head.data(), r3);
++        }
++    };
++    const int nt = (int)std::min<size_t>((size_t)kld_workers(), rows.size());
++    std::vector<std::thread> th;
++    th.reserve((size_t)nt);
++    for (int t = 0; t < nt; ++t) th.emplace_back(work);
++    for (auto& t : th) t.join();
++}
++
++/* ------------------------------------------------------------------ the store */
++
++/* One tag's golden. Its files stay open from the first use; `mu` orders the jobs it creates
++ * against its commits. */
++struct KldStore::Tag {
++    std::mutex  mu;
++    std::string name, dir;
++    bool        opened = false;
++    int         top = 0;                /* fixed by the manifest, or by the first job */
++    int64_t     rows = 0, tokens = 0;
++    uint64_t    fnv = fnv1a(nullptr, 0);
++    std::string created;
++    json        docs = json::array();
++    int fd_top = -1, fd_rows = -1, fd_tok = -1, fd_gen = -1;
++};
++
++KldStore::KldStore() = default;
++
++KldStore::~KldStore() {
++    for (auto& [name, t] : tags_)
++        for (int fd : { t->fd_top, t->fd_rows, t->fd_tok, t->fd_gen }) if (fd >= 0) ::close(fd);
++    if (lock_fd_ >= 0) ::close(lock_fd_);
++}
++
++int KldStore::open(const std::string& dir, int64_t n_vocab, const std::string& model) {
++    dir_     = dir;
++    n_vocab_ = n_vocab;
++    model_   = model;
++    if (::mkdir(dir_.c_str(), 0755) != 0 && errno != EEXIST) {
++        RAD_ERR("kld-serve: cannot create %s: %s", dir_.c_str(), std::strerror(errno));
++        return RAD_E_IO;
++    }
++    lock_fd_ = ::open((dir_ + "/.lock").c_str(), O_RDWR | O_CREAT, 0644);
++    if (lock_fd_ < 0 || ::flock(lock_fd_, LOCK_EX | LOCK_NB) != 0) {
++        RAD_ERR("kld-serve: %s is in use by another server (or cannot be locked: %s); give each "
++                "server its own directory", dir_.c_str(), std::strerror(errno));
++        return RAD_E_INVAL;
++    }
++    RAD_INFO("kld-serve: requests that ask record their rows into %s/<tag>", dir_.c_str());
++    return RAD_OK;
++}
++
++KldStore::Tag* KldStore::tag_of(const std::string& name) {
++    std::lock_guard<std::mutex> lk(mu_);
++    auto& t = tags_[name];
++    if (!t) {
++        t = std::make_unique<Tag>();
++        t->name = name;
++        t->dir  = dir_ + "/" + name;
++    }
++    return t.get();
++}
++
++/* The tag's manifest read, its data files cut to what it names, its staging emptied. Under t.mu. */
++int KldStore::tag_open(Tag& t, std::string* why) {
++    if (t.opened) return RAD_OK;
++    const std::string stage = t.dir + "/.staging";
++    for (const std::string& d : { t.dir, stage })
++        if (::mkdir(d.c_str(), 0755) != 0 && errno != EEXIST) {
++            *why = fmt("cannot create %s: %s", d.c_str(), std::strerror(errno));
++            return RAD_E_IO;
++        }
++    if (DIR* d = ::opendir(stage.c_str())) {
++        while (const dirent* e = ::readdir(d))
++            if (e->d_name[0] != '.') ::unlink((stage + "/" + e->d_name).c_str());
++        ::closedir(d);
++    }
++
++    struct stat st{};
++    const std::string mpath = t.dir + "/kld.json";
++    if (::stat(mpath.c_str(), &st) == 0) {
++        json m;
++        try {
++            std::ifstream in(mpath);
++            in >> m;
++            if (m.value("format", std::string()) != kFormatTop) {
++                *why = fmt("%s is not a %s reference", mpath.c_str(), kFormatTop);
++                return RAD_E_FORMAT;
++            }
++            if (m.value("n_vocab", (int64_t)0) != n_vocab_) {
++                *why = fmt("tag '%s' holds rows of a %lld-token vocabulary and this model has %lld",
++                           t.name.c_str(), (long long)m.value("n_vocab", (int64_t)0),
++                           (long long)n_vocab_);
++                return RAD_E_INVAL;
++            }
++            if (m.value("model", std::string()) != model_) {
++                *why = fmt("tag '%s' holds rows of the model %s, not %s; record into another tag",
++                           t.name.c_str(), m.value("model", std::string()).c_str(), model_.c_str());
++                return RAD_E_INVAL;
++            }
++            t.top     = m.at("top").get<int>();
++            t.rows    = m.at("rows").get<int64_t>();
++            t.created = m.value("created", std::string());
++            t.docs    = m.at("docs");
++            t.fnv     = std::stoull(m.at("corpus_fnv1a64").get<std::string>(), nullptr, 16);
++            int64_t row = 0, tok = 0;
++            for (const json& d : t.docs) {
++                const int64_t n = d.at("tokens").get<int64_t>(), sf = d.at("score_from").get<int64_t>();
++                if (d.at("row0").get<int64_t>() != row || n - 1 - sf < 1) {
++                    *why = fmt("%s: its documents do not follow on", mpath.c_str());
++                    return RAD_E_FORMAT;
++                }
++                row += n - 1 - sf;
++                tok += n;
++            }
++            if (row != t.rows) {
++                *why = fmt("%s: its documents add up to %lld rows, not %lld", mpath.c_str(),
++                           (long long)row, (long long)t.rows);
++                return RAD_E_FORMAT;
++            }
++            t.tokens = tok;
++        } catch (const std::exception& e) {
++            *why = fmt("%s: %s", mpath.c_str(), e.what());
++            return RAD_E_FORMAT;
++        }
++    }
++
++    /* A commit that did not finish left bytes past what kld.json names: cut. A file shorter than
++     * that is damage this store did not do, and is not repaired. */
++    const int64_t top_b = (int64_t)t.top * (int64_t)sizeof(KldTop);
++    const struct { int* fd; const char* name; int64_t bytes; } files[] = {
++        { &t.fd_top,  "top.bin",    t.rows * top_b },
++        { &t.fd_rows, "rows.f32",   t.rows * 12 },
++        { &t.fd_tok,  "tokens.i32", t.tokens * 4 },
++        { &t.fd_gen,  "gen.u8",     t.rows },
++    };
++    for (const auto& f : files) {
++        const std::string path = t.dir + "/" + f.name;
++        *f.fd = ::open(path.c_str(), O_RDWR | O_CREAT, 0644);
++        if (*f.fd < 0) {
++            *why = fmt("cannot open %s: %s", path.c_str(), std::strerror(errno));
++            return RAD_E_IO;
++        }
++        const int64_t have = file_size(*f.fd);
++        if (have < f.bytes) {
++            *why = fmt("%s is %lld bytes and kld.json names %lld; the golden is damaged",
++                       path.c_str(), (long long)have, (long long)f.bytes);
++            return RAD_E_FORMAT;
++        }
++        if (have > f.bytes) {
++            if (::ftruncate(*f.fd, (off_t)f.bytes) != 0) {
++                *why = fmt("cannot cut %s back to its manifest: %s", path.c_str(), std::strerror(errno));
++                return RAD_E_IO;
++            }
++            RAD_WARN("kld-serve: %s held %lld bytes past its manifest (an unfinished commit); cut",
++                     path.c_str(), (long long)(have - f.bytes));
++        }
++    }
++    if (t.rows)
++        RAD_INFO("kld-serve: tag '%s': %zu documents, %lld positions, top %d", t.name.c_str(),
++                 t.docs.size(), (long long)t.rows, t.top);
++    t.opened = true;
++    return RAD_OK;
++}
++
++std::shared_ptr<KldJob> KldStore::job(KldJobSpec spec, std::string* why, bool* server) {
++    *server = false;
++    if (!valid_tag(spec.tag)) {
++        *why = "the tag must be 1 to 64 of [A-Za-z0-9._-], not starting with '.'";
++        return nullptr;
++    }
++    if (spec.top < 1 || spec.top > kKldTopMax || spec.top > n_vocab_) {
++        *why = fmt("top must be 1 to %lld", (long long)std::min<int64_t>(kKldTopMax, n_vocab_));
++        return nullptr;
++    }
++    const int64_t n = (int64_t)spec.tokens.size();
++    if (spec.score_from < 0 || n - 1 - spec.score_from < 1) {
++        *why = fmt("a sequence of %lld tokens has no position to record from %lld", (long long)n,
++                   (long long)spec.score_from);
++        return nullptr;
++    }
++    for (int32_t id : spec.tokens)
++        if (id < 0 || id >= n_vocab_) {
++            *why = fmt("token %d is outside the %lld-token vocabulary", (int)id, (long long)n_vocab_);
++            return nullptr;
++        }
++    if (spec.source.empty()) spec.source = spec.tag;
++
++    Tag& t = *tag_of(spec.tag);
++    std::lock_guard<std::mutex> lk(t.mu);
++    if (int st = tag_open(t, why); st < 0) {
++        *server = st == RAD_E_IO || st == RAD_E_FORMAT;
++        return nullptr;
++    }
++    if (t.top && t.top != spec.top) {
++        *why = fmt("tag '%s' keeps the %d most likely tokens a row; ask for top %d or use another tag",
++                   t.name.c_str(), t.top, t.top);
++        return nullptr;
++    }
++    t.top = spec.top;
++
++    std::shared_ptr<KldJob> j(new KldJob());
++    uint64_t k;
++    {
++        std::lock_guard<std::mutex> g(mu_);
++        k = next_++;
++    }
++    j->path_ = fmt("%s/.staging/%d-%llu.part", t.dir.c_str(), (int)::getpid(), (unsigned long long)k);
++    const int64_t rows = n - 1 - spec.score_from;
++    const int64_t bytes = rows * ((int64_t)spec.top * (int64_t)sizeof(KldTop) + 12);
++    j->fd_ = ::open(j->path_.c_str(), O_RDWR | O_CREAT | O_EXCL, 0644);
++    if (j->fd_ < 0 || ::ftruncate(j->fd_, (off_t)bytes) != 0) {
++        *why = fmt("cannot create the staging file %s (%lld bytes): %s", j->path_.c_str(),
++                   (long long)bytes, std::strerror(errno));
++        *server = true;
++        if (j->fd_ < 0) j->path_.clear();
++        return nullptr;
++    }
++    j->seen_.assign((size_t)rows, 0);
++    j->spec_ = std::move(spec);
++    return j;
++}
++
++int KldStore::commit(const std::vector<std::shared_ptr<KldJob>>& jobs,
++                     std::vector<KldCommitted>* out, std::string* why) {
++    out->clear();
++    if (jobs.empty()) return RAD_OK;
++    for (const auto& j : jobs) {
++        if (j->spec().tag != jobs[0]->spec().tag) {
++            *why = "a commit's documents must share one tag";
++            return RAD_E_INVAL;
++        }
++        if (j->failed()) {
++            *why = "the engine could not write this request's rows";
++            return RAD_E_STATE;
++        }
++        if (j->rows_done() != j->rows()) {
++            *why = fmt("%lld of %lld positions came back from the engine",
++                       (long long)j->rows_done(), (long long)j->rows());
++            return RAD_E_STATE;
++        }
++    }
++    Tag& t = *tag_of(jobs[0]->spec().tag);
++    std::lock_guard<std::mutex> lk(t.mu);
++    if (int st = tag_open(t, why); st < 0) return st;
++    return tag_append(t, jobs, out, why);
++}
++
++/* The jobs' rows after the tag's, then the manifest. Under t.mu. On a failure every data file is
++ * cut back, and the manifest, never touched, still names exactly them. */
++int KldStore::tag_append(Tag& t, const std::vector<std::shared_ptr<KldJob>>& jobs,
++                         std::vector<KldCommitted>* out, std::string* why) {
++    const int64_t top_b = (int64_t)t.top * (int64_t)sizeof(KldTop);
++    int64_t rows = t.rows, tokens = t.tokens;
++    uint64_t fnv = t.fnv;
++    json docs = t.docs;
++    const std::string now = now_iso();
++    std::vector<char> buf((size_t)4 << 20);
++    std::vector<uint8_t> gen;
++    bool ok = true;
++    for (const auto& jp : jobs) {
++        const KldJob& j = *jp;
++        const KldJobSpec& sp = j.spec();
++        const int64_t n = j.rows();
++        gen.assign((size_t)n, 0);
++        for (int64_t r = 0; r < n; ++r) {
++            const int64_t next = sp.score_from + r + 1;
++            for (const auto& [lo, hi] : sp.gen)
++                if (next >= lo && next < hi) { gen[(size_t)r] = 1; break; }
++        }
++        const int64_t nt = (int64_t)sp.tokens.size();
++        ok = copy_range(j.fd_, 0, t.fd_top, rows * top_b, n * top_b, buf) &&
++             copy_range(j.fd_, n * top_b, t.fd_rows, rows * 12, n * 12, buf) &&
++             pwrite_all(t.fd_tok, sp.tokens.data(), (size_t)nt * 4, tokens * 4) &&
++             pwrite_all(t.fd_gen, gen.data(), (size_t)n, rows);
++        if (!ok) break;
++        out->push_back({ (int64_t)docs.size(), rows, n, nt });
++        docs.push_back({ {"source", sp.source}, {"tokens", nt}, {"score_from", sp.score_from},
++                         {"row0", rows}, {"id", sp.request}, {"choice", sp.choice},
++                         {"tag", sp.tag}, {"created", now} });
++        fnv = fnv1a(sp.tokens.data(), (size_t)nt * 4, fnv);
++        rows += n;
++        tokens += nt;
++    }
++    for (int fd : { t.fd_top, t.fd_rows, t.fd_tok, t.fd_gen }) ok = ok && ::fsync(fd) == 0;
++
++    if (ok) {
++        json m;
++        m["format"]         = kFormatTop;
++        m["model"]          = model_;
++        m["corpus"]         = "kld-serve:" + t.name;
++        m["corpus_fnv1a64"] = fmt("%016llx", (unsigned long long)fnv);
++        m["created"]        = t.created.empty() ? now : t.created;
++        m["updated"]        = now;
++        m["n_vocab"]        = n_vocab_;
++        m["top"]            = t.top;
++        m["rows"]           = rows;
++        m["docs"]           = docs;
++        const std::string tmp = t.dir + "/kld.json.tmp", path = t.dir + "/kld.json";
++        const std::string body = m.dump(1) + "\n";
++        const int fd = ::open(tmp.c_str(), O_WRONLY | O_CREAT | O_TRUNC, 0644);
++        ok = fd >= 0 && pwrite_all(fd, body.data(), body.size(), 0) && ::fsync(fd) == 0;
++        if (fd >= 0) ok = ::close(fd) == 0 && ok;
++        ok = ok && std::rename(tmp.c_str(), path.c_str()) == 0;
++        /* Renamed is committed: a directory sync that fails now cannot take the rows back. */
++        if (ok && !fsync_dir(t.dir))
++            RAD_WARN("kld-serve: %s: the directory did not sync (%s); the commit stands",
++                     t.dir.c_str(), std::strerror(errno));
++    }
++    if (!ok) {
++        *why = fmt("writing the golden in %s failed: %s", t.dir.c_str(), std::strerror(errno));
++        (void)!::ftruncate(t.fd_top, (off_t)(t.rows * top_b));
++        (void)!::ftruncate(t.fd_rows, (off_t)(t.rows * 12));
++        (void)!::ftruncate(t.fd_tok, (off_t)(t.tokens * 4));
++        (void)!::ftruncate(t.fd_gen, (off_t)t.rows);
++        out->clear();
++        return RAD_E_IO;
++    }
++    if (t.created.empty()) t.created = now;
++    t.rows = rows;
++    t.tokens = tokens;
++    t.fnv = fnv;
++    t.docs = std::move(docs);
++    return RAD_OK;
++}
++
++}  /* namespace rad */
+diff --git a/core/kld_serve.h b/core/kld_serve.h
+new file mode 100644
+index 00000000..8d6cd35b
+--- /dev/null
++++ b/core/kld_serve.h
+@@ -0,0 +1,157 @@
++/* kld_serve.h -- reference rows recorded by a serving engine, per request (`--kld-serve DIR`).
++ *
++ * A request that carries `record` (core/server/oai.h) runs as any other; once it has finished, the
++ * server runs its whole sequence (prompt and generated tokens) through one more prefill, a scoring
++ * pass (Request::score, Request::kld_job), whose rows are those --kld-record --kld-top K writes
++ * (kld_top_row): at every position the K most likely tokens exactly, the mass of the rest, the
++ * next token's NLL and the row's entropy. With `max_tokens` 0 only the scoring pass runs: a corpus
++ * document recorded as a golden, for one prefill.
++ *
++ * The engine writes a pass's rows into its job's staging file as its steps run (KldJob::put; a row
++ * recomputed after a preemption overwrites its copy). Once the pass has finished, the server
++ * appends the staged rows to the tag's golden (KldStore::commit), all of a request's documents or
++ * none of them.
++ *
++ * A tag's directory DIR/<tag>/ is a sparse reference (radiance-kld-top-1, core/kld.h), read by
++ * --kld-ref as it is, plus gen.u8: one byte a row, 1 where the row's next token lies in one of the
++ * document's `gen` ranges (by default the tokens the request generated). Each manifest document
++ * also names the request (`id`, `choice`) and the tag.
++ *
++ * Crash safety: kld.json is the only record of what the data files hold. A commit appends to the
++ * four data files, syncs them, and replaces kld.json by a rename; opening a tag truncates every
++ * data file to the size its kld.json gives and empties the staging directory. A crash therefore
++ * leaves the golden as it was before the commit or after it, never in between.
++ */
++#pragma once
++#include "kld.h"
++
++#include <atomic>
++#include <cstdint>
++#include <map>
++#include <memory>
++#include <mutex>
++#include <string>
++#include <utility>
++#include <vector>
++
++namespace rad {
++
++/* What one document of a recorded request asks for, as the server read it. */
++struct KldJobSpec {
++    std::string tag;
++    std::string source;                 /* the document's `source`; the tag when empty */
++    std::string request;                /* the HTTP request's id, for the manifest */
++    int         choice = 0;
++    int         top = 0;
++    int64_t     score_from = 0;
++    std::vector<int32_t> tokens;        /* the whole sequence: the prompt, then what was generated */
++    /* Token positions [lo, hi) whose prediction gen.u8 marks; none marks no row. */
++    std::vector<std::pair<int64_t, int64_t>> gen;
++};
++
++/* One scoring pass's rows: positions [score_from, n - 1) of `tokens`, staged in a file of
++ * [rows, top] KldTop then [rows, 3] f32 until the commit. Shared between the request that fills it
++ * (Request::kld_job) and the server thread that commits it; the staging file is removed when the
++ * last owner lets go, unless committed. */
++class KldJob {
++public:
++    ~KldJob();
++    KldJob(const KldJob&) = delete;
++    KldJob& operator=(const KldJob&) = delete;
++
++    const KldJobSpec& spec() const { return spec_; }
++    int64_t rows() const { return (int64_t)spec_.tokens.size() - 1 - spec_.score_from; }
++    int64_t rows_done() const { return done_.load(std::memory_order_relaxed); }
++    bool    failed() const { return err_.load(std::memory_order_relaxed) != 0; }
++
++    /* Position p's row (score_from <= p < n - 1): the head and the three columns, at the row's
++     * offset. Rows of one step are put from several threads, each a different row. */
++    void put(int64_t p, const KldTop* head, const float rows[3]);
++    /* The engine could not produce the rows (an I/O error, a step whose rows it could not read). */
++    void fail() { err_.store(1, std::memory_order_relaxed); }
++
++private:
++    friend class KldStore;
++    KldJob() = default;
++    KldJobSpec spec_;
++    std::string path_;                  /* the staging file */
++    int fd_ = -1;
++    bool committed_ = false;
++    std::vector<uint8_t> seen_;
++    std::atomic<int64_t> done_{0};
++    std::atomic<int>     err_{0};
++};
++
++/* A step's rows of one scoring pass: its positions [pos0, pos0 + n) are rows [row0, row0 + n) of
++ * the block the engine copied back (KldSpan's, for a job). */
++struct KldJobSpan {
++    KldJob* job = nullptr;
++    int64_t pos0 = 0;
++    int64_t n = 0;
++    int64_t row0 = 0;
++};
++
++/* A step's scored rows into their jobs, spread over the recorder's workers; blocks until every
++ * row is staged, since the engine reuses the block next step. A job whose rows could not be
++ * written is marked failed (KldJob::failed); the call itself does not fail. */
++void kld_put_rows(const std::vector<KldJobSpan>& spans, const std::vector<KldShard>& shards);
++
++/* Where a committed document landed. */
++struct KldCommitted {
++    int64_t doc = 0;                    /* its index in the tag's kld.json docs */
++    int64_t row0 = 0;
++    int64_t rows = 0;
++    int64_t tokens = 0;
++};
++
++class KldStore {
++public:
++    KldStore();
++    ~KldStore();
++    KldStore(const KldStore&) = delete;
++    KldStore& operator=(const KldStore&) = delete;
++
++    /* DIR, created if missing and locked against a second server. `model` names the rows'
++     * model in every tag's manifest; a tag recorded by another is refused. */
++    int open(const std::string& dir, int64_t n_vocab, const std::string& model);
++
++    /* Whether `tag` is a name this store accepts: [A-Za-z0-9._-], 1 to 64 characters, not
++     * starting with '.'. Inline: the request parser checks it without the store. */
++    static bool valid_tag(const std::string& tag) {
++        if (tag.empty() || tag.size() > 64 || tag[0] == '.') return false;
++        for (char c : tag)
++            if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') ||
++                  c == '.' || c == '_' || c == '-'))
++                return false;
++        return true;
++    }
++
++    /* A job for one document, its staging file created and sized. Null with `why` (the client's
++     * fault: a top the tag does not keep, a sequence with nothing to score) or with `why` and
++     * *server set (the store's: a tag it cannot open, a disk that refuses the file). */
++    std::shared_ptr<KldJob> job(KldJobSpec spec, std::string* why, bool* server);
++
++    /* Appends every job's rows to its tag, in order, all or none; the jobs must share one tag.
++     * RAD_E_STATE when a job is incomplete or failed, RAD_E_IO when the disk refused (the golden
++     * is then left as it was). */
++    int commit(const std::vector<std::shared_ptr<KldJob>>& jobs, std::vector<KldCommitted>* out,
++               std::string* why);
++
++    const std::string& dir() const { return dir_; }
++
++private:
++    struct Tag;
++    int  tag_open(Tag& t, std::string* why);
++    int  tag_append(Tag& t, const std::vector<std::shared_ptr<KldJob>>& jobs,
++                    std::vector<KldCommitted>* out, std::string* why);
++    Tag* tag_of(const std::string& name);
++
++    std::string dir_, model_;
++    int64_t n_vocab_ = 0;
++    int lock_fd_ = -1;
++    std::mutex mu_;                     /* tags_ and staging names */
++    std::map<std::string, std::unique_ptr<Tag>> tags_;
++    uint64_t next_ = 0;
++};
++
++}  /* namespace rad */
+diff --git a/tests/kld_serve_test.cpp b/tests/kld_serve_test.cpp
+new file mode 100644
+index 00000000..324c86a3
+--- /dev/null
++++ b/tests/kld_serve_test.cpp
+@@ -0,0 +1,325 @@
++/* kld_serve_test.cpp -- the server's recorded rows (core/kld_serve.h): its jobs, its store and
++ * the goldens it appends to.
++ *
++ * No device and no model, as kld_test: synthetic logits over two vocabulary shards. The same
++ * documents are recorded by --kld-record --kld-top (Kld) and by the store's jobs, fed in other
++ * chunks, one row twice (a preemption's recompute); the data files must agree byte for byte and the
++ * store's golden must score zero against itself through --kld-ref's reader. Then what a crash or a
++ * bad request leaves: a commit lands whole or not at all, bytes past the manifest are cut when a
++ * tag is opened again, and a tag keeps its form and its model.
++ */
++#include "rad_test.h"
++
++#include "kld.h"
++#include "kld_serve.h"
++
++#include <cmath>
++#include <cstdio>
++#include <cstdlib>
++#include <filesystem>
++#include <fstream>
++#include <random>
++#include <string>
++#include <tuple>
++#include <vector>
++
++#include <nlohmann/json.hpp>
++
++#include <sys/stat.h>
++
++using namespace rad;
++using json = nlohmann::json;
++
++namespace {
++
++constexpr int64_t V = 1000;          /* two shards of 500 */
++constexpr int64_t W = V / 2;
++constexpr int kTop = 64;
++
++struct TmpDir {
++    std::string path;
++    TmpDir() {
++        std::string t = radtest::tmp_path("case.XXXXXX");
++        path = mkdtemp(t.data()) ? t : "";
++    }
++};
++
++std::vector<float> make_logits(int64_t rows, uint32_t seed) {
++    std::mt19937 g(seed);
++    std::normal_distribution<float> n(0.0f, 2.5f);
++    std::uniform_int_distribution<int> pick(0, (int)V - 1);
++    std::vector<float> l((size_t)(rows * V));
++    for (int64_t r = 0; r < rows; ++r) {
++        for (int64_t i = 0; i < V; ++i) l[(size_t)(r * V + i)] = n(g);
++        l[(size_t)(r * V + pick(g))] += (r % 3 == 0) ? 2.0f : 9.0f;
++    }
++    return l;
++}
++
++struct Shards {
++    std::vector<float> a, b;
++    std::vector<KldShard> s;
++    Shards(const float* full, int64_t rows) : a((size_t)(rows * W)), b((size_t)(rows * W)) {
++        for (int64_t r = 0; r < rows; ++r)
++            for (int64_t i = 0; i < W; ++i) {
++                a[(size_t)(r * W + i)] = full[r * V + i];
++                b[(size_t)(r * W + i)] = full[r * V + W + i];
++            }
++        s = { { a.data(), 0, W }, { b.data(), W, W } };
++    }
++};
++
++const std::vector<int32_t> kDocA = [] { std::vector<int32_t> t(40); for (int i = 0; i < 40; ++i) t[i] = (i * 37) % V; return t; }();
++const std::vector<int32_t> kDocB = [] { std::vector<int32_t> t(25); for (int i = 0; i < 25; ++i) t[i] = (i * 91 + 5) % V; return t; }();
++
++std::string read_file(const std::string& path) {
++    std::ifstream in(path, std::ios::binary);
++    return std::string((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
++}
++
++int64_t size_of(const std::string& path) {
++    struct stat st{};
++    return ::stat(path.c_str(), &st) == 0 ? (int64_t)st.st_size : -1;
++}
++
++/* Positions [from, to) of a document's logits, as one step's span. */
++void put(KldJob* j, const std::vector<float>& full, int64_t from, int64_t to) {
++    Shards sh(full.data() + from * V, to - from);
++    kld_put_rows({ { j, from, to - from, 0 } }, sh.s);
++}
++
++/* The reference --kld-record --kld-top writes, fed in halves (kld_test's feed). */
++void record_ref(const std::string& dir, const std::vector<float>& la, const std::vector<float>& lb) {
++    Kld rec;
++    CHECK_OK(rec.add_doc("a", kDocA, 8));
++    CHECK_OK(rec.add_doc("b", kDocB, 0));
++    CHECK_OK(rec.record_into(dir, V, "reference", kTop));
++    for (const auto& [id, n, l] : { std::make_tuple(1, (int64_t)40, &la), std::make_tuple(2, (int64_t)25, &lb) }) {
++        const int64_t cut = n / 2;
++        Shards s1(l->data(), cut), s2(l->data() + cut * V, n - cut);
++        CHECK_OK(rec.score({ { (uint64_t)id, 0, cut, 0 } }, s1.s));
++        CHECK_OK(rec.score({ { (uint64_t)id, cut, n - cut, 0 } }, s2.s));
++    }
++    CHECK_OK(rec.finish());
++}
++
++KldJobSpec spec(const std::string& tag, const std::string& source, const std::vector<int32_t>& t,
++                int64_t from, int top = kTop) {
++    KldJobSpec s;
++    s.tag = tag;
++    s.source = source;
++    s.request = "cmpl-" + source;
++    s.top = top;
++    s.score_from = from;
++    s.tokens = t;
++    return s;
++}
++
++std::shared_ptr<KldJob> job(KldStore& st, KldJobSpec s) {
++    std::string why;
++    bool server = false;
++    auto j = st.job(std::move(s), &why, &server);
++    if (!j) fprintf(stderr, "    job refused: %s\n", why.c_str());
++    return j;
++}
++
++}  /* namespace */
++
++/* The store's rows are the KL recorder's, bit for bit, whatever the chunks and with a row put
++ * twice; its golden reads as a sparse reference and scores zero against the same logits. */
++TEST(a_served_record_holds_the_rows_kld_record_writes) {
++    TmpDir t;
++    REQUIRE(!t.path.empty());
++    const std::vector<float> la = make_logits(40, 11), lb = make_logits(25, 12);
++    record_ref(t.path + "/ref", la, lb);
++
++    KldStore st;
++    CHECK_OK(st.open(t.path + "/serve", V, "reference"));
++    auto ja = job(st, spec("g", "a", kDocA, 8));
++    auto jb = job(st, spec("g", "b", kDocB, 0));
++    REQUIRE(ja && jb);
++    CHECK_EQ(ja->rows(), (int64_t)31);
++    put(ja.get(), la, 0, 7);                /* below score_from: nothing */
++    put(ja.get(), la, 7, 30);
++    put(ja.get(), la, 20, 40);              /* 20..29 again, as a recompute after preemption */
++    /* Both documents in one step, as two scoring passes batched together. */
++    {
++        Shards sh(lb.data(), 25);
++        kld_put_rows({ { jb.get(), 0, 25, 0 } }, sh.s);
++    }
++    CHECK_EQ(ja->rows_done(), (int64_t)31);
++    CHECK_EQ(jb->rows_done(), (int64_t)24);
++    std::vector<KldCommitted> out;
++    std::string why;
++    CHECK_OK(st.commit({ ja, jb }, &out, &why));
++    REQUIRE_EQ(out.size(), (size_t)2);
++    CHECK_EQ(out[1].row0, (int64_t)31);
++
++    for (const char* f : { "tokens.i32", "top.bin", "rows.f32" }) {
++        const std::string a = read_file(t.path + "/ref/" + f), b = read_file(t.path + "/serve/g/" + f);
++        CHECK(!a.empty() && a == b);
++        if (a != b) fprintf(stderr, "    %s differs\n", f);
++    }
++    const json ref = json::parse(read_file(t.path + "/ref/kld.json"));
++    const json got = json::parse(read_file(t.path + "/serve/g/kld.json"));
++    for (const char* k : { "format", "model", "n_vocab", "top", "rows" }) CHECK(ref[k] == got[k]);
++    REQUIRE_EQ(got["docs"].size(), (size_t)2);
++    for (size_t d = 0; d < 2; ++d)
++        for (const char* k : { "source", "tokens", "score_from", "row0" })
++            CHECK(ref["docs"][d][k] == got["docs"][d][k]);
++    CHECK(got["docs"][0]["id"] == "cmpl-a");
++    CHECK(got["docs"][1]["tag"] == "g");
++    CHECK_EQ(size_of(t.path + "/serve/g/gen.u8"), (int64_t)55);
++
++    Kld k;
++    CHECK_OK(k.score_against(t.path + "/serve/g", t.path + "/rep.json", V, "same"));
++    for (const auto& [id, n, l] : { std::make_tuple(1, (int64_t)40, &la), std::make_tuple(2, (int64_t)25, &lb) }) {
++        Shards sh(l->data(), n);
++        CHECK_OK(k.score({ { (uint64_t)id, 0, n, 0 } }, sh.s));
++    }
++    CHECK_OK(k.finish());
++    const json rep = json::parse(read_file(t.path + "/rep.json"));
++    CHECK(std::fabs(rep["all"]["kld"]["mean"].get<double>()) < 1e-7);
++    CHECK_EQ(rep["all"]["positions"].get<int64_t>(), (int64_t)55);
++}
++
++/* gen.u8 marks the rows whose next token lies in one of the document's ranges. */
++TEST(gen_marks_the_rows_predicting_its_ranges) {
++    TmpDir t;
++    REQUIRE(!t.path.empty());
++    const std::vector<float> la = make_logits(40, 13);
++    KldStore st;
++    CHECK_OK(st.open(t.path, V, "m"));
++    KldJobSpec s = spec("g", "a", kDocA, 8);
++    s.gen = { { 10, 12 }, { 30, 40 } };
++    auto j = job(st, s);
++    REQUIRE(j);
++    put(j.get(), la, 0, 40);
++    std::vector<KldCommitted> out;
++    std::string why;
++    CHECK_OK(st.commit({ j }, &out, &why));
++    const std::string g = read_file(t.path + "/g/gen.u8");
++    REQUIRE_EQ(g.size(), (size_t)31);
++    for (int64_t r = 0; r < 31; ++r) {
++        const int64_t next = 8 + r + 1;
++        const bool want = (next >= 10 && next < 12) || (next >= 30 && next < 40);
++        CHECK_EQ((int)g[(size_t)r], want ? 1 : 0);
++    }
++}
++
++/* A job missing a row, or one the engine failed, is not committed and leaves the golden as it
++ * was; the store does not keep a staging file once its job is gone. */
++TEST(an_incomplete_job_is_not_committed) {
++    TmpDir t;
++    REQUIRE(!t.path.empty());
++    const std::vector<float> la = make_logits(40, 14), lb = make_logits(25, 15);
++    KldStore st;
++    CHECK_OK(st.open(t.path, V, "m"));
++    auto ja = job(st, spec("g", "a", kDocA, 8));
++    auto jb = job(st, spec("g", "b", kDocB, 0));
++    REQUIRE(ja && jb);
++    put(ja.get(), la, 0, 40);
++    put(jb.get(), lb, 0, 20);               /* rows 20..23 never come back */
++    std::vector<KldCommitted> out;
++    std::string why;
++    CHECK_EQ(st.commit({ ja, jb }, &out, &why), RAD_E_STATE);
++    CHECK(out.empty());
++    struct stat sb{};
++    CHECK(::stat((t.path + "/g/kld.json").c_str(), &sb) != 0);
++    CHECK_EQ(size_of(t.path + "/g/top.bin"), (int64_t)0);
++    put(jb.get(), lb, 20, 25);
++    jb->fail();
++    CHECK_EQ(st.commit({ jb }, &out, &why), RAD_E_STATE);
++    CHECK_OK(st.commit({ ja }, &out, &why));
++    CHECK_EQ(size_of(t.path + "/g/top.bin"), (int64_t)(31 * kTop * 8));
++    jb.reset();
++    ja.reset();
++    int staged = 0;
++    for (const auto& e : std::filesystem::directory_iterator(t.path + "/g/.staging")) { (void)e; ++staged; }
++    CHECK_EQ(staged, 0);
++}
++
++/* Bytes a commit wrote before it could replace kld.json are past what kld.json names: a store
++ * opening the tag again cuts them and empties the staging, and the next commit follows on from
++ * the manifest. */
++TEST(an_unfinished_commit_is_cut_when_the_tag_reopens) {
++    TmpDir t;
++    REQUIRE(!t.path.empty());
++    const std::vector<float> la = make_logits(40, 16), lb = make_logits(25, 17);
++    {
++        KldStore st;
++        CHECK_OK(st.open(t.path, V, "m"));
++        auto ja = job(st, spec("g", "a", kDocA, 8));
++        REQUIRE(ja);
++        put(ja.get(), la, 0, 40);
++        std::vector<KldCommitted> out;
++        std::string why;
++        CHECK_OK(st.commit({ ja }, &out, &why));
++    }
++    const std::string before = read_file(t.path + "/g/top.bin");
++    for (const char* f : { "top.bin", "rows.f32", "tokens.i32", "gen.u8" }) {
++        std::ofstream o(t.path + "/g/" + f, std::ios::binary | std::ios::app);
++        o << std::string(100, 'x');
++    }
++    { std::ofstream o(t.path + "/g/.staging/stale.part"); o << "x"; }
++
++    KldStore st;
++    CHECK_OK(st.open(t.path, V, "m"));
++    auto jb = job(st, spec("g", "b", kDocB, 0));
++    REQUIRE(jb);
++    CHECK_EQ(size_of(t.path + "/g/top.bin"), (int64_t)(31 * kTop * 8));
++    CHECK_EQ(size_of(t.path + "/g/tokens.i32"), (int64_t)(40 * 4));
++    CHECK_EQ(size_of(t.path + "/g/.staging/stale.part"), (int64_t)-1);
++    put(jb.get(), lb, 0, 25);
++    std::vector<KldCommitted> out;
++    std::string why;
++    CHECK_OK(st.commit({ jb }, &out, &why));
++    REQUIRE_EQ(out.size(), (size_t)1);
++    CHECK_EQ(out[0].doc, (int64_t)1);
++    CHECK_EQ(out[0].row0, (int64_t)31);
++    const std::string after = read_file(t.path + "/g/top.bin");
++    CHECK_EQ(after.size(), (size_t)(55 * kTop * 8));
++    CHECK(after.compare(0, before.size(), before) == 0);
++    const json m = json::parse(read_file(t.path + "/g/kld.json"));
++    CHECK_EQ(m["rows"].get<int64_t>(), (int64_t)55);
++    Kld k;   /* --kld-ref reads it: sizes and documents agree with the manifest */
++    CHECK_OK(k.score_against(t.path + "/g", "", V, "m"));
++}
++
++/* A tag keeps the head size and the model it was recorded with; names, heads and sequences the
++ * store cannot take are refused with a reason; a directory serves one server at a time. */
++TEST(a_tag_keeps_its_form_and_its_model) {
++    TmpDir t;
++    REQUIRE(!t.path.empty());
++    const std::vector<float> la = make_logits(40, 18);
++    {
++        KldStore st;
++        CHECK_OK(st.open(t.path, V, "m"));
++        KldStore second;
++        CHECK_EQ(second.open(t.path, V, "m"), RAD_E_INVAL);
++        auto j = job(st, spec("g", "a", kDocA, 8));
++        REQUIRE(j);
++        std::string why;
++        bool server = true;
++        CHECK(!st.job(spec("g", "a", kDocA, 8, 32), &why, &server));
++        CHECK(!server);
++        CHECK(why.find("64") != std::string::npos);
++        for (const char* bad : { "", ".hidden", "a/b", "../x" })
++            CHECK(!st.job(spec(bad, "a", kDocA, 8), &why, &server));
++        CHECK(!st.job(spec("h", "a", kDocA, 39), &why, &server));         /* nothing to score */
++        CHECK(!st.job(spec("h", "a", { 1, (int32_t)V }, 0), &why, &server));   /* not a token */
++        CHECK(!st.job(spec("h", "a", kDocA, 8, (int)V + 1), &why, &server));
++        put(j.get(), la, 0, 40);
++        std::vector<KldCommitted> out;
++        CHECK_OK(st.commit({ j }, &out, &why));
++    }
++    KldStore other;
++    CHECK_OK(other.open(t.path, V, "another model"));
++    std::string why;
++    bool server = false;
++    CHECK(!other.job(spec("g", "a", kDocA, 8), &why, &server));
++    CHECK(why.find("another tag") != std::string::npos);
++    CHECK(other.job(spec("fresh", "a", kDocA, 8), &why, &server) != nullptr);
++}
++
++RAD_TEST_MAIN()

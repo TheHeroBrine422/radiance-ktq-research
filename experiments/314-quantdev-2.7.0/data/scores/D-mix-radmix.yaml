@@ -1,0 +1,11 @@
+memory:
+  host-headroom-mib: 4096
+models:
+  D-mix-radmix:
+    model: /data/w328/mix-radmix.rad
+    tp: 1
+    kv-cache-dtype: bf16
+    max-model-len: 16448
+    max-num-seqs: 1
+    kld-ref: /data/w328/golden20
+    kld-out: /data/w328/scores/D-mix-radmix.json.part

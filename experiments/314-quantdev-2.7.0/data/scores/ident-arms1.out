@@ -1,0 +1,5 @@
+A-container:A2-container: KL 0.12634967 vs 0.12634967  diff +0.00e+00  max row diff 0.00e+00 (scored) 0.00e+00 (all)  byte-identical True
+A-container:B-identity: KL 0.12634967 vs 0.12634967  diff +0.00e+00  max row diff 0.00e+00 (scored) 0.00e+00 (all)  byte-identical True
+A-container:E-container-progress: KL 0.12634967 vs 0.12634967  diff +0.00e+00  max row diff 0.00e+00 (scored) 0.00e+00 (all)  byte-identical True
+C-mix-manifest:D-mix-radmix: KL 0.11350183 vs 0.11350183  diff +0.00e+00  max row diff 0.00e+00 (scored) 0.00e+00 (all)  byte-identical True
+A-container:C-mix-manifest: KL 0.12634967 vs 0.11350183  diff -1.28e-02  max row diff 5.69e+00 (scored) 1.64e+01 (all)  byte-identical False

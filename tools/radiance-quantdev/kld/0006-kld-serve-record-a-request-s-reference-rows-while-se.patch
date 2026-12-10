@@ -1,0 +1,1143 @@
+From 0e13b53ea7a4db2c3037ec78b67f8bccbac229ab Mon Sep 17 00:00:00 2001
+From: Hero <caleb@calebgj.io>
+Date: Thu, 5 Nov 2026 00:36:16 +0000
+Subject: [PATCH 6/9] kld-serve: record a request's reference rows while
+ serving (--kld-serve DIR)
+
+A request may carry `record` ({top, tag, source?, score_from?, gen?}) on
+/v1/completions and /v1/chat/completions. It runs as any other; once it has
+finished, the server runs its whole sequence through one scoring pass
+(Request::score with a KldJob), whose rows are --kld-record --kld-top's, and
+commits them to the tag's golden before answering with a `record` block.
+max_tokens 0 with `record` records the prompt only, for one prefill.
+
+- config: --kld-serve DIR, --kld-serve-rows N (default 512), refused beside
+  the KL mode or --calib-corpus.
+- scheduler: a scoring request takes no prefix-cache hit; the scoring chunks
+  of one step take at most N tokens together, and one that finds the bound
+  spent waits without holding the requests behind it; no step is issued
+  ahead behind a step carrying scored rows.
+- engine: the logits buffer holds N rows past the sampler's own; each rank
+  copies its columns of the scored rows to pinned memory on its stream behind
+  the model pass, before the sampler or a drafter can rewrite them (KL mode
+  uses the same copy now); a serving step whose rows cannot be read cancels
+  its scoring passes, not the engine.
+- server: `record` parsed and refused by name without --kld-serve, with
+  stream, media or another API shape.
+
+Requests without `record` run as before; with the flag off nothing changes.
+
+(cherry picked from commit 9fa7d21ea5ee6f74f294ae17ecf5a33b46ce90f5)
+
+On 2.3.0: kld_serve.cpp and kld_serve_test.cpp read and write JSON through rad::Json (util/json.h), which replaced
+the vendored nlohmann DOM; vet_keys keeps 2.3.0's return_tokens / return_token_ids rule beside `record`.
+---
+ core/config.cpp          |  19 +++++
+ core/engine.cpp          |  24 +++++-
+ core/engine.h            |  13 ++++
+ core/engine_bringup.cpp  |  12 ++-
+ core/engine_kld.cpp      | 118 ++++++++++++++++++++--------
+ core/kld_serve.cpp       |   6 +-
+ core/rad_core.h          |  16 +++-
+ core/sched/batch.cpp     |  18 +++--
+ core/sched/batch.h       |   6 ++
+ core/sched/scheduler.cpp |  22 +++++-
+ core/sched/scheduler.h   |   4 +
+ core/server/oai.cpp      |  81 +++++++++++++++++++
+ core/server/oai.h        |  18 +++++
+ core/server/server.cpp   | 164 ++++++++++++++++++++++++++++++++++++++-
+ core/server/server.h     |  19 ++++-
+ tests/config_test.cpp    |  25 ++++++
+ tests/kld_serve_test.cpp |   4 +-
+ 17 files changed, 512 insertions(+), 57 deletions(-)
+
+diff --git a/core/config.cpp b/core/config.cpp
+index f2749bfe..83cccb4a 100644
+--- a/core/config.cpp
++++ b/core/config.cpp
+@@ -1609,6 +1609,16 @@ const std::vector<ConfigOpt>& config_opts() {
+                 "--kld-lora only for documents whose source starts with PREFIX; the\n"
+                 "                                    rest run as the base, in the same steps (a mixed batch)",
+                 &Config::kld_lora_sources, "every document"),
++        opt_str("--kld-serve", "DIR",
++                "serve, and let a request ask for its reference rows (`record`): the N\n"
++                "                                    most likely tokens and the tail at every position, appended to\n"
++                "                                    DIR/<tag> in --kld-record --kld-top's form; off by default",
++                &Config::kld_serve, "off"),
++        opt_int("--kld-serve-rows", "N",
++                "the most rows --kld-serve's scoring passes take in one step together\n"
++                "                                    (default 512): extra logits rows and pinned memory a rank, and how\n"
++                "                                    long a recorded step holds the others",
++                &Config::kld_serve_rows, 1, 1 << 20),
+ 
+         opt_str("--diagnose", "DIR",
+                 "instead of serving, run a fixed workload on this engine and write\n"
+@@ -1952,6 +1962,15 @@ int config_parse(int argc, char** argv, Config* c) {
+                 "--kld-ref, --calib-corpus or --debug-graph");
+         return RAD_E_INVAL;
+     }
++    if (!c->kld_serve.empty() && (c->kld() || c->calib())) {
++        RAD_ERR("--kld-serve records while serving, and %s replaces the server; give one",
++                c->kld() ? "the KL mode" : "--calib-corpus");
++        return RAD_E_INVAL;
++    }
++    if (c->given.count("--kld-serve-rows") && c->kld_serve.empty()) {
++        RAD_ERR("--kld-serve-rows sizes --kld-serve's scoring passes; give --kld-serve");
++        return RAD_E_INVAL;
++    }
+ 
+     /* Runtime LoRA: the slot flags need slots, the named adapters must fit them, and KL mode's
+      * adapter is one of them. */
+diff --git a/core/engine.cpp b/core/engine.cpp
+index faeb5646..c6df2194 100644
+--- a/core/engine.cpp
++++ b/core/engine.cpp
+@@ -10,6 +10,7 @@
+ #include "gen/shape_driver.h"
+ #include "gen/filter_driver.h"
+ #include "kld.h"
++#include "kld_serve.h"
+ #include "mm/processor.h"
+ #include "mm/media.h"
+ 
+@@ -1433,6 +1434,7 @@ void Engine::rank_loop(int index) {
+                     if (b->draft_pass == 0 && !score_rows_.empty()) s = issue_scored_rows(r);
+                     if (s >= 0 && b->draft_pass == 0 && !think_exit_rows_.empty())
+                         s = issue_think_exit_rows(r);
++                    if (s >= 0 && b->draft_pass == 0 && kld_n_ > 0) s = issue_kld_rows(r);
+                     if (s >= 0) s = r.sampler.run(&r.ctx, r.program.logits_buf, r.tok_buf);
+                     if (s < 0) {
+                         RAD_ERR("rank %d step %d: sampler: %s", index, b->step, rad_strerror(s));
+@@ -1668,6 +1670,14 @@ int Engine::step_loop() {
+         so.n_rows = logit_row;
+         if (const int ss = stage_scored_rows(plan, so, cancel); ss < 0) return fail_loop(ss);
+         stage_think_exit_rows(plan, so);
++        /* The scored rows (Request::score) follow the sampler's; a step issued ahead has none
++         * (Scheduler::step_next_locked). */
++        kld_row0_ = so.n_rows;
++        kld_n_    = cfg_.kld_rows() && b->draft_pass == 0 ? (int64_t)b->n_out - so.n_rows : 0;
++        if (kld_n_ > 0 && issued) {
++            RAD_ERR("step %d: %lld scored rows on a step issued ahead", b->step, (long long)kld_n_);
++            return fail_loop(RAD_E_STATE);
++        }
+ 
+         /* The sampler's host work, run while the ranks enqueue (see build_mu_ in engine.h). It
+          * touches only request state and host grammar automata; Sampler::run issues the uploads
+@@ -1943,7 +1953,7 @@ int Engine::step_loop() {
+         /* The step's sampler chain, verify op included, has returned: one line at the first
+          * coupled verify that actually completed. */
+         couple_verify_evidence(b->step);
+-        if (cfg_.kld()) {
++        if (kld_n_ > 0) {
+             st = score_rows(b, so);
+             if (st < 0) return fail_loop(st);
+         }
+@@ -5877,6 +5887,18 @@ int Engine::run_server() {
+         }
+         return rc;
+     };
++    /* --kld-serve: the store requests record into, and the pinned rows the steps read them
++     * through, both before the first request. */
++    if (!cfg_.kld_serve.empty()) {
++        if (embedding_) {
++            RAD_ERR("--kld-serve: an embedding model has no logits rows to record");
++            return RAD_E_UNSUPPORTED;
++        }
++        RAD_TRY(kld_setup(cfg_.kld_serve_rows));
++        kld_store_ = std::make_unique<KldStore>();
++        RAD_TRY(kld_store_->open(cfg_.kld_serve, meta_.n_vocab, cfg_.model));
++        d.kld = kld_store_.get();
++    }
+     /* The control vector, when one was found. The admin endpoint flips the
+      * default through this; nothing rebuilds a graph, so a toggle takes effect on the next request
+      * and leaves the running ones alone. */
+diff --git a/core/engine.h b/core/engine.h
+index 5a74aeb2..b53ebe45 100644
+--- a/core/engine.h
++++ b/core/engine.h
+@@ -63,6 +63,7 @@ void sweep_buffers_keep(bool on);
+ void sweep_buffers_trim();
+ 
+ class Kld;
++class KldStore;
+ class StallWatch;
+ namespace gen { class Driver; class AudioDriver; class VideoDriver; class ShapeDriver; class FilterDriver;
+                 struct IPassDriver; }
+@@ -1216,6 +1217,18 @@ private:
+     std::unique_ptr<Kld> kld_;
+     std::vector<float*>  kld_host_;
+     std::vector<int64_t> kld_vocab0_, kld_width_;   /* per rank read: its logits columns */
++    /* The ranks' logits columns and a pinned block of `rows` scored rows each (kld_host_): what
++     * the KL mode and --kld-serve both read the scored rows into. */
++    int  kld_setup(int64_t rows);
++    int64_t kld_cap_ = 0;
++    /* This step's scored rows: how many, after the sampler's `kld_row0_` rows. Set by the step
++     * loop while the ranks are parked; each rank copies its columns of them into its pinned block
++     * on its own stream right behind the model pass (issue_kld_rows), before the sampler or a
++     * drafter pass can rewrite the logits buffer. */
++    int64_t kld_n_ = 0, kld_row0_ = 0;
++    int  issue_kld_rows(Rank& r);
++    /* --kld-serve (core/kld_serve.h): the tags' goldens the server commits recorded requests to. */
++    std::unique_ptr<KldStore> kld_store_;
+     /* --calib-corpus, replacing run_server: the corpus, loaded before declare so the plugin is told
+      * its token count (RadBuildCtx::calib_tokens), submitted as plain prefill requests. */
+     int  run_calib();
+diff --git a/core/engine_bringup.cpp b/core/engine_bringup.cpp
+index 5909d69e..063476c2 100644
+--- a/core/engine_bringup.cpp
++++ b/core/engine_bringup.cpp
+@@ -1206,8 +1206,16 @@ RadBuildCtx Engine::build_ctx(int rank, int64_t max_tok) const {
+     bc.max_enc_patches = cfg_.mm_max_patches > 0 ? cfg_.mm_max_patches : 0;
+     bc.max_audio_frames = cfg_.mm_audio_frames > 0 ? cfg_.mm_audio_frames : 0;
+     /* A row at every token of the step plus the sampler's one row per sequence before them
+-     * (core/kld.h); KL mode has no speculation. */
+-    bc.max_out_rows = cfg_.kld() ? max_tok + cfg_.max_seqs : 0;
++     * (core/kld.h); KL mode has no speculation. --kld-serve: the sampler's own most rows (as
++     * Geom::max_logit_rows counts them) and --kld-serve-rows scored ones after them. */
++    if (cfg_.kld()) {
++        bc.max_out_rows = max_tok + cfg_.max_seqs;
++    } else if (!cfg_.kld_serve.empty()) {
++        const int64_t sampled = cfg_.max_seqs * (cfg_.n_spec > 0 ? cfg_.n_spec + 1 : 1);
++        bc.max_out_rows = std::min(sampled, max_tok) + cfg_.kld_serve_rows;
++    } else {
++        bc.max_out_rows = 0;
++    }
+     /* Under --prefill-span every step but a lone prefill is planned at the shared budget
+      * (Scheduler::step), so a wider step is one sequence; 0 without a span. */
+     bc.max_mixed_tok = cfg_.prefill_span > 1 ? std::min(max_tok, prefill_shared_tok(cfg_)) : 0;
+diff --git a/core/engine_kld.cpp b/core/engine_kld.cpp
+index 4c2a8895..5dc6b665 100644
+--- a/core/engine_kld.cpp
++++ b/core/engine_kld.cpp
+@@ -2,6 +2,7 @@
+  * copy of a step's scored rows off the cards. The arithmetic and files are core/kld.h's. */
+ #include "engine_priv.h"
+ #include "kld.h"
++#include "kld_serve.h"
+ 
+ #include "device/device.h"
+ #include "mm/media.h"
+@@ -99,24 +100,29 @@ int Engine::run_docs(std::vector<std::unique_ptr<Request>>& reqs,
+     return RAD_OK;
+ }
+ 
+-int Engine::run_kld() {
+-    /* Each rank's logits buffer must hold a step's tokens after the sampler's rows
+-     * (RadBuildCtx::max_out_rows); a plugin that ignored the field is refused here rather than
+-     * overrun. */
+-    const int64_t need = cfg_.max_tok + cfg_.max_seqs;
++/* Each rank's logits buffer must hold a step's sampled rows and, after them, its scored ones
++ * (RadBuildCtx::max_out_rows); a plugin that ignored the field is refused here rather than
++ * overrun. Then a pinned block of `rows` scored rows for each rank that is read. */
++int Engine::kld_setup(int64_t rows) {
++    const char* what = cfg_.kld() ? "kld" : "kld-serve";
++    int64_t need = cfg_.max_tok + cfg_.max_seqs;
++    if (!cfg_.kld()) {
++        const int64_t sampled = cfg_.max_seqs * (cfg_.n_spec > 0 ? cfg_.n_spec + 1 : 1);
++        need = std::min(sampled, cfg_.max_tok) + cfg_.kld_serve_rows;
++    }
+     const int64_t nv = meta_.n_vocab;
+     kld_vocab0_.clear();
+     kld_width_.clear();
+     for (const auto& rk : ranks_) {
+         const Program& p = rk->program;
+         if (p.logits_buf == RAD_NULL_HANDLE || (size_t)p.logits_buf >= p.buffers.size()) {
+-            RAD_ERR("kld: rank %d declared no logits buffer", rk->index);
++            RAD_ERR("%s: rank %d declared no logits buffer", what, rk->index);
+             return RAD_E_UNSUPPORTED;
+         }
+         const RadBufDecl& d = p.buffers[p.logits_buf].decl;
+         if (d.dtype != RAD_F32 || d.rank != 2 || d.shape[0] < need) {
+-            RAD_ERR("kld: the '%s' plugin's logits buffer is %lld rows of %s; the KL mode needs "
+-                    "f32 rows for a whole step, %lld (it reads RadBuildCtx::max_out_rows)",
++            RAD_ERR("%s: the '%s' plugin's logits buffer is %lld rows of %s; scored rows need "
++                    "f32 rows, %lld of them (it reads RadBuildCtx::max_out_rows)", what,
+                     plugins_.arch_plugin.c_str(), (long long)d.shape[0],
+                     d.dtype == RAD_F32 ? "f32" : "another dtype", (long long)need);
+             return RAD_E_UNSUPPORTED;
+@@ -136,20 +142,28 @@ int Engine::run_kld() {
+     int64_t cover = 0;
+     for (int64_t w : kld_width_) cover += w;
+     if (cover != nv) {
+-        RAD_ERR("kld: the ranks' logits columns add up to %lld of a %lld-token vocabulary",
++        RAD_ERR("%s: the ranks' logits columns add up to %lld of a %lld-token vocabulary", what,
+                 (long long)cover, (long long)nv);
+         return RAD_E_STATE;
+     }
+     kld_host_.assign(kld_width_.size(), nullptr);
+     for (size_t r = 0; r < kld_width_.size(); ++r) {
+         kld_host_[r] = static_cast<float*>(
+-            rad_dev_alloc(cfg_.max_tok * kld_width_[r] * (int64_t)sizeof(float), RAD_MEM_HOST_PINNED));
++            rad_dev_alloc(rows * kld_width_[r] * (int64_t)sizeof(float), RAD_MEM_HOST_PINNED));
+         if (!kld_host_[r]) {
+-            RAD_ERR("kld: no pinned host memory for a step's logits (%lld MiB a rank); lower "
+-                    "--max-num-batched-tokens", (long long)(cfg_.max_tok * kld_width_[r] * 4 >> 20));
++            RAD_ERR("%s: no pinned host memory for a step's scored rows (%lld MiB a rank); lower "
++                    "%s", what, (long long)(rows * kld_width_[r] * 4 >> 20),
++                    cfg_.kld() ? "--max-num-batched-tokens" : "--kld-serve-rows");
+             return RAD_E_NOMEM;
+         }
+     }
++    kld_cap_ = rows;
++    return RAD_OK;
++}
++
++int Engine::run_kld() {
++    RAD_TRY(kld_setup(cfg_.max_tok));
++    const int64_t nv = meta_.n_vocab;
+ 
+     /* Pictures in the corpus (core/kld.h): with the tower on the card (--mm-max-patches > 0),
+      * the container's processor as the server builds it, the pixel bands from the flags. */
+@@ -362,43 +376,83 @@ int Engine::run_calib() {
+     return bad ? RAD_E_STATE : RAD_OK;
+ }
+ 
+-/* Copy a step's scored rows off the cards. They follow the sampler's rows in the logits buffer in
+- * the batch builder's entry order (core/sched/batch.cpp), so the walk below repeats that loop and
+- * checks the count. Each rank copies on its own stream behind the step; KL mode does not
+- * pipeline, so the next step waits for this. */
++/* A step's scored rows, rank r's columns, into its pinned block: on the rank's stream behind the
++ * model pass and ahead of the sampler and any drafter pass, either of which may write the logits
++ * buffer again. They follow the sampler's rows (kld_row0_) in the batch builder's entry order. A
++ * rank whose columns are not read (the whole vocabulary on every rank) copies nothing. */
++int Engine::issue_kld_rows(Rank& r) {
++    const size_t i = (size_t)r.index;
++    if (i >= kld_width_.size()) return RAD_OK;
++    if (kld_n_ > kld_cap_) return RAD_E_STATE;
++    const auto* src = static_cast<const float*>(r.ctx.buf_ptr(r.program.logits_buf));
++    if (!src || !kld_host_[i]) return RAD_E_STATE;
++    const int64_t w = kld_width_[i];
++    return rad_memcpy_async(kld_host_[i], src + kld_row0_ * w, kld_n_ * w * (int64_t)sizeof(float),
++                            r.ctx.stream());
++}
++
++/* The step's scored rows, copied by the ranks (issue_kld_rows), to the KL scorer or to the scoring
++ * passes' jobs. The walk below repeats the batch builder's (scored_entry) and checks the count.
++ * KL mode does not pipeline, and no step is issued ahead behind a scored one
++ * (Scheduler::step_next_locked), so the rows are this step's.
++ *
++ * Under --kld-serve a step whose rows cannot be read fails its scoring passes, not the engine:
++ * their jobs are marked failed and the requests cancelled, and every other request of the step
++ * goes on. */
+ int Engine::score_rows(const RadBatch* b, const StepOut& so) {
+     const int64_t n = b->n_out - so.n_rows;
+     if (n <= 0) return RAD_OK;
+     const StepPlan& plan = sched_.plan();
+     std::vector<KldSpan> spans;
++    std::vector<KldJobSpan> jobs;
++    std::vector<uint64_t> ids;
+     int64_t row = 0;
+     for (const StepEntry& e : plan.e) {
+-        if (!(e.req && e.req->score && e.is_prefill && e.hidden_row < 0)) continue;
+-        spans.push_back({ e.req->id, (int64_t)e.ctx_len, (int64_t)e.n_tokens, row });
++        if (!scored_entry(e)) continue;
++        if (kld_) spans.push_back({ e.req->id, (int64_t)e.ctx_len, (int64_t)e.n_tokens, row });
++        else {
++            jobs.push_back({ e.req->kld_job.get(), (int64_t)e.ctx_len, (int64_t)e.n_tokens, row });
++            ids.push_back(e.req->id);
++        }
+         row += e.n_tokens;
+     }
+-    if (row != n || n > cfg_.max_tok) {
+-        RAD_ERR("kld: step %d names %lld scored rows and its plan %lld", b->step, (long long)n,
+-                (long long)row);
+-        return RAD_E_STATE;
+-    }
+-    for (size_t r = 0; r < kld_width_.size(); ++r) {
+-        Rank& rk = *ranks_[r];
+-        RAD_TRY(rad_dev_set(rk.device));
+-        const auto* src = static_cast<const float*>(rk.ctx.buf_ptr(rk.program.logits_buf));
+-        if (!src) return RAD_E_STATE;
+-        RAD_TRY(rad_memcpy_async(kld_host_[r], src + (int64_t)so.n_rows * kld_width_[r],
+-                                 n * kld_width_[r] * (int64_t)sizeof(float), rk.ctx.stream()));
++    auto drop = [&](const char* why) {
++        RAD_ERR("kld-serve: step %d: %s; cancelling its %zu scoring pass(es)", b->step, why,
++                ids.size());
++        for (size_t k = 0; k < jobs.size(); ++k) {
++            if (jobs[k].job) jobs[k].job->fail();
++            sched_.cancel(ids[k]);
++        }
++        return RAD_OK;
++    };
++    if (row != n || n > kld_cap_) {
++        RAD_ERR("kld: step %d names %lld scored rows and its plan %lld (at most %lld)", b->step,
++                (long long)n, (long long)row, (long long)kld_cap_);
++        return kld_ ? RAD_E_STATE : drop("the step's scored rows do not match its plan");
+     }
++    /* Each rank's copy was issued on its stream; collect_step fenced only what it reads. */
+     for (size_t r = 0; r < kld_width_.size(); ++r) {
+         RAD_TRY(rad_dev_set(ranks_[r]->device));
+-        RAD_TRY(rad_stream_sync(ranks_[r]->ctx.stream()));
++        if (rad_stream_sync(ranks_[r]->ctx.stream()) < 0) {
++            RAD_TRY(rad_dev_set(ranks_[0]->device));
++            if (kld_) return RAD_E_DEVICE;
++            return drop("a rank's copy of the scored rows failed");
++        }
+     }
+     RAD_TRY(rad_dev_set(ranks_[0]->device));
+     std::vector<KldShard> shards(kld_width_.size());
+     for (size_t r = 0; r < shards.size(); ++r)
+         shards[r] = { kld_host_[r], kld_vocab0_[r], kld_width_[r] };
+-    return kld_->score(spans, shards);
++    if (kld_) return kld_->score(spans, shards);
++    kld_put_rows(jobs, shards);
++    for (size_t k = 0; k < jobs.size(); ++k)
++        if (!jobs[k].job || jobs[k].job->failed()) {
++            RAD_ERR("kld-serve: request %llu: its rows could not be staged; cancelling it",
++                    (unsigned long long)ids[k]);
++            if (jobs[k].job) jobs[k].job->fail();
++            sched_.cancel(ids[k]);
++        }
++    return RAD_OK;
+ }
+ 
+ }  /* namespace rad */
+diff --git a/core/kld_serve.cpp b/core/kld_serve.cpp
+index 063199ff..2566b6fc 100644
+--- a/core/kld_serve.cpp
++++ b/core/kld_serve.cpp
+@@ -3,7 +3,7 @@
+ 
+ #include "rad_internal.h"
+ 
+-#include <nlohmann/json.hpp>
++#include "util/json.h"
+ 
+ #include <algorithm>
+ #include <cerrno>
+@@ -20,7 +20,7 @@
+ 
+ namespace rad {
+ 
+-using json = nlohmann::ordered_json;
++using json = rad::Json;
+ 
+ namespace {
+ 
+@@ -216,7 +216,7 @@ int KldStore::tag_open(Tag& t, std::string* why) {
+         json m;
+         try {
+             std::ifstream in(mpath);
+-            in >> m;
++            m = json::parse(in);
+             if (m.value("format", std::string()) != kFormatTop) {
+                 *why = fmt("%s is not a %s reference", mpath.c_str(), kFormatTop);
+                 return RAD_E_FORMAT;
+diff --git a/core/rad_core.h b/core/rad_core.h
+index 9d23fa05..a7100c1c 100644
+--- a/core/rad_core.h
++++ b/core/rad_core.h
+@@ -43,6 +43,7 @@ class Tokenizer;
+ class ChatTemplate;
+ class RadFile;
+ class Engine;
++class KldJob;
+ 
+ /* ================================================================== plugin layer */
+ 
+@@ -890,9 +891,12 @@ struct Request {
+ 
+     /* A logits row at every prompt position, not only the last: each trunk step carrying this
+      * prompt names all its tokens in `out_ids` after the sampler's rows, and the engine hands them
+-     * to the KL scorer (core/kld.h). Set only in --kld mode, which sizes the logits buffer for
+-     * it. */
++     * to the KL scorer (core/kld.h), or, under --kld-serve, to `kld_job`. Set only in those two
++     * modes, which size the logits buffer for it. A scoring request takes no prefix-cache hit
++     * (every position needs its row) and no step is issued ahead behind one of its chunks. */
+     bool                 score = false;
++    /* --kld-serve's scoring pass (core/kld_serve.h): where its rows go. Null otherwise. */
++    std::shared_ptr<KldJob> kld_job;
+ 
+     /* End of a prefix other requests will start from, in prompt tokens; 0 for none. With linear
+      * state, a prefix hit resumes from a state checkpoint, written only on the checkpoint interval
+@@ -1432,6 +1436,14 @@ struct Config {
+     std::string kld_out;                /* --kld-out FILE: the report as JSON, rows beside it */
+     std::string kld_progress;           /* --kld-progress FILE: a line a document as it finishes */
+     bool kld() const { return !kld_record.empty() || !kld_ref.empty(); }
++    /* --kld-serve DIR: a server whose requests may ask for their reference rows (core/kld_serve.h),
++     * recorded into DIR/<tag> by a scoring pass after the request; off (empty) by default.
++     * --kld-serve-rows N: the most rows the scoring passes of one step carry together, which sizes
++     * the extra logits rows and the pinned block a rank keeps for them. */
++    std::string kld_serve;
++    int64_t     kld_serve_rows = 512;
++    /* Whether steps can carry scored rows (Request::score): KL mode or --kld-serve. */
++    bool kld_rows() const { return kld() || !kld_serve.empty(); }
+ 
+     /* ---------------- DIAGNOSIS (core/diag/diagnose.h, core/engine_diagnose.cpp) ----------------
+      *
+diff --git a/core/sched/batch.cpp b/core/sched/batch.cpp
+index 71fb5f72..b08b661a 100644
+--- a/core/sched/batch.cpp
++++ b/core/sched/batch.cpp
+@@ -98,9 +98,10 @@ void BatchBuilder::carve(Set& s, char* h) {
+      * the plugin gathers into a buffer smaller than out_ids. */
+     int64_t O = S * (1 + (cfg_.n_spec > 0 ? (int64_t)cfg_.n_spec : 0));
+     if (O < T) O = T;
+-    /* KL mode adds a row at every token after the sampled ones (Request::score); keep in sync
+-     * with RadBuildCtx::max_out_rows. */
++    /* KL mode adds a row at every token after the sampled ones (Request::score), --kld-serve up
++     * to --kld-serve-rows of them; keep in sync with RadBuildCtx::max_out_rows. */
+     if (cfg_.kld()) O = T + S;
++    else if (!cfg_.kld_serve.empty()) O += cfg_.kld_serve_rows;
+ 
+     int64_t oh = 0, od = 0;
+     auto pair = [&](int32_t** ph, int32_t** pd, int64_t n) {
+@@ -1325,17 +1326,20 @@ const RadBatch* BatchBuilder::build(const StepPlan& plan, const IKVManager& kv,
+     /* Scored rows (Request::score): one per token of a scoring entry's prefill chunk, in entry
+      * order (the order Engine::score_rows maps back). Appended after the sampled rows so the
+      * sampler and the card's acceptance (dev_out) never see them. Trunk passes only. */
+-    if (cfg_.kld() && plan.draft_pass == 0 && plan.tok_shift == 0) {
++    if (cfg_.kld_rows() && plan.draft_pass == 0 && plan.tok_shift == 0) {
++        const int64_t sampled = n_out;
+         int64_t at = 0;
+         for (int64_t i = 0; i < n_seq; ++i) {
+             const StepEntry& e = plan.e[(size_t)i];
+-            if (e.req && e.req->score && e.is_prefill && e.hidden_row < 0)
++            if (scored_entry(e))
+                 for (int32_t j = 0; j < e.n_tokens; ++j) s.h_out[n_out++] = (int32_t)(at + j);
+             at += e.n_tokens;
+         }
+-        if (n_out > max_tok_ + max_seqs_) {
+-            RAD_ERR("step batch: %lld logits rows past the %lld the KL mode sized for",
+-                    (long long)n_out, (long long)(max_tok_ + max_seqs_));
++        /* The scheduler holds a step's scoring chunks to --kld-serve-rows (Scheduler::score_left_). */
++        const int64_t cap = cfg_.kld() ? max_tok_ + max_seqs_ : sampled + cfg_.kld_serve_rows;
++        if (n_out > cap) {
++            RAD_ERR("step batch: %lld logits rows past the %lld the scored rows were sized for",
++                    (long long)n_out, (long long)cap);
+             return fail(RAD_E_STATE, 0, "logits rows exceed capacity");
+         }
+     }
+diff --git a/core/sched/batch.h b/core/sched/batch.h
+index a93bd2aa..8bcd7f7a 100644
+--- a/core/sched/batch.h
++++ b/core/sched/batch.h
+@@ -79,6 +79,12 @@ struct StepEntry {
+     int32_t dev_aux = 0;
+ };
+ 
++/* Whether a trunk step's entry carries a scored row at every token (Request::score): the batch
++ * builder's out_ids and Engine::score_rows walk the step's entries with this, in the same order. */
++inline bool scored_entry(const StepEntry& e) {
++    return e.req && e.req->score && e.is_prefill && e.hidden_row < 0;
++}
++
+ struct StepPlan {
+     std::vector<StepEntry> e;
+     int64_t n_tok = 0;
+diff --git a/core/sched/scheduler.cpp b/core/sched/scheduler.cpp
+index 434b1300..63573edc 100644
+--- a/core/sched/scheduler.cpp
++++ b/core/sched/scheduler.cpp
+@@ -1645,6 +1645,8 @@ int64_t Scheduler::plan_chunk(int64_t n_computed, int64_t n_target, int64_t budg
+                               int64_t* checkpoint_pos, int64_t keep_at, const Request* r) const {
+     if (checkpoint_pos) *checkpoint_pos = -1;
+     int64_t remaining = n_target - n_computed;
++    /* --kld-serve: a scoring request's rows share the step's scored-row bound (score_left_). */
++    if (r && r->score && budget > score_left_) budget = score_left_;
+     if (remaining <= 0 || budget <= 0) return 0;
+ 
+     int64_t want = remaining < budget ? remaining : budget;
+@@ -2180,7 +2182,8 @@ int Scheduler::admit_one(SchedReq& s, int64_t budget, int64_t reserve,
+         return kAdmitWait;
+     }
+ 
+-    if (r.n_computed == 0 && cfg_.prefix_cache) {
++    /* A scoring request (Request::score) needs a row at every position, so it takes no hit. */
++    if (r.n_computed == 0 && cfg_.prefix_cache && !r.score) {
+         /* Restore before the lookup, which stops at the first block the tiers hold. This is
+          * where a cold session gets its context back for the cost of a copy instead of a
+          * prefill.
+@@ -2681,6 +2684,7 @@ const RadBatch* Scheduler::step(int* status) {
+     step_decode_tok_ = 0;
+     mixed_target_prefill_planned_ = 0;
+     mixed_target_prefill_continues_ = false;
++    score_left_ = cfg_.kld_serve.empty() ? INT64_MAX : cfg_.kld_serve_rows;
+ 
+     /* A preempted prefill waits for the whole-recompute gate so it cannot loop. That wait is
+      * bounded here, for every overdue preempted request, not only the queue head: a head that
+@@ -2941,8 +2945,9 @@ const RadBatch* Scheduler::step(int* status) {
+             }
+             /* A prefill with no room left does not end the walk: it takes nothing this step, but
+              * a decode row behind it needs only 1 + its window. With --busy-prefill-chunk off the
+-             * walk stops here. */
+-            if (want <= 0 && share_step) { ++i; continue; }
++             * walk stops here. A scoring request whose step has no scored rows left waits for the
++             * next without holding up the rest. */
++            if (want <= 0 && (share_step || (r.score && score_left_ < budget))) { ++i; continue; }
+         } else {
+             /* A verify step is 1 + n_draft query rows, which is why attention kernels take a
+              * query length (spec §10). */
+@@ -3146,6 +3151,7 @@ const RadBatch* Scheduler::step(int* status) {
+         if (ckpt > 0) reserve_ckpt(e, r, ckpt, (int32_t)(ckpt - r.n_computed - 1));
+         s.entry = (int32_t)plan_.e.size();
+         s.sched_tokens = (int32_t)want;
++        if (r.score && prefill) score_left_ -= want;
+         plan_.e.push_back(e);
+         plan_.n_tok += want;
+         if (prefill && mixed_target_active_) {
+@@ -3190,8 +3196,10 @@ const RadBatch* Scheduler::step(int* status) {
+                 continue;
+             }
+             /* Media first: a request whose items are not encoded keeps its place and the next is
+-             * asked; the engine encodes before the next step (encodes_pending). */
++             * asked; the engine encodes before the next step (encodes_pending). A scoring request
++             * whose step has no scored rows left waits the same way. */
+             if (s.req->media && !media_ready(s)) { ++at; continue; }
++            if (s.req->score && score_left_ < std::max<int64_t>(geo_.quantum, 1)) { ++at; continue; }
+             /* Leave one share for the next queued request when there is one and a slot for it
+              * (busy_cap). Embed inputs are whole-or-nothing, so a share could only turn their
+              * admission into a refusal. */
+@@ -3317,6 +3325,7 @@ const RadBatch* Scheduler::step(int* status) {
+             if (s.pending_ckpt > 0)
+                 reserve_ckpt(e, r, s.pending_ckpt, (int32_t)(s.pending_ckpt - r.n_computed - 1));
+             s.entry = (int32_t)plan_.e.size();
++            if (r.score) score_left_ -= s.sched_tokens;
+             plan_.e.push_back(e);
+             plan_.n_tok += s.sched_tokens;
+             if (mixed_target_active_) {
+@@ -3356,11 +3365,13 @@ const RadBatch* Scheduler::step(int* status) {
+             const int64_t left = std::max<int64_t>(0, mixed_target_.cap() - other);
+             limit = std::min(limit, std::max(had, left));
+         }
++        if (r.score) limit = std::min(limit, had + std::max<int64_t>(score_left_, 0));
+         int64_t ckpt = -1;
+         const int64_t grown = e.ckpt_slot < 0 && limit > had
+             ? plan_chunk(r.n_computed, chunk_end(r, s.seq_len()), limit, &ckpt, r.checkpoint_at, &r)
+             : had;
+         if (grown > had && kv_->ensure_from(r.id, r.n_computed + grown, r.n_computed) >= 0) {
++            if (r.score) score_left_ -= grown - had;
+             e.n_tokens = (int32_t)grown;
+             e.produces_token = (r.n_computed + grown >= s.seq_len());
+             if (ckpt > 0) reserve_ckpt(e, r, ckpt, (int32_t)(ckpt - r.n_computed - 1));
+@@ -3718,6 +3729,9 @@ const RadBatch* Scheduler::step_next_locked() {
+          * prefill. Scored rows only -- every other decode keeps the step of overlap it had. */
+         if (r.token_scores && r.max_tokens > 0 &&
+             (int64_t)r.output.size() + 1 >= r.max_tokens) return nullptr;
++        /* A step carrying a scoring request's chunk (Request::score) gets none either: its rows
++         * are read from the logits buffer after the step, which a pass issued ahead overwrites. */
++        if (r.score) return nullptr;
+ 
+         /* The furthest context the row can reach: every position this step verifies committed,
+          * counted from the last commit rather than this step's own bound (which would add a
+diff --git a/core/sched/scheduler.h b/core/sched/scheduler.h
+index 1d6114d4..ed7c04e2 100644
+--- a/core/sched/scheduler.h
++++ b/core/sched/scheduler.h
+@@ -1036,6 +1036,10 @@ private:
+     void record_no_step(int64_t, int64_t) {}
+     void (Scheduler::*record_step_)(int64_t, int64_t) = &Scheduler::record_no_step;
+     diag::StepRing step_ring_;
++    /* --kld-serve: the scored rows (Request::score) this step's plan can still take, from
++     * --kld-serve-rows at the step's start; plan_chunk holds a scoring request's chunk to it. Off
++     * (no bound) in KL mode, which sizes its logits rows for a whole step. */
++    int64_t score_left_ = INT64_MAX;
+     /* --prefill-interleave: decode-only steps still owed before the next chunk, and how many
+      * prefilling requests the last step() held back. step_next_locked stops issuing ahead once
+      * the hold is spent, or the chunk would wait as long as the decoders keep stepping ahead. */
+diff --git a/core/server/oai.cpp b/core/server/oai.cpp
+index 3e740f98..457185fe 100644
+--- a/core/server/oai.cpp
++++ b/core/server/oai.cpp
+@@ -4,6 +4,7 @@
+ #include "rad_internal.h"
+ #include "mm/processor.h"
+ #include "server/nemotron35.h"
++#include "kld_serve.h"
+ 
+ #include "util/json.h"
+ #include "util/rowpool.h"
+@@ -410,6 +411,8 @@ int vet_keys(const json& body, Endpoint ep, ApiError* err, bool native = false)
+          * endpoints (read_return_tokens). */
+         if (ep != Endpoint::Embedding && (k == "return_tokens" || (!native && k == "return_token_ids")))
+             continue;
++        /* --kld-serve's field: parse_record reads it, and refuses it by name on a server without. */
++        if (ep != Endpoint::Embedding && k == "record") continue;
+         bool guarded = false;
+         for (const Guarded& g : kGuarded) {
+             if (k != g.key) continue;
+@@ -718,7 +721,80 @@ static int apply_sampler_order(const json& b, SamplingParams* sp, ApiError* err)
+     return RAD_OK;
+ }
+ 
++/* `record` (RecordAsk): {"top", "tag", "source"?, "score_from"?, "gen"?}. Refused by name on a
++ * server started without --kld-serve, so a client never takes a 200 for a recording. */
++static int parse_record(const json& b, const OaiLimits& lim, OaiRequest* r, ApiError* err) {
++    auto it = b.find("record");
++    if (it == b.end() || it->is_null()) return RAD_OK;
++    if (!lim.kld_serve) {
++        *err = err_unsupported("record", "this server records no reference rows; start it with "
++                                         "--kld-serve DIR");
++        return RAD_E_UNSUPPORTED;
++    }
++    if (!it->is_object()) {
++        *err = err_bad("record", "expected an object {\"top\", \"tag\", \"source\"?, "
++                                 "\"score_from\"?, \"gen\"?}");
++        return RAD_E_INVAL;
++    }
++    const json& o = *it;
++    for (const auto& [k, v] : o.items())
++        if (k != "top" && k != "tag" && k != "source" && k != "score_from" && k != "gen") {
++            *err = err_bad("record." + k, "is not a record field (top, tag, source, score_from, gen)");
++            return RAD_E_INVAL;
++        }
++    RecordAsk& a = r->record;
++    a.on = true;
++    const auto top = o.find("top");
++    if (top == o.end() || !top->is_number_integer() || top->get<int64_t>() < 1 ||
++        top->get<int64_t>() > kKldTopMax) {
++        *err = err_bad("record.top", "the tokens a row keeps, an integer from 1 to " +
++                                         std::to_string(kKldTopMax));
++        return RAD_E_INVAL;
++    }
++    a.top = (int)top->get<int64_t>();
++    const auto tag = o.find("tag");
++    if (tag == o.end() || !tag->is_string() || !KldStore::valid_tag(tag->get<std::string>())) {
++        *err = err_bad("record.tag", "the golden's name, 1 to 64 of [A-Za-z0-9._-], not "
++                                     "starting with '.'");
++        return RAD_E_INVAL;
++    }
++    a.tag = tag->get<std::string>();
++    if (!member_str(o, "source", "record.source", &a.source, err)) return RAD_E_INVAL;
++    if (a.source.size() > 256) {
++        *err = err_bad("record.source", "at most 256 bytes");
++        return RAD_E_INVAL;
++    }
++    const auto sf = o.find("score_from");
++    if (sf != o.end() && !sf->is_null()) {
++        if (!sf->is_number_integer() || sf->get<int64_t>() < 0) {
++            *err = err_bad("record.score_from", "the first position recorded, an integer >= 0");
++            return RAD_E_INVAL;
++        }
++        a.score_from = sf->get<int64_t>();
++    }
++    const auto gen = o.find("gen");
++    if (gen != o.end() && !gen->is_null()) {
++        const char* what = "token position ranges [lo, hi) whose rows gen.u8 marks, at most 65536";
++        if (!gen->is_array() || gen->size() > 65536) {
++            *err = err_bad("record.gen", what);
++            return RAD_E_INVAL;
++        }
++        for (const json& g : *gen) {
++            if (!g.is_array() || g.size() != 2 || !g[0].is_number_integer() ||
++                !g[1].is_number_integer() || g[0].get<int64_t>() < 0 ||
++                g[1].get<int64_t>() < g[0].get<int64_t>()) {
++                *err = err_bad("record.gen", what);
++                return RAD_E_INVAL;
++            }
++            a.gen.emplace_back(g[0].get<int64_t>(), g[1].get<int64_t>());
++        }
++        a.gen_given = true;
++    }
++    return RAD_OK;
++}
++
+ static int parse_sampling(const json& b, const OaiLimits& lim, OaiRequest* r, ApiError* err) {
++    RAD_TRY(parse_record(b, lim, r, err));
+     int64_t i64;
+     bool bl;
+     auto ok = [err](const char* k, double v) {
+@@ -830,6 +906,11 @@ static int parse_sampling(const json& b, const OaiLimits& lim, OaiRequest* r, Ap
+     if (!get_any(b, { "max_tokens", "max_completion_tokens", "max_output_tokens",
+                       "max_new_tokens", "n_predict" }, &mt, &mt_named, err))
+         return RAD_E_INVAL;
++    /* With `record`, 0 generates nothing: only the prompt's rows are recorded (RecordAsk::only). */
++    if (mt_named && mt == 0 && r->record.on) {
++        r->record.only = true;
++        mt = 1;
++    }
+     if (mt_named && mt == 0) { *err = err_bad("max_tokens", "must be >= 1, or -1 for no limit"); return RAD_E_INVAL; }
+     r->max_tokens = (int32_t)(mt > 0 ? mt : mt < 0 ? 0 : lim.default_max_tokens);
+ 
+diff --git a/core/server/oai.h b/core/server/oai.h
+index d723bd1e..2f77835d 100644
+--- a/core/server/oai.h
++++ b/core/server/oai.h
+@@ -79,6 +79,20 @@ struct PromptInput {
+     int64_t              history_end = 0;
+ };
+ 
++/* `record` (--kld-serve, core/kld_serve.h): this request's reference rows, appended to the tag's
++ * golden once it has finished. `only` is `max_tokens` 0: nothing is generated, only the prompt is
++ * recorded. `gen` are the token positions [lo, hi) whose rows gen.u8 marks; unset, the generated
++ * tokens. */
++struct RecordAsk {
++    bool        on = false;
++    bool        only = false;
++    int         top = 0;
++    std::string tag, source;
++    int64_t     score_from = 0;
++    bool        gen_given = false;
++    std::vector<std::pair<int64_t, int64_t>> gen;
++};
++
+ struct OaiRequest {
+     Endpoint    endpoint = Endpoint::Chat;
+     std::string model;
+@@ -144,6 +158,8 @@ struct OaiRequest {
+     int  n_logprobs = 0;          /* 0 = off */
+     bool want_logprobs = false;
+ 
++    RecordAsk record;
++
+     bool tools_present = false;
+     /* OpenAI's deprecated functions API: the request sent `functions`, so the reply carries its
+      * call as `function_call` (one at most) and ends in finish_reason "function_call". */
+@@ -215,6 +231,8 @@ struct OaiLimits {
+     bool        supports_logprobs = false;
+     /* --control-vector-slots: `control_vector` may also be a slot's name. */
+     bool        control_vector_names = false;
++    /* --kld-serve: a request may carry `record`. */
++    bool        kld_serve = false;
+ 
+     /* The deployment's default reasoning effort; empty uses the template's own default. Needed
+      * because a template's default is not always servable: Qwen3.8's is `xhigh`, which on a
+diff --git a/core/server/server.cpp b/core/server/server.cpp
+index 7664e2ce..ee1c14a6 100644
+--- a/core/server/server.cpp
++++ b/core/server/server.cpp
+@@ -1,6 +1,7 @@
+ #include "server.h"
+ #include "loras.h"
+ #include "server_priv.h"
++#include "kld_serve.h"
+ 
+ #include <cstdio>
+ #include "clef.h"
+@@ -44,6 +45,7 @@ Server::Server(const Deps& d, const ServerOptions& o)
+     lim_.allow_video = opt_.allow_video;
+     lim_.allow_audio = opt_.allow_audio;
+     lim_.supports_logprobs = opt_.supports_logprobs;
++    lim_.kld_serve = deps_.kld != nullptr;
+     lim_.default_reasoning_effort = opt_.default_reasoning_effort;
+     lim_.default_thinking_budget = opt_.default_thinking_budget;
+     lim_.reasoning_effort_budgets = opt_.reasoning_effort_budgets;
+@@ -521,7 +523,8 @@ void Server::log_admitted(const OaiRequest& r) const {
+ /* ------------------------------------------------------------------ submission */
+ 
+ int Server::submit_all(const OaiRequest& r, std::vector<Generation>* gens, ApiError* err,
+-                       const std::function<bool()>* gone) {
++                       const std::function<bool()>* gone,
++                       const std::vector<std::shared_ptr<KldJob>>* jobs) {
+     const int n_choices = r.n_choices();
+     gens->reserve((size_t)n_choices);
+ 
+@@ -675,6 +678,10 @@ int Server::submit_all(const OaiRequest& r, std::vector<Generation>* gens, ApiEr
+             rq.lora_uid = lora_uid;
+             rq.parcel_in = parcel;
+             g.lora_hold = lora_hold;
++            if (jobs) {
++                rq.score = true;
++                rq.kld_job = (*jobs)[(size_t)idx];
++            }
+             rq.sink = g.sink.get();
+             rqs.push_back(std::move(rq));
+             gens->push_back(std::move(g));
+@@ -1004,7 +1011,7 @@ bool Server::pump(std::vector<Generation>& gens, const OaiRequest& r) {
+             progress = true;
+             for (size_t i = 0; i < n; ++i) {
+                 g.think.push(r.sp.reasoning, buf[i].token);
+-                if (r.shape == ApiShape::LlamaNative || r.return_tokens)
++                if (r.shape == ApiShape::LlamaNative || r.return_tokens || r.record.on)
+                     g.tokens.push_back(buf[i].token);
+                 std::string piece = g.detok->push(buf[i].token);
+                 if (!piece.empty()) g.text += piece;
+@@ -1240,6 +1247,7 @@ void Server::record(const OaiRequest& r, const std::vector<Generation>& gens, Fi
+ 
+ HttpResponse Server::blocking_completion(const HttpRequest& req, OaiRequest& r) {
+     r.t_received_ns = req.t_received_ns;
++    if (r.record.only) return record_only(req, r);
+     std::vector<Generation> gens;
+     ApiError err;
+     const int sub = submit_all(r, &gens, &err, &req.closed);
+@@ -1320,6 +1328,26 @@ HttpResponse Server::blocking_completion(const HttpRequest& req, OaiRequest& r)
+         }
+     }
+ 
++    /* --kld-serve: the finished sequences' rows, before the answer, which reports where they
++     * landed. */
++    json rec;
++    if (r.record.on) {
++        std::vector<std::vector<int32_t>> seqs;
++        std::vector<int64_t> plen;
++        for (const auto& g : gens) {
++            std::vector<int32_t> t = r.prompts[(size_t)g.prompt_index].tokens;
++            plen.push_back((int64_t)t.size());
++            t.insert(t.end(), g.tokens.begin(), g.tokens.end());
++            seqs.push_back(std::move(t));
++        }
++        if (auto no = record_pass(req, r, seqs, plen, &rec)) {
++            record(r, gens, Finish::Error);
++            retire(gens);
++            release(r.n_choices());
++            return std::move(*no);
++        }
++    }
++
+     record(r, gens, overall);
+     retire(gens);
+     release(r.n_choices());
+@@ -1339,10 +1367,131 @@ HttpResponse Server::blocking_completion(const HttpRequest& req, OaiRequest& r)
+                        : r.endpoint == Endpoint::Chat
+                            ? chat_completion_body(r, choices, usage, timings)
+                            : text_completion_body(r, choices, usage, timings);
++    if (r.record.on) {
++        json j = json::parse(body);
++        j["record"] = std::move(rec);
++        body = json_dump(j);
++    }
+     metrics_.observe_http(200);
+     return HttpResponse::json_body(200, std::move(body));
+ }
+ 
++/* ------------------------------------------------------------------ --kld-serve */
++
++std::optional<HttpResponse> Server::record_pass(const HttpRequest& req, const OaiRequest& r,
++                                                const std::vector<std::vector<int32_t>>& seqs,
++                                                const std::vector<int64_t>& prompt_len, json* out) {
++    const RecordAsk& a = r.record;
++    std::vector<std::shared_ptr<KldJob>> jobs;
++    for (size_t i = 0; i < seqs.size(); ++i) {
++        KldJobSpec sp;
++        sp.tag        = a.tag;
++        sp.source     = a.source;
++        sp.request    = r.id;
++        sp.choice     = (int)i;
++        sp.top        = a.top;
++        sp.score_from = a.score_from;
++        sp.tokens     = seqs[i];
++        sp.gen        = a.gen_given ? a.gen
++                                    : std::vector<std::pair<int64_t, int64_t>>{
++                                          { prompt_len[i], (int64_t)seqs[i].size() } };
++        std::string why;
++        bool server = false;
++        std::shared_ptr<KldJob> j = deps_.kld->job(std::move(sp), &why, &server);
++        if (!j) return error_response(server ? err_internal("record: " + why) : err_bad("record", why),
++                                      req.peer, r.shape);
++        jobs.push_back(std::move(j));
++    }
++
++    /* The passes: the request's model (its adapter and control vector), greedy, one token each,
++     * which nobody reads. Their rows are the logits before the sampler, so the request's sampling
++     * does not reach them. */
++    OaiRequest sr;
++    sr.endpoint       = Endpoint::Completion;
++    sr.id             = r.id;
++    sr.model          = r.model;
++    sr.n              = 1;
++    sr.sp.temp        = 0.0f;
++    sr.sp.seed        = r.sp.seed;
++    sr.control_vector = r.control_vector;
++    sr.max_tokens     = 1;
++    sr.ignore_eos     = true;
++    sr.priority       = r.priority;
++    sr.session_label  = r.session_label;
++    for (const auto& t : seqs) {
++        PromptInput p;
++        p.tokens = t;
++        sr.prompts.push_back(std::move(p));
++    }
++    std::vector<Generation> gens;
++    ApiError err;
++    if (submit_all(sr, &gens, &err, nullptr, &jobs) < 0) {
++        retire(gens);
++        return error_response(err, req.peer, r.shape);
++    }
++    for (;;) {
++        bool all = true;
++        for (auto& g : gens) {
++            if (!g.closed && g.sink->done()) { g.closed = true; g.finish = g.sink->finish_reason(); }
++            all = all && g.closed;
++        }
++        if (all) break;
++        if (auto no = abandoned(req, gens, 0, r.shape)) return no;
++        for (auto& g : gens) if (!g.closed) { g.sink->wait(); break; }
++    }
++    for (const auto& g : gens)
++        if (g.finish == Finish::Error || g.finish == Finish::Cancelled) {
++            const std::string why = g.finish == Finish::Error
++                                        ? engine_failure(*g.sink)
++                                        : "the engine cancelled the scoring pass";
++            retire(gens);
++            return error_response(err_internal("record: " + why), req.peer, r.shape);
++        }
++    retire(gens);
++
++    std::vector<KldCommitted> done;
++    std::string why;
++    if (deps_.kld->commit(jobs, &done, &why) < 0)
++        return error_response(err_internal("record: " + why), req.peer, r.shape);
++    json docs = json::array();
++    int64_t rows = 0;
++    for (size_t i = 0; i < done.size(); ++i) {
++        docs.push_back({ { "choice", (int64_t)i }, { "doc", done[i].doc }, { "row0", done[i].row0 },
++                         { "rows", done[i].rows }, { "tokens", done[i].tokens } });
++        rows += done[i].rows;
++    }
++    RAD_INFO("req %s recorded%s %zu document(s), %lld positions into %s/%s", r.id.c_str(),
++             from_peer(r.peer).c_str(), done.size(), (long long)rows, deps_.kld->dir().c_str(),
++             a.tag.c_str());
++    *out = json{ { "tag", a.tag }, { "top", a.top }, { "docs", std::move(docs) } };
++    return std::nullopt;
++}
++
++HttpResponse Server::record_only(const HttpRequest& req, OaiRequest& r) {
++    std::vector<std::vector<int32_t>> seqs;
++    std::vector<int64_t> plen;
++    int64_t n_prompt = 0;
++    for (const auto& p : r.prompts) {
++        seqs.push_back(p.tokens);
++        plen.push_back((int64_t)p.tokens.size());
++        n_prompt += (int64_t)p.tokens.size();
++    }
++    json rec;
++    auto no = record_pass(req, r, seqs, plen, &rec);
++    release(r.n_choices());
++    if (no) return std::move(*no);
++    json o;
++    o["id"]      = r.id;
++    o["object"]  = "kld.record";
++    o["created"] = r.created;
++    o["model"]   = r.model;
++    o["record"]  = std::move(rec);
++    o["usage"]   = { { "prompt_tokens", n_prompt }, { "completion_tokens", 0 },
++                     { "total_tokens", n_prompt } };
++    metrics_.observe_http(200);
++    return HttpResponse::json_body(200, json_dump(o));
++}
++
+ /* ------------------------------------------------------------------ llama-server's native shape */
+ 
+ /* What a request was served with, under llama-server's names: its `generation_settings`. */
+@@ -1848,6 +1997,17 @@ HttpResponse Server::handle_messages(const HttpRequest& req) {
+ 
+ HttpResponse Server::serve(const HttpRequest& req, OaiRequest& r) {
+     r.peer = req.peer;
++    /* `record` (parse_record): answered whole, in the OpenAI shape, over text. */
++    if (r.record.on) {
++        const char* why = r.stream ? "a recorded request is answered whole; send stream false"
++                        : r.shape != ApiShape::OpenAI
++                            ? "served on /v1/completions and /v1/chat/completions"
++                        : r.record.only && r.n > 1 ? "max_tokens 0 records each prompt once; send n 1"
++                                                   : nullptr;
++        for (const auto& p : r.prompts)
++            if (!why && p.media) why = "a prompt with media cannot be recorded";
++        if (why) return error_response(err_unsupported("record", why), req.peer, r.shape);
++    }
+     if (auto no = admit(r.n_choices(), req.peer, r.shape, r.prompts.size() > 1 ? "prompt" : "n"))
+         return *no;
+     log_admitted(r);
+diff --git a/core/server/server.h b/core/server/server.h
+index 16c9f00c..5c225533 100644
+--- a/core/server/server.h
++++ b/core/server/server.h
+@@ -37,6 +37,7 @@
+ #include <vector>
+ 
+ namespace rad {
++class KldStore;
+ namespace server {
+ 
+ struct Deps {
+@@ -58,6 +59,8 @@ struct Deps {
+     IShapeGen*        shapes  = nullptr;   /* absent -> /generate is 501 */
+     IImageFilter*     filter  = nullptr;   /* an upscaler: /v1/images/edits filters the picture */
+     const SpeechFormat* speech = nullptr;  /* absent -> /v1/audio/transcriptions is 501 */
++    /* --kld-serve's goldens (core/kld_serve.h); absent -> a request's `record` is refused. */
++    KldStore*         kld     = nullptr;
+ 
+     /* Engine-side state the server cannot see (per-card VRAM, the expert plane), as a snapshot
+      * function since the server holds no device handle. The same function feeds the live view
+@@ -563,9 +566,11 @@ private:
+     /* Wait, bounded, for the scheduler to finish everything it was told to cancel. */
+     void  drain_graveyard(int timeout_ms);
+ 
+-    /* Turn a parsed request into `n_choices` submitted engine requests. */
++    /* Turn a parsed request into `n_choices` submitted engine requests. With `jobs`, they are
++     * --kld-serve's scoring passes, choice i writing its rows to jobs[i] (record_pass). */
+     int   submit_all(const OaiRequest& r, std::vector<Generation>* gens, ApiError* err,
+-                     const std::function<bool()>* gone = nullptr);
++                     const std::function<bool()>* gone = nullptr,
++                     const std::vector<std::shared_ptr<KldJob>>* jobs = nullptr);
+     void  cancel_all(std::vector<Generation>& gens, bool count_disconnect);
+     /* While `gens` run: once the client has left (499) or the server is stopping, every
+      * generation is cancelled and retired, `n` queue places are released, and the answer is
+@@ -583,6 +588,16 @@ private:
+     HttpResponse blocking_completion(const HttpRequest& req, OaiRequest& r);
+     HttpResponse streaming_completion(const HttpRequest& req, OaiRequest& r);
+ 
++    /* --kld-serve (core/kld_serve.h, RecordAsk): each of `seqs` (a choice's prompt, `prompt_len`
++     * tokens, and what it generated) through one scoring pass, their rows then committed to the
++     * request's tag together. On success `out` is the answer's `record` block and nothing is
++     * returned; otherwise the response to send. Takes no queue places: the request's are held. */
++    std::optional<HttpResponse> record_pass(const HttpRequest& req, const OaiRequest& r,
++                                            const std::vector<std::vector<int32_t>>& seqs,
++                                            const std::vector<int64_t>& prompt_len, json* out);
++    /* `record` with `max_tokens` 0: the prompts recorded, nothing generated. */
++    HttpResponse record_only(const HttpRequest& req, OaiRequest& r);
++
+     /* `quiet` says the request's line at the debug level: one of the many small passes a
+      * realtime session makes, which its own lines account for. */
+     void  record(const OaiRequest& r, const std::vector<Generation>& gens, Finish overall,
+diff --git a/tests/config_test.cpp b/tests/config_test.cpp
+index 2ce391bb..0953f992 100644
+--- a/tests/config_test.cpp
++++ b/tests/config_test.cpp
+@@ -261,6 +261,29 @@ TEST(the_diagnose_mode_takes_its_own_flags_and_nothing_else) {
+     CHECK_EQ(parse({ "--diagnose", "/d", "--diagnose-runs", "0" }, &f), RAD_E_INVAL);
+ }
+ 
++/* --kld-serve records while serving, so it is no KL mode and goes with none; its row bound
++ * belongs to it. */
++TEST(kld_serve_serves_and_takes_no_kl_mode) {
++    Config c;
++    CHECK_EQ(parse({ "--kld-serve", "/g" }, &c), RAD_OK);
++    CHECK_EQ(c.kld_serve, std::string("/g"));
++    CHECK_EQ(c.kld_serve_rows, (int64_t)512);
++    CHECK(!c.kld());
++    CHECK(c.kld_rows());
++    Config d;
++    CHECK_EQ(parse({ "--kld-serve", "/g", "--kld-serve-rows", "64" }, &d), RAD_OK);
++    CHECK_EQ(d.kld_serve_rows, (int64_t)64);
++    Config e;
++    CHECK_EQ(parse({}, &e), RAD_OK);
++    CHECK(!e.kld_rows());
++    Config f;
++    CHECK_EQ(parse({ "--kld-serve-rows", "64" }, &f), RAD_E_INVAL);
++    CHECK_EQ(parse({ "--kld-serve", "/g", "--kld-serve-rows", "0" }, &f), RAD_E_INVAL);
++    CHECK_EQ(parse({ "--kld-serve", "/g", "--kld-ref", "/r" }, &f), RAD_E_INVAL);
++    CHECK_EQ(parse({ "--kld-serve", "/g", "--kld-record", "/r", "--kld-corpus", "/c" }, &f), RAD_E_INVAL);
++    CHECK_EQ(parse({ "--kld-serve", "/g", "--calib-corpus", "/c", "--calib-dir", "/d" }, &f), RAD_E_INVAL);
++}
++
+ /* Runtime LoRA: the adapters reach their fields in order, the targets as sorted leaf names, and a
+  * combination that would size slots no adapter uses, or name an adapter that is not served, is
+  * refused by name. A text model's slot count against its adapters, and its targets, are checked
+@@ -792,6 +815,8 @@ const std::map<std::string, std::vector<std::string>>& legal_values() {
+         { "--diagnose-prefill", { "1024,4096", "--diagnose", "/d" } },
+         { "--diagnose-corpus", { "/c.jsonl", "--diagnose", "/d" } },
+         { "--diagnose-baseline", { "/b.json", "--diagnose", "/d" } },
++        { "--kld-serve", { "/g" } },
++        { "--kld-serve-rows", { "256", "--kld-serve", "/g" } },
+     };
+     return v;
+ }
+diff --git a/tests/kld_serve_test.cpp b/tests/kld_serve_test.cpp
+index 324c86a3..e00cf6b7 100644
+--- a/tests/kld_serve_test.cpp
++++ b/tests/kld_serve_test.cpp
+@@ -23,12 +23,12 @@
+ #include <tuple>
+ #include <vector>
+ 
+-#include <nlohmann/json.hpp>
++#include "util/json.h"
+ 
+ #include <sys/stat.h>
+ 
+ using namespace rad;
+-using json = nlohmann::json;
++using json = rad::Json;
+ 
+ namespace {
+ 

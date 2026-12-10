@@ -1,0 +1,107 @@
+From 043e471fc655abed67a114f7e09a328272d45d41 Mon Sep 17 00:00:00 2001
+From: Hero <caleb@calebgj.io>
+Date: Fri, 27 Nov 2026 09:26:27 +0000
+Subject: [PATCH 09/10] final_trunk: mad is the one exl3i codebook (2.2.0's
+ codebook cut): the stamp's mad or hash, no mul1 marker
+
+As 2.3.0's exl3_quant: codebook= and the level's stamp are authoritative (stamp_agrees: mad, or the stage-3
+levels' hash), the exporter's <name>.mul1 marker is not read, and mul1 / mul1i8 / mul1i4 are gone from the
+encoding.
+---
+ core/format/final_trunk.cpp | 29 ++++++-----------------------
+ core/format/final_trunk.h   |  7 ++++---
+ 2 files changed, 10 insertions(+), 26 deletions(-)
+
+diff --git a/core/format/final_trunk.cpp b/core/format/final_trunk.cpp
+index 99eca3ac..0c782386 100644
+--- a/core/format/final_trunk.cpp
++++ b/core/format/final_trunk.cpp
+@@ -4,7 +4,6 @@
+ #include "final_trunk.h"
+ #include "safetensors.h"
+ 
+-#include "../../plugin/exl3import/common/exl3_decode.h"   /* EXL3_MUL1_MARKER */
+ #include "../../plugin/exl3import/include/exl3i_encoding.h"
+ 
+ #include "util/json.h"
+@@ -38,15 +37,10 @@ const Role kRoles[] = {
+     { "ssm_out",      { "linear_attn.out_proj", nullptr } },
+ };
+ 
+-/* The stamp's spelling of an exl3i codebook (ourq's --codebook names; a stamp with another spelling has no exl3i one). */
+-const char* stamp_name(int cb) {
+-    switch (cb) {
+-    case EXL3I_CB_MAD:    return "mad";
+-    case EXL3I_CB_MUL1:   return "mul1";
+-    case EXL3I_CB_MUL1I8: return "i8";
+-    case EXL3I_CB_MUL1I4: return "i4";
+-    default:              return "";
+-    }
++/* Whether a stamp's codebook spelling (ourq's --codebook names) is exl3i's codebook `cb`: mad, which the stage-3
++ * levels spell "hash" (exl3_quant's stamp_agrees). */
++bool stamp_is(const std::string& stamp, int cb) {
++    return cb == EXL3I_CB_MAD && (stamp == "mad" || stamp == "hash");
+ }
+ 
+ bool read_text(const std::string& path, std::string* out) {
+@@ -58,12 +52,6 @@ bool read_text(const std::string& path, std::string* out) {
+     return true;
+ }
+ 
+-uint32_t load_u32(const uint8_t* p) {   /* little-endian host, as the plugin */
+-    uint32_t v;
+-    std::memcpy(&v, p, 4);
+-    return v;
+-}
+-
+ }  /* namespace */
+ 
+ FinalDir::~FinalDir() = default;
+@@ -146,11 +134,6 @@ int final_plan(FinalWeight* w, int64_t rows, int64_t cols, RadEncoding* enc, std
+         if (t->shape[0] * 16 != k || t->shape[1] * 16 != n) { *why = b + ".trellis tiles do not make a [" + std::to_string(n) + ", " + std::to_string(k) + "] part"; return RAD_E_SHAPE; }
+         if (m >= 0 && m != mm) { *why = "a stacked weight's parts are at different rates"; return RAD_E_DTYPE; }
+         m = (int)mm;
+-        const StTensor* mk = w->dir->find(b + ".mul1");
+-        if (!mk || mk->dtype_str != "I32" || mk->bytes != 4 || load_u32(mk->data) != EXL3_MUL1_MARKER) {
+-            *why = b + " has no mul1 marker (exl3i reads the mul1 trellis and its int8 / int4 rounded forms only)";
+-            return RAD_E_DTYPE;
+-        }
+         if (w->dir->find(b + ".bias")) { *why = b + " has a .bias; the EXL3 linears have none"; return RAD_E_UNSUPPORTED; }
+         const StTensor* su = w->dir->find(b + ".suh");
+         const StTensor* sv = w->dir->find(b + ".svh");
+@@ -162,8 +145,8 @@ int final_plan(FinalWeight* w, int64_t rows, int64_t cols, RadEncoding* enc, std
+     }
+     if (w->rate_m > 0 && w->rate_m != m) { *why = "the trellis is at rate " + std::to_string(m) + "/16; rate= says " + std::to_string(w->rate_m) + "/16"; return RAD_E_DTYPE; }
+     const std::string stamp = w->dir->stamp_codebook();
+-    if (!stamp.empty() && stamp != stamp_name(w->codebook)) {
+-        *why = "the level's stamp says codebook " + stamp + ", not " + stamp_name(w->codebook);
++    if (!stamp.empty() && !stamp_is(stamp, w->codebook)) {
++        *why = "the level's stamp says codebook " + stamp + ", not mad";
+         return RAD_E_DTYPE;
+     }
+     if (exl3i_encoding_make(m, w->codebook, np == 2, rows, cols, enc) != RAD_OK) { *why = "exl3i encoding refused the shape"; return RAD_E_INVAL; }
+diff --git a/core/format/final_trunk.h b/core/format/final_trunk.h
+index eba9bb6a..821e3a9d 100644
+--- a/core/format/final_trunk.h
++++ b/core/format/final_trunk.h
+@@ -40,7 +40,8 @@ public:
+     const std::string& path() const { return dir_; }
+     /* The tensor, or null when no shard of the directory has it. Read-only after open: safe from several threads. */
+     const StTensor* find(const std::string& name) const;
+-    /* The codebook stamp.json records for the level ("mad", "i8", "i4", "mul1"), or "" when it has no stamp. */
++    /* The codebook stamp.json records for the level ("mad", or "hash" for the stage-3 levels), or "" when it has no
++     * stamp. */
+     const std::string& stamp_codebook() const { return stamp_cb_; }
+ 
+ private:
+@@ -63,8 +64,8 @@ struct FinalWeight {
+  * gate_up is gate then up). False when `name` is not a trunk role (blk.N.<role>.weight with a role in the table). */
+ bool final_parts(const std::string& name, std::vector<std::string>* parts);
+ 
+-/* Checks the weight's trellises against the entry's [rows, cols] (rows = both parts of a stacked weight), their mul1
+- * markers, the codebook (the stamp's, when the directory has one) and rate=, then fills `enc` with the exl3i encoding.
++/* Checks the weight's trellises against the entry's [rows, cols] (rows = both parts of a stacked weight), the codebook
++ * (mad; the stamp's, when the directory has one) and rate=, then fills `enc` with the exl3i encoding.
+  * RAD_OK, or a RAD_E_* with the reason in *why. Sets w->m. */
+ int final_plan(FinalWeight* w, int64_t rows, int64_t cols, RadEncoding* enc, std::string* why);
+ 

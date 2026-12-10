@@ -1,0 +1,32 @@
+From 7717cbab47821fd077e2444070d2c13e4433628e Mon Sep 17 00:00:00 2001
+From: Hero <caleb@calebgj.io>
+Date: Fri, 27 Nov 2026 09:22:11 +0000
+Subject: [PATCH 08/10] final_trunk: config.json and stamp.json through
+ rad::Json (util/json.h), which replaced the vendored nlohmann DOM in 2.2.0
+
+---
+ core/format/final_trunk.cpp | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/core/format/final_trunk.cpp b/core/format/final_trunk.cpp
+index 8243c381..99eca3ac 100644
+--- a/core/format/final_trunk.cpp
++++ b/core/format/final_trunk.cpp
+@@ -7,7 +7,7 @@
+ #include "../../plugin/exl3import/common/exl3_decode.h"   /* EXL3_MUL1_MARKER */
+ #include "../../plugin/exl3import/include/exl3i_encoding.h"
+ 
+-#include <nlohmann/json.hpp>
++#include "util/json.h"
+ 
+ #include <cstring>
+ #include <fstream>
+@@ -16,7 +16,7 @@
+ namespace rad {
+ namespace {
+ 
+-using json = nlohmann::json;
++using json = rad::Json;
+ 
+ /* The dense roles of the container, and the checkpoint projections each is made of (exl3_quant's kDense; the ssm_ab
+  * a/b trellis is not a final/ projection: it stays a donor). */

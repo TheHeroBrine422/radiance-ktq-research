@@ -1,0 +1,11 @@
+memory:
+  host-headroom-mib: 4096
+models:
+  A2-container:
+    model: /data/w253/rel/vram/qwen3.8-27b-exl3-v3-2.00bpw.rad
+    tp: 1
+    kv-cache-dtype: bf16
+    max-model-len: 16448
+    max-num-seqs: 1
+    kld-ref: /data/w328/golden20
+    kld-out: /data/w328/scores/A2-container.json.part

@@ -1,0 +1,588 @@
+From 6e9bdbed15c92c8a734f0fa98c07cd9ff0fe4dec Mon Sep 17 00:00:00 2001
+From: Hero <caleb@calebgj.io>
+Date: Sun, 15 Nov 2026 01:04:41 +0000
+Subject: [PATCH 04/10] #185 final/ trunk lines (w162): a manifest serves an
+ exl3i trunk weight from a level's final/ directory, no pack
+
+A manifest line `<weight> final DIR codebook=CB [rate=K]` (3+ tokens; the 2-token donor lines are unchanged) serves a
+trunk weight (blk.N.<role>.weight, ourq's roles) from a quantiser's final/: the entry takes the base's shape, rank, layer,
+expert and slot; the exl3i encoding and the planes are the ones the exl3_quant plugin writes for `exl3i src=DIR
+codebook=CB` (plugin/exl3import headers; the checks of its encoding_i / resolve_i / quantize_i, same statuses).
+
+final_trunk.{h,cpp} (new, core): FinalDir (config, index, stamp, shards mapped), final_plan (trellis shapes, mul1
+markers, rate= and the stamp's codebook), final_options, final_fill (the record: exllamav3's (tk, tn) tiles to the
+record's (tn, tk) order, the F16 scales verbatim; codes stay zero). The loop is the plugin's quantize_i.
+
+radfile.cpp: open_manifest parses the line, builds the entry and its planes (the writer's layout: 256-aligned planes in
+a unit-aligned entry), maps the entry's pages anonymous, and fills them at open from the trellises (min(8, cores)
+threads; the trellises are read-only). Those pages are the piece's bytes: read_at / read_direct copy them, drop_range
+does nothing. The file tier still refuses a manifest. Nothing is written to disk.
+
+Identity (ds8, 2026-11-15): the 336 trunk weights of levels k0.125, k2.5 and k7.5, each served from its final/ vs the
+level's pack: rad-info --weights-dump, every header and plane sha256 equal (cmp_dumps.py). KLD rows of four #183 mixes
+with three levels from final/: byte-identical to the mix path (search/v3/run183/vload/identity_final.sh).
+
+(cherry picked from commit a8664f1e1f3887d05824eb21659a676d5b37b584)
+---
+ core/format/final_trunk.cpp | 206 ++++++++++++++++++++++++++++++++++++
+ core/format/final_trunk.h   |  78 ++++++++++++++
+ core/format/radfile.cpp     | 134 ++++++++++++++++++++++-
+ core/format/radfile.h       |  11 +-
+ 4 files changed, 423 insertions(+), 6 deletions(-)
+ create mode 100644 core/format/final_trunk.cpp
+ create mode 100644 core/format/final_trunk.h
+
+diff --git a/core/format/final_trunk.cpp b/core/format/final_trunk.cpp
+new file mode 100644
+index 00000000..8243c381
+--- /dev/null
++++ b/core/format/final_trunk.cpp
+@@ -0,0 +1,206 @@
++/* final_trunk.cpp -- see final_trunk.h. The checks and the record loop are the exl3_quant plugin's (plugin/exl3quant,
++ * encoding_i / front_i / resolve_i / trellis_m / quantize_i): a directory or a weight the plugin would refuse, this refuses
++ * with the same status. */
++#include "final_trunk.h"
++#include "safetensors.h"
++
++#include "../../plugin/exl3import/common/exl3_decode.h"   /* EXL3_MUL1_MARKER */
++#include "../../plugin/exl3import/include/exl3i_encoding.h"
++
++#include <nlohmann/json.hpp>
++
++#include <cstring>
++#include <fstream>
++#include <sstream>
++
++namespace rad {
++namespace {
++
++using json = nlohmann::json;
++
++/* The dense roles of the container, and the checkpoint projections each is made of (exl3_quant's kDense; the ssm_ab
++ * a/b trellis is not a final/ projection: it stays a donor). */
++struct Role {
++    const char* role;
++    const char* part[2];
++};
++const Role kRoles[] = {
++    { "attn_qg",      { "self_attn.q_proj", nullptr } },
++    { "attn_k",       { "self_attn.k_proj", nullptr } },
++    { "attn_v",       { "self_attn.v_proj", nullptr } },
++    { "attn_output",  { "self_attn.o_proj", nullptr } },
++    { "ffn_gate_up",  { "mlp.gate_proj", "mlp.up_proj" } },
++    { "ffn_gate",     { "mlp.gate_proj", nullptr } },
++    { "ffn_up",       { "mlp.up_proj", nullptr } },
++    { "ffn_down",     { "mlp.down_proj", nullptr } },
++    { "ssm_qkv",      { "linear_attn.in_proj_qkv", nullptr } },
++    { "ssm_z",        { "linear_attn.in_proj_z", nullptr } },
++    { "ssm_out",      { "linear_attn.out_proj", nullptr } },
++};
++
++/* The stamp's spelling of an exl3i codebook (ourq's --codebook names; a stamp with another spelling has no exl3i one). */
++const char* stamp_name(int cb) {
++    switch (cb) {
++    case EXL3I_CB_MAD:    return "mad";
++    case EXL3I_CB_MUL1:   return "mul1";
++    case EXL3I_CB_MUL1I8: return "i8";
++    case EXL3I_CB_MUL1I4: return "i4";
++    default:              return "";
++    }
++}
++
++bool read_text(const std::string& path, std::string* out) {
++    std::ifstream f(path, std::ios::binary);
++    if (!f) return false;
++    std::ostringstream ss;
++    ss << f.rdbuf();
++    *out = ss.str();
++    return true;
++}
++
++uint32_t load_u32(const uint8_t* p) {   /* little-endian host, as the plugin */
++    uint32_t v;
++    std::memcpy(&v, p, 4);
++    return v;
++}
++
++}  /* namespace */
++
++FinalDir::~FinalDir() = default;
++
++int FinalDir::open(const std::string& dir, std::string* why) {
++    dir_ = dir;
++    std::string text;
++    if (!read_text(dir + "/config.json", &text)) { *why = dir + "/config.json: cannot read it"; return RAD_E_IO; }
++    json cfg;
++    try { cfg = json::parse(text); } catch (const std::exception& e) { *why = dir + "/config.json: " + e.what(); return RAD_E_FORMAT; }
++    const auto qc = cfg.find("quantization_config");
++    if (qc == cfg.end() || !qc->is_object() || qc->value("quant_method", "") != "exl3") {
++        *why = dir + " is not an EXL3 checkpoint (config.json quantization_config.quant_method is not 'exl3')";
++        return RAD_E_FORMAT;
++    }
++    if (read_text(dir + "/stamp.json", &text)) {
++        try {
++            const json st = json::parse(text);
++            if (st.is_array() && !st.empty()) stamp_cb_ = st.back().value("codebook", "");
++        } catch (const std::exception& e) { *why = dir + "/stamp.json: " + e.what(); return RAD_E_FORMAT; }
++    }
++    const std::string index = dir + "/model.safetensors.index.json";
++    std::unordered_map<std::string, std::string> files;
++    if (read_text(index, &text)) {
++        if (st_load_index(index, &files) != RAD_OK) { *why = index + ": malformed index"; return RAD_E_FORMAT; }
++        for (auto& kv : files) where_[kv.first] = dir + "/" + kv.second;
++    } else {
++        const std::string one = dir + "/model.safetensors";
++        std::unique_ptr<SafeTensorsFile> s = std::make_unique<SafeTensorsFile>();
++        if (s->open(one) != RAD_OK) { *why = one + ": cannot open it"; return RAD_E_IO; }
++        for (const StTensor& t : s->tensors()) where_[t.name] = one;
++        shards_[one] = std::move(s);
++    }
++    for (auto& kv : where_) {
++        if (shards_.count(kv.second)) continue;
++        auto s = std::make_unique<SafeTensorsFile>();
++        if (s->open(kv.second) != RAD_OK) { *why = kv.second + ": cannot open it"; return RAD_E_IO; }
++        shards_[kv.second] = std::move(s);
++    }
++    return RAD_OK;
++}
++
++const StTensor* FinalDir::find(const std::string& name) const {
++    auto w = where_.find(name);
++    if (w == where_.end()) return nullptr;
++    auto s = shards_.find(w->second);
++    return s == shards_.end() ? nullptr : s->second->find(name);
++}
++
++bool final_parts(const std::string& name, std::vector<std::string>* parts) {
++    /* blk.N.<role>.weight */
++    if (name.compare(0, 4, "blk.") != 0) return false;
++    const size_t dot = name.find('.', 4);
++    if (dot == std::string::npos || name.size() < dot + 1 + 7 || name.compare(name.size() - 7, 7, ".weight") != 0) return false;
++    const std::string layer = name.substr(4, dot - 4);
++    for (char c : layer) if (c < '0' || c > '9') return false;
++    const std::string role = name.substr(dot + 1, name.size() - dot - 1 - 7);
++    for (const Role& r : kRoles) {
++        if (role != r.role) continue;
++        parts->clear();
++        for (const char* p : r.part) if (p) parts->push_back("model.language_model.layers." + layer + "." + p);
++        return true;
++    }
++    return false;
++}
++
++int final_plan(FinalWeight* w, int64_t rows, int64_t cols, RadEncoding* enc, std::string* why) {
++    if (!w->dir) { *why = "no final/ directory"; return RAD_E_STATE; }
++    const int np = (int)w->parts.size();
++    if (np < 1 || np > 2) { *why = "a weight has one or two projections"; return RAD_E_INVAL; }
++    if (rows <= 0 || cols <= 0 || rows % (16 * np) || cols % 16) { *why = "shape not in 16s (a stacked weight: 32s)"; return RAD_E_SHAPE; }
++    const int64_t n = rows / np, k = cols;
++    int m = -1;
++    for (const std::string& b : w->parts) {
++        const StTensor* t = w->dir->find(b + ".trellis");
++        if (!t) { *why = b + ".trellis is not in " + w->dir->path(); return RAD_E_NOTFOUND; }
++        if (t->dtype_str != "I16" || t->shape.size() != 3) { *why = b + ".trellis is not I16 [k/16, n/16, 16 K]"; return RAD_E_FORMAT; }
++        const int64_t mm = t->shape[2];
++        if (mm > 1000 || !exl3i_rate_ok((int)mm)) { *why = b + ".trellis: last dimension " + std::to_string(mm) + " is not 16 K for a rate in 1/8 steps"; return RAD_E_FORMAT; }
++        if (t->shape[0] * 16 != k || t->shape[1] * 16 != n) { *why = b + ".trellis tiles do not make a [" + std::to_string(n) + ", " + std::to_string(k) + "] part"; return RAD_E_SHAPE; }
++        if (m >= 0 && m != mm) { *why = "a stacked weight's parts are at different rates"; return RAD_E_DTYPE; }
++        m = (int)mm;
++        const StTensor* mk = w->dir->find(b + ".mul1");
++        if (!mk || mk->dtype_str != "I32" || mk->bytes != 4 || load_u32(mk->data) != EXL3_MUL1_MARKER) {
++            *why = b + " has no mul1 marker (exl3i reads the mul1 trellis and its int8 / int4 rounded forms only)";
++            return RAD_E_DTYPE;
++        }
++        if (w->dir->find(b + ".bias")) { *why = b + " has a .bias; the EXL3 linears have none"; return RAD_E_UNSUPPORTED; }
++        const StTensor* su = w->dir->find(b + ".suh");
++        const StTensor* sv = w->dir->find(b + ".svh");
++        if (!su || !sv || su->dtype_str != "F16" || sv->dtype_str != "F16" || su->shape != std::vector<int64_t>{k} ||
++            sv->shape != std::vector<int64_t>{n}) {
++            *why = b + ": suh / svh are not F16 [" + std::to_string(k) + "] / [" + std::to_string(n) + "]";
++            return RAD_E_SHAPE;
++        }
++    }
++    if (w->rate_m > 0 && w->rate_m != m) { *why = "the trellis is at rate " + std::to_string(m) + "/16; rate= says " + std::to_string(w->rate_m) + "/16"; return RAD_E_DTYPE; }
++    const std::string stamp = w->dir->stamp_codebook();
++    if (!stamp.empty() && stamp != stamp_name(w->codebook)) {
++        *why = "the level's stamp says codebook " + stamp + ", not " + stamp_name(w->codebook);
++        return RAD_E_DTYPE;
++    }
++    if (exl3i_encoding_make(m, w->codebook, np == 2, rows, cols, enc) != RAD_OK) { *why = "exl3i encoding refused the shape"; return RAD_E_INVAL; }
++    w->m = m;
++    return RAD_OK;
++}
++
++std::string final_options(const FinalWeight& w) {
++    char rate[16];
++    return std::string("codebook=") + exl3i_codebook_name(w.codebook) + ",rate=" + exl3i_rate_str(w.m, rate) +
++           ",src=" + (w.dir ? w.dir->path() : std::string());
++}
++
++int final_fill(const FinalWeight& w, int64_t rows, int64_t cols, void* const* planes, std::string* why) {
++    const int np = (int)w.parts.size();
++    if (w.m <= 0 || !w.dir) { *why = "final_fill before final_plan"; return RAD_E_STATE; }
++    const int64_t n = rows / np, k = cols;
++    const int m = w.m, tw = m / 2;
++    const int64_t kt = k / 16, nt = n / 16, rw = exl3i_row_words(k, m);
++    uint8_t* rec = static_cast<uint8_t*>(planes[EXL3I_PLANE_RECORD]);
++    uint8_t* svh = static_cast<uint8_t*>(planes[EXL3I_PLANE_SVH]);
++    for (int i = 0; i < np; ++i) {
++        const std::string& b = w.parts[i];
++        const StTensor* t = w.dir->find(b + ".trellis");
++        const StTensor* su = w.dir->find(b + ".suh");
++        const StTensor* sv = w.dir->find(b + ".svh");
++        if (!t || !su || !sv) { *why = b + ": a tensor vanished from " + w.dir->path(); return RAD_E_IO; }
++        /* exllamav3's [kt][nt][tw] words: tile (tk, tn) at (tk nt + tn) tw -> record row tn, tile tk at tk tw */
++        uint8_t* rp = rec + (size_t)i * nt * rw * 4;
++        for (int64_t tn = 0; tn < nt; ++tn)
++            for (int64_t tk = 0; tk < kt; ++tk)
++                std::memcpy(rp + (size_t)(tn * rw + tk * tw) * 4, t->data + (size_t)((tk * nt + tn) * tw) * 4, (size_t)tw * 4);
++        uint8_t* sp = static_cast<uint8_t*>(planes[i == 0 ? EXL3I_PLANE_SUH : EXL3I_PLANE_SUH1]);
++        std::memcpy(sp, su->data, (size_t)k * 2);
++        std::memcpy(svh + (size_t)i * n * 2, sv->data, (size_t)n * 2);
++    }
++    return RAD_OK;
++}
++
++}  /* namespace rad */
+diff --git a/core/format/final_trunk.h b/core/format/final_trunk.h
+new file mode 100644
+index 00000000..eba9bb6a
+--- /dev/null
++++ b/core/format/final_trunk.h
+@@ -0,0 +1,78 @@
++/* final_trunk.h -- an exl3i trunk weight served from a quantiser's final/ directory (#185, w162).
++ *
++ * A level's final/ (ourq's output: exllamav3's layout, one trellis per projection) is the trunk that the level's pack
++ * imports. A manifest line `<weight> final DIR codebook=CB [rate=K]` serves the weight from DIR with no pack: the entry
++ * and its planes are the exl3i encoding's (plugin/exl3import/include/exl3i_encoding.h, what the exl3_quant plugin writes
++ * for `exl3i src=DIR codebook=CB`), and the planes are filled here, from the trellis in place:
++ *
++ *   record   the trellis tiles, rearranged: exllamav3's [k/16][n/16][m] int16 tile (tk, tn) at word (tk nt + tn) m/2 goes
++ *            to record row tn, tile tk, at word (tn rw + tk m/2) (exl3i_encoding.h, plane 1). A stacked gate_up's
++ *            up part follows its gate part's rows.
++ *   suh, svh, suh.1   the F16 scales, verbatim.
++ *   codes    zero, as the plugin leaves it.
++ *
++ * The same loop as the plugin's quantize_i, so the planes are the plugin's bytes (the w162 identity run compares every
++ * trunk weight of a level against its pack). Little-endian hosts only, as the plugin.
++ */
++#pragma once
++#include "../rad_internal.h"
++#include "rad_encoding.h"
++#include "safetensors.h"
++
++#include <memory>
++#include <string>
++#include <unordered_map>
++#include <vector>
++
++namespace rad {
++
++/* A quantiser's final/ directory: config.json (quantization_config.quant_method "exl3"), the safetensors index or
++ * model.safetensors, and stamp.json when it has one. The shards are mapped, not read. */
++class FinalDir {
++public:
++    FinalDir() = default;
++    ~FinalDir();
++    FinalDir(const FinalDir&) = delete;
++    FinalDir& operator=(const FinalDir&) = delete;
++
++    /* RAD_OK, or a failure with the reason in *why. */
++    int open(const std::string& dir, std::string* why);
++    const std::string& path() const { return dir_; }
++    /* The tensor, or null when no shard of the directory has it. Read-only after open: safe from several threads. */
++    const StTensor* find(const std::string& name) const;
++    /* The codebook stamp.json records for the level ("mad", "i8", "i4", "mul1"), or "" when it has no stamp. */
++    const std::string& stamp_codebook() const { return stamp_cb_; }
++
++private:
++    std::string dir_, stamp_cb_;
++    std::unordered_map<std::string, std::string>                        where_;   /* tensor -> shard path */
++    std::unordered_map<std::string, std::unique_ptr<SafeTensorsFile>>   shards_;
++};
++
++/* One trunk weight from a final/ directory. */
++struct FinalWeight {
++    std::string              name;      /* the container's name: blk.N.<role>.weight */
++    const FinalDir*          dir = nullptr;
++    int                      codebook = -1;   /* EXL3I_CB_*, from codebook= */
++    int                      rate_m = -1;     /* rate= as m / 16, or -1 (the trellis' own) */
++    std::vector<std::string> parts;     /* the checkpoint's projections: model.language_model.layers.N.<proj>; 2 when stacked */
++    int                      m = 0;     /* the trellis' rate m / 16, set by final_plan */
++};
++
++/* The checkpoint projections a dense trunk weight `name` is made of (the names exl3_quant's encoding maps; a stacked
++ * gate_up is gate then up). False when `name` is not a trunk role (blk.N.<role>.weight with a role in the table). */
++bool final_parts(const std::string& name, std::vector<std::string>* parts);
++
++/* Checks the weight's trellises against the entry's [rows, cols] (rows = both parts of a stacked weight), their mul1
++ * markers, the codebook (the stamp's, when the directory has one) and rate=, then fills `enc` with the exl3i encoding.
++ * RAD_OK, or a RAD_E_* with the reason in *why. Sets w->m. */
++int final_plan(FinalWeight* w, int64_t rows, int64_t cols, RadEncoding* enc, std::string* why);
++
++/* The options text the plugin records for the weight, keys sorted: "codebook=mad,rate=2.5,src=DIR". */
++std::string final_options(const FinalWeight& w);
++
++/* Writes the planes: planes[k] is plane k's first byte, dense as the encoding says (the codes plane is left alone).
++ * Needs final_plan first. RAD_OK, or a RAD_E_* with *why. */
++int final_fill(const FinalWeight& w, int64_t rows, int64_t cols, void* const* planes, std::string* why);
++
++}  /* namespace rad */
+diff --git a/core/format/radfile.cpp b/core/format/radfile.cpp
+index 35578a80..54b094a6 100644
+--- a/core/format/radfile.cpp
++++ b/core/format/radfile.cpp
+@@ -5,16 +5,23 @@
+ #include "radfile.h"
+ #include "../device/directio.h"
+ #include "../../plugin/exl3import/include/exl3_act.h"
++#include "../../plugin/exl3import/include/exl3i_encoding.h"
++#include "final_trunk.h"
+ 
+ #include <algorithm>
++#include <atomic>
+ #include <cerrno>
+ #include <cstdio>
+ #include <cstdlib>
+ #include <cstring>
++#include <deque>
+ #include <dirent.h>
+ #include <fcntl.h>
+ #include <map>
+ #include <memory>
++#include <mutex>
++#include <sstream>
++#include <thread>
+ #include <sys/mman.h>
+ #include <sys/stat.h>
+ #include <sys/sysmacros.h>
+@@ -155,6 +162,7 @@ void RadFile::drop_range(int64_t off, int64_t bytes) const {
+             const Piece* pc = piece_at(off);
+             if (!pc) return;
+             const int64_t n = std::min(bytes, (int64_t)(pc->v0 + pc->len - (uint64_t)off));
++            if (pc->synth) { off += n; bytes -= n; continue; }   /* memory, not a file: nothing to drop */
+             src_[pc->src]->drop_range((int64_t)(pc->src_off + ((uint64_t)off - pc->v0)), n);
+             off += n; bytes -= n;
+         }
+@@ -724,6 +732,7 @@ int RadFile::open_manifest(const char* path) {
+     if (!f) { RAD_ERR("%s: %s", path, std::strerror(errno)); return RAD_E_IO; }
+     std::string base_path;
+     std::map<std::string, std::string> mix, act, add;
++    std::map<std::string, std::vector<std::string>> finals;   /* weight -> [final/ dir, codebook=, rate=] (#185, w162) */
+     std::map<std::string, int> drop;
+     char line[2048];
+     while (std::fgets(line, sizeof line, f)) {
+@@ -733,6 +742,16 @@ int RadFile::open_manifest(const char* path) {
+         if (std::sscanf(line, "act %1023s %63s", b, c) == 2) { act[b] = c; continue; }
+         if (std::sscanf(line, "add %511s %1023s", a, b) == 2) { add[a] = b; continue; }
+         if (std::sscanf(line, "drop %511s", a) == 1) { drop[a] = 1; continue; }
++        {   /* <weight> final DIR [codebook=CB] [rate=K]: a trunk weight from a quantiser's final/ (final_trunk.h) */
++            std::istringstream ls(line);
++            std::string w, kw, fd, opt;
++            if ((ls >> w >> kw >> fd) && kw == "final") {
++                std::vector<std::string> spec{fd};
++                while (ls >> opt) spec.push_back(opt);
++                finals[w] = std::move(spec);
++                continue;
++            }
++        }
+         if (std::sscanf(line, "%511s %1023s", a, b) != 2) continue;
+         mix[a] = b;
+     }
+@@ -758,10 +777,14 @@ int RadFile::open_manifest(const char* path) {
+     const RadFileHeader& bh = B.header();
+ 
+     for (auto& kv : mix) if (!B.find(kv.first)) { RAD_ERR("%s: base has no weight %s", path, kv.first.c_str()); close(); return RAD_E_NOTFOUND; }
++    for (auto& kv : finals) {
++        if (!B.find(kv.first)) { RAD_ERR("%s: base has no weight %s (a final/ line needs its shape from the base)", path, kv.first.c_str()); close(); return RAD_E_NOTFOUND; }
++        if (mix.count(kv.first)) { RAD_ERR("%s: %s is both final/ and mixed in", path, kv.first.c_str()); close(); return RAD_E_INVAL; }
++    }
+     for (auto& kv : add) if (B.find(kv.first) || mix.count(kv.first)) { RAD_ERR("%s: add: base already has %s", path, kv.first.c_str()); close(); return RAD_E_INVAL; }
+     for (auto& kv : drop) {
+         if (!B.find(kv.first)) { RAD_ERR("%s: drop: base has no weight %s", path, kv.first.c_str()); close(); return RAD_E_NOTFOUND; }
+-        if (mix.count(kv.first)) { RAD_ERR("%s: drop: %s is also mixed in", path, kv.first.c_str()); close(); return RAD_E_INVAL; }
++        if (mix.count(kv.first) || finals.count(kv.first)) { RAD_ERR("%s: drop: %s is also mixed in", path, kv.first.c_str()); close(); return RAD_E_INVAL; }
+     }
+     for (auto& kv : act) {
+         if (!(B.find(kv.first) && !drop.count(kv.first)) && !add.count(kv.first)) {
+@@ -789,6 +812,12 @@ int RadFile::open_manifest(const char* path) {
+ 
+     /* the directory: each entry from its source, offsets assigned below */
+     struct Pick { const RadFile* s; const RadFileEntry* e; size_t si; };
++    /* the final/ weights (#185, w162): each one's spec, its directory's cache, and its entry at offset 0 (picks point at it) */
++    struct SynthSpec { size_t di; FinalWeight fw; int64_t rows, cols; };
++    std::vector<SynthSpec>                          synth;
++    std::map<size_t, size_t>                        synth_of;   /* directory index -> synth index */
++    std::deque<RadFileEntry>                        rel;
++    std::map<std::string, std::unique_ptr<FinalDir>> dirs;
+     std::vector<Pick> picks; std::vector<RadFileEntry> dir; std::vector<RadFilePlane> planes;
+     auto place = [&](size_t si, const RadFileEntry* e, rad_stroff name) {
+         const RadFile* s = src_[si].get();
+@@ -801,6 +830,62 @@ int RadFile::open_manifest(const char* path) {
+         for (uint32_t p = 0; p < e->n_planes; ++p) planes.push_back(s->plane(*e, (int)p));   /* offsets fixed below */
+         dir.push_back(d); picks.push_back({s, e, si});
+     };
++    /* a `final` weight: its entry takes the base's shape, rank, layer, expert and slot; its encoding is the exl3i one the
++     * trellises and the stamp say (final_plan); its planes sit at the writer's offsets from the entry's start (256-aligned),
++     * the entry's own offset is fixed below like a donor's. Its bytes are filled at the end, into the image's pages. */
++    auto place_final = [&](const RadFileEntry& be, const std::string& name, const std::vector<std::string>& spec) -> int {
++        FinalWeight fw;
++        fw.name = name;
++        std::string why;
++        if (!final_parts(name, &fw.parts)) { RAD_ERR("%s: %s is not a trunk weight a final/ directory serves", path, name.c_str()); return RAD_E_UNSUPPORTED; }
++        if (be.rank != 2) { RAD_ERR("%s: %s: a trunk weight is a matrix, not rank %u", path, name.c_str(), be.rank); return RAD_E_SHAPE; }
++        const std::string fdir = manifest_path(path, spec[0]);
++        for (size_t i = 1; i < spec.size(); ++i) {
++            const size_t eq = spec[i].find('=');
++            const std::string key = spec[i].substr(0, eq), val = eq == std::string::npos ? std::string() : spec[i].substr(eq + 1);
++            if (key == "codebook") fw.codebook = exl3i_codebook_from_name(val.c_str());
++            else if (key == "rate") fw.rate_m = exl3i_rate_parse(val.c_str());
++            else { RAD_ERR("%s: %s: a final/ line takes codebook= and rate=, not '%s'", path, name.c_str(), key.c_str()); return RAD_E_INVAL; }
++            if ((key == "codebook" && fw.codebook < 0) || (key == "rate" && fw.rate_m < 0)) {
++                RAD_ERR("%s: %s: %s=%s is not a value it takes", path, name.c_str(), key.c_str(), val.c_str()); return RAD_E_INVAL;
++            }
++        }
++        if (fw.codebook < 0) { RAD_ERR("%s: %s: a final/ line needs codebook= (mad, mul1, mul1i8 or mul1i4)", path, name.c_str()); return RAD_E_INVAL; }
++        auto fd = dirs.find(fdir);
++        if (fd == dirs.end()) {
++            auto d = std::make_unique<FinalDir>();
++            if (int rc = d->open(fdir, &why)) { RAD_ERR("%s: %s: %s", path, name.c_str(), why.c_str()); return rc; }
++            fd = dirs.emplace(fdir, std::move(d)).first;
++        }
++        fw.dir = fd->second.get();
++        int64_t rows = 0, cols = 0;
++        rad_enc_view(be.rank, be.shape, &rows, &cols);
++        RadEncoding enc{};
++        if (int rc = final_plan(&fw, rows, cols, &enc, &why)) { RAD_ERR("%s: %s from %s: %s", path, name.c_str(), fdir.c_str(), why.c_str()); return rc; }
++        RadFileEntry d = be;
++        d.quantizer = intern("exl3i");
++        d.options = intern(final_options(fw).c_str());
++        d.enc = enc_of(enc);
++        d.plane_first = planes.size();
++        d.n_planes = (uint32_t)enc.n_planes;
++        uint64_t end = 0;
++        for (int k = 0; k < enc.n_planes; ++k) {
++            RadFilePlane p{};
++            p.offset = up(end, RAD_ALIGN_SUB);
++            p.bytes = (uint64_t)rad_enc_plane_bytes(&enc.plane[k], rows, cols);
++            end = p.offset + p.bytes;
++            planes.push_back(p);
++        }
++        d.offset = 0;
++        d.bytes = end;
++        d.reserved[0] = d.reserved[1] = 0;
++        rel.push_back(d);
++        dir.push_back(d);
++        picks.push_back({src_[0].get(), &rel.back(), 0});
++        synth_of[dir.size() - 1] = synth.size();
++        synth.push_back(SynthSpec{dir.size() - 1, fw, rows, cols});
++        return RAD_OK;
++    };
+     auto layer_of = [](const std::string& n) {   /* "blk.N." or "" */
+         if (n.compare(0, 4, "blk.")) return std::string();
+         size_t p = n.find('.', 4);
+@@ -840,7 +925,8 @@ int RadFile::open_manifest(const char* path) {
+                     RAD_ERR("%s: %s: shape differs in %s", path, name.c_str(), m->second.c_str()); return RAD_E_FORMAT;
+                 }
+             }
+-            place(si, e, be.name);
++            if (finals.count(name)) { if (int rc = place_final(be, name, finals[name])) return rc; }
++            else place(si, e, be.name);
+         }
+         auto a = after.find(i);
+         if (a != after.end()) for (auto& n : a->second) if (int rc = place_added(n)) return rc;
+@@ -906,8 +992,16 @@ int RadFile::open_manifest(const char* path) {
+ 
+     pieces_.clear();
+     for (size_t i = 0; i < dir.size(); ++i)
+-        pieces_.push_back(Piece{dir[i].offset, up(dir[i].bytes, RAD_ALIGN_UNIT), picks[i].e->offset, (uint32_t)picks[i].si});
++        pieces_.push_back(Piece{dir[i].offset, up(dir[i].bytes, RAD_ALIGN_UNIT), picks[i].e->offset, (uint32_t)picks[i].si,
++                                synth_of.count(i) > 0});
+     for (const Piece& p : pieces_) {
++        if (p.synth) {   /* a final/ weight: the image's own pages, filled below */
++            if (::mmap(base_ + p.v0, (size_t)p.len, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, -1, 0) == MAP_FAILED) {
++                RAD_ERR("%s: mmap of a final/ weight: %s", path, std::strerror(errno));
++                close(); return RAD_E_IO;
++            }
++            continue;
++        }
+         const RadFile& s = *src_[p.src];
+         const uint64_t ssz = (uint64_t)s.size();
+         /* the file's pages up to its end (a page past EOF cannot be mapped); the rest of the piece is zero */
+@@ -922,6 +1016,39 @@ int RadFile::open_manifest(const char* path) {
+         }
+     }
+ 
++    /* the final/ weights: each one's planes filled from its trellises, the threads sharing them out (the trellises are
++     * read-only), then read-only pages */
++    if (!synth.empty()) {
++        std::atomic<size_t> next{0};
++        std::atomic<bool> failed{false};
++        std::mutex mu;
++        std::string first;
++        auto work = [&]() {
++            for (;;) {
++                const size_t j = next.fetch_add(1);
++                if (j >= synth.size() || failed.load()) return;
++                const SynthSpec& sp = synth[j];
++                const RadFileEntry& d = dir[sp.di];
++                std::vector<void*> pl(d.n_planes);
++                for (uint32_t k = 0; k < d.n_planes; ++k) pl[k] = base_ + planes[d.plane_first + k].offset;
++                std::string why;
++                if (final_fill(sp.fw, sp.rows, sp.cols, pl.data(), &why) != RAD_OK) {
++                    failed = true;
++                    std::lock_guard<std::mutex> g(mu);
++                    if (first.empty()) first = sp.fw.name + ": " + why;
++                }
++            }
++        };
++        const unsigned hw = std::thread::hardware_concurrency();
++        const size_t nt = std::min<size_t>(synth.size(), hw ? std::min(hw, 8u) : 4u);
++        std::vector<std::thread> ts;
++        for (size_t t = 0; t < nt; ++t) ts.emplace_back(work);
++        for (auto& t : ts) t.join();
++        if (failed) { RAD_ERR("%s: %s", path, first.c_str()); close(); return RAD_E_FORMAT; }
++        for (const Piece& p : pieces_)
++            if (p.synth) ::mprotect(base_ + p.v0, (size_t)p.len, PROT_READ);
++    }
++
+     int s = validate();
+     if (s < 0) { close(); return s; }
+     s = index_all();
+@@ -956,6 +1083,7 @@ int RadFile::read_virtual(void* dst, int64_t bytes, int64_t off, bool direct) co
+         const Piece* pc = piece_at(off);
+         if (!pc) { RAD_ERR("%s: no data at image offset %lld", path_.c_str(), (long long)off); return RAD_E_FORMAT; }
+         const int64_t n = std::min(bytes, (int64_t)(pc->v0 + pc->len - (uint64_t)off));
++        if (pc->synth) { std::memcpy(p, base_ + off, (size_t)n); p += n; off += n; bytes -= n; continue; }
+         const int64_t so = (int64_t)(pc->src_off + ((uint64_t)off - pc->v0));
+         const RadFile& s = *src_[pc->src];
+         const int64_t avail = so < s.size() ? std::min(n, s.size() - so) : 0;
+diff --git a/core/format/radfile.h b/core/format/radfile.h
+index 70a9979f..b8adf874 100644
+--- a/core/format/radfile.h
++++ b/core/format/radfile.h
+@@ -102,7 +102,11 @@ public:
+      * writing it: the head (BASE's pre-data region, then the new tables) is in memory, and each weight's bytes are
+      * mapped from its donor at the offset radmix would copy them to, page for page. Every accessor above works on
+      * it as on a container; read_at, drop_range and the direct reads go to the donor that holds the bytes.
+-     * drop_blob_cache does nothing: the donors are shared packs that the next candidate reads again. */
++     * drop_blob_cache does nothing: the donors are shared packs that the next candidate reads again.
++     *
++     * A line `<weight> final DIR codebook=CB [rate=K]` (#185, w162) serves a trunk weight from a quantiser's final/
++     * directory with no pack (final_trunk.h): the weight's exl3i entry is written here, its planes are filled at open
++     * from the trellises (in parallel) into the image's own pages, so its pieces are memory, not a donor's file. */
+     bool is_virtual() const { return !src_.empty(); }
+     /* The loader's direct reads (one reader per source file when virtual). open_direct, then read_direct for
+      * [off, off + bytes) of the image: block-aligned except at the end of a source's file, as DirectFile reads. */
+@@ -180,8 +184,9 @@ private:
+     int  index_all();                    /* index_experts and the by-name table: after validate() */
+     int  open_manifest(const char* path);
+     int  read_virtual(void* dst, int64_t bytes, int64_t off, bool direct) const;
+-    /* One run of the data region that one donor holds: image [v0, v0 + len) is that donor's file from src_off. */
+-    struct Piece { uint64_t v0, len, src_off; uint32_t src; };
++    /* One run of the data region that one donor holds: image [v0, v0 + len) is that donor's file from src_off. A synth
++     * piece (a `final` weight) is the image's own memory, filled at open: nothing is read from a file for it. */
++    struct Piece { uint64_t v0, len, src_off; uint32_t src; bool synth = false; };
+     const Piece* piece_at(int64_t off) const;
+ 
+     std::string path_;
