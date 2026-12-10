@@ -15,7 +15,7 @@ negligible (embedding lookup) · `P` = prefill compute (`gemm_us`, scored by the
 but the user cares and may test it) · `P+D` = both (`?` = expected, not yet timed) · `speed` = the experiment is
 itself a speed measurement · `n/a` = no model change (eval, data, tooling).
 
-Next free number: **324**.
+Next free number: **325**.
 
 | # | title | area | runtime | status | started | updated | result | folder |
 |---|---|---|---|---|---|---|---|---|
@@ -429,3 +429,4 @@ Next free number: **324**.
 | 321 | w335 long-chat (LC) panel (~40 fresh public long multi-turn chats, halves) + step-0 read of FTR arms, then P1: long multi-turn calib chats in the FTR training mix (out44, S-down44-up44) | QAD / FTR | none | running | 12-10 | — | — | exp/w335 |
 | 322 | w336 psp as the FTR re-encoder (requant path option; 3 trained tensors psp-rq vs plain-rq) | QAD / FTR | none (encoder) | running | 12-10 | — | — | exp/w336 |
 | 323 | w337 KTQ-V2 plan consolidation (v4.md, v4-pipeline.md) + overfit audit of the 12-07→12-10 slice use | docs / audit | n/a | **done 12-10**, merged: v4.md §0 'Plan state at 12-10' + B37 (FTR grid) / B38 (psp) / B39 (f2s) / B40 (tail-safe FTR), v4-pipeline refreshed. Audit: half B never read (0 overlap, 399 read files A-only); F-CX A and F-XC A each read 186× since 12-08 (F-OOD A 23) → selection-biased for FTR arm picks; the 4 tail docs were found on F-CX A. Recommendation: build F2-CX / F2-XC (w314 recipe) before grid pass 2 / re-search / anchors; F-CX A descriptive only; half B once per final candidate set; public16k status + P3 guard = user calls | 12-10 | 12-10 | — | exp/w337 |
+| 324 | w338 fresh judge pools F2-CX / F2-XC (w314 recipe, deduped vs all pools / LC / FTR training mix), halves, goldens; F2-CX A decides, F2-XC A confirms | eval data | none | running | 12-10 | — | — | exp/w338 |
