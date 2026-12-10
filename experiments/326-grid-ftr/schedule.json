@@ -1,0 +1,649 @@
+{
+ "layers": 64,
+ "offsets": [
+  0,
+  8,
+  4,
+  12,
+  2,
+  10,
+  6,
+  14,
+  1,
+  9,
+  5,
+  13,
+  3,
+  11,
+  7,
+  15
+ ],
+ "max_shift": 2,
+ "objective_sum_sq_shift": 40,
+ "rounds": [
+  {
+   "round": 1,
+   "offset": 0,
+   "downs": [
+    "down0",
+    "down16",
+    "down32",
+    "down48"
+   ],
+   "mixers": [
+    "out9",
+    "out24",
+    "o39",
+    "out56"
+   ],
+   "mixer_targets": [
+    8,
+    24,
+    40,
+    56
+   ],
+   "shifts": [
+    1,
+    0,
+    -1,
+    0
+   ],
+   "attn_slot": 2,
+   "tags": [
+    "down0",
+    "down16",
+    "down32",
+    "down48",
+    "out9",
+    "out24",
+    "o39",
+    "out56"
+   ]
+  },
+  {
+   "round": 2,
+   "offset": 8,
+   "downs": [
+    "down8",
+    "down24",
+    "down40",
+    "down56"
+   ],
+   "mixers": [
+    "out17",
+    "o31",
+    "out48",
+    "out0"
+   ],
+   "mixer_targets": [
+    16,
+    32,
+    48,
+    0
+   ],
+   "shifts": [
+    1,
+    -1,
+    0,
+    0
+   ],
+   "attn_slot": 1,
+   "tags": [
+    "down8",
+    "down24",
+    "down40",
+    "down56",
+    "out17",
+    "o31",
+    "out48",
+    "out0"
+   ]
+  },
+  {
+   "round": 3,
+   "offset": 4,
+   "downs": [
+    "down4",
+    "down20",
+    "down36",
+    "down52"
+   ],
+   "mixers": [
+    "o11",
+    "out29",
+    "out44",
+    "out60"
+   ],
+   "mixer_targets": [
+    12,
+    28,
+    44,
+    60
+   ],
+   "shifts": [
+    -1,
+    1,
+    0,
+    0
+   ],
+   "attn_slot": 0,
+   "tags": [
+    "down4",
+    "down20",
+    "down36",
+    "down52",
+    "o11",
+    "out29",
+    "out44",
+    "out60"
+   ]
+  },
+  {
+   "round": 4,
+   "offset": 12,
+   "downs": [
+    "down12",
+    "down28",
+    "down44",
+    "down60"
+   ],
+   "mixers": [
+    "o19",
+    "out36",
+    "out52",
+    "out5"
+   ],
+   "mixer_targets": [
+    20,
+    36,
+    52,
+    4
+   ],
+   "shifts": [
+    -1,
+    0,
+    0,
+    1
+   ],
+   "attn_slot": 0,
+   "tags": [
+    "down12",
+    "down28",
+    "down44",
+    "down60",
+    "o19",
+    "out36",
+    "out52",
+    "out5"
+   ]
+  },
+  {
+   "round": 5,
+   "offset": 2,
+   "downs": [
+    "down2",
+    "down18",
+    "down34",
+    "down50"
+   ],
+   "mixers": [
+    "out10",
+    "out26",
+    "out42",
+    "o59"
+   ],
+   "mixer_targets": [
+    10,
+    26,
+    42,
+    58
+   ],
+   "shifts": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "attn_slot": 3,
+   "tags": [
+    "down2",
+    "down18",
+    "down34",
+    "down50",
+    "out10",
+    "out26",
+    "out42",
+    "o59"
+   ]
+  },
+  {
+   "round": 6,
+   "offset": 10,
+   "downs": [
+    "down10",
+    "down26",
+    "down42",
+    "down58"
+   ],
+   "mixers": [
+    "out18",
+    "out34",
+    "o51",
+    "out2"
+   ],
+   "mixer_targets": [
+    18,
+    34,
+    50,
+    2
+   ],
+   "shifts": [
+    0,
+    0,
+    1,
+    0
+   ],
+   "attn_slot": 2,
+   "tags": [
+    "down10",
+    "down26",
+    "down42",
+    "down58",
+    "out18",
+    "out34",
+    "o51",
+    "out2"
+   ]
+  },
+  {
+   "round": 7,
+   "offset": 6,
+   "downs": [
+    "down6",
+    "down22",
+    "down38",
+    "down54"
+   ],
+   "mixers": [
+    "out14",
+    "out30",
+    "o47",
+    "out62"
+   ],
+   "mixer_targets": [
+    14,
+    30,
+    46,
+    62
+   ],
+   "shifts": [
+    0,
+    0,
+    1,
+    0
+   ],
+   "attn_slot": 2,
+   "tags": [
+    "down6",
+    "down22",
+    "down38",
+    "down54",
+    "out14",
+    "out30",
+    "o47",
+    "out62"
+   ]
+  },
+  {
+   "round": 8,
+   "offset": 14,
+   "downs": [
+    "down14",
+    "down30",
+    "down46",
+    "down62"
+   ],
+   "mixers": [
+    "out22",
+    "out38",
+    "o55",
+    "out6"
+   ],
+   "mixer_targets": [
+    22,
+    38,
+    54,
+    6
+   ],
+   "shifts": [
+    0,
+    0,
+    1,
+    0
+   ],
+   "attn_slot": 2,
+   "tags": [
+    "down14",
+    "down30",
+    "down46",
+    "down62",
+    "out22",
+    "out38",
+    "o55",
+    "out6"
+   ]
+  },
+  {
+   "round": 9,
+   "offset": 1,
+   "downs": [
+    "down1",
+    "down17",
+    "down33",
+    "down49"
+   ],
+   "mixers": [
+    "o7",
+    "out25",
+    "out41",
+    "out57"
+   ],
+   "mixer_targets": [
+    9,
+    25,
+    41,
+    57
+   ],
+   "shifts": [
+    -2,
+    0,
+    0,
+    0
+   ],
+   "attn_slot": 0,
+   "tags": [
+    "down1",
+    "down17",
+    "down33",
+    "down49",
+    "o7",
+    "out25",
+    "out41",
+    "out57"
+   ]
+  },
+  {
+   "round": 10,
+   "offset": 9,
+   "downs": [
+    "down9",
+    "down25",
+    "down41",
+    "down57"
+   ],
+   "mixers": [
+    "o15",
+    "out33",
+    "out49",
+    "out1"
+   ],
+   "mixer_targets": [
+    17,
+    33,
+    49,
+    1
+   ],
+   "shifts": [
+    -2,
+    0,
+    0,
+    0
+   ],
+   "attn_slot": 0,
+   "tags": [
+    "down9",
+    "down25",
+    "down41",
+    "down57",
+    "o15",
+    "out33",
+    "out49",
+    "out1"
+   ]
+  },
+  {
+   "round": 11,
+   "offset": 5,
+   "downs": [
+    "down5",
+    "down21",
+    "down37",
+    "down53"
+   ],
+   "mixers": [
+    "out13",
+    "o27",
+    "out45",
+    "out61"
+   ],
+   "mixer_targets": [
+    13,
+    29,
+    45,
+    61
+   ],
+   "shifts": [
+    0,
+    -2,
+    0,
+    0
+   ],
+   "attn_slot": 1,
+   "tags": [
+    "down5",
+    "down21",
+    "down37",
+    "down53",
+    "out13",
+    "o27",
+    "out45",
+    "out61"
+   ]
+  },
+  {
+   "round": 12,
+   "offset": 13,
+   "downs": [
+    "down13",
+    "down29",
+    "down45",
+    "down61"
+   ],
+   "mixers": [
+    "out21",
+    "out37",
+    "out53",
+    "o3"
+   ],
+   "mixer_targets": [
+    21,
+    37,
+    53,
+    5
+   ],
+   "shifts": [
+    0,
+    0,
+    0,
+    -2
+   ],
+   "attn_slot": 3,
+   "tags": [
+    "down13",
+    "down29",
+    "down45",
+    "down61",
+    "out21",
+    "out37",
+    "out53",
+    "o3"
+   ]
+  },
+  {
+   "round": 13,
+   "offset": 3,
+   "downs": [
+    "down3",
+    "down19",
+    "down35",
+    "down51"
+   ],
+   "mixers": [
+    "out12",
+    "out28",
+    "o43",
+    "out58"
+   ],
+   "mixer_targets": [
+    11,
+    27,
+    43,
+    59
+   ],
+   "shifts": [
+    1,
+    1,
+    0,
+    -1
+   ],
+   "attn_slot": 2,
+   "tags": [
+    "down3",
+    "down19",
+    "down35",
+    "down51",
+    "out12",
+    "out28",
+    "o43",
+    "out58"
+   ]
+  },
+  {
+   "round": 14,
+   "offset": 11,
+   "downs": [
+    "down11",
+    "down27",
+    "down43",
+    "down59"
+   ],
+   "mixers": [
+    "out20",
+    "o35",
+    "out50",
+    "out4"
+   ],
+   "mixer_targets": [
+    19,
+    35,
+    51,
+    3
+   ],
+   "shifts": [
+    1,
+    0,
+    -1,
+    1
+   ],
+   "attn_slot": 1,
+   "tags": [
+    "down11",
+    "down27",
+    "down43",
+    "down59",
+    "out20",
+    "o35",
+    "out50",
+    "out4"
+   ]
+  },
+  {
+   "round": 15,
+   "offset": 7,
+   "downs": [
+    "down7",
+    "down23",
+    "down39",
+    "down55"
+   ],
+   "mixers": [
+    "out16",
+    "out32",
+    "out46",
+    "o63"
+   ],
+   "mixer_targets": [
+    15,
+    31,
+    47,
+    63
+   ],
+   "shifts": [
+    1,
+    1,
+    -1,
+    0
+   ],
+   "attn_slot": 3,
+   "tags": [
+    "down7",
+    "down23",
+    "down39",
+    "down55",
+    "out16",
+    "out32",
+    "out46",
+    "o63"
+   ]
+  },
+  {
+   "round": 16,
+   "offset": 15,
+   "downs": [
+    "down15",
+    "down31",
+    "down47",
+    "down63"
+   ],
+   "mixers": [
+    "o23",
+    "out40",
+    "out54",
+    "out8"
+   ],
+   "mixer_targets": [
+    23,
+    39,
+    55,
+    7
+   ],
+   "shifts": [
+    0,
+    1,
+    -1,
+    1
+   ],
+   "attn_slot": 0,
+   "tags": [
+    "down15",
+    "down31",
+    "down47",
+    "down63",
+    "o23",
+    "out40",
+    "out54",
+    "out8"
+   ]
+  }
+ ]
+}
