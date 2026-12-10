@@ -659,5 +659,17 @@
   "line": "all",
   "decisions": 0,
   "note": "w314 (12-08): F-OOD = 300 docs from new public sources (mC4 non-English 25-30 languages, Rosetta Code, NuminaMath-LEAN Lean 4 proofs, Codeforces-CoTs, Toucan / ToolACE tool-use chats, Public Domain Review essays + Python PEPs); <= 16,384 tokens; fresh judge pool, halves A / B; never trained / selected on; excluded from any training from now on"
+ },
+ "golden-f338cx": {
+  "role": "judge",
+  "line": "all",
+  "decisions": 0,
+  "note": "w338 (12-10): F2-CX = xgap-v1 holdout documents no golden / training set / judge / w314 pool ever used (multilingual text / chat, code languages, tool chats, long docs / chats), <= 16,384 tokens; fresh judge pool, halves A / B by document in fresh-1210/cx/halves.json; A decides, B = final verify once; never trained / selected on; excluded from any training from now on"
+ },
+ "golden-f338xc": {
+  "role": "judge",
+  "line": "all",
+  "decisions": 0,
+  "note": "w338 (12-10): F2-XC = xcorp-v1 documents (calib category mix, no agentic) whose 13-gram windows hit no golden / training token file on box2 (incl. F-CX / F-XC / F-OOD / LC) and no w314 pool document; <= 16,384 tokens; fresh judge pool, halves A / B; A confirms, B = final verify once; never trained / selected on; excluded from any training from now on"
  }
 }

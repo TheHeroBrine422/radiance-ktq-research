@@ -1,0 +1,28 @@
+F-CX(w314): 1 files, 662015 unique windows (0s)
+F-OOD(w314): 1 files, 830006 unique windows (1s)
+F-XC(w314): 1 files, 644026 unique windows (1s)
+LC(w335): 1 files, 197252 unique windows (1s)
+calib: 1 files, 8988469 unique windows (11s)
+other-goldens: 35 files, 30464907 unique windows (51s)
+public: 2 files, 1484200 unique windows (53s)
+train-mix(xc8k/tr32k/tset): 8 files, 21173546 unique windows (79s)
+cx
+  F-CX(w314)                   SCORED windows: any   37 >=10w    7 >=40w    1 >=10%   0 max 0.071 (50) ['f338-cx-0070', 'f338-cx-0149'] | ALL windows: any   73 >=10%  15 max 0.590
+  F-OOD(w314)                  SCORED windows: any    8 >=10w    0 >=40w    0 >=10%   0 max 0.061 (4) ['f338-cx-0184', 'f338-cx-0168'] | ALL windows: any   21 >=10%   7 max 0.525
+  F-XC(w314)                   SCORED windows: any   21 >=10w    9 >=40w    3 >=10%   3 max 0.381 (119) ['f338-cx-0200', 'f338-cx-0145'] | ALL windows: any   29 >=10%  10 max 0.782
+  LC(w335)                     SCORED windows: any    2 >=10w    0 >=40w    0 >=10%   0 max 0.001 (1) ['f338-cx-0087', 'f338-cx-0062'] | ALL windows: any    2 >=10%   0 max 0.001
+  calib                        SCORED windows: any   56 >=10w   17 >=40w    3 >=10%   8 max 0.405 (119) ['f338-cx-0200', 'f338-cx-0145'] | ALL windows: any   61 >=10%   9 max 0.595
+  other-goldens                SCORED windows: any  127 >=10w   36 >=40w    8 >=10%  15 max 0.405 (164) ['f338-cx-0200', 'f338-cx-0145'] | ALL windows: any  137 >=10%  40 max 0.940
+  public                       SCORED windows: any   26 >=10w    9 >=40w    0 >=10%   4 max 0.306 (19) ['f338-cx-0168', 'f338-cx-0200'] | ALL windows: any   32 >=10%   7 max 0.541
+  train-mix(xc8k/tr32k/tset)   SCORED windows: any   71 >=10w   15 >=40w    4 >=10%   6 max 0.379 (122) ['f338-cx-0184', 'f338-cx-0168'] | ALL windows: any  100 >=10%  28 max 0.906
+  F2(xc)                       SCORED windows: any   19 >=10w    7 >=40w    3 >=10%   4 max 0.278 (105) ['f338-cx-0168', 'f338-cx-0145'] | ALL windows: any   25 >=10%   7 max 0.563
+xc
+  F-CX(w314)                   SCORED windows: any   56 >=10w   11 >=40w    0 >=10%   3 max 0.269 (35) ['f338-xc-0170', 'f338-xc-0134'] | ALL windows: any   87 >=10%  30 max 0.599
+  F-OOD(w314)                  SCORED windows: any   23 >=10w    1 >=40w    0 >=10%   0 max 0.025 (12) ['f338-xc-0139', 'f338-xc-0126'] | ALL windows: any   84 >=10%  27 max 0.586
+  F-XC(w314)                   SCORED windows: any   93 >=10w   24 >=40w    3 >=10%   8 max 0.318 (105) ['f338-xc-0182', 'f338-xc-0159'] | ALL windows: any  100 >=10%  33 max 0.604
+  LC(w335)                     SCORED windows: any    4 >=10w    0 >=40w    0 >=10%   0 max 0.005 (6) ['f338-xc-0139', 'f338-xc-0132'] | ALL windows: any   82 >=10%   0 max 0.091
+  calib                        SCORED windows: any  109 >=10w   35 >=40w   10 >=10%  12 max 0.419 (106) ['f338-xc-0178', 'f338-xc-0182'] | ALL windows: any  110 >=10%  32 max 0.693
+  other-goldens                SCORED windows: any  112 >=10w   42 >=40w   12 >=10%  13 max 0.581 (119) ['f338-xc-0178', 'f338-xc-0182'] | ALL windows: any  113 >=10%  32 max 0.946
+  public                       SCORED windows: any   76 >=10w   13 >=40w    1 >=10%   5 max 0.273 (67) ['f338-xc-0182', 'f338-xc-0178'] | ALL windows: any   95 >=10%  30 max 0.591
+  train-mix(xc8k/tr32k/tset)   SCORED windows: any  123 >=10w   53 >=40w   14 >=10%  16 max 0.316 (119) ['f338-xc-0159', 'f338-xc-0182'] | ALL windows: any  126 >=10%  36 max 0.978
+  F2(cx)                       SCORED windows: any   28 >=10w    4 >=40w    1 >=10%   4 max 0.263 (105) ['f338-xc-0159', 'f338-xc-0182'] | ALL windows: any   37 >=10%  23 max 0.496
