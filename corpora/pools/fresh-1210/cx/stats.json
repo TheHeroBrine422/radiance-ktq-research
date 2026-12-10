@@ -1,0 +1,92 @@
+{
+ "pool": "cx",
+ "docs": 301,
+ "tokens": 782786,
+ "gen_rows": 749924,
+ "max_tokens": 16179,
+ "cut_docs": 24,
+ "halves": {
+  "A": {
+   "docs": 149,
+   "tokens": 384867,
+   "gen_rows": 366148
+  },
+  "B": {
+   "docs": 152,
+   "tokens": 397919,
+   "gen_rows": 383776
+  }
+ },
+ "categories": {
+  "books": {
+   "docs": 11,
+   "tokens": 173196,
+   "gen_rows": 173185
+  },
+  "chat": {
+   "docs": 75,
+   "tokens": 47662,
+   "gen_rows": 29021
+  },
+  "code": {
+   "docs": 52,
+   "tokens": 134634,
+   "gen_rows": 134582
+  },
+  "encyclopedic": {
+   "docs": 5,
+   "tokens": 55496,
+   "gen_rows": 55491
+  },
+  "legal": {
+   "docs": 4,
+   "tokens": 48751,
+   "gen_rows": 48747
+  },
+  "multilingual": {
+   "docs": 94,
+   "tokens": 82139,
+   "gen_rows": 82045
+  },
+  "science": {
+   "docs": 11,
+   "tokens": 147503,
+   "gen_rows": 147492
+  },
+  "textbook": {
+   "docs": 4,
+   "tokens": 57460,
+   "gen_rows": 57456
+  },
+  "tools": {
+   "docs": 44,
+   "tokens": 25120,
+   "gen_rows": 11081
+  },
+  "web": {
+   "docs": 1,
+   "tokens": 10825,
+   "gen_rows": 10824
+  }
+ },
+ "chunks": [
+  {
+   "k": 0,
+   "file": "xg-fin.c0.jsonl",
+   "docs": 27,
+   "tokens": 407383,
+   "max_tokens": 16179,
+   "rows": 407356,
+   "gen_rows": 407356
+  },
+  {
+   "k": 1,
+   "file": "xg-fin.c1.jsonl",
+   "docs": 274,
+   "tokens": 375403,
+   "max_tokens": 11515,
+   "rows": 375129,
+   "gen_rows": 342568
+  }
+ ]
+}
