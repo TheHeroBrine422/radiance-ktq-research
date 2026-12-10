@@ -1,8 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 465181e57d919023aa246d1c32e96ed59f643c36 Mon Sep 17 00:00:00 2001
 From: Hero <caleb@calebgj.io>
 Date: Mon, 7 Dec 2026 05:31:59 +0000
-Subject: [PATCH] plugin/exl3import: the four headers core/format reads, back
- in the tree
+Subject: [PATCH 01/10] plugin/exl3import: the four headers core/format reads,
+ back in the tree
 
 radiance 2.4.0 moved the exl3i importer (plugin/exl3import) out of tree, and
 core/format/final_trunk.cpp and radfile.cpp's manifest (exl3i_encoding.h: the

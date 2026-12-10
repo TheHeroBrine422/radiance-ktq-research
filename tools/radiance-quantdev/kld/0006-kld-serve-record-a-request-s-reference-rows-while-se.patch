@@ -1,8 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 0e13b53ea7a4db2c3037ec78b67f8bccbac229ab Mon Sep 17 00:00:00 2001
 From: Hero <caleb@calebgj.io>
 Date: Thu, 5 Nov 2026 00:36:16 +0000
-Subject: [PATCH] kld-serve: record a request's reference rows while serving
- (--kld-serve DIR)
+Subject: [PATCH 6/9] kld-serve: record a request's reference rows while
+ serving (--kld-serve DIR)
 
 A request may carry `record` ({top, tag, source?, score_from?, gen?}) on
 /v1/completions and /v1/chat/completions. It runs as any other; once it has
@@ -52,10 +52,10 @@ the vendored nlohmann DOM; vet_keys keeps 2.3.0's return_tokens / return_token_i
  17 files changed, 512 insertions(+), 57 deletions(-)
 
 diff --git a/core/config.cpp b/core/config.cpp
-index 89c65e8b..2ac62048 100644
+index f2749bfe..83cccb4a 100644
 --- a/core/config.cpp
 +++ b/core/config.cpp
-@@ -1536,6 +1536,16 @@ const std::vector<ConfigOpt>& config_opts() {
+@@ -1609,6 +1609,16 @@ const std::vector<ConfigOpt>& config_opts() {
                  "--kld-lora only for documents whose source starts with PREFIX; the\n"
                  "                                    rest run as the base, in the same steps (a mixed batch)",
                  &Config::kld_lora_sources, "every document"),
@@ -72,7 +72,7 @@ index 89c65e8b..2ac62048 100644
  
          opt_str("--diagnose", "DIR",
                  "instead of serving, run a fixed workload on this engine and write\n"
-@@ -1870,6 +1880,15 @@ int config_parse(int argc, char** argv, Config* c) {
+@@ -1952,6 +1962,15 @@ int config_parse(int argc, char** argv, Config* c) {
                  "--kld-ref, --calib-corpus or --debug-graph");
          return RAD_E_INVAL;
      }
@@ -89,29 +89,29 @@ index 89c65e8b..2ac62048 100644
      /* Runtime LoRA: the slot flags need slots, the named adapters must fit them, and KL mode's
       * adapter is one of them. */
 diff --git a/core/engine.cpp b/core/engine.cpp
-index 3aad50e4..c4071662 100644
+index faeb5646..c6df2194 100644
 --- a/core/engine.cpp
 +++ b/core/engine.cpp
-@@ -9,6 +9,7 @@
- #include "gen/video_driver.h"
+@@ -10,6 +10,7 @@
  #include "gen/shape_driver.h"
+ #include "gen/filter_driver.h"
  #include "kld.h"
 +#include "kld_serve.h"
  #include "mm/processor.h"
  #include "mm/media.h"
  
-@@ -1326,6 +1327,7 @@ void Engine::rank_loop(int index) {
-                 if (bst >= 0) {
-                     /* The scored rows first: the sampler may rewrite a row in place. */
+@@ -1433,6 +1434,7 @@ void Engine::rank_loop(int index) {
                      if (b->draft_pass == 0 && !score_rows_.empty()) s = issue_scored_rows(r);
+                     if (s >= 0 && b->draft_pass == 0 && !think_exit_rows_.empty())
+                         s = issue_think_exit_rows(r);
 +                    if (s >= 0 && b->draft_pass == 0 && kld_n_ > 0) s = issue_kld_rows(r);
                      if (s >= 0) s = r.sampler.run(&r.ctx, r.program.logits_buf, r.tok_buf);
                      if (s < 0) {
                          RAD_ERR("rank %d step %d: sampler: %s", index, b->step, rad_strerror(s));
-@@ -1552,6 +1554,14 @@ int Engine::step_loop() {
-         }
+@@ -1668,6 +1670,14 @@ int Engine::step_loop() {
          so.n_rows = logit_row;
          if (const int ss = stage_scored_rows(plan, so, cancel); ss < 0) return fail_loop(ss);
+         stage_think_exit_rows(plan, so);
 +        /* The scored rows (Request::score) follow the sampler's; a step issued ahead has none
 +         * (Scheduler::step_next_locked). */
 +        kld_row0_ = so.n_rows;
@@ -123,7 +123,7 @@ index 3aad50e4..c4071662 100644
  
          /* The sampler's host work, run while the ranks enqueue (see build_mu_ in engine.h). It
           * touches only request state and host grammar automata; Sampler::run issues the uploads
-@@ -1809,7 +1819,7 @@ int Engine::step_loop() {
+@@ -1943,7 +1953,7 @@ int Engine::step_loop() {
          /* The step's sampler chain, verify op included, has returned: one line at the first
           * coupled verify that actually completed. */
          couple_verify_evidence(b->step);
@@ -132,7 +132,7 @@ index 3aad50e4..c4071662 100644
              st = score_rows(b, so);
              if (st < 0) return fail_loop(st);
          }
-@@ -5456,6 +5466,18 @@ int Engine::run_server() {
+@@ -5877,6 +5887,18 @@ int Engine::run_server() {
          }
          return rc;
      };
@@ -152,18 +152,18 @@ index 3aad50e4..c4071662 100644
       * default through this; nothing rebuilds a graph, so a toggle takes effect on the next request
       * and leaves the running ones alone. */
 diff --git a/core/engine.h b/core/engine.h
-index f7f170f5..dca64978 100644
+index 5a74aeb2..b53ebe45 100644
 --- a/core/engine.h
 +++ b/core/engine.h
-@@ -62,6 +62,7 @@ void sweep_buffers_keep(bool on);
+@@ -63,6 +63,7 @@ void sweep_buffers_keep(bool on);
  void sweep_buffers_trim();
  
  class Kld;
 +class KldStore;
  class StallWatch;
- namespace gen { class Driver; class AudioDriver; class VideoDriver; class ShapeDriver; struct IPassDriver; }
- namespace server { class Sink; class Front; class Server; }
-@@ -1189,6 +1190,18 @@ private:
+ namespace gen { class Driver; class AudioDriver; class VideoDriver; class ShapeDriver; class FilterDriver;
+                 struct IPassDriver; }
+@@ -1216,6 +1217,18 @@ private:
      std::unique_ptr<Kld> kld_;
      std::vector<float*>  kld_host_;
      std::vector<int64_t> kld_vocab0_, kld_width_;   /* per rank read: its logits columns */
@@ -183,10 +183,10 @@ index f7f170f5..dca64978 100644
       * its token count (RadBuildCtx::calib_tokens), submitted as plain prefill requests. */
      int  run_calib();
 diff --git a/core/engine_bringup.cpp b/core/engine_bringup.cpp
-index 44588e74..d1068a06 100644
+index 5909d69e..063476c2 100644
 --- a/core/engine_bringup.cpp
 +++ b/core/engine_bringup.cpp
-@@ -1159,8 +1159,16 @@ RadBuildCtx Engine::build_ctx(int rank, int64_t max_tok) const {
+@@ -1206,8 +1206,16 @@ RadBuildCtx Engine::build_ctx(int rank, int64_t max_tok) const {
      bc.max_enc_patches = cfg_.mm_max_patches > 0 ? cfg_.mm_max_patches : 0;
      bc.max_audio_frames = cfg_.mm_audio_frames > 0 ? cfg_.mm_audio_frames : 0;
      /* A row at every token of the step plus the sampler's one row per sequence before them
@@ -424,10 +424,10 @@ index 063199ff..2566b6fc 100644
                  *why = fmt("%s is not a %s reference", mpath.c_str(), kFormatTop);
                  return RAD_E_FORMAT;
 diff --git a/core/rad_core.h b/core/rad_core.h
-index 885d1491..ea63583b 100644
+index 9d23fa05..a7100c1c 100644
 --- a/core/rad_core.h
 +++ b/core/rad_core.h
-@@ -42,6 +42,7 @@ class Tokenizer;
+@@ -43,6 +43,7 @@ class Tokenizer;
  class ChatTemplate;
  class RadFile;
  class Engine;
@@ -435,7 +435,7 @@ index 885d1491..ea63583b 100644
  
  /* ================================================================== plugin layer */
  
-@@ -877,9 +878,12 @@ struct Request {
+@@ -890,9 +891,12 @@ struct Request {
  
      /* A logits row at every prompt position, not only the last: each trunk step carrying this
       * prompt names all its tokens in `out_ids` after the sampler's rows, and the engine hands them
@@ -450,7 +450,7 @@ index 885d1491..ea63583b 100644
  
      /* End of a prefix other requests will start from, in prompt tokens; 0 for none. With linear
       * state, a prefix hit resumes from a state checkpoint, written only on the checkpoint interval
-@@ -1411,6 +1415,14 @@ struct Config {
+@@ -1432,6 +1436,14 @@ struct Config {
      std::string kld_out;                /* --kld-out FILE: the report as JSON, rows beside it */
      std::string kld_progress;           /* --kld-progress FILE: a line a document as it finishes */
      bool kld() const { return !kld_record.empty() || !kld_ref.empty(); }
@@ -466,7 +466,7 @@ index 885d1491..ea63583b 100644
      /* ---------------- DIAGNOSIS (core/diag/diagnose.h, core/engine_diagnose.cpp) ----------------
       *
 diff --git a/core/sched/batch.cpp b/core/sched/batch.cpp
-index 4f1ac081..d4785896 100644
+index 71fb5f72..b08b661a 100644
 --- a/core/sched/batch.cpp
 +++ b/core/sched/batch.cpp
 @@ -98,9 +98,10 @@ void BatchBuilder::carve(Set& s, char* h) {
@@ -482,7 +482,7 @@ index 4f1ac081..d4785896 100644
  
      int64_t oh = 0, od = 0;
      auto pair = [&](int32_t** ph, int32_t** pd, int64_t n) {
-@@ -1307,17 +1308,20 @@ const RadBatch* BatchBuilder::build(const StepPlan& plan, const IKVManager& kv,
+@@ -1325,17 +1326,20 @@ const RadBatch* BatchBuilder::build(const StepPlan& plan, const IKVManager& kv,
      /* Scored rows (Request::score): one per token of a scoring entry's prefill chunk, in entry
       * order (the order Engine::score_rows maps back). Appended after the sampled rows so the
       * sampler and the card's acceptance (dev_out) never see them. Trunk passes only. */
@@ -509,10 +509,10 @@ index 4f1ac081..d4785896 100644
          }
      }
 diff --git a/core/sched/batch.h b/core/sched/batch.h
-index 36bee11c..4e17f45a 100644
+index a93bd2aa..8bcd7f7a 100644
 --- a/core/sched/batch.h
 +++ b/core/sched/batch.h
-@@ -77,6 +77,12 @@ struct StepEntry {
+@@ -79,6 +79,12 @@ struct StepEntry {
      int32_t dev_aux = 0;
  };
  
@@ -526,10 +526,10 @@ index 36bee11c..4e17f45a 100644
      std::vector<StepEntry> e;
      int64_t n_tok = 0;
 diff --git a/core/sched/scheduler.cpp b/core/sched/scheduler.cpp
-index 4153bf7a..2b29a7a4 100644
+index 434b1300..63573edc 100644
 --- a/core/sched/scheduler.cpp
 +++ b/core/sched/scheduler.cpp
-@@ -1609,6 +1609,8 @@ int64_t Scheduler::plan_chunk(int64_t n_computed, int64_t n_target, int64_t budg
+@@ -1645,6 +1645,8 @@ int64_t Scheduler::plan_chunk(int64_t n_computed, int64_t n_target, int64_t budg
                                int64_t* checkpoint_pos, int64_t keep_at, const Request* r) const {
      if (checkpoint_pos) *checkpoint_pos = -1;
      int64_t remaining = n_target - n_computed;
@@ -538,7 +538,7 @@ index 4153bf7a..2b29a7a4 100644
      if (remaining <= 0 || budget <= 0) return 0;
  
      int64_t want = remaining < budget ? remaining : budget;
-@@ -2144,7 +2146,8 @@ int Scheduler::admit_one(SchedReq& s, int64_t budget, int64_t reserve,
+@@ -2180,7 +2182,8 @@ int Scheduler::admit_one(SchedReq& s, int64_t budget, int64_t reserve,
          return kAdmitWait;
      }
  
@@ -548,7 +548,7 @@ index 4153bf7a..2b29a7a4 100644
          /* Restore before the lookup, which stops at the first block the tiers hold. This is
           * where a cold session gets its context back for the cost of a copy instead of a
           * prefill.
-@@ -2645,6 +2648,7 @@ const RadBatch* Scheduler::step(int* status) {
+@@ -2681,6 +2684,7 @@ const RadBatch* Scheduler::step(int* status) {
      step_decode_tok_ = 0;
      mixed_target_prefill_planned_ = 0;
      mixed_target_prefill_continues_ = false;
@@ -556,7 +556,7 @@ index 4153bf7a..2b29a7a4 100644
  
      /* A preempted prefill waits for the whole-recompute gate so it cannot loop. That wait is
       * bounded here, for every overdue preempted request, not only the queue head: a head that
-@@ -2905,8 +2909,9 @@ const RadBatch* Scheduler::step(int* status) {
+@@ -2941,8 +2945,9 @@ const RadBatch* Scheduler::step(int* status) {
              }
              /* A prefill with no room left does not end the walk: it takes nothing this step, but
               * a decode row behind it needs only 1 + its window. With --busy-prefill-chunk off the
@@ -568,7 +568,7 @@ index 4153bf7a..2b29a7a4 100644
          } else {
              /* A verify step is 1 + n_draft query rows, which is why attention kernels take a
               * query length (spec §10). */
-@@ -3110,6 +3115,7 @@ const RadBatch* Scheduler::step(int* status) {
+@@ -3146,6 +3151,7 @@ const RadBatch* Scheduler::step(int* status) {
          if (ckpt > 0) reserve_ckpt(e, r, ckpt, (int32_t)(ckpt - r.n_computed - 1));
          s.entry = (int32_t)plan_.e.size();
          s.sched_tokens = (int32_t)want;
@@ -576,7 +576,7 @@ index 4153bf7a..2b29a7a4 100644
          plan_.e.push_back(e);
          plan_.n_tok += want;
          if (prefill && mixed_target_active_) {
-@@ -3154,8 +3160,10 @@ const RadBatch* Scheduler::step(int* status) {
+@@ -3190,8 +3196,10 @@ const RadBatch* Scheduler::step(int* status) {
                  continue;
              }
              /* Media first: a request whose items are not encoded keeps its place and the next is
@@ -588,7 +588,7 @@ index 4153bf7a..2b29a7a4 100644
              /* Leave one share for the next queued request when there is one and a slot for it
               * (busy_cap). Embed inputs are whole-or-nothing, so a share could only turn their
               * admission into a refusal. */
-@@ -3281,6 +3289,7 @@ const RadBatch* Scheduler::step(int* status) {
+@@ -3317,6 +3325,7 @@ const RadBatch* Scheduler::step(int* status) {
              if (s.pending_ckpt > 0)
                  reserve_ckpt(e, r, s.pending_ckpt, (int32_t)(s.pending_ckpt - r.n_computed - 1));
              s.entry = (int32_t)plan_.e.size();
@@ -596,7 +596,7 @@ index 4153bf7a..2b29a7a4 100644
              plan_.e.push_back(e);
              plan_.n_tok += s.sched_tokens;
              if (mixed_target_active_) {
-@@ -3320,11 +3329,13 @@ const RadBatch* Scheduler::step(int* status) {
+@@ -3356,11 +3365,13 @@ const RadBatch* Scheduler::step(int* status) {
              const int64_t left = std::max<int64_t>(0, mixed_target_.cap() - other);
              limit = std::min(limit, std::max(had, left));
          }
@@ -610,7 +610,7 @@ index 4153bf7a..2b29a7a4 100644
              e.n_tokens = (int32_t)grown;
              e.produces_token = (r.n_computed + grown >= s.seq_len());
              if (ckpt > 0) reserve_ckpt(e, r, ckpt, (int32_t)(ckpt - r.n_computed - 1));
-@@ -3682,6 +3693,9 @@ const RadBatch* Scheduler::step_next_locked() {
+@@ -3718,6 +3729,9 @@ const RadBatch* Scheduler::step_next_locked() {
           * prefill. Scored rows only -- every other decode keeps the step of overlap it had. */
          if (r.token_scores && r.max_tokens > 0 &&
              (int64_t)r.output.size() + 1 >= r.max_tokens) return nullptr;
@@ -621,10 +621,10 @@ index 4153bf7a..2b29a7a4 100644
          /* The furthest context the row can reach: every position this step verifies committed,
           * counted from the last commit rather than this step's own bound (which would add a
 diff --git a/core/sched/scheduler.h b/core/sched/scheduler.h
-index 03e5042b..97a58d36 100644
+index 1d6114d4..ed7c04e2 100644
 --- a/core/sched/scheduler.h
 +++ b/core/sched/scheduler.h
-@@ -1025,6 +1025,10 @@ private:
+@@ -1036,6 +1036,10 @@ private:
      void record_no_step(int64_t, int64_t) {}
      void (Scheduler::*record_step_)(int64_t, int64_t) = &Scheduler::record_no_step;
      diag::StepRing step_ring_;
@@ -636,7 +636,7 @@ index 03e5042b..97a58d36 100644
       * prefilling requests the last step() held back. step_next_locked stops issuing ahead once
       * the hold is spent, or the chunk would wait as long as the decoders keep stepping ahead. */
 diff --git a/core/server/oai.cpp b/core/server/oai.cpp
-index 60c156ed..044629f7 100644
+index 3e740f98..457185fe 100644
 --- a/core/server/oai.cpp
 +++ b/core/server/oai.cpp
 @@ -4,6 +4,7 @@
@@ -750,7 +750,7 @@ index 60c156ed..044629f7 100644
      r->max_tokens = (int32_t)(mt > 0 ? mt : mt < 0 ? 0 : lim.default_max_tokens);
  
 diff --git a/core/server/oai.h b/core/server/oai.h
-index 6ec919a6..bb86afc7 100644
+index d723bd1e..2f77835d 100644
 --- a/core/server/oai.h
 +++ b/core/server/oai.h
 @@ -79,6 +79,20 @@ struct PromptInput {
@@ -793,7 +793,7 @@ index 6ec919a6..bb86afc7 100644
      /* The deployment's default reasoning effort; empty uses the template's own default. Needed
       * because a template's default is not always servable: Qwen3.8's is `xhigh`, which on a
 diff --git a/core/server/server.cpp b/core/server/server.cpp
-index 2e9b97f9..9035218a 100644
+index 7664e2ce..ee1c14a6 100644
 --- a/core/server/server.cpp
 +++ b/core/server/server.cpp
 @@ -1,6 +1,7 @@
@@ -811,8 +811,8 @@ index 2e9b97f9..9035218a 100644
 +    lim_.kld_serve = deps_.kld != nullptr;
      lim_.default_reasoning_effort = opt_.default_reasoning_effort;
      lim_.default_thinking_budget = opt_.default_thinking_budget;
-     lim_.default_sampling = opt_.default_sampling;
-@@ -498,7 +500,8 @@ void Server::log_admitted(const OaiRequest& r) const {
+     lim_.reasoning_effort_budgets = opt_.reasoning_effort_budgets;
+@@ -521,7 +523,8 @@ void Server::log_admitted(const OaiRequest& r) const {
  /* ------------------------------------------------------------------ submission */
  
  int Server::submit_all(const OaiRequest& r, std::vector<Generation>* gens, ApiError* err,
@@ -822,7 +822,7 @@ index 2e9b97f9..9035218a 100644
      const int n_choices = r.n_choices();
      gens->reserve((size_t)n_choices);
  
-@@ -652,6 +655,10 @@ int Server::submit_all(const OaiRequest& r, std::vector<Generation>* gens, ApiEr
+@@ -675,6 +678,10 @@ int Server::submit_all(const OaiRequest& r, std::vector<Generation>* gens, ApiEr
              rq.lora_uid = lora_uid;
              rq.parcel_in = parcel;
              g.lora_hold = lora_hold;
@@ -833,7 +833,7 @@ index 2e9b97f9..9035218a 100644
              rq.sink = g.sink.get();
              rqs.push_back(std::move(rq));
              gens->push_back(std::move(g));
-@@ -981,7 +988,7 @@ bool Server::pump(std::vector<Generation>& gens, const OaiRequest& r) {
+@@ -1004,7 +1011,7 @@ bool Server::pump(std::vector<Generation>& gens, const OaiRequest& r) {
              progress = true;
              for (size_t i = 0; i < n; ++i) {
                  g.think.push(r.sp.reasoning, buf[i].token);
@@ -842,7 +842,7 @@ index 2e9b97f9..9035218a 100644
                      g.tokens.push_back(buf[i].token);
                  std::string piece = g.detok->push(buf[i].token);
                  if (!piece.empty()) g.text += piece;
-@@ -1217,6 +1224,7 @@ void Server::record(const OaiRequest& r, const std::vector<Generation>& gens, Fi
+@@ -1240,6 +1247,7 @@ void Server::record(const OaiRequest& r, const std::vector<Generation>& gens, Fi
  
  HttpResponse Server::blocking_completion(const HttpRequest& req, OaiRequest& r) {
      r.t_received_ns = req.t_received_ns;
@@ -850,7 +850,7 @@ index 2e9b97f9..9035218a 100644
      std::vector<Generation> gens;
      ApiError err;
      const int sub = submit_all(r, &gens, &err, &req.closed);
-@@ -1297,6 +1305,26 @@ HttpResponse Server::blocking_completion(const HttpRequest& req, OaiRequest& r)
+@@ -1320,6 +1328,26 @@ HttpResponse Server::blocking_completion(const HttpRequest& req, OaiRequest& r)
          }
      }
  
@@ -877,7 +877,7 @@ index 2e9b97f9..9035218a 100644
      record(r, gens, overall);
      retire(gens);
      release(r.n_choices());
-@@ -1316,10 +1344,131 @@ HttpResponse Server::blocking_completion(const HttpRequest& req, OaiRequest& r)
+@@ -1339,10 +1367,131 @@ HttpResponse Server::blocking_completion(const HttpRequest& req, OaiRequest& r)
                         : r.endpoint == Endpoint::Chat
                             ? chat_completion_body(r, choices, usage, timings)
                             : text_completion_body(r, choices, usage, timings);
@@ -1009,7 +1009,7 @@ index 2e9b97f9..9035218a 100644
  /* ------------------------------------------------------------------ llama-server's native shape */
  
  /* What a request was served with, under llama-server's names: its `generation_settings`. */
-@@ -1823,6 +1972,17 @@ HttpResponse Server::handle_messages(const HttpRequest& req) {
+@@ -1848,6 +1997,17 @@ HttpResponse Server::handle_messages(const HttpRequest& req) {
  
  HttpResponse Server::serve(const HttpRequest& req, OaiRequest& r) {
      r.peer = req.peer;
@@ -1028,10 +1028,10 @@ index 2e9b97f9..9035218a 100644
          return *no;
      log_admitted(r);
 diff --git a/core/server/server.h b/core/server/server.h
-index b8ed6b0a..d3acffb3 100644
+index 16c9f00c..5c225533 100644
 --- a/core/server/server.h
 +++ b/core/server/server.h
-@@ -36,6 +36,7 @@
+@@ -37,6 +37,7 @@
  #include <vector>
  
  namespace rad {
@@ -1039,16 +1039,16 @@ index b8ed6b0a..d3acffb3 100644
  namespace server {
  
  struct Deps {
-@@ -56,6 +57,8 @@ struct Deps {
-     IVideoGen*        videos  = nullptr;   /* absent -> /v1/videos is 501 */
+@@ -58,6 +59,8 @@ struct Deps {
      IShapeGen*        shapes  = nullptr;   /* absent -> /generate is 501 */
+     IImageFilter*     filter  = nullptr;   /* an upscaler: /v1/images/edits filters the picture */
      const SpeechFormat* speech = nullptr;  /* absent -> /v1/audio/transcriptions is 501 */
 +    /* --kld-serve's goldens (core/kld_serve.h); absent -> a request's `record` is refused. */
 +    KldStore*         kld     = nullptr;
  
      /* Engine-side state the server cannot see (per-card VRAM, the expert plane), as a snapshot
       * function since the server holds no device handle. The same function feeds the live view
-@@ -552,9 +555,11 @@ private:
+@@ -563,9 +566,11 @@ private:
      /* Wait, bounded, for the scheduler to finish everything it was told to cancel. */
      void  drain_graveyard(int timeout_ms);
  
@@ -1062,7 +1062,7 @@ index b8ed6b0a..d3acffb3 100644
      void  cancel_all(std::vector<Generation>& gens, bool count_disconnect);
      /* While `gens` run: once the client has left (499) or the server is stopping, every
       * generation is cancelled and retired, `n` queue places are released, and the answer is
-@@ -572,6 +577,16 @@ private:
+@@ -583,6 +588,16 @@ private:
      HttpResponse blocking_completion(const HttpRequest& req, OaiRequest& r);
      HttpResponse streaming_completion(const HttpRequest& req, OaiRequest& r);
  
@@ -1080,7 +1080,7 @@ index b8ed6b0a..d3acffb3 100644
       * realtime session makes, which its own lines account for. */
      void  record(const OaiRequest& r, const std::vector<Generation>& gens, Finish overall,
 diff --git a/tests/config_test.cpp b/tests/config_test.cpp
-index ccacebab..f5c3df39 100644
+index 2ce391bb..0953f992 100644
 --- a/tests/config_test.cpp
 +++ b/tests/config_test.cpp
 @@ -261,6 +261,29 @@ TEST(the_diagnose_mode_takes_its_own_flags_and_nothing_else) {
@@ -1113,7 +1113,7 @@ index ccacebab..f5c3df39 100644
  /* Runtime LoRA: the adapters reach their fields in order, the targets as sorted leaf names, and a
   * combination that would size slots no adapter uses, or name an adapter that is not served, is
   * refused by name. A text model's slot count against its adapters, and its targets, are checked
-@@ -788,6 +811,8 @@ const std::map<std::string, std::vector<std::string>>& legal_values() {
+@@ -792,6 +815,8 @@ const std::map<std::string, std::vector<std::string>>& legal_values() {
          { "--diagnose-prefill", { "1024,4096", "--diagnose", "/d" } },
          { "--diagnose-corpus", { "/c.jsonl", "--diagnose", "/d" } },
          { "--diagnose-baseline", { "/b.json", "--diagnose", "/d" } },

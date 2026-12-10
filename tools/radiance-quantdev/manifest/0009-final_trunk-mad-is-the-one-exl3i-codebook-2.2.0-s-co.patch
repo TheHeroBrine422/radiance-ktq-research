@@ -1,8 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 043e471fc655abed67a114f7e09a328272d45d41 Mon Sep 17 00:00:00 2001
 From: Hero <caleb@calebgj.io>
 Date: Fri, 27 Nov 2026 09:26:27 +0000
-Subject: [PATCH] final_trunk: mad is the one exl3i codebook (2.2.0's codebook
- cut): the stamp's mad or hash, no mul1 marker
+Subject: [PATCH 09/10] final_trunk: mad is the one exl3i codebook (2.2.0's
+ codebook cut): the stamp's mad or hash, no mul1 marker
 
 As 2.3.0's exl3_quant: codebook= and the level's stamp are authoritative (stamp_agrees: mad, or the stage-3
 levels' hash), the exporter's <name>.mul1 marker is not read, and mul1 / mul1i8 / mul1i4 are gone from the

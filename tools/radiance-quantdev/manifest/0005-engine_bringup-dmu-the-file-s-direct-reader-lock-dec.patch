@@ -1,8 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 0788bac43b6e3275a5af77f5abdfbed2f0f7fc2f Mon Sep 17 00:00:00 2001
 From: Hero <caleb@calebgj.io>
 Date: Tue, 17 Nov 2026 21:20:48 +0000
-Subject: [PATCH] engine_bringup: dmu (the file's direct reader lock) declared
- before fill, which takes it (the #185 port's build error)
+Subject: [PATCH 05/10] engine_bringup: dmu (the file's direct reader lock)
+ declared before fill, which takes it (the #185 port's build error)
 
 (cherry picked from commit 1bc771a138525d83b837c1f2f5a493614d4be97f)
 ---
@@ -10,10 +10,10 @@ Subject: [PATCH] engine_bringup: dmu (the file's direct reader lock) declared
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/core/engine_bringup.cpp b/core/engine_bringup.cpp
-index 8282a73a..c0b1d6bc 100644
+index 89048a59..db462b33 100644
 --- a/core/engine_bringup.cpp
 +++ b/core/engine_bringup.cpp
-@@ -4030,6 +4030,7 @@ static int sweep_container(RadFile* file, std::vector<LoadRun>& runs,
+@@ -4136,6 +4136,7 @@ static int sweep_container(RadFile* file, std::vector<LoadRun>& runs,
           * uses DirectFile's bounce. When read buffered, drop the segment's pages afterwards, or
           * tens of gigabytes of dead cache force reclaim that the reads then wait on. */
          const int64_t whole = file->size() / kBlk * kBlk;
@@ -21,7 +21,7 @@ index 8282a73a..c0b1d6bc 100644
          auto fill = [&](int b, int64_t woff, int64_t c0, int64_t c1) -> int {
              const int64_t a0 = c0 / kBlk * kBlk;
              const int64_t a1 = std::min(align_up(c1, kBlk), whole);
-@@ -4204,7 +4205,6 @@ static int sweep_container(RadFile* file, std::vector<LoadRun>& runs,
+@@ -4310,7 +4311,6 @@ static int sweep_container(RadFile* file, std::vector<LoadRun>& runs,
           * done); a read is filled when its last segment is. The readers share the file's direct
           * reader (a manifest's donors, #185), one read at a time: DirectFile's tail bounce is per object. */
          std::mutex rmu;

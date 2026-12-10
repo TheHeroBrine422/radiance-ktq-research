@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From f545a20b7f09a8d3b81ad10a5bbe452b6b1de30e Mon Sep 17 00:00:00 2001
 From: Hero <caleb@calebgj.io>
 Date: Thu, 5 Nov 2026 00:36:35 +0000
-Subject: [PATCH] docs: --kld-serve, the record field, scripts/kldgold.py;
+Subject: [PATCH 8/9] docs: --kld-serve, the record field, scripts/kldgold.py;
  DESIGN-kld-serve.md
 
 GUIDE lists the two flags and the request field; TOOLS has the section on
@@ -279,10 +279,10 @@ index 00000000..fa0d7fb4
 +4. TP2 bf16 27B: a recorded golden of a few long documents (the per-rank column copy and the
 +   sharded head).
 diff --git a/docs/TOOLS.md b/docs/TOOLS.md
-index 1a026a74..bad26720 100644
+index 68ba689e..be7ce755 100644
 --- a/docs/TOOLS.md
 +++ b/docs/TOOLS.md
-@@ -140,3 +140,67 @@ Configured under a model entry in `radiance.yaml`:
+@@ -143,3 +143,67 @@ Configured under a model entry in `radiance.yaml`:
  - **`calib-corpus` / `calib-dir`** — Records activation Hessians/Grams for GPTQ/IQR calibration.
  - **`kld-record` / `kld-ref`** — Measures KL divergence between a reference container and a quantised container.
  - **`kld-progress: FILE`** — `kld-ref` appends one JSON line to `FILE` as each document's last position is scored (`doc`, `source`, `row0`, `rows`, `kl_sum`, `top1`, `kl_off`, `t`) and the document's per-position KL (f32) to `FILE.kl`, in the order documents finish, so a watcher can stop a run early. The report and `FILE.rows` are unchanged.

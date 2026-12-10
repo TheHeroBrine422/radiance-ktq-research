@@ -1,9 +1,9 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From d3700e50dd01d403065047602374bb8a1d6d9007 Mon Sep 17 00:00:00 2001
 From: Hero <caleb@calebgj.io>
 Date: Sat, 14 Nov 2026 07:18:54 +0000
-Subject: [PATCH] kld: pictures in the KL mode (corpus "media" + "score_tail",
- manifest media / media_at, the reference's runs re-checked) for a vision KLD
- eval (#182, w156)
+Subject: [PATCH 2/9] kld: pictures in the KL mode (corpus "media" +
+ "score_tail", manifest media / media_at, the reference's runs re-checked) for
+ a vision KLD eval (#182, w156)
 
 (cherry picked from commit 43a04e00cfc19e7aa6877f93d98972c3472418ba)
 ---
@@ -14,10 +14,10 @@ Subject: [PATCH] kld: pictures in the KL mode (corpus "media" + "score_tail",
  4 files changed, 212 insertions(+), 7 deletions(-)
 
 diff --git a/core/engine_bringup.cpp b/core/engine_bringup.cpp
-index c0b1d6bc..44588e74 100644
+index db462b33..5909d69e 100644
 --- a/core/engine_bringup.cpp
 +++ b/core/engine_bringup.cpp
-@@ -1331,7 +1331,8 @@ int Engine::declare() {
+@@ -1395,7 +1395,8 @@ int Engine::declare() {
      RAD_TRY(lora_targets());
      /* KL mode measures the trunk (core/kld.h): a drafter writes no scored rows and a prefix hit
       * would skip positions the reference holds, so both are off, and an explicit depth is refused

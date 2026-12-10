@@ -1,6 +1,32 @@
 # Port plan: the native quantizer (`pr/exl3v3-native-quantizer`) into radiance-ktq `plugins/ktqquant` (w312, 2026-12-07; read only, nothing ported)
 
 
+## Update for radiance 2.7.0 / ABI 49 (w328, 2026-12-10; the plan below is w312's, written against 2.6.0)
+
+- **Base moved.** keptn `main` (`bf10375f`, r0.6.3) targets radiance v2.7.0, `find_package(radiance 49)`; `plugins/ktqquant` itself has not changed since
+  `afe284d` except tests (a `rows=r16` head case under the Ricursive layout), docs and recipes. The port target is `main`, not `hero/performance-optimizations-2`.
+  Table above: read "ABI 48" as 49; nothing else in the "where the two sides stand" table moved.
+- **`rad_quant.h` (the quantiser ABI) is byte-identical between 2.6.0 and 2.7.0**, and `libquant/` is still in radiance's tree: items 1-5, 9 need no rebasing work for 2.7.0.
+- **New in ABI 49: plugin options** (`rad_plugin_option_count` and friends, `RadModelMeta::options`, `plugin-options:` in the YAML, validated at `--check`). A kernel / arch
+  plugin gets them in `init`; a quantiser is loaded by `rad-convert`, not the server, so it is not clear they reach `quantize` (check before relying on it). If they do, `k=`
+  / `sigma_reg` / `calib=` stay recipe-line options (they are per weight pattern); only the run-wide ones (card ids, collector size B, the record-store directory) fit there.
+- **Stock radiance 2.7.0 has no KTQ plugin at all** (`plugin/exl3import` left in 2.4.0): the patched build here (the series) serves a `ktqi` model only with keptn's oot
+  plugins in `RADIANCE_HOME` (w328 used box2 w322's `home-b9`, keptn main, gfx1201 builds, the stock plugins symlinked from the patched install).
+- **What should move into / be shared with keptn's tree:**
+  1. `core/format/final_trunk.*` (manifest `final` lines, `manifest/0004`) re-implements the part of `ktq_src.cpp` / `ktq_quant.cpp` that maps a container weight to checkpoint
+     projections and checks the trellis (rate, shape, suh / svh, stacking). Its role table (`kRoles`) covers the qwen35 dense trunk only (`model.language_model.layers.N...`,
+     no MoE experts, no `ssm_ab`, no head / R16, no other architecture), where `ktqquant`'s `parse_name` / `prefix_for` cover every architecture. Best end state: the name
+     map + trellis checks as one header-only unit in `common/ktqimport/` that both `ktqquant` and the core's manifest loader include (the radiance tree vendors keptn's
+     `ktqi_encoding.h` / `ktqi_decode.h` already, `plugin/ktqimport/`), instead of two copies that drift.
+  2. The vendored `ktqi_encoding.h` / `ktqi_decode.h` are copies of `bf10375f`: when keptn's `ktqi_encoding.h` changes (it dual-reads `exl3i` until r0.9.0, issue #71), the series'
+     `manifest/0010` has to be refreshed; asking keptn to install these two headers with the SDK (`ktq_import_headers`) would let the build find them instead.
+  3. `exl3.act.<weight>` vs `ktq.act.<weight>`: manifests / radmix still write the legacy act key (keptn reads it until r0.9.0); the manifest's `act` line and radmix should switch together
+     (`ktq_act.h` has `ktq_act_key` / `ktq_act_legacy_key`).
+  4. Items 10 (record store) and the `donor` idea: the manifest already serves records from any donor container; a record store keyed by (tensor, K, codebook, `kQuantizerVersion`) can
+     therefore stay outside the plugin (a driver writing donor `.rad` files + manifests) with no radiance change.
+- **Observed while testing (not ours):** the 27B EXL3-V3 containers carry the old DFlash drafter; on 2.7.0 + keptn main a server with the default speculation fails to start:
+  `dflash_conv_quant_fp8 ... taps=2 ... -> taps == 4, have 2` (no kernel for that band). `num-speculative-tokens: 0` starts fine; `--kld-ref` / `--kld-record` runs never build the drafter.
+
 ### Where the two sides stand
 
 | | our branch (radiance fork, 2.3.0, 12 commits) | keptn `plugins/ktqquant` (ABI 48 = radiance 2.6.x, branch `hero/performance-optimizations-2`, `afe284d`) |

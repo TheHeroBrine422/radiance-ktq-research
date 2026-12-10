@@ -1,10 +1,10 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 9b3b055270e127bef76615f58baf9bdbbd47dc2e Mon Sep 17 00:00:00 2001
 From: Hero <caleb@calebgj.io>
 Date: Sat, 14 Nov 2026 23:44:44 +0000
-Subject: [PATCH] is_container takes a manifest. sweep_container reads through
- RadFile::open_direct / read_direct / direct_io (for a container: the same
- DirectFile as before, now owned by the RadFile; for a manifest: one reader
- per donor), instead of one DirectFile on file->path(). The image is
+Subject: [PATCH 03/10] is_container takes a manifest. sweep_container reads
+ through RadFile::open_direct / read_direct / direct_io (for a container: the
+ same DirectFile as before, now owned by the RadFile; for a manifest: one
+ reader per donor), instead of one DirectFile on file->path(). The image is
  contiguous across donors, so a window can span two of them: read_direct
  splits it at the piece boundaries, each part read from the donor that holds
  it. The mover's file tier refuses a manifest (it reads one container with its
@@ -18,10 +18,10 @@ Subject: [PATCH] is_container takes a manifest. sweep_container reads through
  2 files changed, 20 insertions(+), 11 deletions(-)
 
 diff --git a/core/engine_bringup.cpp b/core/engine_bringup.cpp
-index df27e154..8282a73a 100644
+index 30dcb1e2..89048a59 100644
 --- a/core/engine_bringup.cpp
 +++ b/core/engine_bringup.cpp
-@@ -813,6 +813,7 @@ namespace {
+@@ -815,6 +815,7 @@ namespace {
   * so its reader reports what is wrong with it. */
  bool is_container(const std::string& path) {
      if (path.size() > 4 && path.compare(path.size() - 4, 4, ".rad") == 0) return true;
@@ -29,7 +29,7 @@ index df27e154..8282a73a 100644
      FILE* f = std::fopen(path.c_str(), "rb");
      if (!f) return false;
      uint32_t magic = 0;
-@@ -3986,7 +3987,6 @@ static int sweep_container(RadFile* file, std::vector<LoadRun>& runs,
+@@ -4092,7 +4093,6 @@ static int sweep_container(RadFile* file, std::vector<LoadRun>& runs,
          if (host_only) std::free(p);
          else sweep_give(p, window + 2 * kBlk);
      };
@@ -37,7 +37,7 @@ index df27e154..8282a73a 100644
      const size_t nr = devices.size();
      std::vector<RadStream> st(nr, nullptr);
      std::vector<RadEvent>  ev(kWin * nr, nullptr);
-@@ -4010,7 +4010,7 @@ static int sweep_container(RadFile* file, std::vector<LoadRun>& runs,
+@@ -4116,7 +4116,7 @@ static int sweep_container(RadFile* file, std::vector<LoadRun>& runs,
           * blocks wider). A filesystem that refuses O_DIRECT is read buffered. Opened here once so
           * a file that cannot be read fails before any window is pinned; the readers open their
           * own. */
@@ -46,7 +46,7 @@ index df27e154..8282a73a 100644
          /* The first window is pinned here and the others by a helper while the first reads run
           * (below, `pinner`): a window takes ~7 ms to pin (its pages faulted and zeroed, then
           * locked for every card), and all eight ahead of the first read cost every sweep ~60 ms
-@@ -4030,14 +4030,17 @@ static int sweep_container(RadFile* file, std::vector<LoadRun>& runs,
+@@ -4136,14 +4136,17 @@ static int sweep_container(RadFile* file, std::vector<LoadRun>& runs,
           * uses DirectFile's bounce. When read buffered, drop the segment's pages afterwards, or
           * tens of gigabytes of dead cache force reclaim that the reads then wait on. */
          const int64_t whole = file->size() / kBlk * kBlk;
@@ -68,7 +68,7 @@ index df27e154..8282a73a 100644
              return RAD_OK;
          };
  
-@@ -4198,9 +4201,10 @@ static int sweep_container(RadFile* file, std::vector<LoadRun>& runs,
+@@ -4304,9 +4307,10 @@ static int sweep_container(RadFile* file, std::vector<LoadRun>& runs,
  
          /* The readers take segments in file order, the segments of read k going into window
           * k % kWin once the issuing thread has posted it (its window's previous copies are
@@ -81,7 +81,7 @@ index df27e154..8282a73a 100644
          std::condition_variable rcv;
          /* Windows [0, pinned) are pinned. A reader waits for the window it fills; the issue loop
           * only ever sees windows a reader filled. */
-@@ -4211,8 +4215,6 @@ static int sweep_container(RadFile* file, std::vector<LoadRun>& runs,
+@@ -4317,8 +4321,6 @@ static int sweep_container(RadFile* file, std::vector<LoadRun>& runs,
          bool rstop = false;
          auto busy0 = std::chrono::steady_clock::now();
          auto reader = [&] {
@@ -90,7 +90,7 @@ index df27e154..8282a73a 100644
              for (;;) {
                  size_t k;
                  {
-@@ -4226,7 +4228,7 @@ static int sweep_container(RadFile* file, std::vector<LoadRun>& runs,
+@@ -4332,7 +4334,7 @@ static int sweep_container(RadFile* file, std::vector<LoadRun>& runs,
                      if (inflight++ == 0) busy0 = std::chrono::steady_clock::now();
                  }
                  const Seg& sg = segs[k];
@@ -100,18 +100,18 @@ index df27e154..8282a73a 100644
                      std::lock_guard<std::mutex> lk(rmu);
                      if (--inflight == 0)
 diff --git a/core/place/mover.cpp b/core/place/mover.cpp
-index b5e88083..dd7fd6bd 100644
+index ccebc389..9ab12bc5 100644
 --- a/core/place/mover.cpp
 +++ b/core/place/mover.cpp
-@@ -6,6 +6,7 @@
-  */
+@@ -7,6 +7,7 @@
  #include "mover.h"
  #include "../device/device.h"
+ #include "../runtime/wtab.h"
 +#include "../format/radfile.h"
  
  #include <algorithm>
- #include <cmath>
-@@ -19,6 +20,12 @@ namespace rad {
+ #include <atomic>
+@@ -21,6 +22,12 @@ namespace rad {
  
  /* ------------------------------------------------------------------ the file tier */
  int FileTier::open(const std::string& path) {

@@ -1,8 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 6e9bdbed15c92c8a734f0fa98c07cd9ff0fe4dec Mon Sep 17 00:00:00 2001
 From: Hero <caleb@calebgj.io>
 Date: Sun, 15 Nov 2026 01:04:41 +0000
-Subject: [PATCH] #185 final/ trunk lines (w162): a manifest serves an exl3i
- trunk weight from a level's final/ directory, no pack
+Subject: [PATCH 04/10] #185 final/ trunk lines (w162): a manifest serves an
+ exl3i trunk weight from a level's final/ directory, no pack
 
 A manifest line `<weight> final DIR codebook=CB [rate=K]` (3+ tokens; the 2-token donor lines are unchanged) serves a
 trunk weight (blk.N.<role>.weight, ourq's roles) from a quantiser's final/: the entry takes the base's shape, rank, layer,

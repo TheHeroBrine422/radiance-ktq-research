@@ -1,53 +1,58 @@
-# radiance quant-dev build: stock radiance 2.6.0 + two patch series
+# radiance quant-dev build: stock radiance 2.7.0 + two patch series
 
 Quant builders (the search, the allocation loop, the QAD / healing runs) need a few things serving does not: serve a mix
 straight from a manifest, read per-document KL while a run goes, record references from a server. Upstream will probably not
 want them, so they live here as patch series on stock radiance. **Serving keeps using stock radiance (or keptn's
 radiance-ktq); this is the build the quant tools run.**
 
-Both series are the radiance fork's `pr/manifest-load` and `pr/kld-tools` (written on 2.3.0), rebased onto 2.6.0.
+Both series are the radiance fork's `pr/manifest-load` and `pr/kld-tools` (written on 2.3.0), rebased onto 2.6.0 (w312) and then
+onto **2.7.0** (w328, INDEX #314; the 2.6.0 series is in git history at `108b3874`).
 
 | | |
 |---|---|
-| upstream | `https://codeberg.org/StillDeadcode/radiance`, commit **`9daa52a91e309dd98982d2e9cb3209eae2bbc734`** (`docs: bring README, spec.md, and docs/ up to date with 2.6.0`; one commit after the `v2.6.0` tag `63965a4e`) |
-| `manifest/` | 9 patches: serve a mix from a manifest, `rad-info --weights-dump` |
+| upstream | `https://codeberg.org/StillDeadcode/radiance`, tag **`v2.7.0`**, commit **`d6be929d0909c6ef37e20951bf8b53e0c6a8d6b4`** (Plugin ABI 49) |
+| `manifest/` | 10 patches: serve a mix from a manifest, `rad-info --weights-dump`, `final` lines in the `ktqi` scheme |
 | `kld/` | 9 patches, applied after `manifest/`: `--kld-progress`, `--kld-serve`, sparse rows, vision KL |
-| resulting tree | `cf154c1797e1560eeaac821622eb3386ac3ba72a` (`build.sh` checks it) |
-| rebased heads | radiance fork `/workspace/forks/radiance-hero`: `wip/w312-kld` (both series, 18 commits), `wip/w312-manifest` (first 9), `wip/w312-kld-stock` (the kld series alone on stock, 9 commits; applies without `manifest/`) |
+| resulting tree | `8734086b5ce2722de6ee7f061f17b7429ee6df97` (`build.sh` checks it) |
+| rebased heads | radiance fork `/workspace/forks/radiance-hero` (worktree `radiance-w328`): `wip/w328-kld-full` (both series, 19 commits, head `a6e57649`) |
 
 ## Build
 
-    git clone https://codeberg.org/StillDeadcode/radiance && git -C radiance checkout 9daa52a9
+    git clone https://codeberg.org/StillDeadcode/radiance && git -C radiance checkout v2.7.0
     tools/radiance-quantdev/build.sh /path/to/radiance [BUILD_DIR]          # applies manifest/ then kld/, builds
-    CMAKE_ARGS=-DRAD_WITH_HIP=OFF NO_BUILD= tools/radiance-quantdev/build.sh ...   # host backend only (what the tests below used)
+    CMAKE_ARGS=-DRAD_WITH_HIP=OFF NO_BUILD= tools/radiance-quantdev/build.sh ...   # host backend only
 
-`build.sh` refuses a checkout that is not at `9daa52a9` (or already at the patched tree), applies the series with
-`git am --3way` on a branch `quantdev-2.6.0`, compares the resulting tree with the one the series were exported from, then runs
+`build.sh` refuses a checkout that is not at `d6be929d` (or already at the patched tree), applies the series with
+`git am --3way` on a branch `quantdev-2.7.0`, compares the resulting tree with the one the series were exported from, then runs
 `cmake -G Ninja` and `ninja`. Environment: `CMAKE_ARGS`, `JOBS`, `NO_BUILD=1` (apply and verify only).
+For a card build add `-DRAD_GPU_TARGETS=gfx1201` (the HIP backend is on whenever hipcc is found; w328 built with `-DRAD_BUILD_TESTS=ON`).
 
-By hand: `git checkout -b quantdev 9daa52a9 && git am --3way tools/radiance-quantdev/manifest/0*.patch tools/radiance-quantdev/kld/0*.patch`.
+By hand: `git checkout -b quantdev v2.7.0 && git am --3way tools/radiance-quantdev/manifest/0*.patch tools/radiance-quantdev/kld/0*.patch`.
 
 ## Reproducing (the check)
 
-`git am` of both series on `9daa52a9` gives the tree `cf154c17...`, the tree of `wip/w312-kld`, **commit by commit** (all 18 trees equal;
-the commit hashes differ because `git am` writes the applier as committer). The `kld/` series also applies on stock alone (no `manifest/`)
-and gives `wip/w312-kld-stock`'s tree `f0e1cf51...`. Done on the VM and on box2 (`build.sh`).
+`git am` of both series on `d6be929d` gives the tree `8734086b...`, the tree of `wip/w328-kld-full`, **commit by commit** (all 19 trees equal;
+the commit hashes differ because `git am` writes the applier as committer). Done on the VM (`build.sh` with `NO_BUILD=1`) and the
+sources of the dad1 build were `git archive` of the same head.
 
-## What changed underneath, 2.3.0 -> 2.6.0
+## What changed underneath, 2.6.0 -> 2.7.0 (w328)
 
-- **`plugin/exl3import` left the tree (2.4.0)**: `core/format/final_trunk.cpp` and the manifest's `act` lines include its headers
-  (`exl3i_encoding.h`, `exl3_act.h`). Patch `manifest/0001` copies the four headers back, verbatim from 2.3.0, at their old paths
-  (headers only, no CMake). This keeps the manifest's `final` lines writing the **`exl3i`** scheme / quantiser name; keptn's
-  runtime accepts it as the legacy alias until r0.9.0, its canonical name is `ktqi` (`ktqi_encoding.h`, same planes).
-- **`core/config.cpp`** went from a flag table + `if (S("--x"))` chain to one `opt_*` table that parses, prints help and shows
-  the value. The `--kld-progress`, `--kld-serve`, `--kld-serve-rows` options are ported to it; the cross-checks stayed in
-  `config_parse`.
-- **`docs/`** was cut hard (GUIDE.md lost its key tables, TOOLS.md shrank). The patches' GUIDE.md edits are dropped; the TOOLS.md
-  text is a bullet each plus the "Recording references while serving" section at the end of `docs/TOOLS.md`.
-- **Batch builder**: `BatchBuilder::build` fails through `fail(RAD_E_STATE, ...)` now, not `return nullptr` (`kld-serve`'s row cap).
-- **Server**: `Server::submit_all` has a new 4th argument (`gone`, client left); `kld-serve`'s `jobs` is now the 5th.
-- **Scheduler / engine / oai**: new neighbouring code (room gate before the prefix-cache restore, `save_prefix_cache` dep,
-  `control_vector_names`); kept both sides.
+- **Plugin ABI 48 -> 49** (`rad_abi.h`: control-vector limits, steering modes, plugin options). Nothing the series touches.
+- `core/place/mover.cpp`: a new `#include "../runtime/wtab.h"` beside manifest/0003's `radfile.h` (both kept).
+- `core/engine.cpp`: 2.7.0's think-exit rows (`issue_think_exit_rows`, a boost on the sampler's own rows, no extra rows) sit beside
+  kld-serve's scored rows (`issue_kld_rows`, rows after `so.n_rows`); both kept, think-exit first. No other conflict.
+- Everything else applied as it was.
+
+## What changed in the series for 2.7.0
+
+- **`ktqi` replaces `exl3i` in the manifest's `final` lines (new `manifest/0010`).** The entry's quantizer and encoding scheme are `ktqi`
+  (keptn's canonical name since the rename; `exl3i` stays readable as the legacy alias, `ktqi_encoding_is` / `ktqi_encoding_read_r16`).
+  The four copied `plugin/exl3import` headers are replaced by keptn radiance-ktq's `ktqi_encoding.h` + `ktqi_decode.h`, verbatim, under
+  `plugin/ktqimport/` (source commit `bf10375f`, `common/ktqimport/{include,common}`); only `exl3_act.h` stays under `plugin/exl3import/`.
+  **The act key is unchanged** (`exl3.act.<weight>`, as `tools/mix/radmix.cpp` writes it; keptn reads it as the legacy alias, `ktq_act.h`),
+  so a manifest and radmix still make the same bytes. A `final` line that names a codebook other than `mad` is refused (the one codebook).
+  `format_test` gains `a_final_line_serves_a_trunk_weight_as_the_ktqi_scheme` (record regrouped from the trellis, suh / svh bytes, scheme,
+  transform, the legacy-scheme read, refusals): the `final` path had no test before.
 
 ## Patches
 
@@ -55,7 +60,7 @@ and gives `wip/w312-kld-stock`'s tree `f0e1cf51...`. Done on the VM and on box2 
 
 | patch | what |
 |---|---|
-| 0001 | the four `exl3import` headers `core/format` reads, back in the tree (new for 2.6.0) |
+| 0001 | the four `exl3import` headers `core/format` reads, back in the tree (w312, 2.6.0; 0010 swaps three of them for the `ktqi` ones) |
 | 0002 | `RadFile::open` takes a **manifest**: a text file, first line `base PATH`, then radmix's mixfile lines (`<weight> <donor>`, `add`, `drop`, `act`). The image radmix would write is built in memory, each weight's bytes mapped from its donor file (no packing). `rad-info --image-dump` writes the image for the identity check |
 | 0003 | `is_container` takes a manifest; the loader's direct (O_DIRECT) reads go through `RadFile::open_direct` / `read_direct`, one reader per donor; the mover's file tier refuses a manifest |
 | 0004 | `<weight> final DIR codebook=CB [rate=K]` lines: an exl3i trunk weight served from a quantiser's `final/` directory with no pack (`core/format/final_trunk.*`) |
@@ -64,6 +69,7 @@ and gives `wip/w312-kld-stock`'s tree `f0e1cf51...`. Done on the VM and on box2 
 | 0007 | `rad-info --weights-dump OUT [--only NAMES]`: every entry's identity (name, quantizer, options with `src=` masked, encoding, shape, layer / expert / slot, plane bytes) |
 | 0008 | `final_trunk`: `config.json` / `stamp.json` read through `rad::Json` (2.2.0's `util/json.h`) |
 | 0009 | `final_trunk`: mad is the one exl3i codebook (the stamp's `mad` or `hash`) |
+| 0010 | **new (w328, #314)**: `final` lines write the `ktqi` scheme / quantizer (`exl3i` readable as the alias); `plugin/ktqimport` headers (keptn's, verbatim) replace the copied `exl3i` ones; `format_test` covers a `final` line |
 
 ### `kld/` (`pr/kld-tools`)
 
@@ -79,29 +85,32 @@ and gives `wip/w312-kld-stock`'s tree `f0e1cf51...`. Done on the VM and on box2 
 | 0008 | docs: TOOLS.md section, `scripts/kldgold.py` (validate / merge sparse references), `DESIGN-kld-serve.md` |
 | 0009 | `kld_serve_test`: the file reader is `slurp` (2.3.0's `rad::read_file` made `read_file` ambiguous) |
 
-## Tests (box2, 2026-12-07, host backend `-DRAD_WITH_HIP=OFF`, patched tree vs plain `9daa52a9`)
+## Tests
 
-Raw logs: `data/w312-quantdev/`. Plain 2.6.0 was built the same way beside it.
+**2.7.0, dad1 (w328, 2026-12-10)**: HIP build for gfx1201 (`-DRAD_GPU_TARGETS=gfx1201 -DRAD_BUILD_TESTS=ON`, 1437 targets, 0 failures, installed to a
+prefix), RX 9070 XT 16 GB, keptn radiance-ktq main's plugins (`bf10375f`, ABI 49) as the oot RADIANCE_HOME. Everything is in
+`experiments/314-quantdev-2.7.0/` (scripts, data, logs).
 
-| | patched | plain 2.6.0 |
-|---|---|---|
-| `build.sh` (apply, tree check, build) | builds; one target fails to link: `tests/device_test` (`rad::aql::chains` undefined, host-only build) | same failure |
-| `kld_test`, `kld_serve_test`, `config_test`, `format_test` (manifest, `final/` lines) | pass | (`kld_*` are the series' own) `config_test`, `format_test` pass |
-| `engine_e2e_test`, run from the build dir | **74 cases, 1987 checks, 0 failures**, including the 4 `kld_serve_*` cases | 70 cases, 1788 checks, 0 failures |
-| `ctest -LE 'gpu\|oot'` | 229 tests: 217 pass, 12 not passing (list below) | not run whole; the 10 patched failures other than `device_test` / `engine_e2e_test` re-run: the same 9 fail, `rad_export_test` passes |
+| | result |
+|---|---|
+| `ctest -R 'kld_test\|kld_serve_test\|config_test\|format_test'` | 6 / 6 pass (`format_test`: 69 cases, 2635 checks, incl. the new `final` line case) |
+| `tests/engine_e2e_test` (from the build dir) | **74 cases, 2207 checks, 0 failures**, 5 skipped (fixtures not present); 4 `kld_serve_*` cases pass |
+| `ctest -LE 'gpu\|oot' -j6` (before the test fix below) | 261 tests: 253 pass, 7 skipped (no device fixtures), 1 failed: `engine_e2e_test` (`kld_serve_scoring_passes_survive_preemption`) |
+| `ctest -L e2e -j5` (after the fix) | 5 / 5 pass |
+| manifest on the card, 27B 2.00 bpw, 20 documents | identity manifest, mix manifest vs radmix container, `--kld-progress` run: whole-model KL and every `.rows` byte identical |
+| `--kld-serve` on the card | greedy logprobs identical with / without the flag; recorded golden vs `--kld-record`: mean KL 7.3e-6 (rounding level) |
 
-Not passing, identical on plain 2.6.0 where re-run (nothing the series touches): `device_test` (not built), `images_test`, `quant_test` ("two plugins
-claim the name 'libquant'"), `recipe_test`, `text_test` (needs `RAD_TEST_GGUF*` files), `videos_test`, and the four
-`kbench_model_qwen3.8-next-flash-*` fixtures (`avx_hc_read` tolerance). Two artefacts of running on box2 are not failures: `rad_export_test`
-aborts when `HIP_VISIBLE_DEVICES=-1` is set (passes without it, on both trees), and `engine_e2e_test` under `ctest` fails
-52 cases because it finds `data/recipes` through a compile-time relative `__FILE__` that breaks with a build dir in `/dev/shm`
-(run it from the build dir instead). `kld_serve_scoring_passes_survive_preemption` failed once on a box at load ~30
-("preempted 0 times": the test's own comment says a loaded host may never overlap the four sequences) and passed on the quiet re-run.
+`kld_serve_scoring_passes_survive_preemption` asserts the server preempted at least once; on a fast quiet host the six passes often do not overlap
+in the pool (rows were equal every time, only that count was 0; 3 of 6 standalone runs failed). The test now records another round under its own tag
+until the server has preempted (up to 8 rounds, every round's rows checked): 10 / 10 standalone runs pass. This is `kld/0007`.
+
+**2.6.0, box2 (w312, 2026-12-07; host backend `-DRAD_WITH_HIP=OFF`; superseded)** — logs in `data/w312-quantdev/`: 74 cases / 1987 checks / 0 failures; the host
+`ctest -LE 'gpu|oot'` failures (`device_test` link in a no-HIP build, `images_test`, `quant_test`, `recipe_test`, `text_test`, `videos_test`, four kbench fixtures)
+were identical on plain 2.6.0; none of them fails in the HIP build on 2.7.0.
 
     ctest --test-dir BUILD -R 'kld_test|kld_serve_test|config_test|format_test'
     (cd BUILD && tests/engine_e2e_test)          # RAD_TEST_FILTER=name for one case
-    ctest --test-dir BUILD -LE 'gpu|oot'         # every suite that needs no card (~30 min on box2, the kbench fixtures dominate)
+    ctest --test-dir BUILD -LE 'gpu|oot'         # every suite that needs no card (~10 min on dad1 with -j6)
 
-Not run: a HIP build and the GPU tests (the cards were w310b's). The `kld-serve` device path (pinned-row copy behind the model
-pass, the head sized for `--kld-serve-rows` extra rows) and the manifest's direct reads on a real card are therefore untested on 2.6.0;
-`DESIGN-kld-serve.md` lists what needs a card.
+Not run: the `final` line on a real 27B level directory (none on dad1; the host test builds a synthetic one), TP2, the head-kernel-band byte check at
+large M (the greedy request was a ~150-token prompt), `kld-serve` cost numbers (`DESIGN-kld-serve.md` items 3 and 4).

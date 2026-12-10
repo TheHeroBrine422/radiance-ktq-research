@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From be8bcbdc8c0d5a90495e8ed1ba120ee7481969a8 Mon Sep 17 00:00:00 2001
 From: Hero <caleb@calebgj.io>
 Date: Thu, 12 Nov 2026 23:55:13 +0000
-Subject: [PATCH] kld: --kld-progress FILE -- a JSON line a document as its
+Subject: [PATCH 1/9] kld: --kld-progress FILE -- a JSON line a document as its
  last position is scored (KL sum, rows, top-1, offset of its per-position KL
  in FILE.kl), for watchers that stop a run early; rows and report unchanged
  (kld_test: progress lines, order, no repeat, rows byte-identical to a run
@@ -19,10 +19,10 @@ Subject: [PATCH] kld: --kld-progress FILE -- a JSON line a document as its
  7 files changed, 169 insertions(+), 4 deletions(-)
 
 diff --git a/core/config.cpp b/core/config.cpp
-index f885a963..89c65e8b 100644
+index 34bb73a6..f2749bfe 100644
 --- a/core/config.cpp
 +++ b/core/config.cpp
-@@ -1525,6 +1525,11 @@ const std::vector<ConfigOpt>& config_opts() {
+@@ -1598,6 +1598,11 @@ const std::vector<ConfigOpt>& config_opts() {
                  &Config::kld_top, 0, kKldTopMax, "0 (the whole vocabulary)"),
          opt_str("--kld-out", "FILE", "the --kld-ref report as JSON, and every position's numbers in FILE.rows",
                  &Config::kld_out, "none"),
@@ -34,7 +34,7 @@ index f885a963..89c65e8b 100644
          opt_str("--kld-lora", "NAME", "run --kld-record / --kld-ref through the --lora adapter NAME",
                  &Config::kld_lora, "none (the base)"),
          opt_str("--kld-lora-sources", "PREFIX",
-@@ -1843,6 +1848,10 @@ int config_parse(int argc, char** argv, Config* c) {
+@@ -1925,6 +1930,10 @@ int config_parse(int argc, char** argv, Config* c) {
          RAD_ERR("--kld-out is the --kld-ref report");
          return RAD_E_INVAL;
      }
@@ -203,10 +203,10 @@ index 3e934368..87a8e292 100644
      /* Per reference row. `seen_` marks a row written or scored; the rest is the ref mode's. */
      std::vector<uint8_t> seen_;
 diff --git a/core/rad_core.h b/core/rad_core.h
-index 8e50af63..885d1491 100644
+index f5a6700b..9d23fa05 100644
 --- a/core/rad_core.h
 +++ b/core/rad_core.h
-@@ -1409,6 +1409,7 @@ struct Config {
+@@ -1430,6 +1430,7 @@ struct Config {
      int32_t     calib_layer_hi = 0;
      bool calib() const { return !calib_corpus.empty(); }
      std::string kld_out;                /* --kld-out FILE: the report as JSON, rows beside it */
@@ -215,16 +215,16 @@ index 8e50af63..885d1491 100644
  
      /* ---------------- DIAGNOSIS (core/diag/diagnose.h, core/engine_diagnose.cpp) ----------------
 diff --git a/docs/TOOLS.md b/docs/TOOLS.md
-index 64ec8b4c..1a026a74 100644
+index c0ad47b5..68ba689e 100644
 --- a/docs/TOOLS.md
 +++ b/docs/TOOLS.md
-@@ -139,3 +139,4 @@ Configured under a model entry in `radiance.yaml`:
+@@ -142,3 +142,4 @@ Configured under a model entry in `radiance.yaml`:
  - **`autodiagnose: true`** — Runs automated correctness checks (greedy determinism, op-repeat, op-oracle vs `libref`, prefix cache) and exits ([`docs/DIAGNOSE.md`](DIAGNOSE.md)).
  - **`calib-corpus` / `calib-dir`** — Records activation Hessians/Grams for GPTQ/IQR calibration.
  - **`kld-record` / `kld-ref`** — Measures KL divergence between a reference container and a quantised container.
 +- **`kld-progress: FILE`** — `kld-ref` appends one JSON line to `FILE` as each document's last position is scored (`doc`, `source`, `row0`, `rows`, `kl_sum`, `top1`, `kl_off`, `t`) and the document's per-position KL (f32) to `FILE.kl`, in the order documents finish, so a watcher can stop a run early. The report and `FILE.rows` are unchanged.
 diff --git a/tests/config_test.cpp b/tests/config_test.cpp
-index ed64dbef..ccacebab 100644
+index 6d82be51..2ce391bb 100644
 --- a/tests/config_test.cpp
 +++ b/tests/config_test.cpp
 @@ -212,6 +212,8 @@ TEST(the_kl_mode_records_or_scores_and_says_which_input_it_lacks) {
@@ -236,7 +236,7 @@ index ed64dbef..ccacebab 100644
      CHECK_EQ(parse({ "--kld-ref" }, &f), RAD_E_INVAL);
  
      /* --kld-top is the recording's form; a scoring run reads it from the reference. */
-@@ -764,6 +766,7 @@ const std::map<std::string, std::vector<std::string>>& legal_values() {
+@@ -768,6 +770,7 @@ const std::map<std::string, std::vector<std::string>>& legal_values() {
          { "--kld-record", { "/r", "--kld-corpus", "/c.jsonl" } }, { "--kld-ref", { "/r" } },
          { "--kld-corpus", { "/c.jsonl", "--kld-record", "/r" } },
          { "--kld-out", { "/o.json", "--kld-ref", "/r" } },

@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 7a2e610c3e92d8c51ff972749fce0481ef28ae61 Mon Sep 17 00:00:00 2001
 From: Hero <caleb@calebgj.io>
 Date: Thu, 5 Nov 2026 00:36:08 +0000
-Subject: [PATCH] kld-serve: per-request jobs and a per-tag golden store
+Subject: [PATCH 5/9] kld-serve: per-request jobs and a per-tag golden store
 
 KldJob stages one scoring pass's rows (staging file, a seen-mark per row);
 KldStore appends a request's jobs to DIR/<tag> in radiance-kld-top-1 form plus

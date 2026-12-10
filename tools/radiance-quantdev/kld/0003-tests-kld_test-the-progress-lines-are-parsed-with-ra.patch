@@ -1,9 +1,9 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 74336f2e4c006bbff7780e97fdf88a7bab56e4f2 Mon Sep 17 00:00:00 2001
 From: Hero <caleb@calebgj.io>
 Date: Mon, 16 Nov 2026 22:19:51 +0000
-Subject: [PATCH] tests/kld_test: the progress lines are parsed with rad::Json
- (util/json.h). Upstream replaced the vendored nlohmann with its own DOM over
- yyjson; the test was the only user left
+Subject: [PATCH 3/9] tests/kld_test: the progress lines are parsed with
+ rad::Json (util/json.h). Upstream replaced the vendored nlohmann with its own
+ DOM over yyjson; the test was the only user left
 
 (cherry picked from commit 2162ce54b1d215ccf4da7472ab0ae4a50ac0995c)
 ---

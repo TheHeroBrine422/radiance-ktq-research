@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From d71152e28ab111b39098fdbae2e3604506403e61 Mon Sep 17 00:00:00 2001
 From: Hero <caleb@calebgj.io>
 Date: Thu, 5 Nov 2026 00:36:35 +0000
-Subject: [PATCH] tests: --kld-serve end to end on the host backend
+Subject: [PATCH 7/9] tests: --kld-serve end to end on the host backend
 
 Four cases on the tiny qwen35: a corpus recorded through the server
 (max_tokens 0, four at once, 64-row chunks, a prompt the prefix cache holds)
@@ -13,14 +13,14 @@ without the flag, and the refusals.
 
 (cherry picked from commit 9e69d81b449dfc4c664cc27f43934b254259778b)
 ---
- tests/engine_e2e_test.cpp | 270 ++++++++++++++++++++++++++++++++++++++
- 1 file changed, 270 insertions(+)
+ tests/engine_e2e_test.cpp | 276 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 276 insertions(+)
 
 diff --git a/tests/engine_e2e_test.cpp b/tests/engine_e2e_test.cpp
-index 1fd19f0f..54aa5440 100644
+index 75b10339..c5467d15 100644
 --- a/tests/engine_e2e_test.cpp
 +++ b/tests/engine_e2e_test.cpp
-@@ -3209,6 +3209,276 @@ TEST(rotated_generator_lora_changes_pixels_and_leaves_base_requests_exact) {
+@@ -3209,6 +3209,282 @@ TEST(rotated_generator_lora_changes_pixels_and_leaves_base_requests_exact) {
      CHECK_EQ(server.stop(), 0);
  }
  
@@ -222,8 +222,14 @@ index 1fd19f0f..54aa5440 100644
 +    REQUIRE(mib > 0);
 +    Server s;
 +    REQUIRE(s.start(w.qwen35_kv, args, device_env(mib)));
-+    CHECK(same_rows(want, record_all(s, want, d / "serve", "pre")));
-+    const double n = metric(s.port, "vllm:num_preemptions_total");
++    /* Whether the six passes overlap in the pool is a race between the client's sends and a fast host's steps (a
++     * round on a quiet 2.7.0 host preempted nothing about half the time, rows equal): another round, under its own
++     * tag, until the server has preempted; every round's rows are checked. */
++    double n = 0;
++    for (int round = 0; round < 8 && !(n > 0); ++round) {
++        CHECK(same_rows(want, record_all(s, want, d / "serve", "pre" + std::to_string(round))));
++        n = metric(s.port, "vllm:num_preemptions_total");
++    }
 +    if (!(n > 0))
 +        fprintf(stderr, "    %d MiB, a pool of %lld tokens, preempted %g times\n", mib,
 +                (long long)pool, n);

@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From a6e576490cd6af205fe61d05febba063fe3cd63e Mon Sep 17 00:00:00 2001
 From: Hero <caleb@calebgj.io>
 Date: Fri, 27 Nov 2026 09:17:06 +0000
-Subject: [PATCH] tests/kld_serve_test: the file reader is slurp (2.3.0's
+Subject: [PATCH 9/9] tests/kld_serve_test: the file reader is slurp (2.3.0's
  rad::read_file made read_file ambiguous under using namespace rad)
 
 ---

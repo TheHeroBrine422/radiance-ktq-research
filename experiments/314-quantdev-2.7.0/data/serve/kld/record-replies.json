@@ -1,0 +1,80 @@
+[
+ {
+  "tag": "w328",
+  "top": 512,
+  "docs": [
+   {
+    "choice": 0,
+    "doc": 0,
+    "row0": 0,
+    "rows": 1102,
+    "tokens": 1103
+   }
+  ]
+ },
+ {
+  "tag": "w328",
+  "top": 512,
+  "docs": [
+   {
+    "choice": 0,
+    "doc": 1,
+    "row0": 1102,
+    "rows": 1062,
+    "tokens": 1063
+   }
+  ]
+ },
+ {
+  "tag": "w328",
+  "top": 512,
+  "docs": [
+   {
+    "choice": 0,
+    "doc": 2,
+    "row0": 2164,
+    "rows": 927,
+    "tokens": 928
+   }
+  ]
+ },
+ {
+  "tag": "w328",
+  "top": 512,
+  "docs": [
+   {
+    "choice": 0,
+    "doc": 3,
+    "row0": 3091,
+    "rows": 1192,
+    "tokens": 1193
+   }
+  ]
+ },
+ {
+  "tag": "w328",
+  "top": 512,
+  "docs": [
+   {
+    "choice": 0,
+    "doc": 4,
+    "row0": 4283,
+    "rows": 1590,
+    "tokens": 1591
+   }
+  ]
+ },
+ {
+  "tag": "w328",
+  "top": 512,
+  "docs": [
+   {
+    "choice": 0,
+    "doc": 5,
+    "row0": 5873,
+    "rows": 1405,
+    "tokens": 1406
+   }
+  ]
+ }
+]

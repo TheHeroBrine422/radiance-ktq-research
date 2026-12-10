@@ -1,8 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From f87a35cc2d405326d758a3fd9a46a5e68cc3c9e3 Mon Sep 17 00:00:00 2001
 From: Hero <caleb@calebgj.io>
 Date: Tue, 17 Nov 2026 21:34:08 +0000
-Subject: [PATCH] main: the soft fd limit up to the hard one (cap 65536): a
- manifest over ~600 donor files opens one descriptor per donor plus its
+Subject: [PATCH 06/10] main: the soft fd limit up to the hard one (cap 65536):
+ a manifest over ~600 donor files opens one descriptor per donor plus its
  O_DIRECT reader (w201, 'Too many open files' at startup for the 2.0 mix)
 
 (cherry picked from commit fdca043b9f4899a4c78c931ea2743cd75d5f9beb)
@@ -11,7 +11,7 @@ Subject: [PATCH] main: the soft fd limit up to the hard one (cap 65536): a
  1 file changed, 12 insertions(+)
 
 diff --git a/core/main.cpp b/core/main.cpp
-index 12feef00..a7ea5b37 100644
+index 5dadd6c0..644c0e9d 100644
 --- a/core/main.cpp
 +++ b/core/main.cpp
 @@ -10,6 +10,8 @@

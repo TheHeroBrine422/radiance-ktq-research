@@ -1,8 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From a94e3b09bae2654023d0fa71b3490d456dcb945e Mon Sep 17 00:00:00 2001
 From: Hero <caleb@calebgj.io>
 Date: Thu, 5 Nov 2026 00:36:08 +0000
-Subject: [PATCH] kld: the sparse row as kld_top_row, shared by --kld-record
- --kld-top and its callers
+Subject: [PATCH 4/9] kld: the sparse row as kld_top_row, shared by
+ --kld-record --kld-top and its callers
 
 Kld::record_row's --kld-top branch moved, unchanged in arithmetic, into a free
 function the server's recorded requests will call too, so both write the same
