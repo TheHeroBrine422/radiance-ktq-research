@@ -51,6 +51,16 @@ def p1():
         print(f"| {nm} | " + " | ".join(f"{b[i][0] / a[i][0]:.2f}" for i in ix) + " |")
 
 
+def down():
+    """descriptive: the new cov-down44 against the old down44 (w306 / w316) and the shipped file"""
+    print("| cov-down44 vs down44 | set | HL new / old [90 % CI] | HL new / shipped | HL old / shipped |\n|---|---|---|---|---|")
+    for s in ("cxA", "xcA", "lcA"):
+        bs = f(BASE, s) if s != "lcA" else f(f"{W5}/s0-base2.50", s); od = f(f"{W6}/down44-rq", s) if s != "lcA" else f(f"{W5}/s0-down44-rq", s); nw = f(f"{W5}/cov-down44-rq", s)
+        if not have(bs, od, nw): print(f"| cov-down44 / down44 | {s} | (not read yet) | | |"); continue
+        r = A.pair(nw, od); n = A.pair(nw, bs); o = A.pair(od, bs)
+        print(f"| cov-down44 / down44 | {s} | {r['hl']:.3f} [{r['ci'][0]:.3f}, {r['ci'][1]:.3f}] | {n['hl']:.3f} [{n['ci'][0]:.3f}, {n['ci'][1]:.3f}] | {o['hl']:.3f} [{o['ci'][0]:.3f}, {o['ci'][1]:.3f}] |")
+
+
 def lcb():
     arms = {"shipped": f"{W5}/lcb-base2.50", **{n: f"{W5}/lcb-{n}-rq" for n in ("out44", "S-down44-up44", "cov-out44", "cov-S-down44-up44")}}
     print("| LC-B (read once) | HL arm / shipped [90 % CI] | rom | worse / better | > 1.5x / > 2x | guard |\n|---|---|---|---|---|---|")
@@ -61,4 +71,4 @@ def lcb():
         if have(f(arms[new], "lcB"), f(arms[old], "lcB")): r = A.pair(f(arms[new], "lcB"), f(arms[old], "lcB")); print(f"| {new} / {old} | {r['hl']:.3f} [{r['ci'][0]:.3f}, {r['ci'][1]:.3f}] | {r['rom']:.3f} | {r['worse']} / {r['better']} | {r['blow1.5']} / {r['blow2']} | {'FIRED' if r['guard_fired'] else 'ok'} |")
 
 
-if __name__ == "__main__": {"step0": step0, "p1": p1, "lcb": lcb}[sys.argv[1]]()
+if __name__ == "__main__": {"step0": step0, "p1": p1, "lcb": lcb, "down": down}[sys.argv[1]]()

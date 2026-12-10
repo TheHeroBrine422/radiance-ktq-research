@@ -24,7 +24,8 @@ def read(tag, name, level, sets, mem=35, need=None):
 
 
 def stage_extra():
-    read("W335-S0-down44", "s0-down44-rq", f"{Q}/w306/runs/lr1e-4/lv/trunk", "lcA")      # descriptive: the old down44 (w306 / w316) on LC-A, the pair of cov-down44
+    read("W335-S0-down44", "s0-down44-rq", f"{Q}/w306/runs/lr1e-4/lv/trunk", "lcA")
+    read("W335-S0-up44", "s0-up44-rq", f"{Q}/w316/runs/up44/lv/trunk", "lcA")      # descriptive: the single up44 arm on LC-A      # descriptive: the old down44 (w306 / w316) on LC-A, the pair of cov-down44
 
 
 def stage_step0():
