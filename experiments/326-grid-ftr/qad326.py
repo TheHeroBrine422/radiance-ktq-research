@@ -56,7 +56,8 @@ class HostFree:
         self.fut = [None, None]; self.k = 0
         self.g0 = None
         self.pool = ThreadPoolExecutor(1)
-        self.opt = torch.optim.Adam([{"params": self.m}], lr=1e-4, betas=betas, eps=eps, foreach=True)
+        self.opt = torch.optim.Adam([{"params": self.m}], lr=1e-4, betas=betas, eps=eps, fused=True)       # the fused CPU kernel: one pass (foreach: ~3x slower here)
+        self.t = {"flush_wait": 0.0, "flush_copy": 0.0, "norm": 0.0, "adam": 0.0, "upload": 0.0, "step_wait": 0.0}
         n = sum(m.numel() for m in self.m)
         log(f"--free-offload host: {n / 1e6:.0f} M freed weights; host fp32 master + accumulator + 2 Adam states + 2 bf16 buffers = {(16 + 4) * n / 2**30:.2f} GiB "
             f"(+ {4 * n / 2**30:.2f} GiB for grad0 on the first step); on the card only the bf16 weights ({2 * n / 2**30:.2f} GiB) and one segment's bf16 gradient")
@@ -67,14 +68,16 @@ class HostFree:
     def flush(self, f):
         """the segment's bf16 gradients (on the card) -> host, added to the accumulators x f (the clip-doc factor); p.grad = None"""
         if all(p.grad is None for p in self.p): return
-        k = self.k; self.k ^= 1
+        k = self.k; self.k ^= 1; t0 = time.time()
         if self.fut[k] is not None: self.fut[k].result()
+        t1 = time.time(); self.t["flush_wait"] += t1 - t0
         bk = self.buf[k]; live = []
         for j, p in enumerate(self.p):
             if p.grad is None: continue
             bk[j].copy_(p.grad, non_blocking=True); live.append(j)
         torch.cuda.current_stream().synchronize()
         for p in self.p: p.grad = None
+        self.t["flush_copy"] += time.time() - t1
         g0 = self.g0
 
         def add():
@@ -88,7 +91,9 @@ class HostFree:
             if self.fut[k] is not None: self.fut[k].result(); self.fut[k] = None
 
     def sqnorm(self):
-        self.wait(); return sum(float(torch.linalg.vector_norm(a, dtype=torch.float64)) ** 2 for a in self.acc)
+        t0 = time.time(); self.wait(); t1 = time.time(); self.t["step_wait"] += t1 - t0
+        r = sum(float(torch.linalg.vector_norm(a)) ** 2 for a in self.acc); self.t["norm"] += time.time() - t1
+        return r
 
     @torch.no_grad()
     def step(self, lr, f):
@@ -97,11 +102,12 @@ class HostFree:
             if f != 1.0: a.mul_(f)
             m.grad = a
         self.opt.param_groups[0]["lr"] = lr
-        self.opt.step()
+        t0 = time.time(); self.opt.step(); t1 = time.time(); self.t["adam"] += t1 - t0
         for j, (p, m) in enumerate(zip(self.p, self.m)):
             self.buf[0][j].copy_(m); p.copy_(self.buf[0][j], non_blocking=True)
         torch.cuda.current_stream().synchronize()
         for m, a in zip(self.m, self.acc): m.grad = None; a.zero_()
+        self.t["upload"] += time.time() - t1
 
     def state(self):
         """references, not copies (the snapshot is written to state.pt at once)"""
@@ -229,6 +235,7 @@ class Trainer(qad323.Trainer):
         accs = flat[o:]
         self.opt.step()
         H.step(lr * self.free_base / a.lr, fc)
+        self.host_t = {k: round(v, 2) for k, v in H.t.items()}; self.log(f"host times (cumulative s): {json.dumps(self.host_t)}, step wall {time.time() - t0:.1f} s, torch threads {torch.get_num_threads()}")
         with torch.no_grad():
             for p in self.scal: p.clamp_(-a.trust, a.trust)
         return accs, time.time() - t0
