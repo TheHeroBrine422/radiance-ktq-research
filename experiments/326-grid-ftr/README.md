@@ -9,6 +9,12 @@ Base: the shipped KTQ-V1 2.50 (`/data/q27/w214/lv/2.50`). Code base: w323 (`expe
 | `qad326.py` | qad323 + `--free-offload adam`: the freed tensors' Adam state + an fp32 master copy live in pinned host memory (host Adam step after the trainer's clipped gradient; same math). Lets 8 freed tensors (~482 M weights) fit on a 32 GB card |
 | `grid326.py` | the restartable round driver: per round T (joint training of the 8 tensors on the current level) → R (requant323 of each at its shipped K, swapped in turn) → E (read F-CX A / F-XC A) → A (HL + 90 % bootstrap CI + tail guard vs shipped and vs the previous round) → CLN. Stop rule: two consecutive rounds each < 0.3 % marginal gain on both pools |
 | `sync326.sh` | push the code to box2 `/data/q27/w326/code` |
+| `qedit326.sh` | edit w323's queue.txt on box2 (`top TAG LINE` / `del TAG`) under `flock /data/q27/w323/queue.edit.lock` (lead 12-10: shared with w327) |
+
+Tail watch (lead 12-10, w331): each round also logs the ratio vs shipped of cx-0033 / 0037 / 0046 / 0049 (`--tail-docs`) and their geometric mean, the > 1.5x / > 2x counts,
+and F-XC A's 5 worst docs. A geometric mean > `--tail-pause` (3) writes `PASS/STOP` after the round: the pass pauses for the lead.
+
+Memory (8 tensors, round 1, V 12): qad323's layout OOMs at the first backward. `--free-offload host` peaks at 28.7 GiB, ~40 s / step at full depth (round 1 frees layer 0).
 
 ## Box2 layout
 `/data/q27/w326/<pass>/`: `rNN/train/` (trainer OUT: `train.jsonl`, `stdout.log`, `ckpt-2e+06/scales/` = the trained scales, kept for a later check; `state.pt` / `params.pt` deleted after the round),
