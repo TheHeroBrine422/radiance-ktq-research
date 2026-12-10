@@ -92,7 +92,7 @@ class HostFree:
 
     def sqnorm(self):
         t0 = time.time(); self.wait(); t1 = time.time(); self.t["step_wait"] += t1 - t0
-        r = sum(float(torch.linalg.vector_norm(a)) ** 2 for a in self.acc); self.t["norm"] += time.time() - t1
+        r = sum(float((c.double() ** 2).sum()) for a in self.acc for c in a.split(512)); self.t["norm"] += time.time() - t1   # fp64 in chunks (torch's CPU fp32 vector_norm is ~1 % low at 89 M elements; fp64 vector_norm is 4x slower)
         return r
 
     @torch.no_grad()
