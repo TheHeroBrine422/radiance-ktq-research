@@ -8,7 +8,7 @@ import fcntl, os, signal, subprocess, sys, time
 
 Q = "/data/q27"; W = Q + "/w335"; LOCKS = Q + "/locks"; OUT = Q + "/pools335"
 CODE = Q + "/w314/code/experiments/221-v31-finals-goldens"; PY = Q + "/venv/bin/python"
-PAIR = tuple(int(x) for x in os.environ.get("W335_PAIR", "0,1").split(","))
+PAIR = tuple(int(x) for x in (open(W + "/PAIR").read().strip() if os.path.exists(W + "/PAIR") else os.environ.get("W335_PAIR", "0,1")).split(","))     # W/PAIR overrides (12-10: card 1 is held for ~10 h by w326's pass1)
 
 
 def log(s):
