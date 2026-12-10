@@ -8,11 +8,14 @@ sys.path.insert(0, "/data/q27/w323/code/experiments/323-break-queue"); import fa
 
 ap = argparse.ArgumentParser(); ap.add_argument("name"); ap.add_argument("--level", default=None); ap.add_argument("--tags", default=None); ap.add_argument("--init", default=None)
 ap.add_argument("--card", default=os.environ.get("CARD", "0")); ap.add_argument("--sets", default="cxA,xcA,f2cxA,f2xcA")
+ap.add_argument("--extra-set", default=None, help="NAME=GOLDEN@DOCS.json: one more set (e.g. the calib docs of a training step; training data, not a judge)")
 a = ap.parse_args()
 Q = "/data/q27"; W = f"{Q}/w323"; CODE = f"{W}/code"; IN = f"{Q}/w214"; LV = f"{IN}/lv/2.50"; MODEL = f"{Q}/models/qwen38-27b-bf16"
 SETS = {"cxA": (f"{Q}/pools314/cx/golden", f"{W}/halves/cxA.json"), "xcA": (f"{Q}/pools314/xc/golden", f"{W}/halves/xcA.json"),
         "f2cxA": (f"{Q}/pools338/cx/golden", f"{Q}/pools314b/f2cxA.json"), "f2xcA": (f"{Q}/pools338/xc/golden", f"{Q}/pools314b/f2xcA.json"),
         "lcA": (f"{Q}/pools335/lc/golden", f"{Q}/w335/halves/lcA.json")}
+if a.extra_set:
+    n_, _, r_ = a.extra_set.partition("="); g_, _, l_ = r_.partition("@"); SETS[n_] = (g_, l_)
 names = a.sets.split(","); OUT = f"{Q}/w339/reads/{a.name}"; os.makedirs(OUT, exist_ok=True)
 if all(os.path.exists(f"{OUT}/eval-{n}.json") for n in names): print("read done already", OUT); sys.exit(0)
 ENV = dict(os.environ, PYTHONPATH=f"{IN}/pylib-fla", QAD_PIPELINE=f"{CODE}/tools/pipeline", TRITON_DEFAULT_FP_FUSION="1", OMP_NUM_THREADS="6",
