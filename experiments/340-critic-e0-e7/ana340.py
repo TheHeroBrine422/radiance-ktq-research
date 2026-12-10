@@ -71,14 +71,25 @@ for v, ref in (("out44-rank1", "out44-full"), ("out44-rank16", "out44-full"), ("
     g = share(v, ref, "f2cxA"); la, lb = by.get(f"{v} vs shipped [lcA]"), by.get(f"{ref} vs shipped [lcA]")
     sh[v] = {"f2cx_log_gain_share": g, "lc_log_harm_cut": None if not (la and lb) else float(1 - la["mean_log"] / lb["mean_log"]),
              "lc_mean_log": la and la["mean_log"], "lc_mean_log_ref": lb and lb["mean_log"]}
+# E2 pass rules (critic, written before): (i) out44 rank16 keeps >= 80 % of full's F2-CX A log-gain (+ rank1 >= 70 % -> "bias-like");
+# (ii) a stack arm (rank16 or a05) cuts LC-A log-harm by >= 40 % while keeping >= 80 % of the stack's F2-CX A log-gain. Winners get one F2-XC A confirm (their full arm too).
+g = lambda v, k: (sh.get(v) or {}).get(k)
+e2 = {"i_rank16": g("out44-rank16", "f2cx_log_gain_share") is not None and g("out44-rank16", "f2cx_log_gain_share") >= 0.8,
+      "i_rank1_bias_like": g("out44-rank1", "f2cx_log_gain_share") is not None and g("out44-rank1", "f2cx_log_gain_share") >= 0.7}
+for v in ("stk-rank16", "stk-a05"):
+    e2[f"ii_{v}"] = (g(v, "lc_log_harm_cut") is not None and g(v, "f2cx_log_gain_share") is not None and g(v, "lc_log_harm_cut") >= 0.4
+                     and g(v, "f2cx_log_gain_share") >= 0.8)
+win = (["out44-rank16"] if e2["i_rank16"] else []) + (["out44-rank1"] if e2["i_rank16"] and e2["i_rank1_bias_like"] else []) + \
+      [v for v in ("stk-rank16", "stk-a05") if e2[f"ii_{v}"]]
+e2["winners"] = win + sorted({"out44-full" if w.startswith("out44") else "stk-full" for w in win})
 e5 = {}
 a, b = by.get("e5-sp4 vs shipped [f2cxA]"), by.get("e5-sp8 vs shipped [f2cxA]")
 if a and b: e5["s_density"] = float(np.log(a["hl"]) / np.log(b["hl"]))
-json.dump({"comparisons": out, "shares": sh, "e5": e5, "pending": pend}, open(f"{Q}/w340/ana.json", "w"), indent=1)
+json.dump({"comparisons": out, "shares": sh, "e2": e2, "e5": e5, "pending": pend}, open(f"{Q}/w340/ana.json", "w"), indent=1)
 with open(f"{Q}/w340/ana.md", "w") as f:
     f.write("| exp | comparison | docs | HL [90 % CI] | ratio of means | mean log ratio [90 % CI] | worse | > 1.5x / > 2x | guard |\n|---|---|---|---|---|---|---|---|---|\n")
     for o in out:
         f.write(f"| {o['exp']} | {o['name']} | {o['docs']} | {o['hl']:.4f} [{o['ci'][0]:.4f}, {o['ci'][1]:.4f}] | {o['rom']:.4f} | {o['mean_log']:+.4f} "
                 f"[{o['mean_log_ci'][0]:+.4f}, {o['mean_log_ci'][1]:+.4f}] | {o['worse']} | {o['gt1.5']} / {o['gt2']} | {int(o['guard'])} |\n")
-    f.write("\nshares: " + json.dumps(sh) + "\n\ne5: " + json.dumps(e5) + "\n\npending: " + ", ".join(pend) + "\n")
+    f.write("\nshares: " + json.dumps(sh) + "\n\ne2: " + json.dumps(e2) + "\n\ne5: " + json.dumps(e5) + "\n\npending: " + ", ".join(pend) + "\n")
 print(open(f"{Q}/w340/ana.md").read())
