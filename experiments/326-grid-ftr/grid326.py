@@ -29,7 +29,7 @@ import fam323                      # noqa: E402
 import robust_paired as rp         # noqa: E402
 import numpy as np                 # noqa: E402
 
-Q = "/data/q27"; W = f"{Q}/w326"; CODE = f"{W}/code"; IN = f"{Q}/w214"; MODEL = f"{Q}/models/qwen38-27b-bf16"; W323 = f"{Q}/w323"
+Q = "/data/q27"; W = os.environ.get("GRID326_ROOT", f"{Q}/w326"); CODE = f"{W}/code"; IN = f"{Q}/w214"; MODEL = f"{Q}/models/qwen38-27b-bf16"; W323 = f"{Q}/w323"
 POOLS = {"cxA": f"{Q}/pools314/cx/golden", "xcA": f"{Q}/pools314/xc/golden"}
 
 ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=("run", "table"))
@@ -41,6 +41,7 @@ ap.add_argument("--base-reads", default=None, help="default: w323's reads/base<s
 ap.add_argument("--tail-docs", default="33,37,46,49", help="lead 12-10 (w331): F-CX A documents (golden indices = f314-cx-NNNN) whose ratio vs shipped is reported every round")
 ap.add_argument("--tail-pause", type=float, default=3.0, help="pause (PASS/STOP) after a round whose tail docs' geometric-mean ratio vs shipped exceeds this")
 ap.add_argument("--keep-params", action="store_true", help="keep ckpt params.pt / state.pt after the round (smoke)")
+ap.add_argument("--train-only", action="store_true", help="w340: stop after T + R (no F-CX A / F-XC A read, no analysis): the caller reads the level (PASS/rNN/lv/trunk)")
 a = ap.parse_args()
 LV = f"{IN}/lv/{a.size}"; P = f"{W}/{a.pas}"; os.makedirs(P, exist_ok=True)
 BASE = a.base_reads or f"{W323}/reads/base{a.size}"
@@ -197,6 +198,8 @@ def main_run():
         stop_check(); t0 = time.time(); train(R, k, tags, level)
         if a.max_steps != "0": log(f"round {k}: --max-steps {a.max_steps} run done (a memory probe: no requant / read)"); return
         stop_check(); t1 = time.time(); lv = requant(R, tags, level); t2 = time.time()
+        if a.train_only:
+            open(f"{R}/TRAINED", "w").write(lv + "\n"); log(f"round {k}: --train-only: trained + re-encoded -> {lv} (no read)"); continue
         stop_check(); rd = read(f"r{k:02d}", lv); t3 = time.time()
         prev_rd = f"{P}/reads/r{k - 1:02d}" if k > 1 else BASE
         pk, wall = train_stats(R)
