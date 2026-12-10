@@ -23,6 +23,10 @@ def read(tag, name, level, sets, mem=35, need=None):
     J(tag, f"@needs={LCH},{HAL},{GOLD}" + (f",{need or level}" if (need or level) else "") + f" @mem={mem} {E5}/ev335.py {name} --size 2.50" + (f" --level {level}" if level else "") + f" --sets {sets} --card $CARD")
 
 
+def stage_extra():
+    read("W335-S0-down44", "s0-down44-rq", f"{Q}/w306/runs/lr1e-4/lv/trunk", "lcA")      # descriptive: the old down44 (w306 / w316) on LC-A, the pair of cov-down44
+
+
 def stage_step0():
     read("W335-S0-base", "s0-base2.50", None, "lcA")
     for n, lv in (("k11", f"{Q}/w316/runs/k11/lv/trunk"), ("o11", f"{Q}/w316/runs/o11/lv/trunk"), ("out44", f"{Q}/w316/runs/out44/lv/trunk"), ("gate44", f"{Q}/w316/runs/gate44/lv/trunk"),
@@ -58,5 +62,5 @@ def stage_lcb(args):
 
 if __name__ == "__main__":
     st = sys.argv[1]
-    {"halves": stage_halves, "step0": stage_step0, "p1": stage_p1}.get(st, lambda: stage_lcb(sys.argv[2:]))()
+    {"halves": stage_halves, "step0": stage_step0, "p1": stage_p1, "extra": stage_extra}.get(st, lambda: stage_lcb(sys.argv[2:]))()
     print("\n".join(L))
