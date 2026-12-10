@@ -1,0 +1,302 @@
+{
+ "v11": "/data/q27/w340/lv/v11-2.50/trunk",
+ "r01": "/data/q27/w326/pass1/r01/lv/trunk",
+ "tensors": {
+  "model.language_model.layers.0.mlp.down_proj.mul1": {
+   "differs_from_v11": false,
+   "equals_r01": true
+  },
+  "model.language_model.layers.0.mlp.down_proj.suh": {
+   "differs_from_v11": true,
+   "equals_r01": true
+  },
+  "model.language_model.layers.0.mlp.down_proj.svh": {
+   "differs_from_v11": true,
+   "equals_r01": true
+  },
+  "model.language_model.layers.0.mlp.down_proj.trellis": {
+   "differs_from_v11": true,
+   "equals_r01": true
+  },
+  "model.language_model.layers.9.linear_attn.out_proj.mul1": {
+   "differs_from_v11": false,
+   "equals_r01": true
+  },
+  "model.language_model.layers.9.linear_attn.out_proj.suh": {
+   "differs_from_v11": true,
+   "equals_r01": true
+  },
+  "model.language_model.layers.9.linear_attn.out_proj.svh": {
+   "differs_from_v11": true,
+   "equals_r01": true
+  },
+  "model.language_model.layers.9.linear_attn.out_proj.trellis": {
+   "differs_from_v11": true,
+   "equals_r01": true
+  },
+  "model.language_model.layers.16.mlp.down_proj.mul1": {
+   "differs_from_v11": false,
+   "equals_r01": true
+  },
+  "model.language_model.layers.16.mlp.down_proj.suh": {
+   "differs_from_v11": true,
+   "equals_r01": true
+  },
+  "model.language_model.layers.16.mlp.down_proj.svh": {
+   "differs_from_v11": true,
+   "equals_r01": true
+  },
+  "model.language_model.layers.16.mlp.down_proj.trellis": {
+   "differs_from_v11": true,
+   "equals_r01": true
+  },
+  "model.language_model.layers.24.linear_attn.out_proj.mul1": {
+   "differs_from_v11": false,
+   "equals_r01": true
+  },
+  "model.language_model.layers.24.linear_attn.out_proj.suh": {
+   "differs_from_v11": true,
+   "equals_r01": true
+  },
+  "model.language_model.layers.24.linear_attn.out_proj.svh": {
+   "differs_from_v11": true,
+   "equals_r01": true
+  },
+  "model.language_model.layers.24.linear_attn.out_proj.trellis": {
+   "differs_from_v11": true,
+   "equals_r01": true
+  },
+  "model.language_model.layers.32.mlp.down_proj.mul1": {
+   "differs_from_v11": false,
+   "equals_r01": true
+  },
+  "model.language_model.layers.32.mlp.down_proj.suh": {
+   "differs_from_v11": true,
+   "equals_r01": true
+  },
+  "model.language_model.layers.32.mlp.down_proj.svh": {
+   "differs_from_v11": true,
+   "equals_r01": true
+  },
+  "model.language_model.layers.32.mlp.down_proj.trellis": {
+   "differs_from_v11": true,
+   "equals_r01": true
+  },
+  "model.language_model.layers.39.self_attn.o_proj.mul1": {
+   "differs_from_v11": false,
+   "equals_r01": true
+  },
+  "model.language_model.layers.39.self_attn.o_proj.suh": {
+   "differs_from_v11": true,
+   "equals_r01": true
+  },
+  "model.language_model.layers.39.self_attn.o_proj.svh": {
+   "differs_from_v11": true,
+   "equals_r01": true
+  },
+  "model.language_model.layers.39.self_attn.o_proj.trellis": {
+   "differs_from_v11": true,
+   "equals_r01": true
+  },
+  "model.language_model.layers.48.mlp.down_proj.mul1": {
+   "differs_from_v11": false,
+   "equals_r01": true
+  },
+  "model.language_model.layers.48.mlp.down_proj.suh": {
+   "differs_from_v11": true,
+   "equals_r01": true
+  },
+  "model.language_model.layers.48.mlp.down_proj.svh": {
+   "differs_from_v11": true,
+   "equals_r01": true
+  },
+  "model.language_model.layers.48.mlp.down_proj.trellis": {
+   "differs_from_v11": true,
+   "equals_r01": true
+  },
+  "model.language_model.layers.56.linear_attn.out_proj.mul1": {
+   "differs_from_v11": false,
+   "equals_r01": true
+  },
+  "model.language_model.layers.56.linear_attn.out_proj.suh": {
+   "differs_from_v11": true,
+   "equals_r01": true
+  },
+  "model.language_model.layers.56.linear_attn.out_proj.svh": {
+   "differs_from_v11": true,
+   "equals_r01": true
+  },
+  "model.language_model.layers.56.linear_attn.out_proj.trellis": {
+   "differs_from_v11": true,
+   "equals_r01": true
+  }
+ },
+ "other_equal": {
+  "model.language_model.layers.0.linear_attn.in_proj_qkv.mul1": true,
+  "model.language_model.layers.0.linear_attn.in_proj_qkv.suh": true,
+  "model.language_model.layers.0.linear_attn.in_proj_qkv.svh": true,
+  "model.language_model.layers.0.linear_attn.in_proj_qkv.trellis": true,
+  "model.language_model.layers.0.linear_attn.in_proj_z.mul1": true,
+  "model.language_model.layers.0.linear_attn.in_proj_z.suh": true,
+  "model.language_model.layers.0.linear_attn.in_proj_z.svh": true,
+  "model.language_model.layers.0.linear_attn.in_proj_z.trellis": true,
+  "model.language_model.layers.0.linear_attn.out_proj.mul1": true,
+  "model.language_model.layers.0.linear_attn.out_proj.suh": true,
+  "model.language_model.layers.0.linear_attn.out_proj.svh": true,
+  "model.language_model.layers.0.linear_attn.out_proj.trellis": true,
+  "model.language_model.layers.0.mlp.gate_proj.mul1": true,
+  "model.language_model.layers.0.mlp.gate_proj.suh": true,
+  "model.language_model.layers.0.mlp.gate_proj.svh": true,
+  "model.language_model.layers.0.mlp.gate_proj.trellis": true,
+  "model.language_model.layers.0.mlp.up_proj.mul1": true,
+  "model.language_model.layers.0.mlp.up_proj.suh": true,
+  "model.language_model.layers.0.mlp.up_proj.svh": true,
+  "model.language_model.layers.0.mlp.up_proj.trellis": true,
+  "model.language_model.layers.9.linear_attn.in_proj_qkv.mul1": true,
+  "model.language_model.layers.9.linear_attn.in_proj_qkv.suh": true,
+  "model.language_model.layers.9.linear_attn.in_proj_qkv.svh": true,
+  "model.language_model.layers.9.linear_attn.in_proj_qkv.trellis": true,
+  "model.language_model.layers.9.linear_attn.in_proj_z.mul1": true,
+  "model.language_model.layers.9.linear_attn.in_proj_z.suh": true,
+  "model.language_model.layers.9.linear_attn.in_proj_z.svh": true,
+  "model.language_model.layers.9.linear_attn.in_proj_z.trellis": true,
+  "model.language_model.layers.9.mlp.down_proj.mul1": true,
+  "model.language_model.layers.9.mlp.down_proj.suh": true,
+  "model.language_model.layers.9.mlp.down_proj.svh": true,
+  "model.language_model.layers.9.mlp.down_proj.trellis": true,
+  "model.language_model.layers.9.mlp.gate_proj.mul1": true,
+  "model.language_model.layers.9.mlp.gate_proj.suh": true,
+  "model.language_model.layers.9.mlp.gate_proj.svh": true,
+  "model.language_model.layers.9.mlp.gate_proj.trellis": true,
+  "model.language_model.layers.9.mlp.up_proj.mul1": true,
+  "model.language_model.layers.9.mlp.up_proj.suh": true,
+  "model.language_model.layers.9.mlp.up_proj.svh": true,
+  "model.language_model.layers.9.mlp.up_proj.trellis": true,
+  "model.language_model.layers.16.linear_attn.in_proj_qkv.mul1": true,
+  "model.language_model.layers.16.linear_attn.in_proj_qkv.suh": true,
+  "model.language_model.layers.16.linear_attn.in_proj_qkv.svh": true,
+  "model.language_model.layers.16.linear_attn.in_proj_qkv.trellis": true,
+  "model.language_model.layers.16.linear_attn.in_proj_z.mul1": true,
+  "model.language_model.layers.16.linear_attn.in_proj_z.suh": true,
+  "model.language_model.layers.16.linear_attn.in_proj_z.svh": true,
+  "model.language_model.layers.16.linear_attn.in_proj_z.trellis": true,
+  "model.language_model.layers.16.linear_attn.out_proj.mul1": true,
+  "model.language_model.layers.16.linear_attn.out_proj.suh": true,
+  "model.language_model.layers.16.linear_attn.out_proj.svh": true,
+  "model.language_model.layers.16.linear_attn.out_proj.trellis": true,
+  "model.language_model.layers.16.mlp.gate_proj.mul1": true,
+  "model.language_model.layers.16.mlp.gate_proj.suh": true,
+  "model.language_model.layers.16.mlp.gate_proj.svh": true,
+  "model.language_model.layers.16.mlp.gate_proj.trellis": true,
+  "model.language_model.layers.16.mlp.up_proj.mul1": true,
+  "model.language_model.layers.16.mlp.up_proj.suh": true,
+  "model.language_model.layers.16.mlp.up_proj.svh": true,
+  "model.language_model.layers.16.mlp.up_proj.trellis": true,
+  "model.language_model.layers.24.linear_attn.in_proj_qkv.mul1": true,
+  "model.language_model.layers.24.linear_attn.in_proj_qkv.suh": true,
+  "model.language_model.layers.24.linear_attn.in_proj_qkv.svh": true,
+  "model.language_model.layers.24.linear_attn.in_proj_qkv.trellis": true,
+  "model.language_model.layers.24.linear_attn.in_proj_z.mul1": true,
+  "model.language_model.layers.24.linear_attn.in_proj_z.suh": true,
+  "model.language_model.layers.24.linear_attn.in_proj_z.svh": true,
+  "model.language_model.layers.24.linear_attn.in_proj_z.trellis": true,
+  "model.language_model.layers.24.mlp.down_proj.mul1": true,
+  "model.language_model.layers.24.mlp.down_proj.suh": true,
+  "model.language_model.layers.24.mlp.down_proj.svh": true,
+  "model.language_model.layers.24.mlp.down_proj.trellis": true,
+  "model.language_model.layers.24.mlp.gate_proj.mul1": true,
+  "model.language_model.layers.24.mlp.gate_proj.suh": true,
+  "model.language_model.layers.24.mlp.gate_proj.svh": true,
+  "model.language_model.layers.24.mlp.gate_proj.trellis": true,
+  "model.language_model.layers.24.mlp.up_proj.mul1": true,
+  "model.language_model.layers.24.mlp.up_proj.suh": true,
+  "model.language_model.layers.24.mlp.up_proj.svh": true,
+  "model.language_model.layers.24.mlp.up_proj.trellis": true,
+  "model.language_model.layers.32.linear_attn.in_proj_qkv.mul1": true,
+  "model.language_model.layers.32.linear_attn.in_proj_qkv.suh": true,
+  "model.language_model.layers.32.linear_attn.in_proj_qkv.svh": true,
+  "model.language_model.layers.32.linear_attn.in_proj_qkv.trellis": true,
+  "model.language_model.layers.32.linear_attn.in_proj_z.mul1": true,
+  "model.language_model.layers.32.linear_attn.in_proj_z.suh": true,
+  "model.language_model.layers.32.linear_attn.in_proj_z.svh": true,
+  "model.language_model.layers.32.linear_attn.in_proj_z.trellis": true,
+  "model.language_model.layers.32.linear_attn.out_proj.mul1": true,
+  "model.language_model.layers.32.linear_attn.out_proj.suh": true,
+  "model.language_model.layers.32.linear_attn.out_proj.svh": true,
+  "model.language_model.layers.32.linear_attn.out_proj.trellis": true,
+  "model.language_model.layers.32.mlp.gate_proj.mul1": true,
+  "model.language_model.layers.32.mlp.gate_proj.suh": true,
+  "model.language_model.layers.32.mlp.gate_proj.svh": true,
+  "model.language_model.layers.32.mlp.gate_proj.trellis": true,
+  "model.language_model.layers.32.mlp.up_proj.mul1": true,
+  "model.language_model.layers.32.mlp.up_proj.suh": true,
+  "model.language_model.layers.32.mlp.up_proj.svh": true,
+  "model.language_model.layers.32.mlp.up_proj.trellis": true,
+  "model.language_model.layers.39.mlp.down_proj.mul1": true,
+  "model.language_model.layers.39.mlp.down_proj.suh": true,
+  "model.language_model.layers.39.mlp.down_proj.svh": true,
+  "model.language_model.layers.39.mlp.down_proj.trellis": true,
+  "model.language_model.layers.39.mlp.gate_proj.mul1": true,
+  "model.language_model.layers.39.mlp.gate_proj.suh": true,
+  "model.language_model.layers.39.mlp.gate_proj.svh": true,
+  "model.language_model.layers.39.mlp.gate_proj.trellis": true,
+  "model.language_model.layers.39.mlp.up_proj.mul1": true,
+  "model.language_model.layers.39.mlp.up_proj.suh": true,
+  "model.language_model.layers.39.mlp.up_proj.svh": true,
+  "model.language_model.layers.39.mlp.up_proj.trellis": true,
+  "model.language_model.layers.39.self_attn.k_proj.mul1": true,
+  "model.language_model.layers.39.self_attn.k_proj.suh": true,
+  "model.language_model.layers.39.self_attn.k_proj.svh": true,
+  "model.language_model.layers.39.self_attn.k_proj.trellis": true,
+  "model.language_model.layers.39.self_attn.q_proj.mul1": true,
+  "model.language_model.layers.39.self_attn.q_proj.suh": true,
+  "model.language_model.layers.39.self_attn.q_proj.svh": true,
+  "model.language_model.layers.39.self_attn.q_proj.trellis": true,
+  "model.language_model.layers.39.self_attn.v_proj.mul1": true,
+  "model.language_model.layers.39.self_attn.v_proj.suh": true,
+  "model.language_model.layers.39.self_attn.v_proj.svh": true,
+  "model.language_model.layers.39.self_attn.v_proj.trellis": true,
+  "model.language_model.layers.48.linear_attn.in_proj_qkv.mul1": true,
+  "model.language_model.layers.48.linear_attn.in_proj_qkv.suh": true,
+  "model.language_model.layers.48.linear_attn.in_proj_qkv.svh": true,
+  "model.language_model.layers.48.linear_attn.in_proj_qkv.trellis": true,
+  "model.language_model.layers.48.linear_attn.in_proj_z.mul1": true,
+  "model.language_model.layers.48.linear_attn.in_proj_z.suh": true,
+  "model.language_model.layers.48.linear_attn.in_proj_z.svh": true,
+  "model.language_model.layers.48.linear_attn.in_proj_z.trellis": true,
+  "model.language_model.layers.48.linear_attn.out_proj.mul1": true,
+  "model.language_model.layers.48.linear_attn.out_proj.suh": true,
+  "model.language_model.layers.48.linear_attn.out_proj.svh": true,
+  "model.language_model.layers.48.linear_attn.out_proj.trellis": true,
+  "model.language_model.layers.48.mlp.gate_proj.mul1": true,
+  "model.language_model.layers.48.mlp.gate_proj.suh": true,
+  "model.language_model.layers.48.mlp.gate_proj.svh": true,
+  "model.language_model.layers.48.mlp.gate_proj.trellis": true,
+  "model.language_model.layers.48.mlp.up_proj.mul1": true,
+  "model.language_model.layers.48.mlp.up_proj.suh": true,
+  "model.language_model.layers.48.mlp.up_proj.svh": true,
+  "model.language_model.layers.48.mlp.up_proj.trellis": true,
+  "model.language_model.layers.56.linear_attn.in_proj_qkv.mul1": true,
+  "model.language_model.layers.56.linear_attn.in_proj_qkv.suh": true,
+  "model.language_model.layers.56.linear_attn.in_proj_qkv.svh": true,
+  "model.language_model.layers.56.linear_attn.in_proj_qkv.trellis": true,
+  "model.language_model.layers.56.linear_attn.in_proj_z.mul1": true,
+  "model.language_model.layers.56.linear_attn.in_proj_z.suh": true,
+  "model.language_model.layers.56.linear_attn.in_proj_z.svh": true,
+  "model.language_model.layers.56.linear_attn.in_proj_z.trellis": true,
+  "model.language_model.layers.56.mlp.down_proj.mul1": true,
+  "model.language_model.layers.56.mlp.down_proj.suh": true,
+  "model.language_model.layers.56.mlp.down_proj.svh": true,
+  "model.language_model.layers.56.mlp.down_proj.trellis": true,
+  "model.language_model.layers.56.mlp.gate_proj.mul1": true,
+  "model.language_model.layers.56.mlp.gate_proj.suh": true,
+  "model.language_model.layers.56.mlp.gate_proj.svh": true,
+  "model.language_model.layers.56.mlp.gate_proj.trellis": true,
+  "model.language_model.layers.56.mlp.up_proj.mul1": true,
+  "model.language_model.layers.56.mlp.up_proj.suh": true,
+  "model.language_model.layers.56.mlp.up_proj.svh": true,
+  "model.language_model.layers.56.mlp.up_proj.trellis": true
+ },
+ "n_swapped": 32,
+ "n_other": 164
+}

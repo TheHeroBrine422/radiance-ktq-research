@@ -1,0 +1,108 @@
+{
+ "out44": {
+  "key": "model.language_model.layers.44.linear_attn.out_proj",
+  "master": "/data/q27/w316/runs/out44/ckpt-2e+06/params.pt",
+  "hess": "model.language_model.layers.44.linear_attn.out_proj.input",
+  "shape": [
+   5120,
+   6144
+  ],
+  "rel_frob": 0.05811523818696761,
+  "H_energy_dW": 6.961696439863696,
+  "H_energy_W": 184.15696360595334,
+  "rel_H": 0.19443008600821482,
+  "top_share": {
+   "1": 0.751475203660689,
+   "4": 0.8208390070389651,
+   "16": 0.8867984721206322,
+   "64": 0.9307085677521453,
+   "256": 0.9635058020928314
+  },
+  "arms": {
+   "full": {
+    "H_energy_kept": 0.9999999999999986,
+    "frob_kept": 1.0,
+    "rel_frob_vs_W": 0.05811523818696761
+   },
+   "rank1": {
+    "H_energy_kept": 0.7514752036606916,
+    "frob_kept": 0.1829285818799046,
+    "rel_frob_vs_W": 0.010630938107154863
+   },
+   "rank16": {
+    "H_energy_kept": 0.886798472120635,
+    "frob_kept": 0.33053730537933734,
+    "rel_frob_vs_W": 0.01920925423179864
+   },
+   "a05": {
+    "H_energy_kept": 0.24999999999999964,
+    "frob_kept": 0.5,
+    "rel_frob_vs_W": 0.029057619093483804
+   }
+  }
+ },
+ "down44": {
+  "key": "model.language_model.layers.44.mlp.down_proj",
+  "master": "/data/q27/w306/runs/lr1e-4/ckpt-2e+06/params.pt",
+  "hess": "model.language_model.layers.44.mlp.down_proj.input",
+  "shape": [
+   5120,
+   17408
+  ],
+  "rel_frob": 0.07515715374685483,
+  "H_energy_dW": 4.3714214723507805,
+  "H_energy_W": 301.63917786803125,
+  "rel_H": 0.12038363877308207,
+  "top_share": {
+   "1": 0.34728933447476945,
+   "4": 0.461844783465889,
+   "16": 0.566353079402533,
+   "64": 0.6642679284605403,
+   "256": 0.7812441604719559
+  },
+  "arms": {
+   "rank16": {
+    "H_energy_kept": 0.5663530794025327,
+    "frob_kept": 0.33210232593090433,
+    "rel_frob_vs_W": 0.024959865569677074
+   },
+   "a05": {
+    "H_energy_kept": 0.25000000000000006,
+    "frob_kept": 0.5,
+    "rel_frob_vs_W": 0.037578576873427416
+   }
+  }
+ },
+ "up44": {
+  "key": "model.language_model.layers.44.mlp.up_proj",
+  "master": "/data/q27/w323/runs/S-down44-up44/rq-up44/ckpt/t.safetensors",
+  "hess": "model.language_model.layers.44.post_attention.input",
+  "shape": [
+   17408,
+   5120
+  ],
+  "rel_frob": 0.055262717975528716,
+  "H_energy_dW": 36.95807698886288,
+  "H_energy_W": 5043.548388520909,
+  "rel_H": 0.08560252732952113,
+  "top_share": {
+   "1": 0.46728334837965646,
+   "4": 0.5339891219926878,
+   "16": 0.62103796671895,
+   "64": 0.7158754907125902,
+   "256": 0.8173555302414286
+  },
+  "arms": {
+   "rank16": {
+    "H_energy_kept": 0.6210379667189506,
+    "frob_kept": 0.3374125477823624,
+    "rel_frob_vs_W": 0.018646334469501303
+   },
+   "a05": {
+    "H_energy_kept": 0.24999999999999592,
+    "frob_kept": 0.5,
+    "rel_frob_vs_W": 0.027631358987764358
+   }
+  }
+ }
+}
