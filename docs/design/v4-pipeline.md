@@ -146,7 +146,7 @@ flowchart TD
 - **Levers:**
   - **T2 candidate (running, #313):** f2s = knapsack over the quantizer's own `proxy_err_2s` (no probe pass); log f2s(K) is near-linear (slope ≈ −2.0 / bit),
     two variants fixed before any read, reads on F-CX A / F-XC A vs shipped 2.50 pending. Others: equalized gradient prices (B15 / B35; A2 data partial; step-0
-    gradients do not predict FTR gain, |ρ| ≤ 0.37, #311) or forward-only ±½-bit probes (#298 P3: 51 s per probe, reliability ~0.4, correlation with gradients 0.20, inconclusive);
+    gradients do not predict FTR gain, abs(ρ) ≤ 0.37, #311) or forward-only ±½-bit probes (#298 P3: 51 s per probe, reliability ~0.4, correlation with gradients 0.20, inconclusive);
   - B20 drafter acceptance as a constraint;
   - B17 per-expert K for MoE as 2–4 K buckets per layer, one launch per projection (#319 design; at equal read bytes the modelled gain is ~0, so it trades VRAM for decode speed);
   - re-search per FTR pass over the trained tensors only (planned, v4.md §0.2).
