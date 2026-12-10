@@ -15,7 +15,7 @@ negligible (embedding lookup) · `P` = prefill compute (`gemm_us`, scored by the
 but the user cares and may test it) · `P+D` = both (`?` = expected, not yet timed) · `speed` = the experiment is
 itself a speed measurement · `n/a` = no model change (eval, data, tooling).
 
-Next free number: **310**.
+Next free number: **317**.
 
 | # | title | area | runtime | status | started | updated | result | folder |
 |---|---|---|---|---|---|---|---|---|
@@ -415,3 +415,10 @@ Next free number: **310**.
 | 307 | w321 Qronos full-prefix target, layers 0–7 of the 27B 2.50 mix, vs a seed-1 control re-encode | quant | none | **negative** 12-08: qr+swj / control+swj F-CX A 1.061 [1.047, 1.075], F-XC A 1.050 [1.040, 1.060]; control+swj / shipped 1.000 both; correction overfits its 262k-token sample (layer-7 residual error −55 % on its own docs, −13 % held out) | 12-08 | — | exp/w321, experiments/321-qronos/ | — |
 | 308 | w318 PR #166 speed evidence on r0.6.2: interleaved A/B (6 pairs a cell, drafter off) m062 vs p6r | kernel | none | **done 12-08**: 27B prefill TP1 ×1.019 / ×1.026 (8k / 32k), TP2 ×1.016 / ×1.020; TP2 decode c1 ×1.035, c4 ×1.027, c16 ×1.010; TP1 decode unchanged; qwen4 MoE control unchanged; A/A floor ±0.7 % — reproduces pass 6b on the new base | 12-08 | — | exp/w318, notes/prs/pr-166-evidence.md | — |
 | 309 | w322 KTQ kernel pass 7 (Fable high, user OK 12-08): plan from the w310 profile + lean r0.6.2 grid, then implement speed + memory items as PR-sized series on wip/w322-pass7 (on keptn main + #166), A/B + finishing checks each | kernel | none | **done 12-09**: base keptn main 16dfc2e on radiance 2.7.0 (sdk270 built). Kept: AQ form `xr` (producer writes rotated f16 rows once; ktqi_dense at 3–16 rows skips prep; 1173 → 933 dispatches / 27B step) ×1.011 [1.006, 1.018] c1 DFlash2-on, ×1.008 c8/c16 off; exact; KTQI_IFACE 10 → 11, +0.54 MiB; all checks green; PR draft notes/prs/pass7-aq-xr.md (r0.6.4). Dropped: rmsnorm AQ fewer WGs (2× alone, 0 e2e), rr_score fewer LDS loads (slower). #153 on qwen4 null (×0.999–1.007, CIs cover 1). rocprofv3 traces on 2.7.0: trunk GEMMs at 70–80 % of weight-read roofline, chained launch ~2.5 µs; biggest drafter-on pieces are radiance GDN recurrent update (14 % at c8), attention, the drafter → stop ktqi dense micro-kernel work | 12-08 | — | forks/radiance-ktq-w322 | — |
+| 310 | w323 break batch on box2: refit-off on the shipped mixes, release reads, FTR placement / pairs (joint + sequential) / compensation windows / N-at-once, seed 2, 10M, tail-safe losses, FTR at 4.00, A2 at K3/K2 (Opus medium; 1,071 jobs ~450 card-h) | QAD / FTR | none | running (queue on box2; interim read → #311) | 12-09 | — | — | exp/w323, experiments/323-break-queue/ |
+| 311 | w325 interim analysis of w323 (pairs additivity vs distance, windows, refit-off, release reads on fresh pools, grad0 as predictor) | analysis | none | running | 12-10 | — | — | exp/w325 |
+| 312 | w326 sliding-grid FTR pass: per round 4 down (n+16i) + 3 GDN out_proj + 1 attn o_proj (n+8+16i) trained jointly against the current level, re-encode, read every round | QAD / FTR | none | running | 12-10 | — | — | exp/w326 |
+| 313 | w327 allocation from proxy_err_2s (keptn's f2s) on the 27B at 2.50 / 4.00, reads on dad1 | allocation | none | running | 12-10 | — | — | exp/w327 |
+| 314 | w328 quant-dev patch series (manifest + kld) rebased to radiance 2.7.0, exl3i→ktqi, GPU tests on dad1 | tooling | none | running | 12-10 | — | — | exp/w328 |
+| 315 | w329 paper refresh (fresh pools, refit-off, FTR interim, passes 6–7) | docs | n/a | running | 12-10 | — | — | exp/w329 |
+| 316 | w330 watchdog triage via radiance /v1/decisions | tooling | n/a | running | 12-10 | — | — | rad-local/pi-ext/watchdog |
