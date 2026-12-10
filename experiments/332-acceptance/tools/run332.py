@@ -30,6 +30,7 @@ ap.add_argument("--maxlen", type=int, default=4096); ap.add_argument("--card", d
 ap.add_argument("--kernels", default="libr4d,libavx,ktqi,spechub"); ap.add_argument("--limit", type=int, default=0)
 ap.add_argument("--env", default=""); ap.add_argument("--extra", default=""); ap.add_argument("--health-timeout", type=int, default=900)
 ap.add_argument("--seed-base", type=int, default=332)
+ap.add_argument("--per-cat", type=int, default=0)   # first N prompts of each category only (slow containers); 0 = all 30
 a = ap.parse_args()
 
 PROFILES = {
@@ -155,6 +156,8 @@ print(f"{a.tag} server up in {meta['load_s']} s; {meta['speculation']}", flush=T
 prompts = [json.loads(l) for l in open(a.prompts) if l.strip()]
 if a.limit:
     prompts = prompts[:a.limit]
+if a.per_cat:
+    prompts = [p for p in prompts if int(p["id"].rsplit("-", 1)[1]) < a.per_cat]
 raw_path, gen_path = f"{D}/raw.jsonl", f"{D}/gen.jsonl"
 done = set()
 if os.path.exists(raw_path):
