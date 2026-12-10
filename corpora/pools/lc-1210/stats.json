@@ -1,0 +1,44 @@
+{
+ "pool": "lc",
+ "docs": 40,
+ "tokens": 220885,
+ "gen_rows": 172030,
+ "max_tokens": 16236,
+ "cut_docs": 1,
+ "halves": {
+  "A": {
+   "docs": 20,
+   "tokens": 98941,
+   "gen_rows": 72289
+  },
+  "B": {
+   "docs": 20,
+   "tokens": 121944,
+   "gen_rows": 99741
+  }
+ },
+ "sources": {
+  "wildchat": 40,
+  "oasst2": 0
+ },
+ "tiers": {
+  "1": 22,
+  "2": 18
+ },
+ "asst_turns_min_med_max": [
+  5,
+  7,
+  28
+ ],
+ "chunks": [
+  {
+   "k": 0,
+   "file": "xg-fin.c0.jsonl",
+   "docs": 40,
+   "tokens": 220885,
+   "max_tokens": 16236,
+   "rows": 220845,
+   "gen_rows": 172030
+  }
+ ]
+}

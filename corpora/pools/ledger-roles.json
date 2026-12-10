@@ -671,5 +671,17 @@
   "line": "all",
   "decisions": 0,
   "note": "w338 (12-10): F2-XC = xcorp-v1 documents (calib category mix, no agentic) whose 13-gram windows hit no golden / training token file on box2 (incl. F-CX / F-XC / F-OOD / LC) and no w314 pool document; <= 16,384 tokens; fresh judge pool, halves A / B; A confirms, B = final verify once; never trained / selected on; excluded from any training from now on"
+ },
+ "golden-f335lc": {
+  "role": "judge",
+  "line": "all",
+  "decisions": 0,
+  "note": "w335 (12-10): LC = 40 public WildChat multi-turn chats (>= 5 assistant turns, <= 16,384 tokens, original assistant text; 22 xgap-v1 holdout docs never used + 18 xcorp-v1 wildchat docs whose 13-gram windows hit no golden / training token file), halves LC-A / LC-B by document in corpora/pools/lc-1210/halves.json; fresh judge pool, never trained / selected on"
+ },
+ "qad335-lc": {
+  "role": "train",
+  "line": "v3.1",
+  "decisions": 0,
+  "note": "w335 (12-10): P1 coverage rows: 26 calib wildchat chats with >= 3 scored turns from the qad / fit / search pools (not train214, never verify), first 8,192 tokens, trained as 2 extra copies (4.8 % of a 2 M-row FTR arm)"
  }
 }
