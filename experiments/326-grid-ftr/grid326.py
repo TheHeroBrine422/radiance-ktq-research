@@ -13,6 +13,8 @@ near n + 8 + 16 i. Each round, on one card:
   E  read the new level on F-CX A / F-XC A (half A only; qad326 --eval-only, the trainer's forward, bf16 KV, scored rows) -> PASS/rNN/read/eval-<set>.json;
   A  paired per-document HL ratio + 90 % document-bootstrap CI + tail guard vs the shipped 2.50 (w323's base2.50 read) and vs the previous round (the marginal gain);
      one line per round in PASS/rounds.jsonl and PASS/rounds.log; CLN deletes state.pt and params.pt (keeps scales/ and the trained weights rq-*/ckpt/t.safetensors).
+Tail watch (lead 12-10, w331): every round also reports the ratio vs shipped of the F-CX A docs --tail-docs (cx-0033 / 0037 / 0046 / 0049: long wildchat chats that FTR
+hurts) + their geometric mean, the > 1.5x / > 2x document counts and F-XC A's 5 worst documents; a geometric mean > --tail-pause (3) writes PASS/STOP after the round (paused).
 Stop rule: two consecutive rounds each with a marginal gain < --stop-gain (0.3 %) on both pools -> PASS/STOPPED (the reason) and exit 0.
 `touch PASS/STOP` = stop at the next step boundary (exit 0; rerun after removing it to go on). Every step is skipped when its output exists (rerun = resume).
 OOM in training: PASS/rNN/OOM and exit 3 (no automatic fallback: the next choice -- V 6 or split halves -- is the lead's).
@@ -36,6 +38,8 @@ ap.add_argument("--size", default="2.50"); ap.add_argument("--rows", default="2e
 ap.add_argument("--offload", default="host"); ap.add_argument("--V", default="12"); ap.add_argument("--max-steps", default="0")
 ap.add_argument("--tags", default=None); ap.add_argument("--docs", type=int, default=0); ap.add_argument("--check-base", action="store_true")
 ap.add_argument("--base-reads", default=None, help="default: w323's reads/base<size>"); ap.add_argument("--stop-gain", type=float, default=0.003)
+ap.add_argument("--tail-docs", default="33,37,46,49", help="lead 12-10 (w331): F-CX A documents (golden indices = f314-cx-NNNN) whose ratio vs shipped is reported every round")
+ap.add_argument("--tail-pause", type=float, default=3.0, help="pause (PASS/STOP) after a round whose tail docs' geometric-mean ratio vs shipped exceeds this")
 ap.add_argument("--keep-params", action="store_true", help="keep ckpt params.pt / state.pt after the round (smoke)")
 a = ap.parse_args()
 LV = f"{IN}/lv/{a.size}"; P = f"{W}/{a.pas}"; os.makedirs(P, exist_ok=True)
@@ -143,6 +147,15 @@ def paired(da, db, n):
             "kl_a": float(A.sum() / N.sum()), "kl_b": float(B.sum() / N.sum()), "max_abs_doc_diff": float(np.abs(B - A).max())}
 
 
+def tail_report(da, db):
+    """lead 12-10 (w331): the watched F-CX A documents' ratios vs shipped + their geometric mean, and F-XC A's 5 worst documents (ratio vs shipped)"""
+    A_, B_ = docs_of(da, "cxA"), docs_of(db, "cxA"); ids = [int(x) for x in a.tail_docs.split(",") if x]
+    r = {i: B_[i][0] / A_[i][0] for i in ids if i in A_ and i in B_}
+    gm = float(np.exp(np.mean(np.log(list(r.values()))))) if r else None
+    X_, Y_ = docs_of(da, "xcA"), docs_of(db, "xcA"); rx = sorted(((Y_[i][0] / X_[i][0], i) for i in set(X_) & set(Y_)), reverse=True)[:5]
+    return {"cx_tail": {f"cx-{i:04d}": round(v, 4) for i, v in r.items()}, "cx_tail_gm": gm, "xc_worst5": [[f"xc-{i:04d}", round(v, 4)] for v, i in rx]}
+
+
 def train_stats(R):
     pk, wall = None, None
     tj = f"{R}/train/train.jsonl"
@@ -189,7 +202,7 @@ def main_run():
         pk, wall = train_stats(R)
         rec = {"round": k, "offset": r["offset"], "tags": tags, "level": lv, "peak_gib": pk, "train_wall_s": wall, "train_s": round(t1 - t0), "requant_s": round(t2 - t1),
                "read_s": round(t3 - t2), "vs_base": {n: paired(BASE, rd, n) for n in SETS}, "vs_prev": {n: paired(prev_rd, rd, n) for n in SETS},
-               "requant": {t: json.load(open(f"{R}/rq-{t}/result.json"))["per_key"] for t in tags}}
+               "tail": tail_report(BASE, rd), "requant": {t: json.load(open(f"{R}/rq-{t}/result.json"))["per_key"] for t in tags}}
         json.dump(rec, open(f"{R}/round.json.part", "w"), indent=1); os.replace(f"{R}/round.json.part", f"{R}/round.json")
         open(f"{P}/rounds.jsonl", "a").write(json.dumps(rec) + "\n")
         vb, vp = rec["vs_base"], rec["vs_prev"]
@@ -197,10 +210,16 @@ def main_run():
                 f"[{vb['xcA']['ci'][0]:.4f}, {vb['xcA']['ci'][1]:.4f}]; marginal cx {vp['cxA']['hl']:.4f} xc {vp['xcA']['hl']:.4f}; guard vs shipped "
                 f"cx {int(vb['cxA']['guard_fired'])} ({vb['cxA']['gt1.5']} > 1.5x) xc {int(vb['xcA']['guard_fired'])} ({vb['xcA']['gt1.5']} > 1.5x); peak {pk} GiB; "
                 f"train {rec['train_s']} s, requant {rec['requant_s']} s, read {rec['read_s']} s")
+        tl = rec["tail"]
+        line += (f"\n    tail: cx docs vs shipped {tl['cx_tail']} (geo-mean {'n/a' if tl['cx_tail_gm'] is None else round(tl['cx_tail_gm'], 3)}); > 1.5x / > 2x docs cx {vb['cxA']['gt1.5']} / {vb['cxA']['gt2']}, "
+                 f"xc {vb['xcA']['gt1.5']} / {vb['xcA']['gt2']}; xc worst 5 {tl['xc_worst5']}")
         log(line); open(f"{P}/rounds.log", "a").write(line + "\n")
         if not a.keep_params:
             for f in (f"{R}/train/state.pt", f"{R}/train/{CKN}/params.pt"):
                 if os.path.exists(f): os.remove(f)
+        if tl["cx_tail_gm"] is not None and tl["cx_tail_gm"] > a.tail_pause:
+            msg = f"round {k}: the watched F-CX A docs' geometric-mean ratio vs shipped is {tl['cx_tail_gm']:.2f} > {a.tail_pause} (lead 12-10 tail rule): paused"
+            open(f"{P}/STOP", "w").write(msg + "\n"); log("PAUSED: " + msg); return
         small = lambda x: all(1 - x[n]["hl"] < a.stop_gain for n in SETS)
         done = [json.load(open(f"{P}/r{j:02d}/round.json")) for j in (k - 1, k) if j >= 1 and os.path.exists(f"{P}/r{j:02d}/round.json")]
         if not a.tags and len(done) == 2 and all(small(d["vs_prev"]) for d in done):
