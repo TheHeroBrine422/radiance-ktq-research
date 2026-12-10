@@ -4,15 +4,19 @@
 level, same rows 2e6 / seed 1001 / warmup 8 / cosine / clip-gnorm 3 / clip-doc 3 / V 12 / host offload) with peak weight lr X instead of 1e-4 (both --lr and --free-eff-lr = X;
 the scales are frozen, so only the freed tensors' lr changes); --lc adds w335's long-chat coverage rows (qad335: /data/q27/w335/lc-train-docs.json x 2 copies, ~4.8 % of rows).
 Then re-encode each tensor at its shipped K (requant323, C9 for writers) chained onto round 1's level, and read F-CX A / F-XC A / F2-CX A / F2-XC A / LC-A (ev339).
-OUT = /data/q27/w339/lr/NAME/{train, rq-TAG, lv<i>, lv}; reads /data/q27/w339/reads/NAME. Restartable: every step is skipped when its output exists."""
+--max-steps N = a gradient probe (train N steps, no re-encode / read; qad339 logs per-tensor gradient norms). OUT = /data/q27/w339/lr/NAME/{train, rq-TAG, lv<i>, lv}; reads /data/q27/w339/reads/NAME. Restartable: every step is skipped when its output exists."""
 import argparse, os, subprocess, sys, time
 sys.path.insert(0, "/data/q27/w323/code/experiments/323-break-queue"); import fam323
 
 ap = argparse.ArgumentParser(); ap.add_argument("name"); ap.add_argument("--lr", required=True); ap.add_argument("--lc", action="store_true")
 ap.add_argument("--card", default=os.environ.get("CARD", "0")); ap.add_argument("--max-steps", default="0")
+ap.add_argument("--round", type=int, default=2, choices=(1, 2), help="1 = round 1's tensors / shipped input level / seed 1000 (only for --max-steps gradient probes)")
 a = ap.parse_args()
 Q = "/data/q27"; IN = f"{Q}/w214"; LV = f"{IN}/lv/2.50"; MODEL = f"{Q}/models/qwen38-27b-bf16"; PY = f"{Q}/venv/bin/python"
 W26 = f"{Q}/w326"; LEVEL = f"{W26}/pass1/r01/lv/trunk"; TAGS = ["down8", "down24", "down40", "down56", "out17", "o31", "out48", "out0"]; SEED = 1001
+if a.round == 1:
+    assert a.max_steps != "0", "--round 1 is for gradient probes only"
+    LEVEL = f"{LV}/trunk"; TAGS = ["down0", "down16", "down32", "down48", "out9", "out24", "o39", "out56"]; SEED = 1000
 O = f"{Q}/w339/lr/{a.name}"; os.makedirs(O, exist_ok=True); CK = f"{O}/train/ckpt-2e+06"
 
 
