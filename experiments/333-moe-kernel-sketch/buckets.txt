@@ -1,0 +1,34 @@
+## Kbar 3.0, K in [2.0, 5.0], 41 layers, medians over layers
+free per-expert K: modelled loss gain vs one K a layer 0.342; bytes read 1.190; distinct K on a 0.5 grid 7 (max 7)
+| buckets | share of the free gain kept | expert bytes read a routed token | top bucket K - bottom bucket K |
+|---|---|---|---|
+| 1 (one K a layer) | 0.00 | 1.000 | 0.00 |
+| 2 | 0.67 | 1.116 | 1.07 |
+| 3 | 0.85 | 1.155 | 1.72 |
+| 4 | 0.92 | 1.172 | 2.06 |
+| 5 | 0.95 | 1.181 | 2.22 |
+| 2 = top 8 + rest | 0.17 | 1.046 | 1.47 |
+| 3 = top 8 + 2 | 0.75 | 1.141 | 2.21 |
+| 4 = top 8 + 3 | 0.89 | 1.166 | 2.47 |
+| 5 = top 8 + 4 | 0.94 | 1.180 | 2.65 |
+| 3 = top 4 + 2 | 0.72 | 1.137 | 2.27 |
+| 3 = top 16 + 2 | 0.78 | 1.147 | 2.05 |
+| 4 = top 16 + 3 | 0.90 | 1.171 | 2.34 |
+
+## Kbar 4.0, K in [2.0, 6.0], 41 layers, medians over layers
+free per-expert K: modelled loss gain vs one K a layer 0.352; bytes read 1.154; distinct K on a 0.5 grid 9 (max 9)
+| buckets | share of the free gain kept | expert bytes read a routed token | top bucket K - bottom bucket K |
+|---|---|---|---|
+| 1 (one K a layer) | 0.00 | 1.000 | 0.00 |
+| 2 | 0.65 | 1.087 | 1.07 |
+| 3 | 0.82 | 1.116 | 1.72 |
+| 4 | 0.89 | 1.130 | 2.23 |
+| 5 | 0.93 | 1.140 | 2.50 |
+| 2 = top 8 + rest | 0.16 | 1.034 | 1.47 |
+| 3 = top 8 + 2 | 0.72 | 1.106 | 2.21 |
+| 4 = top 8 + 3 | 0.86 | 1.130 | 2.58 |
+| 5 = top 8 + 4 | 0.91 | 1.138 | 2.80 |
+| 3 = top 4 + 2 | 0.70 | 1.103 | 2.27 |
+| 3 = top 16 + 2 | 0.75 | 1.110 | 2.05 |
+| 4 = top 16 + 3 | 0.87 | 1.130 | 2.41 |
+
