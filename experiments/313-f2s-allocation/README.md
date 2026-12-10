@@ -6,6 +6,11 @@ KTQ-V1 2.50 pick at exactly equal trunk bytes. 4.00 is not tested: the per-(tens
 cannot be extrapolated to K3–6.
 Report: `rad-local/workers/out/w327.md` (lab-local). Runtime cost: none (allocation only; same format, kernels and trunk bytes).
 
+## Result (12-10): negative
+At equal trunk bytes, HL vs the shipped 2.50 was F-nonorm 1.268 [1.220, 1.314] (F-CX A) / 1.244 [1.211, 1.279] (F-XC A) and F-norm 1.263 / 1.236, and the same against its
+same-code re-encode. Both variants move ~3.5 Gbit out of layers 48–63 (mean K 3.06 → 2.5). The summed proxy fell 22 % while KL rose 25 %.
+Summaries: `data/w327/reads327.json`.
+
 ## Files
 | file | what |
 |---|---|
