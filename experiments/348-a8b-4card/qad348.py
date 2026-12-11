@@ -2,11 +2,11 @@
 # Copyright 2026 Hero422. Licensed under the Apache License, Version 2.0 (see LICENSE).
 """qad348.py (w348, INDEX #336) = qad345.py (host-offload FTR on qad220's naive layer split) plus:
 
-  --split-cards N  (N > 2) the naive split over N cards instead of two: one process, one autograd graph, the decoder layers in N equal contiguous
+  --split-cards N  (N >= 2; N = 2 is the check of this loop against qad220's on the same layout) the naive split over N cards: one process, one autograd graph, the decoder layers in N equal contiguous
                    blocks (qmodel.Student's own placement for N devices: layer i on card i * N // 64, i.e. 0-15 / 16-31 / 32-47 / 48-63 for N = 4), the
                    token table rows to the first card, final norm + head + loss on the last; the hidden state crosses each card boundary once (its
                    gradient once back). Each attention layer's carried KV lives on its layer's card (qad220's layer_dev = stu.dev_of). Pass it with
-                   --split-layers K (any K > 0: it only switches qad220's split / buffered-KV loop on; the boundaries come from N). Two cards (no flag) =
+                   --split-layers K (any K > 0: it only switches qad220's split / buffered-KV loop on; the boundaries come from N). Without the flag =
                    qad345 unchanged. Why (w348): A8b OOM'd at step 148 in the 245k trace on two cards (card B 25.9 GiB allocated + ~5 GiB outside PyTorch).
   spike-skip resume  qad343's spike rule keeps its per-tag EMA in memory only, so a resumed run re-armed it from scratch (3 steps a tag unguarded).
                    Here, at the first step of a process whose run dir has an OUT/spike.jsonl, the EMA / counts / skip count are replayed from that file's
@@ -44,7 +44,7 @@ _build_student = Q.build_student
 
 def build_student(a, dev, log, *args, **kw):
     N = getattr(a, "split_cards", 0)
-    if N <= 2 or kw.get("only") is not None or not isinstance(dev, list): return _build_student(a, dev, log, *args, **kw)
+    if N < 2 or kw.get("only") is not None or not isinstance(dev, list): return _build_student(a, dev, log, *args, **kw)
     assert torch.cuda.device_count() >= N, f"--split-cards {N}: {torch.cuda.device_count()} visible cards"
     K = a.split_layers; a.split_layers = 0                    # qmodel.Student: no two-card split -> its N-device placement (layer i on card i * N // NL)
     try: stu = _build_student(a, [f"cuda:{k}" for k in range(N)], log, *args, **kw)
@@ -94,7 +94,7 @@ _parser = Q.parser
 
 def parser():
     ap = _parser()
-    ap.add_argument("--split-cards", type=int, default=0, help="w348: the naive split over N > 2 cards (with --split-layers K > 0); 0 / 2 = qad345's two-card split")
+    ap.add_argument("--split-cards", type=int, default=0, help="w348: the naive split over N >= 2 cards by qad348's own loop (with --split-layers K > 0); 0 = qad345's two-card split (qad220's loop)")
     return ap
 
 

@@ -1,0 +1,54 @@
+{
+ "verdict": "differs",
+ "leaves": 1897,
+ "tensor_values": 970326020,
+ "n_diff_leaves": 36,
+ "log_same": false,
+ "worst": [
+  {
+   "leaf": "/snap/free_host/opt/state/0/exp_avg",
+   "n_diff": 89128933,
+   "numel": 89128960,
+   "max_abs": 2.585632364571211e-05,
+   "max_rel": 0.6725011839422889,
+   "rel_fro": 0.12646478667250396,
+   "upd_rel_fro": 0.2166163861821418
+  },
+  {
+   "leaf": "/snap/free_host/opt/state/1/exp_avg",
+   "n_diff": 31457275,
+   "numel": 31457280,
+   "max_abs": 1.881734533526469e-05,
+   "max_rel": 0.27729051762708606,
+   "rel_fro": 0.21834938962778694,
+   "upd_rel_fro": 0.37757241511616885
+  },
+  {
+   "leaf": "/snap/free_host/opt/state/3/exp_avg",
+   "n_diff": 89128882,
+   "numel": 89128960,
+   "max_abs": 4.768098733620718e-06,
+   "max_rel": 0.04676573220718827,
+   "rel_fro": 0.035549244842064204,
+   "upd_rel_fro": 0.059620784892729733
+  },
+  {
+   "leaf": "/snap/free_host/opt/state/2/exp_avg",
+   "n_diff": 31457256,
+   "numel": 31457280,
+   "max_abs": 4.913825250696391e-06,
+   "max_rel": 0.0440040347994612,
+   "rel_fro": 0.05052574133065764,
+   "upd_rel_fro": 0.08380215564140112
+  },
+  {
+   "leaf": "/snap/free_host/opt/state/0/exp_avg_sq",
+   "n_diff": 89127746,
+   "numel": 89128960,
+   "max_abs": 7.866508000553551e-10,
+   "max_rel": 0.043496413359545086,
+   "rel_fro": 0.02609879008280656,
+   "upd_rel_fro": 0.24141182988852414
+  }
+ ]
+}
