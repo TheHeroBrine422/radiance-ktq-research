@@ -135,7 +135,7 @@ class Trainer(Q.Trainer):
         fls = getattr(self.stu, "free", [])
         if not fls or os.path.exists(self.g0_path): return super().run_group(ss, lr)
         acc = {fl.key: torch.zeros_like(fl.W, dtype=torch.float32) for fl in fls}
-        hs = [fl.W.register_hook(lambda g, k=fl.key: acc[k].add_(g.detach().float())) for fl in fls]
+        hs = [fl.W.register_hook(lambda g, k=fl.key: (acc[k].add_(g.detach().float()), None)[1]) for fl in fls]
         try: out = super().run_group(ss, lr)
         finally:
             for h in hs: h.remove()
