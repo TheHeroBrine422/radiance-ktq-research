@@ -1,0 +1,3 @@
+W345-R-FVb2	@mem=12 @needs=/data/q27/w345/runs/FVb/ckpt-2e+06/.done $PY /data/q27/w345/code/experiments/345-critic2/run345.py requant FVb --level /data/q27/w340/lv/v11-2.50/trunk --card $CARD
+W345-HOLD-ON	@cpu @mem=1 @needs=/data/q27/w345/runs/FVb/ckpt-2e+06/.done touch /data/q27/w343/pair/HOLD_SOLO
+W345-HOLD-OFF	@cpu @mem=1 @needs=/data/q27/w343/pair/W345HFVb.partner rm -f /data/q27/w343/pair/HOLD_SOLO

@@ -1,0 +1,1 @@
+W345-T-A8bR2	@cpu @slot=train @mem=55 @needs=/data/q27/w345/GO_SINGLES W343_DIRECT=1 bash /data/q27/w345/code/experiments/343-ftr-long-context/pair343.sh run W345A8bR2 $PY /data/q27/w345/code/experiments/345-critic2/run345.py train A8b --lr 1e-4 --spike-skip 5 --seed 1001 --add /data/q27/w343/in/add-qad-long.json --alloc-conf garbage_collection_threshold:0.6,max_split_size_mb:128

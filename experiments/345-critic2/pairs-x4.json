@@ -1,0 +1,42 @@
+[
+ {
+  "name": "X4 psp: C-s1 vs S1 (same seed; radiance TP1 dad1)",
+  "a": "/data/q27/w345/rad-dad1/S1",
+  "b": "/data/q27/w345/rad-dad1/Cs1",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "X4: C-s1 vs shipped",
+  "a": "/data/q27/w345/rad-dad1/base",
+  "b": "/data/q27/w345/rad-dad1/Cs1",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "X4: S1 vs shipped (seed floor)",
+  "a": "/data/q27/w345/rad-dad1/base",
+  "b": "/data/q27/w345/rad-dad1/S1",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "X1: shipped radiance TP1 (dad1) vs python Q1k",
+  "a": "/data/q27/w343/reads/base2.50",
+  "b": "/data/q27/w345/rad-dad1/base",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ }
+]

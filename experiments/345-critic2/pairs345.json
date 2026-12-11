@@ -1,0 +1,284 @@
+[
+ {
+  "name": "X2 primary (retry arm): HFVb vs HC",
+  "a": "/data/q27/w345/reads/HC",
+  "b": "/data/q27/w345/reads/HFVb",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "X2 primary LD (retry arm): HFVb vs HC (python 8k)",
+  "a": "/data/q27/w345/reads/ld8-HC",
+  "b": "/data/q27/w345/reads/ld8-HFVb",
+  "sets": [
+   "ldA"
+  ]
+ },
+ {
+  "name": "X2: FVb vs V1.1",
+  "a": "/data/q27/w343/reads/v11",
+  "b": "/data/q27/w345/reads/FVb",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "X2: HFVb vs V1.1",
+  "a": "/data/q27/w343/reads/v11",
+  "b": "/data/q27/w345/reads/HFVb",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "X2 primary: HFV vs HC",
+  "a": "/data/q27/w345/reads/HC",
+  "b": "/data/q27/w345/reads/HFV",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "X2 primary LD: HFV vs HC (python 8k)",
+  "a": "/data/q27/w345/reads/ld8-HC",
+  "b": "/data/q27/w345/reads/ld8-HFV",
+  "sets": [
+   "ldA"
+  ]
+ },
+ {
+  "name": "X2 secondary: HC vs V1.1",
+  "a": "/data/q27/w343/reads/v11",
+  "b": "/data/q27/w345/reads/HC",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "X2: FV vs V1.1",
+  "a": "/data/q27/w343/reads/v11",
+  "b": "/data/q27/w345/reads/FV",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "X2: HFV vs V1.1",
+  "a": "/data/q27/w343/reads/v11",
+  "b": "/data/q27/w345/reads/HFV",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "X2: HFV vs FV",
+  "a": "/data/q27/w345/reads/FV",
+  "b": "/data/q27/w345/reads/HFV",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "X2 extra: HS vs shipped",
+  "a": "/data/q27/w343/reads/base2.50",
+  "b": "/data/q27/w343/reads/HS",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "X2 extra: HS vs V1.1",
+  "a": "/data/q27/w343/reads/v11",
+  "b": "/data/q27/w343/reads/HS",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "X2 extra: HC vs HS",
+  "a": "/data/q27/w343/reads/HS",
+  "b": "/data/q27/w345/reads/HC",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "X3: A8b vs C8 (lr at >= 64k)",
+  "a": "/data/q27/w343/reads/C8",
+  "b": "/data/q27/w343/reads/A8b",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "X3: A8b vs ctl8k (long context at matched lr)",
+  "a": "/data/q27/w343/reads/ctl8k",
+  "b": "/data/q27/w343/reads/A8b",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "X3: A8b vs shipped",
+  "a": "/data/q27/w343/reads/base2.50",
+  "b": "/data/q27/w343/reads/A8b",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "X3 LD: A8b vs ctl8k (python 8k)",
+  "a": "/data/q27/w343/reads/ld8-ctl8k",
+  "b": "/data/q27/w343/reads/ld8-A8b",
+  "sets": [
+   "ldA"
+  ]
+ },
+ {
+  "name": "X3 LD: A8 vs ctl8k (python 8k)",
+  "a": "/data/q27/w343/reads/ld8-ctl8k",
+  "b": "/data/q27/w343/reads/ld8-A8",
+  "sets": [
+   "ldA"
+  ]
+ },
+ {
+  "name": "X3 LD: A8b vs shipped (python 8k)",
+  "a": "/data/q27/w343/reads/ld8-base",
+  "b": "/data/q27/w343/reads/ld8-A8b",
+  "sets": [
+   "ldA"
+  ]
+ },
+ {
+  "name": "X3: P12 vs ctl8k (window only)",
+  "a": "/data/q27/w343/reads/ctl8k",
+  "b": "/data/q27/w343/reads/P12",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "X5: k4S (lr 2e-5, legacy 8k, cap ablation) vs shipped 4.00",
+  "a": "/data/q27/w345/reads/base4.00",
+  "b": "/data/q27/w345/reads/k4S",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "X5: k4L (lr 2e-5, long path) vs shipped 4.00",
+  "a": "/data/q27/w345/reads/base4.00",
+  "b": "/data/q27/w345/reads/k4L",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "X5 ref: k4-out44 lr 1e-4 (refit on, E7) vs shipped 4.00",
+  "a": "/data/q27/w340/reads/base4.00",
+  "b": "/data/q27/w340/reads/k4-out44-rq",
+  "sets": [
+   "f2cxA",
+   "f2xcA"
+  ]
+ },
+ {
+  "name": "X6: V1.1 4.00 f16 activations vs a8",
+  "a": "/data/q27/w345/reads/x6-v11-4.00",
+  "b": "/data/q27/w345/reads/x6-v11-4.00-f16act",
+  "sets": [
+   "f2cxA"
+  ]
+ },
+ {
+  "name": "X6: V1.1 4.00 bf16 head vs served head",
+  "a": "/data/q27/w345/reads/x6-v11-4.00",
+  "b": "/data/q27/w345/reads/x6-v11-4.00-bf16head",
+  "sets": [
+   "f2cxA"
+  ]
+ },
+ {
+  "name": "X6: V1.1 4.00 L0-7 FFN bf16",
+  "a": "/data/q27/w345/reads/x6-v11-4.00",
+  "b": "/data/q27/w345/reads/x6-v11-4.00-ffn0-7",
+  "sets": [
+   "f2cxA",
+   "f2xcA"
+  ]
+ },
+ {
+  "name": "X6: V1.1 3.00 L0-7 FFN bf16",
+  "a": "/data/q27/w345/reads/x6-v11-3.00",
+  "b": "/data/q27/w345/reads/x6-v11-3.00-ffn0-7",
+  "sets": [
+   "f2cxA",
+   "f2xcA"
+  ]
+ },
+ {
+  "name": "X6 ref: V1.1 4.00 vs V1.1 3.00",
+  "a": "/data/q27/w345/reads/x6-v11-3.00",
+  "b": "/data/q27/w345/reads/x6-v11-4.00",
+  "sets": [
+   "f2cxA",
+   "f2xcA"
+  ]
+ },
+ {
+  "name": "X8: X8a (round 2, lr 1e-4) vs FV",
+  "a": "/data/q27/w345/reads/FV",
+  "b": "/data/q27/w345/reads/X8a",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "X8: X8b (round 2, lr 2.5e-5) vs FV",
+  "a": "/data/q27/w345/reads/FV",
+  "b": "/data/q27/w345/reads/X8b",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ }
+]

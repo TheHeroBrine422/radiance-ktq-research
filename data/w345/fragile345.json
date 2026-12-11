@@ -1,0 +1,98 @@
+{
+ "n_rows": 3040,
+ "n_docs": 319,
+ "arms": {
+  "ctl8k": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ],
+  "A8": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ],
+  "C8": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ],
+  "r01": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ],
+  "r02": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ],
+  "sp4-refit": [
+   "f2cxA",
+   "lcA"
+  ],
+  "sp8": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ],
+  "lr25": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ],
+  "lr25lc": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ],
+  "lr50": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ "coef": {
+  "const": [
+   -0.0504,
+   -0.0754,
+   -0.0242
+  ],
+  "chat": [
+   -0.1659,
+   -0.4201,
+   0.0764
+  ],
+  "think": [
+   -0.0,
+   -0.0,
+   0.0
+  ],
+  "turns": [
+   0.1482,
+   -0.0191,
+   0.3509
+  ],
+  "tool": [
+   -0.142,
+   -0.2928,
+   -0.0078
+  ],
+  "pool_f2xcA": [
+   -0.0776,
+   -0.1247,
+   -0.034
+  ],
+  "pool_lcA": [
+   0.0801,
+   -0.3829,
+   0.5251
+  ]
+ },
+ "chat_docs": {
+  "n_docs": 121,
+  "think_share": 0.0,
+  "mean_log_harm_think_on": null,
+  "mean_log_harm_think_off": 0.0373
+ }
+}

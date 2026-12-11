@@ -1,0 +1,2 @@
+W345-GO-SINGLES-a	@cpu @mem=1 @needs=/data/q27/w343/pair/W345HFVb.partner touch /data/q27/w345/GO_SINGLES
+W345-GO-SINGLES-b	@cpu @mem=1 @needs=/data/q27/w345/runs/FVb/ABORT touch /data/q27/w345/GO_SINGLES

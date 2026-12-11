@@ -1,0 +1,2 @@
+W345-X1-base16k	@cpu @mem=35 @needs=/data/q27/w343/pair/W345FV.partner bash /data/q27/w345/code/experiments/343-ftr-long-context/solo343.sh $PY /data/q27/w345/code/experiments/345-critic2/run345.py read base-q16k --sets f2cxA,f2xcA,lcA --read-Q 16384 --read-gqa
+W345-X1-ctl16k	@cpu @mem=35 @needs=/data/q27/w343/pair/W345FV.partner bash /data/q27/w345/code/experiments/343-ftr-long-context/solo343.sh $PY /data/q27/w345/code/experiments/345-critic2/run345.py read ctl8k-q16k --level /data/q27/w343/lv/ctl8k/trunk --sets f2cxA,f2xcA,lcA --read-Q 16384 --read-gqa

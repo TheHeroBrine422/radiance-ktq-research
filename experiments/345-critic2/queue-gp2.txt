@@ -1,0 +1,2 @@
+W345-GO-PAIRS2	@cpu @mem=1 @needs=/data/q27/w345/runs/HC/ckpt-2e+06/.done touch /data/q27/w345/GO_PAIRS2
+W345-HOLD-OFF2	@cpu @mem=1 @needs=/data/q27/w345/runs/HC/ckpt-2e+06/.done rm -f /data/q27/w343/pair/HOLD_SOLO

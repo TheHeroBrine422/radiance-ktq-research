@@ -1,0 +1,920 @@
+{
+ "w323/runs/J-down10+down50": {
+  "g1": 1.258014,
+  "g2": 0.064524,
+  "g3": 0.040925,
+  "ratio1": 22.89629440885265,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/J-down12+gate12": {
+  "g1": 0.835897,
+  "g2": 0.036425,
+  "g3": 0.032357,
+  "ratio1": 22.94844200411805,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/J-down12+o11": {
+  "g1": 0.777347,
+  "g2": 0.035426,
+  "g3": 0.030313,
+  "ratio1": 21.942838593123696,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/J-down12+out12": {
+  "g1": 0.761524,
+  "g2": 0.035741,
+  "g3": 0.03001,
+  "ratio1": 21.306734562547213,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/J-down12+out44": {
+  "g1": 0.848095,
+  "g2": 0.038744,
+  "g3": 0.032363,
+  "ratio1": 21.889711955399548,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/J-down30+down31": {
+  "g1": 1.191294,
+  "g2": 0.065488,
+  "g3": 0.047031,
+  "ratio1": 22.62666666666667,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/J-down44+gate44": {
+  "g1": 1.305485,
+  "g2": 0.074901,
+  "g3": 0.053951,
+  "ratio1": 23.67625455666588,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/J-down44+k43": {
+  "g1": 0.942483,
+  "g2": 0.053227,
+  "g3": 0.037729,
+  "ratio1": 22.27934189064605,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/J-down44+o43": {
+  "g1": 1.10722,
+  "g2": 0.061637,
+  "g3": 0.043103,
+  "ratio1": 21.291873389485023,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/J-down44+out44": {
+  "g1": 1.061526,
+  "g2": 0.056589,
+  "g3": 0.040596,
+  "ratio1": 24.261787763124815,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/J-down44+up44": {
+  "g1": 1.441171,
+  "g2": 0.074577,
+  "g3": 0.05532,
+  "ratio1": 24.25397172669135,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/J-gate44+out44": {
+  "g1": 1.109114,
+  "g2": 0.059768,
+  "g3": 0.046098,
+  "ratio1": 24.059915831489434,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/J-o11+o51": {
+  "g1": 0.60734,
+  "g2": 0.036842,
+  "g3": 0.023026,
+  "ratio1": 19.24885902636917,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/J-o27+o31": {
+  "g1": 0.960528,
+  "g2": 0.059903,
+  "g3": 0.045317,
+  "ratio1": 16.73102246995297,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/J-out10+out50": {
+  "g1": 0.716839,
+  "g2": 0.034818,
+  "g3": 0.023962,
+  "ratio1": 20.848646133263532,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/J-out12+o11": {
+  "g1": 0.556943,
+  "g2": 0.025849,
+  "g3": 0.027303,
+  "ratio1": 20.398600886349485,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/J-out29+out30": {
+  "g1": 0.632373,
+  "g2": 0.038921,
+  "g3": 0.029466,
+  "ratio1": 18.424713012062234,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/J-out44+o43": {
+  "g1": 0.816221,
+  "g2": 0.042315,
+  "g3": 0.035796,
+  "ratio1": 20.096540686938322,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/J-qkv12+out12": {
+  "g1": 1.129932,
+  "g2": 0.037742,
+  "g3": 0.040848,
+  "ratio1": 27.661868390129257,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/J-qkv44+out44": {
+  "g1": 0.80588,
+  "g2": 0.04155,
+  "g3": 0.040434,
+  "ratio1": 19.930751347875553,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/S-down10-down50": {
+  "g1": 0.652293,
+  "g2": 0.044647,
+  "g3": 0.023489,
+  "ratio1": 18.79806916426513,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/S-down12-gate12": {
+  "g1": 0.279539,
+  "g2": 0.01547,
+  "g3": 0.01451,
+  "ratio1": 18.069747899159662,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/S-down12-o11": {
+  "g1": 0.195835,
+  "g2": 0.014526,
+  "g3": 0.009047,
+  "ratio1": 19.33981828955165,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/S-down12-out12": {
+  "g1": 0.268064,
+  "g2": 0.018764,
+  "g3": 0.010379,
+  "ratio1": 22.81201599863842,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/S-down12-out44": {
+  "g1": 0.223593,
+  "g2": 0.020217,
+  "g3": 0.010456,
+  "ratio1": 14.594843342036553,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/S-down30-down31": {
+  "g1": 0.538709,
+  "g2": 0.020769,
+  "g3": 0.016502,
+  "ratio1": 25.93812894217343,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/S-down44-gate44": {
+  "g1": 0.51427,
+  "g2": 0.024707,
+  "g3": 0.017102,
+  "ratio1": 25.274979112399862,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/S-down44-k43": {
+  "g1": 0.19999,
+  "g2": 0.0107,
+  "g3": 0.008423,
+  "ratio1": 20.057165780764215,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/S-down44-o43": {
+  "g1": 0.322279,
+  "g2": 0.018455,
+  "g3": 0.014056,
+  "ratio1": 18.222266199253646,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/S-down44-out44": {
+  "g1": 0.252501,
+  "g2": 0.013013,
+  "g3": 0.009046,
+  "ratio1": 19.403750096057784,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/S-down44-up44": {
+  "g1": 0.497706,
+  "g2": 0.028806,
+  "g3": 0.018692,
+  "ratio1": 22.02823758519961,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/S-gate12-down12": {
+  "g1": 0.02409,
+  "g2": 0.026852,
+  "g3": 0.01209,
+  "ratio1": 1.2257046911570164,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w323/runs/S-gate44-down44": {
+  "g1": 0.037929,
+  "g2": 0.030252,
+  "g3": 0.015991,
+  "ratio1": 1.6486568721203165,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w323/runs/S-gate44-out44": {
+  "g1": 0.266192,
+  "g2": 0.01656,
+  "g3": 0.00916,
+  "ratio1": 18.124327636685504,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/S-o11-o51": {
+  "g1": 0.328212,
+  "g2": 0.024246,
+  "g3": 0.014032,
+  "ratio1": 14.958844173009435,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/S-o27-o31": {
+  "g1": 0.449847,
+  "g2": 0.034111,
+  "g3": 0.018862,
+  "ratio1": 17.415005226278502,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/S-out10-out50": {
+  "g1": 0.280788,
+  "g2": 0.02686,
+  "g3": 0.014317,
+  "ratio1": 14.246689329747829,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/S-out12-down12": {
+  "g1": 0.026524,
+  "g2": 0.027966,
+  "g3": 0.015491,
+  "ratio1": 1.2743345824925532,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w323/runs/S-out12-o11": {
+  "g1": 0.182701,
+  "g2": 0.028113,
+  "g3": 0.013291,
+  "ratio1": 13.656824637464496,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/S-out12-qkv12": {
+  "g1": 0.026936,
+  "g2": 0.049912,
+  "g3": 0.024068,
+  "ratio1": 0.9862692687927942,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w323/runs/S-out29-out30": {
+  "g1": 0.30668,
+  "g2": 0.018444,
+  "g3": 0.013626,
+  "ratio1": 17.429951690821255,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/S-out44-down44": {
+  "g1": 0.037883,
+  "g2": 0.022899,
+  "g3": 0.016699,
+  "ratio1": 1.7328240783093953,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w323/runs/S-out44-gate44": {
+  "g1": 0.041483,
+  "g2": 0.024451,
+  "g3": 0.018245,
+  "ratio1": 1.7417390939245077,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w323/runs/S-out44-o43": {
+  "g1": 0.434718,
+  "g2": 0.018627,
+  "g3": 0.016278,
+  "ratio1": 20.767114126021113,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/S-out44-qkv44": {
+  "g1": 0.028486,
+  "g2": 0.0178,
+  "g3": 0.015725,
+  "ratio1": 1.5099120110251245,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w323/runs/S-qkv12-out12": {
+  "g1": 0.278044,
+  "g2": 0.014773,
+  "g3": 0.012219,
+  "ratio1": 16.659316956261236,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/S-qkv44-out44": {
+  "g1": 0.42497,
+  "g2": 0.014307,
+  "g3": 0.010788,
+  "ratio1": 29.703641574054657,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/S-up44-down44": {
+  "g1": 0.03152,
+  "g2": 0.028488,
+  "g3": 0.017321,
+  "ratio1": 1.483433734939759,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w323/runs/W-down44-m1": {
+  "g1": 0.786792,
+  "g2": 0.050395,
+  "g3": 0.03196,
+  "ratio1": 21.18449111470113,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/W-down44-m4": {
+  "g1": 0.049438,
+  "g2": 0.054948,
+  "g3": 0.026241,
+  "ratio1": 1.5418537924151696,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w323/runs/W-down44-own": {
+  "g1": 0.893794,
+  "g2": 0.050793,
+  "g3": 0.039403,
+  "ratio1": 22.683399741136462,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/W-down44-p1": {
+  "g1": 0.883081,
+  "g2": 0.047394,
+  "g3": 0.028228,
+  "ratio1": 24.200630309673883,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/W-down44-p4": {
+  "g1": 0.064192,
+  "g2": 0.048602,
+  "g3": 0.026696,
+  "ratio1": 1.8975435277424695,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w323/runs/W-down44-pm1": {
+  "g1": 0.06044,
+  "g2": 0.047081,
+  "g3": 0.028294,
+  "ratio1": 1.8224580870823786,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w323/runs/W-out44-m1": {
+  "g1": 0.460493,
+  "g2": 0.024996,
+  "g3": 0.018832,
+  "ratio1": 20.87078498912255,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/W-out44-m4": {
+  "g1": 0.381995,
+  "g2": 0.026272,
+  "g3": 0.01533,
+  "ratio1": 18.15047990116887,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/W-out44-own": {
+  "g1": 0.494545,
+  "g2": 0.02582,
+  "g3": 0.021915,
+  "ratio1": 21.133498568437247,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/W-out44-p1": {
+  "g1": 0.512289,
+  "g2": 0.02441,
+  "g3": 0.016561,
+  "ratio1": 22.65161832331093,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/W-out44-p4": {
+  "g1": 0.508535,
+  "g2": 0.026894,
+  "g3": 0.0155,
+  "ratio1": 22.898730187319885,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/W-out44-pm1": {
+  "g1": 0.45222,
+  "g2": 0.024899,
+  "g3": 0.016209,
+  "ratio1": 20.184788430637386,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/W-out44-pm4": {
+  "g1": 0.399531,
+  "g2": 0.027934,
+  "g3": 0.043492,
+  "ratio1": 14.302677740388058,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/down10": {
+  "g1": 0.670703,
+  "g2": 0.032997,
+  "g3": 0.031417,
+  "ratio1": 20.32618116798497,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/down30": {
+  "g1": 0.799269,
+  "g2": 0.047707,
+  "g3": 0.032767,
+  "ratio1": 21.361119277333835,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/down31": {
+  "g1": 0.803697,
+  "g2": 0.052157,
+  "g3": 0.032626,
+  "ratio1": 21.067315001703843,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/down50": {
+  "g1": 1.076579,
+  "g2": 0.055555,
+  "g3": 0.030528,
+  "ratio1": 25.610881149490915,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/k4-down12": {
+  "g1": 0.022233,
+  "g2": 0.015024,
+  "g3": 0.014321,
+  "ratio1": 1.479832268370607,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w323/runs/k4-out44": {
+  "g1": 0.014104,
+  "g2": 0.01341,
+  "g3": 0.005478,
+  "ratio1": 1.7007114433859882,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w323/runs/o27": {
+  "g1": 0.700714,
+  "g2": 0.04791,
+  "g3": 0.03233,
+  "ratio1": 17.139914876962965,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/o31": {
+  "g1": 0.651779,
+  "g2": 0.039503,
+  "g3": 0.031006,
+  "ratio1": 16.202928454233582,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/o51": {
+  "g1": 0.483732,
+  "g2": 0.030085,
+  "g3": 0.017023,
+  "ratio1": 20.189991235026504,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/out10": {
+  "g1": 0.4295,
+  "g2": 0.02015,
+  "g3": 0.020043,
+  "ratio1": 18.740727812200017,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/out29": {
+  "g1": 0.427101,
+  "g2": 0.024688,
+  "g3": 0.024228,
+  "ratio1": 17.787722293948608,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/out30": {
+  "g1": 0.49426,
+  "g2": 0.032213,
+  "g3": 0.02124,
+  "ratio1": 19.02170566502463,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w323/runs/out50": {
+  "g1": 0.563741,
+  "g2": 0.029063,
+  "g3": 0.016398,
+  "ratio1": 25.09195709262474,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w316/runs/down12": {
+  "g1": 0.050781,
+  "g2": 0.030287,
+  "g3": 0.024499,
+  "ratio1": 1.6766599531151978,
+  "grad0": false,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w316/runs/gate12": {
+  "g1": 0.039081,
+  "g2": 0.022644,
+  "g3": 0.020719,
+  "ratio1": 1.7258876523582405,
+  "grad0": false,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w316/runs/gate44": {
+  "g1": 0.067069,
+  "g2": 0.054429,
+  "g3": 0.040692,
+  "ratio1": 1.648210950555392,
+  "grad0": false,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w316/runs/k11": {
+  "g1": 0.026274,
+  "g2": 0.017151,
+  "g3": 0.017992,
+  "ratio1": 1.439276910435497,
+  "grad0": false,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w316/runs/k43": {
+  "g1": 0.020728,
+  "g2": 0.016397,
+  "g3": 0.0157,
+  "ratio1": 1.2122346336043044,
+  "grad0": false,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w316/runs/o11": {
+  "g1": 0.025584,
+  "g2": 0.018165,
+  "g3": 0.016126,
+  "ratio1": 1.3950597088172745,
+  "grad0": false,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w316/runs/o43": {
+  "g1": 0.043061,
+  "g2": 0.033295,
+  "g3": 0.029148,
+  "ratio1": 1.2996016176736889,
+  "grad0": false,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w316/runs/out12": {
+  "g1": 0.033403,
+  "g2": 0.020079,
+  "g3": 0.0186,
+  "ratio1": 1.592059482388828,
+  "grad0": false,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w316/runs/out44": {
+  "g1": 0.031866,
+  "g2": 0.025341,
+  "g3": 0.020421,
+  "ratio1": 1.4355347328588162,
+  "grad0": false,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w316/runs/q11": {
+  "g1": 0.06006,
+  "g2": 0.043293,
+  "g3": 0.031338,
+  "ratio1": 1.3872912480077613,
+  "grad0": false,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w316/runs/q43": {
+  "g1": 0.044461,
+  "g2": 0.036718,
+  "g3": 0.038493,
+  "ratio1": 1.0553537942984643,
+  "grad0": false,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w316/runs/qkv12": {
+  "g1": 0.069188,
+  "g2": 0.030158,
+  "g3": 0.032143,
+  "ratio1": 1.9501663002424037,
+  "grad0": false,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w316/runs/qkv44": {
+  "g1": 0.040402,
+  "g2": 0.032252,
+  "g3": 0.034106,
+  "ratio1": 1.2526975071313406,
+  "grad0": false,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w316/runs/up12": {
+  "g1": 0.042987,
+  "g2": 0.029645,
+  "g3": 0.028227,
+  "ratio1": 1.4500590318772135,
+  "grad0": false,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w316/runs/up44": {
+  "g1": 0.06675,
+  "g2": 0.05404,
+  "g3": 0.043829,
+  "ratio1": 1.5052429811703687,
+  "grad0": false,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w316/runs/v11": {
+  "g1": 0.084072,
+  "g2": 0.068155,
+  "g3": 0.057217,
+  "ratio1": 1.469353513815824,
+  "grad0": false,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w316/runs/v43": {
+  "g1": 0.039817,
+  "g2": 0.027293,
+  "g3": 0.027401,
+  "ratio1": 1.2086634489876453,
+  "grad0": false,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w343/runs/A8": {
+  "g1": 0.090513,
+  "g2": 0.049929,
+  "g3": 0.07741,
+  "ratio1": 1.3772938920843605,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w343/runs/A8b": {
+  "g1": 0.094007,
+  "g2": 0.068175,
+  "g3": 0.080463,
+  "ratio1": 1.1683258143494524,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w343/runs/C8-s1000-aborted": {
+  "g1": 0.090513,
+  "g2": 0.057462,
+  "g3": 0.078468,
+  "ratio1": 1.331837377319345,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w343/runs/C8": {
+  "g1": 0.094007,
+  "g2": 0.120005,
+  "g3": 0.078216,
+  "ratio1": 1.1380303855698808,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w343/runs/HS": {
+  "g1": 0.030164,
+  "g2": 0.023784,
+  "g3": 0.028659,
+  "ratio1": 1.2682475613858055,
+  "grad0": false,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w343/runs/eq-new": {
+  "g1": 0.192639,
+  "g2": 0.273297,
+  "g3": 0.234702,
+  "ratio1": 0.7048705254722883,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w343/runs/eq-new2": {
+  "g1": 0.192639,
+  "g2": 0.273297,
+  "g3": 0.234702,
+  "ratio1": 0.7048705254722883,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w343/runs/eq-ref": {
+  "g1": 1.015281,
+  "g2": 0.26637,
+  "g3": 0.233898,
+  "ratio1": 3.8115440928032442,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w343/runs/eq-ref2": {
+  "g1": 1.015487,
+  "g2": 0.273297,
+  "g3": 0.234702,
+  "ratio1": 3.7156902563877394,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "bug-like"
+ },
+ "w343/runs/probe-q16384-d0": {
+  "g1": 0.117058,
+  "g2": 0.077207,
+  "g3": 0.063581,
+  "ratio1": 1.516157861333817,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ },
+ "w343/runs/probe-q8192-d0": {
+  "g1": 0.094007,
+  "g2": 0.068175,
+  "g3": 0.080463,
+  "ratio1": 1.1683258143494524,
+  "grad0": true,
+  "host_offload_mentioned": true,
+  "flag": "ok"
+ }
+}
