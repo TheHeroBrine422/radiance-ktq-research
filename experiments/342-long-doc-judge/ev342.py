@@ -26,7 +26,7 @@ ENV.pop("HIP_VISIBLE_DEVICES", None); ENV.pop("CUDA_VISIBLE_DEVICES", None)
 cmd = [f"{Q}/venv/bin/python", f"{CODE}/experiments/323-break-queue/qad323.py", OUT, "--model", MODEL, "--level", a.level or f"{LV}/trunk", "--chunks", f"@{IN}/chunks214.txt",
        "--calib", f"{Q}/challenge/golden/calib", "--pools", f"{IN}/pools214.json", "--pool", "train214", "--genmask", f"{IN}/genmask", "--head", f"{LV}/head",
        "--head-perm", f"{LV}/R16.npy", "--ab", f"{LV}/ab.safetensors", "--build-lock", f"{W}/build.lock", "--monitor", "0", "--compile-scales", "--compile-ew", "--a8-int8",
-       "--snap-at", "none", "--eval-only", "sets", "--eval-sets", sets, "--Q", "1024"]
+       "--snap-at", "none", "--eval-only", "sets", "--eval-sets", sets, "--Q", "1024", "--attn-gqa"]       # w342: --attn-gqa (sdpa enable_gqa; forward bitwise vs the default) = no 6x repeated K / V: the default path ran out of memory on a 204k-token document (w342 first attempt)
 if a.init: cmd += ["--free-key", ",".join(fam323.keys(a.tags.split(","), a.size)), "--init", a.init]
 if a.bf16_layers: cmd += ["--bf16-layers", a.bf16_layers]
 if a.bf16_exclude: cmd += ["--bf16-exclude", ",".join(fam323.keys(a.bf16_exclude.split(","), a.size))]
