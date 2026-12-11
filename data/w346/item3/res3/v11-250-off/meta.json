@@ -1,0 +1,29 @@
+{
+ "tag": "v11-250-off",
+ "profile": "greedy",
+ "sampling": {
+  "temperature": 0.0
+ },
+ "think": {
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  }
+ },
+ "max_tokens": 384,
+ "file": "/data/w332/models/qwen3.8-27b-exl3-v3.1-2.50bpw.rad",
+ "size_bytes": 13230493696,
+ "sdk": "/data/w332/sdk270",
+ "home": "/data/w332/home-r063",
+ "yaml": "memory:\n  host-headroom-mib: 4096\nserver:\n  host: 127.0.0.1\n  port: 8332\n  kernels: \"libr4d,libavx,ktqi,spechub\"\nmodels:\n  qwen3.8-27b:\n    model: /data/w332/models/qwen3.8-27b-exl3-v3.1-2.50bpw.rad\n    tp: 1\n    kv-cache-dtype: bf16\n    max-model-len: 4096\n    max-num-seqs: 2\n    num-speculative-tokens: 0\n",
+ "utc_start": "2026-12-11T12:03:37Z",
+ "seed_base": 332,
+ "load_s": 4.0,
+ "speculation": null,
+ "kv": "I kv: the cache can grow to 805.62 MiB a card -- 8192 tokens of context, 2.0 sessions at 4096, 64.00 KiB a token at kv-cache-dtype bf16 -- with every block it lends the experts taken back; 293.62 MiB of that is per-sequence state, and nothing is lent: it is all the cache's",
+ "vram_split": "I   vram split                         weights 7.53 GiB (experts 0 B of it), KV cache 805.63 MiB, a card",
+ "weights_by_tier": "I   weights by tier                    VRAM 7.53 GiB, host pool 2.37 GiB, container on disk 0 B, mapped 0 B (rank 0)",
+ "draft_policy": null,
+ "kernel_options": "radiance: qwen35_ktq: note: kernel options: 2.506 bpw over 384 surveyed weight(s); int8_verify on (automatic; on to 5.10 bpw)",
+ "run_s": 1133.2,
+ "utc_end": "2026-12-11T12:22:37Z"
+}

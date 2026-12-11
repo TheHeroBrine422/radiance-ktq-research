@@ -29,4 +29,16 @@ for c in list(cats) + ["ALL"]:
     out["cats"][c] = {"n": len(ii), "tok_s_on": s_on, "tok_s_off": s_off, "speedup": sp, "ci90": [float(lo), float(hi)], "AL_on": al, "same_len": ntok_same}
     rows.append(f"| {c} | {len(ii)} | {s_off:.1f} | {s_on:.1f} | **{sp:.2f}x** [{lo:.2f}, {hi:.2f}] | {al:.2f} | {ntok_same}/{len(ii)} |")
 print("| category | prompts | tok/s off | tok/s on | speedup [90 % CI] | AL on | same length |\n|---|---|---|---|---|---|---|"); print("\n".join(rows))
+langs = collections.defaultdict(list)
+for i in ids:
+    if A[i]["category"] == "multilingual": langs[A[i]["src"].split("/")[1]].append(i)
+print("\nmultilingual by language (5 prompts each):\n| language | tok/s off | tok/s on | speedup | AL on | prompts < 1.15x |\n|---|---|---|---|---|---|")
+out["langs"] = {}
+for l, ii in sorted(langs.items()):
+    s_on, s_off = speed(A, ii), speed(B, ii); al = sum(A[i]["decode_tokens"] for i in ii) / max(1, sum(A[i]["steps"] for i in ii))
+    low = sum(1 for i in ii if (A[i]["predicted_n"] / A[i]["predicted_ms"]) / (B[i]["predicted_n"] / B[i]["predicted_ms"]) < 1.15)
+    out["langs"][l] = {"speedup": s_on / s_off, "AL": al, "low_prompts": low}; print(f"| {l} | {s_off:.1f} | {s_on:.1f} | {s_on / s_off:.2f}x | {al:.2f} | {low} |")
+allp = [(A[i]["predicted_n"] / A[i]["predicted_ms"]) / (B[i]["predicted_n"] / B[i]["predicted_ms"]) for i in ids]
+out["prompts_below_1.15"] = int(sum(1 for r in allp if r < 1.15)); out["prompts_below_1.0"] = int(sum(1 for r in allp if r < 1.0))
+print(f"\nprompts with a per-prompt speedup < 1.15x: {out['prompts_below_1.15']} of {len(ids)}; < 1.0x (speculation slower): {out['prompts_below_1.0']}")
 if len(sys.argv) > 4: json.dump(out, open(sys.argv[4], "w"), indent=1)
