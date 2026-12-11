@@ -1,0 +1,115 @@
+[
+ {
+  "name": "V1.1 vs shipped (radiance)",
+  "a": "rad-base2.50",
+  "b": "rad-v11-2.50",
+  "all": {
+   "docs": 29,
+   "hl": 0.9304,
+   "ci": [
+    0.9147,
+    0.9405
+   ],
+   "rom": 0.9224,
+   "mlr": -0.1,
+   "mlr_ci": [
+    -0.143,
+    -0.0701
+   ]
+  },
+  "drop14": {
+   "docs": 28,
+   "hl": 0.9324,
+   "ci": [
+    0.9194,
+    0.9419
+   ],
+   "rom": 0.9377,
+   "mlr": -0.0989,
+   "mlr_ci": [
+    -0.142,
+    -0.0684
+   ]
+  },
+  "doc14_ratio": 0.8791,
+  "doc14_mass_share_a": 0.2607
+ },
+ {
+  "name": "A8 vs shipped (python 8k)",
+  "a": "ld8-base",
+  "b": "ld8-A8",
+  "all": {
+   "docs": 29,
+   "hl": 0.965,
+   "ci": [
+    0.9588,
+    0.973
+   ],
+   "rom": 0.9643,
+   "mlr": -0.0219,
+   "mlr_ci": [
+    -0.0409,
+    -0.0004
+   ]
+  },
+  "drop14": {
+   "docs": 28,
+   "hl": 0.965,
+   "ci": [
+    0.9588,
+    0.9743
+   ],
+   "rom": 0.9654,
+   "mlr": -0.0212,
+   "mlr_ci": [
+    -0.0405,
+    0.0003
+   ]
+  },
+  "doc14_ratio": 0.961,
+  "doc14_mass_share_a": 0.2594
+ },
+ {
+  "name": "ctl8k vs shipped (python 8k)",
+  "pending": true
+ },
+ {
+  "name": "A8 vs ctl8k (python 8k)",
+  "pending": true
+ },
+ {
+  "name": "python-8k vs radiance, shipped",
+  "a": "rad-base2.50",
+  "b": "ld8-base",
+  "all": {
+   "docs": 29,
+   "hl": 1.01,
+   "ci": [
+    1.0081,
+    1.0119
+   ],
+   "rom": 1.0071,
+   "mlr": 0.0097,
+   "mlr_ci": [
+    0.0061,
+    0.0129
+   ]
+  },
+  "drop14": {
+   "docs": 28,
+   "hl": 1.0102,
+   "ci": [
+    1.0083,
+    1.0122
+   ],
+   "rom": 1.009,
+   "mlr": 0.01,
+   "mlr_ci": [
+    0.0062,
+    0.0133
+   ]
+  },
+  "doc14_ratio": 1.0019,
+  "doc14_mass_share_a": 0.2607
+ }
+]

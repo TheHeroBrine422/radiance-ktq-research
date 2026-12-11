@@ -4,6 +4,8 @@
 
   --fe-docs FILE   the fixed eval (monitor) = these calib documents (a JSON list of calib indices; first --len tokens each) instead of --fixed-eval's
                    seeded qad-pool pick (pass --fixed-eval 0). w344's 64-doc monitor (`monitor344.json`, never trained; the finals-corpus plans exclude it).
+  --bf16-mlp-only  with qad323's --bf16-layers A-B: only the MLP linears of the window run dense bf16 (the attention / GDN linears stay quantized):
+                   X6's early-FFN floor upper bound.
   --spike-skip X   also in heal mode (scales only, no host offload): the step is applied, then undone (scales + Adam state restored from a copy taken
                    before the step) when qad343's spike rule fires. Same rule and log (OUT/spike.jsonl) as qad343's host mode.
 
@@ -40,6 +42,21 @@ class Trainer(qad343.Trainer):
         return accs, w
 
 
+_install_bf16 = qad343.qad323.install_bf16
+
+
+def install_bf16(a, stu, log):
+    if getattr(a, "bf16_mlp_only", False):
+        lays = set()
+        for part in a.bf16_layers.split(","):
+            lo, _, hi = part.partition("-"); lays.update(range(int(lo), int(hi or lo) + 1))
+        keep = [k for k in stu.qlin if int(k[len(stu.L) + 1:].split(".")[0]) in lays and ".mlp." not in k]
+        a.bf16_exclude = ",".join(x for x in [a.bf16_exclude] + keep if x)
+        log(f"qad345 --bf16-mlp-only: {len(keep)} non-MLP linears of layers {sorted(lays)} stay quantized")
+    return _install_bf16(a, stu, log)
+
+
+qad343.qad323.install_bf16 = install_bf16
 _build_data = Q.build_data
 
 
@@ -63,6 +80,7 @@ _parser = Q.parser
 
 def parser():
     ap = _parser()
+    ap.add_argument("--bf16-mlp-only", action="store_true", help="w345: with --bf16-layers, only the MLP linears go dense bf16")
     ap.add_argument("--fe-docs", default=None, help="w345: the fixed-eval / monitor calib docs (JSON list); with --fixed-eval 0")
     return ap
 

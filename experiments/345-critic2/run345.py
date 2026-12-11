@@ -45,6 +45,9 @@ ap.add_argument("--dbg", action="store_true", help="train: through dbg343.py (pe
 ap.add_argument("--plan231", default=None, help="w345 train: a plan231 plan (finals corpus); replaces the legacy mix and --add")
 ap.add_argument("--fe-docs", default=None, help="w345 train: the monitor docs (JSON list of calib indices; replaces --fixed-eval's pick)")
 ap.add_argument("--abort-rule", action="store_true", help="w345 train: w344's 64-doc monitor abort at steps 25 / 50")
+ap.add_argument("--read-f16-act", action="store_true", help="w345 read (X6): f16 activations (no --a8-int8)")
+ap.add_argument("--read-bf16-head", action="store_true", help="w345 read (X6): the bf16 original head (no --head / --head-perm)")
+ap.add_argument("--read-bf16-ffn", default=None, help="w345 read (X6): layers A-B whose MLP linears run dense bf16 (qad345 --bf16-layers A-B --bf16-mlp-only)")
 ap.add_argument("--sets", default="f2cxA,f2xcA,lcA"); ap.add_argument("--card", default=os.environ.get("CARD", "0"))
 ap.add_argument("--set-def", default=None, help="read: an extra set NAME=GOLDEN@DOCS.json (e.g. the window-invariance check's calib docs)")
 ap.add_argument("--init", default=None, help="read: a trainer checkpoint params.pt whose parameters (healed scales / freed tensors) the read's student loads (qad323 --init)")
@@ -174,7 +177,11 @@ def read():
     assert all(n in SETS for n in names), (names, list(SETS))
     if all(os.path.exists(f"{OUT}/eval-{n}.json") for n in names): log("read done already"); return 0
     script = f"{CODE}/experiments/343-ftr-long-context/qad343.py" if a.read_split else f"{Q}/w323/code/experiments/323-break-queue/qad323.py"
+    if a.read_bf16_ffn: script = f"{CODE}/experiments/345-critic2/qad345.py"
     c = common(script, OUT, a.level or f"{LV}/trunk", a.read_Q)
+    if a.read_f16_act: c.remove("--a8-int8")
+    if a.read_bf16_head: i = c.index("--head"); del c[i:i + 4]; assert c[i - 1] != "--head-perm" and "--head-perm" not in c
+    if a.read_bf16_ffn: c += ["--bf16-layers", a.read_bf16_ffn, "--bf16-mlp-only"]
     c += ["--eval-only", "sets", "--eval-sets", ",".join(f"{n}={SETS[n][0]}@{SETS[n][1]}" for n in names)]
     if a.init: c += ["--init", a.init]
     if a.read_gqa or a.read_split: c += ["--attn-gqa"]
