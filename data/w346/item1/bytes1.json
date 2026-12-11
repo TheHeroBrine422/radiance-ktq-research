@@ -1,0 +1,119 @@
+{
+ "layers": 64,
+ "gdn_layers": 48,
+ "attn_layers": 16,
+ "state_elems_per_layer": 786432,
+ "state_f32_MiB_per_seq": 144.0,
+ "state_f16_MiB_per_seq": 72.0,
+ "conv_MiB_per_seq_1slot": 2.8125,
+ "conv_MiB_per_seq_spec7": 9.375,
+ "kv_bf16_KiB_per_token": 64.0,
+ "rows": [
+  {
+   "seqs": 1,
+   "form": "no-spec (1 slot)",
+   "state_f32_GiB": 0.141,
+   "state_f16_GiB": 0.07,
+   "saved_GiB": 0.07,
+   "conv_GiB": 0.0027
+  },
+  {
+   "seqs": 1,
+   "form": "spec anchor (2 slots)",
+   "state_f32_GiB": 0.281,
+   "state_f16_GiB": 0.141,
+   "saved_GiB": 0.141,
+   "conv_GiB": 0.0092
+  },
+  {
+   "seqs": 1,
+   "form": "spec per_candidate (1+7)",
+   "state_f32_GiB": 1.125,
+   "state_f16_GiB": 0.562,
+   "saved_GiB": 0.562,
+   "conv_GiB": 0.0092
+  },
+  {
+   "seqs": 4,
+   "form": "no-spec (1 slot)",
+   "state_f32_GiB": 0.562,
+   "state_f16_GiB": 0.281,
+   "saved_GiB": 0.281,
+   "conv_GiB": 0.011
+  },
+  {
+   "seqs": 4,
+   "form": "spec anchor (2 slots)",
+   "state_f32_GiB": 1.125,
+   "state_f16_GiB": 0.562,
+   "saved_GiB": 0.562,
+   "conv_GiB": 0.0366
+  },
+  {
+   "seqs": 4,
+   "form": "spec per_candidate (1+7)",
+   "state_f32_GiB": 4.5,
+   "state_f16_GiB": 2.25,
+   "saved_GiB": 2.25,
+   "conv_GiB": 0.0366
+  },
+  {
+   "seqs": 8,
+   "form": "no-spec (1 slot)",
+   "state_f32_GiB": 1.125,
+   "state_f16_GiB": 0.562,
+   "saved_GiB": 0.562,
+   "conv_GiB": 0.022
+  },
+  {
+   "seqs": 8,
+   "form": "spec anchor (2 slots)",
+   "state_f32_GiB": 2.25,
+   "state_f16_GiB": 1.125,
+   "saved_GiB": 1.125,
+   "conv_GiB": 0.0732
+  },
+  {
+   "seqs": 8,
+   "form": "spec per_candidate (1+7)",
+   "state_f32_GiB": 9.0,
+   "state_f16_GiB": 4.5,
+   "saved_GiB": 4.5,
+   "conv_GiB": 0.0732
+  }
+ ],
+ "kv": [
+  {
+   "ctx": 8192,
+   "kv_bf16_GiB_per_seq": 0.5,
+   "kv_i8_GiB": 0.25,
+   "state_over_kv_c1_f32_anchor": 0.562
+  },
+  {
+   "ctx": 32768,
+   "kv_bf16_GiB_per_seq": 2.0,
+   "kv_i8_GiB": 1.0,
+   "state_over_kv_c1_f32_anchor": 0.141
+  },
+  {
+   "ctx": 131072,
+   "kv_bf16_GiB_per_seq": 8.0,
+   "kv_i8_GiB": 4.0,
+   "state_over_kv_c1_f32_anchor": 0.035
+  },
+  {
+   "ctx": 204800,
+   "kv_bf16_GiB_per_seq": 12.5,
+   "kv_i8_GiB": 6.25,
+   "state_over_kv_c1_f32_anchor": 0.022
+  }
+ ],
+ "checkpoint_MiB_each_f32": 153.375,
+ "checkpoint_MiB_each_f16": 81.375,
+ "checkpoints_per_128k_session": 64,
+ "checkpoint_GiB_128k_f32": 9.5859375,
+ "kl_equiv_pct_c1_spec": 6.9,
+ "kl_equiv_pct_c4_spec": 27.5,
+ "kl_equiv_pct_c8_spec": 54.9,
+ "kl_equiv_pct_c8_no-spec": 27.5
+}
