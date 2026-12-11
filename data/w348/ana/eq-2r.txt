@@ -1,0 +1,8 @@
+{
+ "verdict": "bitwise",
+ "leaves": 1897,
+ "tensor_values": 970326020,
+ "n_diff_leaves": 0,
+ "log_same": true,
+ "worst": []
+}

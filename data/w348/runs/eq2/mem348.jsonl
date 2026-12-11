@@ -1,0 +1,2 @@
+{"step": 121, "time": "2026-12-11 18:30:17", "cuda:0": {"alloc_peak": 16.797, "res_peak": 19.504, "free": 18.356}, "cuda:1": {"alloc_peak": 19.427, "res_peak": 24.949, "free": 9.88}}
+{"step": 122, "time": "2026-12-11 18:31:12", "cuda:0": {"alloc_peak": 17.713, "res_peak": 19.881, "free": 18.034}, "cuda:1": {"alloc_peak": 20.399, "res_peak": 24.949, "free": 8.322}}

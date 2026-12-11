@@ -1,0 +1,47 @@
+/data/q27/w348/code/experiments/348-a8b-4card/cmp348.py:41: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  d = (x.double() - y.double()).abs(); m = float(x.double().abs().max())
+{
+ "verdict": "differs",
+ "leaves": 1897,
+ "tensor_values": 970326020,
+ "n_diff_leaves": 36,
+ "log_same": false,
+ "worst": [
+  {
+   "leaf": "/snap/free_host/opt/state/0/exp_avg",
+   "n_diff": 89128933,
+   "numel": 89128960,
+   "max_abs": 2.585632364571211e-05,
+   "max_rel": 0.6696673994629532
+  },
+  {
+   "leaf": "/snap/free_host/opt/state/1/exp_avg",
+   "n_diff": 31457275,
+   "numel": 31457280,
+   "max_abs": 1.881734533526469e-05,
+   "max_rel": 0.29839423531001263
+  },
+  {
+   "leaf": "/snap/free_host/opt/state/3/exp_avg",
+   "n_diff": 89128882,
+   "numel": 89128960,
+   "max_abs": 4.768098733620718e-06,
+   "max_rel": 0.0467384186952391
+  },
+  {
+   "leaf": "/snap/free_host/opt/state/2/exp_avg",
+   "n_diff": 31457256,
+   "numel": 31457280,
+   "max_abs": 4.913825250696391e-06,
+   "max_rel": 0.043936598934294274
+  },
+  {
+   "leaf": "/snap/free_host/opt/state/0/exp_avg_sq",
+   "n_diff": 89127746,
+   "numel": 89128960,
+   "max_abs": 7.866508000553551e-10,
+   "max_rel": 0.043496443265209586
+  }
+ ]
+}

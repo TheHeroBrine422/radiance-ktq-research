@@ -1,0 +1,1 @@
+W348-A8b4	@cpu @mem=50 @needs=/data/q27/w323/queue/W345-E-HFVb.done,/data/q27/w323/queue/W345-E-FVb.done bash /data/q27/w348/code/experiments/348-a8b-4card/job348.sh
