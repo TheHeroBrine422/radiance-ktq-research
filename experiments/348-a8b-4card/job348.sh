@@ -3,7 +3,7 @@
 # acquires it holds pair343's acquire.lock (no pair job takes a card meanwhile) and pair/HOLD_SOLO (no new solo343 job starts)). Steps, each skipped when
 # its output exists (restartable: rerun the line after removing queue/W348-A8b4.{done,fail}):
 #   eq2 / eq4  2 steps (121-122) from A8b's step-120 state.pt on 2 cards (cards 0+1, qad348 = qad345) and on 4 cards (qad348 --split-cards 4);
-#              eq2 runs as soon as cards 0+1 are held. cmp348.py -> ana/eq.json; not bitwise -> EQ_DIFFERS, stop (lead decides)
+#              eq2 runs as soon as cards 0+1 are held. cmp348.py -> ana/eq.json; not bitwise -> controls eq2r / eq4r (repeats), then hold for EQ_GO / EQ_STOP
 #   p8         memory probe: 4 cards, window 8k x V 2, --depth-test 245760, 2 steps
 #   A8b        the resume, steps 121 -> 170, 4 cards (run dir /data/q27/w343/runs/A8b via w345's symlink), then requant (refit off, card 0, run343)
 #   p12 / p16  probes at window 12k / 16k x V 2, same depth (no training use)
@@ -22,7 +22,7 @@ wait_fix() {                      # a crash of the new code path: keep the cards
   for i in $(seq 180); do [ -e $W/RETRY ] && { rm -f $W/RETRY; log "RETRY"; return 0; }; sleep 15; done; return 1
 }
 memavail() { awk '/MemAvailable/ {print int($2 / 1048576)}' /proc/meminfo; }
-[ -e $W/EQ_DIFFERS ] && { log "EQ_DIFFERS exists (lead decision pending): nothing to do"; exit 0; }
+[ -e $W/EQ_STOP ] && { log "EQ_STOP exists (4-card path rejected): nothing to do"; exit 0; }
 
 # ---- acquire: acquire.lock, then cards 0..3 in order (fixed fds 20..23, so children can be started without them)
 hs_mine=; [ -e $P/HOLD_SOLO ] || hs_mine=1
@@ -65,13 +65,29 @@ until [ -e $W/runs/eq4/MAXSTEPS ]; do
   log "eq4 rc $?"
   [ -e $W/runs/eq4/MAXSTEPS ] || wait_fix "eq4 failed" || exit 1
 done
-if [ ! -e $W/ana/eq.json ]; then
-  [ -e $W/runs/eq2/MAXSTEPS ] && [ -e $W/runs/eq4/MAXSTEPS ] || { log "eq2 / eq4 did not finish"; exit 1; }
-  $PY -I $C/348-a8b-4card/cmp348.py $W/runs/eq2 $W/runs/eq4 --json $W/ana/eq.json > $W/ana/eq.txt 2>&1
-  cat $W/ana/eq.txt
+cmp() {                           # cmp OUT A B
+  [ -e $W/ana/$1.json ] && return 0
+  $PY -I $C/348-a8b-4card/cmp348.py $W/runs/$2 $W/runs/$3 --base $A8B/state.pt --json $W/ana/$1.json > $W/ana/$1.txt 2>&1; cat $W/ana/$1.txt
+}
+[ -e $W/ana/eq.json ] || cmp eq eq2 eq4
+if ! grep -q '"verdict": "bitwise"' $W/ana/eq.json && [ ! -e $W/EQ_GO ]; then
+  # 12-11 1:05 PM CT: eq4 != eq2 (not bitwise). Controls: the same 2 steps again on 2 cards (eq2r, cards 0+1) and on 4 cards (eq4r): is the trainer
+  # reproducible run to run on either layout? Then hold the cards up to 60 min for the decision (touch $W/EQ_GO = go on, $W/EQ_STOP = stop).
+  for r in eq2r eq4r; do
+    until [ -e $W/runs/$r/MAXSTEPS ]; do
+      if [ $r = eq2r ]; then cards=0,1; extra=; else cards=0,1,2,3; extra="--split-cards 4"; fi
+      prep_eq $r && ROCR_VISIBLE_DEVICES=$cards $PY $R345 train $r --runs-dir $W/runs --qad348 $extra --max-steps 122 $ARGS >> $W/runs/$r.log 2>&1
+      log "$r rc $?"
+      [ -e $W/runs/$r/MAXSTEPS ] || wait_fix "$r failed" || exit 1
+    done
+  done
+  cmp eq-2r eq2 eq2r; cmp eq-4r eq4 eq4r
+  log "controls done (ana/eq-2r.json, ana/eq-4r.json); holding the cards up to 60 min for EQ_GO / EQ_STOP"
+  for i in $(seq 240); do [ -e $W/EQ_GO ] || [ -e $W/EQ_STOP ] && break; sleep 15; done
+  [ -e $W/EQ_GO ] || { log "no EQ_GO: releasing the cards"; exit 0; }
+  log "EQ_GO: going on with the 4-card path"
 fi
-if ! grep -q '"verdict": "bitwise"' $W/ana/eq.json; then touch $W/EQ_DIFFERS; log "4 cards != 2 cards (ana/eq.json): stop, lead decides"; exit 0; fi
-rm -f $W/runs/eq2/state.pt $W/runs/eq4/state.pt                 # 3.4 GB each; the comparison is in ana/eq.json
+rm -f $W/runs/eq*/state.pt                                       # 3.4 GB each; the comparisons are in ana/eq*.json
 
 probe() {                         # probe NAME Q V: 4 cards, depth 245760, 2 steps
   [ -e $W/runs/$1.rc ] && return 0

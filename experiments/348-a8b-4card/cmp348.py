@@ -8,6 +8,7 @@ import argparse, json, math, os
 import torch
 
 ap = argparse.ArgumentParser(); ap.add_argument("a"); ap.add_argument("b"); ap.add_argument("--json", required=True); ap.add_argument("--steps", default="121,122")
+ap.add_argument("--base", default=None, help="the state.pt both runs started from: per changed leaf also |upd_a - upd_b| / |upd_a| (Frobenius) of the two runs' updates")
 a = ap.parse_args()
 steps = [int(x) for x in a.steps.split(",")]
 
@@ -30,6 +31,7 @@ def last_recs(path, key="step"):
 
 za = torch.load(f"{a.a}/state.pt", weights_only=False, map_location="cpu"); zb = torch.load(f"{a.b}/state.pt", weights_only=False, map_location="cpu")
 la, lb = dict(leaves(za)), dict(leaves(zb))
+l0 = dict(leaves(torch.load(a.base, weights_only=False, map_location="cpu"))) if a.base else {}
 rep = {"a": a.a, "b": a.b, "leaves": len(la), "only_a": sorted(set(la) - set(lb))[:20], "only_b": sorted(set(lb) - set(la))[:20], "diff": [], "tensor_values": 0}
 for k in sorted(set(la) & set(lb)):
     if k == "/st/wall": continue                                  # the trainer's wall-clock seconds
@@ -38,8 +40,13 @@ for k in sorted(set(la) & set(lb)):
         rep["tensor_values"] += x.numel()
         if x.shape != y.shape or x.dtype != y.dtype: rep["diff"].append({"leaf": k, "why": f"shape / dtype {tuple(x.shape)} {x.dtype} vs {tuple(y.shape)} {y.dtype}"}); continue
         if torch.equal(x, y): continue
+        x, y = x.detach(), y.detach()
         d = (x.double() - y.double()).abs(); m = float(x.double().abs().max())
-        rep["diff"].append({"leaf": k, "n_diff": int((x != y).sum()), "numel": x.numel(), "max_abs": float(d.max()), "max_rel": float(d.max()) / max(m, 1e-30)})
+        rep["diff"].append({"leaf": k, "n_diff": int((x != y).sum()), "numel": x.numel(), "max_abs": float(d.max()), "max_rel": float(d.max()) / max(m, 1e-30),
+                            "rel_fro": float(d.norm()) / max(float(x.double().norm()), 1e-30)})
+        z0 = l0.get(k)
+        if torch.is_tensor(z0) and z0.shape == x.shape:
+            ua = x.double() - z0.detach().double(); rep["diff"][-1]["upd_rel_fro"] = float(d.norm()) / max(float(ua.norm()), 1e-30)
     elif x != y and not (isinstance(x, float) and isinstance(y, float) and math.isnan(x) and math.isnan(y)):
         rep["diff"].append({"leaf": k, "a": repr(x)[:200], "b": repr(y)[:200]})
 rep["st_a"], rep["st_b"] = za.get("st"), zb.get("st")
