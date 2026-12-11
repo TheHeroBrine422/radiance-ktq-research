@@ -1,0 +1,21 @@
+F-CX(w314): 1 files, 662015 unique windows (0s)
+F-OOD(w314): 1 files, 830006 unique windows (1s)
+F-XC(w314): 1 files, 644026 unique windows (1s)
+F2-CX(w338): 1 files, 740864 unique windows (1s)
+F2-XC(w338): 1 files, 665442 unique windows (1s)
+LC(w335): 1 files, 197252 unique windows (1s)
+calib: 1 files, 8988469 unique windows (11s)
+other-goldens: 39 files, 31609634 unique windows (50s)
+public: 2 files, 1484200 unique windows (52s)
+train-mix(xc8k/tr32k/tset): 8 files, 21173546 unique windows (78s)
+ld
+  F-CX(w314)                   SCORED windows: any   37 >=10w   20 >=40w    3 >=10%   0 max 0.007 (46) ['f342-ld-0057', 'f342-ld-0037'] | ALL windows: any   39 >=10%   0 max 0.006
+  F-OOD(w314)                  SCORED windows: any   28 >=10w   18 >=40w    1 >=10%   0 max 0.003 (60) ['f342-ld-0046', 'f342-ld-0057'] | ALL windows: any   31 >=10%   0 max 0.007
+  F-XC(w314)                   SCORED windows: any   28 >=10w    7 >=40w    0 >=10%   0 max 0.000 (26) ['f342-ld-0055', 'f342-ld-0004'] | ALL windows: any   32 >=10%   0 max 0.006
+  F2-CX(w338)                  SCORED windows: any   30 >=10w    8 >=40w    0 >=10%   0 max 0.001 (26) ['f342-ld-0025', 'f342-ld-0057'] | ALL windows: any   34 >=10%   0 max 0.005
+  F2-XC(w338)                  SCORED windows: any   33 >=10w    4 >=40w    0 >=10%   0 max 0.000 (25) ['f342-ld-0057', 'f342-ld-0035'] | ALL windows: any   37 >=10%   0 max 0.006
+  LC(w335)                     SCORED windows: any   12 >=10w    4 >=40w    0 >=10%   0 max 0.006 (17) ['f342-ld-0037', 'f342-ld-0049'] | ALL windows: any   24 >=10%   0 max 0.001
+  calib                        SCORED windows: any   43 >=10w   33 >=40w   27 >=10%   0 max 0.073 (545) ['f342-ld-0046', 'f342-ld-0057'] | ALL windows: any   45 >=10%   0 max 0.041
+  other-goldens                SCORED windows: any   48 >=10w   39 >=40w   32 >=10%   0 max 0.088 (3564) ['f342-ld-0057', 'f342-ld-0046'] | ALL windows: any   49 >=10%   4 max 0.174
+  public                       SCORED windows: any   33 >=10w   27 >=40w   14 >=10%   0 max 0.046 (342) ['f342-ld-0046', 'f342-ld-0057'] | ALL windows: any   36 >=10%   0 max 0.030
+  train-mix(xc8k/tr32k/tset)   SCORED windows: any   46 >=10w   39 >=40w   29 >=10%   1 max 0.109 (3944) ['f342-ld-0046', 'f342-ld-0057'] | ALL windows: any   47 >=10%   7 max 0.200

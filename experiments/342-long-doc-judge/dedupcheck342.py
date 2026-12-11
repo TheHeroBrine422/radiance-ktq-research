@@ -39,7 +39,7 @@ for root, ds, fs in os.walk(Q):
 
 
 def group(p):
-    if p in mine: return None
+    if p in mine or "/w342/" in p: return None            # the LD golden itself and its chunk recordings under /data/q27/w342/ld/rec (the same tokens)
     for tag, key in (("F-CX(w314)", "/pools314/cx/"), ("F-XC(w314)", "/pools314/xc/"), ("F-OOD(w314)", "/pools314/ood/"), ("LC(w335)", "/pools335/lc/"), ("F2-CX(w338)", "/pools338/cx/"), ("F2-XC(w338)", "/pools338/xc/"), ("calib", "/golden/calib/"),
                      ("public", "/golden/public"), ("train-mix(xc8k/tr32k/tset)", "xc8k"), ("train-mix(xc8k/tr32k/tset)", "tr32k"), ("train-mix(xc8k/tr32k/tset)", "tset")):
         if key in p: return tag

@@ -1,0 +1,47 @@
+12-10 7:33 PM CST chain232 start (pid 786400); chunks [(0, 1, 249518, 249518), (1, 4, 980298, 248377), (2, 4, 922590, 233399), (3, 5, 983507, 224129), (4, 6, 917291, 180686), (5, 8, 935090, 129203), (6, 10, 941739, 100466), (7, 12, 957510, 87167), (8, 10, 691884, 71755)]
+12-10 7:33 PM CST lane A TP2: card locks [1, 3] held
+12-10 7:33 PM CST lane A TP2: recording chunk 0 (1 docs, 249518 tokens, max 249518, TP2, max-model-len 249600, seqs 1)
+12-10 7:33 PM CST lane A TP2: record chunk 0 rc 1 ok False in 0.1 min (29152 tok/s)
+12-10 7:33 PM CST lane A TP2: chunk 0 failed on TP2: queued for TP4
+12-10 7:33 PM CST lane A TP2: recording chunk 1 (4 docs, 980298 tokens, max 248377, TP2, max-model-len 248576, seqs 1)
+12-10 7:33 PM CST lane A TP2: record chunk 1 rc 1 ok False in 0.1 min (139684 tok/s)
+12-10 7:33 PM CST lane A TP2: chunk 1 failed on TP2: queued for TP4
+12-10 7:33 PM CST lane A TP2: recording chunk 2 (4 docs, 922590 tokens, max 233399, TP2, max-model-len 233472, seqs 1)
+12-10 7:33 PM CST lane A TP2: record chunk 2 rc 1 ok False in 0.1 min (128626 tok/s)
+12-10 7:33 PM CST lane A TP2: chunk 2 failed on TP2: queued for TP4
+12-10 7:33 PM CST lane A TP2: recording chunk 3 (5 docs, 983507 tokens, max 224129, TP2, max-model-len 224256, seqs 1)
+12-10 7:33 PM CST lane A TP2: record chunk 3 rc 1 ok False in 0.1 min (130256 tok/s)
+12-10 7:33 PM CST lane A TP2: chunk 3 failed on TP2: queued for TP4
+12-10 7:33 PM CST lane A TP2: recording chunk 4 (6 docs, 917291 tokens, max 180686, TP2, max-model-len 180992, seqs 1)
+12-10 7:49 PM CST lane A TP2: record chunk 4 rc 0 ok True in 16.0 min (957 tok/s)
+12-10 7:49 PM CST lane A TP2: recording chunk 0 (1 docs, 204496 tokens, max 204496, TP2, max-model-len 204800, seqs 1)
+12-10 7:53 PM CST lane A TP2: record chunk 0 rc 0 ok True in 3.8 min (887 tok/s)
+12-10 7:53 PM CST lane A TP2: recording chunk 1 (4 docs, 809456 tokens, max 204891, TP2, max-model-len 205056, seqs 1)
+12-10 8:08 PM CST lane A TP2: record chunk 1 rc 0 ok True in 14.9 min (908 tok/s)
+12-10 8:08 PM CST lane A TP2: recording chunk 2 (4 docs, 790606 tokens, max 200415, TP2, max-model-len 200704, seqs 1)
+12-10 8:22 PM CST lane A TP2: record chunk 2 rc 0 ok True in 14.4 min (914 tok/s)
+12-10 8:22 PM CST lane A TP2: recording chunk 3 (5 docs, 957789 tokens, max 203876, TP2, max-model-len 204032, seqs 1)
+12-10 8:40 PM CST lane A TP2: record chunk 3 rc 0 ok True in 17.4 min (916 tok/s)
+12-10 8:40 PM CST lane A TP2: recording chunk 5 (8 docs, 935090 tokens, max 129203, TP2, max-model-len 129280, seqs 1)
+12-10 8:56 PM CST lane A TP2: record chunk 5 rc 0 ok True in 15.9 min (982 tok/s)
+12-10 8:56 PM CST lane A TP2: recording chunk 6 (10 docs, 941739 tokens, max 100466, TP2, max-model-len 100608, seqs 1)
+12-10 9:11 PM CST lane A TP2: record chunk 6 rc 0 ok True in 15.4 min (1016 tok/s)
+12-10 9:11 PM CST lane A TP2: recording chunk 7 (12 docs, 957510 tokens, max 87167, TP2, max-model-len 87296, seqs 1)
+12-10 9:27 PM CST lane A TP2: record chunk 7 rc 0 ok True in 15.5 min (1030 tok/s)
+12-10 9:27 PM CST lane A TP2: recording chunk 8 (10 docs, 691884 tokens, max 71755, TP2, max-model-len 71936, seqs 1)
+12-10 9:38 PM CST lane A TP2: record chunk 8 rc 0 ok True in 11.1 min (1036 tok/s)
+12-10 9:38 PM CST merge232 rc 1: AssertionError: /data/q27/venv/bin/python: can't open file '/data/q27/w342/code/experiments/221-v31-finals-goldens/../../tools/qad/qad181/genmask181.py': [Errno 2] No such file or directory
+12-10 9:38 PM CST chain232 FAILED: RuntimeError: merge failed
+12-10 9:39 PM CST chain232 start (pid 941633); chunks [(0, 1, 204496, 204496), (1, 4, 809456, 204891), (2, 4, 790606, 200415), (3, 5, 957789, 203876), (4, 6, 917291, 180686), (5, 8, 935090, 129203), (6, 10, 941739, 100466), (7, 12, 957510, 87167), (8, 10, 691884, 71755)]
+12-10 9:39 PM CST lane A TP2: card locks [1, 3] held
+12-10 9:39 PM CST merge232 rc 1: AssertionError: /data/q27/venv/bin/python: can't open file '/data/q27/w342/code/experiments/221-v31-finals-goldens/../../tools/qad/qad181/genmask181.py': [Errno 2] No such file or directory
+12-10 9:39 PM CST chain232 FAILED: RuntimeError: merge failed
+12-10 9:40 PM CST chain232 start (pid 941749); chunks [(0, 1, 204496, 204496), (1, 4, 809456, 204891), (2, 4, 790606, 200415), (3, 5, 957789, 203876), (4, 6, 917291, 180686), (5, 8, 935090, 129203), (6, 10, 941739, 100466), (7, 12, 957510, 87167), (8, 10, 691884, 71755)]
+12-10 9:40 PM CST lane A TP2: card locks [1, 3] held
+12-10 9:40 PM CST merge232 rc 1: AssertionError: /data/q27/venv/bin/python: can't open file '/data/q27/w342/code/experiments/221-v31-finals-goldens/../../tools/qad/qad181/genmask181.py': [Errno 2] No such file or directory
+12-10 9:40 PM CST chain232 FAILED: RuntimeError: merge failed
+12-10 9:43 PM CST chain232 start (pid 942325); chunks [(0, 1, 204496, 204496), (1, 4, 809456, 204891), (2, 4, 790606, 200415), (3, 5, 957789, 203876), (4, 6, 917291, 180686), (5, 8, 935090, 129203), (6, 10, 941739, 100466), (7, 12, 957510, 87167), (8, 10, 691884, 71755)]
+12-10 9:43 PM CST lane A TP2: card locks [1, 3] held
+12-10 9:44 PM CST merge232 rc 0: merged xg-fin: 60 docs, 7205801 rows, 7205861 tokens from 9 chunks -> /data/q27/pools342/ld/golden
+12-10 9:44 PM CST check232 rc 1: check232: docs 60 rows 7205801 gen rows 5752713 tokens 7205861 top-512 mass mean 0.9969 nll mean 3.1650: FAIL 1 documents whose stored tokens differ from the tokenizer's
+12-10 9:44 PM CST chain232 FAILED: RuntimeError: check failed

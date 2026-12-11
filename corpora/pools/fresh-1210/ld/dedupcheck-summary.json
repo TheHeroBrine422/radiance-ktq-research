@@ -1,0 +1,218 @@
+{
+ "groups": {
+  "calib": 1,
+  "public": 2,
+  "other-goldens": 39,
+  "F-CX(w314)": 1,
+  "F-OOD(w314)": 1,
+  "F-XC(w314)": 1,
+  "LC(w335)": 1,
+  "F2-CX(w338)": 1,
+  "F2-XC(w338)": 1,
+  "train-mix(xc8k/tr32k/tset)": 8
+ },
+ "summary": {
+  "ld": {
+   "F-CX(w314)": {
+    "scored": {
+     "docs_any_hit": 37,
+     "docs_ge10_windows": 20,
+     "docs_ge40_windows": 3,
+     "docs_frac_ge_10pct": 0,
+     "max_frac": 0.0072,
+     "max_hits": 46,
+     "worst_docs": [
+      "f342-ld-0057",
+      "f342-ld-0037",
+      "f342-ld-0046"
+     ]
+    },
+    "all": {
+     "docs_any_hit": 39,
+     "docs_frac_ge_10pct": 0,
+     "max_frac": 0.0064
+    }
+   },
+   "F-OOD(w314)": {
+    "scored": {
+     "docs_any_hit": 28,
+     "docs_ge10_windows": 18,
+     "docs_ge40_windows": 1,
+     "docs_frac_ge_10pct": 0,
+     "max_frac": 0.0031,
+     "max_hits": 60,
+     "worst_docs": [
+      "f342-ld-0046",
+      "f342-ld-0057",
+      "f342-ld-0041"
+     ]
+    },
+    "all": {
+     "docs_any_hit": 31,
+     "docs_frac_ge_10pct": 0,
+     "max_frac": 0.0066
+    }
+   },
+   "F-XC(w314)": {
+    "scored": {
+     "docs_any_hit": 28,
+     "docs_ge10_windows": 7,
+     "docs_ge40_windows": 0,
+     "docs_frac_ge_10pct": 0,
+     "max_frac": 0.0004,
+     "max_hits": 26,
+     "worst_docs": [
+      "f342-ld-0055",
+      "f342-ld-0004",
+      "f342-ld-0048"
+     ]
+    },
+    "all": {
+     "docs_any_hit": 32,
+     "docs_frac_ge_10pct": 0,
+     "max_frac": 0.0061
+    }
+   },
+   "F2-CX(w338)": {
+    "scored": {
+     "docs_any_hit": 30,
+     "docs_ge10_windows": 8,
+     "docs_ge40_windows": 0,
+     "docs_frac_ge_10pct": 0,
+     "max_frac": 0.0006,
+     "max_hits": 26,
+     "worst_docs": [
+      "f342-ld-0025",
+      "f342-ld-0057",
+      "f342-ld-0027"
+     ]
+    },
+    "all": {
+     "docs_any_hit": 34,
+     "docs_frac_ge_10pct": 0,
+     "max_frac": 0.005
+    }
+   },
+   "F2-XC(w338)": {
+    "scored": {
+     "docs_any_hit": 33,
+     "docs_ge10_windows": 4,
+     "docs_ge40_windows": 0,
+     "docs_frac_ge_10pct": 0,
+     "max_frac": 0.0003,
+     "max_hits": 25,
+     "worst_docs": [
+      "f342-ld-0057",
+      "f342-ld-0035",
+      "f342-ld-0029"
+     ]
+    },
+    "all": {
+     "docs_any_hit": 37,
+     "docs_frac_ge_10pct": 0,
+     "max_frac": 0.0061
+    }
+   },
+   "LC(w335)": {
+    "scored": {
+     "docs_any_hit": 12,
+     "docs_ge10_windows": 4,
+     "docs_ge40_windows": 0,
+     "docs_frac_ge_10pct": 0,
+     "max_frac": 0.0065,
+     "max_hits": 17,
+     "worst_docs": [
+      "f342-ld-0037",
+      "f342-ld-0049",
+      "f342-ld-0055"
+     ]
+    },
+    "all": {
+     "docs_any_hit": 24,
+     "docs_frac_ge_10pct": 0,
+     "max_frac": 0.0007
+    }
+   },
+   "calib": {
+    "scored": {
+     "docs_any_hit": 43,
+     "docs_ge10_windows": 33,
+     "docs_ge40_windows": 27,
+     "docs_frac_ge_10pct": 0,
+     "max_frac": 0.0731,
+     "max_hits": 545,
+     "worst_docs": [
+      "f342-ld-0046",
+      "f342-ld-0057",
+      "f342-ld-0041"
+     ]
+    },
+    "all": {
+     "docs_any_hit": 45,
+     "docs_frac_ge_10pct": 0,
+     "max_frac": 0.041
+    }
+   },
+   "other-goldens": {
+    "scored": {
+     "docs_any_hit": 48,
+     "docs_ge10_windows": 39,
+     "docs_ge40_windows": 32,
+     "docs_frac_ge_10pct": 0,
+     "max_frac": 0.0885,
+     "max_hits": 3564,
+     "worst_docs": [
+      "f342-ld-0057",
+      "f342-ld-0046",
+      "f342-ld-0041"
+     ]
+    },
+    "all": {
+     "docs_any_hit": 49,
+     "docs_frac_ge_10pct": 4,
+     "max_frac": 0.1741
+    }
+   },
+   "public": {
+    "scored": {
+     "docs_any_hit": 33,
+     "docs_ge10_windows": 27,
+     "docs_ge40_windows": 14,
+     "docs_frac_ge_10pct": 0,
+     "max_frac": 0.0459,
+     "max_hits": 342,
+     "worst_docs": [
+      "f342-ld-0046",
+      "f342-ld-0057",
+      "f342-ld-0041"
+     ]
+    },
+    "all": {
+     "docs_any_hit": 36,
+     "docs_frac_ge_10pct": 0,
+     "max_frac": 0.0302
+    }
+   },
+   "train-mix(xc8k/tr32k/tset)": {
+    "scored": {
+     "docs_any_hit": 46,
+     "docs_ge10_windows": 39,
+     "docs_ge40_windows": 29,
+     "docs_frac_ge_10pct": 1,
+     "max_frac": 0.1087,
+     "max_hits": 3944,
+     "worst_docs": [
+      "f342-ld-0046",
+      "f342-ld-0057",
+      "f342-ld-0024"
+     ]
+    },
+    "all": {
+     "docs_any_hit": 47,
+     "docs_frac_ge_10pct": 7,
+     "max_frac": 0.1999
+    }
+   }
+  }
+ }
+}

@@ -4,7 +4,7 @@
 LD holds no calib document (public long documents / traces / repos only), so there are no per-document calib lines."""
 import json, subprocess, sys
 R = sys.argv[1]; P = f"{R}/corpora/pools"
-NOTE = ("w342 (12-11): LD = long-document judge slice, 60 fresh public documents of 66,912-249,518 tokens (long agent traces / sessions, naturally long WildChat chats, public git repos as long code, "
+NOTE = ("w342 (12-11): LD = long-document judge slice, 60 fresh public documents of 66,912-204,891 tokens (capped at 205k: radiance TP2 KV pool 209,872) (long agent traces / sessions, naturally long WildChat chats, public git repos as long code, "
         "books, long math / technical documents), 13-gram-deduplicated against calib, public, xcorp-v1, xgap-v1 and every golden / training token file on box2 (52 files); fresh-1210/ld/halves.json; "
         "A decides / gates (training decisions also read LD-A, user rule 12-10), B = final verify once; never trained / selected on")
 roles = json.load(open(f"{P}/ledger-roles.json"))
