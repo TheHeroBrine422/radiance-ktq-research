@@ -13,7 +13,7 @@ ap.add_argument("--tags", default=None); ap.add_argument("--init", default=None)
 ap.add_argument("--card", default=os.environ.get("CARD", "0")); ap.add_argument("--sets", default="ldA")
 a = ap.parse_args()
 Q = "/data/q27"; W = f"{Q}/w323"; CODE = f"{W}/code"; IN = f"{Q}/w214"; LV = f"{IN}/lv/{a.size}"; MODEL = f"{Q}/models/qwen38-27b-bf16"
-POOLS = {"ldA": f"{Q}/pools342/ld/golden"}
+POOLS = {"ldA": f"{Q}/pools342/ld/golden", "ldA60": f"{Q}/pools342/ldA60-sub/golden"}       # ldA60 = the first 60,000 tokens of every LD-A document (the trainer read path holds ~70k tokens of KV on one card)
 names = a.sets.split(",")
 W38 = f"{Q}/w342"; OUT = f"{W38}/reads/{a.name}"; os.makedirs(OUT, exist_ok=True)
 if all(os.path.exists(f"{OUT}/eval-{n}.json") for n in names): print("read done already", OUT); sys.exit(0)
