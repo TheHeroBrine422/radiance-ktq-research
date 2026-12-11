@@ -52,6 +52,7 @@ ap.add_argument("--fe-docs", default=None, help="w345 train: the monitor docs (J
 ap.add_argument("--split", default="32", help="w345 train: --split-layers K (layers 0..K-1 on the first card; HC / HFVb use 38: card B OOMs at the 245k trace's end with 32)")
 ap.add_argument("--save-every", default="40", help="w345 train: state.pt every N steps")
 ap.add_argument("--alloc-conf", default=None, help="w345: PYTORCH_HIP_ALLOC_CONF for the trainer (numerics-neutral; A8b's resume after its deep-trace OOM)")
+ap.add_argument("--dry", action="store_true", help="w347 train: print the trainer command, check it parses with the trainer's parser, exit")
 ap.add_argument("--abort-rule", action="store_true", help="w345 train: w344's 64-doc monitor abort at steps 25 / 50")
 ap.add_argument("--read-f16-act", action="store_true", help="w345 read (X6): f16 activations (no --a8-int8)")
 ap.add_argument("--read-bf16-head", action="store_true", help="w345 read (X6): the bf16 original head (no --head / --head-perm)")
@@ -167,6 +168,13 @@ def train():
     if a.depth_test != "0": c += ["--depth-test", a.depth_test]
     if a.extra: c += a.extra.split()
     if a.dbg: c[1:2] = [f"{CODE}/experiments/343-ftr-long-context/dbg343.py", "ref" if a.mode == "ref" else "new"]
+    if a.dry:                                               # parse the trainer command with the trainer's own parser (CPU, no build), print the guard flags
+        code = ("import sys, json, importlib.util; sp = importlib.util.spec_from_file_location('t347', sys.argv[1]); m = importlib.util.module_from_spec(sp); "
+                "sys.argv = sys.argv[1:2]; sp.loader.exec_module(m); z = m.Q.parser().parse_args(json.loads(sys.stdin.read())); "
+                "print('parsed:', {k: getattr(z, k, None) for k in ('trust_ratio', 'spike_rollback', 'no_clip_doc', 'huber_row_cap', 'doc_weight', 'spike_skip', 'clip_doc', "
+                "'clip_gnorm', 'lr', 'warmup', 'Q', 'V', 'seed', 'cap', 'split_layers', 'trim_cache_gb', 'fe_docs', 'plan231', 'free_offload', 'level')})")
+        print(json.dumps(c)); r = subprocess.run([c[0], "-c", code, c[1]], input=json.dumps(c[2:]), env=env(cards), capture_output=True, text=True)
+        print(r.stdout[-3000:], r.stderr[-3000:]); return r.returncode
     json.dump({"argv": sys.argv, "cmd": c, "cards": cards, "time": time.strftime("%F %T")}, open(f"{OUT}/run343.json", "a")); open(f"{OUT}/run343.json", "a").write("\n")
     t0 = time.time(); rc = run_watch(c, f"{OUT}/stdout.log", cards, OUT) if a.abort_rule else run(c, f"{OUT}/stdout.log", cards)
     if os.path.exists(f"{OUT}/ABORT"): log(f"{a.name}: ABORTED by the monitor rule: {open(f'{OUT}/ABORT').read().strip()}"); return 0

@@ -1,0 +1,226 @@
+[
+ {
+  "name": "G2 vs FVb (decides on f2cxA)",
+  "a": "/data/q27/w345/reads/FVb",
+  "b": "/data/q27/w347/reads/G2",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "G2 vs FVb LD (python 8k)",
+  "a": "/data/q27/w347/reads/ld8-FVb",
+  "b": "/data/q27/w347/reads/ld8-G2",
+  "sets": [
+   "ldA"
+  ]
+ },
+ {
+  "name": "G2 vs V1.1",
+  "a": "/data/q27/w343/reads/v11",
+  "b": "/data/q27/w347/reads/G2",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "G2 vs V1.1 LD (python 8k)",
+  "a": "/data/q27/w347/reads/ld8-v11",
+  "b": "/data/q27/w347/reads/ld8-G2",
+  "sets": [
+   "ldA"
+  ]
+ },
+ {
+  "name": "G5 vs FVb (decides on f2cxA)",
+  "a": "/data/q27/w345/reads/FVb",
+  "b": "/data/q27/w347/reads/G5",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "G5 vs FVb LD (python 8k)",
+  "a": "/data/q27/w347/reads/ld8-FVb",
+  "b": "/data/q27/w347/reads/ld8-G5",
+  "sets": [
+   "ldA"
+  ]
+ },
+ {
+  "name": "G5 vs V1.1",
+  "a": "/data/q27/w343/reads/v11",
+  "b": "/data/q27/w347/reads/G5",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "G5 vs V1.1 LD (python 8k)",
+  "a": "/data/q27/w347/reads/ld8-v11",
+  "b": "/data/q27/w347/reads/ld8-G5",
+  "sets": [
+   "ldA"
+  ]
+ },
+ {
+  "name": "G6 vs FVb (decides on f2cxA)",
+  "a": "/data/q27/w345/reads/FVb",
+  "b": "/data/q27/w347/reads/G6",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "G6 vs FVb LD (python 8k)",
+  "a": "/data/q27/w347/reads/ld8-FVb",
+  "b": "/data/q27/w347/reads/ld8-G6",
+  "sets": [
+   "ldA"
+  ]
+ },
+ {
+  "name": "G6 vs V1.1",
+  "a": "/data/q27/w343/reads/v11",
+  "b": "/data/q27/w347/reads/G6",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "G6 vs V1.1 LD (python 8k)",
+  "a": "/data/q27/w347/reads/ld8-v11",
+  "b": "/data/q27/w347/reads/ld8-G6",
+  "sets": [
+   "ldA"
+  ]
+ },
+ {
+  "name": "G7 vs FVb (decides on f2cxA)",
+  "a": "/data/q27/w345/reads/FVb",
+  "b": "/data/q27/w347/reads/G7",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "G7 vs FVb LD (python 8k)",
+  "a": "/data/q27/w347/reads/ld8-FVb",
+  "b": "/data/q27/w347/reads/ld8-G7",
+  "sets": [
+   "ldA"
+  ]
+ },
+ {
+  "name": "G7 vs V1.1",
+  "a": "/data/q27/w343/reads/v11",
+  "b": "/data/q27/w347/reads/G7",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "G7 vs V1.1 LD (python 8k)",
+  "a": "/data/q27/w347/reads/ld8-v11",
+  "b": "/data/q27/w347/reads/ld8-G7",
+  "sets": [
+   "ldA"
+  ]
+ },
+ {
+  "name": "G3 vs FVb (decides on f2cxA)",
+  "a": "/data/q27/w345/reads/FVb",
+  "b": "/data/q27/w347/reads/G3",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "G3 vs FVb LD (python 8k)",
+  "a": "/data/q27/w347/reads/ld8-FVb",
+  "b": "/data/q27/w347/reads/ld8-G3",
+  "sets": [
+   "ldA"
+  ]
+ },
+ {
+  "name": "G3 vs V1.1",
+  "a": "/data/q27/w343/reads/v11",
+  "b": "/data/q27/w347/reads/G3",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "G3 vs V1.1 LD (python 8k)",
+  "a": "/data/q27/w347/reads/ld8-v11",
+  "b": "/data/q27/w347/reads/ld8-G3",
+  "sets": [
+   "ldA"
+  ]
+ },
+ {
+  "name": "G4 vs FVb (decides on f2cxA)",
+  "a": "/data/q27/w345/reads/FVb",
+  "b": "/data/q27/w347/reads/G4",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "G4 vs FVb LD (python 8k)",
+  "a": "/data/q27/w347/reads/ld8-FVb",
+  "b": "/data/q27/w347/reads/ld8-G4",
+  "sets": [
+   "ldA"
+  ]
+ },
+ {
+  "name": "G4 vs V1.1",
+  "a": "/data/q27/w343/reads/v11",
+  "b": "/data/q27/w347/reads/G4",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "G4 vs V1.1 LD (python 8k)",
+  "a": "/data/q27/w347/reads/ld8-v11",
+  "b": "/data/q27/w347/reads/ld8-G4",
+  "sets": [
+   "ldA"
+  ]
+ },
+ {
+  "name": "FVb vs V1.1 LD (python 8k)",
+  "a": "/data/q27/w347/reads/ld8-v11",
+  "b": "/data/q27/w347/reads/ld8-FVb",
+  "sets": [
+   "ldA"
+  ]
+ }
+]
