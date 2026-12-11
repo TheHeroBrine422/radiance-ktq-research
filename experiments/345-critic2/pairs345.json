@@ -1,5 +1,43 @@
 [
  {
+  "name": "X2 primary (retry arm): HFVb vs HC",
+  "a": "/data/q27/w345/reads/HC",
+  "b": "/data/q27/w345/reads/HFVb",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "X2 primary LD (retry arm): HFVb vs HC (python 8k)",
+  "a": "/data/q27/w345/reads/ld8-HC",
+  "b": "/data/q27/w345/reads/ld8-HFVb",
+  "sets": [
+   "ldA"
+  ]
+ },
+ {
+  "name": "X2: FVb vs V1.1",
+  "a": "/data/q27/w343/reads/v11",
+  "b": "/data/q27/w345/reads/FVb",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "X2: HFVb vs V1.1",
+  "a": "/data/q27/w343/reads/v11",
+  "b": "/data/q27/w345/reads/HFVb",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
   "name": "X2 primary: HFV vs HC",
   "a": "/data/q27/w345/reads/HC",
   "b": "/data/q27/w345/reads/HFV",
