@@ -14,7 +14,8 @@ P=/data/q27/w343/pair; mkdir -p $P
 mode=$1; name=$2; shift 2
 case $mode in
 hold)
-  rm -f $P/$name.release $P/$name.partner
+  if [ -e $P/$name.rc ] || [ -e $P/$name.partner ]; then echo "$(date '+%F %T') $name already ran / runs on other cards: holder leaves"; exit 0; fi
+  rm -f $P/$name.release
   echo "$CARD" > $P/$name.card.part && mv $P/$name.card.part $P/$name.card
   echo "$(date '+%F %T') holder of $name on card $CARD"
   t0=$(date +%s)

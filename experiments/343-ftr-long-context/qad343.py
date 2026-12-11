@@ -250,6 +250,8 @@ def eval_sets_split(a, d, log):
                 while p < n:
                     q = min(n, p + a.Q); kl, m, prev = Q.seg_loss(stu, [gold], (0, i), p, q, prev); tot += float(kl); rows += m; p = q
             del prev; stu.kv_cap = 0
+            for d_ in ("cuda:0", "cuda:1"):                       # 12-11: a document's KV buffers (capacity = its length) fragment the cache for the next one
+                with torch.cuda.device(d_): torch.cuda.empty_cache()   # (ld8-ctl8k OOMed on doc 6 where ld8-base passed); numerics unchanged
             docs.append({"i": i, "tokens": n, "rows": rows, "kl_sum": tot}); kt += tot; nt += rows
             log(f"{name}: doc {k + 1} / {len(idx)} ({n} tokens): running KL {kt / max(nt, 1):.6f} over {nt} rows, {time.time() - t0:.0f} s")
         rec = {"set": name, "golden": gdir, "docs_file": dj or None, "init": a.init, "free_key": a.free_key, "level": a.level, "a8": a.a8, "Q": a.Q, "split": a.split_layers,
