@@ -1,0 +1,13 @@
+device AMD Radeon AI PRO R9700 gfx1201
+card read       2 GiB:   632.3 GB/s
+H2D pinned      2 GiB:    27.1 GB/s
+D2H pinned      2 GiB:    27.6 GB/s
+zero-copy read  2 GiB:    27.2 GB/s  (kernel reads pinned host memory in place)
+scattered  256 KiB pieces, card         :   652.0 GB/s (4096 pieces)
+scattered  256 KiB pieces, host in place:    27.4 GB/s (4096 pieces)
+scattered  512 KiB pieces, card         :   652.8 GB/s (4096 pieces)
+scattered  512 KiB pieces, host in place:    27.4 GB/s (4096 pieces)
+scattered 1024 KiB pieces, card         :   675.6 GB/s (4096 pieces)
+scattered 1024 KiB pieces, host in place:    27.5 GB/s (4096 pieces)
+scattered 2048 KiB pieces, card         :   708.9 GB/s (4096 pieces)
+scattered 2048 KiB pieces, host in place:    27.7 GB/s (4096 pieces)

@@ -1,0 +1,13 @@
+plugin: ktqi 0.4.0 -- KTQ's dense linear (ktqi_dense) and MoE ops on gfx1201: any rate in 1/8 steps, mad, f16 WMMA, A8 two-pass prefill on mad (build nogit)
+device: AMD Radeon RX 9070 XT (gfx1201)
+KTQI_MOE_MODE: <unset (plugin default)>
+r4dchain: ch0 = chain=0 (unchained), ch1 = chain=1 (r4dchain for M <= 64, n/a above 64)
+timing: warmup >= 30 ms, 7 reps x iters (M<=16: 200, M=64: 60, M=256: 30, M=2048: 6), min rep (us)
+routings cycled a timed loop: 1
+
+DS4.1-F EP (K3.0) | gu K4 dn K4 | E=384 k=6 [gu 4608x5120, dn 5120x2304] h_rot=1 limit=0.0
+   M  rows live |   ch0_gu   ch0_dn ch0_pair ch0_tok/s |   ch1_gu   ch1_dn ch1_pair ch1_tok/s
+   1     6    6 |    259.6    106.3    285.2      3506 |    195.2     92.3    286.9      3485
+   4    24   24 |    502.4    247.1    752.0      5319 |    506.1    248.2    755.5      5295
+   8    48   45 |    922.9    461.4   1395.0      5735 |    925.1    463.7   1399.3      5717
+  16    96   85 |   1695.1    839.1   2550.8      6273 |   1698.0    841.7   2554.5      6263

@@ -1,0 +1,13 @@
+device AMD Radeon RX 9070 XT gfx1201
+card read       2 GiB:   631.2 GB/s
+H2D pinned      2 GiB:    54.3 GB/s
+D2H pinned      2 GiB:    57.1 GB/s
+zero-copy read  2 GiB:    56.0 GB/s  (kernel reads pinned host memory in place)
+scattered  256 KiB pieces, card         :   652.8 GB/s (4096 pieces)
+scattered  256 KiB pieces, host in place:    56.6 GB/s (4096 pieces)
+scattered  512 KiB pieces, card         :   652.9 GB/s (4096 pieces)
+scattered  512 KiB pieces, host in place:    56.8 GB/s (4096 pieces)
+scattered 1024 KiB pieces, card         :   675.3 GB/s (4096 pieces)
+scattered 1024 KiB pieces, host in place:    57.5 GB/s (4096 pieces)
+scattered 2048 KiB pieces, card         :   708.8 GB/s (4096 pieces)
+scattered 2048 KiB pieces, host in place:    57.9 GB/s (4096 pieces)

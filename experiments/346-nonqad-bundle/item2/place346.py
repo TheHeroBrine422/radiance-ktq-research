@@ -15,7 +15,10 @@ import numpy as np
 MODEL, OUT = sys.argv[1], sys.argv[2]
 HW = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else {}
 BWc = HW.get("card_GBps", 480.0) * 1e9           # effective card read bandwidth (R9700 / 9070 XT: 640 GB/s peak, dense ktqi 70-80 %)
-BWl = HW.get("link_GBps", 24.0) * 1e9            # effective bandwidth of routed-GEMM reads of host memory across the link (to be measured, dad1)
+BWl = HW.get("link_GBps", 24.0) * 1e9            # effective bandwidth of routed-GEMM reads of host memory across the link (bw346.hip: dad1 56 GB/s PCIe 5.0, box2 27 GB/s)
+ALU0 = HW.get("alu_us_k2", 0.0) * 1e-6          # measured routed-GEMV time of one live expert (gate_up + down) at K = 2, any M (item 2c); 0 = pure bandwidth model
+ALU1 = HW.get("alu_us_per_bit", 0.0) * 1e-6      # ... and its slope per bit of K (Qwen-shape experts: 3.1 us, ~0 up to K3.5; DS4.1-F-shape: 24 us, +2.35 us / bit)
+FLOOR = HW.get("expert_floor_us", 0.0) * 1e-6    # per live card-resident expert: time floor of the routed GEMV pair (item 2c: Qwen-shape experts ~3.0 us a live expert, flat in K up to 3.5), 0 = pure bandwidth
 if MODEL == "ds41":
     c = json.load(open("/workspace/ds41/pipeline/data/routing/counts.json")); P = np.array(c["counts"], float) / c["tokens"]
     S = np.ones_like(P); Pe = 3 * 5120 * 2304; T_dense = 8.5e9 / 4.0     # TP4: the trunk's 8.5 GB bytes read a token, split over 4 cards (aggregate bandwidths below x 4)
@@ -37,7 +40,12 @@ def run(B, Kbar, f):
         i = 0; t = T_dense / BWc; Q = 0.0; card_b = 0.0; tot_b = 0.0
         for cnt, K, where in buckets:
             j = i + cnt; qs = cq[j] - cq[i]; bb = b(K) * qs
-            t += bb / (BWc if where == "card" else BWl); Q += u[i:j].sum() * 4.0 ** (-K); tot_b += b(K) * cnt
+            if ALU0 > 0:     # measured GEMV model: a card expert costs ALU0 + ALU1 (K - 2) per distinct expert a step (bytes are not the bound); a host expert reads at the link, overlapped with that ALU time
+                alu = (ALU0 + ALU1 * (K - 2.0)) * qs / scale
+                t += alu if where == "card" else max(alu, bb / BWl)
+            elif where == "card" and FLOOR > 0: t += max(bb / BWc, FLOOR * qs)
+            else: t += bb / (BWc if where == "card" else BWl)
+            Q += u[i:j].sum() * 4.0 ** (-K); tot_b += b(K) * cnt
             if where == "card": card_b += b(K) * cnt
             i = j
         return {"t_ms": 1e3 * t, "tok_s": B / t, "Q": Q, "card_GB": card_b / 1e9, "file_GB": tot_b / 1e9}
