@@ -140,6 +140,7 @@ def train():
         if a.seg_kl_cap != "0": c += ["--seg-kl-cap", a.seg_kl_cap]
     else:                                                   # heal: V1.1's recipe (scales only, flat lr, last 20 % linear decay)
         c += ["--lr", a.lr, "--decay-frac", "0.2"]
+        if a.spike_skip != "0": c += ["--spike-skip", a.spike_skip]          # w345: qad345's heal-mode spike skip (run343 passed it in ftr mode only)
     if not a.legacy:
         c += ["--cap", a.cap, "--split-layers", "32", "--attn-gqa", "--state-card-gb", a.state_card_gb]
         if a.plan231: c += ["--plan231", a.plan231]
