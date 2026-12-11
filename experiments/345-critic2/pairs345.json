@@ -222,5 +222,25 @@
    "f2cxA",
    "f2xcA"
   ]
+ },
+ {
+  "name": "X8: X8a (round 2, lr 1e-4) vs FV",
+  "a": "/data/q27/w345/reads/FV",
+  "b": "/data/q27/w345/reads/X8a",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "X8: X8b (round 2, lr 2.5e-5) vs FV",
+  "a": "/data/q27/w345/reads/FV",
+  "b": "/data/q27/w345/reads/X8b",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
  }
 ]
