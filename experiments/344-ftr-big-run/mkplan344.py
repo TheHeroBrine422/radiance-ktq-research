@@ -104,9 +104,9 @@ def make(name, budget, deep_cal, deep_x, heal=False):
     spec.update({"V": a.V, "Q": a.Q, "ranks": a.ranks, "budget_rows": float(budget), "seed": 344, "max_deep_per_rank": 1}); spec.pop("fixed_eval", None); spec.pop("phases_rows", None)
     spec["exclude_calib"] = [f"{O}/ids/verify344.json", f"{O}/ids/monitor344.json", f"{INV}/calib-exclude.json"]; spec["share_windows"] = []
     if heal: spec["share_windows"] = [[0.84 * budget, {"calib": 0.7, "mt344": 0.1, "xgap": 0.1, "tset2": 0.1} if mt_ok else {"calib": 0.8, "xgap": 0.1, "tset2": 0.1}]]
-    spec["sources"] = {}; info = {"steps": steps, "max_doc_tokens": max_tok, "sources": {}}
+    spec["sources"] = {}; info = {"steps": steps, "max_doc_tokens": max_tok, "sources": {}}; chosen = {}
     for s, sh in SHARE.items():
-        us, got, dr = take(s, sh * budget * 1.02, max_tok); ids = sorted(i for u in us for i in u[0])
+        us, got, dr = take(s, sh * budget * 1.02, max_tok); ids = sorted(i for u in us for i in u[0]); chosen[s] = ids
         json.dump(ids, open(f"{O}/ids/{name}-{s}.json", "w")); g, d, mk = GOLD[s]
         sp = {"golden": g, "dir": d, "ids": f"{O}/ids/{name}-{s}.json", "share": sh}
         if mk: sp["genmask"] = mk
@@ -123,6 +123,18 @@ def make(name, budget, deep_cal, deep_x, heal=False):
         json.dump(lst, open(sp["ids"], "w")); spec["sources"][kind] = sp; ds += lst
     info["deep_traces"] = {"xg": [i for i in deep_x if G_["xgap"].ntok(i) <= max_tok], "calib": [i for i in deep_cal if G_["calib"].ntok(i) <= max_tok], "excluded_too_long": [i for i in deep_cal if G_["calib"].ntok(i) > max_tok]}
     json.dump(spec, open(f"{O}/plans/spec-{name}.json", "w"), indent=1); report["plans"][name] = info
+    # the same slice as an ORDERED item list for a one-stream trainer (V 1, Q 16,384: qad343-style; documents whole, no deep-trace scheduling): hash order, the deep traces at the middle of the round.
+    # tset1 cuts are `branch` items (a plain trainer re-reads each session prefix: drop them there, their share goes to xgap)
+    its = []
+    for s_, ids in chosen.items():
+        g, d, mk = GOLD[s_]
+        for i in ids: its.append({"s": s_, "g": g, "dir": d, "mask": mk, "doc": int(i), "tokens": int(G_[s_].ntok(i)), "rows": int(G_[s_].nrows(i, G_[s_].ntok(i))), "branch": s_ == "tset1"})
+    its.sort(key=lambda x: h(f"344-order|{name}|{x['s']}|{x['doc']}"))
+    dp = [{"s": "deep", "g": ("xg-fin" if k == "xgdeep" else "calib"), "dir": GOLD["xgap" if k == "xgdeep" else "calib"][1], "mask": GOLD["xgap" if k == "xgdeep" else "calib"][2], "doc": int(i),
+           "tokens": int(G_["xgap" if k == "xgdeep" else "calib"].ntok(i)), "rows": int(G_["xgap" if k == "xgdeep" else "calib"].nrows(i, G_["xgap" if k == "xgdeep" else "calib"].ntok(i))), "branch": False}
+          for k in ("xgdeep", "calibdeep") for i in (spec["sources"].get(k, {}).get("ids") and jl(spec["sources"][k]["ids"]) or [])]
+    for j, x in enumerate(dp): its.insert(len(its) // 2 + j, x)
+    json.dump({"round": name, "rows": sum(x["rows"] for x in its), "docs": len(its), "items": its}, open(f"{O}/plans/items-{name}.json", "w"))
     if not a.no_run:
         env = dict(os.environ, PYTHONPATH=f"{Q_}/w246/code/v3/qad181")
         r = subprocess.run([sys.executable, f"{Q_}/w246/code/v3/qad246/plan246.py", f"{O}/plans/spec-{name}.json", f"{O}/plans/plan-{name}.json", "--steps-tsv", f"{O}/plans/steps-{name}.tsv"], capture_output=True, text=True, env=env)

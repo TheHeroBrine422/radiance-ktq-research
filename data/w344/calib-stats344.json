@@ -1,0 +1,36 @@
+{
+ "keep_incl_retired": {
+  "docs": 3933,
+  "gen_rows": 5635781,
+  "tokens": 7112210
+ },
+ "keep": {
+  "docs": 3052,
+  "gen_rows": 3603810,
+  "tokens": 4151906
+ },
+ "retired_judges": {
+  "docs": 881,
+  "gen_rows": 2031971,
+  "tokens": 2960304
+ },
+ "verify": {
+  "docs": 856,
+  "gen_rows": 2089509,
+  "tokens": 3147121
+ },
+ "multi_turn_>=3": {
+  "docs": 236,
+  "gen_rows": 794542,
+  "turns_hist": {
+   "12": 22,
+   "5": 36,
+   "4": 74,
+   "3": 95,
+   "10": 1,
+   "6": 5,
+   "7": 2,
+   "9": 1
+  }
+ }
+}
