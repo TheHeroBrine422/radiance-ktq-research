@@ -25,7 +25,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "323-break-queue"))
 import fam323                      # noqa: E402
 
-Q = "/data/q27"; W = f"{Q}/w345"; CODE = os.path.realpath(os.path.join(HERE, "..", "..")); IN = f"{Q}/w214"   # w348: CODE = this copy's tree (= W/code for w345's own copy); MODEL = f"{Q}/models/qwen38-27b-bf16"
+Q = "/data/q27"; W = f"{Q}/w345"; CODE = os.path.realpath(os.path.join(HERE, "..", "..")); IN = f"{Q}/w214"; MODEL = f"{Q}/models/qwen38-27b-bf16"
+# w348: CODE = this copy's tree (= W/code for w345's own copy)
 NOREFIT = f"{Q}/w309/L/iii_norefit/cfg.toml"
 SETS = {"f2cxA": (f"{Q}/pools338/cx/golden", f"{Q}/pools314b/f2cxA.json"), "f2xcA": (f"{Q}/pools338/xc/golden", f"{Q}/pools314b/f2xcA.json"),
         "lcA": (f"{Q}/pools335/lc/golden", f"{Q}/w335/halves/lcA.json")}
