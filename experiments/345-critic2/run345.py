@@ -44,6 +44,7 @@ ap.add_argument("--params", default=None, help="requant: the trainer checkpoint 
 ap.add_argument("--dbg", action="store_true", help="train: through dbg343.py (per-group gradient norms before every optimizer step)")
 ap.add_argument("--plan231", default=None, help="w345 train: a plan231 plan (finals corpus); replaces the legacy mix and --add")
 ap.add_argument("--fe-docs", default=None, help="w345 train: the monitor docs (JSON list of calib indices; replaces --fixed-eval's pick)")
+ap.add_argument("--alloc-conf", default=None, help="w345: PYTORCH_HIP_ALLOC_CONF for the trainer (numerics-neutral; A8b's resume after its deep-trace OOM)")
 ap.add_argument("--abort-rule", action="store_true", help="w345 train: w344's 64-doc monitor abort at steps 25 / 50")
 ap.add_argument("--read-f16-act", action="store_true", help="w345 read (X6): f16 activations (no --a8-int8)")
 ap.add_argument("--read-bf16-head", action="store_true", help="w345 read (X6): the bf16 original head (no --head / --head-perm)")
@@ -69,6 +70,7 @@ def env(cards):
              PYTHONDONTWRITEBYTECODE="1", TORCHINDUCTOR_COMPILE_THREADS="1", ROCR_VISIBLE_DEVICES=cards,
              PYTORCH_HIP_ALLOC_CONF="garbage_collection_threshold:0.9,max_split_size_mb:256", MALLOC_MMAP_THRESHOLD_="1048576", MALLOC_TRIM_THRESHOLD_="67108864",
              PATH=f"{Q}/venv/bin:" + os.environ["PATH"])
+    if a.alloc_conf: e["PYTORCH_HIP_ALLOC_CONF"] = a.alloc_conf
     e.pop("HIP_VISIBLE_DEVICES", None); e.pop("CUDA_VISIBLE_DEVICES", None)
     return e
 
