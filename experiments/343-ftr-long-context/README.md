@@ -13,6 +13,17 @@ Brief `rad-local/workers/instr3/w343.md`, report `rad-local/workers/out/w343.md`
 | `ana343.py` | paired per-document comparisons of read dirs (HL + 90 % CI, ratio of means, tail guards, mean log ratio) |
 | `qedit343.sh` | edits of w323's `queue.txt` under its edit lock (`top FILE`, `after TAG FILE`, `del TAG`) |
 | `sync343.sh` | push the code to box2 |
+| `solo343.sh` | a one-card `@cpu` queue line: takes the first free card lock directly (`--card N` appended); waits while `pair/HOLD_SOLO` exists |
+| `port343b.sh`, `port343c.sh`, `winv343.sh` | port checks: floor runs, window-invariance reads, per-group norm debug (`dbg343.py`), deep probes |
+| `dbg343.py` | runs qad323 (ref) or qad343 (new) with per-Adam-group gradient norms logged before every optimizer step |
+| `seg343.sh`, `diagrun343.sh`, `diag343.py`, `segsum343.py` | the 1,024-token segmentation check: per-row KL Q1k vs Q16k, layer / state diffs, 40-doc paired read, radiance `--kld-ref` on 42 docs |
+| `pairs343.json` | the comparisons `ana343.py` reads (cap test, E4b) |
+
+Two-card read: `run343.py read NAME --read-split` (through `pair343.sh`) = `qad343.py --eval-only sets ... --split-layers 32 --attn-gqa`: bitwise equal to the one-card
+qad323 read (docs 464 / 511), for documents one card cannot hold (LD-A).
+
+Pair / solo lines are `@cpu` lines with `W343_DIRECT=1` (they take card locks directly; the scheduler's card-0 worker was blocked by another worker's `@cpu`
+job) plus an optional holder line (`pair343.sh hold NAME`, a normal GPU line) that hands its scheduler-owned card over; `pair/acquire.lock` serialises acquisition.
 
 `../323-break-queue/requant323.py` gained `--config FILE` (refit off = w309's `iii_norefit/cfg.toml`); default unchanged.
 
