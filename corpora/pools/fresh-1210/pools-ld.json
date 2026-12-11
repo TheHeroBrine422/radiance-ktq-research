@@ -1,0 +1,15 @@
+{
+ "_doc": "w342 (12-11): the long-document judge slice LD (INDEX #330; user rule 12-10: every decision on a training change also reads a long-document slice, 64k-256k tokens). Half lists: fresh-1210/ld/halves.json (xg_id lists, documents of the recorded golden in xg_id order); golden on box2 /data/q27/pools342/ld/golden. No half B is ever read for a decision.",
+ "pools": {
+  "LD": {
+   "golden": "/data/q27/pools342/ld/golden",
+   "halves": "corpora/pools/fresh-1210/ld/halves.json",
+   "ledger_use": "golden-f342ld",
+   "source": "60 public documents (long agent sessions / traces, naturally long WildChat chats, public git repos as long code / technical docs, books, long math / technical texts), 66,912-249,518 tokens, no calib document"
+  }
+ },
+ "roles": {
+  "LD A": "LONG-DOCUMENT GATE: read next to F2-CX A / F2-XC A for every training change (FTR, QAD, heals); a change that helps <= 16k documents is not adopted until LD-A agrees (paired HL ratio, 90 % document-bootstrap CI, tail guard; same sign as the short pools); never used to pick between arms",
+  "LD B": "FINAL VERIFY ONLY: read once per final candidate set, never to choose between arms; if used for a choice it is relabelled spent"
+ }
+}

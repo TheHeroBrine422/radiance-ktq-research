@@ -3,37 +3,37 @@
   "k": 0,
   "file": "xg-fin.c0.jsonl",
   "docs": 1,
-  "tokens": 249518,
-  "max_tokens": 249518,
-  "rows": 249517,
-  "gen_rows": 73930
+  "tokens": 204496,
+  "max_tokens": 204496,
+  "rows": 204495,
+  "gen_rows": 53770
  },
  {
   "k": 1,
   "file": "xg-fin.c1.jsonl",
   "docs": 4,
-  "tokens": 980298,
-  "max_tokens": 248377,
-  "rows": 980294,
-  "gen_rows": 647878
+  "tokens": 809456,
+  "max_tokens": 204891,
+  "rows": 809452,
+  "gen_rows": 526423
  },
  {
   "k": 2,
   "file": "xg-fin.c2.jsonl",
   "docs": 4,
-  "tokens": 922590,
-  "max_tokens": 233399,
-  "rows": 922586,
-  "gen_rows": 922586
+  "tokens": 790606,
+  "max_tokens": 200415,
+  "rows": 790602,
+  "gen_rows": 790602
  },
  {
   "k": 3,
   "file": "xg-fin.c3.jsonl",
   "docs": 5,
-  "tokens": 983507,
-  "max_tokens": 224129,
-  "rows": 983502,
-  "gen_rows": 953203
+  "tokens": 957789,
+  "max_tokens": 203876,
+  "rows": 957784,
+  "gen_rows": 927485
  },
  {
   "k": 4,
