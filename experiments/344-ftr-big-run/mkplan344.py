@@ -6,7 +6,7 @@ the 856 verify docs; `keep_incl_retired` = the V1.1 finals' view: jc228 / j217 /
 What it does:
   1. monitor set: 64 calib qad-pool docs (10 multi-turn chats with >= 3 assistant turns, 6 other wildchat, the rest stratified by source; <= 16k tokens), never trained (fixed-eval monitor of every round; E0).
   2. per source (calib, xgap, tset1 [by session], tset2, mt344) the documents in a hash order (sha256 of source|id); every round and the heal take the next block of ROWS = share x budget (cyclic: a source that runs out starts a second epoch,
-     counted and reported). Shares (of gen rows, deep traces on top): calib .36, xgap .317, tset2 .132, tset1 .033, mt344 .10 (V1.1: calib .40, xgap .35, tset2 .147, tset1 .037, each x .9 + the new stratum); the heal's last 16 % is calib-heavy as the finals.
+     counted and reported). Shares (of gen rows, deep traces on top): calib .38, xgap .335, tset2 .14, tset1 .035, mt344 .10 (V1.1: calib .40, xgap .35, tset2 .147, tset1 .037, each x .95 + the new stratum); the heal's last 16 % is calib-heavy as the finals.
   3. documents longer than the round can host are NOT truncated: a round of S steps (rows / (0.55 V Q), the finals' occupancy) hosts a document of up to (S - 6) x Q tokens, so a source's block drops (and reports) documents above that.
   4. deep traces (the finals' 8: 6 calib ~245k tokens, 2 xg ~128k): one a round (starting at step 0; 8 rounds = the 8 traces once); the heal re-reads two calib traces.
   5. one plan231 spec per round + heal (plan246.py format) and a dry run of plan246.py (CPU) -> OUTDIR/plans/<name>.json + summaries (shares, steps, deep starts, cost balance).
@@ -19,7 +19,7 @@ ap.add_argument("--V", type=int, default=12); ap.add_argument("--Q", type=int, d
 ap.add_argument("--no-run", action="store_true"); ap.add_argument("--dedup", default=""); ap.add_argument("--dedup-th", type=float, default=0.5); ap.add_argument("--ranks", type=int, default=2)
 a = ap.parse_args(); O = a.out; os.makedirs(f"{O}/ids", exist_ok=True); os.makedirs(f"{O}/plans", exist_ok=True)
 Q_ = "/data/q27"; INV = f"{Q_}/w236/inv"; BASE = json.load(open(f"{Q_}/w246/inv/spec246.json"))
-SHARE = {"calib": 0.36, "xgap": 0.317, "tset2": 0.132, "tset1": 0.033, "mt344": 0.10}
+SHARE = {"calib": 0.38, "xgap": 0.335, "tset2": 0.14, "tset1": 0.035, "mt344": 0.10}      # sums to .99; the deep trace (one a round, ~0.1-0.25 M rows) tops the round up
 CAL = f"{Q_}/challenge/golden/calib"
 
 

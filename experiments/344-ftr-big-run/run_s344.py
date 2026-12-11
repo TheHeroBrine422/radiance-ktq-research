@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # Copyright 2026 Hero422. Licensed under the Apache License, Version 2.0 (see LICENSE).
-"""run_s344.py CHATS OUT (box2) -- w344 stratum S: regenerate the assistant turns of the select344 chats flagged s_arm with the project's 27B teacher-sampler server (IQ6R-V4, TP2, i8 KV; the gen230 build + config),
+"""run_s344.py CHATS OUT [SKIPDIR] (box2) -- w344 stratum S: regenerate the assistant turns of the select344 chats flagged s_arm with the project's 27B teacher-sampler server (IQ6R-V4, TP2, i8 KV; the gen230 build + config),
 thinking off, T 0.7 / top_p 0.8 / top_k 20 / min_p 0 (Qwen's non-thinking recommendation; NOT greedy), each turn conditioned on the history generated so far, <= 12 chats at once, max 3072 tokens a turn.
 A turn that does not end on EOS is dropped with every later turn; a chat needs >= 3 complete turns. Output OUT/<id>.json (same format as gen_f344.py, model 'iq6r-v4').
 Card pair W344_PAIR (default 0,2): both card locks by BLOCKING flock in ascending order, then the shared ram lock (lock order card -> ram), held until the server is stopped (as run338.py). MemAvailable >= 30 GB before the start.
-Restartable (finished chats are skipped). Stop: touch /data/q27/w344/STOP-s."""
+Restartable (finished chats, and those already in SKIPDIR, are skipped). Stop: touch /data/q27/w344/STOP-s."""
 import fcntl, json, os, signal, subprocess, sys, threading, time, urllib.request
 
 Q = "/data/q27"; W = Q + "/w344"; LOCKS = Q + "/locks"; PAIR = tuple(int(x) for x in os.environ.get("W344_PAIR", "0,2").split(","))
-CHATS = sys.argv[1]; OUT = sys.argv[2]; PORT = 8044
+CHATS = sys.argv[1]; OUT = sys.argv[2]; SKIP = sys.argv[3] if len(sys.argv) > 3 else None; PORT = 8044
 GEN_RB, GEN_RH = Q + "/w216/install/bin/radiance", Q + "/w216/install/share/radiance"; IQ6R = Q + "/onpol/iq6r/qwen3.8-27b-iq6r-v4.rad"
 LIBS = "/opt/rocm-10.1/lib:/data/q27/ffmpeg-libs"
 
@@ -47,9 +47,9 @@ def post(body):
 
 def main():
     os.makedirs(OUT, exist_ok=True); os.makedirs(W, exist_ok=True)
-    chats = [c for c in (json.loads(l) for l in open(CHATS)) if c["s_arm"] and not os.path.exists(f"{OUT}/{c['id']}.json")]
+    chats = [c for c in (json.loads(l) for l in open(CHATS)) if c["s_arm"] and not os.path.exists(f"{OUT}/{c['id']}.json") and not (SKIP and os.path.exists(f"{SKIP}/{c['id']}.json"))]
     log(f"{len(chats)} chats to do")
-    if not chats: return
+    if not chats: open(f"{OUT}/.done", "w").close(); return
     fds = take_pair(); proc = None
     try:
         while mem_avail_gb() < 30: log(f"MemAvailable {mem_avail_gb():.0f} GB < 30: waiting"); time.sleep(120)
@@ -117,6 +117,7 @@ models:
             time.sleep(60)
             with lock: log(f"{st} {st['tok'] / (time.time() - t1):.0f} tok/s")
         log(f"end {st}")
+        if not os.path.exists(f"{W}/STOP-s") and all(os.path.exists(f"{OUT}/{c['id']}.json") for c in chats): open(f"{OUT}/.done", "w").close()      # every s_arm chat has a result: W344-DOCS waits for this
     finally:
         if proc is not None and proc.poll() is None:
             proc.terminate()
