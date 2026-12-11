@@ -1,0 +1,12 @@
+dbg-ref 03:24:02 DBG343 {"mode": "ref", "groups": [{"n_params": 714, "with_grad": 714, "free": 0, "norm": 0.04316101005994773, "lr": 3.125e-05}, {"n_params": 4, "with_grad": 4, "free": 4, "norm": 1.014569142168219, "lr": 0.0}], "gnorm_logged": 1.0154867882335765}
+dbg-ref 03:24:20 DBG343 {"mode": "ref", "groups": [{"n_params": 714, "with_grad": 714, "free": 0, "norm": 0.0445689156193604, "lr": 6.25e-05}, {"n_params": 4, "with_grad": 4, "free": 4, "norm": 0.26963817755582964, "lr": 0.0}], "gnorm_logged": 0.2732967892764757}
+dbg-new 03:26:09 DBG343 {"mode": "new", "groups": [{"n_params": 714, "with_grad": 714, "free": 0, "norm": 0.04316101005994773, "lr": 3.125e-05}], "host_acc_norm": 0.18774133102590712, "gnorm_logged": 0.19263872965936646}
+dbg-new 03:26:26 DBG343 {"mode": "new", "groups": [{"n_params": 714, "with_grad": 714, "free": 0, "norm": 0.0445689156193604, "lr": 6.25e-05}], "host_acc_norm": 0.2696381775558296, "gnorm_logged": 0.2732967892879739}
+probe-q12288-v1-d245760: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 502.00 MiB. GPU 1 has a total capacity of 31.86 GiB of which 168.00 MiB is free. Of the allocated memory 26.99 GiB is allocated by PyTorch, and 890.15 MiB is reserved by PyTorch but unallocated. If 
+probe-q16384-d0: 
+probe-q16384-d229376: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 160.00 MiB. GPU 1 has a total capacity of 31.86 GiB of which 0 bytes is free. Of the allocated memory 27.57 GiB is allocated by PyTorch, and 1.39 GiB is reserved by PyTorch but unallocated. If reser
+probe-q32768-d0: 
+probe-q32768-d229376: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 160.00 MiB. GPU 1 has a total capacity of 31.86 GiB of which 0 bytes is free. Of the allocated memory 27.57 GiB is allocated by PyTorch, and 1.39 GiB is reserved by PyTorch but unallocated. If reser
+probe-q8192-d0: 
+probe-q8192-d229376: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 464.00 MiB. GPU 1 has a total capacity of 31.86 GiB of which 0 bytes is free. Of the allocated memory 20.31 GiB is allocated by PyTorch, and 11.48 MiB is reserved by PyTorch but unallocated. If rese
+probe-q8192-v2-d245760: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 484.00 MiB. GPU 1 has a total capacity of 31.86 GiB of which 0 bytes is free. Of the allocated memory 16.83 GiB is allocated by PyTorch, and 11.48 MiB is reserved by PyTorch but unallocated. If rese

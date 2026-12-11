@@ -1,0 +1,3 @@
+{"step": 1, "by": {"calib": {"kl": 0.0342076810506674, "ema": null, "ratio": null, "armed": false}, "tr32k": {"kl": 0.05658545613324797, "ema": null, "ratio": null, "armed": false}, "xc8k": {"kl": 0.03906135685675967, "ema": null, "ratio": null, "armed": false}}, "skip": false, "n_skip": 0}
+{"step": 2, "by": {"calib": {"kl": 0.0455230319675512, "ema": 0.0342076810506674, "ratio": 1.3307839224799787, "armed": false}, "xc8k": {"kl": 0.050544931325344884, "ema": 0.03906135685675967, "ratio": 1.2939881098011052, "armed": false}}, "skip": false, "n_skip": 0}
+{"step": 3, "by": {"xc8k": {"kl": 0.02809044662967235, "ema": 0.040209714303618194, "ratio": 0.6985985132240715, "armed": false}}, "skip": false, "n_skip": 0}
