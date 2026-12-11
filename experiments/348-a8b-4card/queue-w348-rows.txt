@@ -1,0 +1,1 @@
+W348-ROWS-A8b	@cpu @mem=35 @needs=/data/q27/w343/lv/A8b/trunk/.done bash /data/q27/w343/code/experiments/343-ftr-long-context/solo343.sh bash /data/q27/w343/code/experiments/343-ftr-long-context/lcrows343.sh A8b /data/q27/w343/lv/A8b/trunk

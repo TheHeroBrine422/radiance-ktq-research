@@ -1,0 +1,76 @@
+[
+ {
+  "name": "A8b vs ctl8k (primary)",
+  "a": "/data/q27/w343/reads/ctl8k",
+  "b": "/data/q27/w343/reads/A8b",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "A8b vs A8",
+  "a": "/data/q27/w343/reads/A8",
+  "b": "/data/q27/w343/reads/A8b",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "A8b vs C8",
+  "a": "/data/q27/w343/reads/C8",
+  "b": "/data/q27/w343/reads/A8b",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "A8b vs shipped",
+  "a": "/data/q27/w343/reads/base2.50",
+  "b": "/data/q27/w343/reads/A8b",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "ctl8k vs shipped",
+  "a": "/data/q27/w343/reads/base2.50",
+  "b": "/data/q27/w343/reads/ctl8k",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "LD8: A8b vs shipped",
+  "a": "/data/q27/w343/reads/ld8-base",
+  "b": "/data/q27/w343/reads/ld8-A8b",
+  "sets": [
+   "ldA"
+  ]
+ },
+ {
+  "name": "LD8: A8b vs A8",
+  "a": "/data/q27/w343/reads/ld8-A8",
+  "b": "/data/q27/w343/reads/ld8-A8b",
+  "sets": [
+   "ldA"
+  ]
+ },
+ {
+  "name": "LD8: A8b vs ctl8k",
+  "a": "/data/q27/w343/reads/ld8-ctl8k",
+  "b": "/data/q27/w343/reads/ld8-A8b",
+  "sets": [
+   "ldA"
+  ]
+ }
+]
