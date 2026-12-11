@@ -42,7 +42,8 @@ class FakeHost:
 
 
 def trainer(out, **flags):
-    a = types.SimpleNamespace(trust_ratio=0.0, spike_rollback=False, no_clip_doc=False, huber_row_cap=0.0, doc_weight=0.0, spike_skip=5.0, clip_doc=3.0, out=out)
+    a = types.SimpleNamespace(trust_ratio=0.0, spike_rollback=False, no_clip_doc=False, huber_row_cap=0.0, doc_weight=0.0, spike_skip=5.0, clip_doc=3.0, out=out,
+                              measure_only=False, measure_from=None, max_steps=0)
     for k, v in flags.items(): setattr(a, k, v)
     T = object.__new__(qad347.Trainer)
     T.a = a; T.host = FakeHost([(64, 32), (16, 48)]); T._host_step = T.host.step; T.host.step = T.host_step
@@ -114,6 +115,45 @@ def main():
     assert abs(floor - 0.25 * 0.05) < 1e-12 and abs(sum(rows[k] * w[k] for k in w) / sum(rows.values()) - 1) < 1e-12
     assert w[("g", 0)] > w[("g", 4)]
     print(f"G4: row-weighted mean 1, floor {floor}, w {[round(w[k], 3) for k in kd]}")
+    # measure mode: window / document records on a fake host (doc A: 2 windows over steps 1-2, doc B: one window in step 1)
+    T = trainer(out, measure_only=True, max_steps=2, measure_from=None, spike_skip=0.0)
+    T.meas_path = os.path.join(out, "meas347.jsonl"); T.meas_doc = {}; T.meas_grp = None; T.meas_seg = []; T.meas_target = 10 ** 9
+    T.host.step = T.measure_step
+    gA = []; gB = None
+    def seg(step, it, a_, b_, n_doc, m, N, g):
+        T._step_no = step; T.seg_buf = [{"step": step, "g": "x", "i": it, "a": a_, "b": b_, "it": it, "n_doc": n_doc}]
+        for p, gg in zip(T.host.p, g): p.grad = gg.to(torch.bfloat16)
+        assert T.clip_seg_host([], m, N) == 1.0
+        for a_acc, p in zip(T.host.acc, T.host.p): a_acc.add_(p.grad.float())          # what HostFree.flush adds (factor 1)
+        for p in T.host.p: p.grad = None
+    rnd = lambda: [torch.randn(p.shape) * 1e-3 for p in T.host.p]
+    g1, g2, g3 = rnd(), rnd(), rnd()
+    seg(1, 0, 0, 8, 16, 10, 30, g1); seg(1, 1, 0, 5, 5, 20, 30, g2); T.measure_step(0.0, 1.0)
+    T.meas_target = 1                                                                 # close the group at doc A's end
+    seg(2, 0, 8, 16, 16, 6, 6, g3); T.measure_step(0.0, 1.0)
+    R = [json.loads(l) for l in open(T.meas_path)]
+    st1 = [r for r in R if r["kind"] == "step"][0]
+    bf = lambda t: t.to(torch.bfloat16).float()
+    want = [float(((bf(a) + bf(b)) ** 2).sum()) for a, b in zip(g1, g2)]
+    assert all(abs(x - y) / y < 1e-4 for x, y in zip(st1["G_sq"], want)), (st1["G_sq"], want)
+    w1 = [float((bf(a) * 30 / 10).pow(2).sum()) for a in g1]; assert all(abs(x - y) / y < 1e-3 for x, y in zip(st1["segs"][0]["sq"], w1))
+    grp = [r for r in R if r["kind"] == "group"][0]
+    dA = [d for d in grp["docs"] if d["it"] == 0][0]; dB = [d for d in grp["docs"] if d["it"] == 1][0]
+    wantA = [float(((bf(a) * 30 + bf(c) * 6) / 16).pow(2).sum()) for a, c in zip(g1, g3)]
+    assert dA["rows"] == 16 and dA["windows"] == 2 and all(abs(x - y) / y < 1e-4 for x, y in zip(dA["sq"], wantA)), (dA, wantA)
+    wantG = [float(((bf(a) * 30 + bf(b) * 30 + bf(c) * 6) / 36).pow(2).sum()) for a, b, c in zip(g1, g2, g3)]
+    assert all(abs(x - y) / y < 1e-4 for x, y in zip(grp["G_sq"], wantG)) and dB["rows"] == 20
+    assert all(torch.equal(p, m.detach().to(torch.bfloat16)) for p, m in zip(T.host.p, T.host.m)) and all(float(a.abs().sum()) == 0 for a in T.host.acc)
+    print("measure: window |g|^2 / step |G|^2 / document |g_doc|^2 (windows summed across steps) / group |G|^2 exact; no update")
+    # the estimator recovers a known B_noise (units: G + N(0, s^2 I) in d dims -> B_noise = d s^2 / |G|^2)
+    import numpy as np, bnoise347
+    rng = np.random.default_rng(0); d = 400; G = rng.normal(size=d); G *= 1.0 / np.linalg.norm(G); s2 = 0.05; truth = d * s2
+    bat = []
+    for _ in range(300):
+        U = G + rng.normal(scale=s2 ** 0.5, size=(8, d)); bat.append(((U ** 2).sum(1).tolist(), float((U.mean(0) ** 2).sum()), [100] * 8))
+    e = bnoise347.estimate(bat)
+    assert abs(e["B_noise_units"] / truth - 1) < 0.1 and e["B_noise_units_ci90"][0] < truth < e["B_noise_units_ci90"][1] and abs(e["B_noise_positions"] / (truth * 100) - 1) < 0.1, (e, truth)
+    print(f"bnoise: estimate {e['B_noise_units']:.2f} [{e['B_noise_units_ci90'][0]:.2f}, {e['B_noise_units_ci90'][1]:.2f}] vs truth {truth:.2f} units")
     print("test347: all passed")
 
 

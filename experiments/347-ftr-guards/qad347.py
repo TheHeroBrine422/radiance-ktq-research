@@ -15,6 +15,14 @@
                       at their bf16 originals, FV's start), computed by a pre-pass over every document the plan trains (longest item of each doc; OUT/dockl.jsonl,
                       resumable), floor = --doc-weight-floor x the median doc KL, normalised to a row-weighted mean of 1 over the plan. Logged KL stays true.
 
+  --measure-only      gradient-noise-scale measurement (McCandlish et al. 2018, B_simple = tr(Sigma) / |G|^2): NO update (the freed masters, card weights and Adam
+                      state never change; clip-doc / clip-gnorm / spike skip do not act), per training segment (an 8k window or a short document) the freed tensors'
+                      squared gradient norm per tensor of its per-row-mean gradient, per step the step's row-weighted mean gradient |G_step|^2 per tensor, and per
+                      DOCUMENT (an item's windows summed over steps at the fixed weights, host fp32) |g_doc|^2 plus |G_group|^2 of consecutive completed documents
+                      grouped to >= one step's mean gen rows -> OUT/meas347.jsonl (bnoise347.py makes the estimate). Use with --max-steps N, --spike-skip 0.
+  --measure-from STATE  with --measure-only: the freed masters from a host-offload state.pt (snap.free_host.master, e.g. FV's step-40 state) instead of
+                      the step-0 weights; the data starts at plan step 1 as usual (same data / order as the step-0 measurement).
+
 Logs (all arms, values only): OUT/step347.jsonl (per step: each freed tensor's step ratio ||dW|| / ||W||, TAU caps, rollbacks), OUT/seg347.jsonl (per training
 segment: step, golden, doc, tokens a..b, scored rows, true KL sum; G3 capped rows / T; G4 weight) -> which documents are behind a spike / rollback."""
 import copy, json, math, os, sys, time
@@ -39,7 +47,7 @@ class Trainer(qad345.Trainer):
         super().__init__(*args, **kw)
         a = self.a; CUR[0] = self
         self.in_step = False; self.seg_buf = []; self.prev = None; self.n_rollback = 0; self.n_cap = 0; self.doc_w = {}
-        on = a.trust_ratio > 0 or a.spike_rollback or a.no_clip_doc or a.huber_row_cap > 0 or a.doc_weight > 0
+        on = a.trust_ratio > 0 or a.spike_rollback or a.no_clip_doc or a.huber_row_cap > 0 or a.doc_weight > 0 or a.measure_only
         if self.host is None:
             assert not on, "w347 guards: host-offload FTR only (--free-key + --free-offload host)"
             return
@@ -48,6 +56,7 @@ class Trainer(qad345.Trainer):
         assert not a.spike_rollback or a.spike_skip > 0, "--spike-rollback needs --spike-skip X > 0"
         self._host_step = self.host.step; self.host.step = self.host_step
         if a.doc_weight > 0: self.doc_prepass()
+        if a.measure_only: self.measure_setup()
         self.log(f"qad347: trust ratio {a.trust_ratio or 'off'}, spike rollback {a.spike_rollback}, clip-doc {'OFF' if a.no_clip_doc else 'on'}, "
                  f"huber row cap {a.huber_row_cap or 'off'}, doc weight {a.doc_weight or 'off'}; other trainables {len(Ps)}")
 
@@ -101,8 +110,65 @@ class Trainer(qad345.Trainer):
         return skip
 
     def clip_seg_host(self, snap, m, N):
+        if self.a.measure_only: self.measure_seg(m, N); return 1.0
         f = super().clip_seg_host(snap, m, N)
         return 1.0 if self.a.no_clip_doc else f
+
+    # ---- gradient noise scale (--measure-only) ----
+    @torch.no_grad()
+    def measure_setup(self):
+        a, H = self.a, self.host
+        assert not (a.trust_ratio > 0 or a.spike_rollback or a.no_clip_doc or a.huber_row_cap > 0 or a.doc_weight > 0) and not a.spike_skip, \
+            "--measure-only: no other guard, --spike-skip 0"
+        assert not os.path.exists(os.path.join(a.out, "state.pt")), "--measure-only: fresh runs only (the document accumulators are not in state.pt)"
+        if a.measure_from:
+            z = torch.load(a.measure_from, weights_only=False, map_location="cpu", mmap=True)["snap"]["free_host"]["master"]
+            for j, (p, m, v) in enumerate(zip(H.p, H.m, z)):
+                assert m.shape == v.shape; m.copy_(v); H.buf[0][j].copy_(m); p.copy_(H.buf[0][j]); torch.cuda.current_stream(p.device).synchronize()
+            self.log(f"measure: freed masters from {a.measure_from}")
+        H.step = self.measure_step
+        n = a.max_steps or len(self.steps)
+        self.meas_target = float(np.mean([self.step_rows(s_) for s_ in range(min(n, len(self.steps)))]))
+        self.meas_doc = {}; self.meas_grp = None; self.meas_seg = []
+        self.meas_path = os.path.join(a.out, "meas347.jsonl")
+        self.log(f"measure-only: no updates; document groups to >= {self.meas_target:.0f} gen rows (mean rows / step over {n} steps)")
+
+    def meas_rec(self, r):
+        with open(self.meas_path, "a") as f: f.write(json.dumps(r) + "\n")
+
+    @torch.no_grad()
+    def measure_seg(self, m, N):
+        """one segment's freed-tensor gradient (p.grad = grad of its KL sum / N, bf16 on the cards): window record + host document accumulation"""
+        H = self.host; rec = self.seg_buf[-1]; sc = N / m
+        sq = [float(torch.linalg.vector_norm(p.grad, dtype=torch.float32)) ** 2 * sc * sc if p.grad is not None else 0.0 for p in H.p]
+        it, n_doc = rec["it"], rec["n_doc"]
+        self.meas_seg.append({"it": it, "a": rec["a"], "b": rec["b"], "rows": int(m), "sq": sq})
+        d = self.meas_doc.get(it)
+        if d is None: d = self.meas_doc[it] = {"v": [torch.zeros(p.shape, dtype=torch.float32) for p in H.p], "rows": 0, "segs": 0, "first_step": rec["step"], "a0": rec["a"]}
+        for j, p in enumerate(H.p):
+            if p.grad is not None: d["v"][j].add_(p.grad.detach().to("cpu", torch.bfloat16).float(), alpha=N)      # the KL-sum gradient of this window
+        d["rows"] += int(m); d["segs"] += 1
+        if rec["b"] < n_doc: return
+        del self.meas_doc[it]
+        g = self.meas_grp
+        if g is None: g = self.meas_grp = {"v": [torch.zeros_like(v) for v in d["v"]], "rows": 0, "docs": []}
+        dsq = [sqn(v) / d["rows"] ** 2 for v in d["v"]]
+        for gv, v in zip(g["v"], d["v"]): gv.add_(v)
+        g["rows"] += d["rows"]; g["docs"].append({"it": it, "g": rec["g"], "i": rec["i"], "rows": d["rows"], "windows": d["segs"], "steps": [d["first_step"], rec["step"]], "from": d["a0"], "sq": dsq})
+        del d
+        if g["rows"] >= self.meas_target:
+            self.meas_rec({"kind": "group", "step": rec["step"], "rows": g["rows"], "docs": g["docs"], "G_sq": [sqn(v) / g["rows"] ** 2 for v in g["v"]]})
+            self.meas_grp = None
+
+    @torch.no_grad()
+    def measure_step(self, lr, f):
+        """replaces the host Adam step: |G_step|^2 per tensor from the accumulators (= the step's row-weighted mean gradient, no clip factor), no update"""
+        H = self.host; H.wait()
+        rows = sum(x["rows"] for x in self.meas_seg)
+        self.meas_rec({"kind": "step", "step": int(getattr(self, "_step_no", 0)), "rows": rows, "segs": self.meas_seg, "G_sq": [sqn(a_) for a_ in H.acc],
+                       "open_docs": len(self.meas_doc)})
+        self.meas_seg = []
+        for m, a_ in zip(H.m, H.acc): m.grad = None; a_.zero_()
 
     @torch.no_grad()
     def doc_prepass(self):
@@ -189,6 +255,10 @@ def seg_loss347(stu, g, it, a_, b_, prev, *args, **kw):
         w = T.doc_w.get((os.path.realpath(g[it[0]].d), int(it[1])), 1.0); info["w"] = w
         if w != 1.0: kl = kl * w + (kl - kl * w).detach()
     rec = {"step": int(getattr(T, "_step_no", 0)), "g": g[it[0]].name, "i": int(it[1]), "a": int(a_), "b": int(b_), "rows": int(m), "kl": float(kl) if m else 0.0, "grad": train}
+    if A.measure_only:                                      # the plan item behind this segment (step index = _step_no - 1): its end -> the document's last window
+        hit = [(sid, x) for sid, segs in enumerate(T.steps[rec["step"] - 1]) for x in segs if x[1] == a_ and x[2] == b_ and tuple(T.C.items[x[0]][:2]) == (it[0], it[1])]
+        assert len(hit) == 1, (rec, hit)
+        rec["sid"], rec["it"] = hit[0][0], int(hit[0][1][0]); rec["n_doc"] = int(T.C.items[rec["it"]][2])
     rec.update(info); T.seg_buf.append(rec)
     return kl, m, nxt
 
@@ -204,6 +274,8 @@ def parser():
     ap.add_argument("--no-clip-doc", action="store_true", help="w347 G6: never scale segment gradients (would-clip events still counted)")
     ap.add_argument("--huber-row-cap", type=float, default=0.0, help="w347 G3: per-row KL soft cap at C x the running median row KL (0 = off)")
     ap.add_argument("--doc-weight", type=float, default=0.0, help="w347 G4: per-document loss weight (KL_doc + floor)^-P from a step-0 pre-pass (0 = off)")
+    ap.add_argument("--measure-only", action="store_true", help="w347: gradient-noise-scale measurement, no updates (OUT/meas347.jsonl)")
+    ap.add_argument("--measure-from", default=None, help="w347: with --measure-only, the freed masters from this host-offload state.pt")
     ap.add_argument("--doc-weight-floor", type=float, default=0.25, help="w347 G4: floor = this x the median doc KL")
     return ap
 
