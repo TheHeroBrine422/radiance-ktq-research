@@ -27,6 +27,7 @@ ap.add_argument("--params", default=None); ap.add_argument("--swj", default=None
 ap.add_argument("--model", default="/data/q27/models/qwen38-27b-bf16"); ap.add_argument("--hess", default="/data/q27/challenge/hessians/calib")
 ap.add_argument("--hout", default="/data/q27/w210/hout/bn1920"); ap.add_argument("--size", default="2.50", help="w323: the shipped size whose map214 gives K")
 ap.add_argument("--card", default="0")
+ap.add_argument("--config", default=None, help="w343: rxq quant --config FILE (e.g. w309's iii_norefit cfg.toml = refit off); default: rxq's (v3.toml, refit on)")
 a = ap.parse_args()
 os.makedirs(a.work, exist_ok=True)
 if os.path.exists(f"{a.work}/DONE"): print("done already"); sys.exit(0)
@@ -60,14 +61,14 @@ env.pop("HIP_VISIBLE_DEVICES", None); env.pop("CUDA_VISIBLE_DEVICES", None)     
 for key in keys:
     if os.path.exists(f"{a.work}/q/t-{key}.safetensors"): continue
     cmd = [sys.executable, "-m", "rxq", "quant", "--keys", key, "-K", repr(K) if K != int(K) else str(int(K)), "--ckpt", ck, "--hess", a.hess,
-           "--hout", a.hout, "-o", f"{a.work}/q", "--device", "0", "--save-wq"]
+           "--hout", a.hout, "-o", f"{a.work}/q", "--device", "0", "--save-wq"] + (["--config", a.config] if a.config else [])
     print(">>", " ".join(cmd), flush=True)
     r = subprocess.run(cmd, env=env); assert r.returncode == 0, "rxq quant failed"
     assert os.path.exists(f"{a.work}/q/t-{key}.safetensors"), key
 for key in partner:                                  # the pair's other member: the plain re-encode of its ORIGINAL weight (= the shipped codes; the swj source needs it plain), jobs in WORK/qp
     if os.path.exists(f"{a.work}/qp/t-{key}.safetensors"): continue
     cmd = [sys.executable, "-m", "rxq", "quant", "--keys", key, "-K", repr(K) if K != int(K) else str(int(K)), "--ckpt", a.model, "--hess", a.hess,
-           "--hout", a.hout, "-o", f"{a.work}/qp", "--device", "0", "--save-wq"]
+           "--hout", a.hout, "-o", f"{a.work}/qp", "--device", "0", "--save-wq"] + (["--config", a.config] if a.config else [])
     print(">>", " ".join(cmd), flush=True); r = subprocess.run(cmd, env=env); assert r.returncode == 0, "rxq quant (partner) failed"
 tq = time.time() - t0
 new = {key: load_file(f"{a.work}/q/t-{key}.safetensors") for key in keys}
