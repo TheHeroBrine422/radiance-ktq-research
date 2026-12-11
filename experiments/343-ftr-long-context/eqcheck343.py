@@ -4,7 +4,7 @@
 one line, w344 waits on it), PORT_OK when ok, and /data/q27/w343/port-check.json.
   equivalence: runs/eq-ref (qad323, the finals trainer's w225 loop, FTR tensors on the card) vs runs/eq-new (qad343, host offload, its own loop), same flags, the FTR
                tensors frozen (lr 0), every trunk scale trained (lr 2.5e-4): per main step train KL rel diff <= 1e-5 and gnorm rel diff <= 1e-4; fixed eval at step 0 equal.
-  window:      reads/winv-q1024 vs reads/winv-q16384 (+ winv-q1024b = the Q1k read repeated: the run-to-run floor) (qad323 --eval-only, the same two calib docs of 33k / 39k tokens read in 1,024- vs 16,384-token segments): per-doc
+  window:      reads/winv2-q{1024,8192,16384} (+ winv2-q1024b = the Q1k read repeated: the run-to-run floor) (qad323 --eval-only --attn-gqa, two calib docs of 15.0k / 15.8k tokens): per-doc
                KL sum rel diff <= 1e-3 (the rounding-level tier: the same forward math, different kernel shapes / reduction order)."""
 import json, os
 W = "/data/q27/w343"
@@ -60,15 +60,22 @@ ok &= e_ok
 msg.append(f"equivalence {'PASS' if e_ok else ('FAIL' if fl or bit else 'PENDING floor runs')} ({len(ks)} steps, train KL max |log new/ref| {max([r['kl_newref'] for r in eq] or [1]):.2e}"
            f" vs floor {max([max(r.get('kl_floor', 0), r.get('kl_newnew', 0)) for r in eq] or [0]):.2e}, gnorm max |log| {max([r['gn_newref'] for r in eq] or [1]):.2e}"
            f" vs floor {max([max(r.get('gn_floor', 0), r.get('gn_newnew', 0)) for r in eq] or [0]):.2e}{', bitwise' if bit else ''}{', bitwise vs eq-ref2 (step-1 ref gnorm excluded, amended after data)' if res.get('bitwise_vs_ref2') else ''})")
-pa, pb, pc = f"{W}/reads/winv-q1024/eval-calibL.json", f"{W}/reads/winv-q16384/eval-calibL.json", f"{W}/reads/winv-q1024b/eval-calibL.json"
-if os.path.exists(pa) and os.path.exists(pb) and os.path.exists(pc):
-    A = {d["i"]: d for d in json.load(open(pa))["docs"]}; B = {d["i"]: d for d in json.load(open(pb))["docs"]}; C = {d["i"]: d for d in json.load(open(pc))["docs"]}
-    win = [{"doc": i, "tokens": A[i]["tokens"], "rows": A[i]["rows"], "kl_q1024": A[i]["kl_sum"], "kl_q16384": B[i]["kl_sum"], "kl_q1024b": C[i]["kl_sum"],
-            "rel": rel(A[i]["kl_sum"], B[i]["kl_sum"]), "floor": rel(A[i]["kl_sum"], C[i]["kl_sum"])} for i in sorted(A)]
-    # rounding-level tier: |Q16k - Q1k| <= max(1e-3, 2 x the Q1k run-to-run difference) per doc
-    w_ok = all(w["rel"] <= max(1e-3, 2 * w["floor"]) and w["rows"] == B[w["doc"]]["rows"] for w in win)
+RD = f"{W}/reads"
+paths = {q: f"{RD}/winv2-q{q}/eval-calibL.json" for q in ("1024", "1024b", "8192", "16384")}
+if all(os.path.exists(p_) for p_ in paths.values()):
+    D_ = {q: {d["i"]: d for d in json.load(open(p_))["docs"]} for q, p_ in paths.items()}
+    win = []
+    for i in sorted(D_["1024"]):
+        a0 = D_["1024"][i]
+        w = {"doc": i, "tokens": a0["tokens"], "rows": a0["rows"], **{f"kl_q{q}": D_[q][i]["kl_sum"] for q in D_}, "floor": rel(a0["kl_sum"], D_["1024b"][i]["kl_sum"]),
+             "rel_q8192": rel(a0["kl_sum"], D_["8192"][i]["kl_sum"]), "rel_q16384": rel(a0["kl_sum"], D_["16384"][i]["kl_sum"]),
+             "rows_equal": all(D_[q][i]["rows"] == a0["rows"] for q in D_)}
+        win.append(w)
+    # rounding-level tier: |Q8k or Q16k - Q1k| <= max(1e-3, 2 x the Q1k run-to-run difference) per doc
+    w_ok = all(w["rows_equal"] and w["rel_q8192"] <= max(1e-3, 2 * w["floor"]) and w["rel_q16384"] <= max(1e-3, 2 * w["floor"]) for w in win)
     res["window"] = {"docs": win, "pass": w_ok}; ok &= w_ok
-    msg.append(f"window invariance {'PASS' if w_ok else 'FAIL'} (doc KL rel diff Q16k vs Q1k {', '.join(format(w['rel'], '.1e') for w in win)}; Q1k run-to-run {', '.join(format(w['floor'], '.1e') for w in win)})")
+    msg.append(f"window invariance {'PASS' if w_ok else 'FAIL'} (doc KL rel diff vs Q1k: Q8k {', '.join(format(w['rel_q8192'], '.1e') for w in win)}, "
+               f"Q16k {', '.join(format(w['rel_q16384'], '.1e') for w in win)}; Q1k run-to-run {', '.join(format(w['floor'], '.1e') for w in win)})")
 else:
     ok = False; msg.append("window invariance PENDING")
 json.dump(res, open(f"{W}/port-check.json", "w"), indent=1)

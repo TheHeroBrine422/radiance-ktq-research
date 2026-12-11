@@ -3,6 +3,7 @@
 # runs), CMD gets `--card N` appended. For `@cpu` lines of w323's queue: a @cpu job runs on any idle scheduler worker, so it does not depend on which worker owns a
 # free card (12-11: card 0's worker was blocked by another worker's @cpu job while card 0 itself was free). Waits up to 12 h for a card.
 set -u
+while [ -e /data/q27/w343/pair/HOLD_SOLO ]; do sleep 20; done      # 12-11: a pair job about to start reserves the next free card (port343c.sh removes it)
 t0=$(date +%s); C=
 while [ -z "$C" ]; do
   for c in 0 1 2 3; do

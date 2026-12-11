@@ -1,6 +1,7 @@
 #!/bin/bash
 # port343c.sh (w343) -- what the gradient norm holds on each path (lead 12-11): eq-ref / eq-new's flags, 2 steps, through dbg343.py (per-group norms before each step)
 set -u
+rm -f /data/q27/w343/pair/HOLD_SOLO
 R="/data/q27/venv/bin/python /data/q27/w343/code/experiments/343-ftr-long-context/run343.py"
 EQ="--seed 1001 --Q 1024 --V 4 --add= --scales-lr 2.5e-4 --free-lr 0 --max-steps 2 --dbg"
 $R train dbg-ref --mode ref $EQ
