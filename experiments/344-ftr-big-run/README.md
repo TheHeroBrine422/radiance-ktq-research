@@ -17,3 +17,9 @@ Report: `rad-local/workers/out/w344.md` (lead's copy; headline = launch gate + p
 | 10 | `ledger344.py REPO PLANDIR` | VM | ledger lines (`ftr344-train`, `ftr344-monitor`, `golden-f344mt`) |
 
 Per-document ids of the plans (the user's traces are among the deep traces) stay on box2 (`/data/q27/w344/plan*/`); the repo holds counts only. Box2 layout: `/data/q27/w344/{in,code,gen/{f,s},mt,plan,logs}`, `/data/q27/pools344/mt/golden`. The VM's /workspace (virtiofs) intermittently fails with EMFILE: the F generator runs from `/var/tmp/w344`.
+
+## After the golden (box2 `/data/q27/w344`, VM for the ledger)
+1. `W344-GOLD` (queued after `W343-PORT3`; `STOP-g` is the stop file; the lead preempted it once: the chain resumes at the first unrecorded chunk) → `W344-POST` writes `/data/q27/pools344/mt/verify.json` and `plan/dedup-mt.json`.
+2. `nice /data/q27/venv/bin/python -I code/mkplan344.py plan-final --dedup plan/dedup-corpus.json,plan/dedup-mt.json` (8 rounds × 2.5 M rows + heal 5 M; `--no-retired-judges` drops jc228 / j217 / jlong; `--dedup-th 0.3` the strict exclusion).
+3. Copy `plan-final/ids/` and `plan/calib-tokens344.json` to the VM (`plan-final/`), then `python3 ledger344.py REPO plan-final` and commit the ledger / roles (path-specific).
+4. Optional second pools (restartable, not released): `touch /data/q27/w344/S2.go` (264 more 27B-written chats → `W344-DOCS2` / `GOLD2` / `POST2` → golden `mt2`, needs its own source in mkplan) and more Qwen4 chats if iceman is back (`gen_f344.py` skips finished chats).
