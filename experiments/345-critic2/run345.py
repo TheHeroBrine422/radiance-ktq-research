@@ -25,7 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "323-break-queue"))
 import fam323                      # noqa: E402
 
-Q = "/data/q27"; W = f"{Q}/w345"; CODE = f"{W}/code"; IN = f"{Q}/w214"; MODEL = f"{Q}/models/qwen38-27b-bf16"
+Q = "/data/q27"; W = f"{Q}/w345"; CODE = os.path.realpath(os.path.join(HERE, "..", "..")); IN = f"{Q}/w214"   # w348: CODE = this copy's tree (= W/code for w345's own copy); MODEL = f"{Q}/models/qwen38-27b-bf16"
 NOREFIT = f"{Q}/w309/L/iii_norefit/cfg.toml"
 SETS = {"f2cxA": (f"{Q}/pools338/cx/golden", f"{Q}/pools314b/f2cxA.json"), "f2xcA": (f"{Q}/pools338/xc/golden", f"{Q}/pools314b/f2xcA.json"),
         "lcA": (f"{Q}/pools335/lc/golden", f"{Q}/w335/halves/lcA.json")}
@@ -47,6 +47,9 @@ ap.add_argument("--fe-docs", default=None, help="w345 train: the monitor docs (J
 ap.add_argument("--split", default="32", help="w345 train: --split-layers K (layers 0..K-1 on the first card; HC / HFVb use 38: card B OOMs at the 245k trace's end with 32)")
 ap.add_argument("--save-every", default="40", help="w345 train: state.pt every N steps")
 ap.add_argument("--alloc-conf", default=None, help="w345: PYTORCH_HIP_ALLOC_CONF for the trainer (numerics-neutral; A8b's resume after its deep-trace OOM)")
+ap.add_argument("--qad348", action="store_true", help="w348 train: the trainer is experiments/348-a8b-4card/qad348.py (qad345 + spike-rule replay on resume + mem348.jsonl)")
+ap.add_argument("--split-cards", default="0", help="w348 train (with --qad348): the naive split over N > 2 cards (ROCR_VISIBLE_DEVICES = N cards)")
+ap.add_argument("--runs-dir", default=None, help="w348 train: the run dir's parent (default W/runs)")
 ap.add_argument("--abort-rule", action="store_true", help="w345 train: w344's 64-doc monitor abort at steps 25 / 50")
 ap.add_argument("--read-f16-act", action="store_true", help="w345 read (X6): f16 activations (no --a8-int8)")
 ap.add_argument("--read-bf16-head", action="store_true", help="w345 read (X6): the bf16 original head (no --head / --head-perm)")
@@ -121,11 +124,13 @@ def common(script, out, level, Qlen):
 
 
 def train():
-    OUT = f"{W}/runs/{a.name}"; os.makedirs(OUT, exist_ok=True); ck = f"{OUT}/{CKN}"
+    OUT = f"{a.runs_dir or W + '/runs'}/{a.name}"; os.makedirs(OUT, exist_ok=True); ck = f"{OUT}/{CKN}"
     if os.path.exists(f"{ck}/.done") or (a.max_steps != "0" and os.path.exists(f"{OUT}/MAXSTEPS")): log(f"{a.name}: trained already"); return 0
     cards = os.environ.get("ROCR_VISIBLE_DEVICES", a.card)
     if os.path.exists(f"{OUT}/ABORT"): log(f"{a.name}: aborted earlier ({OUT}/ABORT)"); return 0
     script = f"{CODE}/experiments/323-break-queue/qad323.py" if a.mode == "ref" else f"{CODE}/experiments/345-critic2/qad345.py"
+    if a.qad348: assert a.mode != "ref"; script = f"{CODE}/experiments/348-a8b-4card/qad348.py"
+    assert a.split_cards == "0" or a.qad348, "--split-cards needs --qad348"
     level = a.level or f"{LV}/trunk"
     c = common(script, OUT, level, "1024" if a.legacy else a.Q)
     c += ["--budgets", a.rows, "--V", "12" if a.legacy else a.V, "--seed", a.seed, "--fe-every", "25", "--save-every", a.save_every]
@@ -145,6 +150,7 @@ def train():
         if a.spike_skip != "0": c += ["--spike-skip", a.spike_skip]          # w345: qad345's heal-mode spike skip (run343 passed it in ftr mode only)
     if not a.legacy:
         c += ["--cap", a.cap, "--split-layers", a.split, "--attn-gqa", "--state-card-gb", a.state_card_gb]
+        if a.split_cards != "0": c += ["--split-cards", a.split_cards]
         if a.plan231: c += ["--plan231", a.plan231]
         elif a.add: c += ["--add-calib-docs", a.add]
     if a.max_steps != "0": c += ["--max-steps", a.max_steps]
