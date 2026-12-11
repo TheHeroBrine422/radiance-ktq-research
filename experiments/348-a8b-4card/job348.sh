@@ -73,15 +73,15 @@ cmp() {                           # cmp OUT A B
 if ! grep -q '"verdict": "bitwise"' $W/ana/eq.json && [ ! -e $W/EQ_GO ]; then
   # 12-11 1:05 PM CT: eq4 != eq2 (not bitwise). Controls: the same 2 steps again on 2 cards (eq2r, cards 0+1) and on 4 cards (eq4r): is the trainer
   # reproducible run to run on either layout? Then hold the cards up to 60 min for the decision (touch $W/EQ_GO = go on, $W/EQ_STOP = stop).
-  for r in eq2r eq4r; do
+  for r in eq2r eq2c23 eq4r; do
     until [ -e $W/runs/$r/MAXSTEPS ]; do
-      if [ $r = eq2r ]; then cards=0,1; extra=; else cards=0,1,2,3; extra="--split-cards 4"; fi
+      case $r in eq2r) cards=0,1; extra=;; eq2c23) cards=2,3; extra=;; *) cards=0,1,2,3; extra="--split-cards 4";; esac
       prep_eq $r && ROCR_VISIBLE_DEVICES=$cards $PY $R345 train $r --runs-dir $W/runs --qad348 $extra --max-steps 122 $ARGS >> $W/runs/$r.log 2>&1
       log "$r rc $?"
       [ -e $W/runs/$r/MAXSTEPS ] || wait_fix "$r failed" || exit 1
     done
   done
-  cmp eq-2r eq2 eq2r; cmp eq-4r eq4 eq4r
+  cmp eq-2r eq2 eq2r; cmp eq-c23 eq2 eq2c23; cmp eq-4r eq4 eq4r; [ -e $W/runs/eq2s16/MAXSTEPS ] && cmp eq-s16 eq2 eq2s16
   log "controls done (ana/eq-2r.json, ana/eq-4r.json); holding the cards up to 60 min for EQ_GO / EQ_STOP"
   for i in $(seq 240); do [ -e $W/EQ_GO ] || [ -e $W/EQ_STOP ] && break; sleep 15; done
   [ -e $W/EQ_GO ] || { log "no EQ_GO: releasing the cards"; exit 0; }
