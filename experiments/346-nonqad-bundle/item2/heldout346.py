@@ -13,6 +13,9 @@ import json, sys
 import numpy as np
 Z = np.load(sys.argv[1], allow_pickle=True); OUT = sys.argv[2]
 n, Ew = Z["n"], Z["Ew"]; cat = Z["cat"]; D, L, E = n.shape
+import os
+WR = np.load(os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "wrms-L4.npz")) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "wrms-L4.npz")) else None
+Ex = Z["Ex"] * (WR["gu"][None] ** 2) if WR is not None else None     # input-energy model: sum |x|^2 x rms(W_gate_up)^2 (error energy of the gate / up matrices; down omitted: its activation energy was not recorded)
 rng = np.random.default_rng(346)
 def wf(w, cnt, Kbar, lo=1.0, hi=6.0):
     """K_g minimizing sum w_g 4^-K_g s.t. sum cnt_g K_g = Kbar * sum cnt_g, K in [lo, hi]; returns K_g"""
@@ -37,7 +40,8 @@ def loss(w, K): return float((np.maximum(w, 0) * 4.0 ** (-K)).sum())
 def stat(idxA, idxB, Kbar, Bs=(0, 2, 3, 4)):
     NA, NB = n[idxA].sum(0), n[idxB].sum(0); EA, EB = Ew[idxA].sum(0), Ew[idxB].sum(0)       # [L, E]
     res = {}
-    for model, WA, WB in (("usage", NA, NB), ("energy", EA, EB)):
+    models = [("usage", NA, NB), ("energy", EA, EB)] + ([("inenergy", Ex[idxA].sum(0), Ex[idxB].sum(0))] if Ex is not None else [])
+    for model, WA, WB in models:
         for B in Bs:
             gi, go, go_or, ri, ro = [], [], [], [], []
             for l in range(L):

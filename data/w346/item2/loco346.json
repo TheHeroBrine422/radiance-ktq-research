@@ -1,0 +1,162 @@
+{
+ "usage": {
+  "agentic": {
+   "docs": 142,
+   "tokens": 290816,
+   "gain_in_mix": 0.042431500025866375,
+   "gain_loco": 0.008207644305661316
+  },
+  "books": {
+   "docs": 77,
+   "tokens": 145231,
+   "gain_in_mix": 0.05789893454483089,
+   "gain_loco": 0.009839072554689993
+  },
+  "chat": {
+   "docs": 78,
+   "tokens": 92042,
+   "gain_in_mix": 0.03126266499454747,
+   "gain_loco": 0.016296102110176458
+  },
+  "code": {
+   "docs": 130,
+   "tokens": 127125,
+   "gain_in_mix": -0.02521578333870006,
+   "gain_loco": -0.05751020855439909
+  },
+  "encyclopedic": {
+   "docs": 47,
+   "tokens": 43413,
+   "gain_in_mix": 0.017175781648584076,
+   "gain_loco": 0.010933108239511602
+  },
+  "legal": {
+   "docs": 14,
+   "tokens": 24886,
+   "gain_in_mix": 0.02880780801189295,
+   "gain_loco": 0.010886445895072261
+  },
+  "math": {
+   "docs": 58,
+   "tokens": 59661,
+   "gain_in_mix": 0.012911185795419444,
+   "gain_loco": 0.009251729890566995
+  },
+  "multilingual": {
+   "docs": 52,
+   "tokens": 44092,
+   "gain_in_mix": -0.0014346613331734093,
+   "gain_loco": -0.013756667057948896
+  },
+  "qa": {
+   "docs": 25,
+   "tokens": 17818,
+   "gain_in_mix": 0.02609760521514734,
+   "gain_loco": 0.025027744550035175
+  },
+  "reasoning": {
+   "docs": 71,
+   "tokens": 142549,
+   "gain_in_mix": 0.02996670679097299,
+   "gain_loco": 0.01901609040621946
+  },
+  "science": {
+   "docs": 79,
+   "tokens": 161333,
+   "gain_in_mix": 0.007128226964104145,
+   "gain_loco": -0.022840469180073486
+  },
+  "tools": {
+   "docs": 31,
+   "tokens": 29612,
+   "gain_in_mix": 0.02036085294401055,
+   "gain_loco": 0.01893534117406573
+  },
+  "web": {
+   "docs": 96,
+   "tokens": 86351,
+   "gain_in_mix": 0.03759983379985013,
+   "gain_loco": 0.027271528486431884
+  }
+ },
+ "energy": {
+  "agentic": {
+   "docs": 142,
+   "tokens": 290816,
+   "gain_in_mix": 0.2725926059681396,
+   "gain_loco": 0.10611957819284565
+  },
+  "books": {
+   "docs": 77,
+   "tokens": 145231,
+   "gain_in_mix": 0.2429329597031771,
+   "gain_loco": 0.03562221888518702
+  },
+  "chat": {
+   "docs": 78,
+   "tokens": 92042,
+   "gain_in_mix": 0.11932437493926909,
+   "gain_loco": 0.04123070800594433
+  },
+  "code": {
+   "docs": 130,
+   "tokens": 127125,
+   "gain_in_mix": 0.17835070019867705,
+   "gain_loco": -0.06465729619884303
+  },
+  "encyclopedic": {
+   "docs": 47,
+   "tokens": 43413,
+   "gain_in_mix": 0.1142375821569841,
+   "gain_loco": 0.04500490246828856
+  },
+  "legal": {
+   "docs": 14,
+   "tokens": 24886,
+   "gain_in_mix": 0.22701331741904368,
+   "gain_loco": 0.07737778340213824
+  },
+  "math": {
+   "docs": 58,
+   "tokens": 59661,
+   "gain_in_mix": 0.131114306376202,
+   "gain_loco": 0.08884194079374694
+  },
+  "multilingual": {
+   "docs": 52,
+   "tokens": 44092,
+   "gain_in_mix": -0.09774189355468776,
+   "gain_loco": -0.33362129044264877
+  },
+  "qa": {
+   "docs": 25,
+   "tokens": 17818,
+   "gain_in_mix": 0.1950959425676934,
+   "gain_loco": 0.15610709062598666
+  },
+  "reasoning": {
+   "docs": 71,
+   "tokens": 142549,
+   "gain_in_mix": 0.17815409171402516,
+   "gain_loco": 0.09354408813767837
+  },
+  "science": {
+   "docs": 79,
+   "tokens": 161333,
+   "gain_in_mix": 0.15694066708678078,
+   "gain_loco": -0.027262456354787717
+  },
+  "tools": {
+   "docs": 31,
+   "tokens": 29612,
+   "gain_in_mix": 0.201115966179578,
+   "gain_loco": 0.191117499770338
+  },
+  "web": {
+   "docs": 96,
+   "tokens": 86351,
+   "gain_in_mix": 0.17670287430010495,
+   "gain_loco": 0.1277292409672416
+  }
+ }
+}

@@ -1,0 +1,8 @@
+LC (pools335/lc): docs 40, assistant runs/doc mean 9.6 median 7 max 28, docs with >= 5 runs 40, with >= 2 runs 40
+LD (pools342/ld): docs 60, assistant runs/doc mean 29.1 median 1 max 202, docs with >= 5 runs 22, with >= 2 runs 25
+mt (pools344/mt): docs 365, assistant runs/doc mean 5.9 median 5 max 10, docs with >= 5 runs 235, with >= 2 runs 365
+jlong: docs 74, assistant runs/doc mean 10.1 median 1 max 167, docs with >= 5 runs 11, with >= 2 runs 15
+jt1: docs 106, assistant runs/doc mean 1.0 median 1 max 1, docs with >= 5 runs 0, with >= 2 runs 0
+jt2: docs 200, assistant runs/doc mean 1.0 median 1 max 1, docs with >= 5 runs 0, with >= 2 runs 0
+F2-CX (pools338/cx): docs 301, assistant runs/doc mean 1.2 median 1 max 6, docs with >= 5 runs 6, with >= 2 runs 27
+jteach: docs 59, assistant runs/doc mean 1.0 median 1 max 1, docs with >= 5 runs 0, with >= 2 runs 0

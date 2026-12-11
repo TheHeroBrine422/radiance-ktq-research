@@ -1,0 +1,72 @@
+== K2: random halves (mean of 20), per-layer mean over 4 layers
+  usage_B0                           gain in 0.035 out 0.033 (oracle 0.036) out/in 0.957 (sd 0.096, min 0.805) read bytes x1.025
+  usage_B2                           gain in 0.021 out 0.020 (oracle 0.021) out/in 0.957 (sd 0.113, min 0.790) read bytes x1.015
+  usage_B3                           gain in 0.026 out 0.025 (oracle 0.026) out/in 0.960 (sd 0.105, min 0.814) read bytes x1.018
+  usage_B4                           gain in 0.028 out 0.027 (oracle 0.029) out/in 0.959 (sd 0.102, min 0.815) read bytes x1.020
+  energy_B0                          gain in 0.235 out 0.203 (oracle 0.236) out/in 0.864 (sd 0.041, min 0.762) read bytes x1.028
+  energy_B2                          gain in 0.150 out 0.128 (oracle 0.151) out/in 0.857 (sd 0.047, min 0.728) read bytes x1.018
+  energy_B3                          gain in 0.189 out 0.162 (oracle 0.190) out/in 0.859 (sd 0.050, min 0.733) read bytes x1.023
+  energy_B4                          gain in 0.206 out 0.175 (oracle 0.208) out/in 0.850 (sd 0.053, min 0.709) read bytes x1.025
+  inenergy_B0                        gain in 0.059 out 0.057 (oracle 0.060) out/in 0.972 (sd 0.073, min 0.862) read bytes x1.026
+  inenergy_B2                        gain in 0.035 out 0.034 (oracle 0.036) out/in 0.973 (sd 0.078, min 0.845) read bytes x1.016
+  inenergy_B3                        gain in 0.045 out 0.043 (oracle 0.045) out/in 0.976 (sd 0.077, min 0.850) read bytes x1.019
+  inenergy_B4                        gain in 0.049 out 0.047 (oracle 0.049) out/in 0.973 (sd 0.077, min 0.849) read bytes x1.021
+  usagepick_scored_by_energy_B0      gain_out 0.046
+  usagepick_scored_by_energy_B2      gain_out 0.018
+  usagepick_scored_by_energy_B3      gain_out 0.026
+  usagepick_scored_by_energy_B4      gain_out 0.028
+  spearman_energy_AB: [0.963, 0.96, 0.826, 0.876]
+  spearman_usage_AB: [0.965, 0.967, 0.969, 0.961]
+  top16_overlap_energy: [0.838, 0.731, 0.784, 0.622]
+  top16_overlap_usage: [0.853, 0.812, 0.856, 0.741]
+  energy_spread_cv: [0.898, 0.784, 0.438, 0.703]
+  cross_domain_A_to_B: {'usage_B0': (0.055, -0.019, -0.344), 'usage_B3': (0.04, -0.015, -0.364), 'energy_B0': (0.284, -0.092, -0.324), 'energy_B3': (0.236, -0.126, -0.534), 'inenergy_B0': (0.086, -0.009, -0.1), 'inenergy_B3': (0.065, -0.005, -0.075)}
+  cross_domain_B_to_A: {'usage_B0': (0.046, -0.019, -0.415), 'usage_B3': (0.034, -0.013, -0.385), 'energy_B0': (0.316, -0.133, -0.42), 'energy_B3': (0.264, -0.124, -0.471), 'inenergy_B0': (0.069, -0.009, -0.124), 'inenergy_B3': (0.052, -0.011, -0.206)}
+== K3: random halves (mean of 20), per-layer mean over 4 layers
+  usage_B0                           gain in 0.035 out 0.034 (oracle 0.036) out/in 0.964 (sd 0.088, min 0.809) read bytes x1.016
+  usage_B2                           gain in 0.021 out 0.020 (oracle 0.021) out/in 0.967 (sd 0.098, min 0.795) read bytes x1.010
+  usage_B3                           gain in 0.026 out 0.025 (oracle 0.026) out/in 0.969 (sd 0.098, min 0.779) read bytes x1.012
+  usage_B4                           gain in 0.028 out 0.027 (oracle 0.029) out/in 0.966 (sd 0.094, min 0.790) read bytes x1.013
+  energy_B0                          gain in 0.244 out 0.209 (oracle 0.250) out/in 0.857 (sd 0.037, min 0.787) read bytes x1.022
+  energy_B2                          gain in 0.149 out 0.130 (oracle 0.153) out/in 0.872 (sd 0.033, min 0.817) read bytes x1.012
+  energy_B3                          gain in 0.187 out 0.164 (oracle 0.192) out/in 0.881 (sd 0.037, min 0.821) read bytes x1.016
+  energy_B4                          gain in 0.204 out 0.178 (oracle 0.209) out/in 0.874 (sd 0.035, min 0.803) read bytes x1.017
+  inenergy_B0                        gain in 0.059 out 0.058 (oracle 0.060) out/in 0.976 (sd 0.070, min 0.850) read bytes x1.017
+  inenergy_B2                        gain in 0.035 out 0.034 (oracle 0.036) out/in 0.975 (sd 0.079, min 0.833) read bytes x1.010
+  inenergy_B3                        gain in 0.045 out 0.043 (oracle 0.045) out/in 0.976 (sd 0.077, min 0.831) read bytes x1.013
+  inenergy_B4                        gain in 0.049 out 0.047 (oracle 0.049) out/in 0.976 (sd 0.076, min 0.836) read bytes x1.014
+  usagepick_scored_by_energy_B0      gain_out 0.046
+  usagepick_scored_by_energy_B2      gain_out 0.018
+  usagepick_scored_by_energy_B3      gain_out 0.026
+  usagepick_scored_by_energy_B4      gain_out 0.028
+  spearman_energy_AB: [0.964, 0.962, 0.836, 0.87]
+  spearman_usage_AB: [0.968, 0.973, 0.973, 0.964]
+  top16_overlap_energy: [0.85, 0.747, 0.797, 0.622]
+  top16_overlap_usage: [0.884, 0.828, 0.872, 0.781]
+  energy_spread_cv: [0.898, 0.784, 0.438, 0.703]
+  cross_domain_A_to_B: {'usage_B0': (0.055, -0.019, -0.346), 'usage_B3': (0.04, -0.015, -0.364), 'energy_B0': (0.298, -0.122, -0.408), 'energy_B3': (0.236, -0.126, -0.534), 'inenergy_B0': (0.086, -0.009, -0.103), 'inenergy_B3': (0.065, -0.005, -0.075)}
+  cross_domain_B_to_A: {'usage_B0': (0.046, -0.019, -0.415), 'usage_B3': (0.034, -0.013, -0.385), 'energy_B0': (0.328, -0.261, -0.795), 'energy_B3': (0.264, -0.124, -0.471), 'inenergy_B0': (0.069, -0.009, -0.125), 'inenergy_B3': (0.052, -0.011, -0.206)}
+== K4: random halves (mean of 20), per-layer mean over 4 layers
+  usage_B0                           gain in 0.035 out 0.033 (oracle 0.035) out/in 0.935 (sd 0.086, min 0.772) read bytes x1.012
+  usage_B2                           gain in 0.021 out 0.019 (oracle 0.021) out/in 0.926 (sd 0.091, min 0.769) read bytes x1.007
+  usage_B3                           gain in 0.026 out 0.024 (oracle 0.026) out/in 0.936 (sd 0.087, min 0.785) read bytes x1.009
+  usage_B4                           gain in 0.028 out 0.026 (oracle 0.028) out/in 0.933 (sd 0.088, min 0.760) read bytes x1.010
+  energy_B0                          gain in 0.246 out 0.205 (oracle 0.248) out/in 0.835 (sd 0.059, min 0.714) read bytes x1.017
+  energy_B2                          gain in 0.150 out 0.130 (oracle 0.151) out/in 0.871 (sd 0.056, min 0.746) read bytes x1.009
+  energy_B3                          gain in 0.188 out 0.163 (oracle 0.190) out/in 0.867 (sd 0.059, min 0.736) read bytes x1.012
+  energy_B4                          gain in 0.206 out 0.177 (oracle 0.208) out/in 0.860 (sd 0.054, min 0.731) read bytes x1.013
+  inenergy_B0                        gain in 0.060 out 0.057 (oracle 0.059) out/in 0.956 (sd 0.063, min 0.812) read bytes x1.013
+  inenergy_B2                        gain in 0.036 out 0.034 (oracle 0.036) out/in 0.957 (sd 0.065, min 0.807) read bytes x1.008
+  inenergy_B3                        gain in 0.045 out 0.043 (oracle 0.045) out/in 0.956 (sd 0.063, min 0.810) read bytes x1.010
+  inenergy_B4                        gain in 0.049 out 0.047 (oracle 0.049) out/in 0.954 (sd 0.063, min 0.813) read bytes x1.011
+  usagepick_scored_by_energy_B0      gain_out 0.046
+  usagepick_scored_by_energy_B2      gain_out 0.018
+  usagepick_scored_by_energy_B3      gain_out 0.026
+  usagepick_scored_by_energy_B4      gain_out 0.028
+  spearman_energy_AB: [0.966, 0.961, 0.823, 0.876]
+  spearman_usage_AB: [0.965, 0.968, 0.971, 0.963]
+  top16_overlap_energy: [0.831, 0.738, 0.784, 0.641]
+  top16_overlap_usage: [0.875, 0.806, 0.869, 0.791]
+  energy_spread_cv: [0.898, 0.784, 0.438, 0.703]
+  cross_domain_A_to_B: {'usage_B0': (0.055, -0.019, -0.346), 'usage_B3': (0.04, -0.015, -0.364), 'energy_B0': (0.298, -0.122, -0.409), 'energy_B3': (0.236, -0.126, -0.534), 'inenergy_B0': (0.086, -0.009, -0.103), 'inenergy_B3': (0.065, -0.005, -0.075)}
+  cross_domain_B_to_A: {'usage_B0': (0.046, -0.019, -0.415), 'usage_B3': (0.034, -0.013, -0.385), 'energy_B0': (0.328, -0.26, -0.794), 'energy_B3': (0.264, -0.124, -0.471), 'inenergy_B0': (0.069, -0.009, -0.125), 'inenergy_B3': (0.052, -0.011, -0.206)}
