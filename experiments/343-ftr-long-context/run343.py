@@ -37,6 +37,7 @@ ap.add_argument("--free-lr", default=None, help="ftr / ref: the freed tensors' l
 ap.add_argument("--params", default=None, help="requant: the trainer checkpoint params.pt (default runs/NAME/ckpt-<rows>/params.pt)")
 ap.add_argument("--sets", default="f2cxA,f2xcA,lcA"); ap.add_argument("--card", default=os.environ.get("CARD", "0"))
 ap.add_argument("--set-def", default=None, help="read: an extra set NAME=GOLDEN@DOCS.json (e.g. the window-invariance check's calib docs)")
+ap.add_argument("--init", default=None, help="read: a trainer checkpoint params.pt whose parameters (healed scales / freed tensors) the read's student loads (qad323 --init)")
 ap.add_argument("--read-Q", default="1024", help="read: the segment length of the read (the window-invariance check reads the same docs at 1024 and 16384)")
 a = ap.parse_args()
 LV = f"{IN}/lv/{a.size}"
@@ -126,6 +127,7 @@ def read():
     if all(os.path.exists(f"{OUT}/eval-{n}.json") for n in names): log("read done already"); return 0
     c = common(f"{Q}/w323/code/experiments/323-break-queue/qad323.py", OUT, a.level or f"{LV}/trunk", a.read_Q)
     c += ["--eval-only", "sets", "--eval-sets", ",".join(f"{n}={SETS[n][0]}@{SETS[n][1]}" for n in names)]
+    if a.init: c += ["--init", a.init]
     rc = run(c, f"{OUT}/stdout.log", a.card)
     ok = rc == 0 and all(os.path.exists(f"{OUT}/eval-{n}.json") for n in names)
     log(f"{a.name}: read {'done' if ok else 'FAILED'} rc {rc}"); return 0 if ok else 1
