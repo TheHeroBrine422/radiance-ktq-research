@@ -20,7 +20,7 @@ TK = AutoTokenizer.from_pretrained("/data/models/qwen38-27b-bf16"); TK.model_max
 S_, E_, A_, NL_ = G.ids(TK)
 IX = D.Index(a.index); GW = np.load(f"{a.inp}/goldwin.npz")["vals"]
 ACC = collections.Counter()
-CELL = {"pg19": "books", "gutenberg": "books", "doab": "books", "libretexts": "math-tech", "arxiv": "math-tech", "wildchat": "long-chat"}
+CELL = {"pg19": "books", "gutenberg": "books", "libretexts": "books", "doab": "math-tech", "arxiv": "math-tech", "wildchat": "long-chat"}   # libretexts candidates are humanities texts (classic literature, philosophy, law); doab = scholarly / technical books
 LIM = {"text": (0.03, 0.02), "chat": (0.30, 0.10)}      # (index / internal fraction, golden-window fraction)
 
 
@@ -78,10 +78,14 @@ def shorten_repo(r, rng):
     offs = r["extra"].get("file_offsets")
     if not offs: return
     target = int(math.exp(rng.uniform(math.log(65536), math.log(max(r["tokens"], 65537)))))
-    est = [o / len(r["prompt"]) * r["tokens"] for o in offs]; ok = [o for o, e in zip(offs, est) if e <= target and o > 0]
-    if not ok: return
-    cut = max(ok); r["prompt"] = r["prompt"][:cut].rstrip("\n"); r["tokens_orig"] = r["tokens"]; r["cut"] = True
-    r["tokens"] = len(TK(r["prompt"], add_special_tokens=False)["input_ids"]); r["extra"] = {k: v for k, v in r["extra"].items() if k != "file_offsets"}
+    cand = sorted(o for o in offs if o > 0); full = r["prompt"]; tot = r["tokens"]
+    est = [o / len(full) * tot for o in cand]; ok = [o for o, e in zip(cand, est) if e <= target]
+    cut = max(ok) if ok else cand[0]
+    for o in [cut] + [c for c in cand if c > cut]:                      # the char -> token estimate is rough: step to the next file boundary until the real count is >= 65,536
+        piece = full[:o].rstrip("\n"); n = len(TK(piece, add_special_tokens=False)["input_ids"])
+        if n >= 65536: break
+    else: return
+    r["prompt"] = piece; r["tokens_orig"] = tot; r["cut"] = True; r["tokens"] = n; r["extra"] = {k: v for k, v in r["extra"].items() if k != "file_offsets"}
 
 
 def load():
@@ -108,7 +112,7 @@ def main():
             r = byc[cell][s].pop()
             if r["src_id"].startswith("repo--"): shorten_repo(r, rng)
             if a.cap: cap_cut(r, a.cap)
-            if r["tokens"] == 0: continue
+            if r["tokens"] < 65536: continue
             ids = np.asarray(TK(r["prompt"], add_special_tokens=False)["input_ids"], np.int64)
             if len(ids) != r["tokens"]: print("token count differs", r["oid"], len(ids), r["tokens"])
             ok, info = evaluate(ids, r["kind"])

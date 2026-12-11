@@ -1,0 +1,83 @@
+[
+ {
+  "k": 0,
+  "file": "xg-fin.c0.jsonl",
+  "docs": 1,
+  "tokens": 249518,
+  "max_tokens": 249518,
+  "rows": 249517,
+  "gen_rows": 73930
+ },
+ {
+  "k": 1,
+  "file": "xg-fin.c1.jsonl",
+  "docs": 4,
+  "tokens": 980298,
+  "max_tokens": 248377,
+  "rows": 980294,
+  "gen_rows": 647878
+ },
+ {
+  "k": 2,
+  "file": "xg-fin.c2.jsonl",
+  "docs": 4,
+  "tokens": 922590,
+  "max_tokens": 233399,
+  "rows": 922586,
+  "gen_rows": 922586
+ },
+ {
+  "k": 3,
+  "file": "xg-fin.c3.jsonl",
+  "docs": 5,
+  "tokens": 983507,
+  "max_tokens": 224129,
+  "rows": 983502,
+  "gen_rows": 953203
+ },
+ {
+  "k": 4,
+  "file": "xg-fin.c4.jsonl",
+  "docs": 6,
+  "tokens": 917291,
+  "max_tokens": 180686,
+  "rows": 917285,
+  "gen_rows": 917285
+ },
+ {
+  "k": 5,
+  "file": "xg-fin.c5.jsonl",
+  "docs": 8,
+  "tokens": 935090,
+  "max_tokens": 129203,
+  "rows": 935082,
+  "gen_rows": 759967
+ },
+ {
+  "k": 6,
+  "file": "xg-fin.c6.jsonl",
+  "docs": 10,
+  "tokens": 941739,
+  "max_tokens": 100466,
+  "rows": 941729,
+  "gen_rows": 697968
+ },
+ {
+  "k": 7,
+  "file": "xg-fin.c7.jsonl",
+  "docs": 12,
+  "tokens": 957510,
+  "max_tokens": 87167,
+  "rows": 957498,
+  "gen_rows": 566801
+ },
+ {
+  "k": 8,
+  "file": "xg-fin.c8.jsonl",
+  "docs": 10,
+  "tokens": 691884,
+  "max_tokens": 71755,
+  "rows": 691874,
+  "gen_rows": 512412
+ }
+]

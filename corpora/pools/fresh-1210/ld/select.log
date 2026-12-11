@@ -1,0 +1,113 @@
+372 candidates Counter({'agentic': 181, 'books': 70, 'math-tech': 59, 'long-chat': 40, 'long-code': 22})
+agentic: accepted ld-agent--armand0e__claude-fable-5-claude-code-507459545a37 67749 tokens (1/16) dd 0.0111/0.0336; 2s
+agentic: accepted ld-agent--Infatoshi__kernelbench-mega-traces-1b4c3bbd9abc 247541 tokens (2/16) dd 0.0322/0.0374; 3s
+agentic: accepted ld-agent--thomasmustier__pi-mono-sessions-aac5738702ba 72858 tokens (3/16) dd 0.0289/0.063; 4s
+agentic: accepted ld-agent--championswimmer__pi-coding-sessions-d0f5a95e7162 71755 tokens (4/16) dd 0.04/0.0757; 5s
+agentic: accepted ld-agent--Infatoshi__kernelbench-hard-traces-0660a1e5f5db 246603 tokens (5/16) dd 0.0413/0.0463; 9s
+agentic: accepted ld-agent--thomasmustier__pi-extensions-sessions-8238b14e7122 237777 tokens (6/16) dd 0.0342/0.085; 12s
+agentic: accepted ld-swe-smith-73ce8dd7de38 74115 tokens (7/16) dd 0.0241/0.0985; 12s
+agentic: accepted ld-swe-smith-608d0297076d 67661 tokens (8/16) dd 0.0244/0.0695; 16s
+agentic: accepted ld-agent--Infatoshi__kernelbench-hard-traces-4f46566f2e90 188196 tokens (9/16) dd 0.0232/0.0334; 17s
+agentic: accepted ld-agent--thomasmustier__pi-extensions-sessions-5a4dae201eb5 100466 tokens (10/16) dd 0.0209/0.0616; 20s
+agentic: accepted ld-swe-smith-ce94c15a9c13 84239 tokens (11/16) dd 0.0084/0.0423; 20s
+agentic: accepted ld-agent--Infatoshi__kernelbench-hard-traces-e2892762ac2f 129203 tokens (12/16) dd 0.0783/0.0851; 27s
+agentic: accepted ld-agent--thomasmustier__pine-of-glass-sessions-a685f8f8afda 249518 tokens (13/16) dd 0.0244/0.0824; 28s
+agentic: accepted ld-agent--thomasmustier__pi-extensions-sessions-35dcbcd85a07 116175 tokens (14/16) dd 0.0709/0.0823; 30s
+agentic: accepted ld-agent--Infatoshi__kernelbench-hard-traces-c3db6b14d5de 248377 tokens (15/16) dd 0.0462/0.069; 32s
+agentic: accepted ld-agent--thomasmustier__pi-mono-sessions-2b3050ffa0c7 86979 tokens (16/16) dd 0.003/0.0132; 33s
+== agentic: 16/16 (candidate pool 181)
+long-chat: accepted ld-wildchat-23dac4bf4724 72639 tokens (1/10) dd 0.0/0.0; 33s
+long-chat: accepted ld-wildchat-8d0a5c66f4bb 97362 tokens (2/10) dd 0.0/0.0; 33s
+long-chat: accepted ld-wildchat-ee2f9244a5ab 114180 tokens (3/10) dd 0.0402/0.0862; 34s
+long-chat: accepted ld-wildchat-7f4b30ceecef 91332 tokens (4/10) dd 0.0/0.0; 34s
+long-chat: accepted ld-wildchat-90ca6c78ae40 78691 tokens (5/10) dd 0.0064/0.0005; 35s
+long-chat: accepted ld-wildchat-41b6a5e741c4 71107 tokens (6/10) dd 0.0/0.0; 35s
+long-chat: accepted ld-wildchat-431d065777aa 87931 tokens (7/10) dd 0.0024/0.0; 35s
+long-chat: accepted ld-wildchat-b5148fd2b472 78367 tokens (8/10) dd 0.0/0.0; 35s
+long-chat: accepted ld-wildchat-49754ecfcc43 66912 tokens (9/10) dd 0.0053/0.0043; 35s
+long-chat: accepted ld-wildchat-d518b81eb89c 87167 tokens (10/10) dd 0.003/0.0021; 36s
+== long-chat: 10/10 (candidate pool 40)
+long-code: accepted ld-repo-zod-b0-48c401ce 186341 tokens (1/12) dd 0.0059/0.0034; 37s
+long-code: accepted ld-repo-typer-b0-458be498 94057 tokens (2/12) dd 0.0093/0.0016; 37s
+long-code: accepted ld-repo-gin-b0-a8a6b587 99990 tokens (3/12) dd 0.0062/0.0083; 38s
+long-code: accepted ld-repo-got-b0-bc408649 79581 tokens (4/12) dd 0.0028/0.0025; 38s
+long-code: accepted ld-repo-jq-b0-7fca1a80 68452 tokens (5/12) dd 0.0128/0.0065; 39s
+long-code: accepted ld-repo-alembic-b0-1c323295 180965 tokens (6/12) dd 0.0014/0.0022; 40s
+long-code: accepted ld-repo-marshmallow-b0-46a979af 84051 tokens (7/12) dd 0.0179/0.013; 41s
+long-code: accepted ld-repo-chi-b0-825d485d 119315 tokens (8/12) dd 0.0117/0.007; 42s
+long-code: accepted ld-repo-joda-time-b0-3c58a9a0 100200 tokens (9/12) dd 0.0161/0.0118; 42s
+long-code: accepted ld-repo-jinja-b0-63718911 180686 tokens (10/12) dd 0.0063/0.0073; 43s
+long-code: accepted ld-repo-axios-b0-bb6a67e2 70785 tokens (11/12) dd 0.0029/0.0018; 43s
+long-code: accepted ld-repo-sinatra-b0-dcd9458e 122051 tokens (12/12) dd 0.0028/0.002; 44s
+== long-code: 12/12 (candidate pool 22)
+books: accepted ld-gutenberg-b1833a437a1b 230101 tokens (1/10) dd 0.0001/0.0001; 45s
+books: accepted ld-pg19-9fe89a12d33e 118061 tokens (2/10) dd 0.0009/0.0007; 45s
+books: accepted ld-gutenberg-c4480bd7dd58 229861 tokens (3/10) dd 0.0001/0.0; 46s
+books: accepted ld-pg19-dcef7f8d2301 84986 tokens (4/10) dd 0.0008/0.0011; 47s
+books: accepted ld-libretexts-30a2348bda22 229229 tokens (5/10) dd 0.0012/0.0; 47s
+books: accepted ld-gutenberg-c89c202091de 233399 tokens (6/10) dd 0.0/0.0; 48s
+books: accepted ld-pg19-a36d0c73e6b7 224129 tokens (7/10) dd 0.0/0.0; 49s
+books: accepted ld-libretexts-63d4b5972e2b 139213 tokens (8/10) dd 0.0/0.0; 49s
+books: accepted ld-gutenberg-fa461535383e 109955 tokens (9/10) dd 0.0/0.0; 50s
+books: accepted ld-pg19-e02ed4844375 140599 tokens (10/10) dd 0.0001/0.0002; 50s
+== books: 10/10 (candidate pool 70)
+math-tech: accepted ld-repo-k8s-docs-b0-d958bbc6 73837 tokens (1/12) dd 0.0011/0.0; 51s
+math-tech: accepted ld-repo-mathlib4-b2-fe19a297 106150 tokens (2/12) dd 0.0009/0.0057; 51s
+math-tech: accepted ld-doab-3ecaf36248f4 91171 tokens (3/12) dd 0.0027/0.0054; 51s
+math-tech: accepted ld-repo-stacks-b1-16618e18 88040 tokens (4/12) dd 0.0002/0.0; 52s
+math-tech: accepted ld-repo-rust-book-b0-4c85fc86 203876 tokens (5/12) dd 0.0019/0.0028; 53s
+math-tech: accepted ld-repo-rust-reference-b0-10edb232 68892 tokens (6/12) dd 0.0005/0.0041; 53s
+math-tech: accepted ld-repo-postgres-docs-b0-2dfd1e3a 91190 tokens (7/12) dd 0.0004/0.0077; 54s
+math-tech: accepted ld-arxiv-135cfadf1e89 137524 tokens (8/12) dd 0.0001/0.0; 54s
+math-tech: accepted ld-repo-cpython-doc-b1-8b69d302 70995 tokens (9/12) dd 0.0006/0.0014; 54s
+math-tech: accepted ld-repo-k8s-docs-b1-7b8ccf8a 67576 tokens (10/12) dd 0.0014/0.0; 55s
+math-tech: accepted ld-repo-mathlib4-b1-e0d186ca 160865 tokens (11/12) dd 0.0006/0.0044; 56s
+math-tech: accepted ld-doab-fad6440ac0f9 158404 tokens (12/12) dd 0.0004/0.0001; 56s
+== math-tech: 12/12 (candidate pool 59)
+accepted 60 docs 7579427 tokens
+{
+ "docs": 60,
+ "tokens": 7579427,
+ "gen_rows": 6052030,
+ "max_tokens": 249518,
+ "cut_docs": 26,
+ "halves": {
+  "A": {
+   "docs": 29,
+   "tokens": 3755422,
+   "gen_rows": 2939013
+  },
+  "B": {
+   "docs": 31,
+   "tokens": 3824005,
+   "gen_rows": 3113017
+  }
+ },
+ "cells": {
+  "agentic": {
+   "docs": 16,
+   "tokens": 2289212,
+   "gen_rows": 1321260
+  },
+  "books": {
+   "docs": 10,
+   "tokens": 1739533,
+   "gen_rows": 1739523
+  },
+  "long-chat": {
+   "docs": 10,
+   "tokens": 845688,
+   "gen_rows": 286277
+  },
+  "long-code": {
+   "docs": 12,
+   "tokens": 1386474,
+   "gen_rows": 1386462
+  },
+  "math-tech": {
+   "docs": 12,
+   "tokens": 1318520,
+   "gen_rows": 1318508
+  }
+ }
+}
