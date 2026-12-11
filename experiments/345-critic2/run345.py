@@ -44,6 +44,8 @@ ap.add_argument("--params", default=None, help="requant: the trainer checkpoint 
 ap.add_argument("--dbg", action="store_true", help="train: through dbg343.py (per-group gradient norms before every optimizer step)")
 ap.add_argument("--plan231", default=None, help="w345 train: a plan231 plan (finals corpus); replaces the legacy mix and --add")
 ap.add_argument("--fe-docs", default=None, help="w345 train: the monitor docs (JSON list of calib indices; replaces --fixed-eval's pick)")
+ap.add_argument("--split", default="32", help="w345 train: --split-layers K (layers 0..K-1 on the first card; HC / HFVb use 38: card B OOMs at the 245k trace's end with 32)")
+ap.add_argument("--save-every", default="40", help="w345 train: state.pt every N steps")
 ap.add_argument("--alloc-conf", default=None, help="w345: PYTORCH_HIP_ALLOC_CONF for the trainer (numerics-neutral; A8b's resume after its deep-trace OOM)")
 ap.add_argument("--abort-rule", action="store_true", help="w345 train: w344's 64-doc monitor abort at steps 25 / 50")
 ap.add_argument("--read-f16-act", action="store_true", help="w345 read (X6): f16 activations (no --a8-int8)")
@@ -126,7 +128,7 @@ def train():
     script = f"{CODE}/experiments/323-break-queue/qad323.py" if a.mode == "ref" else f"{CODE}/experiments/345-critic2/qad345.py"
     level = a.level or f"{LV}/trunk"
     c = common(script, OUT, level, "1024" if a.legacy else a.Q)
-    c += ["--budgets", a.rows, "--V", "12" if a.legacy else a.V, "--seed", a.seed, "--fe-every", "25", "--save-every", "40"]
+    c += ["--budgets", a.rows, "--V", "12" if a.legacy else a.V, "--seed", a.seed, "--fe-every", "25", "--save-every", a.save_every]
     c += ["--fixed-eval", "0", "--fe-docs", a.fe_docs] if a.fe_docs else ["--fixed-eval", "20000"]
     if a.mode in ("ftr", "ref"):
         tags = a.tags.split(",")
@@ -142,7 +144,7 @@ def train():
         c += ["--lr", a.lr, "--decay-frac", "0.2"]
         if a.spike_skip != "0": c += ["--spike-skip", a.spike_skip]          # w345: qad345's heal-mode spike skip (run343 passed it in ftr mode only)
     if not a.legacy:
-        c += ["--cap", a.cap, "--split-layers", "32", "--attn-gqa", "--state-card-gb", a.state_card_gb]
+        c += ["--cap", a.cap, "--split-layers", a.split, "--attn-gqa", "--state-card-gb", a.state_card_gb]
         if a.plan231: c += ["--plan231", a.plan231]
         elif a.add: c += ["--add-calib-docs", a.add]
     if a.max_steps != "0": c += ["--max-steps", a.max_steps]
