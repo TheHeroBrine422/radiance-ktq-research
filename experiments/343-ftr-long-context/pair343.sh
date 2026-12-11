@@ -14,12 +14,13 @@ P=/data/q27/w343/pair; mkdir -p $P
 mode=$1; name=$2; shift 2
 case $mode in
 hold)
-  rm -f $P/$name.release
+  rm -f $P/$name.release $P/$name.partner
   echo "$CARD" > $P/$name.card.part && mv $P/$name.card.part $P/$name.card
   echo "$(date '+%F %T') holder of $name on card $CARD"
   t0=$(date +%s)
   while [ ! -e $P/$name.release ]; do
     if [ ! -e $P/$name.running ] && [ $(( $(date +%s) - t0 )) -gt 43200 ]; then echo "no trainer in 12 h"; rm -f $P/$name.card; exit 3; fi
+    if [ -e $P/$name.partner ] && [ "$(cat $P/$name.partner)" != "$CARD" ]; then echo "$(date '+%F %T') $name runs on other cards: holder leaves"; rm -f $P/$name.card; exit 0; fi
     sleep 15
   done
   rm -f $P/$name.card $P/$name.release
@@ -54,6 +55,7 @@ run)
     sleep 15
   done
   export PARTNER
+  echo "$PARTNER" > $P/$name.partner
   flock -u $mx; exec {mx}>&-
   echo "$(date '+%F %T') $name: cards $CARD,$PARTNER"
   touch $P/$name.running

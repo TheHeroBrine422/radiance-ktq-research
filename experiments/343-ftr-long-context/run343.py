@@ -39,6 +39,7 @@ ap.add_argument("--dbg", action="store_true", help="train: through dbg343.py (pe
 ap.add_argument("--sets", default="f2cxA,f2xcA,lcA"); ap.add_argument("--card", default=os.environ.get("CARD", "0"))
 ap.add_argument("--set-def", default=None, help="read: an extra set NAME=GOLDEN@DOCS.json (e.g. the window-invariance check's calib docs)")
 ap.add_argument("--init", default=None, help="read: a trainer checkpoint params.pt whose parameters (healed scales / freed tensors) the read's student loads (qad323 --init)")
+ap.add_argument("--read-split", action="store_true", help="read: two cards (qad343 --eval-only with --split-layers 32 --attn-gqa; run through pair343.sh): LD-A's long docs")
 ap.add_argument("--read-gqa", action="store_true", help="read: --attn-gqa (sdpa enable_gqa, forward bitwise = the repeat path per w225; needed for docs >~ 16k on one card)")
 ap.add_argument("--read-Q", default="1024", help="read: the segment length of the read (the window-invariance check reads the same docs at 1024 and 16384)")
 a = ap.parse_args()
@@ -128,11 +129,13 @@ def read():
     names = a.sets.split(","); OUT = f"{W}/reads/{a.name}"; os.makedirs(OUT, exist_ok=True)
     assert all(n in SETS for n in names), (names, list(SETS))
     if all(os.path.exists(f"{OUT}/eval-{n}.json") for n in names): log("read done already"); return 0
-    c = common(f"{Q}/w323/code/experiments/323-break-queue/qad323.py", OUT, a.level or f"{LV}/trunk", a.read_Q)
+    script = f"{CODE}/experiments/343-ftr-long-context/qad343.py" if a.read_split else f"{Q}/w323/code/experiments/323-break-queue/qad323.py"
+    c = common(script, OUT, a.level or f"{LV}/trunk", a.read_Q)
     c += ["--eval-only", "sets", "--eval-sets", ",".join(f"{n}={SETS[n][0]}@{SETS[n][1]}" for n in names)]
     if a.init: c += ["--init", a.init]
-    if a.read_gqa: c += ["--attn-gqa"]
-    rc = run(c, f"{OUT}/stdout.log", a.card)
+    if a.read_gqa or a.read_split: c += ["--attn-gqa"]
+    if a.read_split: c += ["--split-layers", "32"]
+    rc = run(c, f"{OUT}/stdout.log", os.environ.get("ROCR_VISIBLE_DEVICES", a.card) if a.read_split else a.card)
     ok = rc == 0 and all(os.path.exists(f"{OUT}/eval-{n}.json") for n in names)
     log(f"{a.name}: read {'done' if ok else 'FAILED'} rc {rc}"); return 0 if ok else 1
 

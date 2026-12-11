@@ -19,8 +19,12 @@ a = Q.parser().parse_args(sys.argv[1:] + ["--eval-only", "sets"])
 docs = [int(x) for x in os.environ.get("DIAG_DOCS", "464,511").split(",")]
 qs = [int(x) for x in os.environ.get("DIAG_QS", "1024,16384").split(",")]
 gdir = os.environ.get("DIAG_GOLD", a.calib)
+if a.a8_int8: a.a8 = True                        # qad220 main()'s setup before a student build
 dev = "cuda:0"; torch.cuda.set_device(dev)
 log = lambda s, *_: print(s, flush=True)
+Q.mad_int_form()
+if a.conv == "shift": Q.qmodel.use_shift_conv()
+if a.compile_ew: Q.set_dynamo_limit(a.dynamo_limit); Q.qmodel.use_compiled_elementwise()
 stu = Q.build_student(a, dev, log)
 Q.apply196(a, stu, log); Q.ATTN_GQA[0] = a.attn_gqa; Q.apply_remap(a, stu, log); Q.use_seg_attention(stu)
 if a.compile_scales: Q.use_compiled_scales(stu, a.a8, a.a8_int8, a.dynamo_limit)

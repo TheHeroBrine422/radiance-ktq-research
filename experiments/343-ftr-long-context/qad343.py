@@ -16,6 +16,7 @@ finals trainer's long-document path. Additions:
                       per-tag ratio and each skip. 0 = off.
   --seg-kl-cap      qad323's tail-safe segment cap is allowed in host mode (qad326 asserted it off).
   host offload      the segment gradients of freed tensors on either card go to the host (each card's stream synchronised, not just the current one).
+  --eval-only sets with --split-layers K: qad323's per-document read on two cards (LD-A's 64k-256k docs; one card OOMs at ~39k tokens).
 
 Without --free-key (or --free-offload none) this is qad326 / qad323 / qad220 unchanged. Supported in host mode: one process, no --pipeline / --pipe-procs,
 the plain KL loss, --clip-doc > 0 (as qad326)."""
@@ -215,6 +216,50 @@ class CorpusPlus(Q.D.Corpus):
             assert (gc, i) not in have, f"--add-calib-docs: calib doc {i} is already an item"
             n = min(cap, self.g[gc].ntok(i)); nr = self.g[gc].nrows(i, cap)
             if nr >= min_rows: self.items.append((gc, i, n, nr))
+
+
+@torch.no_grad()
+def eval_sets_split(a, d, log):
+    """w343: qad323's --eval-only --eval-sets on TWO cards (--split-layers K: the naive split, buffered KV) for documents one card cannot hold (LD: 64k-256k;
+    one card OOMs already at ~39k tokens). Same per-document loop as qad323.eval_sets (segments of --Q tokens carrying the state, scored rows, OUT/eval-NAME.json);
+    without --split-layers: qad323.eval_sets unchanged"""
+    if not a.split_layers: return _orig_eval_sets(a, d, log)
+    assert d.world == 1 and a.tie_groups <= 1 and not a.pipe_procs, "--eval-only --split-layers: one process, no ties"
+    torch.cuda.set_device("cuda:1")
+    stu = Q.build_student(a, ["cuda:0", "cuda:1"], lambda s_: log(s_, True))
+    Q.apply196(a, stu, log); Q.ATTN_GQA[0] = a.attn_gqa; Q.apply_remap(a, stu, log); Q.use_seg_attention(stu)
+    if a.compile_scales: Q.use_compiled_scales(stu, a.a8, a.a8_int8, a.dynamo_limit); log(f"QLinear scales compiled (a8 {a.a8}, int8 {a.a8_int8})")
+    elif a.a8: Q.use_a8(stu, a.a8_int8)
+    stu.split = a.split_layers; stu.kvbuf = True; stu.pos_off = 0; stu.kv_cap = 0
+    if a.init:
+        z = torch.load(a.init, weights_only=False)["state"]
+        extra = sorted(set(z) - set(stu.P)); assert not extra, f"--init {a.init}: {len(extra)} parameters this student does not have, e.g. {extra[:3]}"
+        stu.load_state(z); log(f"state from {a.init}: {len(z)} parameters; the student has {len(stu.P)}")
+    log(f"qad343 split read: layers 0-{a.split_layers - 1} on cuda:0, the rest + head on cuda:1, attention gqa {a.attn_gqa}, segments of {a.Q}")
+    for spec in a.eval_sets.split(","):
+        name, _, rest = spec.partition("="); gdir, _, dj = rest.partition("@")
+        fn = os.path.join(a.out, f"eval-{name}.json")
+        if os.path.exists(fn): log(f"{name}: {fn} exists, skipped"); continue
+        gold = Q.D.Gold(gdir); idx = json.load(open(dj)) if dj else list(range(len(gold.docs)))
+        docs = []; t0 = time.time(); kt = 0.0; nt = 0
+        for k, i in enumerate(idx):
+            n = gold.ntok(i)
+            if len(gold.scored(i, 0, n)[0]) == 0: docs.append({"i": i, "tokens": n, "rows": 0, "kl_sum": 0.0}); continue
+            stu.kv_cap = n; prev, p, tot, rows = None, 0, 0.0, 0
+            with Q.devctx(stu.devs[-1]):
+                while p < n:
+                    q = min(n, p + a.Q); kl, m, prev = Q.seg_loss(stu, [gold], (0, i), p, q, prev); tot += float(kl); rows += m; p = q
+            del prev; stu.kv_cap = 0
+            docs.append({"i": i, "tokens": n, "rows": rows, "kl_sum": tot}); kt += tot; nt += rows
+            log(f"{name}: doc {k + 1} / {len(idx)} ({n} tokens): running KL {kt / max(nt, 1):.6f} over {nt} rows, {time.time() - t0:.0f} s")
+        rec = {"set": name, "golden": gdir, "docs_file": dj or None, "init": a.init, "free_key": a.free_key, "level": a.level, "a8": a.a8, "Q": a.Q, "split": a.split_layers,
+               "rows": nt, "kl_row": kt / max(nt, 1), "wall_s": round(time.time() - t0, 1), "docs": docs}
+        json.dump(rec, open(fn + ".part", "w")); os.replace(fn + ".part", fn)
+        log(f"EVAL DONE {fn}: KL {rec['kl_row']:.6f} over {nt} gen rows, {len(docs)} documents, {rec['wall_s']} s")
+
+
+_orig_eval_sets = qad323.eval_sets
+qad323.eval_sets = eval_sets_split
 
 
 _orig_build_data = Q.build_data
