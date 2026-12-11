@@ -8,7 +8,7 @@ EQ="--seed 1001 --Q 1024 --V 4 --add= --scales-lr 2.5e-4 --free-lr 0 --max-steps
 $R train eq-ref2 --mode ref $EQ
 $R train eq-new2 --mode ftr $EQ
 # the window-invariance reads (one card: this job's own), Q 1024 twice (the run-to-run floor) and Q 16384; then the verdict
-WV="--sets calibL --set-def calibL=/data/q27/challenge/golden/calib@/data/q27/w343/in/winv-docs.json --card $CARD"
+WV="--read-gqa --sets calibL --set-def calibL=/data/q27/challenge/golden/calib@/data/q27/w343/in/winv-docs.json --card $CARD"
 $R read winv-q1024 $WV --read-Q 1024
 $R read winv-q16384 $WV --read-Q 16384
 $R read winv-q1024b $WV --read-Q 1024

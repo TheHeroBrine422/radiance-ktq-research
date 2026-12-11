@@ -8,7 +8,7 @@ KIND
           warmup 8 + cosine to 0, clip-gnorm 3, clip-doc 3, fixed eval 20k rows every 25 steps). --mode heal: scale-only QAD (V1.1's recipe: all trunk log
           multipliers, flat --lr + the last 20 % linear decay, no clip-doc). --mode ref: the equivalence reference = qad323 (FTR tensors as on-card fp32
           masters, qad220's own w225 loop) with the same flags.
-          Long path (default): --split-layers 32 --attn-gqa --state-card-gb G, --cap (262144), gradient window --Q (16384), --V (1), the legacy mix + the
+          Long path (default): --split-layers 32 --attn-gqa --state-card-gb G, --cap (262144), gradient window --Q (8192), --V (2), --state-card-gb 1 (a deep stream's KV parked on the host between its segments), the legacy mix + the
           qad-pool long docs (--add in/add-qad-long.json). --legacy: the w214 plan exactly as grid326 (one card, V 12 x Q 1024, cap 8192; no split).
   requant re-encode the trained tensors of runs/NAME (requant323, refit OFF = w309's iii_norefit cfg, one after another) on --level -> lv/NAME/trunk
   read    qad323 --eval-only on one card (the base reads' code path; bf16 KV, scored gen rows) of --level on --sets -> reads/NAME/eval-<set>.json
@@ -29,15 +29,17 @@ if os.path.exists(f"{W}/in/ldA.json"):                      # w342's LD-A once p
 ap = argparse.ArgumentParser(); ap.add_argument("kind", choices=("train", "requant", "read")); ap.add_argument("name")
 ap.add_argument("--mode", default="ftr", choices=("ftr", "heal", "ref")); ap.add_argument("--tags", default="down4,o19,out36,down52")
 ap.add_argument("--size", default="2.50"); ap.add_argument("--level", default=None); ap.add_argument("--rows", default="2e6"); ap.add_argument("--seed", default="1000")
-ap.add_argument("--lr", default="1e-4"); ap.add_argument("--Q", default="16384"); ap.add_argument("--V", default="1"); ap.add_argument("--cap", default="262144")
-ap.add_argument("--state-card-gb", default="4"); ap.add_argument("--add", default=f"{W}/in/add-qad-long.json"); ap.add_argument("--legacy", action="store_true")
+ap.add_argument("--lr", default="1e-4"); ap.add_argument("--Q", default="8192"); ap.add_argument("--V", default="2"); ap.add_argument("--cap", default="262144")
+ap.add_argument("--state-card-gb", default="1"); ap.add_argument("--add", default=f"{W}/in/add-qad-long.json"); ap.add_argument("--legacy", action="store_true")
 ap.add_argument("--spike-skip", default="0"); ap.add_argument("--seg-kl-cap", default="0"); ap.add_argument("--extra", default="")
 ap.add_argument("--max-steps", default="0"); ap.add_argument("--depth-test", default="0"); ap.add_argument("--scales-lr", default=None, help="ftr / ref: also train the scales at this lr (equivalence check)")
 ap.add_argument("--free-lr", default=None, help="ftr / ref: the freed tensors' lr (default --lr)")
 ap.add_argument("--params", default=None, help="requant: the trainer checkpoint params.pt (default runs/NAME/ckpt-<rows>/params.pt)")
+ap.add_argument("--dbg", action="store_true", help="train: through dbg343.py (per-group gradient norms before every optimizer step)")
 ap.add_argument("--sets", default="f2cxA,f2xcA,lcA"); ap.add_argument("--card", default=os.environ.get("CARD", "0"))
 ap.add_argument("--set-def", default=None, help="read: an extra set NAME=GOLDEN@DOCS.json (e.g. the window-invariance check's calib docs)")
 ap.add_argument("--init", default=None, help="read: a trainer checkpoint params.pt whose parameters (healed scales / freed tensors) the read's student loads (qad323 --init)")
+ap.add_argument("--read-gqa", action="store_true", help="read: --attn-gqa (sdpa enable_gqa, forward bitwise = the repeat path per w225; needed for docs >~ 16k on one card)")
 ap.add_argument("--read-Q", default="1024", help="read: the segment length of the read (the window-invariance check reads the same docs at 1024 and 16384)")
 a = ap.parse_args()
 LV = f"{IN}/lv/{a.size}"
@@ -96,6 +98,7 @@ def train():
     if a.max_steps != "0": c += ["--max-steps", a.max_steps]
     if a.depth_test != "0": c += ["--depth-test", a.depth_test]
     if a.extra: c += a.extra.split()
+    if a.dbg: c[1:2] = [f"{CODE}/experiments/343-ftr-long-context/dbg343.py", "ref" if a.mode == "ref" else "new"]
     json.dump({"argv": sys.argv, "cmd": c, "cards": cards, "time": time.strftime("%F %T")}, open(f"{OUT}/run343.json", "a")); open(f"{OUT}/run343.json", "a").write("\n")
     t0 = time.time(); rc = run(c, f"{OUT}/stdout.log", cards)
     log(f"{a.name}: trainer rc {rc} in {time.time() - t0:.0f} s")
@@ -128,6 +131,7 @@ def read():
     c = common(f"{Q}/w323/code/experiments/323-break-queue/qad323.py", OUT, a.level or f"{LV}/trunk", a.read_Q)
     c += ["--eval-only", "sets", "--eval-sets", ",".join(f"{n}={SETS[n][0]}@{SETS[n][1]}" for n in names)]
     if a.init: c += ["--init", a.init]
+    if a.read_gqa: c += ["--attn-gqa"]
     rc = run(c, f"{OUT}/stdout.log", a.card)
     ok = rc == 0 and all(os.path.exists(f"{OUT}/eval-{n}.json") for n in names)
     log(f"{a.name}: read {'done' if ok else 'FAILED'} rc {rc}"); return 0 if ok else 1
