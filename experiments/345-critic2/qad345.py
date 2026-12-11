@@ -6,6 +6,10 @@
                    seeded qad-pool pick (pass --fixed-eval 0). w344's 64-doc monitor (`monitor344.json`, never trained; the finals-corpus plans exclude it).
   --bf16-mlp-only  with qad323's --bf16-layers A-B: only the MLP linears of the window run dense bf16 (the attention / GDN linears stay quantized):
                    X6's early-FFN floor upper bound.
+  --trim-cache-gb G  after every optimizer step, torch.cuda.empty_cache() on a card whose caching-allocator reserve exceeds its allocated memory by > G GiB
+                   (default 3; 0 = off). Numerics-neutral. Why (w345): the heal plan's deep-trace steps grow the KV buffers step by step (capacity = the carried
+                   context), each a new block size, so the reserve creeps up (HC: res_peak 24.1 -> 31.3 GiB on a 31.9 GiB card by step 16 while allocated
+                   peaked at 22.8) until a later allocation fails; HC OOM'd twice at steps 15 / 17 on the same trajectory.
   --spike-skip X   also in heal mode (scales only, no host offload): the step is applied, then undone (scales + Adam state restored from a copy taken
                    before the step) when qad343's spike rule fires. Same rule and log (OUT/spike.jsonl) as qad343's host mode.
 
@@ -28,7 +32,20 @@ class Trainer(qad343.Trainer):
         self.heal_spike = heal and X > 0
         if self.heal_spike: self.log(f"qad345: spike skip {X} in heal mode (step undone from a copy of the scales + Adam state)")
 
+    def trim(self):
+        G = getattr(self.a, "trim_cache_gb", 0.0)
+        if G <= 0: return
+        for k in range(torch.cuda.device_count()):
+            r, al = torch.cuda.memory_reserved(k), torch.cuda.memory_allocated(k)
+            if r - al > G * 2**30:
+                with torch.cuda.device(k): torch.cuda.empty_cache()
+                self.n_trim = getattr(self, "n_trim", 0) + 1
+                self.log(f"qad345 trim: cuda:{k} reserved {r / 2**30:.2f} GiB, allocated {al / 2**30:.2f} GiB -> empty_cache (trims so far {self.n_trim})")
+
     def run_group(self, ss, lr):
+        out = self._run_group(ss, lr); self.trim(); return out
+
+    def _run_group(self, ss, lr):
         if not self.heal_spike: return super().run_group(ss, lr)
         self._step_no = int(ss[-1]) + 1
         with torch.no_grad(): keep = [p.detach().clone() for p in self.P]
@@ -80,6 +97,7 @@ _parser = Q.parser
 
 def parser():
     ap = _parser()
+    ap.add_argument("--trim-cache-gb", type=float, default=3.0, help="w345: empty_cache after a step when a card's reserve exceeds allocated by > G GiB (0 = off)")
     ap.add_argument("--bf16-mlp-only", action="store_true", help="w345: with --bf16-layers, only the MLP linears go dense bf16")
     ap.add_argument("--fe-docs", default=None, help="w345: the fixed-eval / monitor calib docs (JSON list); with --fixed-eval 0")
     return ap
