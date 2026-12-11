@@ -50,3 +50,14 @@ if os.environ.get("SEEDSCAN"):
         sh = nr[pre][big[pre]].sum() / max(1, nr[pre].sum()); traces = int((ln[pre] > 200000).sum()); n64 = int(((ln[pre] > 60000) & (ln[pre] <= 200000)).sum())
         if traces >= 1 and n64 >= 1 and 0.5 * tot_big / tot <= sh <= 1.5 * tot_big / tot:
             print(f"SEED {sd}: prefix share of rows in docs > 32k {sh:.3f} (corpus {tot_big / tot:.3f}), traces > 200k {traces}, 60k-200k docs {n64}, docs > 32k {int(big[pre].sum())}"); break
+if os.environ.get("STEPS"):                                    # w343: which documents a plan's steps train (e.g. STEPS=29,30: the spike-skipped steps)
+    for s_ in [int(x) for x in os.environ["STEPS"].split(",")]:
+        st = steps[s_ - 1]
+        print(f"step {s_}:", [[(C.g[C.items[it][0]].name, C.items[it][1], C.items[it][2], a_, b_) for (it, a_, b_) in segs] for segs in st])
+if os.environ.get("FIND"):                                     # w343: the steps that train calib doc FIND (first / last, segments)
+    want = int(os.environ["FIND"]); hit = []
+    for s_, st in enumerate(steps):
+        for sid, segs in enumerate(st):
+            for (it, a_, b_) in segs:
+                if C.g[C.items[it][0]].name == "calib" and C.items[it][1] == want: hit.append((s_ + 1, sid, a_, b_))
+    print(f"calib {want}: {len(hit)} segments, steps {hit[0][0] if hit else None}..{hit[-1][0] if hit else None}")
