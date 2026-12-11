@@ -1,0 +1,3 @@
+w342 (12-10 CT): check232 rc 1 = "1 documents whose stored tokens differ from the tokenizer (HF)": doc 14 = f342-ld-0014 (github/pallets/jinja, 180,686 tokens): 13 of 180,686 token ids differ from the HF tokenizer, same count / same length,
+inside the file's unicode-range regex tables (invalid-UTF-8 byte-fallback splits). The golden stores radiance's tokens (what the teacher saw); the reads use the golden's tokens.i32, so teacher and student see identical input. All other
+checks passed (docs 60, rows 7,205,801, gen rows 5,752,713 = meta, corpus hash, top-512 mass mean 0.9969). .done written by hand after this note.

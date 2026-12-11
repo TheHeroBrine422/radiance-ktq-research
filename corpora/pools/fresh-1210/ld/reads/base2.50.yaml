@@ -1,0 +1,12 @@
+memory:
+  host-headroom-mib: 8192
+models:
+  base2.50:
+    model: /hero/q27/w214/rel/host-emb/qwen3.8-27b-exl3-v3-2.50bpw.rad
+    tp: 1
+    kv-cache-dtype: bf16
+    max-model-len: 262144
+    max-num-seqs: 1
+    embedding-placement: ram
+    kld-ref: /data/q27/pools342/ldA-sub/golden
+    kld-out: /data/q27/w342/reads-rad/base2.50.json.part

@@ -1,0 +1,105 @@
+{
+ "pool": "ld",
+ "docs": 60,
+ "rows": 7205801,
+ "tokens": 7205861,
+ "corpus_fnv1a64": "d745be1bec3799ff",
+ "n_vocab": 248320,
+ "top": 512,
+ "sizes_ok": true,
+ "rows_finite": true,
+ "rows_col_min": [
+  0.0,
+  1.7343241846454714e-14,
+  2.7841144890907504e-20
+ ],
+ "rows_col_max": [
+  49.136051177978516,
+  11.316556930541992,
+  0.9147647023200989
+ ],
+ "rows_col_mean_all": [
+  3.122596263885498,
+  0.833264172077179,
+  0.0030886027961969376
+ ],
+ "top_ids_ok": true,
+ "top_lp_finite": true,
+ "top_lp_le0": true,
+ "top512_mass_mean": 0.9967439770698547,
+ "top512_mass_min": 0.6761658191680908,
+ "gen_values_ok": true,
+ "gen_rows": 5752713,
+ "plain_docs": 34,
+ "plain_docs_with_unscored_rows": 0,
+ "chat_docs": 26,
+ "chat_docs_with_mask_problems": 0,
+ "spot_check": [
+  {
+   "doc": 0,
+   "source": "thomasmustier/pine-of-glass-sessions",
+   "tokens": 204496,
+   "assistant_turns": 190,
+   "scored_tokens": 53770,
+   "bad_turns": 0,
+   "first_scored": "<think>\n**Inspecting session metadata**\n</think>\n\n<tool_call>\n<function=bash>\n<parameter=command>\n",
+   "last_scored_tail": "0\n</parameter>\n</function>\n</tool_call><|im_end|>",
+   "token_before_first_scored": "l<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "doc": 1,
+   "source": "Infatoshi/kernelbench-hard-traces",
+   "tokens": 203423,
+   "assistant_turns": 99,
+   "scored_tokens": 153908,
+   "bad_turns": 0,
+   "first_scored": "<think>\n\n</think>\n\nI'll start by exploring the workspace to understand the task.\n\n<tool_call>\n<function=Bash>\n",
+   "last_scored_tail": "0\n</parameter>\n</function>\n</tool_call><|im_end|>",
+   "token_before_first_scored": "Permissions<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "doc": 2,
+   "source": "Infatoshi/kernelbench-mega-traces",
+   "tokens": 200164,
+   "assistant_turns": 53,
+   "scored_tokens": 173023,
+   "bad_turns": 0,
+   "first_scored": "<think>\nLet me start by exploring the problem directory to understand the setup.\n</think>\n\n<tool_call>\n<function=Bash>",
+   "last_scored_tail": "EXT\n\n</parameter>\n</function>\n</tool_call><|im_end|>",
+   "token_before_first_scored": "Permissions<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "doc": 3,
+   "source": "Infatoshi/kernelbench-hard-traces",
+   "tokens": 200978,
+   "assistant_turns": 97,
+   "scored_tokens": 132601,
+   "bad_turns": 0,
+   "first_scored": "<think>\nLet me start by exploring the working directory to understand the reference implementation and the problem setup.\n</think>\n\n<tool_call>\n",
+   "last_scored_tail": " example\n</parameter>\n</function>\n</tool_call><|im_end|>",
+   "token_before_first_scored": "Permissions<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "doc": 4,
+   "source": "thomasmustier/pi-extensions-sessions",
+   "tokens": 204891,
+   "assistant_turns": 190,
+   "scored_tokens": 66891,
+   "bad_turns": 0,
+   "first_scored": "<think>\nThe user is asking about modifying a weather widget to render weather as a background in Pi's TUI rather than as",
+   "last_scored_tail": ";\n</parameter>\n</function>\n</tool_call><|im_end|>",
+   "token_before_first_scored": "overlay<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "doc": 11,
+   "source": "Infatoshi/kernelbench-hard-traces",
+   "tokens": 188196,
+   "assistant_turns": 63,
+   "scored_tokens": 157896,
+   "bad_turns": 0,
+   "first_scored": "<think>\nLet me start by exploring the workspace to understand the task setup.\n</think>\n\nI'll start by exploring the workspace",
+   "last_scored_tail": " exact failing repro and probe the actual failing rows:<|im_end|>\n",
+   "token_before_first_scored": "Permissions<|im_end|>\n<|im_start|>assistant\n"
+  }
+ ]
+}

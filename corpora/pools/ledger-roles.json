@@ -683,5 +683,11 @@
   "line": "v3.1",
   "decisions": 0,
   "note": "w335 (12-10): P1 coverage rows: 26 calib wildchat chats with >= 3 scored turns from the qad / fit / search pools (not train214, never verify), first 8,192 tokens, trained as 2 extra copies (4.8 % of a 2 M-row FTR arm)"
+ },
+ "golden-f342ld": {
+  "role": "judge",
+  "line": "all",
+  "decisions": 0,
+  "note": "w342 (12-11): LD = long-document judge slice, 60 fresh public documents of 66,912-204,891 tokens (capped at 205k: radiance TP2 KV pool 209,872) (long agent traces / sessions, naturally long WildChat chats, public git repos as long code, books, long math / technical documents), 13-gram-deduplicated against calib, public, xcorp-v1, xgap-v1 and every golden / training token file on box2 (52 files); fresh-1210/ld/halves.json; A decides / gates (training decisions also read LD-A, user rule 12-10), B = final verify once; never trained / selected on; excluded from any training from now on"
  }
 }
