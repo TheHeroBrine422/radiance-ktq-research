@@ -88,6 +88,13 @@ def run(cmd, out_log, cards):
     return subprocess.run(cmd, env=env(cards), stdout=open(out_log, "a"), stderr=subprocess.STDOUT).returncode
 
 
+def screens_log(msg):
+    """one line per screen verdict / trainer start / trainer end for the lead: /data/q27/w347/screens.log (US Central time)"""
+    os.makedirs(W, exist_ok=True)
+    ts = subprocess.run(["date", "+%m-%d %I:%M %p %Z"], capture_output=True, text=True, env=dict(os.environ, TZ="America/Chicago")).stdout.strip()
+    with open(f"{W}/screens.log", "a") as f: f.write(f"{ts} {msg}\n")
+
+
 def abort_check(OUT):
     """w344 P3.4 at monitor step 25: median doc ratio vs step 0 > 1.02 with >= 41 / 64 docs worse (scaled: >= 64 %) -> abort; w347 screen at step 50:
     pass iff median <= 1.005 and worse <= 35 x n / 62 -> SCREEN.json (+ GO_LDREF on a pass); returns the abort record or None"""
@@ -103,7 +110,9 @@ def abort_check(OUT):
         worse = sum(1 for x in rat if x > 1)
         if r["step"] == 25:
             need = -(-41 * len(rat) // 64)
-            if med > 1.02 and worse >= need: return {"rule": "w344 step 25", "step": 25, "median_ratio": med, "worse": worse, "docs": len(rat), "need": need}
+            if med > 1.02 and worse >= need:
+                if not os.path.exists(f"{OUT}/ABORT"): screens_log(f"{os.path.basename(OUT)} step 25: median {med:.4f}, worse {worse}/{len(rat)} -> ABORT (w344 rule)")
+                return {"rule": "w344 step 25", "step": 25, "median_ratio": med, "worse": worse, "docs": len(rat), "need": need}
             continue
         lim = 35 * len(rat) // 62; ok = med <= 1.005 and worse <= lim
         rec = {"rule": "w347 screen step 50", "step": 50, "median_ratio": med, "worse": worse, "docs": len(rat), "max_worse": lim, "pass": ok,
@@ -111,6 +120,8 @@ def abort_check(OUT):
         if not os.path.exists(f"{OUT}/SCREEN.json"):
             open(f"{OUT}/SCREEN.json.part", "w").write(json.dumps(rec) + "\n"); os.replace(f"{OUT}/SCREEN.json.part", f"{OUT}/SCREEN.json")
             if ok: open(f"{W}/GO_LDREF", "a").close()
+            screens_log(f"{os.path.basename(OUT)} step 50: median {med:.4f}, worse {worse}/{len(rat)} (max {lim}), mean KL ratio {rec['mean_kl_ratio']:.4f} -> "
+                        + ("PASS (training goes on to 2M rows, then requant / reads)" if ok else "FAIL (stopped at step 50)"))
         if not ok: return rec
     return None
 
@@ -176,7 +187,9 @@ def train():
         print(json.dumps(c)); r = subprocess.run([c[0], "-c", code, c[1]], input=json.dumps(c[2:]), env=env(cards), capture_output=True, text=True)
         print(r.stdout[-3000:], r.stderr[-3000:]); return r.returncode
     json.dump({"argv": sys.argv, "cmd": c, "cards": cards, "time": time.strftime("%F %T")}, open(f"{OUT}/run343.json", "a")); open(f"{OUT}/run343.json", "a").write("\n")
+    screens_log(f"{a.name} trainer start on cards {cards} ({' '.join(a.extra.split()) or 'no extra flag'}, spike skip {a.spike_skip})")
     t0 = time.time(); rc = run_watch(c, f"{OUT}/stdout.log", cards, OUT) if a.abort_rule else run(c, f"{OUT}/stdout.log", cards)
+    if not os.path.exists(f"{OUT}/ABORT"): screens_log(f"{a.name} trainer ended rc {rc} after {(time.time() - t0) / 3600:.2f} h" + ("" if rc == 0 else f" -- FAILED, see {OUT}/stdout.log"))
     if os.path.exists(f"{OUT}/ABORT"): log(f"{a.name}: ABORTED by the monitor rule: {open(f'{OUT}/ABORT').read().strip()}"); return 0
     log(f"{a.name}: trainer rc {rc} in {time.time() - t0:.0f} s")
     if rc == 0 and a.max_steps != "0": open(f"{OUT}/MAXSTEPS", "w").close()
