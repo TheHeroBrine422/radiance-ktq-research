@@ -102,6 +102,16 @@ def read_tsv(path):
     return rows
 
 
+def iter_tsv(paths):
+    """rows of many stage-A TSVs, one dict at a time (2.4 M rows do not fit comfortably as dicts)"""
+    for path in paths:
+        with open(path) as f:
+            hdr = f.readline().rstrip("\n").split("\t")
+            for l in f:
+                v = l.rstrip("\n").split("\t")
+                if len(v) == len(hdr): yield dict(zip(hdr, v))
+
+
 def read_jsonl(path):
     out = []
     if not os.path.exists(path): return out
@@ -176,18 +186,18 @@ class Search:
         self.R.run(jobs, "AM (exhaustive mask sweep)")
 
     def phase_CALM(self):
-        rows = [r for f in sorted(glob.glob(self.p("A", "AM.*.tsv"))) for r in read_tsv(f)]; rng = random.Random(4321); cal = []
+        rng = random.Random(4321); cal = []
         for V, n in zip(("v=1", "v=2"), self.cfg["n_calm"]):
-            pool = [r["spec"] for r in rows if r["spec"].startswith(V)]; cal += rng.sample(pool, min(n, len(pool)))
+            pool = [r["spec"] for r in iter_tsv(sorted(glob.glob(self.p("A", "AM.*.tsv")))) if r["spec"].startswith(V)]
+            cal += rng.sample(pool, min(n, len(pool)))
         c = self.cfg
         self.R.run(self.keff_jobs("calm", cal, c["B0_K"], 16, c["B0_nt"], 0, 555, rel=c["B0_rel"], shard=c["B0_shard"]), "CALM")
 
     def phase_PRIOR(self):
         model = json.load(open(self.p("predictor.json")))
-        rows = [r for f in sorted(glob.glob(self.p("A", "AM.*.tsv"))) for r in read_tsv(f)]
         for V in ("1", "2"):
             sc = {}
-            for r in rows:
+            for r in iter_tsv(sorted(glob.glob(self.p("A", "AM.*.tsv")))):
                 if r["spec"].startswith("v=" + V):
                     m = [x for x in r["spec"].split(";") if x.startswith("M=")][0][2:]; v = self.predict(model, r)
                     if v > sc.get(m, -1e9): sc[m] = v
@@ -208,10 +218,8 @@ class Search:
                 jobs.append((o, a))
         self.R.run(jobs, "A")
 
-    def A_rows(self):
-        rows = []
-        for f in sorted(glob.glob(self.p("A", "*.tsv"))): rows += read_tsv(f)
-        return rows
+    def A_files(self, am=True):
+        return [f for f in sorted(glob.glob(self.p("A", "*.tsv"))) if am or not os.path.basename(f).startswith("AM.")]
 
     # -- B jobs
     def keff_jobs(self, tag, specs, Ks, L, nt, first, seed, rel=None, scales=None, shard=20, dtile=False, enc="exact", B=None, sub="B0"):
@@ -254,18 +262,18 @@ class Search:
 
     # -- CAL / FIT / B0
     def phase_CAL(self):
-        rows = [r for f in sorted(glob.glob(self.p("A", "*.tsv"))) if not os.path.basename(f).startswith("AM.") for r in read_tsv(f)]
         rng = random.Random(1234); by = {}
-        for r in rows: by.setdefault(r["struct"], []).append(r)
+        for r in iter_tsv(self.A_files(am=False)): by.setdefault(r["struct"], []).append(r["spec"])
         cal = []
-        for sid in sorted(by): cal += [r["spec"] for r in rng.sample(by[sid], min(self.cfg["n_cal"], len(by[sid])))]
+        for sid in sorted(by): cal += rng.sample(by[sid], min(self.cfg["n_cal"], len(by[sid])))
         rng.shuffle(cal)
         c = self.cfg
         self.R.run(self.keff_jobs("cal", cal, c["B0_K"], 16, c["B0_nt"], 0, 555, rel=c["B0_rel"], shard=c["B0_shard"]), "CAL")
 
     def fit(self):
         """ridge fit of B0 dK (per K) on stage-A features: fitted on half the calibration specs, judged on the other half"""
-        rows = {r["spec"]: r for r in self.A_rows()}; m = self.b0_results("cal*"); mad = self.mad_b0(); model = {}
+        m = self.b0_results("cal*"); mad = self.mad_b0(); model = {}; want = set(sp for sp, _ in m)
+        rows = {r["spec"]: r for r in iter_tsv(self.A_files()) if r["spec"] in want}
         for K in self.cfg["B0_K"]:
             data = [(featvec(rows[s]), k - mad[float(K)]) for (s, kk), k in m.items() if kk == float(K) and s in rows]
             if len(data) < 50: continue
@@ -295,12 +303,11 @@ class Search:
 
     def phase_B0(self):
         model = json.load(open(self.p("predictor.json")))
-        rows = self.A_rows(); done = set(s for s, _ in self.b0_results("cal*"))
-        rows = [r for r in rows if r["spec"] not in done]
+        done = set(s for s, _ in self.b0_results("cal*"))
+        scored = sorted(((self.predict(model, r), r["spec"]) for r in iter_tsv(self.A_files()) if r["spec"] not in done), reverse=True)
         rng = random.Random(99); n = self.cfg["n_B0"]; nc = int(n * self.cfg["control_share"])
-        scored = sorted(rows, key=lambda r: -self.predict(model, r))
-        top = [r["spec"] for r in scored[:n - nc]]; rest = scored[n - nc:]
-        ctrl = [r["spec"] for r in rng.sample(rest, min(nc, len(rest)))]
+        top = [sp for _, sp in scored[:n - nc]]; rest = scored[n - nc:]
+        ctrl = [sp for _, sp in rng.sample(rest, min(nc, len(rest)))]
         self.write_list("B0_control.txt", ctrl)
         c = self.cfg; specs = top + ctrl
         self.R.run(self.keff_jobs("main", specs, c["B0_K"], 16, c["B0_nt"], 0, 555, rel=c["B0_rel"], shard=c["B0_shard"]), "B0")
