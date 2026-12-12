@@ -1,0 +1,1 @@
+{"plan_steps_in": 42, "opt_steps": 291, "V": 8, "K": 1, "windows": 291, "waits": 0, "forced": 0, "budget_gib": 40.0, "peak_reserved_gib": 11.73504638671875, "kv_bytes_per_pos": 65536, "gdn_bytes_per_stream": 153944064, "windows_per_step": {"1": 291}}
