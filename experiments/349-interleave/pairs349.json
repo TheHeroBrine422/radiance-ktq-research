@@ -1,0 +1,92 @@
+[
+ {
+  "name": "Rrot vs ctl8k (decides)",
+  "a": "/data/q27/w343/reads/ctl8k",
+  "b": "/data/q27/w349/reads/Rrot",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "Rrot vs P12",
+  "a": "/data/q27/w343/reads/P12",
+  "b": "/data/q27/w349/reads/Rrot",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "Rrot vs shipped",
+  "a": "/data/q27/w343/reads/base2.50",
+  "b": "/data/q27/w349/reads/Rrot",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "Rwide vs ctl8k (decides)",
+  "a": "/data/q27/w343/reads/ctl8k",
+  "b": "/data/q27/w349/reads/Rwide",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "Rwide vs P12",
+  "a": "/data/q27/w343/reads/P12",
+  "b": "/data/q27/w349/reads/Rwide",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "Rwide vs shipped",
+  "a": "/data/q27/w343/reads/base2.50",
+  "b": "/data/q27/w349/reads/Rwide",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "Rwide8 vs ctl8k (decides)",
+  "a": "/data/q27/w343/reads/ctl8k",
+  "b": "/data/q27/w349/reads/Rwide8",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "Rwide8 vs P12",
+  "a": "/data/q27/w343/reads/P12",
+  "b": "/data/q27/w349/reads/Rwide8",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "Rwide8 vs shipped",
+  "a": "/data/q27/w343/reads/base2.50",
+  "b": "/data/q27/w349/reads/Rwide8",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ }
+]
