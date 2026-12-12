@@ -21,7 +21,7 @@ its own dated section.
 - Reads: python path, one card, bf16 KV, scored rows only, Q 1,024: F2-CX A (decides), F2-XC A (confirms), LC-A (report / guard). Halves B are never read.
 
 ## §0 Checks (chk357.py, one pair, before anything else)
-(a) The reference (sp4 freed on the cards at lr 0; scales on qad220's own WSD 2.5e-4) is run twice (CHK-REF, CHK-REF2). The joint trainer (CHK-NEW: host
+(a) The reference = the finals-style scale heal (sp4 freed at their originals, frozen: lr 0, host offload; scales on qad220's own single WSD schedule, 2.5e-4) is run twice (CHK-REF, CHK-REF2). The joint trainer (CHK-NEW: host
 offload, lr_w 0, `--scales-lr 2.5e-4`) runs 4 steps on the same rows. PASS iff every step's train KL matches REF2 within max(1e-5 relative, 2 × |REF − REF2|)
 and the scales' lr per step is equal. (b) PASS iff CHK-NEW's trainable line says 718 vectors. (c) Peak card memory of joint (NEW), weights-only (WO) and
 joint at depth 131,072 (DEPTH: legacy mix, V 1). PASS iff all three ran their steps. (d) Resume (lead 12-12): CHK-NEW's spec stopped at step 2 and
