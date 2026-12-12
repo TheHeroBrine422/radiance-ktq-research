@@ -11,6 +11,7 @@ abort x2.0 on 2 consecutive monitors), LC-A 4k monitor2 (report only), every 25 
 KIND train NAME   NAME's spec (spec()):
                     CHK-REF / CHK-REF2   check (a) reference: sp4 freed (fp32 masters on the cards, --free-offload none) at lr 0, scales on qad220's own WSD (2.5e-4, warmup 8,
                                          last 20 % linear), 4 steps, no clipping
+                    CHK-RES              the resume check: CHK-NEW's spec, run with --stop-at 2, then resumed to step 4
                     CHK-NEW              check (a) new: the joint host-offload trainer, --free-eff-lr 0, --scales-lr 2.5e-4, 4 steps, no clip-gnorm, clip-doc weights only
                     CHK-WO               check (c): the old weights-only FTR (scales frozen), 4 steps, for peak memory
                     CHK-DEPTH            check (c): joint, --depth-test 131072, 3 steps (memory at depth; legacy mix at V 1: 8 streams at depth would park ~70 GB)
@@ -41,6 +42,7 @@ SCREEN_STEP = 50
 
 ap = argparse.ArgumentParser(); ap.add_argument("kind", choices=("train", "requant", "read")); ap.add_argument("name")
 ap.add_argument("--screen", action="store_true", help="train (grid): stop at step 50 (state.pt kept; the full run resumes from it)")
+ap.add_argument("--stop-at", type=int, default=0, help="train (the resume check): stop at this step (state.pt kept), no marker")
 ap.add_argument("--level", default=None); ap.add_argument("--sets", default="f2cxA,f2xcA,lcA"); ap.add_argument("--card", default=os.environ.get("CARD", "0"))
 ap.add_argument("--dry", action="store_true", help="train: print the trainer command, parse it with the trainer's parser, exit")
 a = ap.parse_args()
@@ -78,7 +80,7 @@ def common(script, out, Qlen, seed=1000):
 def spec(name):
     """{kind: joint | ref | wonly | measure | heal, lr_s, lr_w, seed, steps (0 = to the budget), extra}"""
     if name in ("CHK-REF", "CHK-REF2"): return {"kind": "ref", "lr_s": 2.5e-4, "lr_w": 0.0, "seed": 1000, "steps": 4, "extra": []}
-    if name == "CHK-NEW": return {"kind": "joint", "lr_s": 2.5e-4, "lr_w": 0.0, "seed": 1000, "steps": 4, "extra": [], "clip_gnorm": "0"}
+    if name in ("CHK-NEW", "CHK-RES"): return {"kind": "joint", "lr_s": 2.5e-4, "lr_w": 0.0, "seed": 1000, "steps": 4, "extra": [], "clip_gnorm": "0"}
     if name == "CHK-WO": return {"kind": "wonly", "lr_s": 0.0, "lr_w": 5e-5, "seed": 1000, "steps": 4, "extra": []}
     if name == "CHK-DEPTH": return {"kind": "joint", "lr_s": 1e-4, "lr_w": 5e-5, "seed": 1000, "steps": 3, "legacy": True, "extra": ["--depth-test", "131072"]}
     if name == "WARM": return {"kind": "joint", "lr_s": 1e-4, "lr_w": 5e-5, "seed": 1000, "steps": 30, "extra": []}
@@ -114,6 +116,7 @@ def trainer_cmd(OUT, s):
     if k in ("joint", "heal", "wonly") and not a.name.startswith("CHK"): c += ["--spike-skip", "5"]     # the checks compare 4 steps without any step guard
     if s["steps"]: c += ["--max-steps", str(s["steps"])]
     if a.screen: c += ["--max-steps", str(SCREEN_STEP)]
+    if a.stop_at: c += ["--max-steps", str(a.stop_at)]
     return c + list(s.get("extra", []))
 
 
@@ -136,6 +139,7 @@ def train():
     if os.path.exists(f"{OUT}/END357.json"): log(f"{a.name}: ended already"); return 0
     if a.screen and os.path.exists(f"{OUT}/S50.json"): log(f"{a.name}: screened already"); return 0
     if s["steps"] and os.path.exists(f"{OUT}/MAXSTEPS"): log(f"{a.name}: done already"); return 0
+    if a.stop_at and last_step(OUT) >= a.stop_at: log(f"{a.name}: at step {a.stop_at} already"); return 0
     sp = f"{OUT}/spec357.json"
     if os.path.exists(sp): assert json.load(open(sp)) == s, f"{a.name}: spec changed since the first start"
     else: json.dump(s, open(sp, "w"))
@@ -166,10 +170,11 @@ def train():
         json.dump({"status": "aborted", "rc": rc, "abort": z}, open(f"{OUT}/END357.json", "w"))
         if a.screen: json.dump({"status": "aborted", "step": z["step"]}, open(f"{OUT}/S50.json", "w"))
         events(f"{a.name} ABORTED by the chat monitor at step {z['step']} after {h:.2f} h ({tline})"); return 0
-    if s["steps"] or a.screen:
-        want = SCREEN_STEP if a.screen else s["steps"]; got = last_step(OUT)
+    if s["steps"] or a.screen or a.stop_at:
+        want = a.stop_at or (SCREEN_STEP if a.screen else s["steps"]); got = last_step(OUT)
         if rc == 0 and got >= want:
-            if a.screen: json.dump({"status": "screened", "step": got}, open(f"{OUT}/S50.json", "w"))
+            if a.stop_at: pass
+            elif a.screen: json.dump({"status": "screened", "step": got}, open(f"{OUT}/S50.json", "w"))
             else: open(f"{OUT}/MAXSTEPS", "w").close()
             events(f"{a.name} reached step {got} after {h:.2f} h ({tline})"); return 0
         events(f"{a.name} ended rc {rc} at step {got} of {want} after {h:.2f} h -- FAILED this attempt (retry = resume), see {OUT}/stdout.log"); return 1

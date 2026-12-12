@@ -24,7 +24,9 @@ its own dated section.
 (a) The reference (sp4 freed on the cards at lr 0; scales on qad220's own WSD 2.5e-4) is run twice (CHK-REF, CHK-REF2). The joint trainer (CHK-NEW: host
 offload, lr_w 0, `--scales-lr 2.5e-4`) runs 4 steps on the same rows. PASS iff every step's train KL matches REF2 within max(1e-5 relative, 2 × |REF − REF2|)
 and the scales' lr per step is equal. (b) PASS iff CHK-NEW's trainable line says 718 vectors. (c) Peak card memory of joint (NEW), weights-only (WO) and
-joint at depth 131,072 (DEPTH: legacy mix, V 1). PASS iff all three ran their steps. Everything after waits for `chk/CHK_OK`.
+joint at depth 131,072 (DEPTH: legacy mix, V 1). PASS iff all three ran their steps. (d) Resume (lead 12-12): CHK-NEW's spec stopped at step 2 and
+resumed to 4; PASS iff steps 1-2 match CHK-NEW within 1e-5 and steps 3-4 within 1e-3 relative (rounding-level: open streams' states are rebuilt from their
+prefixes). Branch snapshots under the rotation: `plancheck357.py` (CPU; 0 violations on both plans, 12-12). Everything after waits for `chk/CHK_OK`.
 
 ## §1 B_noise (bnoise357.py on run BN)
 Measurement: shipped start, sp4 at their originals, no update, the whole seed-1000 plan (about 150 steps; the brief's cap is 200). Groups: scales only (exact
