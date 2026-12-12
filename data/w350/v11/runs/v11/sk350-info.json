@@ -1,0 +1,31 @@
+{
+ "m": 131072,
+ "seed": 350,
+ "keys": [
+  "model.language_model.layers.4.mlp.down_proj",
+  "model.language_model.layers.19.self_attn.o_proj",
+  "model.language_model.layers.36.linear_attn.out_proj",
+  "model.language_model.layers.52.mlp.down_proj"
+ ],
+ "shapes": [
+  [
+   5120,
+   17408
+  ],
+  [
+   5120,
+   6144
+  ],
+  [
+   5120,
+   6144
+  ],
+  [
+   5120,
+   17408
+  ]
+ ],
+ "dtype": "float32",
+ "layout": "per document: len(keys) x m fp32, keys order",
+ "gradient": "KL-sum gradient of the document (windows summed, bf16 window grads)"
+}
