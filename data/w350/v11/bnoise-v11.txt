@@ -1,0 +1,11 @@
+v11: 1342 documents, 1993966 gen rows (to step 199), nbar 1486 rows; Gram + 2000 bootstraps in 27 s
+  rw: |G|^2 -8.076e-06 [-0.0001386, 0.0001394] (bootstraps <= 0: 1244), tr Sigma_row 1213, B_noise inf positions [5188957, inf] = inf docs; SNR at our batch (10228 positions) -0.000 [-0.002, 0.002]; top 1 % of documents carry 90% of tr Sigma
+  doc unit (w347's, docs equal): B 8499.1 docs [2615.5, inf] = 12628175 positions [3886089, inf] (bootstraps |G|^2 <= 0: 382)
+  4.mlp.down_proj: B_noise inf positions [32102911, inf], |G|^2 -2.85e-06, tr Sigma_row 176 (bootstraps |G|^2 <= 0: 373)
+  19.self_attn.o_proj: B_noise inf positions [11844501, inf], |G|^2 -8.95e-06, tr Sigma_row 778 (bootstraps |G|^2 <= 0: 354)
+  36.linear_attn.out_proj: B_noise 33023018 positions [2390663, inf], |G|^2 4.3e-06, tr Sigma_row 142 (bootstraps |G|^2 <= 0: 266)
+  52.mlp.down_proj: B_noise inf positions [2229764, inf], |G|^2 -5.69e-07, tr Sigma_row 117 (bootstraps |G|^2 <= 0: 309)
+  sketch check (pair error / (|g_a||g_b|), rms / max): 2.90e-03 / 9.21e-03, 7.80e-03 / 2.49e-02, 8.38e-03 / 4.84e-02, 3.15e-03 / 1.19e-02
+  without the 1 documents > 32768 rows (108073 rows): B_noise inf positions [2935183, inf], |G|^2 -6.277e-06 [-0.0001471, 0.0001652], tr Sigma_row 497.5, SNR at our batch -0.000 [-0.002, 0.003], top 1 % carry 76%
+  top documents of tr Sigma (rows, share): xg-fin:0 (108073, 61%), xg-fin:319 (3339, 9%), xg-fin:838 (1257, 5%), calib:2601 (1812, 3%), calib:4151 (2840, 3%), xg-fin:259 (3544, 3%)
+  step check: mean exact |G_step|^2 0.1276 vs predicted 0.3357 (ratio 0.380) over 196 steps

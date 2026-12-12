@@ -1,0 +1,25 @@
+{
+ "pairs": 268,
+ "pairs_with_doc_over_32k": 0,
+ "G2_exact_pairs": 1.8146288450736602e-05,
+ "G2_exact_pairs_ci90": [
+  2.242848228592528e-06,
+  6.097993763600818e-05
+ ],
+ "G2_sketch_same_pairs": 2.2420613925793234e-05,
+ "G2_sketch_same_pairs_ci90": [
+  3.6379688300518257e-06,
+  6.674110605268788e-05
+ ],
+ "pair_cos_mean": 0.001155198095840465,
+ "pair_cos_median": 9.808078577641115e-05,
+ "pair_cos_p5_p95": [
+  -0.004783561496546595,
+  0.009224895931215038
+ ],
+ "step_Gsq_mean": 0.1275953376328158,
+ "step_Gsq_median": 0.0075772996295126235,
+ "step_rows_mean": 10228.464285714286,
+ "trSigma_row_from_step_median": 69.79446424437248,
+ "trSigma_row_from_step_mean": 1182.5153967593765
+}

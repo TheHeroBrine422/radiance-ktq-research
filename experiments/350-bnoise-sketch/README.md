@@ -22,3 +22,7 @@ $PY -I code/experiments/350-bnoise-sketch/bnoise350.py v11=runs/v11 --json ana/b
 Estimator (row-weighted, = the trainer's step gradient Σg / Σn): |G|² = Σ_{a≠b} K_ab / Σ_{a≠b} n_a n_b; h_d = g_d − n_d G; tr Σ_row = mean |h_d|² / n̄;
 a batch of R positions has E|Ĝ − G|² = tr Σ_row / R, so B_noise = tr Σ_row / |G|² positions and SNR(R) = R / B_noise.
 Window note: like BN2-v11 the gradient is the trainer's (8k windows, state carried, gradient detached between windows): a measurement, not a training run.
+
+Result (V1.1 start, 12-12; raw in `data/w350/v11/`): |G|² = −8.1e-6 [−1.4e-4, 1.4e-4] over 1,342 documents (unresolved), tr Σ_row 1,213 →
+B_noise ≥ 5.2M positions (90 % lower bound), SNR at our 10.2k-position batch ≤ 0.002; exact consecutive-pair check (`pairchk350.py`) |G|² 1.8e-5
+[2.2e-6, 6.1e-5] → B ≈ 3.9M positions with the median per-step noise. Shipped-level point and FV step-40 point: see the w350 report / screens.log.
