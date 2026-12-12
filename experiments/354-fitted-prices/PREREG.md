@@ -20,3 +20,9 @@ CI crosses 1 or F2-XC A fails), inconclusive, null (CI covers 1 tightly), negati
 Price passes: w214's training plan (pool train214 = 20 % of the calib qad pool + xc8k / tr32k chunks; never F2 / LC / LD / verify), cap 262,144 (whole
 documents), window 8,192 tokens, state detached between windows, bf16-activation forward. Price model: the V3 search history (#183 coordinator dir v3b),
 search-role slices only (s173*, s186*, s190*, s195s*, s195c*: fit / search pool documents); final750, ver3*, t183, t186n dropped.
+
+## Amendment 1 (12-12 ~10:35 AM CT, before any fit on real prices or any read)
+- The price model is fitted **per size band** on that band's search-history pairs with that size's pass as the feature source (2.50 arm: pairs of size bands
+  2.0–2.75; 3.00: 3.0–3.25; 4.00: 3.5–4.5), so a size's arms do not wait for the other passes. Model pick per band as above (M2 vs M3 by LORO R^2).
+- The passes price on importance-sampled segments (p = min(1, rows / 4096) for K +- 1/2, rows / 16384 for the streamed candidates), 45 steps (~340k rows).
+- One swj pass per arm (two cards in parallel) instead of one per size.

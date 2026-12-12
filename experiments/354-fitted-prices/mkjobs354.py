@@ -42,12 +42,10 @@ def arms(size, names):
                        f"{A}/{c}_full_K.tsv {d}/jobs --first {a} --last {b} --config $CODE/tools/pipeline/config/v3.toml --seed-offset 0 --card 0")
         need = ",".join(f"{QD}/W354-Q-{c}-c{i}.done" for i in range(4))
         out.append(f"W354-ASM-{c}\t@cpu @mem=3 @needs={need} {PP} RXQ_CONFIG=$CODE/tools/pipeline/config/v3.toml $PY $CODE/experiments/323-break-queue/asm323.py {size} {d}/level {d}/jobs")
-    need = ",".join(f"{QD}/W354-ASM-{size}-{nm}.done" for nm in names)
-    srcs = " ".join(f"{size}-{nm}={A}/{size}-{nm}/level:level" for nm in names)
-    out.append(f"W354-SWJ-{size}-arms\t@mem=25 @needs={need} bash $CODE/experiments/323-break-queue/swj323.sh {A}/swj-{size} {srcs}")
     for nm in names:
         c = f"{size}-{nm}"; d = f"{A}/{c}"
-        out.append(f"W354-APPLY-{c}\t@cpu @mem=4 @needs={QD}/W354-SWJ-{size}-arms.done {PP} $PY -m rxq.post apply {d}/level {A}/swj-{size}/{c},{d}/level/c9 {d}/final && touch {d}/final/.done")
+        out.append(f"W354-SWJ-{c}\t@mem=25 @needs={QD}/W354-ASM-{c}.done bash $CODE/experiments/323-break-queue/swj323.sh {A}/swj-{c} {c}={d}/level:level")
+        out.append(f"W354-APPLY-{c}\t@cpu @mem=4 @needs={QD}/W354-SWJ-{c}.done {PP} $PY -m rxq.post apply {d}/level {A}/swj-{c}/{c},{d}/level/c9 {d}/final && touch {d}/final/.done")
         out.append(f"W354-E-{c}\t@mem=35 @needs={d}/final/.done $PY /data/q27/w343/code/experiments/343-ftr-long-context/run343.py read w354-{c} --size {size} --level {d}/final --sets f2cxA,f2xcA --card $CARD")
     return out
 
