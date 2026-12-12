@@ -15,7 +15,7 @@ negligible (embedding lookup) · `P` = prefill compute (`gemm_us`, scored by the
 but the user cares and may test it) · `P+D` = both (`?` = expected, not yet timed) · `speed` = the experiment is
 itself a speed measurement · `n/a` = no model change (eval, data, tooling).
 
-Next free number: **344**.
+Next free number: **345**.
 
 | # | title | area | runtime | status | started | updated | result | folder |
 |---|---|---|---|---|---|---|---|---|
@@ -449,3 +449,4 @@ Next free number: **344**.
 | 341 | w353 GDN state f16 at 4.00 / 5.00 bpw: native-flag reads (LD-A, LC-A, F-CX A), per-token emulation, and a true generation-time comparison (also at 2.50) | runtime | **done 12-12** (LD-A 5.00 pending, auto verdict)| native f16 / f32 HL: 4.00 LD-A 1.0013 [0.9999, 1.0038] flat to 128k+, LC-A 0.998 / 1.002, F-CX A 0.9997; 5.00 LC-A 0.992 / 0.972, F-CX A 1.0018 (1 tail doc, ratio of means 1.017 → 1.006 without it; unverified). Per-token emulation 4.00: 1.0033 / 0.9945 / 1.0030. **Real generation (radiance decode path, speculation off, 20 LC-A turns): KL(f32 ‖ f16) 2.8e-4 / 2.6e-4 / 3.1e-4 per token at 2.50 / 4.00 / 5.00 vs the f32-vs-f32 control (different prefill chunk) 3.2e-4 / 3.1e-4 → f16 sits at the numerical floor at every size** (the per-token emulation's +1.3 % on LC-A at 2.50 overstated the real cost). No growth of the relative cost with bpw | 12-12 | — | — | exp/w353 |
 | 342 | w354 allocation from fitted prices: single-pass first- + second-order (Fisher) gradient prices for all tensors (no f32 G), f2s + depth + family as features, fitted on the V3 search history; knapsack at 2.50 / 3.00 / 4.00 vs the shipped pick on F2 | allocation | none | running | 12-12 | — | — | exp/w354 |
 | 343 | w355 decode-code search to dominate mad: design space (≤ ~4–5 VALU / weight on gfx1201), C enumerator + Viterbi K_eff proxy at K 2–5, real-tensor check, HIP microbench (c1 / c8 / prefill / MoE shapes); Opus high writes the code, the lead runs colo + box2; output the per-K (quality, time) frontier | format / kernels | decode | running | 12-12 | — | — | exp/w355 |
+| 344 | w356 joint FTR (freed weights + all trunk scales, the intended recipe; every FTR run since w316 trained weights only): trainer default fix + checks, sp4 joint vs weights-only, then the equal-card-hour screen heal-only vs joint-FTR → heal | QAD / FTR | none | running | 12-12 | — | — | exp/w356 |
