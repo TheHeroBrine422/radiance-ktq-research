@@ -39,5 +39,10 @@ L("W351-SEEDPICK", f"@cpu @mem=4 @needs={','.join(f'{W}/runs/{c}/END351.json' fo
 L("W351-BEST", f"@cpu @mem=4 @needs={','.join(f'{W}/ana/{c}.final' for c in GRID)} $PY {A} --best ; test -e {W}/best.json")
 for c in ("S1", "S2"): cell(c, f"{READY},{W}/seedpick.json", 60)
 L("W351-ROWS-v11", f"@cpu @mem=35 @needs={W}/best.json bash {SOLO} bash {P343}/lcrows343.sh w351-v11 /data/q27/w340/lv/v11-2.50/trunk ; test -s {ROWS}/w351-v11-lcA.npz")
+L("W351-LCS", f"@cpu @mem=24 @needs={READY},{W}/best.json W343_DIRECT=1 bash {PAIR} run W351LCS $PY {C}/351-batch-queue/lcs351.py ; test -e {W}/lcs/READY")
 for c in ("G4", "V11h", "V11x1"): cell(c, f"{READY},{W}/best.json", 60)
+L("W351-E-base-lcs", f"@cpu @mem=35 @needs={W}/lcs/READY bash {SOLO} $PY {R} read base-lcs --level /data/q27/w214/lv/2.50/trunk --sets lcsA ; test -s {W}/reads/base-lcs/eval-lcsA.json")
+for k in (1, 2):
+    L(f"W351-E-TOP{k}-lcs", f"@cpu @mem=35 @needs={W}/lcs/READY,{W}/best.json bash {SOLO} $PY {R} read TOP{k} --sets lcsA ; test -e {W}/reads/TOP{k}.ok")
+L("W351-ANA-lcs", f"@cpu @mem=4 @needs={W}/reads/base-lcs/eval-lcsA.json,{W}/reads/TOP1.ok,{W}/reads/TOP2.ok $PY {A} --lcs ; test -e {W}/ana/ana.json")
 print("\n".join(out))

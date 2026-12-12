@@ -159,15 +159,22 @@ def requant():
 
 
 def read():
-    names = a.sets.split(","); OUT = f"{W}/reads/{a.cell}"; os.makedirs(OUT, exist_ok=True)
+    names = a.sets.split(","); tok = None
+    if a.cell in ("TOP1", "TOP2"):                          # stage 4 LCS-A reads: best.json's top two end-of-run grid cells
+        tok = f"{W}/reads/{a.cell}.ok"; c = json.load(open(f"{W}/best.json"))["top2"][int(a.cell[3]) - 1]
+        a.cell = f"{c}-2.84e+06-lcs"; a.level = f"{W}/lv/{c}-2.84e+06/trunk"
+    OUT = f"{W}/reads/{a.cell}"; os.makedirs(OUT, exist_ok=True)
     assert all(n in SETS for n in names), (names, list(SETS))
-    if all(os.path.exists(f"{OUT}/eval-{n}.json") for n in names): log("read done already"); return 0
+    if all(os.path.exists(f"{OUT}/eval-{n}.json") for n in names):
+        if tok: open(tok, "w").write(a.cell + "\n")
+        log("read done already"); return 0
     c = common(f"{Q}/w323/code/experiments/323-break-queue/qad323.py", OUT, a.level, "1024") + ["--snap-at", "none"]
     c += ["--eval-only", "sets", "--eval-sets", ",".join(f"{n}={SETS[n][0]}@{SETS[n][1]}" for n in names)]
     rc = run(c, f"{OUT}/stdout.log", a.card)
     ok = rc == 0 and all(os.path.exists(f"{OUT}/eval-{n}.json") for n in names)
     log(f"{a.cell}: read {'done' if ok else 'FAILED'} rc {rc}")
     if not ok: events(f"{a.cell} read FAILED rc {rc} ({','.join(names)}), see {OUT}/stdout.log")
+    elif tok: open(tok, "w").write(a.cell + "\n")
     return 0 if ok else 1
 
 

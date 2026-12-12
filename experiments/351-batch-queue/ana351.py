@@ -8,6 +8,7 @@ vs their seed-1000 twin; G4: vs its source cell) -> ana/ana.json; LC-A turn slop
 --events NAME   append NAME's verdict line (NAME = CELL-raw-1.4e+06 | CELL-2.84e+06) to /data/q27/w351/events.log
 --final CELL    write ana/CELL.final (the cell's last read is in)
 --seedpick      once all 9 grid cells have END351.json: seedpick.json (RULES.md: eligible = not aborted and chatmon x <= 1.10 at the end; lowest fixed-eval ratio)
+--lcs           append the LCS-A lines (best two end cells vs shipped on the self-written LC panel's A half)
 --best          once all 9 grid cells have ana/CELL.final: best.json (chat-safe = LC-A vs shipped HL <= 1.10 and CI upper <= 1.30; lowest F2-CX A HL)"""
 import glob, json, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); PY = sys.executable
@@ -169,6 +170,11 @@ with open(f"{A}/frontier.md", "w") as f:
 # ---- actions
 if "--events" in arg:
     nm = arg[arg.index("--events") + 1]; c, ck = nm.split("-", 1); event(line(c, ck))
+if "--lcs" in arg:
+    for k, v in sorted(RES.items()):
+        if k.endswith("(LCS-A)") and isinstance(v.get("lcsA"), dict) and "hl" in v["lcsA"]:
+            z = v["lcsA"]; event(f"LCS-A (self-written LC panel) {k}: HL {z['hl']:.4f} [{z['ci'][0]:.4f}, {z['ci'][1]:.4f}] ({z['worse']}/{z['docs']} worse), mean log ratio "
+                                 f"{z['mean_log_ratio']:+.4f} [{z['mlr_ci'][0]:+.4f}, {z['mlr_ci'][1]:+.4f}], tails " + (", ".join(f"{d}: x{r}, +{x}" for d, r, x in z["tail1210"][:4]) or "none"))
 if "--final" in arg:
     c = arg[arg.index("--final") + 1]; open(f"{A}/{c}.final", "w").write("read\n")
 if "--seedpick" in arg and not os.path.exists(f"{W}/seedpick.json") and all(c in end for c in GRID):
