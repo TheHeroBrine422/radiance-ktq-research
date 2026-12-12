@@ -156,27 +156,38 @@ def fam_of(u): return u.split(".")[2]
 def depth_of(u): return int(u.split(".")[1]) / 63.0
 
 
+DQ = ("dq0", "dq1", "dq2", "dq3")                                   # depth quartiles (layers 0-15, 16-31, 32-47, 48-63)
+KB = ("K<2", "K2-3", "K3-4", "K>=4")                                 # the unit's K at the priced point
+
+
+def kbin(K): return KB[0] if K < 2 else KB[1] if K < 3 else KB[2] if K < 4 else KB[3]
+
+
 def feature_names():
-    n = ["e2"] + [f"e2|{f}" for f in FAMS] + ["e2*depth", "e2*K", "m1"] + [f"f2s|{f}" for f in FAMS] + ["f2s*depth"] + [f"nv|{f}" for f in FAMS] + ["nv*depth"]
+    """price features; every one but m1 is >= 0 and falls with K, and the fit keeps their weights >= 0 (NNLS), so every fitted price curve falls with K"""
+    n = ["e2"] + [f"e2|{f}" for f in FAMS] + [f"e2|{q}" for q in DQ] + [f"e2|{k}" for k in KB] + ["m1"]
+    n += [f"f2s|{f}" for f in FAMS] + [f"f2s|{q}" for q in DQ] + [f"nv|{f}" for f in FAMS] + [f"nv|{q}" for q in DQ]
     return n
 
 
 def unit_feats(F, u, K):
     """phi vector of unit u at K (feature_names order)"""
-    e = F.e2(u, K); f = F.fs(u, K); fa = fam_of(u); dp = depth_of(u)
+    e = F.e2(u, K); f = F.fs(u, K); fa = fam_of(u); q = DQ[int(u.split(".")[1]) // 16]; kb = kbin(K)
     nv = F.maps["2.50"][u]["rows"] * F.maps["2.50"][u]["cols"] * 4.0 ** (-K) * 1e-9          # physics-free baseline: numel x 2^-2K
-    v = [e] + [e if fa == x else 0.0 for x in FAMS] + [e * dp, e * K, F.m1(u, K)] + [f if fa == x else 0.0 for x in FAMS] + [f * dp] + [nv if fa == x else 0.0 for x in FAMS] + [nv * dp]
-    return np.array(v)
+    v = [e] + [e * (fa == x) for x in FAMS] + [e * (q == x) for x in DQ] + [e * (kb == x) for x in KB] + [F.m1(u, K)]
+    v += [f * (fa == x) for x in FAMS] + [f * (q == x) for x in DQ] + [nv * (fa == x) for x in FAMS] + [nv * (q == x) for x in DQ]
+    return np.array(v, float)
 
 
+E2F = [f"e2|{f}" for f in FAMS] + [f"e2|{q}" for q in DQ] + [f"e2|{k}" for k in KB]
 MODELS = {                                                           # nested feature sets (names in feature_names)
     "M0_e2": ["e2"],
-    "M1_e2fam": [f"e2|{f}" for f in FAMS] + ["e2*depth", "e2*K"],
-    "M2_e2fam_m1": [f"e2|{f}" for f in FAMS] + ["e2*depth", "e2*K", "m1"],
-    "M3_full": [f"e2|{f}" for f in FAMS] + ["e2*depth", "e2*K", "m1"] + [f"f2s|{f}" for f in FAMS] + ["f2s*depth"],
-    "M4_f2s": [f"f2s|{f}" for f in FAMS] + ["f2s*depth"],
+    "M1_e2fam": E2F,
+    "M2_e2fam_m1": E2F + ["m1"],
+    "M3_full": E2F + ["m1"] + [f"f2s|{f}" for f in FAMS] + [f"f2s|{q}" for q in DQ],
+    "M4_f2s": [f"f2s|{f}" for f in FAMS] + [f"f2s|{q}" for q in DQ],
     "M5_m1": ["m1"],
-    "M6_naive": [f"nv|{f}" for f in FAMS] + ["nv*depth"],
+    "M6_naive": [f"nv|{f}" for f in FAMS] + [f"nv|{q}" for q in DQ],
 }
 
 
@@ -228,9 +239,13 @@ def build_pairs(z, feats, units, min_docs=20):
     return out
 
 
-def ridge(X, y, lam):
-    sc = np.sqrt((X ** 2).mean(0)) + 1e-30; Xs = X / sc
-    w = np.linalg.solve(Xs.T @ Xs + lam * np.eye(X.shape[1]), Xs.T @ y)
+def ridge(X, y, lam, cols=None):
+    """ridge on column-RMS-scaled features; weights >= 0 for every column but m1 (scipy lsq_linear on the ridge-augmented system)"""
+    from scipy.optimize import lsq_linear
+    sc = np.sqrt((X ** 2).mean(0)) + 1e-30; Xs = X / sc; p = X.shape[1]
+    lo = np.array([-np.inf if (cols and cols[j] == "m1") else 0.0 for j in range(p)])
+    A = np.vstack([Xs, math.sqrt(lam) * np.eye(p)]); b = np.concatenate([y, np.zeros(p)])
+    w = lsq_linear(A, b, bounds=(lo, np.full(p, np.inf))).x
     return w / sc
 
 
@@ -246,7 +261,7 @@ def evaluate(pairs, names, cols, lam):
     for r in rounds:
         te = np.array([p["round"] == r for p in pairs]); tr = ~te
         if tr.sum() < 10 or te.sum() < 5: continue
-        w = ridge(X[tr], y[tr], lam); pred[te] = X[te] @ w
+        w = ridge(X[tr], y[tr], lam, cols); pred[te] = X[te] @ w
         res["by_round"][r] = {"n": int(te.sum()), "r2": float(1 - ((y[te] - pred[te]) ** 2).sum() / ((y[te] - y[te].mean()) ** 2).sum()), "spearman": spearman(pred[te], y[te])}
     ok = np.array([p["round"] in res["by_round"] for p in pairs])
     res["loro"] = {"n": int(ok.sum()), "r2": float(1 - ((y[ok] - pred[ok]) ** 2).sum() / ((y[ok] - y[ok].mean()) ** 2).sum()), "spearman": spearman(pred[ok], y[ok]),
@@ -254,10 +269,10 @@ def evaluate(pairs, names, cols, lam):
     hv = [i for i, p in enumerate(pairs) if p["yA"] is not None and p["yB"] is not None]
     XA = np.array([[pairs[i]["xA"][names.index(c)] for c in cols] for i in hv]); XB = np.array([[pairs[i]["xB"][names.index(c)] for c in cols] for i in hv])
     yA = np.array([pairs[i]["yA"] for i in hv]); yB = np.array([pairs[i]["yB"] for i in hv])
-    w = ridge(XA, yA, lam); pB = XB @ w
+    w = ridge(XA, yA, lam, cols); pB = XB @ w
     res["halves"] = {"n": len(hv), "r2_B": float(1 - ((yB - pB) ** 2).sum() / ((yB - yB.mean()) ** 2).sum()), "spearman_B": spearman(pB, yB),
                      "noise_ceiling_spearman_yA_yB": spearman(yA, yB)}
-    w = ridge(X, y, lam); res["w"] = dict(zip(cols, w.tolist()))
+    w = ridge(X, y, lam, cols); res["w"] = dict(zip(cols, w.tolist()))
     std = X.std(0); res["contrib_std"] = dict(zip(cols, (np.abs(w) * std).tolist()))
     return res
 
@@ -275,13 +290,13 @@ def fit(a):
            "by_pass": {s: sum(band_pass(p["size"]) == s for p in pairs) for s in feats}, "models": {}}
     for nm, cols in MODELS.items():
         best = None
-        for lam in (1e-3, 1e-2, 1e-1, 1.0, 10.0):
+        for lam in (1e-2, 1e-1, 1.0, 10.0, 100.0, 1000.0):
             r = evaluate(pairs, names, cols, lam)
             if best is None or r["loro"]["r2"] > best["loro"]["r2"]: best = r
         out["models"][nm] = best
         print(nm, json.dumps({"lam": best["lam"], "loro": best["loro"], "halves": best["halves"]}), flush=True)
     # f2s added once the gradient price is in: paired comparison M2 vs M3 on the leave-one-round-out squared errors (bootstrap over pairs grouped by slice)
-    out["pick"] = max(("M2_e2fam_m1", "M3_full"), key=lambda m: out["models"][m]["loro"]["r2"])
+    out["pick"] = max(("M1_e2fam", "M2_e2fam_m1", "M3_full"), key=lambda m: out["models"][m]["loro"]["r2"])      # PREREG amendment 2
     json.dump(out, open(a.out, "w"), indent=1)
     np.savez_compressed(a.out.replace(".json", "-pairs.npz"), x=np.array([p["x"] for p in pairs]), y=np.array([p["y"] for p in pairs]),
                         round=np.array([p["round"] for p in pairs]), slice=np.array([p["slice"] for p in pairs]), size=np.array([p["size"] for p in pairs]),

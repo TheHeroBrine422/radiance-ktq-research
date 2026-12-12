@@ -26,3 +26,9 @@ search-role slices only (s173*, s186*, s190*, s195s*, s195c*: fit / search pool 
   2.0–2.75; 3.00: 3.0–3.25; 4.00: 3.5–4.5), so a size's arms do not wait for the other passes. Model pick per band as above (M2 vs M3 by LORO R^2).
 - The passes price on importance-sampled segments (p = min(1, rows / 4096) for K +- 1/2, rows / 16384 for the streamed candidates), 45 steps (~340k rows).
 - One swj pass per arm (two cards in parallel) instead of one per size.
+
+## Amendment 2 (12-12 ~11:05 AM CT, after a code test of the fit on the 10-step partial 2.50 prices, before the full pass, any final fit or any read)
+- The unconstrained ridge gave negative weights (e.g. on attn_k e2 and several f2s families) that the knapsack exploited (200 / 336 units at the menu edge).
+  Features are now all non-negative and fall with K (e2 / f2s / naive split by family, depth quartile and K bin; no signed interaction terms) and the fit is
+  ridge NNLS (scipy lsq_linear, weights >= 0; the first-order move curve m1 alone is signed), so every fitted price curve falls with K. Ridge grid 1e-2 .. 1e3.
+- The fitted arm's model = the best leave-one-round-out R^2 among M1 (e2 x family / depth / K bins), M2 (+ m1) and M3 (+ f2s).
