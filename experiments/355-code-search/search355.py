@@ -31,7 +31,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MAD = "v=1;i=0;A=d0474b;B=2545f491;o=-;o=-;o=-;t=bs;M=3f3f3f3f"
 CFG = {
     "cap": 4, "n_A": 3000, "A_chunk": 1500, "AM_chunk": 20000, "n_calm": [1000, 500], "n_prior": 256, "pmask": 0.7,
-    "n_cal": 20, "n_B0": 20000, "control_share": 0.1, "B0_K": [2, 4], "B0_nt": 64, "B0_rel": [0.9, 1.0, 1.1], "B0_shard": 20,
+    "n_cal": 20, "n_B0": 20000, "n_B0V_per_valu": 1000, "n_B0V_per_struct": 20, "LS_strat": True, "control_share": 0.1, "B0_K": [2, 4], "B0_nt": 64, "B0_rel": [0.9, 1.0, 1.1], "B0_shard": 20,
     "LS_gens": 3, "LS_elites": 200, "LS_children": 10,
     "N1": 300, "B1_K": [2, 2.5, 3, 3.5, 4, 5], "B1_nt": 512, "B1_first": 1000, "B1_rel": [0.9, 0.95, 1.0, 1.05, 1.1], "B1_shard": 2,
     "N2_top": 12, "B2_K": [2, 2.5, 3, 3.5, 4, 5], "B2_nt": 4096, "B2_chunk": 1024,
@@ -312,20 +312,45 @@ class Search:
         c = self.cfg; specs = top + ctrl
         self.R.run(self.keff_jobs("main", specs, c["B0_K"], 16, c["B0_nt"], 0, 555, rel=c["B0_rel"], shard=c["B0_shard"]), "B0")
 
+    def phase_B0V(self):
+        """lead 12-12 (user): B0 took the global top by predicted dK, which favours high-VALU programs. Add a VALU-stratified batch:
+        per VALU class the top n_B0V_per_valu and per structure the top n_B0V_per_struct by predicted dK, not already scored in B0."""
+        model = json.load(open(self.p("predictor.json"))); c = self.cfg
+        done = set(s for s, _ in self.b0_results("*"))
+        byv, bys = {}, {}
+        for r in iter_tsv(self.A_files()):
+            sp = r["spec"]
+            if sp in done: continue
+            pr = self.predict(model, r)
+            byv.setdefault(valu_of(sp), []).append((pr, sp)); bys.setdefault(struct_key(sp), []).append((pr, sp))
+        pick = []
+        for v in byv.values(): pick += [sp for _, sp in sorted(v, reverse=True)[:c["n_B0V_per_valu"]]]
+        for v in bys.values(): pick += [sp for _, sp in sorted(v, reverse=True)[:c["n_B0V_per_struct"]]]
+        pick = list(dict.fromkeys(pick)); self.write_list("B0V.txt", pick)
+        log(self.root, f"B0V: {len(pick)} specs over {len(byv)} VALU classes / {len(bys)} structures")
+        self.R.run(self.keff_jobs("mainv", pick, c["B0_K"], 16, c["B0_nt"], 0, 555, rel=c["B0_rel"], shard=c["B0_shard"]), "B0V")
+
     # -- LS
-    def elites(self, n):
+    def elites(self, n, strat=False):
         """best B0 specs: per structure, by the mean dK over the B0 rates (all B0 / LS files)"""
         m = self.b0_results("*"); mad = self.mad_b0(); by = {}
         for (s, K), k in m.items():
             if s == MAD or s.startswith("ref="): continue
             if K in mad: by.setdefault(s, {})[K] = k - mad[K]
         full = {s: float(np.mean(list(d.values()))) for s, d in by.items() if len(d) == len(self.cfg["B0_K"])}
-        return sorted(full, key=lambda s: -full[s])[:n], full
+        order = sorted(full, key=lambda s: -full[s])
+        if not strat: return order[:n], full
+        cls = {}
+        for s in order: cls.setdefault(valu_of(s), []).append(s)
+        q = max(1, -(-n // max(1, len(cls)))); pick = []        # equal quota per VALU class (lead 12-12), then fill by global rank
+        for v in cls.values(): pick += v[:q]
+        pick = list(dict.fromkeys(pick + order))[:n]
+        return pick, full
 
     def phase_LS(self):
         c = self.cfg
         for g in range(c["LS_gens"]):
-            el, _ = self.elites(c["LS_elites"])
+            el, _ = self.elites(c["LS_elites"], strat=c.get("LS_strat", False))
             par = self.write_list(f"LS.g{g}.parents.txt", el)
             kids = self.p("LS", f"g{g}.kids.txt")
             self.R.run([(kids, ["mutate", f"specs={par}", f"n={c['LS_children']}", f"seed={seed_of(kids)}", f"out={kids}"])], f"LS g{g} mutate")
@@ -445,7 +470,7 @@ def valu_of(spec):
     return c / 2 if V == 2 else c
 
 
-PHASES = ["AM", "REF", "CALM", "FITM", "PRIOR", "A", "CAL", "FIT", "B0", "LS", "B1", "B1E", "B2", "LX"]
+PHASES = ["AM", "REF", "CALM", "FITM", "PRIOR", "A", "CAL", "FIT", "B0", "B0V", "LS", "B1", "B1E", "B2", "LX"]
 
 
 def main():
@@ -467,7 +492,7 @@ def main():
         if a.only and ph != a.only: continue
         log(a.root, f"== phase {ph}")
         {"AM": S.phase_AM, "REF": S.phase_REF, "CALM": S.phase_CALM, "FITM": S.fit, "PRIOR": S.phase_PRIOR, "A": S.phase_A, "CAL": S.phase_CAL,
-         "FIT": S.fit, "B0": S.phase_B0, "LS": S.phase_LS, "B1": S.phase_B1, "B1E": S.phase_B1E, "B2": S.phase_B2, "LX": S.phase_LX}[ph]()
+         "FIT": S.fit, "B0": S.phase_B0, "B0V": S.phase_B0V, "LS": S.phase_LS, "B1": S.phase_B1, "B1E": S.phase_B1E, "B2": S.phase_B2, "LX": S.phase_LX}[ph]()
         if ph == a.until: break
     log(a.root, "search355: stopped after " + (a.only or a.until))
 
