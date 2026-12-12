@@ -1,0 +1,17 @@
+memory:
+  host-headroom-mib: 4096
+server:
+  host: 127.0.0.1
+  port: 8356
+  kernels: "libr4d,libavx,ktqi,spechub"
+models:
+  qwen3.8-27b:
+    model: /hero/q27/queue/rel/host-emb/qwen3.8-27b-exl3-v3-4.00bpw.rad
+    tp: 1
+    kv-cache-dtype: bf16
+    max-model-len: 17408
+    max-num-seqs: 1
+    max-num-batched-tokens: 2048
+    num-speculative-tokens: 0
+    state-cache-dtype: f16
+    embedding-placement: ram

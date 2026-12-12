@@ -1,0 +1,51 @@
+{
+ "model": "/hero/q27/queue/rel/host-emb/qwen3.8-27b-exl3-v3-5.00bpw.rad",
+ "reference": "/data/q27/models/qwen38-27b-bf16",
+ "ref_dir": "/data/q27/w346/sub/lcA/golden",
+ "ref_form": "top-512 + tail",
+ "corpus": "/data/q27/pools335/lc/corpus.jsonl",
+ "created": "2026-12-12T09:52:12Z",
+ "docs": 20,
+ "percentile": "linear interpolation between order statistics",
+ "all": {
+  "positions": 98921,
+  "kld": {
+   "mean": 0.012337290420634736,
+   "median": 0.000825364317279309,
+   "p90": 0.01094738021492958,
+   "p95": 0.0223986953496933,
+   "p99": 0.10122398287057893,
+   "p99_9": 1.7921678638458602,
+   "p99_99": 12.010917606358422,
+   "max": 23.658462524414062
+  },
+  "top1_agreement": 0.9757078881127365,
+  "ppl": {
+   "candidate": 16.116504850345898,
+   "reference": 16.37280659682362,
+   "ratio": 0.984345888106475
+  }
+ },
+ "by_source": {
+  "wildchat": {
+   "positions": 98921,
+   "kld": {
+    "mean": 0.012337290420634736,
+    "median": 0.000825364317279309,
+    "p90": 0.01094738021492958,
+    "p95": 0.0223986953496933,
+    "p99": 0.10122398287057893,
+    "p99_9": 1.7921678638458602,
+    "p99_99": 12.010917606358422,
+    "max": 23.658462524414062
+   },
+   "top1_agreement": 0.9757078881127365,
+   "ppl": {
+    "candidate": 16.116504850345898,
+    "reference": 16.37280659682362,
+    "ratio": 0.984345888106475
+   },
+   "docs": 20
+  }
+ }
+}
