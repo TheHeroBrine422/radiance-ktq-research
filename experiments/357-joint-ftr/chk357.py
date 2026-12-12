@@ -89,4 +89,8 @@ if __name__ == "__main__":
         for n in NAMES:
             rc = subprocess.run([PY, RUN, "train"] + n).returncode
             print(n, "rc", rc, flush=True)
-    sys.exit(compare())
+    try: sys.exit(compare())
+    except Exception as e:                                   # no CHK_OK: the chain stays stopped; say so in events.log
+        ts = subprocess.run(["date", "+%m-%d %I:%M %p %Z"], capture_output=True, text=True, env=dict(os.environ, TZ="America/Chicago")).stdout.strip()
+        with open(f"{W}/events.log", "a") as f: f.write(f"{ts} CHECKS ERROR (comparison crashed: {e!r}): no CHK_OK, the W357 chain stays stopped\n")
+        raise

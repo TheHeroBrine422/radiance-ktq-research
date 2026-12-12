@@ -40,6 +40,7 @@ SETS = {"f2cxA": (f"{Q}/pools338/cx/golden", f"{Q}/pools314b/f2cxA.json"), "f2xc
 LR_S = {"H": 2.5e-4, "M": 1e-4, "L": 5e-5}; LR_W = {"L": 2.5e-5, "M": 5e-5, "H": 1e-4}
 GRID = [f"J{s}{w}" for s in "HML" for w in "LMH"]
 SCREEN_STEP = 50
+EXPECT_TRAINABLE = {"joint": 718, "ref": 718, "measure": 718, "wonly": 4, "heal": 720}   # run.log "trainable: N vectors" (w356: 714 scale vectors + 4 masters; heal 720)
 
 ap = argparse.ArgumentParser(); ap.add_argument("kind", choices=("train", "requant", "read")); ap.add_argument("name")
 ap.add_argument("--screen", action="store_true", help="train (grid): stop at step 50 (state.pt kept; the full run resumes from it)")
@@ -138,6 +139,7 @@ def last_step(OUT):
 def train():
     OUT = f"{W}/runs/{a.name}"; os.makedirs(OUT, exist_ok=True); s = spec(a.name)
     if os.path.exists(f"{OUT}/END357.json"): log(f"{a.name}: ended already"); return 0
+    if os.path.exists(f"{OUT}/TRAINABLE_MISMATCH"): log(f"{a.name}: trainable mismatch, stopped (see events.log)"); return 0
     if a.screen and os.path.exists(f"{OUT}/S50.json"): log(f"{a.name}: screened already"); return 0
     if s["steps"] and os.path.exists(f"{OUT}/MAXSTEPS"): log(f"{a.name}: done already"); return 0
     if a.stop_at and last_step(OUT) >= a.stop_at: log(f"{a.name}: at step {a.stop_at} already"); return 0
@@ -166,6 +168,10 @@ def train():
     with open(f"{OUT}/wall357.jsonl", "a") as f: f.write(json.dumps({"start": t0, "hours": h, "cards": cards, "rc": rc, "screen": a.screen}) + "\n")
     tl = [l for l in open(f"{OUT}/run.log") if "trainable:" in l] if os.path.exists(f"{OUT}/run.log") else []
     tline = tl[-1].strip()[9:] if tl else "no trainable line"
+    want_n = EXPECT_TRAINABLE.get(s["kind"]); got_n = int(tline.split("trainable: ")[1].split()[0]) if "trainable: " in tline else None
+    if want_n is not None and got_n is not None and got_n != want_n:      # user 12-12: a run whose trainable set does not match is stopped and reported, not read
+        open(f"{OUT}/TRAINABLE_MISMATCH", "w").write(tline + "\n"); settle(a.name, f"trainable {got_n} != {want_n}")
+        events(f"{a.name} TRAINABLE MISMATCH ({tline}; expected {want_n} vectors): STOPPED, not read -- the chain after it waits for the lead"); return 0
     if os.path.exists(f"{OUT}/ABORT351.json"):
         z = json.load(open(f"{OUT}/ABORT351.json")); settle(a.name, f"aborted at step {z['step']}")      # NOREAD before END357 (the requant line's skipif)
         json.dump({"status": "aborted", "rc": rc, "abort": z}, open(f"{OUT}/END357.json", "w"))
@@ -224,7 +230,9 @@ def read():
     rc = run(c, f"{OUT}/stdout.log", a.card)
     ok = rc == 0 and all(os.path.exists(f"{OUT}/eval-{n}.json") for n in names)
     if not ok: events(f"{a.name} read FAILED rc {rc}, see {OUT}/stdout.log")
-    else: settle(a.name, "read")
+    else:
+        settle(a.name, "read"); z = {n: json.load(open(f"{OUT}/eval-{n}.json"))["kl_row"] for n in names}
+        events(f"{a.name} read done: " + ", ".join(f"{n} KL {v:.5f}" for n, v in z.items()))
     return 0 if ok else 1
 
 
