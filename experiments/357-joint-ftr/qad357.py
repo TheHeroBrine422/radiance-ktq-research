@@ -181,8 +181,14 @@ class Trainer(qad351.Trainer):
                 parts.append(torch.zeros(p.numel(), device=p.device) if g is None else (g - s0 if s0 is not None else g).reshape(-1).float())
             d["s"].add_(torch.cat([x.cpu() for x in parts]), alpha=N)
         d["rows"] += int(m_); d["segs"] += 1
-        if rec["b"] < n_doc: return 1.0
-        del self.bn_doc[it]
+        if rec["b"] >= n_doc: self.bn_finish(it, rec)
+        return 1.0
+
+    @torch.no_grad()
+    def bn_finish(self, it, rec):
+        """a finished document -> sketches, exact squares, the scales' row (files); also called from measure_step for a document whose LAST segment had no
+        scored rows (qad343 does not call clip_seg_host for those)"""
+        d = self.bn_doc.pop(it)
         t0 = time.time(); M = self.a.sketch_m
         skr = [qad350.sketch(v, s, M) for v, s in zip(d["v"], self.sk_sign)]
         r = {"n": self.bn_n, "it": it, "g": rec["g"], "i": rec["i"], "rows": d["rows"], "windows": d["segs"], "steps": [d["first_step"], rec["step"]], "from": d["a0"],
@@ -200,11 +206,12 @@ class Trainer(qad351.Trainer):
         with open(self.bn_meta, "a") as f: f.write(json.dumps(r) + "\n")
         self.bn_prev = (d["v"], skr, self.bn_n) if (self.bn_n + 1) % qad350.CHECK_EVERY == 0 else None; self.bn_n += 1; self.bn_t += time.time() - t0
         if self.bn_n % 100 == 0: self.log(f"qad357 measure: {self.bn_n} documents, {self.bn_t:.0f} s host time so far, open documents {len(self.bn_doc)}")
-        return 1.0
 
     @torch.no_grad()
     def measure_step(self, lr, f):
         """qad347's step record (+ the scales' exact step gradient |G_step|^2 = the step's row-mean gradient, unclipped with --clip-gnorm 0)"""
+        for rec in self.seg_buf:                               # documents whose last segment had no scored rows
+            if rec.get("grad") and rec["rows"] == 0 and rec["b"] >= rec["n_doc"] and rec["it"] in self.bn_doc: self.bn_finish(rec["it"], rec)
         S_sq = sum(float(p.grad.double().pow(2).sum()) for _, p in self.sP if p.grad is not None)
         H = self.host; H.wait()
         rows = sum(x["rows"] for x in self.meas_seg)
