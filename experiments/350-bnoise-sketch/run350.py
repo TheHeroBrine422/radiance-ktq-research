@@ -4,7 +4,7 @@
 ROCR_VISIBLE_DEVICES = both cards). The trainer command is w347's BN2-v11 command exactly (/data/q27/w347/runs/BN2-v11/run343.json: V1.1 2.50 start, FV's
 plan / data / order (plan-r01, seed 1001), window Q 8192 with state carried, cap 262144, the 4 FTR tensors down4 / o19 / out36 / down52, --measure-only,
 200 steps) with: the script -> qad350.py (this code copy), OUT -> /data/q27/w350/runs/NAME, --save-every 100000 (no state.pt: measure-only never resumes;
-numerics unchanged), + --sketch-m / --sketch-seed, + --measure-from STATE if given.
+numerics unchanged), + --sketch-m / --sketch-seed, + --measure-from STATE if given, --level LEVEL replaces the start level if given.
 Restart: a run dir without MAXSTEPS from an earlier attempt is moved to NAME.partK (its sketches stay readable) and the run starts fresh.
 --take-pair (lead 12-12: this run goes ahead of every waiting line, incl. the W349 pair jobs already waiting inside pair343.sh): instead of pair343.sh, poll the
 four card locks every 0.5 s and take two only when two are free at once (a single free card is released again at once, so no half-held pair can block
@@ -14,6 +14,7 @@ import argparse, fcntl, json, os, subprocess, sys, time
 
 Q = "/data/q27"; W = f"{Q}/w350"; CODE = f"{W}/code"; IN = f"{Q}/w214"; REF = f"{Q}/w347/runs/BN2-v11/run343.json"; SCREENS = f"{Q}/w347/screens.log"
 ap = argparse.ArgumentParser(); ap.add_argument("name"); ap.add_argument("--measure-from", default=None); ap.add_argument("--max-steps", default="200")
+ap.add_argument("--level", default=None, help="lead 12-12: another start level's trunk (e.g. the shipped /data/q27/w214/lv/2.50/trunk); default BN2-v11's V1.1 2.50")
 ap.add_argument("--sketch-m", default="131072"); ap.add_argument("--sketch-seed", default="350"); ap.add_argument("--dry", action="store_true")
 ap.add_argument("--take-pair", action="store_true", help="take two free card locks directly (0.5 s poll) instead of running under pair343.sh")
 a = ap.parse_args()
@@ -57,6 +58,7 @@ def command(OUT):
     c[1] = f"{CODE}/experiments/350-bnoise-sketch/qad350.py"; c[2] = OUT
     i = c.index("--save-every"); c[i + 1] = "100000"
     i = c.index("--max-steps"); c[i + 1] = a.max_steps
+    if a.level: i = c.index("--level"); c[i + 1] = a.level
     c += ["--sketch-m", a.sketch_m, "--sketch-seed", a.sketch_seed]
     if a.measure_from: c += ["--measure-from", a.measure_from]
     return c
@@ -74,7 +76,8 @@ def main():
         os.replace(OUT, f"{OUT}.part{k}"); log(f"{a.name}: earlier attempt moved to {OUT}.part{k}")
     os.makedirs(OUT, exist_ok=True)
     json.dump({"argv": sys.argv, "cmd": c, "cards": cards, "time": time.strftime("%F %T")}, open(f"{OUT}/run350.json", "w"))
-    screens_log(f"W350 {a.name} sketch measurement start on cards {cards} (BN2-v11 setup, sketch m {a.sketch_m}" + (f", from {a.measure_from}" if a.measure_from else "") + ")")
+    screens_log(f"W350 {a.name} sketch measurement start on cards {cards} (BN2-v11 setup, sketch m {a.sketch_m}" + (f", from {a.measure_from}" if a.measure_from else "")
+                + (f", level {a.level}" if a.level else "") + ")")
     t0 = time.time(); log(">> " + " ".join(c))
     rc = subprocess.run(c, env=env(cards), stdout=open(f"{OUT}/stdout.log", "a"), stderr=subprocess.STDOUT).returncode
     screens_log(f"W350 {a.name} ended rc {rc} after {(time.time() - t0) / 3600:.2f} h" + ("" if rc == 0 else f" -- FAILED, see {OUT}/stdout.log"))

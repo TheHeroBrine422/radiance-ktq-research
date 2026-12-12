@@ -105,11 +105,33 @@ def step_check(d, G2, tr_row, max_step=None):
             "obs_over_pred": float(obs.mean() / pred.mean())}
 
 
+def paired(A, B, boot, long_rows, seed=1):
+    """lead 12-12 (shipped vs V1.1): ratios A / B of |G|^2, tr Sigma_row and B_noise on the documents both runs finished (same plan / order: keyed by item, golden,
+    doc), the same bootstrap counts applied to both runs (paired over documents); all documents and without documents > long_rows rows"""
+    (KA, eA, nA, mA), (KB, eB, nB, mB) = A, B
+    ia = {(r["it"], r["g"], r["i"]): j for j, r in enumerate(mA)}; ib = {(r["it"], r["g"], r["i"]): j for j, r in enumerate(mB)}
+    common = [k for k in ia if k in ib]; xa = np.array([ia[k] for k in common]); xb = np.array([ib[k] for k in common])
+    assert np.array_equal(nA[xa], nB[xb]), "the two runs' documents differ in gen rows"
+    out = {"docs": len(common)}
+    for lab, keep in (("all", np.ones(len(common), bool)), ("short", nA[xa] <= long_rows)):
+        a_, b_ = xa[keep], xb[keep]; KAs, KBs = KA[np.ix_(a_, a_)], KB[np.ix_(b_, b_)]; n = nA[a_]; N = len(n)
+        f = lambda c: (est(KAs, eA[a_], n, c), est(KBs, eB[b_], n, c))
+        rat = lambda x, y: {"G2": x["G2"] / y["G2"], "trSigma_row": x["trSigma_row"] / y["trSigma_row"], "snr_per_pos": x["snr_per_pos"] / y["snr_per_pos"],
+                            "B_pos": x["trSigma_row"] / x["G2"] / (y["trSigma_row"] / y["G2"]) if x["G2"] > 0 and y["G2"] > 0 else float("nan")}
+        pa, pb = f(None); r0 = rat(pa, pb); rng = np.random.default_rng(seed)
+        bs = [rat(*f(rng.multinomial(N, np.full(N, 1.0 / N)).astype(float))) for _ in range(boot)]
+        q = lambda k: [float(np.nanquantile([b[k] for b in bs], z)) for z in (0.05, 0.95)]
+        out[lab] = {"docs": int(N), "A": {k: pa[k] for k in ("G2", "trSigma_row", "B_pos", "snr_per_pos")}, "B": {k: pb[k] for k in ("G2", "trSigma_row", "B_pos", "snr_per_pos")},
+                    "ratio": r0, "ratio_ci90": {k: q(k) for k in r0}, "B_ratio_undefined_draws": int(sum(1 for b in bs if not np.isfinite(b["B_pos"])))}
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("runs", nargs="+"); ap.add_argument("--json", default=None); ap.add_argument("--log", default=None)
     ap.add_argument("--max-step", type=int, default=None); ap.add_argument("--boot", type=int, default=2000)
+    ap.add_argument("--pair", default=None, help="LABEL_A,LABEL_B: paired ratios A / B (|G|^2, tr Sigma, B_noise) over the common documents")
     ap.add_argument("--long-rows", type=float, default=32768, help="the sensitivity read leaves out documents with more gen rows than this")
-    x = ap.parse_args(); res = {}; line = []
+    x = ap.parse_args(); res = {}; line = []; keep_for_pair = {}
     for spec in x.runs:
         lab, _, d = spec.partition("=")
         info, meta, S = load(d, x.max_step); T = len(info["keys"]); t0 = time.time()
@@ -126,6 +148,7 @@ def main():
         sc = R["step_check"]; our = sc["rows_per_step_mean"] if sc else float("nan"); R["our_batch_positions"] = our
         A = R["all"]; R["snr_at_our_batch"] = our * A["snr_per_pos"]; R["snr_at_our_batch_ci90"] = [our * x for x in A["ci90"]["snr_per_pos"]]
         res[lab] = R
+        if x.pair and lab in x.pair.split(","): keep_for_pair[lab] = (Kt.sum(0), et.sum(0), n, meta)
         print(f"{lab}: {R['docs']} documents, {R['rows']:.0f} gen rows (to step {R['max_step']}), nbar {A['nbar']:.0f} rows; Gram + {x.boot} bootstraps in {time.time() - t0:.0f} s")
         print(f"  rw: |G|^2 {A['G2']:.4g} [{A['ci90']['G2'][0]:.4g}, {A['ci90']['G2'][1]:.4g}] (bootstraps <= 0: {A['boot_G2_nonpositive']}), tr Sigma_row {A['trSigma_row']:.4g}, "
               f"B_noise {A['B_pos']:.0f} positions [{A['ci90']['B_pos'][0]:.0f}, {A['ci90']['B_pos'][1]:.0f}] = {A['B_docs']:.1f} docs; "
@@ -147,6 +170,18 @@ def main():
                     f"{R['max_step']}), SNR at our batch {our:.0f} = {R['snr_at_our_batch']:.2f}; per tensor "
                     + ", ".join(f"{P['B_pos']:.0f}" for P in R["per_tensor"]) + f"; doc-unit {A['doc_B_pos']:.0f} [{A['ci90']['doc_B_pos'][0]:.0f}, {A['ci90']['doc_B_pos'][1]:.0f}]; without docs > {x.long_rows:.0f} rows "
                     + f"{R['short']['B_pos']:.0f} [{R['short']['ci90']['B_pos'][0]:.0f}, {R['short']['ci90']['B_pos'][1]:.0f}]")
+    if x.pair:
+        la, lb = x.pair.split(","); P = paired(keep_for_pair[la], keep_for_pair[lb], max(500, x.boot // 2), x.long_rows); res[f"pair:{la}/{lb}"] = P
+        for k in ("all", "short"):
+            z = P[k]; r, c = z["ratio"], z["ratio_ci90"]
+            print(f"{la} / {lb} ({k}, {z['docs']} common docs): |G|^2 {z['A']['G2']:.4g} vs {z['B']['G2']:.4g} = x{r['G2']:.3f} [{c['G2'][0]:.3f}, {c['G2'][1]:.3f}]; "
+                  f"tr Sigma_row {z['A']['trSigma_row']:.4g} vs {z['B']['trSigma_row']:.4g} = x{r['trSigma_row']:.3f} [{c['trSigma_row'][0]:.3f}, {c['trSigma_row'][1]:.3f}]; "
+                  f"B_noise {z['A']['B_pos']:.0f} vs {z['B']['B_pos']:.0f} = x{r['B_pos']:.3f} [{c['B_pos'][0]:.3f}, {c['B_pos'][1]:.3f}] ({z['B_ratio_undefined_draws']} draws undefined); "
+                  f"SNR per position x{r['snr_per_pos']:.3f} [{c['snr_per_pos'][0]:.3f}, {c['snr_per_pos'][1]:.3f}]")
+        z = P["all"]; zs = P["short"]
+        line.append(f"{la}/{lb}: B_noise x{z['ratio']['B_pos']:.2f} [{z['ratio_ci90']['B_pos'][0]:.2f}, {z['ratio_ci90']['B_pos'][1]:.2f}], |G|^2 x{z['ratio']['G2']:.2f} "
+                    f"[{z['ratio_ci90']['G2'][0]:.2f}, {z['ratio_ci90']['G2'][1]:.2f}], tr Sigma x{z['ratio']['trSigma_row']:.2f} [{z['ratio_ci90']['trSigma_row'][0]:.2f}, "
+                    f"{z['ratio_ci90']['trSigma_row'][1]:.2f}]; without long docs B_noise x{zs['ratio']['B_pos']:.2f} [{zs['ratio_ci90']['B_pos'][0]:.2f}, {zs['ratio_ci90']['B_pos'][1]:.2f}]")
     if x.json:
         os.makedirs(os.path.dirname(os.path.abspath(x.json)), exist_ok=True)
         json.dump(res, open(x.json + ".part", "w"), indent=1); os.replace(x.json + ".part", x.json)
