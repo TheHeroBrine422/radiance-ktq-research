@@ -70,5 +70,25 @@ W357-RQ-JLH-s1001	@cpu @mem=20 @needs=/data/q27/w357/runs/JLH-s1001/END357.json 
 W357-RD-JLH-s1001	@cpu @mem=35 @needs=/data/q27/w357/lv/JLH-s1001/trunk/.done @skipif=/data/q27/w357/runs/JLH-s1001/NOREAD bash /data/q27/w357/code/experiments/343-ftr-long-context/solo343.sh $PY /data/q27/w357/code/experiments/357-joint-ftr/run357.py read JLH-s1001 --level /data/q27/w357/lv/JLH-s1001/trunk --sets f2cxA,f2xcA,lcA ; test -s /data/q27/w357/reads/JLH-s1001/eval-lcA.json
 W357-RQ-HEAL	@cpu @mem=8 @needs=/data/q27/w357/runs/HEAL/END357.json @skipif=/data/q27/w357/runs/HEAL/NOREAD $PY /data/q27/w357/code/experiments/357-joint-ftr/run357.py requant HEAL ; test -f /data/q27/w357/lv/HEAL/trunk/.done
 W357-RD-HEAL	@cpu @mem=35 @needs=/data/q27/w357/lv/HEAL/trunk/.done @skipif=/data/q27/w357/runs/HEAL/NOREAD bash /data/q27/w357/code/experiments/343-ftr-long-context/solo343.sh $PY /data/q27/w357/code/experiments/357-joint-ftr/run357.py read HEAL --level /data/q27/w357/lv/HEAL/trunk --sets f2cxA,f2xcA,lcA ; test -s /data/q27/w357/reads/HEAL/eval-lcA.json
+W357-CLN-JHL	@cpu @mem=1 @needs=/data/q27/w357/lv/JHL/trunk/.done rm -f /data/q27/w357/runs/JHL/state.pt
+W357-CLN-JHL-s1001	@cpu @mem=1 @needs=/data/q27/w357/lv/JHL-s1001/trunk/.done rm -f /data/q27/w357/runs/JHL-s1001/state.pt
+W357-CLN-JHM	@cpu @mem=1 @needs=/data/q27/w357/lv/JHM/trunk/.done rm -f /data/q27/w357/runs/JHM/state.pt
+W357-CLN-JHM-s1001	@cpu @mem=1 @needs=/data/q27/w357/lv/JHM-s1001/trunk/.done rm -f /data/q27/w357/runs/JHM-s1001/state.pt
+W357-CLN-JHH	@cpu @mem=1 @needs=/data/q27/w357/lv/JHH/trunk/.done rm -f /data/q27/w357/runs/JHH/state.pt
+W357-CLN-JHH-s1001	@cpu @mem=1 @needs=/data/q27/w357/lv/JHH-s1001/trunk/.done rm -f /data/q27/w357/runs/JHH-s1001/state.pt
+W357-CLN-JML	@cpu @mem=1 @needs=/data/q27/w357/lv/JML/trunk/.done rm -f /data/q27/w357/runs/JML/state.pt
+W357-CLN-JML-s1001	@cpu @mem=1 @needs=/data/q27/w357/lv/JML-s1001/trunk/.done rm -f /data/q27/w357/runs/JML-s1001/state.pt
+W357-CLN-JMM	@cpu @mem=1 @needs=/data/q27/w357/lv/JMM/trunk/.done rm -f /data/q27/w357/runs/JMM/state.pt
+W357-CLN-JMM-s1001	@cpu @mem=1 @needs=/data/q27/w357/lv/JMM-s1001/trunk/.done rm -f /data/q27/w357/runs/JMM-s1001/state.pt
+W357-CLN-JMH	@cpu @mem=1 @needs=/data/q27/w357/lv/JMH/trunk/.done rm -f /data/q27/w357/runs/JMH/state.pt
+W357-CLN-JMH-s1001	@cpu @mem=1 @needs=/data/q27/w357/lv/JMH-s1001/trunk/.done rm -f /data/q27/w357/runs/JMH-s1001/state.pt
+W357-CLN-JLL	@cpu @mem=1 @needs=/data/q27/w357/lv/JLL/trunk/.done rm -f /data/q27/w357/runs/JLL/state.pt
+W357-CLN-JLL-s1001	@cpu @mem=1 @needs=/data/q27/w357/lv/JLL-s1001/trunk/.done rm -f /data/q27/w357/runs/JLL-s1001/state.pt
+W357-CLN-JLM	@cpu @mem=1 @needs=/data/q27/w357/lv/JLM/trunk/.done rm -f /data/q27/w357/runs/JLM/state.pt
+W357-CLN-JLM-s1001	@cpu @mem=1 @needs=/data/q27/w357/lv/JLM-s1001/trunk/.done rm -f /data/q27/w357/runs/JLM-s1001/state.pt
+W357-CLN-JLH	@cpu @mem=1 @needs=/data/q27/w357/lv/JLH/trunk/.done rm -f /data/q27/w357/runs/JLH/state.pt
+W357-CLN-JLH-s1001	@cpu @mem=1 @needs=/data/q27/w357/lv/JLH-s1001/trunk/.done rm -f /data/q27/w357/runs/JLH-s1001/state.pt
+W357-CLN-HEAL	@cpu @mem=1 @needs=/data/q27/w357/lv/HEAL/trunk/.done rm -f /data/q27/w357/runs/HEAL/state.pt
+W357-CLN-DROPPED	@cpu @mem=1 @needs=/data/q27/w357/ana/screen.json bash -c 'for c in JHL JHM JHH JML JMM JMH JLL JLM JLH; do [ -e /data/q27/w357/sel/$c.drop ] && rm -f /data/q27/w357/runs/$c/state.pt; done; true'
 W357-FINAL	@cpu @mem=4 @needs=/data/q27/w357/ana/screen.json,/data/q27/w357/fin/JHL,/data/q27/w357/fin/JHL-s1001,/data/q27/w357/fin/JHM,/data/q27/w357/fin/JHM-s1001,/data/q27/w357/fin/JHH,/data/q27/w357/fin/JHH-s1001,/data/q27/w357/fin/JML,/data/q27/w357/fin/JML-s1001,/data/q27/w357/fin/JMM,/data/q27/w357/fin/JMM-s1001,/data/q27/w357/fin/JMH,/data/q27/w357/fin/JMH-s1001,/data/q27/w357/fin/JLL,/data/q27/w357/fin/JLL-s1001,/data/q27/w357/fin/JLM,/data/q27/w357/fin/JLM-s1001,/data/q27/w357/fin/JLH,/data/q27/w357/fin/JLH-s1001 $PY -I /data/q27/w357/code/experiments/357-joint-ftr/ana357.py final ; test -e /data/q27/w357/ana/final.json
 W357-BENCH	@cpu @mem=4 @needs=/data/q27/w357/best.json,/data/q27/w357/fin/HEAL $PY -I /data/q27/w357/code/experiments/357-joint-ftr/ana357.py bench ; test -e /data/q27/w357/ana/bench.json

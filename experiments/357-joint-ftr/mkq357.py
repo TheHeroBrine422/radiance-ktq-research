@@ -36,6 +36,9 @@ for r in RUNS:
     else: L.append(f"W357-RQ-{r}\t@cpu @mem=20 @needs={W}/runs/{r}/END357.json @skipif={W}/runs/{r}/NOREAD bash {SOLO} {RUN} requant {r} ; test -f {W}/lv/{r}/trunk/.done")
     L.append(f"W357-RD-{r}\t@cpu @mem=35 @needs={W}/lv/{r}/trunk/.done @skipif={W}/runs/{r}/NOREAD bash {SOLO} {RUN} read {r} --level {W}/lv/{r}/trunk --sets f2cxA,f2xcA,lcA ; "
              f"test -s {W}/reads/{r}/eval-lcA.json")
+for r in RUNS:                                               # disk (/hero ~330 GB free on 12-12): a run's state.pt (~3 GB) once its level is built
+    L.append(f"W357-CLN-{r}\t@cpu @mem=1 @needs={W}/lv/{r}/trunk/.done rm -f {W}/runs/{r}/state.pt")
+L.append(f"W357-CLN-DROPPED\t@cpu @mem=1 @needs={W}/ana/screen.json bash -c 'for c in {' '.join(GRID)}; do [ -e {W}/sel/$c.drop ] && rm -f {W}/runs/$c/state.pt; done; true'")
 L.append(f"W357-FINAL\t@cpu @mem=4 @needs={W}/ana/screen.json,{','.join(f'{W}/fin/{r}' for r in RUNS if r != 'HEAL')} {ANA} final ; test -e {W}/ana/final.json")
 L.append(f"W357-BENCH\t@cpu @mem=4 @needs={W}/best.json,{W}/fin/HEAL {ANA} bench ; test -e {W}/ana/bench.json")
 sys.stdout.write("\n".join(L) + "\n")
