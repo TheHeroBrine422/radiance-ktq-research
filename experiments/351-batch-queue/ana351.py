@@ -12,7 +12,7 @@ vs their seed-1000 twin; G4: vs its source cell) -> ana/ana.json; LC-A turn slop
 --best          once all 9 grid cells have ana/CELL.final: best.json (chat-safe = LC-A vs shipped HL <= 1.10 and CI upper <= 1.30; lowest F2-CX A HL)"""
 import glob, json, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); PY = sys.executable
-Q = "/data/q27"; W = f"{Q}/w351"; A = f"{W}/ana"; ROWS = f"{Q}/w343/rows"
+Q = "/data/q27"; W = os.environ.get("W351_ROOT", f"{Q}/w351"); A = f"{W}/ana"; ROWS = os.environ.get("W351_ROWS", f"{Q}/w343/rows")   # overrides: anatest351.sh only
 REF = {"shipped": f"{Q}/w343/reads/base2.50", "ctl8k": f"{Q}/w343/reads/ctl8k", "V1.1": f"{Q}/w343/reads/v11"}
 REFROWS = {"shipped": f"{ROWS}/w351-base-lcA.npz", "ctl8k": f"{ROWS}/ctl8k-lcA.npz", "V1.1": f"{ROWS}/w351-v11-lcA.npz"}
 GRID = [f"B{i}{c}" for i in (1, 2, 3) for c in "LMH"]; CKS = ("raw-1.4e+06", "2.84e+06"); LAB = {"raw-1.4e+06": "1.4M (undecayed mid-snapshot)", "2.84e+06": "2.84M (end, one epoch)"}
@@ -161,7 +161,7 @@ with open(f"{A}/frontier.md", "w") as f:
     b1 = best_1m(gridc); f.write(f"- **1M (monitors only):** {b1[0] + f' fixed-eval x{b1[1]:.3f}' if b1 else 'pending'}\n")
     for ck in CKS:
         b = best_at(ck, gridc)
-        f.write(f"- **{LAB[ck]}:** " + ("pending" if not b else f"{b['cell']} (of {b['n']} read): F2-CX A {b['f2cxA']:.4f}, F2-XC A {b['f2xcA']}, LC-A {b['lcA']:.4f} vs shipped {b['flag']}") + "\n")
+        f.write(f"- **{LAB[ck]}:** " + ("pending" if not b else f"{b['cell']} (of {b['n']} read): F2-CX A {b['f2cxA']:.4f}, F2-XC A {'–' if b['f2xcA'] is None else format(b['f2xcA'], '.4f')}, LC-A {b['lcA']:.4f} vs shipped {b['flag']}") + "\n")
     f.write("\n## every read\n\n")
     for c in cells:
         for ck in CKS:
@@ -199,5 +199,5 @@ if "--best" in arg and not os.path.exists(f"{W}/best.json") and all(os.path.exis
     rank = sorted([g for g in got if chat_safe(g[2])], key=lambda g: g[1]["hl"]) + sorted([g for g in got if not chat_safe(g[2])], key=lambda g: g[2]["hl"])
     z = {"best_end": b4["cell"], "top2": [g[0] for g in rank[:2]], "at_end": b4, "at_mid": b2, "spec": spec[b4["cell"]]}
     json.dump(z, open(f"{W}/best.json", "w"), indent=1)
-    event(f"BEST grid cell at the end (2.84M): {b4['cell']} (K {spec[b4['cell']]['K']}, lr {spec[b4['cell']]['lr']:.3g}) F2-CX A {b4['f2cxA']:.4f}, F2-XC A {b4['f2xcA']}, LC-A {b4['lcA']:.4f} vs shipped"
+    event(f"BEST grid cell at the end (2.84M): {b4['cell']} (K {spec[b4['cell']]['K']}, lr {spec[b4['cell']]['lr']:.3g}) F2-CX A {b4['f2cxA']:.4f}, F2-XC A {'–' if b4['f2xcA'] is None else format(b4['f2xcA'], '.4f')}, LC-A {b4['lcA']:.4f} vs shipped"
           + (f" [{b4['flag']}]" if b4["flag"] else "") + (f"; at 1.4M: {b2['cell']}" if b2 else "") + f"; best two for LCS-A: {', '.join(z['top2'])} -> stage 4 (G4, V11h, V11x1, LCS-A reads) released")
