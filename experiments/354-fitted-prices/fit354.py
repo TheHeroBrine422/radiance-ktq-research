@@ -50,7 +50,9 @@ def prices(a):
     # per document sums (rows counted for a candidate only on segments where it was evaluated: any unit hit)
     act = hit.any(1)                                                 # [seg, cand]
     D1 = np.zeros((nd, nu, nc)); D2 = np.zeros((nd, nu, nc)); DR = np.zeros((nd, nc))
-    np.add.at(D1, di, s1); np.add.at(D2, di, s2); np.add.at(DR, di, rows[:, None] * act)
+    np.add.at(D1, di, s1); np.add.at(D2, di, s2)
+    if "seg_wrows" in z.files: np.add.at(DR, di, z["seg_wrows"])           # importance-weighted rows of the segments a candidate was priced on
+    else: np.add.at(DR, di, rows[:, None] * act)
     R = DR.sum(0); P1 = D1.sum(0) / np.maximum(R, 1); P2 = D2.sum(0) / np.maximum(R, 1)
     rng = np.random.default_rng(354); B = a.boot
     b1 = np.zeros((B, nu, nc), np.float32); b2 = np.zeros((B, nu, nc), np.float32)

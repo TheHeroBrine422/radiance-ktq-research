@@ -52,7 +52,7 @@ def arms(size, names):
     return out
 
 
-def price(size, steps, tag="", evb=3, needs=True, go=True):
+def price(size, steps, tag="", evb=16384, needs=True, go=True):
     """the two-card price pass of SIZE (price354.sh through pair343.sh: a GPU run line + a holder line); go = also wait for /data/q27/w354/GO-P (touched after the smoke)"""
     nm = f"W354P{size.replace('.', '')}{tag}"
     nd = (f"@needs={W}/cand/{size}m/final/.done,{W}/cand/{size}p/final/.done" + (f",{W}/GO-P" if go else "") + " ") if needs else ""

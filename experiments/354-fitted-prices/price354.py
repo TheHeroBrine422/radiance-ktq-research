@@ -11,8 +11,10 @@ accumulated per knapsack UNIT (stacked units, e.g. ffn_gate_up = gate + up, sum 
 bootstrap over documents). One extra GEMM chain per candidate in the backward; no f32 G accumulator. y_c is the QLinear forward with the candidate's own suh / svh /
 codes (rxq.deq decode on the card), y_s the same arithmetic with the level's codes, both in f32 from the same input x (the saved QLinear input).
 
-Candidates (--cand NAME=DIR[:every], DIR = a trainer-format level (trellis / suh / svh) or 'bf16' = the checkpoint's weight): 'every' = evaluate on every k-th plan
-step only (the expensive disk-streamed ones). A candidate whose code is identical to the level's at a key (same K, same trellis bytes) is skipped there (d = 0).
+Candidates (--cand NAME=DIR[:R0], DIR = a trainer-format level (trellis / suh / svh) or 'bf16' = the checkpoint's weight). Each candidate's decode + GEMMs cost
+the same per SEGMENT whatever its rows (the 12-12 smoke: ~13 s per candidate set per segment, 9 segments a step on short documents), so a segment gets candidate c's
+GEMMs with probability p = min(1, rows / R0_c) and its sums enter with weight 1 / p (unbiased; prices = weighted sums / weighted rows). R0 default 4096; the disk-streamed
+candidates use a larger R0. A candidate whose code is identical to the level's at a key (same K, same trellis bytes) is skipped there (d = 0).
 Window / context: whatever the qad220 flags say (w354: --split-layers 32 --attn-gqa --Q 8192 --V 1 --cap 262144: whole documents up to 256k, gradient window 8,192
 tokens, state detached between windows).
 
@@ -67,11 +69,11 @@ class Cands:
         self.deq = deq; self.c = []; self.model_dir = model_dir
         idx = json.load(open(f"{model_dir}/model.safetensors.index.json"))["weight_map"]; self.widx = idx
         for s in specs:
-            name, rest = s.split("=", 1); d, every = (rest.rsplit(":", 1) + ["1"])[:2] if ":" in rest else (rest, "1")
+            name, rest = s.split("=", 1); d, r0 = (rest.rsplit(":", 1) + ["4096"])[:2] if ":" in rest else (rest, "4096")
             lv = None if d == "bf16" else deq.Level(d, "cpu")
-            self.c.append({"name": name, "dir": d, "every": int(every), "lv": lv,
+            self.c.append({"name": name, "dir": d, "r0": float(r0), "lv": lv,
                            "table": {}, "keys": set(lv.keys()) if lv else None})
-            log(f"candidate {name}: {d} every {every} step(s)")
+            log(f"candidate {name}: {d}, segment sampling p = min(1, rows / {r0})")
 
     def weight_c(self, ci, key, dev):
         """(kind, tensors) for candidate ci at key on dev: ('q', m bf16 [k, n], s, suh, svh, K) or ('w', W bf16 [n, k]) or None (not available)"""
@@ -106,7 +108,7 @@ def tshape(lv, name):
 
 
 class S:
-    cands = None; cur_rows = 0; active = []; skip = {}; unit_of = {}; units = []; seg = None; pend = {}; segs = []; NS = [1.0]; mod_key = {}
+    cands = None; cur_rows = 0; active = []; seg_on = []; seg_w = {}; rng = None; skip = {}; unit_of = {}; units = []; seg = None; pend = {}; segs = []; NS = [1.0]; mod_key = {}
 
 
 def y_lin(x0, suh, svh, mbf, s, H, k, n):
@@ -127,13 +129,14 @@ class Tap(torch.autograd.Function):
 
     @staticmethod
     def backward(ctx, dy):
+        if not S.seg_on: return dy, None, None
         (x0,) = ctx.saved_tensors; mod = ctx.mod; key = mod.key
         with torch.no_grad():
             x0 = x0.reshape(-1, mod.k); g = dy.reshape(-1, mod.n).float() * S.NS[0]
             dev = x0.device; H = mod.H.to(dev) if mod.H.device != dev else mod.H
             wq = mod.wq if mod.wq.is_cuda else mod.wq.to(dev)
             ys = y_lin(x0, mod.su().float(), mod.sv().float(), qmodel.i8_to_bf16(wq), mod.s, H, mod.k, mod.n)
-            for ci in S.active:
+            for ci in S.seg_on:
                 if (ci, key) in S.skip: continue
                 wc = S.cands.weight_c(ci, key, dev)
                 if wc is None: continue
@@ -153,15 +156,16 @@ def flush():
     if S.pend:
         nu, nc = len(S.units), len(S.cands.c)
         s1 = np.zeros((nu, nc), np.float64); s2 = np.zeros((nu, nc), np.float64); hit = np.zeros((nu, nc), bool)
+        wr = np.zeros(nc)
         for (u, ci), d in S.pend.items():
-            d = d.double(); s1[u, ci] = float(d.sum()); s2[u, ci] = 0.5 * float((d * d).sum()); hit[u, ci] = True
-        S.segs.append({"doc": S.seg, "s1": s1, "s2": s2, "hit": hit, "rows": S.cur_rows})
-    S.pend = {}; S.seg = None
+            w = S.seg_w[ci]; d = d.double(); s1[u, ci] = w * float(d.sum()); s2[u, ci] = w * 0.5 * float((d * d).sum()); hit[u, ci] = True; wr[ci] = w * S.cur_rows
+        S.segs.append({"doc": S.seg, "s1": s1, "s2": s2, "hit": hit, "rows": S.cur_rows, "wrows": wr})
+    S.pend = {}; S.seg = None; S.seg_on = []; S.seg_w = {}
 
 
 def fwd354(self, x):
     y = _ORIG_FWD(self, x)
-    if getattr(self, "p354", False) and torch.is_grad_enabled() and y.requires_grad and S.active:
+    if getattr(self, "p354", False) and torch.is_grad_enabled() and y.requires_grad:
         y = Tap.apply(y, x, self)
     return y
 
@@ -173,12 +177,13 @@ def save(a, rec, final):
          "seg_s1": np.stack([s["s1"] for s in S.segs]) if S.segs else np.zeros((0, nu, nc)),
          "seg_s2": np.stack([s["s2"] for s in S.segs]) if S.segs else np.zeros((0, nu, nc)),
          "seg_hit": np.stack([s["hit"] for s in S.segs]) if S.segs else np.zeros((0, nu, nc), bool),
-         "seg_step": np.array([s.get("step", -1) for s in S.segs]), "seg_rows": np.array([s.get("rows", 0) for s in S.segs])}
+         "seg_step": np.array([s.get("step", -1) for s in S.segs]), "seg_rows": np.array([s.get("rows", 0) for s in S.segs]),
+         "seg_wrows": np.stack([s["wrows"] for s in S.segs]) if S.segs else np.zeros((0, nc)), "nseg_all": np.array(S.nseg_all)}
     nm = "price354.npz" if final else "price354-partial.npz"
     np.savez(os.path.join(a.out, nm + ".part.npz"), **z); os.replace(os.path.join(a.out, nm + ".part.npz"), os.path.join(a.out, nm))
     if final:
         js = {"steps": rec, "rows": sum(r["rows"] for r in rec), "kl_row": sum(r["kl_row"] * r["rows"] for r in rec) / max(1, sum(r["rows"] for r in rec)),
-              "cands": [{k: c[k] for k in ("name", "dir", "every")} for c in S.cands.c], "skipped_same_code": sorted(f"{S.cands.c[ci]['name']}|{k}" for ci, k in S.skip),
+              "cands": [{k: c[k] for k in ("name", "dir", "r0")} for c in S.cands.c], "segments_all": S.nseg_all, "skipped_same_code": sorted(f"{S.cands.c[ci]['name']}|{k}" for ci, k in S.skip),
               "args": sys.argv[1:], "level": a.level}
         json.dump(js, open(os.path.join(a.out, "price354.json.part"), "w")); os.replace(os.path.join(a.out, "price354.json.part"), os.path.join(a.out, "price354.json"))
 
@@ -206,23 +211,30 @@ def gradprice(a, T, d, log):
     def seg_loss354(stu_, g, doc, sa, sb, prev, *x, **k):
         flush(); S.seg = (int(doc[0]), int(doc[1]), int(sa), int(sb))
         out = orig_seg_loss(stu_, g, doc, sa, sb, prev, *x, **k)
-        S.cur_rows = int(out[1])
+        S.cur_rows = int(out[1]); S.nseg_all += 1
+        # importance sampling of the segments that get the candidate GEMMs (unbiased: weight 1 / p): p = min(1, rows / r0) per candidate
+        S.seg_on = []; S.seg_w = {}
+        if S.cur_rows > 0 and torch.is_grad_enabled():
+            for ci in S.active:
+                p_ = min(1.0, S.cur_rows / S.cands.c[ci]["r0"])
+                if S.rng.random() < p_: S.seg_on.append(ci); S.seg_w[ci] = 1.0 / p_
         return out
     Q.seg_loss = seg_loss354
-    rec = []; t0 = time.time()
+    rec = []; t0 = time.time(); S.rng = np.random.default_rng(354); S.nseg_all = 0
     for s in range(a.gradnoise):
         st = a.gradnoise_from + s
-        S.active = [ci for ci, c in enumerate(S.cands.c) if s % c["every"] == 0]
+        S.active = list(range(len(S.cands.c)))
         ma = mem_avail_gb()
-        if ma < a.mem_floor and any(S.cands.c[ci]["every"] > 1 for ci in S.active):      # host RAM guard: the disk-streamed candidates wait for a later step
-            S.active = [ci for ci in S.active if S.cands.c[ci]["every"] == 1]; log(f"MemAvailable {ma:.1f} GB < {a.mem_floor}: streamed candidates skipped this step")
+        if ma < a.mem_floor:                                     # host RAM guard: the disk-streamed candidates (bf16 / other levels: r0 > 4096) wait for a later step
+            S.active = [ci for ci in S.active if S.cands.c[ci]["r0"] <= 4096]; log(f"MemAvailable {ma:.1f} GB < {a.mem_floor}: streamed candidates skipped this step")
         S.NS[0] = float(T.step_rows(st))                         # the trainer backpropagates KL / N (N = the step's gen rows): d in KL-sum units
         n0 = len(S.segs)
         accs, w = T.run_group([st], 0.0)
         flush()
         for z in S.segs[n0:]: z["step"] = st
         kl = sum(float(accs[2 * k]) for k in range(len(T.tags))); rows = sum(float(accs[2 * k + 1]) for k in range(len(T.tags)))
-        rec.append({"step": st, "rows": rows, "kl_row": kl / max(rows, 1), "wall": round(w, 1), "cands": [S.cands.c[ci]["name"] for ci in S.active], "segs": len(S.segs) - n0})
+        rec.append({"step": st, "rows": rows, "kl_row": kl / max(rows, 1), "wall": round(w, 1), "segs_priced": len(S.segs) - n0,
+                    "evals": {S.cands.c[ci]["name"]: int(sum(z["hit"][:, ci].any() for z in S.segs[n0:])) for ci in range(len(S.cands.c))}})
         rec[-1]["host"] = Q.host_mem(); rec[-1]["mem_avail_gb"] = round(mem_avail_gb(), 1)
         log(json.dumps(rec[-1]) + f" peak {max(torch.cuda.max_memory_allocated(dv) for dv in stu.devs) / 2**30:.2f} GiB")
         if s % 10 == 9: save(a, rec, False)
