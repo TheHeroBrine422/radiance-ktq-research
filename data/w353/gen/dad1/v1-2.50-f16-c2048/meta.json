@@ -1,0 +1,14 @@
+{
+ "tag": "v1-2.50-f16-c2048",
+ "state": "f16",
+ "chunk": 2048,
+ "file": "/data/w241/rel/qwen3.8-27b-exl3-v3-2.50bpw.rad",
+ "sdk": "/data/w332/sdk270",
+ "home": "/data/w332/home-r063",
+ "yaml": "memory:\n  host-headroom-mib: 4096\nserver:\n  host: 127.0.0.1\n  port: 8353\n  kernels: \"libr4d,libavx,ktqi,spechub\"\nmodels:\n  qwen3.8-27b:\n    model: /data/w241/rel/qwen3.8-27b-exl3-v3-2.50bpw.rad\n    tp: 1\n    kv-cache-dtype: bf16\n    max-model-len: 17408\n    max-num-seqs: 1\n    max-num-batched-tokens: 2048\n    num-speculative-tokens: 0\n    state-cache-dtype: f16\n    embedding-placement: ram\n",
+ "load_s": 4.0,
+ "max_new": 512,
+ "docs": 20,
+ "utc_start": "2026-12-12T08:56:14Z",
+ "utc_end": "2026-12-12T09:01:53Z"
+}

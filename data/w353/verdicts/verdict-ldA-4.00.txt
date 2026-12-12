@@ -1,0 +1,11 @@
+VERDICT 2026-12-12 12:01:15 V1 4.00 LD-A f16/f32 c2048: PASS; HL 1.0013 [0.9999, 1.0038], ratio of means 1.0003, KL 0.007314 -> 0.007316 (abs +2.15e-06/row), docs better/worse/>=1.5x 12/17/0, tail-rule docs 0
+f32: 29 docs, 2,775,111 scored rows, mean scored KL 0.007314
+f16: 29 docs, 2,775,111 scored rows, mean scored KL 0.007316
+{"label": "V1 4.00 LD-A c2048", "docs": 29, "rows": 2775111, "base_mean_kl": 0.007314268864038994, "arm_mean_kl": 0.007316422360313166, "abs_change_per_row": 2.153496274172576e-06, "hl": 1.0012909640026393, "hl_ci90": [0.9999341820469821, 1.0037657201758885], "ratio_of_means": 1.0002944239970122, "docs_better": 12, "docs_worse": 17, "docs_ge_1p5x": 0, "tail_rule_fires": 0, "tail_docs": [], "pool_median_doc_mean_kl": 0.004926367613973631, "worst_ratio_docs": [{"i": 16, "ratio": 1.0597031614645498, "abs_per_row": 0.00027555586802941985}, {"i": 28, "ratio": 1.0431058114860887, "abs_per_row": 6.77429007331059e-05}, {"i": 24, "ratio": 1.0122755872081737, "abs_per_row": 5.753541076254227e-05}]}
+band 0-2048: docs 28 ratio of means 1.0000 [1.0000, 1.0000]
+band 2048-8192: docs 26 ratio of means 1.0044 [1.0011, 1.0075]
+band 8192-16384: docs 26 ratio of means 1.0101 [1.0033, 1.0177]
+band 16384-32768: docs 26 ratio of means 0.9933 [0.9867, 1.0016]
+band 32768-65536: docs 28 ratio of means 1.0022 [0.9970, 1.0057]
+band 65536-131072: docs 29 ratio of means 0.9988 [0.9972, 1.0016]
+band 131072-end: docs 11 ratio of means 1.0003 [0.9974, 1.0033]
