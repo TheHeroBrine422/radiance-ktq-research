@@ -21,6 +21,13 @@ interleaving. All flags off = qad347 unchanged (= qad343 / P12's trainer plus qa
   --monitor2 NAME=GOLDEN@DOCS.json, --monitor2-len L   an extra per-document monitor run with every fixed eval: each listed document's first L tokens (default
                           4096) -> OUT/mon349-NAME.jsonl (step, KL sums, rows). REPORT ONLY (w349: the 20 LC-A chats; never used to pick a checkpoint or stop).
 
+  --gdn-detach-every C   (lead 12-11, BPTT test) inside a training window, every Gated-DeltaNet layer runs in C-token pieces whose carried recurrent and conv
+                          state is DETACHED at each piece boundary: the forward is the same scan (state passed on; rounding-level), only gradient flow through the
+                          GDN recurrence is truncated at C tokens; attention still sees and backpropagates over the whole window. 0 = off.
+  --attn-detach-every C  the converse: in every full-attention layer, queries of the C-token block j attend to the window's earlier keys / values DETACHED
+                          (their gradient cut at C tokens; the forward is the same attention, block-wise, rounding-level); the GDN state gradient still flows
+                          over the whole window. 0 = off.
+
 Logs: OUT/stream349.jsonl (per optimizer step: the windows = stream, golden:doc, tokens a..b, corpus tag; open documents; parked host bytes (actual) and the
 plan's reserved bytes; park / unpark seconds this step; MemAvailable; RSS), OUT/plan349.json (the regrouped plan summary: steps, windows / step, waits, forced, max
 reserved bytes)."""
@@ -90,12 +97,82 @@ def rotate_plan(steps, items, K, budget, kv_tok, gdn):
     return out, summ, model
 
 
+GDN_CUT = [0]                     # --gdn-detach-every C
+ATTN_CUT = [0]                    # --attn-detach-every C
+
+
+class _GDNPiece:
+    """the Cache surface a Qwen3.5 GatedDeltaNet layer calls, for one C-token piece of a window: the previous piece's conv / recurrent state (detached)
+    in, this piece's final state out"""
+    def __init__(self, conv, rec): self.conv, self.rec, self.conv_out, self.rec_out = conv, rec, None, None
+    def get_conv_state(self, l, state_idx=0): return self.conv
+    def get_recurrent_state(self, l, state_idx=0): return self.rec
+    def is_recording_past(self, l): return False
+    def update_conv_state(self, x, l, conv_kernel_size):
+        if self.conv is not None: x = torch.cat([self.conv.to(x.dtype), x], -1)
+        self.conv_out = x[:, :, -(conv_kernel_size - 1):]
+        return x
+    def update_recurrent_state(self, s_, l): self.rec_out = s_
+
+
+def install_gdn_cut(log):
+    """--gdn-detach-every: wrap Qwen3_5GatedDeltaNet.forward (training windows longer than C only; reads, the fixed eval and no-grad prefixes unchanged)"""
+    from transformers.models.qwen3_5 import modeling_qwen3_5 as M
+    orig = M.Qwen3_5GatedDeltaNet.forward
+
+    def forward(self, hidden_states, cache_params=None, attention_mask=None, **kw):
+        C = GDN_CUT[0]; n = hidden_states.shape[1]
+        if not C or n <= C or cache_params is None or not torch.is_grad_enabled(): return orig(self, hidden_states, cache_params, attention_mask, **kw)
+        assert attention_mask is None, "--gdn-detach-every: no padding mask"
+        l = self.layer_idx
+        conv, rec = cache_params.get_conv_state(l), cache_params.get_recurrent_state(l)
+        outs = []
+        for s0 in range(0, n, C):
+            pc = _GDNPiece(None if conv is None else conv.detach(), None if rec is None else rec.detach())
+            outs.append(orig(self, hidden_states[:, s0:s0 + C], pc, None, **kw))
+            conv, rec = pc.conv_out, pc.rec_out
+        cache_params.next[("conv", l)] = conv.detach().clone()          # = SegCache.update_conv_state / update_recurrent_state of the whole window
+        cache_params.next[("rec", l)] = rec.detach()
+        return torch.cat(outs, 1)
+
+    M.Qwen3_5GatedDeltaNet.forward = forward
+    log(f"qad349 --gdn-detach-every {GDN_CUT[0]}: GDN recurrent + conv state gradient truncated every {GDN_CUT[0]} tokens inside a window (forward unchanged)")
+
+
+def install_attn_cut(log):
+    """--attn-detach-every: qad220.seg_attention block-wise: query block j sees keys / values 0 .. its end, those before the block's start detached"""
+    from torch.nn.attention.bias import causal_lower_right
+    F = torch.nn.functional
+    orig = Q.seg_attention
+
+    def seg_attention(module, q, k, v, attention_mask, dropout=0.0, scaling=None, **kw):
+        C = ATTN_CUT[0]; L, S = q.shape[2], k.shape[2]
+        if not C or L <= C or not torch.is_grad_enabled(): return orig(module, q, k, v, attention_mask, dropout, scaling, **kw)
+        P = S - L; outs = []
+        rep = 1 if Q.ATTN_GQA[0] else q.shape[1] // k.shape[1]
+        for s0 in range(0, L, C):
+            e = min(L, s0 + C)
+            kk = torch.cat([k[:, :, :P + s0].detach(), k[:, :, P + s0:P + e]], 2); vv = torch.cat([v[:, :, :P + s0].detach(), v[:, :, P + s0:P + e]], 2)
+            if rep > 1: kk, vv = kk.repeat_interleave(rep, 1), vv.repeat_interleave(rep, 1)
+            m = None if P + s0 == 0 else causal_lower_right(e - s0, P + e)
+            o = F.scaled_dot_product_attention(q[:, :, s0:e], kk, vv, attn_mask=m, is_causal=m is None, scale=scaling, enable_gqa=bool(Q.ATTN_GQA[0]))
+            outs.append(o)
+        return torch.cat(outs, 2).transpose(1, 2).contiguous(), None
+
+    Q.seg_attention = seg_attention
+    from transformers.modeling_utils import ALL_ATTENTION_FUNCTIONS
+    ALL_ATTENTION_FUNCTIONS["qad181"] = seg_attention
+    log(f"qad349 --attn-detach-every {ATTN_CUT[0]}: attention K / V gradient truncated every {ATTN_CUT[0]} tokens inside a window (forward unchanged)")
+
+
 class Trainer(qad347.Trainer):
     def __init__(self, *args, **kw):
         super().__init__(*args, **kw)
         a = self.a
         self.t_park = 0.0; self.t_unpark = 0.0; self.n_park = 0; self.n_unpark = 0
         self.m2 = None
+        if a.gdn_detach_every: GDN_CUT[0] = a.gdn_detach_every; install_gdn_cut(self.log)
+        if a.attn_detach_every: ATTN_CUT[0] = a.attn_detach_every; install_attn_cut(self.log)
         if a.monitor2:
             nm, _, rest = a.monitor2.partition("="); gd, _, dj = rest.partition("@")
             self.m2 = (nm, Q.D.Gold(gd), [int(x) for x in json.load(open(dj))])
@@ -201,6 +278,8 @@ def parser():
     ap.add_argument("--park-host-gb", type=float, default=40.0, help="w349: plan-time cap on the modelled parked host bytes (a new document waits)")
     ap.add_argument("--mem-floor-gb", type=float, default=20.0, help="w349: MemAvailable floor; below it the trainer saves and stops (OUT/STOP)")
     ap.add_argument("--monitor2", default=None, help="w349: extra report-only monitor NAME=GOLDEN@DOCS.json (first --monitor2-len tokens each)")
+    ap.add_argument("--gdn-detach-every", type=int, default=0, help="w349: truncate the GDN state gradient every C tokens inside a window (0 = off)")
+    ap.add_argument("--attn-detach-every", type=int, default=0, help="w349: truncate the attention K / V gradient every C tokens inside a window (0 = off)")
     ap.add_argument("--monitor2-len", type=int, default=4096, help="w349: tokens per --monitor2 document")
     return ap
 

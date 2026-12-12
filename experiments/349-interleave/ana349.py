@@ -11,20 +11,22 @@ EV = sys.argv[sys.argv.index("--events") + 1] if "--events" in sys.argv else Non
 subprocess.run([PY, os.path.join(HERE, "..", "343-ftr-long-context", "ana343.py"), os.path.join(HERE, "pairs349.json"), "--out", f"{A}/ana.json"],
                stdout=open(f"{A}/ana343.txt", "w"), stderr=subprocess.STDOUT)
 R = {r["name"]: r for r in json.load(open(f"{A}/ana.json"))} if os.path.exists(f"{A}/ana.json") else {}
-for arm in ("Rrot", "Rwide", "Rwide8"):
+ARMS = ("Rrot", "Rwide", "Rwide8b", "P12s1001", "Rrots1001", "P12gdn1k", "P12attn1k")
+for arm in ARMS:
     for ref in ("ctl8k", "P12"):
         a_, b_ = f"{ROWS}/{ref}-lcA.npz", f"{ROWS}/w349-{arm}-lcA.npz"; o = f"{A}/turn-{arm}-vs-{ref}.json"
         if os.path.exists(a_) and os.path.exists(b_) and not os.path.exists(o):
             r = subprocess.run([PY, os.path.join(HERE, "..", "343-ftr-long-context", "turn343.py"), a_, b_], capture_output=True, text=True)
             if r.returncode == 0: open(o, "w").write(r.stdout)
-for arm in ("Rrot", "Rwide", "Rwide8"):
+for arm in ARMS:
     d = R.get(f"{arm} vs ctl8k (decides)", {}).get("sets", {})
     lc, cx = d.get("lcA"), d.get("f2cxA")
     if not (lc and cx and "hl" in lc and "hl" in cx): print(f"{arm}: pending"); continue
     ok = lc["hl"] <= 1.10 and lc["ci"][1] <= 1.3 and cx["hl"] <= 1.00
     line = f"{arm}: {'PASS' if ok else 'FAIL'} -- vs ctl8k LC-A {lc['hl']:.4f} [{lc['ci'][0]:.4f}, {lc['ci'][1]:.4f}] ({lc['worse']}/{lc['docs']} worse), F2-CX A {cx['hl']:.4f} [{cx['ci'][0]:.4f}, {cx['ci'][1]:.4f}]"
-    for ref in ("P12", "shipped"):
+    for ref in ("P12", "shipped", "Rrot (seed)", "P12s1001 (rotation at seed 1001)"):
         e = R.get(f"{arm} vs {ref}", {}).get("sets", {})
+        if not e: continue
         line += f"; vs {ref}: " + ", ".join(f"{s} {e[s]['hl']:.4f} [{e[s]['ci'][0]:.4f}, {e[s]['ci'][1]:.4f}]" for s in ("f2cxA", "f2xcA", "lcA") if e.get(s) and "hl" in e[s])
     for ref in ("ctl8k", "P12"):
         o = f"{A}/turn-{arm}-vs-{ref}.json"

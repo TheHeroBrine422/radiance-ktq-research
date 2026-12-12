@@ -117,7 +117,7 @@ def train():
         code = ("import sys, json, importlib.util; sp = importlib.util.spec_from_file_location('t349', sys.argv[1]); m = importlib.util.module_from_spec(sp); "
                 "sys.argv = sys.argv[1:2]; sp.loader.exec_module(m); z = m.Q.parser().parse_args(json.loads(sys.stdin.read())); "
                 "print('parsed:', {k: getattr(z, k, None) for k in ('trust_ratio', 'spike_rollback', 'no_clip_doc', 'huber_row_cap', 'doc_weight', 'spike_skip', 'clip_doc', "
-                "'clip_gnorm', 'lr', 'warmup', 'Q', 'V', 'seed', 'cap', 'split_layers', 'trim_cache_gb', 'fe_docs', 'plan231', 'free_offload', 'level', 'streams_in_flight', 'windows_per_step', 'rotate', 'park_host_gb', 'monitor2', 'fe_every', 'add_calib_docs', 'state_card_gb', 'budgets')})")
+                "'clip_gnorm', 'lr', 'warmup', 'Q', 'V', 'seed', 'cap', 'split_layers', 'trim_cache_gb', 'fe_docs', 'plan231', 'free_offload', 'level', 'streams_in_flight', 'windows_per_step', 'rotate', 'park_host_gb', 'monitor2', 'fe_every', 'add_calib_docs', 'state_card_gb', 'budgets', 'gdn_detach_every', 'attn_detach_every')})")
         print(json.dumps(c)); r = subprocess.run([c[0], "-c", code, c[1]], input=json.dumps(c[2:]), env=env(cards), capture_output=True, text=True)
         print(r.stdout[-3000:], r.stderr[-3000:]); return r.returncode
     json.dump({"argv": sys.argv, "cmd": c, "cards": cards, "time": time.strftime("%F %T")}, open(f"{OUT}/run343.json", "a")); open(f"{OUT}/run343.json", "a").write("\n")

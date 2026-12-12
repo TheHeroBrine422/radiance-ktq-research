@@ -60,9 +60,9 @@
   ]
  },
  {
-  "name": "Rwide8 vs ctl8k (decides)",
+  "name": "Rwide8b vs ctl8k (decides)",
   "a": "/data/q27/w343/reads/ctl8k",
-  "b": "/data/q27/w349/reads/Rwide8",
+  "b": "/data/q27/w349/reads/Rwide8b",
   "sets": [
    "f2cxA",
    "f2xcA",
@@ -70,9 +70,9 @@
   ]
  },
  {
-  "name": "Rwide8 vs P12",
+  "name": "Rwide8b vs P12",
   "a": "/data/q27/w343/reads/P12",
-  "b": "/data/q27/w349/reads/Rwide8",
+  "b": "/data/q27/w349/reads/Rwide8b",
   "sets": [
    "f2cxA",
    "f2xcA",
@@ -80,9 +80,149 @@
   ]
  },
  {
-  "name": "Rwide8 vs shipped",
+  "name": "Rwide8b vs shipped",
   "a": "/data/q27/w343/reads/base2.50",
-  "b": "/data/q27/w349/reads/Rwide8",
+  "b": "/data/q27/w349/reads/Rwide8b",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "P12s1001 vs ctl8k (decides)",
+  "a": "/data/q27/w343/reads/ctl8k",
+  "b": "/data/q27/w349/reads/P12s1001",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "P12s1001 vs P12",
+  "a": "/data/q27/w343/reads/P12",
+  "b": "/data/q27/w349/reads/P12s1001",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "P12s1001 vs shipped",
+  "a": "/data/q27/w343/reads/base2.50",
+  "b": "/data/q27/w349/reads/P12s1001",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "Rrots1001 vs ctl8k (decides)",
+  "a": "/data/q27/w343/reads/ctl8k",
+  "b": "/data/q27/w349/reads/Rrots1001",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "Rrots1001 vs P12",
+  "a": "/data/q27/w343/reads/P12",
+  "b": "/data/q27/w349/reads/Rrots1001",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "Rrots1001 vs shipped",
+  "a": "/data/q27/w343/reads/base2.50",
+  "b": "/data/q27/w349/reads/Rrots1001",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "P12gdn1k vs ctl8k (decides)",
+  "a": "/data/q27/w343/reads/ctl8k",
+  "b": "/data/q27/w349/reads/P12gdn1k",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "P12gdn1k vs P12",
+  "a": "/data/q27/w343/reads/P12",
+  "b": "/data/q27/w349/reads/P12gdn1k",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "P12gdn1k vs shipped",
+  "a": "/data/q27/w343/reads/base2.50",
+  "b": "/data/q27/w349/reads/P12gdn1k",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "P12attn1k vs ctl8k (decides)",
+  "a": "/data/q27/w343/reads/ctl8k",
+  "b": "/data/q27/w349/reads/P12attn1k",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "P12attn1k vs P12",
+  "a": "/data/q27/w343/reads/P12",
+  "b": "/data/q27/w349/reads/P12attn1k",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "P12attn1k vs shipped",
+  "a": "/data/q27/w343/reads/base2.50",
+  "b": "/data/q27/w349/reads/P12attn1k",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "Rrots1001 vs Rrot (seed)",
+  "a": "/data/q27/w349/reads/Rrot",
+  "b": "/data/q27/w349/reads/Rrots1001",
+  "sets": [
+   "f2cxA",
+   "f2xcA",
+   "lcA"
+  ]
+ },
+ {
+  "name": "Rrots1001 vs P12s1001 (rotation at seed 1001)",
+  "a": "/data/q27/w349/reads/P12s1001",
+  "b": "/data/q27/w349/reads/Rrots1001",
   "sets": [
    "f2cxA",
    "f2xcA",
