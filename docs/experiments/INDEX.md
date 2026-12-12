@@ -15,7 +15,7 @@ negligible (embedding lookup) · `P` = prefill compute (`gemm_us`, scored by the
 but the user cares and may test it) · `P+D` = both (`?` = expected, not yet timed) · `speed` = the experiment is
 itself a speed measurement · `n/a` = no model change (eval, data, tooling).
 
-Next free number: **341**.
+Next free number: **342**.
 
 | # | title | area | runtime | status | started | updated | result | folder |
 |---|---|---|---|---|---|---|---|---|
@@ -446,3 +446,4 @@ Next free number: **341**.
 | 338 | w350 sketch-based gradient noise scale (per-document gradient count-sketches → mean gradient over ~1,300 docs → B_noise with CI), V1.1 start (+ FV step 40) | QAD / FTR | none | running | 12-12 | — | — | exp/w350 |
 | 339 | w351 multi-day FTR batch queue: prune w323 backlog, train-side chat monitor, batch × LR grid at fixed 4M rows (batch from B_noise, √-scaled lr ×{0.5,1,2}, seeds on best cells), then G4, V1.1-start best cell, self-written LC panel | QAD / FTR | none | running | 12-12 | — | — | exp/w351 |
 | 340 | w352 vision KL: port KL-with-pictures (#182, qc-exl3-v3-kldmm) to the current stack, rebuild the 450-item golden, read V1 / V1.1 2.50 (± 3.00 / 4.00) per kind vs a text control | eval | none | running | 12-12 | — | — | exp/w352 |
+| 341 | w353 GDN state f16 at 4.00 / 5.00 bpw: native-flag reads (LD-A, LC-A, F-CX A), per-token emulation, and a true generation-time comparison (also at 2.50) | runtime | none | running | 12-12 | — | — | exp/w353 |
