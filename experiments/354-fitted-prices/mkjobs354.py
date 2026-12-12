@@ -56,7 +56,7 @@ def price(size, steps, tag="", evb=16384, needs=True, go=True):
     """the two-card price pass of SIZE (price354.sh through pair343.sh: a GPU run line + a holder line); go = also wait for /data/q27/w354/GO-P (touched after the smoke)"""
     nm = f"W354P{size.replace('.', '')}{tag}"
     nd = (f"@needs={W}/cand/{size}m/final/.done,{W}/cand/{size}p/final/.done" + (f",{W}/GO-P" if go else "") + " ") if needs else ""
-    return [f"W354-P-{size}{tag}\t{nd}@mem=60 bash /data/q27/w343/code/experiments/343-ftr-long-context/pair343.sh run {nm} bash {C}/354-fitted-prices/price354.sh {size} {steps} {tag} {evb}",
+    return [f"W354-P-{size}{tag}\t{nd}@mem=60 bash /data/q27/w343/code/experiments/343-ftr-long-context/pair343.sh run {nm} bash {C}/354-fitted-prices/price354.sh {size} {steps} '{tag}' {evb}",
             f"W354-P-{size}{tag}-H\t{nd}@mem=1 bash /data/q27/w343/code/experiments/343-ftr-long-context/pair343.sh hold {nm}"]
 
 
