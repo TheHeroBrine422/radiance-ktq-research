@@ -133,7 +133,12 @@ def main():
         if s == MAD: madD[K] = arr
     times = {}
     if a.times and os.path.exists(a.times):
-        for r in read_jsonl(a.times): times[(r["spec"], r["bench"], float(r["K"]))] = r["us"]
+        for r in read_jsonl(a.times): times[(r["spec"], r["bench"], float(r["K"]), r["shape"])] = r["us"]
+    def ratios(s, K):
+        """{(bench, shape): time / mad's time} at rate K, or None unless every (bench, shape) mad has is measured for s"""
+        keys = [k for k in times if k[0] == MAD and k[2] == K]
+        if not keys or any((s, b, K, sh) not in times for _, b, _, sh in keys): return None
+        return {(b, sh): times[(s, b, K, sh)] / times[(MAD, b, K, sh)] for _, b, _, sh in keys}
     if madD:
         w("\n## B2 finals (seed 777, 4,096 tiles; paired dK vs mad L16 [90 % CI]); VALU = hand count a weight (GEMV c1)\n")
         w("| code | VALU | " + " | ".join(f"K{K:g}" for K in sorted(madD)) + " |"); w("|---|---|" + "---|" * len(madD))
@@ -155,8 +160,8 @@ def main():
         for K in sorted(madD):
             rows = [(s, fin[(s, K)]) for s in set(k[0] for k in fin) if (s, K) in fin and not s.startswith("ref=")]
             def cost(s):
-                tt = [times.get((s, b, K)) for b in BENCHES]; tm = [times.get((MAD, b, K)) for b in BENCHES]
-                if all(t is not None for t in tt) and all(t is not None for t in tm): return max(t / m for t, m in zip(tt, tm)), "time"
+                r = ratios(s, K)
+                if r: return max(r.values()), "time"
                 return valu_of(s) / 4.25, "valu"
             pts = sorted(((cost(s)[0], -v[0], s, v) for s, v in rows))
             fr, best = [], -1e9
@@ -167,18 +172,20 @@ def main():
             for s, c, v in fr:
                 ct, kind = cost(s)
                 if kind == "time":
-                    tr = [times[(s, b, K)] / times[(MAD, b, K)] for b in BENCHES]
-                    dom = (v[1] >= 0 and max(tr) <= 1.0) or (v[1] > 0.01 and max(tr) <= 1.02) or (max(tr) <= 0.9 and v[0] >= -0.002)
+                    r = ratios(s, K); mx = max(r.values())
+                    dom = (v[1] >= 0 and mx <= 1.0) or (v[1] > 0.01 and mx <= 1.02) or (mx <= 0.9 and v[0] >= -0.002)
                     verdict = "DOMINATES mad" if dom else "no"
-                    tdesc = ", ".join(f"{b} ×{x:.3f}" for b, x in zip(BENCHES, tr))
+                    per = {}
+                    for (b, sh), x in r.items(): per[b] = max(per.get(b, 0), x)
+                    tdesc = "worst time ratio a bench: " + ", ".join(f"{b} ×{per[b]:.3f}" for b in BENCHES if b in per)
                 else:
                     verdict = "time pending"; tdesc = f"VALU ×{ct:.2f}"
                 w(f"- `{s}`: dK {v[0]:+.4f} [{v[1]:+.4f}, {v[2]:+.4f}]; {tdesc}; {verdict}")
         # smallest 2-3-code sets: per rate the best member within cost <= mad (time if measured, else VALU), objective = sum over rates of max(0, dK)
         allc = sorted(set(s for K in front for s, _, _ in front[K]))
         def ok(s, K):
-            tt = [times.get((s, b, K)) for b in BENCHES]; tm = [times.get((MAD, b, K)) for b in BENCHES]
-            if all(t is not None for t in tt) and all(t is not None for t in tm): return max(t / m for t, m in zip(tt, tm)) <= 1.02
+            r = ratios(s, K)
+            if r: return max(r.values()) <= 1.02
             return valu_of(s) <= 4.25
         def gain(S): return sum(max([0.0] + [fin[(s, K)][0] for s in S if (s, K) in fin and ok(s, K)]) for K in madD)
         full = gain(allc) if allc else 0

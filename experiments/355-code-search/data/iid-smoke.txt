@@ -1,0 +1,19 @@
+# scripts/iidsmoke.py on colo (12-12): hand-made smoke programs, seed 555 tiles 1000..1511 (selection set), 5-point scale grid; paired dK vs mad at each code's best grid scale, 90 % tile bootstrap
+K2 | v=1;i=0;A=d0474b;B=2545f491;o=-;o=-;o=-;t=bs;M=3f3f3f3f | K_eff 1.9327 (scale 1.012) | dK -0.0000 [-0.0000, +0.0000] | 17.0 us/w
+K2 | v=1;i=1;A=d0474b;B=2545f491;o=flip:0:ffffffff;o=-;o=-;t=bs;M=3f3f3f3f | K_eff 1.9378 (scale 1.010) | dK +0.0051 [+0.0034, +0.0065] | 17.5 us/w
+K2 | v=1;i=0;A=d0474b;B=2545f491;o=xsr:13;o=-;o=-;t=bs;M=3f3f3f3f | K_eff 1.9320 (scale 1.009) | dK -0.0008 [-0.0023, +0.0008] | 17.7 us/w
+K2 | v=1;i=2;A=b5297b;B=2545f491;o=addc:2:102030;o=-;o=-;t=bs;M=3f3f3f3f | K_eff 1.9344 (scale 1.012) | dK +0.0017 [-0.0001, +0.0034] | 16.7 us/w
+K2 | v=1;i=0;A=d0474b;B=2545f491;o=-;o=-;o=-;t=perm;M=07070707;T=1a140e04.3b312b25 | K_eff 1.9261 (scale 1.022) | dK -0.0065 [-0.0083, -0.0047] | 17.4 us/w
+K2 | ref=tab:/data/work/w277/cb/i8c_L16.i8 | K_eff 1.9423 (scale 1.004) | dK +0.0094 [+0.0075, +0.0112] | 16.8 us/w
+K3 | v=1;i=0;A=d0474b;B=2545f491;o=-;o=-;o=-;t=bs;M=3f3f3f3f | K_eff 2.9200 (scale 1.060) | dK -0.0000 [-0.0000, +0.0000] | 15.6 us/w
+K3 | v=1;i=1;A=d0474b;B=2545f491;o=flip:0:ffffffff;o=-;o=-;t=bs;M=3f3f3f3f | K_eff 2.9194 (scale 1.066) | dK -0.0009 [-0.0028, +0.0009] | 15.8 us/w
+K3 | v=1;i=0;A=d0474b;B=2545f491;o=xsr:13;o=-;o=-;t=bs;M=3f3f3f3f | K_eff 2.9107 (scale 1.066) | dK -0.0096 [-0.0114, -0.0077] | 16.4 us/w
+K3 | v=1;i=2;A=b5297b;B=2545f491;o=addc:2:102030;o=-;o=-;t=bs;M=3f3f3f3f | K_eff 2.9035 (scale 1.068) | dK -0.0168 [-0.0189, -0.0148] | 16.6 us/w
+K3 | v=1;i=0;A=d0474b;B=2545f491;o=-;o=-;o=-;t=perm;M=07070707;T=1a140e04.3b312b25 | K_eff 2.9129 (scale 1.079) | dK -0.0084 [-0.0105, -0.0065] | 16.8 us/w
+K3 | ref=tab:/data/work/w277/cb/i8c_L16.i8 | K_eff 2.9317 (scale 1.046) | dK +0.0118 [+0.0095, +0.0138] | 16.0 us/w
+K4 | v=1;i=0;A=d0474b;B=2545f491;o=-;o=-;o=-;t=bs;M=3f3f3f3f | K_eff 3.9035 (scale 1.113) | dK -0.0000 [-0.0000, +0.0000] | 14.7 us/w
+K4 | v=1;i=1;A=d0474b;B=2545f491;o=flip:0:ffffffff;o=-;o=-;t=bs;M=3f3f3f3f | K_eff 3.8942 (scale 1.102) | dK -0.0099 [-0.0119, -0.0080] | 15.0 us/w
+K4 | v=1;i=0;A=d0474b;B=2545f491;o=xsr:13;o=-;o=-;t=bs;M=3f3f3f3f | K_eff 3.8864 (scale 1.107) | dK -0.0176 [-0.0198, -0.0154] | 14.9 us/w
+K4 | v=1;i=2;A=b5297b;B=2545f491;o=addc:2:102030;o=-;o=-;t=bs;M=3f3f3f3f | K_eff 3.8805 (scale 1.120) | dK -0.0225 [-0.0248, -0.0202] | 14.7 us/w
+K4 | v=1;i=0;A=d0474b;B=2545f491;o=-;o=-;o=-;t=perm;M=07070707;T=1a140e04.3b312b25 | K_eff 3.8818 (scale 1.112) | dK -0.0217 [-0.0238, -0.0196] | 14.8 us/w
+K4 | ref=tab:/data/work/w277/cb/i8c_L16.i8 | K_eff 3.9185 (scale 1.080) | dK +0.0154 [+0.0130, +0.0179] | 14.9 us/w

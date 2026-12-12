@@ -7,13 +7,17 @@ screens, local (evolutionary) search, B1 (all rates, scale search), B2 finals (f
 
 Restartable: every job writes its output .part -> rename (cs355 does it) and is skipped when the output exists; the random
 parts are seeded from the job name, so a rerun plans the same jobs. Phases (each reads the previous ones' files):
-  A     stage A: every structure (cs355 structs cap=CAP), n_A candidates each, in chunks          -> A/<sid>.<c>.tsv
-  REF   references on every B tile set (mad, i8c, gf2, ...)                                       -> B0/ref.*, B1/ref.*, B2/ref.*
+  AM    exhaustive sweep of the byte-sum mask grid (structures v1-bs-x-x-x / v2-bs-x-x-x, 594k / 734k masks)  -> A/AM.*.tsv
+  REF   references on the B0 / B1 tile sets (mad, i8c, gf2)                                       -> B0/ref.*, B1/ref.*
+  CALM  calibration rows from AM -> B0; FITM: the predictor on them; PRIOR: the best n_prior masks a V (lists/masks_v*.txt)
+  A     stage A: every other structure (cs355 structs cap=CAP), n_A candidates each (byte-sum masks from the prior
+        with probability pmask)                                                                    -> A/<sid>.<c>.tsv
   CAL   calibration: n_cal random stage-A rows per structure -> B0                                 -> B0/cal.*.jsonl
   FIT   predictor of B0 dK from stage-A metrics (ridge, fitted on half the calibration rows, judged on the other half)
   B0    the top rows by predicted dK (+ a random control share) -> B0                              -> B0/main.*.jsonl
-  LS    local search: G generations; elites (best B0 dK per structure x K) -> mutants -> stage A -> B0  -> LS/g<i>.*
-  B1    top N1 by B0 (per K and per VALU class) -> every rate, 512 fresh selection tiles, 5 scales  -> B1/*.jsonl
+  LS    local search: G generations; elites (best mean B0 dK over the B0 rates) -> one-move mutants -> B0  -> LS/g<i>.*
+  B1    top N1 by B0 + the best of every structure / VALU class -> every rate, 512 other selection tiles, 5 scales  -> B1/*.jsonl
+  B1E   optima on a scale-grid edge: 3 more points beyond the edge (rerunning the driver extends again)
   B2    finalists by B1 (Pareto in (K_eff, VALU) per rate + top per rate) -> seed 777, 4096 tiles, the B1 scale, per-tile D
   LX    the top finalists + refs at L20 (exact) and L24 (beam) on seed-777 tiles                  -> LX/*.jsonl
 Tiles: B0 = seed 555 tiles 0..63, B1 = seed 555 tiles 1000..1511 (the selection sets), B2 / LX = seed 777 (fresh; w277's final
@@ -328,7 +332,8 @@ class Search:
         # top N1 overall, plus the best 3 of every structure and of every VALU class (so cheap structures reach B1 too)
         pick = list(el[:c["N1"]]); bystruct, byvalu = {}, {}
         for s in el: bystruct.setdefault(struct_key(s), []).append(s); byvalu.setdefault(valu_of(s), []).append(s)
-        for v in list(bystruct.values()) + list(byvalu.values()): pick += v[:3]
+        for v in bystruct.values(): pick += v[:c.get("B1_per_struct", 1)]
+        for v in byvalu.values(): pick += v[:c.get("B1_per_valu", 3)]
         pick = list(dict.fromkeys(pick))
         self.write_list("B1.txt", pick)
         self.R.run(self.keff_jobs("b1", pick, c["B1_K"], 16, c["B1_nt"], c["B1_first"], 555, rel=c["B1_rel"], shard=c["B1_shard"], sub="B1"), "B1")
