@@ -459,7 +459,8 @@ def main():
     json.dump(cfg, open(os.path.join(a.root, "cfg.used.json"), "w"), indent=1)
     S = Search(a.root, a.par, cfg, a.min_mem_gb)
     if a.cmd == "plan":
-        st = S.structures(); print(f"structures (cap {cfg['cap']}): {len(st)}; stage A candidates: {len(st) * cfg['n_A']}")
+        st = S.structures(); am = sum(int(g) for sid, _, g in st if sid in S.AM_STRUCTS)
+        print(f"structures (cap {cfg['cap']}): {len(st)}; stage A: AM (exhaustive masks) {am:,} + A {(len(st) - 2) * cfg['n_A']:,} = {am + (len(st) - 2) * cfg['n_A']:,} programs")
         print(f"calibration B0: {len(st) * cfg['n_cal']} x K {cfg['B0_K']}; main B0: {cfg['n_B0']}; LS: {cfg['LS_gens']} x {cfg['LS_elites']} x {cfg['LS_children']}")
         return
     for ph in PHASES:
