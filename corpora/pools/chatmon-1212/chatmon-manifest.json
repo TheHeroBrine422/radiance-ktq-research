@@ -1,0 +1,476 @@
+{
+ "golden": "/data/q27/challenge/golden/calib",
+ "len": 4096,
+ "seed": 351,
+ "docs": [
+  118,
+  183,
+  189,
+  370,
+  665,
+  740,
+  790,
+  935,
+  997,
+  1010,
+  1260,
+  1281,
+  1293,
+  1318,
+  1388,
+  1568,
+  1779,
+  1912,
+  1923,
+  2027,
+  2115,
+  2287,
+  2345,
+  2346,
+  2425,
+  2579,
+  2639,
+  2765,
+  2770,
+  2867,
+  2912,
+  3001,
+  3013,
+  3078,
+  3094,
+  3100,
+  3181,
+  3372,
+  3423,
+  3457,
+  3574,
+  3729,
+  3928,
+  4010,
+  4078,
+  4254,
+  4521,
+  4577,
+  4678,
+  4734
+ ],
+ "per_stratum": {
+  "wildchat": 20,
+  "smoltalk": 15,
+  "tool": 15
+ },
+ "rows4k": 58275,
+ "candidates": {
+  "tool": 58,
+  "wildchat": 26,
+  "smoltalk": 49
+ },
+ "excluded": {
+  "ledger judge/final/check": 124,
+  "< 2 turns or < 200 rows in 4k": 429,
+  "pool verify": 168,
+  "pool train214": 80
+ },
+ "items": [
+  {
+   "i": 118,
+   "source": "wildchat",
+   "tokens": 744,
+   "rows4k": 428,
+   "turns4k": 4,
+   "pool": "qad"
+  },
+  {
+   "i": 183,
+   "source": "wildchat",
+   "tokens": 486,
+   "rows4k": 408,
+   "turns4k": 2,
+   "pool": "search"
+  },
+  {
+   "i": 189,
+   "source": "wildchat",
+   "tokens": 2043,
+   "rows4k": 1817,
+   "turns4k": 10,
+   "pool": "qad"
+  },
+  {
+   "i": 370,
+   "source": "hermes-fc",
+   "tokens": 2191,
+   "rows4k": 665,
+   "turns4k": 2,
+   "pool": "qad"
+  },
+  {
+   "i": 665,
+   "source": "wildchat",
+   "tokens": 2129,
+   "rows4k": 1832,
+   "turns4k": 3,
+   "pool": "search"
+  },
+  {
+   "i": 740,
+   "source": "smoltalk2/everyday",
+   "tokens": 1287,
+   "rows4k": 1205,
+   "turns4k": 2,
+   "pool": "qad"
+  },
+  {
+   "i": 790,
+   "source": "wildchat",
+   "tokens": 737,
+   "rows4k": 650,
+   "turns4k": 3,
+   "pool": "qad"
+  },
+  {
+   "i": 935,
+   "source": "hermes-fc",
+   "tokens": 1647,
+   "rows4k": 483,
+   "turns4k": 2,
+   "pool": "qad"
+  },
+  {
+   "i": 997,
+   "source": "smoltalk2/multi-turn-reasoning",
+   "tokens": 3141,
+   "rows4k": 2969,
+   "turns4k": 3,
+   "pool": "search"
+  },
+  {
+   "i": 1010,
+   "source": "glaive-fc-v2",
+   "tokens": 689,
+   "rows4k": 200,
+   "turns4k": 5,
+   "pool": "fit"
+  },
+  {
+   "i": 1260,
+   "source": "wildchat",
+   "tokens": 456,
+   "rows4k": 381,
+   "turns4k": 2,
+   "pool": "fit"
+  },
+  {
+   "i": 1281,
+   "source": "smoltalk2/multi-turn-reasoning",
+   "tokens": 4827,
+   "rows4k": 3960,
+   "turns4k": 3,
+   "pool": "qad"
+  },
+  {
+   "i": 1293,
+   "source": "smoltalk2/multi-turn-reasoning",
+   "tokens": 4578,
+   "rows4k": 3925,
+   "turns4k": 3,
+   "pool": "qad"
+  },
+  {
+   "i": 1318,
+   "source": "smoltalk2/everyday",
+   "tokens": 1101,
+   "rows4k": 1026,
+   "turns4k": 2,
+   "pool": "search"
+  },
+  {
+   "i": 1388,
+   "source": "wildchat",
+   "tokens": 660,
+   "rows4k": 437,
+   "turns4k": 3,
+   "pool": "qad"
+  },
+  {
+   "i": 1568,
+   "source": "wildchat",
+   "tokens": 2931,
+   "rows4k": 2009,
+   "turns4k": 12,
+   "pool": "qad"
+  },
+  {
+   "i": 1779,
+   "source": "wildchat",
+   "tokens": 2060,
+   "rows4k": 1688,
+   "turns4k": 3,
+   "pool": "search"
+  },
+  {
+   "i": 1912,
+   "source": "smoltalk2/everyday",
+   "tokens": 1372,
+   "rows4k": 1291,
+   "turns4k": 2,
+   "pool": "qad"
+  },
+  {
+   "i": 1923,
+   "source": "wildchat",
+   "tokens": 1800,
+   "rows4k": 1655,
+   "turns4k": 4,
+   "pool": "qad"
+  },
+  {
+   "i": 2027,
+   "source": "hermes-fc",
+   "tokens": 1548,
+   "rows4k": 421,
+   "turns4k": 2,
+   "pool": "qad"
+  },
+  {
+   "i": 2115,
+   "source": "wildchat",
+   "tokens": 2224,
+   "rows4k": 1276,
+   "turns4k": 2,
+   "pool": "search"
+  },
+  {
+   "i": 2287,
+   "source": "smoltalk2/everyday",
+   "tokens": 2058,
+   "rows4k": 1980,
+   "turns4k": 2,
+   "pool": "qad"
+  },
+  {
+   "i": 2345,
+   "source": "hermes-fc",
+   "tokens": 1966,
+   "rows4k": 606,
+   "turns4k": 2,
+   "pool": "qad"
+  },
+  {
+   "i": 2346,
+   "source": "smoltalk2/everyday",
+   "tokens": 1869,
+   "rows4k": 1788,
+   "turns4k": 2,
+   "pool": "qad"
+  },
+  {
+   "i": 2425,
+   "source": "wildchat",
+   "tokens": 408,
+   "rows4k": 269,
+   "turns4k": 6,
+   "pool": "qad"
+  },
+  {
+   "i": 2579,
+   "source": "wildchat",
+   "tokens": 571,
+   "rows4k": 425,
+   "turns4k": 4,
+   "pool": "qad"
+  },
+  {
+   "i": 2639,
+   "source": "glaive-fc-v2",
+   "tokens": 1056,
+   "rows4k": 384,
+   "turns4k": 4,
+   "pool": "qad"
+  },
+  {
+   "i": 2765,
+   "source": "glaive-fc-v2",
+   "tokens": 719,
+   "rows4k": 218,
+   "turns4k": 4,
+   "pool": "qad"
+  },
+  {
+   "i": 2770,
+   "source": "smoltalk2/multi-turn-reasoning",
+   "tokens": 6015,
+   "rows4k": 3908,
+   "turns4k": 2,
+   "pool": "search"
+  },
+  {
+   "i": 2867,
+   "source": "wildchat",
+   "tokens": 3520,
+   "rows4k": 2732,
+   "turns4k": 9,
+   "pool": "qad"
+  },
+  {
+   "i": 2912,
+   "source": "smoltalk2/everyday",
+   "tokens": 1174,
+   "rows4k": 1095,
+   "turns4k": 2,
+   "pool": "qad"
+  },
+  {
+   "i": 3001,
+   "source": "wildchat",
+   "tokens": 1449,
+   "rows4k": 1336,
+   "turns4k": 2,
+   "pool": "qad"
+  },
+  {
+   "i": 3013,
+   "source": "wildchat",
+   "tokens": 696,
+   "rows4k": 514,
+   "turns4k": 2,
+   "pool": "qad"
+  },
+  {
+   "i": 3078,
+   "source": "hermes-fc",
+   "tokens": 1795,
+   "rows4k": 519,
+   "turns4k": 2,
+   "pool": "qad"
+  },
+  {
+   "i": 3094,
+   "source": "wildchat",
+   "tokens": 1076,
+   "rows4k": 973,
+   "turns4k": 2,
+   "pool": "fit"
+  },
+  {
+   "i": 3100,
+   "source": "wildchat",
+   "tokens": 373,
+   "rows4k": 276,
+   "turns4k": 2,
+   "pool": "search"
+  },
+  {
+   "i": 3181,
+   "source": "wildchat",
+   "tokens": 1647,
+   "rows4k": 1309,
+   "turns4k": 5,
+   "pool": "search"
+  },
+  {
+   "i": 3372,
+   "source": "smoltalk2/everyday",
+   "tokens": 1322,
+   "rows4k": 1247,
+   "turns4k": 2,
+   "pool": "qad"
+  },
+  {
+   "i": 3423,
+   "source": "hermes-fc",
+   "tokens": 1734,
+   "rows4k": 426,
+   "turns4k": 2,
+   "pool": "qad"
+  },
+  {
+   "i": 3457,
+   "source": "glaive-fc-v2",
+   "tokens": 852,
+   "rows4k": 248,
+   "turns4k": 6,
+   "pool": "qad"
+  },
+  {
+   "i": 3574,
+   "source": "hermes-fc",
+   "tokens": 1346,
+   "rows4k": 210,
+   "turns4k": 2,
+   "pool": "qad"
+  },
+  {
+   "i": 3729,
+   "source": "hermes-fc",
+   "tokens": 1069,
+   "rows4k": 233,
+   "turns4k": 2,
+   "pool": "fit"
+  },
+  {
+   "i": 3928,
+   "source": "smoltalk2/multi-turn-reasoning",
+   "tokens": 2590,
+   "rows4k": 2428,
+   "turns4k": 3,
+   "pool": "qad"
+  },
+  {
+   "i": 4010,
+   "source": "smoltalk2/everyday",
+   "tokens": 1250,
+   "rows4k": 1176,
+   "turns4k": 2,
+   "pool": "fit"
+  },
+  {
+   "i": 4078,
+   "source": "smoltalk2/everyday",
+   "tokens": 2136,
+   "rows4k": 2049,
+   "turns4k": 2,
+   "pool": "fit"
+  },
+  {
+   "i": 4254,
+   "source": "smoltalk2/multi-turn-reasoning",
+   "tokens": 1974,
+   "rows4k": 1857,
+   "turns4k": 3,
+   "pool": "qad"
+  },
+  {
+   "i": 4521,
+   "source": "hermes-fc",
+   "tokens": 1002,
+   "rows4k": 232,
+   "turns4k": 2,
+   "pool": "fit"
+  },
+  {
+   "i": 4577,
+   "source": "glaive-fc-v2",
+   "tokens": 838,
+   "rows4k": 214,
+   "turns4k": 4,
+   "pool": "qad"
+  },
+  {
+   "i": 4678,
+   "source": "wildchat",
+   "tokens": 758,
+   "rows4k": 670,
+   "turns4k": 3,
+   "pool": "qad"
+  },
+  {
+   "i": 4734,
+   "source": "glaive-fc-v2",
+   "tokens": 707,
+   "rows4k": 227,
+   "turns4k": 4,
+   "pool": "qad"
+  }
+ ]
+}

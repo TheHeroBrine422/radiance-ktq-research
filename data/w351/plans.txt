@@ -1,0 +1,6 @@
+# plancheck351.py on box2 (12-12 ~2:55 AM CT): the grid's data plan at each K (legacy mix, 8 streams rotated, seed 1000, window 12,288, budget 2.84e6, warmup 5 %)
+# order sha1 ce67f20c75d3 = R-rot's / P12's; data 2,841,372 gen rows; fixed eval 22 docs / 21,090 rows held out
+K 1: 291 optimizer steps ({1: 291}), rows at end 2,841,372, warmup 15 steps, 9,764 rows / step, peak reserved host 11.74 GiB
+K 2: 147 optimizer steps ({1: 3, 2: 144}), warmup 7, 19,329 rows / step, peak reserved 11.71 GiB
+K 4: 76 optimizer steps ({1: 4, 3: 1, 4: 71}), warmup 4, 37,387 rows / step, peak reserved 11.52 GiB
+K 8: 42 optimizer steps ({1: 4, 4: 1, 5: 1, 6: 5, 8: 31}), warmup 2, 67,652 rows / step, peak reserved 11.52 GiB
