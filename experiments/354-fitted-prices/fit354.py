@@ -49,10 +49,21 @@ def prices(a):
     nd = len(ud); nu, nc = len(units), len(cands)
     # per document sums (rows counted for a candidate only on segments where it was evaluated: any unit hit)
     act = hit.any(1)                                                 # [seg, cand]
+    # spike guard (common-1210's loss-spike rule, price form): a segment whose second-order sum per row for a candidate exceeds SPIKE x that candidate's median
+    # over its priced segments is dropped for that candidate (the 2.50 pass: one 803-row segment at 2,834 x the median for K+1/2, 94 % of its total)
+    wr0 = z["seg_wrows"] if "seg_wrows" in z.files else rows[:, None] * act
+    dropped = {}
+    s1 = s1.copy(); s2 = s2.copy(); hit = hit.copy(); wr0 = wr0.copy()
+    for ci, c in enumerate(cands):
+        ev = np.nonzero(act[:, ci])[0]
+        if len(ev) == 0: continue
+        r2 = s2[ev, :, ci].sum(1) / np.maximum(wr0[ev, ci], 1); med = np.median(r2)
+        bad = ev[r2 > a.spike * med]
+        for b in bad: s1[b, :, ci] = 0; s2[b, :, ci] = 0; hit[b, :, ci] = False; wr0[b, ci] = 0
+        dropped[c] = [(int(b), float(r2[list(ev).index(b)] / med), str(z["seg_doc"][b])) for b in bad]
+    act = hit.any(1)
     D1 = np.zeros((nd, nu, nc)); D2 = np.zeros((nd, nu, nc)); DR = np.zeros((nd, nc))
-    np.add.at(D1, di, s1); np.add.at(D2, di, s2)
-    if "seg_wrows" in z.files: np.add.at(DR, di, z["seg_wrows"])           # importance-weighted rows of the segments a candidate was priced on
-    else: np.add.at(DR, di, rows[:, None] * act)
+    np.add.at(D1, di, s1); np.add.at(D2, di, s2); np.add.at(DR, di, wr0)    # importance-weighted rows of the segments a candidate was priced on
     R = DR.sum(0); P1 = D1.sum(0) / np.maximum(R, 1); P2 = D2.sum(0) / np.maximum(R, 1)
     rng = np.random.default_rng(354); B = a.boot
     b1 = np.zeros((B, nu, nc), np.float32); b2 = np.zeros((B, nu, nc), np.float32)
@@ -62,7 +73,8 @@ def prices(a):
         b1[b] = np.tensordot(w, D1, 1) / np.maximum(r, 1); b2[b] = np.tensordot(w, D2, 1) / np.maximum(r, 1)
     q1 = np.quantile(b1, [0.05, 0.95], axis=0); q2 = np.quantile(b2, [0.05, 0.95], axis=0)
     ib = cands.index("bf16") if "bf16" in cands else None
-    out = {"size": a.size, "docs": int(nd), "segments": int(len(docs)), "rows_per_cand": dict(zip(cands, R.tolist())), "cands": cands, "units": {}}
+    out = {"size": a.size, "docs": int(nd), "segments": int(len(docs)), "rows_per_cand": dict(zip(cands, R.tolist())), "cands": cands,
+           "spike": a.spike, "spike_dropped": dropped, "evals_per_cand": {c: int(act[:, ci].sum()) for ci, c in enumerate(cands)}, "units": {}}
     gs = []
     for ui, u in enumerate(units):
         ks = maps[a.size][u]["rate"]
@@ -362,7 +374,7 @@ def knap(a):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=("prices", "fit", "knap"))
-    ap.add_argument("--size"); ap.add_argument("--npz"); ap.add_argument("--maps"); ap.add_argument("--out"); ap.add_argument("--boot", type=int, default=1000)
+    ap.add_argument("--size"); ap.add_argument("--npz"); ap.add_argument("--maps"); ap.add_argument("--out"); ap.add_argument("--boot", type=int, default=1000); ap.add_argument("--spike", type=float, default=100.0)
     ap.add_argument("--prices"); ap.add_argument("--hist"); ap.add_argument("--f2s"); ap.add_argument("--fit"); ap.add_argument("--model")
     a = ap.parse_args()
     {"prices": prices, "fit": fit, "knap": knap}[a.cmd](a)
