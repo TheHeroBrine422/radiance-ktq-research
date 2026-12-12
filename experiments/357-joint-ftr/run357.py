@@ -10,8 +10,8 @@ abort x2.0 on 2 consecutive monitors), LC-A 4k monitor2 (report only), every 25 
 
 KIND train NAME   NAME's spec (spec()):
                     CHK-REF / CHK-REF2   check (a) reference = the finals-style scale heal: sp4 freed at their originals and frozen (lr 0, host offload), the scales on
-                                         qad220's own single WSD schedule (--lr 2.5e-4, warmup 8, last 20 % linear), 4 steps, no clipping (clip-doc 3 cannot act before
-                                         32 segments)
+                                         qad220's own single WSD schedule (--lr 2.5e-4, warmup 8, last 20 % linear), 4 steps, no clipping of the scales (clip-doc on the lr-0
+                                         weights only, no clip-gnorm)
                     CHK-RES              the resume check: CHK-NEW's spec, run with --stop-at 2, then resumed to step 4
                     CHK-NEW              check (a) new: the joint host-offload trainer, --free-eff-lr 0, --scales-lr 2.5e-4, 4 steps, no clip-gnorm, clip-doc weights only
                     CHK-WO               check (c): the old weights-only FTR (scales frozen), 4 steps, for peak memory
@@ -111,7 +111,7 @@ def trainer_cmd(OUT, s):
         if k == "measure": c += ["--measure-only"]
     elif k == "ref":                                         # qad220's own scale heal schedule (one schedule, scales at --lr); freed tensors at lr 0 (host offload:
         c += ["--free-key", keys, "--free-offload", "host", "--lr", f"{s['lr_s']:.6g}", "--free-eff-lr", "0", "--warmup", "8", "--decay-frac", "0.2",   # fp32 masters + Adam
-              "--clip-doc", "3", "--clip-gnorm", "0"]          # on the cards risk an OOM; clip-doc needs 32 segments of history: never acts in 4 steps)
+              "--clip-doc", "3", "--clip-doc-scope", "weights", "--clip-gnorm", "0"]          # on the cards risk an OOM; clip-doc on the lr-0 weights only: the scales unclipped as in NEW)
     elif k == "heal":                                        # HC's recipe (w345): lr 2.5e-4, warmup 8, last 20 % linear; no clipping
         c += ["--lr", f"{s['lr_s']:.6g}", "--warmup", "8", "--decay-frac", "0.2"]
     if k in ("joint", "heal", "wonly") and not a.name.startswith("CHK"): c += ["--spike-skip", "5"]     # the checks compare 4 steps without any step guard
