@@ -25,7 +25,7 @@ def enc(size):
         c = f"{size}{t}"; d = f"{W}/cand/{c}"
         out.append(f"W354-SWJ-{c}\t@mem=25 @needs={QD}/W354-ASM-{c}.done bash $CODE/experiments/323-break-queue/swj323.sh {W}/cand/swj-{c} {c}={d}/level:level")
         out.append(f"W354-APPLY-{c}\t@cpu @mem=4 @needs={QD}/W354-SWJ-{c}.done {PP} $PY -m rxq.post apply {d}/level {W}/cand/swj-{c}/{c},{d}/level/c9 {d}/final"
-                   f" && touch {d}/final/.done")
+                   f" && touch {d}/final/.done && rm -rf {d}/level")
     return out
 
 
@@ -45,8 +45,10 @@ def arms(size, names):
     for nm in names:
         c = f"{size}-{nm}"; d = f"{A}/{c}"
         out.append(f"W354-SWJ-{c}\t@mem=25 @needs={QD}/W354-ASM-{c}.done bash $CODE/experiments/323-break-queue/swj323.sh {A}/swj-{c} {c}={d}/level:level")
-        out.append(f"W354-APPLY-{c}\t@cpu @mem=4 @needs={QD}/W354-SWJ-{c}.done {PP} $PY -m rxq.post apply {d}/level {A}/swj-{c}/{c},{d}/level/c9 {d}/final && touch {d}/final/.done")
+        out.append(f"W354-APPLY-{c}\t@cpu @mem=4 @needs={QD}/W354-SWJ-{c}.done {PP} $PY -m rxq.post apply {d}/level {A}/swj-{c}/{c},{d}/level/c9 {d}/final && touch {d}/final/.done"
+                   f" && rm -rf {d}/level {d}/jobs")
         out.append(f"W354-E-{c}\t@mem=35 @needs={d}/final/.done $PY /data/q27/w343/code/experiments/343-ftr-long-context/run343.py read w354-{c} --size {size} --level {d}/final --sets f2cxA,f2xcA --card $CARD")
+        out.append(f"W354-RM-{c}\t@cpu @mem=1 @needs={QD}/W354-E-{c}.done rm -rf {d}/final")
     return out
 
 
