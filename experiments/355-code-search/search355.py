@@ -26,10 +26,10 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 MAD = "v=1;i=0;A=d0474b;B=2545f491;o=-;o=-;o=-;t=bs;M=3f3f3f3f"
 CFG = {
-    "cap": 4, "n_A": 3000, "A_chunk": 1500,
-    "n_cal": 20, "n_B0": 20000, "control_share": 0.1, "B0_K": [2, 4], "B0_nt": 64, "B0_rel": [0.95, 1.0, 1.05], "B0_shard": 20,
+    "cap": 4, "n_A": 3000, "A_chunk": 1500, "AM_chunk": 20000, "n_calm": [1000, 500], "n_prior": 256, "pmask": 0.7,
+    "n_cal": 20, "n_B0": 20000, "control_share": 0.1, "B0_K": [2, 4], "B0_nt": 64, "B0_rel": [0.9, 1.0, 1.1], "B0_shard": 20,
     "LS_gens": 3, "LS_elites": 200, "LS_children": 10,
-    "N1": 300, "B1_K": [2, 2.5, 3, 3.5, 4, 5], "B1_nt": 512, "B1_first": 1000, "B1_rel": [0.92, 0.96, 1.0, 1.04, 1.08], "B1_shard": 2,
+    "N1": 300, "B1_K": [2, 2.5, 3, 3.5, 4, 5], "B1_nt": 512, "B1_first": 1000, "B1_rel": [0.9, 0.95, 1.0, 1.05, 1.1], "B1_shard": 2,
     "N2_top": 12, "B2_K": [2, 2.5, 3, 3.5, 4, 5], "B2_nt": 4096, "B2_chunk": 1024,
     "NX": 8, "LX_K": [2, 2.5, 3, 4], "L20_nt": 512, "L24_nt": 128, "L24_B": 65536, "LX_scale_nt": 128,
     # references: spec per L (None = not available); tables from w277 (/data/work/w277/cb), K-specific ones as {K: spec}
@@ -108,17 +108,17 @@ def read_jsonl(path):
 
 
 def best_keff(rec):
-    """parabola in log(scale) through the scale grid -> (keff_max, scale_at_max, on_edge); one scale -> as is"""
-    res = rec.get("res", [])
+    """max of the parabola in log(scale) through the best point and its two neighbours -> (keff_max, scale_at_max, on_edge);
+    on_edge = the best point is the grid's first or last (the optimum may lie outside: phase B1E extends the grid)"""
+    res = sorted(rec.get("res", []), key=lambda r: r["scale"])
     if not res: return None
-    s = np.array([r["scale"] for r in res]); k = np.array([r["keff"] for r in res])
-    if len(res) < 3: i = int(np.argmax(k)); return float(k[i]), float(s[i]), False
-    x = np.log(s); c = np.polyfit(x, k, 2); i = int(np.argmax(k))
-    if c[0] >= 0: return float(k[i]), float(s[i]), True
-    xm = -c[1] / (2 * c[0])
-    edge = not (x.min() <= xm <= x.max())
-    xm = min(max(xm, x.min()), x.max())
-    return float(max(np.polyval(c, xm), k[i])), float(math.exp(xm)), edge
+    s = np.array([r["scale"] for r in res]); k = np.array([r["keff"] for r in res]); i = int(np.argmax(k))
+    edge = len(res) > 1 and (i == 0 or i == len(res) - 1)
+    if len(res) < 3 or edge: return float(k[i]), float(s[i]), edge
+    x = np.log(s[i - 1:i + 2]); c = np.polyfit(x, k[i - 1:i + 2], 2)
+    if c[0] >= 0: return float(k[i]), float(s[i]), False
+    xm = min(max(-c[1] / (2 * c[0]), x[0]), x[2])
+    return float(max(np.polyval(c, xm), k[i])), float(math.exp(xm)), False
 
 
 FEATS = ["kurt", "reach", "w2", "nlev", "s1_2", "s1_3", "s1_4", "s1_5", "p1_2", "p1_3", "p1_4", "p1_5", "rho_2", "rho_3", "rho_4", "rho_5"]
@@ -157,14 +157,50 @@ class Search:
         out = subprocess.run([self.cs, "structs", f"cap={self.cfg['cap']}"], capture_output=True, text=True, check=True).stdout
         return [(l.split("\t")[0], int(l.split("\t")[1]), float(l.split("\t")[2])) for l in out.splitlines() if l.strip()]
 
+    AM_STRUCTS = ("v1-bs-x-x-x", "v2-bs-x-x-x")
+
+    def phase_AM(self):
+        """exhaustive sweep of the byte-sum mask grid (the no-op structures), constants random"""
+        jobs = []
+        for sid, extra, gsize in self.structures():
+            if sid not in self.AM_STRUCTS: continue
+            n, ch = int(gsize), self.cfg["AM_chunk"]
+            if self.cfg.get("AM_max"): n = min(n, self.cfg["AM_max"])   # tests only: a prefix of the grid
+            for c in range(0, n, ch):
+                o = self.p("A", f"AM.{sid}.{c // ch}.tsv")
+                jobs.append((o, ["stageA", f"struct={sid}", f"n={min(ch, n - c)}", f"seed={seed_of(o)}", "sweep=1", f"sweep_first={c}", f"out={o}"]))
+        self.R.run(jobs, "AM (exhaustive mask sweep)")
+
+    def phase_CALM(self):
+        rows = [r for f in sorted(glob.glob(self.p("A", "AM.*.tsv"))) for r in read_tsv(f)]; rng = random.Random(4321); cal = []
+        for V, n in zip(("v=1", "v=2"), self.cfg["n_calm"]):
+            pool = [r["spec"] for r in rows if r["spec"].startswith(V)]; cal += rng.sample(pool, min(n, len(pool)))
+        c = self.cfg
+        self.R.run(self.keff_jobs("calm", cal, c["B0_K"], 16, c["B0_nt"], 0, 555, rel=c["B0_rel"], shard=c["B0_shard"]), "CALM")
+
+    def phase_PRIOR(self):
+        model = json.load(open(self.p("predictor.json")))
+        rows = [r for f in sorted(glob.glob(self.p("A", "AM.*.tsv"))) for r in read_tsv(f)]
+        for V in ("1", "2"):
+            sc = {}
+            for r in rows:
+                if r["spec"].startswith("v=" + V):
+                    m = [x for x in r["spec"].split(";") if x.startswith("M=")][0][2:]; v = self.predict(model, r)
+                    if v > sc.get(m, -1e9): sc[m] = v
+            top = sorted(sc, key=lambda m: -sc[m])[:self.cfg["n_prior"]]
+            self.write_list(f"masks_v{V}.txt", top)
+        log(self.root, f"PRIOR: {self.cfg['n_prior']} masks a V (lists/masks_v1.txt, masks_v2.txt)")
+
     def phase_A(self):
         jobs = []
         for sid, extra, gsize in self.structures():
+            if sid in self.AM_STRUCTS: continue
             n, ch = self.cfg["n_A"], self.cfg["A_chunk"]; sweep = gsize <= n
             for c in range(0, n, ch):
                 o = self.p("A", f"{sid}.{c // ch}.tsv")
                 a = ["stageA", f"struct={sid}", f"n={min(ch, n - c)}", f"seed={seed_of(o)}", f"out={o}"]
                 if sweep: a += ["sweep=1", f"sweep_first={c}"]
+                if "-bs-" in sid: a += [f"masks={self.p('lists', 'masks_v' + sid[1] + '.txt')}", f"pmask={self.cfg['pmask']}"]
                 jobs.append((o, a))
         self.R.run(jobs, "A")
 
@@ -179,7 +215,7 @@ class Search:
         for K in Ks:
             for i in range(0, len(specs), shard):
                 part = specs[i:i + shard]
-                lst = self.write_list(f"{tag}.K{K}.L{L}.{i // shard}.txt", part)
+                lst = self.write_list(f"{sub}.{tag}.K{K}.L{L}.{i // shard}.txt", part)
                 o = self.p(sub, f"{tag}.K{K}.L{L}.{i // shard}")
                 a = ["keff", f"codes={lst}", f"K={K}", f"L={L}", f"nt={nt}", f"first={first}", f"seed={seed}", f"out={o}"]
                 if scales is not None: a.append("scales=" + ",".join(f"{s:.5f}" for s in scales))
@@ -214,7 +250,8 @@ class Search:
 
     # -- CAL / FIT / B0
     def phase_CAL(self):
-        rows = self.A_rows(); rng = random.Random(1234); by = {}
+        rows = [r for f in sorted(glob.glob(self.p("A", "*.tsv"))) if not os.path.basename(f).startswith("AM.") for r in read_tsv(f)]
+        rng = random.Random(1234); by = {}
         for r in rows: by.setdefault(r["struct"], []).append(r)
         cal = []
         for sid in sorted(by): cal += [r["spec"] for r in rng.sample(by[sid], min(self.cfg["n_cal"], len(by[sid])))]
@@ -224,7 +261,7 @@ class Search:
 
     def fit(self):
         """ridge fit of B0 dK (per K) on stage-A features: fitted on half the calibration specs, judged on the other half"""
-        rows = {r["spec"]: r for r in self.A_rows()}; m = self.b0_results("cal.*"); mad = self.mad_b0(); model = {}
+        rows = {r["spec"]: r for r in self.A_rows()}; m = self.b0_results("cal*"); mad = self.mad_b0(); model = {}
         for K in self.cfg["B0_K"]:
             data = [(featvec(rows[s]), k - mad[float(K)]) for (s, kk), k in m.items() if kk == float(K) and s in rows]
             if len(data) < 50: continue
@@ -254,7 +291,7 @@ class Search:
 
     def phase_B0(self):
         model = json.load(open(self.p("predictor.json")))
-        rows = self.A_rows(); done = set(s for s, _ in self.b0_results("cal.*"))
+        rows = self.A_rows(); done = set(s for s, _ in self.b0_results("cal*"))
         rows = [r for r in rows if r["spec"] not in done]
         rng = random.Random(99); n = self.cfg["n_B0"]; nc = int(n * self.cfg["control_share"])
         scored = sorted(rows, key=lambda r: -self.predict(model, r))
@@ -297,11 +334,30 @@ class Search:
         self.R.run(self.keff_jobs("b1", pick, c["B1_K"], 16, c["B1_nt"], c["B1_first"], 555, rel=c["B1_rel"], shard=c["B1_shard"], sub="B1"), "B1")
 
     def b1_results(self):
-        out = {}
+        pts = {}
         for f in glob.glob(self.p("B1", "*.jsonl")):
             for r in read_jsonl(f):
-                if "res" in r: b = best_keff(r); out[(r["code"], float(r["K"]))] = b
-        return out
+                if "res" in r:
+                    d = pts.setdefault((r["code"], float(r["K"])), {})
+                    for x in r["res"]: d[round(x["scale"], 5)] = x
+        return {k: best_keff({"res": list(d.values())}) for k, d in pts.items()}
+
+    def phase_B1E(self):
+        """optima on a grid edge: extend the grid (3 more points beyond the edge), B1's tiles"""
+        c = self.cfg; jobs = []
+        for (s, K), (k, sc, edge) in self.b1_results().items():
+            if not edge: continue
+            base = c["B1_rel"]; lo = sc <= self.b1_min_scale(s, K) * 1.0001
+            new = [sc * f for f in ((0.85, 0.9, 0.95) if lo else (1.05, 1.1, 1.15))]
+            jobs += self.keff_jobs(f"b1e.{seed_of(s + str(K) + str(round(sc, 5))) % 10 ** 9}", [s], [K], 16, c["B1_nt"], c["B1_first"], 555, scales=new, shard=1, sub="B1")
+        self.R.run(jobs, "B1E (grid edges)")
+
+    def b1_min_scale(self, s, K):
+        m = 1e9
+        for f in glob.glob(self.p("B1", "*.jsonl")):
+            for r in read_jsonl(f):
+                if r.get("code") == s and float(r.get("K", -1)) == K: m = min([m] + [x["scale"] for x in r["res"]])
+        return m
 
     # -- B2
     def finalists(self):
@@ -324,7 +380,7 @@ class Search:
                 b = b1.get((s, float(K)))
                 if b is None: continue
                 for ch in range(0, c["B2_nt"], c["B2_chunk"]):
-                    jobs += self.keff_jobs(f"b2.{seed_of(s) % 10 ** 9}.c{ch}", [s], [K], 16, c["B2_chunk"], ch, 777, scales=[b[1]], shard=1, dtile=True, sub="B2")
+                    jobs += self.keff_jobs(f"b2.{seed_of(s) % 10 ** 9}.s{b[1]:.5f}.c{ch}", [s], [K], 16, c["B2_chunk"], ch, 777, scales=[b[1]], shard=1, dtile=True, sub="B2")
         self.R.run(jobs, "B2")
 
     # -- LX (L20 exact, L24 beam)
@@ -377,7 +433,7 @@ def valu_of(spec):
     return c / 2 if V == 2 else c
 
 
-PHASES = ["A", "REF", "CAL", "FIT", "B0", "LS", "B1", "B2", "LX"]
+PHASES = ["AM", "REF", "CALM", "FITM", "PRIOR", "A", "CAL", "FIT", "B0", "LS", "B1", "B1E", "B2", "LX"]
 
 
 def main():
@@ -397,7 +453,8 @@ def main():
     for ph in PHASES:
         if a.only and ph != a.only: continue
         log(a.root, f"== phase {ph}")
-        {"A": S.phase_A, "REF": S.phase_REF, "CAL": S.phase_CAL, "FIT": S.fit, "B0": S.phase_B0, "LS": S.phase_LS, "B1": S.phase_B1, "B2": S.phase_B2, "LX": S.phase_LX}[ph]()
+        {"AM": S.phase_AM, "REF": S.phase_REF, "CALM": S.phase_CALM, "FITM": S.fit, "PRIOR": S.phase_PRIOR, "A": S.phase_A, "CAL": S.phase_CAL,
+         "FIT": S.fit, "B0": S.phase_B0, "LS": S.phase_LS, "B1": S.phase_B1, "B1E": S.phase_B1E, "B2": S.phase_B2, "LX": S.phase_LX}[ph]()
         if ph == a.until: break
     log(a.root, "search355: stopped after " + (a.only or a.until))
 

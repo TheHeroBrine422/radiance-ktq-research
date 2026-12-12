@@ -138,7 +138,9 @@ static inline void cover_fix(Prog& P) {
 }
 
 // Candidate from a structure: discrete digits from `idx` (exhaustive sweep) when idx >= 0, else random; constants random.
-static inline Prog sample_prog(const Structure& S, std::mt19937_64& g, long long idx) {
+// prior (optional): byte-sum masks to draw from with probability pprior instead of the mask digit (the search driver's mask
+// prior: the best masks of the exhaustive mask sweep, phase AM).
+static inline Prog sample_prog(const Structure& S, std::mt19937_64& g, long long idx, const std::vector<uint32_t>* prior = nullptr, double pprior = 0) {
   const Radix R = struct_radix(S); std::vector<int> d(R.r.size());
   for (size_t i = 0; i < d.size(); i++) { if (idx >= 0) { d[i] = (int)(idx % R.r[i]); idx /= R.r[i]; } else d[i] = (int)(g() % R.r[i]); }
   Prog P = {}; size_t k = 0;
@@ -158,7 +160,7 @@ static inline Prog sample_prog(const Structure& S, std::mt19937_64& g, long long
   }
   cover_fix(P);
   P.term = S.term;
-  if (S.term == TERM_BS) P.M = masks_cached(S.V)[d[k++]];
+  if (S.term == TERM_BS) { P.M = masks_cached(S.V)[d[k++]]; if (prior && !prior->empty() && (double)(g() >> 11) * 0x1.0p-53 < pprior) P.M = (*prior)[g() % prior->size()]; }
   else { P.M = PERM_SEL[d[k++]]; perm_table(g, d[k++], P.Tlo, P.Thi); }
   return P;
 }

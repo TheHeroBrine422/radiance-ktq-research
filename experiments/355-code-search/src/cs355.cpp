@@ -5,7 +5,7 @@
 //   cs355 selftest                                   engine brute force (bt.cpp's), AVX vs scalar, mad == ktqi oracle formula,
 //                                                    program properties (antipode, ranges), spec round trip, pattern table
 //   cs355 structs cap=4 [maxV=2]                     list every structure id with its extra VALU and discrete grid size
-//   cs355 stageA struct=ID n=N seed=S out=F.tsv [sweep=1] [L=16]
+//   cs355 stageA struct=ID n=N seed=S out=F.tsv [sweep=1 sweep_first=I] [masks=FILE pmask=0.7] [L=16]
 //                                                    N candidates of one structure (sweep=1: the discrete grid in order,
 //                                                    cycling, constants random) -> one TSV row each (columns: stageA_header)
 //   cs355 stageA specs=FILE out=F.tsv                score given specs (one per line; first TSV column if a TSV)
@@ -137,11 +137,13 @@ static int mode_stageA(int argc, char** argv) {
     const long long off = atoll(argv_get(argc, argv, "sweep_first", "0"));
     std::mt19937_64 g(strtoull(argv_get(argc, argv, "seed", "1"), 0, 0));
     const long double gsize = struct_radix(S).size();
+    std::vector<uint32_t> prior; const double pprior = atof(argv_get(argc, argv, "pmask", "0.7"));
+    if (*argv_get(argc, argv, "masks", "")) for (const std::string& m : read_specs(argv_get(argc, argv, "masks", ""))) prior.push_back((uint32_t)strtoul(m.c_str(), 0, 16));
     for (long i = 0; i < n; i++) {
       Prog P; bool ok = false;
       for (int t = 0; t < 50 && !ok; t++) {
         long long idx = sweep ? (long long)fmodl((long double)(off + i), gsize) : -1;
-        P = sample_prog(S, g, idx); ok = prog_valid(P, L);
+        P = sample_prog(S, g, idx, prior.empty() ? nullptr : &prior, pprior); ok = prog_valid(P, L);
       }
       if (!ok) continue;
       Table T; prog_table(P, L, T);
