@@ -86,7 +86,7 @@ class Cands:
         raw = lv_raw(c["lv"], key)
         if dev not in c["table"]: c["table"][dev] = c["lv"].table.to(dev)
         tr = raw["trellis"].to(dev); K = tr.shape[2] / 16
-        w = self.deq.decode_hat(tr, K, c["table"][dev]); del tr
+        w = self.deq.decode_hat(tr, K, c["table"][dev], chunk=1 << 14); del tr
         s = qmodel.int_form(c["lv"].codebook)
         if s is not None: m = torch.round(w / s).to(BF)
         else: m, s = w.to(BF), 1.0
@@ -108,7 +108,7 @@ def tshape(lv, name):
 
 
 class S:
-    cands = None; cur_rows = 0; active = []; seg_on = []; seg_w = {}; rng = None; skip = {}; unit_of = {}; units = []; seg = None; pend = {}; segs = []; NS = [1.0]; mod_key = {}
+    cands = None; cur_rows = 0; active = []; seg_on = []; seg_w = {}; rng = None; oom = set(); n_oom = 0; skip = {}; unit_of = {}; units = []; seg = None; pend = {}; segs = []; NS = [1.0]; mod_key = {}
 
 
 def y_lin(x0, suh, svh, mbf, s, H, k, n):
@@ -137,12 +137,15 @@ class Tap(torch.autograd.Function):
             wq = mod.wq if mod.wq.is_cuda else mod.wq.to(dev)
             ys = y_lin(x0, mod.su().float(), mod.sv().float(), qmodel.i8_to_bf16(wq), mod.s, H, mod.k, mod.n)
             for ci in S.seg_on:
-                if (ci, key) in S.skip: continue
-                wc = S.cands.weight_c(ci, key, dev)
-                if wc is None: continue
-                if wc[0] == "w": yc = mm_f32(x0.to(BF), wc[1].t())
-                else: yc = y_lin(x0, wc[3], wc[4], wc[1], wc[2], H, mod.k, mod.n)
-                d = (g * (yc - ys)).sum(-1)
+                if (ci, key) in S.skip or ci in S.oom: continue
+                try:
+                    wc = S.cands.weight_c(ci, key, dev)
+                    if wc is None: continue
+                    if wc[0] == "w": yc = mm_f32(x0.to(BF), wc[1].t())
+                    else: yc = y_lin(x0, wc[3], wc[4], wc[1], wc[2], H, mod.k, mod.n)
+                    d = (g * (yc - ys)).sum(-1)
+                except torch.OutOfMemoryError:                   # 12-12: the 3.00 pass died at step 40 on an OOM here: this candidate is dropped for this segment
+                    S.oom.add(ci); wc = yc = d = None; torch.cuda.empty_cache(); continue
                 u = S.unit_of[key]; kk = (u, ci)
                 S.pend[kk] = d if kk not in S.pend else S.pend[kk] + d
                 del wc, yc, d
@@ -158,9 +161,11 @@ def flush():
         s1 = np.zeros((nu, nc), np.float64); s2 = np.zeros((nu, nc), np.float64); hit = np.zeros((nu, nc), bool)
         wr = np.zeros(nc)
         for (u, ci), d in S.pend.items():
+            if ci in S.oom: continue                             # a candidate that hit an OOM in this segment: none of its units count for the segment
             w = S.seg_w[ci]; d = d.double(); s1[u, ci] = w * float(d.sum()); s2[u, ci] = w * 0.5 * float((d * d).sum()); hit[u, ci] = True; wr[ci] = w * S.cur_rows
         S.segs.append({"doc": S.seg, "s1": s1, "s2": s2, "hit": hit, "rows": S.cur_rows, "wrows": wr})
-    S.pend = {}; S.seg = None; S.seg_on = []; S.seg_w = {}
+    if S.oom: S.n_oom += len(S.oom)
+    S.pend = {}; S.seg = None; S.seg_on = []; S.seg_w = {}; S.oom = set()
 
 
 def fwd354(self, x):
@@ -183,7 +188,7 @@ def save(a, rec, final):
     np.savez(os.path.join(a.out, nm + ".part.npz"), **z); os.replace(os.path.join(a.out, nm + ".part.npz"), os.path.join(a.out, nm))
     if final:
         js = {"steps": rec, "rows": sum(r["rows"] for r in rec), "kl_row": sum(r["kl_row"] * r["rows"] for r in rec) / max(1, sum(r["rows"] for r in rec)),
-              "cands": [{k: c[k] for k in ("name", "dir", "r0")} for c in S.cands.c], "segments_all": S.nseg_all, "skipped_same_code": sorted(f"{S.cands.c[ci]['name']}|{k}" for ci, k in S.skip),
+              "cands": [{k: c[k] for k in ("name", "dir", "r0")} for c in S.cands.c], "segments_all": S.nseg_all, "oom_dropped": S.n_oom, "skipped_same_code": sorted(f"{S.cands.c[ci]['name']}|{k}" for ci, k in S.skip),
               "args": sys.argv[1:], "level": a.level}
         json.dump(js, open(os.path.join(a.out, "price354.json.part"), "w")); os.replace(os.path.join(a.out, "price354.json.part"), os.path.join(a.out, "price354.json"))
 
