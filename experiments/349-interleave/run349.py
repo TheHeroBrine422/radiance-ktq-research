@@ -143,7 +143,9 @@ def requant():
             rc = run(c, f"{wk}/stdout.log", a.card)
             if rc != 0 or not os.path.exists(f"{wk}/DONE"): log(f"requant {t} failed: {wk}/stdout.log"); return 1
         prev = out
-    open(f"{L}/trunk/.done", "w").write(json.dumps({"params": params, "tags": tags, "config": NOREFIT}) + "\n")
+    dn = f"{L}/trunk/.done"
+    if os.path.islink(dn): os.remove(dn)     # w349: requant323 symlinks level-in's unchanged files (incl. .done): writing through it overwrote the shipped level's .done
+    open(dn, "w").write(json.dumps({"params": params, "tags": tags, "config": NOREFIT}) + "\n")
     log(f"{a.name}: re-encoded {tags} -> {L}/trunk"); return 0
 
 
