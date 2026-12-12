@@ -1,0 +1,5 @@
+v=1;i=1;A=d0474b;B=2545f491;o=flip:0:ffffffff;o=-;o=-;t=bs;M=3f3f3f3f
+v=1;i=0;A=d0474b;B=2545f491;o=xsr:13;o=-;o=-;t=bs;M=3f3f3f3f
+v=1;i=2;A=b5297b;B=2545f491;o=addc:2:102030;o=-;o=-;t=bs;M=3f3f3f3f
+v=1;i=0;A=d0474b;B=2545f491;o=-;o=-;o=-;t=perm;M=07070707;T=1a140e04.3b312b25
+v=2;i=0;A=4ce1a1;B=2545f491;o=xsr:15;o=-;o=-;t=bs;M=3f3f3f3f

@@ -25,9 +25,9 @@
 #pragma once
 #include <stdint.h>
 #ifdef __HIPCC__
-#define P355_HD __host__ __device__ __forceinline__
+#define P355_HD __host__ __device__ __forceinline__ constexpr
 #else
-#define P355_HD inline
+#define P355_HD inline constexpr
 #endif
 
 enum P355Op : uint8_t { OP_NONE = 0, OP_ADDC, OP_FLIP, OP_XSR, OP_XSL, OP_ROT, OP_ADDSL, OP_REMAD, OP_XORS, OP_COUNT };
@@ -45,6 +45,9 @@ struct Prog {
 
 P355_HD uint32_t p355_rotr(uint32_t x, int r) { r &= 31; return r ? (x >> r) | (x << (32 - r)) : x; }
 P355_HD uint32_t p355_perm(uint32_t hi, uint32_t lo, uint32_t sel) {   // v_perm_b32 for selectors 0..7 (all this file emits)
+#if defined(__HIP_DEVICE_COMPILE__)
+  if (!__builtin_is_constant_evaluated()) return __builtin_amdgcn_perm(hi, lo, sel);   // one v_perm_b32 (the loop below is not matched)
+#endif
   uint32_t r = 0;
   for (int i = 0; i < 4; i++) {
     const uint32_t b = (sel >> (8 * i)) & 0xFF;
