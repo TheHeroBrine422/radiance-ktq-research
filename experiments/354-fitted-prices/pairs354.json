@@ -1,0 +1,56 @@
+[
+ {
+  "name": "w354 2.50 fit vs shipped",
+  "a": "/data/q27/w343/reads/base2.50",
+  "b": "/data/q27/w343/reads/w354-2.50-fit",
+  "sets": [
+   "f2cxA",
+   "f2xcA"
+  ]
+ },
+ {
+  "name": "w354 2.50 e2only vs shipped",
+  "a": "/data/q27/w343/reads/base2.50",
+  "b": "/data/q27/w343/reads/w354-2.50-e2only",
+  "sets": [
+   "f2cxA",
+   "f2xcA"
+  ]
+ },
+ {
+  "name": "w354 3.00 fit vs shipped",
+  "a": "/data/q27/w343/reads/w354-base3.00",
+  "b": "/data/q27/w343/reads/w354-3.00-fit",
+  "sets": [
+   "f2cxA",
+   "f2xcA"
+  ]
+ },
+ {
+  "name": "w354 3.00 e2only vs shipped",
+  "a": "/data/q27/w343/reads/w354-base3.00",
+  "b": "/data/q27/w343/reads/w354-3.00-e2only",
+  "sets": [
+   "f2cxA",
+   "f2xcA"
+  ]
+ },
+ {
+  "name": "w354 4.00 fit vs shipped",
+  "a": "/data/q27/w343/reads/w354-base4.00",
+  "b": "/data/q27/w343/reads/w354-4.00-fit",
+  "sets": [
+   "f2cxA",
+   "f2xcA"
+  ]
+ },
+ {
+  "name": "w354 4.00 e2only vs shipped",
+  "a": "/data/q27/w343/reads/w354-base4.00",
+  "b": "/data/q27/w343/reads/w354-4.00-e2only",
+  "sets": [
+   "f2cxA",
+   "f2xcA"
+  ]
+ }
+]

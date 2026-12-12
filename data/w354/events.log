@@ -1,0 +1,11 @@
+2026-12-12 14:35:47 w354 encodes queued (39 lines at top of w323 queue)
+2026-12-12 16:13:59 smoke2 ok (RSS 11 GB); GO-P: 2.50 pass queued (45 steps, segment sampling)
+2026-12-12 17:48:00 2.50 pass done (296,740 rows); fit pick M1_e2fam; arms 2.50-fit / 2.50-e2only queued
+2026-12-12 18:26:55 3.00 pass died at step 39 (OOM, card0); priced from the 30-step partial; 3.00 arms queued
+2026-12-12 18:29:18 cleanup: 2.50 / 3.00 candidate level+final, 2.50 candidate jobs, failed 2.50-fit level deleted
+2026-12-12 19:19:05 VERDICT 2.50-fit (M1): NEGATIVE  F2-CX A HL 1.158 [1.127, 1.188]  F2-XC A HL 1.257 [1.229, 1.285]  (KL 0.0552->0.0682 / 0.0351->0.0437)
+2026-12-12 19:25:28 VERDICT 2.50-e2only: NEGATIVE  F2-CX A HL 1.133 [1.103, 1.164]  F2-XC A HL 1.121 [1.097, 1.143]  (KL 0.0552->0.0603 / 0.0351->0.0397)
+2026-12-12 19:25:51 lead: skip 4.00 (pass / arms); 4.00 lines dequeued except the running Q-4.00p-c0
+2026-12-12 19:44:02 4.00 candidates deleted
+2026-12-12 20:01:09 VERDICT 3.00-fit (M1): NEGATIVE  F2-CX A HL 1.696 [1.628, 1.756]  F2-XC A HL 1.751 [1.707, 1.791]  (KL 0.0281->0.0523 / 0.0181->0.0311)
+2026-12-12 20:10:41 VERDICT 3.00-e2only: NEGATIVE  F2-CX A HL 1.077 [1.049, 1.107]  F2-XC A HL 1.061 [1.035, 1.085]  (KL 0.0281->0.0287 / 0.0181->0.0195)
