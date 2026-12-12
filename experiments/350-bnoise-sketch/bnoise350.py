@@ -9,9 +9,12 @@ Primary ("rw", row-weighted = the trainer's step gradient sum(g) / sum(n)):
   h_d = g_d - n_d G;  E|h|^2 = mean_d (e_d - 2 n_d <g_d, G>_loo + n_d^2 |G|^2),  <g_d, G>_loo = sum_{b != d} K_db / sum_{b != d} n_b
   a batch of k documents (R = k nbar rows) has E|G_hat - G|^2 = E|h|^2 / (k nbar^2) = tr Sigma_row / R with tr Sigma_row = E|h|^2 / nbar
   -> B_noise = tr Sigma_row / |G|^2 positions (= / nbar documents); SNR at a batch of R positions = R / B_noise; SNR = 1 at R = B_noise.
+  |G|^2 <= 0 (in the point estimate or a bootstrap draw) -> B_noise = inf (the CI's upper end is then unbounded); snr_per_pos = |G|^2 / tr Sigma_row is the
+  well-behaved form. h2_top1pct_share = the share of mean |h_d|^2 from the top 1 % of documents (heavy-tail diagnostic).
 Secondary ("doc", w347's document unit: per-document mean gradient u_d = g_d / n_d, documents weighted equally):
   |G_u|^2 = mean_{a != b} K_ab / (n_a n_b), tr Sigma_u = mean e_d / n_d^2 - |G_u|^2, B = tr Sigma_u / |G_u|^2 documents (x nbar positions).
-Per freed tensor and for all 4 together (Gram and e summed). 90 % CI: bootstrap over documents (multinomial counts c; pairs of copies of the same document
+Per freed tensor and for all 4 together (Gram and e summed). Sensitivity "short": the same without documents > --long-rows gen rows (default 32,768: the
+108k-row deep trace is a single whole-document draw here, while the trainer spreads it over ~13 steps as 8k windows). 90 % CI: bootstrap over documents (multinomial counts c; pairs of copies of the same document
 excluded, the leave-one-out leaves out every copy). Sketch check: the in-run consecutive-document pairs (exact <g_d, g_prev> vs the sketch's), error / (|g_a||g_b|).
 Consistency check (sketch-free): the trainer's exact step |G_step|^2 (meas347 `step` records) vs the prediction |G|^2 (1 + B_noise / R_step)."""
 import argparse, json, os, time
@@ -52,20 +55,28 @@ def est(K, e, n, c=None):
     Ku = K / np.outer(n, n); dKu = np.diag(Ku); Kuc = Ku @ c
     Gu2 = float(c @ Kuc - (c * c) @ dKu) / (C * C - float(c @ c))
     tru = float(c @ (e / n ** 2)) / C - Gu2
-    return {"G2": G2, "trSigma_row": tr_row, "h2": h2, "nbar": nbar, "B_pos": tr_row / G2 if G2 > 0 else float("nan"),
-            "doc_G2": Gu2, "doc_trSigma": tru, "doc_B_docs": tru / Gu2 if Gu2 > 0 else float("nan")}
+    return {"G2": G2, "trSigma_row": tr_row, "h2": h2, "nbar": nbar, "B_pos": tr_row / G2 if G2 > 0 else float("inf"),      # |G|^2 <= 0: noise scale unbounded
+            "snr_per_pos": G2 / tr_row, "doc_G2": Gu2, "doc_trSigma": tru, "doc_B_docs": tru / Gu2 if Gu2 > 0 else float("inf"),
+            "h2_top1pct_share": float(np.sort(c * (e - 2 * n * loo + n * n * G2))[::-1][:max(1, len(n) // 100)].sum() / (h2 * C))}
 
 
 def summarize(K, e, n, boot, seed=0):
     p = est(K, e, n); rng = np.random.default_rng(seed); N = len(n)
     B = [est(K, e, n, rng.multinomial(N, np.full(N, 1.0 / N)).astype(float)) for _ in range(boot)]
-    q = lambda k: [float(np.nanquantile([b[k] for b in B], 0.05)), float(np.nanquantile([b[k] for b in B], 0.95))]
+    q = lambda k: [float(np.quantile([b[k] for b in B], z, method="inverted_cdf")) for z in (0.05, 0.95)]       # no interpolation (inf draws stay inf)
     neg = lambda k: int(sum(1 for b in B if not b[k] > 0))
-    p["ci90"] = {k: q(k) for k in ("G2", "trSigma_row", "B_pos", "doc_G2", "doc_B_docs")}
+    p["ci90"] = {k: q(k) for k in ("G2", "trSigma_row", "B_pos", "snr_per_pos", "doc_G2", "doc_B_docs")}
     p["boot_G2_nonpositive"] = neg("G2"); p["boot_doc_G2_nonpositive"] = neg("doc_G2"); p["boot"] = boot
     p["B_docs"] = p["B_pos"] / p["nbar"]; p["doc_B_pos"] = p["doc_B_docs"] * p["nbar"]
     p["ci90"]["doc_B_pos"] = [x * p["nbar"] for x in p["ci90"]["doc_B_docs"]]
     return p
+
+
+def top_docs(K, e, n, meta, k=10):
+    """the documents with the largest |h_d|^2 = e_d - 2 n_d <g_d, G>_loo + n_d^2 |G|^2 (share of the sum)"""
+    G2 = est(K, e, n)["G2"]; dK = np.diag(K); loo = (K.sum(1) - dK) / (n.sum() - n)
+    h = e - 2 * n * loo + n * n * G2; o = np.argsort(-h)[:k]
+    return [{"it": meta[j]["it"], "g": meta[j]["g"], "i": meta[j]["i"], "rows": int(n[j]), "share": float(h[j] / h.sum())} for j in o]
 
 
 def sketch_check(meta, T):
@@ -83,13 +94,13 @@ def sketch_check(meta, T):
     return {"pair_err_over_norms": [f(v) for v in rel], "self_sq_rel_err": [f(v) for v in srel]}
 
 
-def step_check(d, G2, B_pos, max_step=None):
+def step_check(d, G2, tr_row, max_step=None):
     p = os.path.join(d, "meas347.jsonl")
     if not os.path.exists(p): return None
     st = [json.loads(l) for l in open(p) if l.strip()]
     st = [r for r in st if r["kind"] == "step" and r["rows"] > 0 and (max_step is None or r["step"] <= max_step)]
     obs = np.array([sum(r["G_sq"]) for r in st]); R = np.array([r["rows"] for r in st], float)
-    pred = G2 * (1 + B_pos / R)
+    pred = G2 + tr_row / R
     return {"steps": len(st), "rows_per_step_mean": float(R.mean()), "obs_mean_Gstep_sq": float(obs.mean()), "pred_mean_Gstep_sq": float(pred.mean()),
             "obs_over_pred": float(obs.mean() / pred.mean())}
 
@@ -97,6 +108,7 @@ def step_check(d, G2, B_pos, max_step=None):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("runs", nargs="+"); ap.add_argument("--json", default=None); ap.add_argument("--log", default=None)
     ap.add_argument("--max-step", type=int, default=None); ap.add_argument("--boot", type=int, default=2000)
+    ap.add_argument("--long-rows", type=float, default=32768, help="the sensitivity read leaves out documents with more gen rows than this")
     x = ap.parse_args(); res = {}; line = []
     for spec in x.runs:
         lab, _, d = spec.partition("=")
@@ -106,24 +118,35 @@ def main():
         R = {"docs": len(meta), "rows": float(n.sum()), "max_step": max(r["steps"][1] for r in meta), "keys": info["keys"], "m": info["m"]}
         R["all"] = summarize(Kt.sum(0), et.sum(0), n, x.boot)
         R["per_tensor"] = [summarize(Kt[t], et[t], n, max(200, x.boot // 4)) for t in range(T)]
-        R["sketch_check"] = sketch_check(meta, T); R["step_check"] = step_check(d, R["all"]["G2"], R["all"]["B_pos"], x.max_step)
+        R["top_docs"] = top_docs(Kt.sum(0), et.sum(0), n, meta)
+        keep = n <= x.long_rows; Ks = Kt.sum(0)[np.ix_(keep, keep)]               # sensitivity: without the very long documents (whole-document draws of a
+        R["short"] = summarize(Ks, et.sum(0)[keep], n[keep], x.boot)               # trace the trainer spreads over many steps as windows)
+        R["short"]["excluded"] = [{"g": meta[j]["g"], "i": meta[j]["i"], "rows": int(n[j])} for j in np.flatnonzero(~keep)]
+        R["sketch_check"] = sketch_check(meta, T); R["step_check"] = step_check(d, R["all"]["G2"], R["all"]["trSigma_row"], x.max_step)
         sc = R["step_check"]; our = sc["rows_per_step_mean"] if sc else float("nan"); R["our_batch_positions"] = our
-        A = R["all"]; R["snr_at_our_batch"] = our / A["B_pos"]; R["snr_at_our_batch_ci90"] = [our / A["ci90"]["B_pos"][1], our / A["ci90"]["B_pos"][0]]
+        A = R["all"]; R["snr_at_our_batch"] = our * A["snr_per_pos"]; R["snr_at_our_batch_ci90"] = [our * x for x in A["ci90"]["snr_per_pos"]]
         res[lab] = R
         print(f"{lab}: {R['docs']} documents, {R['rows']:.0f} gen rows (to step {R['max_step']}), nbar {A['nbar']:.0f} rows; Gram + {x.boot} bootstraps in {time.time() - t0:.0f} s")
         print(f"  rw: |G|^2 {A['G2']:.4g} [{A['ci90']['G2'][0]:.4g}, {A['ci90']['G2'][1]:.4g}] (bootstraps <= 0: {A['boot_G2_nonpositive']}), tr Sigma_row {A['trSigma_row']:.4g}, "
               f"B_noise {A['B_pos']:.0f} positions [{A['ci90']['B_pos'][0]:.0f}, {A['ci90']['B_pos'][1]:.0f}] = {A['B_docs']:.1f} docs; "
-              f"SNR at our batch ({our:.0f} positions) {R['snr_at_our_batch']:.3f} [{R['snr_at_our_batch_ci90'][0]:.3f}, {R['snr_at_our_batch_ci90'][1]:.3f}]")
+              f"SNR at our batch ({our:.0f} positions) {R['snr_at_our_batch']:.3f} [{R['snr_at_our_batch_ci90'][0]:.3f}, {R['snr_at_our_batch_ci90'][1]:.3f}]; "
+              f"top 1 % of documents carry {A['h2_top1pct_share']:.0%} of tr Sigma")
         print(f"  doc unit (w347's, docs equal): B {A['doc_B_docs']:.1f} docs [{A['ci90']['doc_B_docs'][0]:.1f}, {A['ci90']['doc_B_docs'][1]:.1f}] = "
               f"{A['doc_B_pos']:.0f} positions [{A['ci90']['doc_B_pos'][0]:.0f}, {A['ci90']['doc_B_pos'][1]:.0f}] (bootstraps |G|^2 <= 0: {A['boot_doc_G2_nonpositive']})")
         for t, P in enumerate(R["per_tensor"]):
             print(f"  {info['keys'][t].split('layers.')[-1]}: B_noise {P['B_pos']:.0f} positions [{P['ci90']['B_pos'][0]:.0f}, {P['ci90']['B_pos'][1]:.0f}], |G|^2 {P['G2']:.3g}, "
                   f"tr Sigma_row {P['trSigma_row']:.3g} (bootstraps |G|^2 <= 0: {P['boot_G2_nonpositive']})")
         print("  sketch check (pair error / (|g_a||g_b|), rms / max): " + ", ".join(f"{c['rms']:.2e} / {c['max_abs']:.2e}" for c in R["sketch_check"]["pair_err_over_norms"] if c["n"]))
+        Z = R["short"]
+        print(f"  without the {len(Z['excluded'])} documents > {x.long_rows:.0f} rows ({', '.join(str(t['rows']) for t in Z['excluded'])} rows): B_noise {Z['B_pos']:.0f} positions "
+              f"[{Z['ci90']['B_pos'][0]:.0f}, {Z['ci90']['B_pos'][1]:.0f}], |G|^2 {Z['G2']:.4g} [{Z['ci90']['G2'][0]:.4g}, {Z['ci90']['G2'][1]:.4g}], tr Sigma_row {Z['trSigma_row']:.4g}, "
+              f"SNR at our batch {our * Z['snr_per_pos']:.3f} [{our * Z['ci90']['snr_per_pos'][0]:.3f}, {our * Z['ci90']['snr_per_pos'][1]:.3f}], top 1 % carry {Z['h2_top1pct_share']:.0%}")
+        print("  top documents of tr Sigma (rows, share): " + ", ".join(f"{t['g']}:{t['i']} ({t['rows']}, {t['share']:.0%})" for t in R["top_docs"][:6]))
         if sc: print(f"  step check: mean exact |G_step|^2 {sc['obs_mean_Gstep_sq']:.4g} vs predicted {sc['pred_mean_Gstep_sq']:.4g} (ratio {sc['obs_over_pred']:.3f}) over {sc['steps']} steps")
         line.append(f"{lab}: B_noise {A['B_pos']:.0f} positions [{A['ci90']['B_pos'][0]:.0f}, {A['ci90']['B_pos'][1]:.0f}] ({A['B_docs']:.1f} docs, {R['docs']} docs to step "
                     f"{R['max_step']}), SNR at our batch {our:.0f} = {R['snr_at_our_batch']:.2f}; per tensor "
-                    + ", ".join(f"{P['B_pos']:.0f}" for P in R["per_tensor"]) + f"; doc-unit {A['doc_B_pos']:.0f} [{A['ci90']['doc_B_pos'][0]:.0f}, {A['ci90']['doc_B_pos'][1]:.0f}]")
+                    + ", ".join(f"{P['B_pos']:.0f}" for P in R["per_tensor"]) + f"; doc-unit {A['doc_B_pos']:.0f} [{A['ci90']['doc_B_pos'][0]:.0f}, {A['ci90']['doc_B_pos'][1]:.0f}]; without docs > {x.long_rows:.0f} rows "
+                    + f"{R['short']['B_pos']:.0f} [{R['short']['ci90']['B_pos'][0]:.0f}, {R['short']['ci90']['B_pos'][1]:.0f}]")
     if x.json:
         os.makedirs(os.path.dirname(os.path.abspath(x.json)), exist_ok=True)
         json.dump(res, open(x.json + ".part", "w"), indent=1); os.replace(x.json + ".part", x.json)
