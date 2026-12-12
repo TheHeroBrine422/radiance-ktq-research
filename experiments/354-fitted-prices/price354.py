@@ -35,6 +35,22 @@ BF = torch.bfloat16
 _OUT_F32 = [None]
 
 
+def read_t(path, name):
+    """one tensor from a safetensors file, the file mapped only for this read (no handle kept: the process does not hold the file's pages)"""
+    from safetensors import safe_open
+    with safe_open(path, "pt", device="cpu") as f: return f.get_tensor(name)
+
+
+def lv_raw(lv, key):
+    return {t: read_t(os.path.join(lv.d, lv.ix[f"{key}.{t}"]), f"{key}.{t}") for t in ("trellis", "suh", "svh")}
+
+
+def mem_avail_gb():
+    for l in open("/proc/meminfo"):
+        if l.startswith("MemAvailable:"): return int(l.split()[1]) / 2**20
+    return 1e9
+
+
 def mm_f32(a, b):
     """a @ b (bf16 inputs) with an f32 result: torch.mm(out_dtype=f32) where the backend has it, else the bf16 product cast"""
     if _OUT_F32[0] is not False:
@@ -49,7 +65,7 @@ class Cands:
     def __init__(self, specs, model_dir, log):
         from rxq import deq
         self.deq = deq; self.c = []; self.model_dir = model_dir
-        idx = json.load(open(f"{model_dir}/model.safetensors.index.json"))["weight_map"]; self.widx = idx; self.wfh = {}
+        idx = json.load(open(f"{model_dir}/model.safetensors.index.json"))["weight_map"]; self.widx = idx
         for s in specs:
             name, rest = s.split("=", 1); d, every = (rest.rsplit(":", 1) + ["1"])[:2] if ":" in rest else (rest, "1")
             lv = None if d == "bf16" else deq.Level(d, "cpu")
@@ -63,13 +79,11 @@ class Cands:
         if c["lv"] is None:
             f = self.widx.get(key + ".weight")
             if f is None: return None
-            from safetensors import safe_open
-            if f not in self.wfh: self.wfh[f] = safe_open(os.path.join(self.model_dir, f), "pt", device="cpu")
-            return ("w", self.wfh[f].get_tensor(key + ".weight").to(dev, BF))
+            return ("w", read_t(os.path.join(self.model_dir, f), key + ".weight").to(dev, BF))
         if key not in c["keys"]: return None
-        raw = c["lv"].raw(key)
+        raw = lv_raw(c["lv"], key)
         if dev not in c["table"]: c["table"][dev] = c["lv"].table.to(dev)
-        tr = raw["trellis"].to(dev, non_blocking=True); K = tr.shape[2] / 16
+        tr = raw["trellis"].to(dev); K = tr.shape[2] / 16
         w = self.deq.decode_hat(tr, K, c["table"][dev]); del tr
         s = qmodel.int_form(c["lv"].codebook)
         if s is not None: m = torch.round(w / s).to(BF)
@@ -81,16 +95,14 @@ class Cands:
         c = self.c[ci]
         if c["lv"] is None or key not in c["keys"]: return False
         if tshape(c["lv"], key + ".trellis") != tshape(lvl, key + ".trellis"): return False
-        a, b = c["lv"].raw(key), lvl.raw(key)
+        a, b = lv_raw(c["lv"], key), lv_raw(lvl, key)
         return a["trellis"].shape == b["trellis"].shape and all(torch.equal(a[t], b[t]) for t in ("trellis", "suh", "svh"))
 
 
 def tshape(lv, name):
     """a tensor's shape from a deq.Level's safetensors header (no read)"""
     from safetensors import safe_open
-    f = lv.ix[name]
-    if f not in lv.h: lv.h[f] = safe_open(os.path.join(lv.d, f), "pt", device="cpu")
-    return tuple(lv.h[f].get_slice(name).get_shape())
+    with safe_open(os.path.join(lv.d, lv.ix[name]), "pt", device="cpu") as f: return tuple(f.get_slice(name).get_shape())
 
 
 class S:
@@ -184,6 +196,7 @@ def gradprice(a, T, d, log):
     for q in trunk.values(): q.p354 = True
     S.cands = Cands(a.cand, a.model, log)
     lvl = deq.Level(a.level, "cpu")
+    log(f"host memory after the student build: {Q.host_mem()}, MemAvailable {mem_avail_gb():.1f} GB")
     for ci in range(len(S.cands.c)):
         for k in trunk:
             if S.cands.same_code(ci, k, lvl): S.skip[(ci, k)] = True
@@ -200,6 +213,9 @@ def gradprice(a, T, d, log):
     for s in range(a.gradnoise):
         st = a.gradnoise_from + s
         S.active = [ci for ci, c in enumerate(S.cands.c) if s % c["every"] == 0]
+        ma = mem_avail_gb()
+        if ma < a.mem_floor and any(S.cands.c[ci]["every"] > 1 for ci in S.active):      # host RAM guard: the disk-streamed candidates wait for a later step
+            S.active = [ci for ci in S.active if S.cands.c[ci]["every"] == 1]; log(f"MemAvailable {ma:.1f} GB < {a.mem_floor}: streamed candidates skipped this step")
         S.NS[0] = float(T.step_rows(st))                         # the trainer backpropagates KL / N (N = the step's gen rows): d in KL-sum units
         n0 = len(S.segs)
         accs, w = T.run_group([st], 0.0)
@@ -207,6 +223,7 @@ def gradprice(a, T, d, log):
         for z in S.segs[n0:]: z["step"] = st
         kl = sum(float(accs[2 * k]) for k in range(len(T.tags))); rows = sum(float(accs[2 * k + 1]) for k in range(len(T.tags)))
         rec.append({"step": st, "rows": rows, "kl_row": kl / max(rows, 1), "wall": round(w, 1), "cands": [S.cands.c[ci]["name"] for ci in S.active], "segs": len(S.segs) - n0})
+        rec[-1]["host"] = Q.host_mem(); rec[-1]["mem_avail_gb"] = round(mem_avail_gb(), 1)
         log(json.dumps(rec[-1]) + f" peak {max(torch.cuda.max_memory_allocated(dv) for dv in stu.devs) / 2**30:.2f} GiB")
         if s % 10 == 9: save(a, rec, False)
     save(a, rec, True)
@@ -219,6 +236,7 @@ def _extra(ap_fn):
         ap = ap_fn()
         ap.add_argument("--cand", action="append", default=[], help="w354: NAME=LEVELDIR[:EVERY] or NAME=bf16[:EVERY]")
         ap.add_argument("--units", required=False, default=None, help="w354: map214.json of the level (knapsack units -> keys)")
+        ap.add_argument("--mem-floor", type=float, default=35.0, help="w354: below this MemAvailable (GB) a step skips the disk-streamed candidates")
         return ap
     return wrapped
 
