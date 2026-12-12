@@ -275,7 +275,7 @@ def evaluate(pairs, names, cols, lam):
         if tr.sum() < 10 or te.sum() < 5: continue
         w = ridge(X[tr], y[tr], lam, cols); pred[te] = X[te] @ w
         res["by_round"][r] = {"n": int(te.sum()), "r2": float(1 - ((y[te] - pred[te]) ** 2).sum() / ((y[te] - y[te].mean()) ** 2).sum()), "spearman": spearman(pred[te], y[te])}
-    ok = np.array([p["round"] in res["by_round"] for p in pairs])
+    ok = np.array([p["round"] in res["by_round"] for p in pairs]); res["_pred"] = pred; res["_ok"] = ok
     res["loro"] = {"n": int(ok.sum()), "r2": float(1 - ((y[ok] - pred[ok]) ** 2).sum() / ((y[ok] - y[ok].mean()) ** 2).sum()), "spearman": spearman(pred[ok], y[ok]),
                    "sign_acc": float(np.mean(np.sign(pred[ok]) == np.sign(y[ok])))}
     hv = [i for i, p in enumerate(pairs) if p["yA"] is not None and p["yB"] is not None]
@@ -298,6 +298,7 @@ def fit(a):
     assert units == sorted(maps["2.50"]), "hist units != map units"
     pairs = build_pairs(z, feats, units)
     names = feature_names()
+    preds = {}
     out = {"pairs": len(pairs), "by_round": {r: sum(p["round"] == r for p in pairs) for r in sorted({p["round"] for p in pairs})},
            "by_pass": {s: sum(band_pass(p["size"]) == s for p in pairs) for s in feats}, "models": {}}
     for nm, cols in MODELS.items():
@@ -305,10 +306,19 @@ def fit(a):
         for lam in (1e-2, 1e-1, 1.0, 10.0, 100.0, 1000.0):
             r = evaluate(pairs, names, cols, lam)
             if best is None or r["loro"]["r2"] > best["loro"]["r2"]: best = r
-        out["models"][nm] = best
+        out["models"][nm] = {k: v for k, v in best.items() if not k.startswith("_")}; preds[nm] = best["_pred"]
         print(nm, json.dumps({"lam": best["lam"], "loro": best["loro"], "halves": best["halves"]}), flush=True)
     # f2s added once the gradient price is in: paired comparison M2 vs M3 on the leave-one-round-out squared errors (bootstrap over pairs grouped by slice)
     out["pick"] = max(("M1_e2fam", "M2_e2fam_m1", "M3_full"), key=lambda m: out["models"][m]["loro"]["r2"])      # PREREG amendment 2
+    y = np.array([p["y"] for p in pairs]); sl = np.array([p["slice"] for p in pairs]); us = sorted(set(sl)); rng = np.random.default_rng(354)
+    def dmse(m1, m2, idx): return float(((y[idx] - preds[m2][idx]) ** 2).mean() - ((y[idx] - preds[m1][idx]) ** 2).mean())
+    out["paired_loro_mse_diff"] = {}
+    for m1, m2 in (("M2_e2fam_m1", "M3_full"), ("M1_e2fam", "M2_e2fam_m1"), ("M6_naive", "M1_e2fam"), ("M6_naive", "M0_e2"), ("M4_f2s", "M3_full")):
+        bs = []
+        for _ in range(2000):                                    # bootstrap over slices (pairs of a slice share documents)
+            pick = rng.choice(len(us), len(us)); idx = np.concatenate([np.nonzero(sl == us[i])[0] for i in pick]); bs.append(dmse(m1, m2, idx))
+        out["paired_loro_mse_diff"][f"{m2} - {m1}"] = {"mse_diff": dmse(m1, m2, np.arange(len(y))), "ci90": [float(np.quantile(bs, 0.05)), float(np.quantile(bs, 0.95))],
+                                                         "rel": dmse(m1, m2, np.arange(len(y))) / float(((y - preds[m1]) ** 2).mean())}
     json.dump(out, open(a.out, "w"), indent=1)
     np.savez_compressed(a.out.replace(".json", "-pairs.npz"), x=np.array([p["x"] for p in pairs]), y=np.array([p["y"] for p in pairs]),
                         round=np.array([p["round"] for p in pairs]), slice=np.array([p["slice"] for p in pairs]), size=np.array([p["size"] for p in pairs]),
