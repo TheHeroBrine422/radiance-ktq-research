@@ -15,7 +15,7 @@ negligible (embedding lookup) · `P` = prefill compute (`gemm_us`, scored by the
 but the user cares and may test it) · `P+D` = both (`?` = expected, not yet timed) · `speed` = the experiment is
 itself a speed measurement · `n/a` = no model change (eval, data, tooling).
 
-Next free number: **345**.
+Next free number: **346**.
 
 | # | title | area | runtime | status | started | updated | result | folder |
 |---|---|---|---|---|---|---|---|---|
@@ -450,3 +450,4 @@ Next free number: **345**.
 | 342 | w354 allocation from fitted prices: single-pass first- + second-order (Fisher) gradient prices for all tensors (no f32 G), f2s + depth + family as features, fitted on the V3 search history; knapsack at 2.50 / 3.00 / 4.00 vs the shipped pick on F2 | allocation | none | running | 12-12 | — | — | exp/w354 |
 | 343 | w355 decode-code search to dominate mad: design space (≤ ~4–5 VALU / weight on gfx1201), C enumerator + Viterbi K_eff proxy at K 2–5, real-tensor check, HIP microbench (c1 / c8 / prefill / MoE shapes); Opus high writes the code, the lead runs colo + box2; output the per-K (quality, time) frontier | format / kernels | decode | running | 12-12 | — | — | exp/w355 |
 | 344 | w356 joint FTR (freed weights + all trunk scales, the intended recipe; every FTR run since w316 trained weights only): trainer default fix + checks, sp4 joint vs weights-only, then the equal-card-hour screen heal-only vs joint-FTR → heal | QAD / FTR | **held (user 12-12)** — plan + untested code only| running | 12-12 | — | — | exp/w356 |
+| 345 | w357 joint FTR restart on shipped 2.50: joint trainer (weights + all scales) + checks, B_noise scales / combined (SGD + Adam metrics), scales-lr × weights-lr grid at 2M rows (step-50 screens, top 3 × 2 seeds), early benchmark joint FTR 2M vs scales-only heal 2M | QAD / FTR | none | running | 12-12 | — | — | exp/w357 |
