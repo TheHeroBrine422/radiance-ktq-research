@@ -11,7 +11,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--file", required=True); ap.add_argument("--tag", required=True); ap.add_argument("--state", default="f32"); ap.add_argument("--chunk", type=int, default=2048)
 ap.add_argument("--corpus", required=True); ap.add_argument("--res", required=True); ap.add_argument("--sdk", required=True); ap.add_argument("--home", required=True)
 ap.add_argument("--card", default="0"); ap.add_argument("--port", type=int, default=8353); ap.add_argument("--max-new", type=int, default=512); ap.add_argument("--limit", type=int, default=0)
-ap.add_argument("--modes", default="greedy,sample"); ap.add_argument("--health-timeout", type=int, default=1200); ap.add_argument("--maxlen", type=int, default=17408)
+ap.add_argument("--modes", default="greedy,sample"); ap.add_argument("--seed-base", type=int, default=353); ap.add_argument("--health-timeout", type=int, default=1200); ap.add_argument("--maxlen", type=int, default=17408)
 a = ap.parse_args()
 D = os.path.join(a.res, a.tag); os.makedirs(D, exist_ok=True)
 for f in ("DONE", "FAIL"):
@@ -85,7 +85,7 @@ except OSError: pass
 
 def ask(ptext, mode, i):
     body = {"prompt": ptext, "n_predict": a.max_new, "n_probs": 20, "return_tokens": True, "cache_prompt": False, "stream": False, "top_k": 0, "top_p": 1.0, "min_p": 0.0,
-            "repeat_penalty": 1.0, "presence_penalty": 0.0, "frequency_penalty": 0.0, "temperature": 0.0 if mode == "greedy" else 1.0, "seed": 353 + 17 * i}
+            "repeat_penalty": 1.0, "presence_penalty": 0.0, "frequency_penalty": 0.0, "temperature": 0.0 if mode == "greedy" else 1.0, "seed": a.seed_base + 17 * i}
     return post("/completion", body)
 
 
