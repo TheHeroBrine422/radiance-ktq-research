@@ -1,0 +1,38 @@
+{
+ "2.50m": {
+  "keys": 400,
+  "units": 336,
+  "clipped_units": 3,
+  "mean_K": 2.006573275862069
+ },
+ "2.50p": {
+  "keys": 400,
+  "units": 336,
+  "clipped_units": 0,
+  "mean_K": 3.0043103448275863
+ },
+ "3.00m": {
+  "keys": 400,
+  "units": 336,
+  "clipped_units": 0,
+  "mean_K": 2.498302801724138
+ },
+ "3.00p": {
+  "keys": 400,
+  "units": 336,
+  "clipped_units": 0,
+  "mean_K": 3.498302801724138
+ },
+ "4.00m": {
+  "keys": 400,
+  "units": 336,
+  "clipped_units": 0,
+  "mean_K": 3.5320581896551726
+ },
+ "4.00p": {
+  "keys": 400,
+  "units": 336,
+  "clipped_units": 0,
+  "mean_K": 4.532058189655173
+ }
+}
