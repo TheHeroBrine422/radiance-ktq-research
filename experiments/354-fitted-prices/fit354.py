@@ -155,14 +155,15 @@ def depth_of(u): return int(u.split(".")[1]) / 63.0
 
 
 def feature_names():
-    n = ["e2"] + [f"e2|{f}" for f in FAMS] + ["e2*depth", "e2*K", "m1"] + [f"f2s|{f}" for f in FAMS] + ["f2s*depth"]
+    n = ["e2"] + [f"e2|{f}" for f in FAMS] + ["e2*depth", "e2*K", "m1"] + [f"f2s|{f}" for f in FAMS] + ["f2s*depth"] + [f"nv|{f}" for f in FAMS] + ["nv*depth"]
     return n
 
 
 def unit_feats(F, u, K):
     """phi vector of unit u at K (feature_names order)"""
     e = F.e2(u, K); f = F.fs(u, K); fa = fam_of(u); dp = depth_of(u)
-    v = [e] + [e if fa == x else 0.0 for x in FAMS] + [e * dp, e * K, F.m1(u, K)] + [f if fa == x else 0.0 for x in FAMS] + [f * dp]
+    nv = F.maps["2.50"][u]["rows"] * F.maps["2.50"][u]["cols"] * 4.0 ** (-K) * 1e-9          # physics-free baseline: numel x 2^-2K
+    v = [e] + [e if fa == x else 0.0 for x in FAMS] + [e * dp, e * K, F.m1(u, K)] + [f if fa == x else 0.0 for x in FAMS] + [f * dp] + [nv if fa == x else 0.0 for x in FAMS] + [nv * dp]
     return np.array(v)
 
 
@@ -173,6 +174,7 @@ MODELS = {                                                           # nested fe
     "M3_full": [f"e2|{f}" for f in FAMS] + ["e2*depth", "e2*K", "m1"] + [f"f2s|{f}" for f in FAMS] + ["f2s*depth"],
     "M4_f2s": [f"f2s|{f}" for f in FAMS] + ["f2s*depth"],
     "M5_m1": ["m1"],
+    "M6_naive": [f"nv|{f}" for f in FAMS] + ["nv*depth"],
 }
 
 
