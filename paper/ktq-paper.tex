@@ -119,68 +119,90 @@ Step numbers match the paragraphs below.}\label{fig:pipeline}
 
 \textbf{0. Inputs.} The bf16 checkpoint and a calibration corpus (calib, the broader xgap and xcorp sets). The KTQ-V1.1 gains
 were largest on text unlike calib, which suggests the PTQ was under-calibrated off distribution (\#234). Judge data are
-separate: three fresh judge pools built on 8 December (\S\ref{sec:method}, \#303), because the older judges had been reused by
-many decisions. Levers: one shared public corpus (planned), mixed Hessians from calib and xgap (earlier blends read $\sim$0.99,
-\#101; now one factor of a screen whose runs have finished and are not yet read, \#298). % #234 #101 #298 #303
+separate, and have been renewed twice because decisions wear a pool out: three fresh pools on 8 December (F-CX, F-XC, F-OOD, \#303);
+then, because F-CX half A and F-XC half A had each been read 186 times in two days (data-use audit, \#323), fresh F2-CX (301 documents, 783k tokens)
+and F2-XC (304, 711k) built with the same recipe and deduplicated against every earlier pool (\#324); a long-chat panel LC (40 public WildChat chats
+with at least five assistant turns, \#321) and a long-document slice LD (60 fresh public documents of 67k--205k tokens, \#330), both read for training
+decisions (\S\ref{sec:method}). Levers: one shared public corpus (planned); mixed or gen-masked $H_\text{in}$ (the xcorp blend, relabelled
+12 December from ``dropped'' to \emph{positive but unconfirmed} on the 27B, a cost call, \#101; gen-masked $H_\text{in}$ positive on the proxy at $K2$, null at $K3$, \#86). Both change the codes, so
+a healed scale set no longer matches them: they are to be tested as one bundle with one distillation per size (\#348). % #234 #101 #86 #303 #321 #323 #324 #330 #348
 
 \textbf{1. Statistics (not counted in the T2 budget).} The input Gram matrix $H_\text{in}$ of every linear comes from
 radiance's built-in collector at about the cost of one forward pass over the corpus. The diagonal output statistic
 $H_\text{out}=\Sigma\,dy^2$ needs a backward pass, which radiance does not have, so it is T3 (fp32, 1,077\,min for 1,923 sequences
 on two cards). bf16 goldens (reference logits) are one forward per read set. Measured: $H_\text{out}$ is $\sim-2\%$ at
-$K2.5$ and $-1.4\%$ (geometric mean 0.9865, inconclusive) in a mixed-$K$ splice (\#128); a screen re-tests it as one factor of
-a 12-run factorial (\#298; the runs finished on 8 December, the read is pending). Untested on the 27B: gen-masked $H_\text{in}$. % #33-24 #33-28 #128 #298
+$K2.5$ and $-1.4\%$ (geometric mean 0.9865, inconclusive) in a mixed-$K$ splice (\#128); a 12-run factorial that re-tests it (\#298) finished on 8 December and has not been read in the tracker.
+Backprop gradient prices as a per-unit statistic were computed for the allocation work (\S\ref{sec:v4}); a single-pass first- and
+second-order version is reproducible but useless for ranking moves (\#342). Untested on the 27B: gen-masked $H_\text{in}$ (the proxy result is above). % #33-24 #33-28 #128 #298 #342
 
 \textbf{2. Encode the menu.} Each tensor is rotated (128-point Hadamard with the residual-stream block order, \#117), coded by
 LDLQ with a Viterbi trellis search (mad codebook, 16-bit window, eighth-bit $K$), and its scales refitted (C9 gain refit,
 the post-LDLQ refit, and for gate/up pairs the joint SwiGLU refit swj); the head and embedding are quantised separately.
 One level of the 27B costs about 37 minutes on one R9700 with $H_\text{out}$ on the block-diagonal path (190 minutes
 dense); KTQ-V1 built 49 levels, which makes this the largest T2 cost item. Measured: swj $-6.5\%$ at $K2.5$ (\#104); C9 off
-reads $+1.0$ to $+1.4\%$ so it stays (\#298); turning the \#138 refit \emph{off} reads $-0.8\%$ on three pools at uniform
-$K2.5$ (unconfirmed on the mixed pick; the read on the shipped 2.50 and 4.00 mixes is queued, \S\ref{sec:v4}); swj moments on
-scored rows only are null (\#298); the psp encoder
-(\S\ref{sec:v4}) costs 13--30$\times$ the encode time (\#288); a 20-bit trellis window costs $+0.014$ to $+0.028$\,bit at
-every $K$ on real tensors but needs a record field (\#280). Levers: native fused quantiser (decides whether T2 fits the
-budget), per-slab $K$, per-output bias, a codebook per $K$. % #115 #104 #298 #288 #280 #117
+reads $+1.0$ to $+1.4\%$ so it stays (\#298); turning the \#138 refit \emph{off} is a \textbf{pass at 2.50\,bpw} on the shipped mix
+($-1.0\%$ / $-0.7\%$, two seeds each, tail guard clear) and null at 4.00 (\#311), so KTQ-V2's 2.50-class levels drop that step; swj moments on
+scored rows only are null (\#298); the psp encoder (\S\ref{sec:v4}) costs 13--30$\times$ the encode time (\#288) and is real at a
+matched seed (\#304). A longer trellis state is decode-free in keptn's kernels and worth $+0.014$ to $+0.036$\,bit at $K2$--4 (exact $L20$ and a
+beam at $L24$) at an encode cost that is not yet measured on a GPU; it is deferred (\#280, \#355, \#357). A systematic search for a better decode
+code (360 operation sequences, 2.4M programs, multi-weight and table codes, per-tensor tables; \#343, \#347, \#355, \#356, \#357)
+found nothing that beats \texttt{mad} at its cost, and the codebook work is closed. Chained tail-biting lowers the real-tensor decode error by
+0.24\% on 19 of 19 tensors, replicated, with no KL read yet (positive at tensor level, \#349); swj above $K4.5$ is positive but unconfirmed at 5.00\,bpw (\#350); the Qronos retry
+with the larger sample dyluhn describes is running (\#358). Levers: native fused quantiser (decides whether T2 fits the
+budget), per-slab $K$, per-output bias. % #115 #104 #298 #288 #280 #117 #311 #304 #343 #347 #349 #350 #355 #356 #357 #358
 
 \textbf{3. Allocation.} A per-tensor sensitivity fit gives the predicted KL cost of each (tensor, level); an exact knapsack
 (dynamic programming over layers) then picks levels for each target size, priced with measured compute costs. This costs CPU
 minutes plus the reads that calibrate the fit. Measured: the shipped menu is within 0.16\% of a continuous allocation (\#224);
-the per-tensor shape matters (\S\ref{sec:v4}, A1). Tier-2 candidates: allocation from gradient prices equalised per byte, or
-forward-only $\pm\tfrac12$-bit probes (51\,s per probe, single-probe reliability $\sim$0.4; first correlation with gradient
-prices 0.20 [$-0.03$, 0.41]: inconclusive, \#298; the full probe sweep and the first gradient-price sets have run, their reads are
-pending). Planned: pricing every (tensor, $K$) by the quantiser's own logged two-sided proxy error instead of a probe pass (untested on the 27B), and re-pricing only the tensors a healing pass has just trained
-(\S\ref{sec:v4}). Untested: drafter acceptance as a constraint; a per-expert $K$ for MoE (KTQ-V2 work with its own MoE kernels). % #224 #297 #298
+the per-tensor shape matters (\S\ref{sec:v4}, A1). \emph{Fitted prices as a standalone allocator are negative}: a knapsack over the
+quantiser's own proxy error (``f2s'') at the shipped bytes is 24--27\% worse than the searched pick (\#313), and one over a fitted gradient-price
+model is 6--75\% worse (\#342); as an ordering prior for the search, only unweighted f2s is positive but unconfirmed (recall 0.360 against 0.237, \#346). Forward-only
+probes (single-probe reliability $\sim$0.4, Spearman 0.20 against gradient prices) are inconclusive (\#298). A designed-read price model
+(band-level $\pm\tfrac12$-bit mixes with gradient covariates, validated on held-out mixes before any re-solve) is running (\#354). The two-sided
+GDN \texttt{a}/\texttt{b} tensors become knapsack units on a $K3$--$K6$ menu priced by one pooled curve (\#350, \S\ref{sec:v4}).
+Untested: drafter acceptance as a constraint; a per-expert $K$ for MoE (KTQ-V2 work with its own MoE kernels). % #224 #297 #298 #313 #342 #346 #350 #354
 
 \textbf{4. Search (T3).} A streaming local search over whole mixes on held-out pools, with per-document bootstrap and slice
 rotation, then a final selection on a fresh slice (for KTQ-V1: 130 candidates per size on xcorp slices, survivors on a
 2.8M-position slice). It costs thousands of mix evaluations. Its gain over the knapsack start is 5.6\% [4.0, 7.0\%] at
 1.5--5\,bpw and nothing at 5.5--6.5 (\#172); most of the value is the per-tensor shape that a better prior could capture
-(A1, \S\ref{sec:v4}). Lever: an anchor search at a few sizes plus shifted sizes. % #172 #203 #297
+(A1, \S\ref{sec:v4}). A split-half re-read of 3,640 of its proposed moves shows a winner's curse: moves that looked improving on half A kept
+only $\sim$8\% of the gain on half B overall, 31--38\% at 2.0--2.75\,bpw and about 3\% [$-5$, $+10$] at 3.0--3.25\,bpw, with a per-move
+noise of $\sim$2.3\% in log KL; the 3.x gains were mostly noise (an analysis, unverified, \#353). Lever: an anchor search at a few sizes plus
+shifted sizes, with more documents per move and a fresh-slice confirm read. % #172 #203 #297 #353
 
 \textbf{5. Healing (T3).} \emph{Scale QAD} (KTQ-V1.1, \S\ref{sec:qad}): $-23\%$ KL at 2.00\,bpw down to $-4\%$ at 4.00 on the
 public set, about 7--8 hours of four R9700s per size; post-hoc edits of its learned delta (rescaling, pruning, extrapolating)
-were closed as null or worse (\#306). \emph{Free-then-requant} (FTR) trains selected tensors densely against bf16 and
-re-encodes them (confirmed on the 0.8B; on the 27B every one of 18 single-tensor arms gains for a typical document, and pairs and
-windows are being read; all unconfirmed, \S\ref{sec:v4}). A full-prefix sequential target (Qronos) on the first eight layers
-was negative (\#307). Planned: a sliding-grid FTR schedule with re-search after each pass. Untested: whether gains add up
-across many tensors at once. % #234 #279 #295 #305 #306 #307
+were closed as null or worse (\#306), and averaging independent runs has no surviving pair (\#350). \emph{Free-then-requant} (FTR) trains selected tensors densely against bf16 and
+re-encodes them (confirmed on the 0.8B; on the 27B single tensors gain for a typical document). The 27B FTR record is split: every run from
+\#305 through \#338 trained the freed weights \emph{only} (a defect found on 12 December: the scales were frozen), so those results and their
+dynamics findings are unverified for the intended joint training; a joint restart (weights and all scales together; \#345) is running (\S\ref{sec:v4}).
+A full-prefix sequential target (Qronos) on the first eight layers was negative (\#307). % #234 #279 #295 #305 #306 #307 #345 #350
 
 \textbf{6. Assembly.} A \texttt{.rad} container per size holds the trunk, head and embedding (resident or host-memory
 embedding) and the bf16 vision tower and DFlash2 drafter. A host-memory embedding is $-5.3$ / $-3.0$ / $+0.4\%$ KL at
-2.5 / 4.0 / 5.5\,bpw and frees 0.23--1.04\,GiB of VRAM (\#174-03, \#197). KTQ-V2 plans container fields that are free in PTQ
-and give QAD more freedom (QAD-ready fields), a window-length field for L20, an optional per-output bias, and a codebook id
-per record. % #174 #197 #240 v4.md §5C
+2.5 / 4.0 / 5.5\,bpw and frees 0.23--1.04\,GiB of VRAM (\#174-03, \#197). For KTQ-V2 it was decided (user, 13 December) that host-placed tables
+(embedding, and the engram or n-gram tables of other models) ship \emph{lossless-packed}: an exponent code over bf16 or FP8 that is bit-exact, measured at $-34\%$ for
+bf16 and $-17$ to $-19\%$ for FP8 (the 101\,GB DeepSeek engram table to $\sim$81\,GB; \#351), plus an \emph{int8 per-row} lossy option for the 27B
+embedding whose KL cost is not measurable at 2.50 and 4.00\,bpw (1.06\,GB packed against 2.37\,GB bf16; \#352). The bf16 vision tower is always offered lossless-packed, and an int8 tower
+(about 420\,MB less VRAM) is under test (\#361, \#362; radiance serves only a bf16 tower today). The GDN recurrent state can be held in f16 at the numerical floor
+at every size from 2.50 to 5.00\,bpw (\#341), which frees 144\,MiB per sequence. KTQ-V2 also plans container fields that are free in PTQ
+and give QAD more freedom (QAD-ready fields), a window-length field for a longer trellis state, an optional per-output bias, and a codebook id
+per record. % #174 #197 #240 #341 #351 #352 #361 v4.md §0.4, §5C
 
-\textbf{7. Runtime.} Prefill runs an int8-activation (A8) GEMM, decode a mad-dequant GEMV; TP1, TP2 and TP4. Measured: int8
-compute roughly doubles prefill over EXL3-V2; the kernel passes are in \S\ref{sec:perf}. A profile of the trunk GEMMs on
+\textbf{7. Runtime.} Prefill runs an int8-activation (A8) GEMM; decode, in keptn's current kernels, runs a byte-sum GEMV up to two rows and an
+``nt\_pass'' (decode to int8 fragments, then matrix instructions) from three rows up, which is 1.3--2$\times$ faster than the GEMV there; TP1, TP2 and TP4.
+The design point for decode is $M\approx4$--16 rows (speculative decoding plus several agents), not one, so codes and kernels are judged at batch 4, 8 and
+16 first (\#355, \#357). Measured: int8 compute roughly doubles prefill over EXL3-V2; the kernel passes are in \S\ref{sec:perf}. A profile of the trunk GEMMs on
 radiance 2.7.0 (\#309) puts them at 70--80\% of the weight-read roofline, so the next speed lies in radiance's GDN recurrent
 update, attention and the drafter rather than in more dense micro-kernels; next: MoE kernels, measured with a focused per-architecture
-profiling protocol (\S\ref{sec:perf}). % #299 #309
+profiling protocol (\S\ref{sec:perf}). The DFlash2 drafter's acceptance does not depend on the quantisation level or on V1.1 (\#318, \S\ref{sec:perf}). % #299 #309 #318 #355 #357
 
 \textbf{8. Evaluation.} KL against bf16 on scored positions only; paired per-document comparison (ratio of means with a
 bootstrap interval; the recent reads use the typical-document Hodges--Lehmann ratio with a 90\% bootstrap interval and a tail guard, \#267) on
-the fresh judge pools (F-CX half A decides, F-XC half A confirms, F-OOD half A is report-only; \S\ref{sec:method}); public data report-only (\S\ref{sec:method}). In-trainer
-reads run 2--3\% above served reads, fine for screens but not for finals. % #267 #272 #297 #303
+the fresh judge pools (F2-CX half A decides, F2-XC half A confirms, LC-A and LD-A are the long-chat and long-document tail reads, F-OOD half A is
+report-only; \S\ref{sec:method}); public data report-only. Candidates are judged against V1.1, not V1. Image-answer KL is read against a text control (\#340). In-trainer
+reads run 2--3\% above served reads, fine for screens but not for finals. % #267 #272 #297 #303 #324 #330 #340
 
 \section{Methodology}\label{sec:method}
 \textbf{Paired comparison.} Quants are compared on the same documents: the ratio of mean KL with a 95\% per-document
