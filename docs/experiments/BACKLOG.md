@@ -210,3 +210,6 @@ Candidates for v4 §1 "one combined set of kernels" [V4 cand. N8]; status open f
 
 ## Re-opened 12-13 (user: gains under a magnitude bar still count)
 - **Chained / longer tail-biting runs** (#102: one wrap per 4 tiles, median 0.996 on the proxy at K2 / 2.5, 0.998 at K3; tail-biting itself costs 4–6 % vs a free start, #57). IQR-V4 uses 512–1024-row runs. Cheapest real test: encode chained-TB tensors, dequantise to bf16, read KL in the python path vs the same tensors with today's 256-weight runs (no kernel needed). If the KL gain holds, it becomes a KTQ-V2 format / kernel item (a decode that starts mid-run).
+
+## Closed 12-13 — codebook research (user)
+- Decode-code search (hash programs, V = 2 / V = 4, LDS tables, per-K / per-tensor tables, GF2-style indexes): nothing beats mad at equal decode cost in keptn's serving path (#343, #347, #355, #356 partial, #357). Longer state length L (decode-free, encode-time cost) remains a possible format / encoder item only if the user reopens it.
