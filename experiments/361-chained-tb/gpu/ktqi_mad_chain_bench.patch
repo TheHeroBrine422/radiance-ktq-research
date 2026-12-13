@@ -1,0 +1,38 @@
+diff --git a/plugins/ktqi/ktqi_mad.hip.h b/plugins/ktqi/ktqi_mad.hip.h
+index 79c3438..69a59bc 100644
+--- a/plugins/ktqi/ktqi_mad.hip.h
++++ b/plugins/ktqi/ktqi_mad.hip.h
+@@ -83,6 +83,9 @@ static __device__ __forceinline__ void ktqi_mad_gemv_body(const KtqiGemm& q, flo
+   [[maybe_unused]] const unsigned bwp = 4u * (unsigned)plan.woff[1][NW - 1];
+   constexpr int kAux = KTQR4D_NT ? 1 : 0;
+   const int kps = (kb1 - kb0) * 8;
++#if defined(KTQI_CHAIN_BENCH)
++  const unsigned dprev_ = (unsigned)(-(int)((ntiles - 1) * WORDS * 4)), dstart_ = (unsigned)(3 * (ntiles - 1) * WORDS * 4);
++#endif
+   auto loadw = [&](int ks, unsigned (&W)[NPW][2][NW]) {
+     const unsigned so = bso + (unsigned)ks * kbytes;
+ #pragma unroll
+@@ -100,7 +103,23 @@ static __device__ __forceinline__ void ktqi_mad_gemv_body(const KtqiGemm& q, flo
+             if constexpr (R::JOIN) {   // run 0's second word is one of run 1's (madh picks it): three loads, not four
+               if (r == 0 && x == 1) { W[j][0][1] = 0u; continue; }
+             }
++#if defined(KTQI_CHAIN_BENCH)
++            // w361 bench: chained runs. A tile's wrapped words (window before ring bit 0) read the previous tile of its chain:
++            // the anti-diagonal neighbour, tile - (ntiles - 1). Mode 1: every tile; mode 2: n = 4 chains, every 4th k step starts one
++            // (previous = the chain's last tile, + 3 (ntiles - 1)). Timing emulation: the addresses and the select, not the values.
++            const bool wr_ = (x < NW - 1) && plan.woff[r][x] > plan.woff[r][NW - 1];
++            unsigned wadd_ = 0u;
++            if (wr_) {
++#if KTQI_CHAIN_BENCH == 2
++              wadd_ = (((unsigned)(kb0 * 8 + ks) & 3u) == 0u) ? dstart_ : dprev_;
++#else
++              wadd_ = dprev_;
++#endif
++            }
++            W[j][r][x] = __builtin_amdgcn_raw_buffer_load_b32(wrs, 4u * (unsigned)plan.woff[r][x] + j * jbytes + wadd_, so, kAux);
++#else
+             W[j][r][x] = __builtin_amdgcn_raw_buffer_load_b32(wrs, 4u * (unsigned)plan.woff[r][x] + j * jbytes, so, kAux);
++#endif
+           }
+       }
+     }
