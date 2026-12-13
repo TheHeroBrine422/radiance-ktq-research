@@ -15,7 +15,7 @@ negligible (embedding lookup) · `P` = prefill compute (`gemm_us`, scored by the
 but the user cares and may test it) · `P+D` = both (`?` = expected, not yet timed) · `speed` = the experiment is
 itself a speed measurement · `n/a` = no model change (eval, data, tooling).
 
-Next free number: **350**.
+Next free number: **351**.
 
 | # | title | area | runtime | status | started | updated | result | folder |
 |---|---|---|---|---|---|---|---|---|
@@ -455,3 +455,4 @@ Next free number: **350**.
 | 347 | w359 multi-weight decode codes at ≤ 5 VALU / weight: V = 2 with more ops + new V = 4 (one state → 4 weights) in w355's tool; lead runs on colo + dad1 timing | format / kernels | **built 12-13; run2 running on colo**| tool extended (V = 2 rich, multi-word, V = 4, LDS LUT terminal with Lloyd-fitted tables; VALU ≤ 5 / weight; 908 structures, 1.67M stage-A programs); run1 / w277 regress exactly. Smoke (hand-made, 2,048 seed-555 tiles, bits vs mad at L16): V = 2 LUT 4 KiB (2.63 VALU + 0.5 LDS reads) −0.0018 [−0.0027, −0.0009] at K2, −0.026 K3, −0.081 K4, c8 0.57–0.63× mad time, prefill 1.00–1.08×; V = 2 two-word (3.63) −0.021 / −0.032 / −0.073; V = 4 negative (best −0.087 K2 at L16, −0.037 at L20). dad1 c1 bandwidth-bound (0.9–1.1× for all). | 12-13 | — | — | exp/w359 |
 | 348 | w360 audit of skipped near-misses (results dropped for a magnitude bar although within 1 SD of a gain; user 12-13) | process | **done 12-13**| 457 INDEX lines: 34 recheck candidates (16 real, 14 proxy-only, 4 ⚠ FTR). Top: #198 QAD soup, #129 swj ≥ 4.5, #178 R / T5 at 4.0, #222 / #223 QAD lr under HL, P16, #101 xbn, psp, #86 gen-weighted H_in, #108 jfit. Config / scale side ≈ −2.7 % at 2.00, −0.5 % at 4.00, −1.1 % at 5.0–7.0; codes side as one bundle with one QAD a size ≈ −2…−3 % at 2.5 (overlaps). 19 rows relabelled. Report rad-local/workers/out/w360.md | 12-13 | — | — | — |
 | 349 | w361 chained / longer tail-biting runs (reopened #102) on the real 27B: chained vs plain TB, same path, F2 KL read | format | decode (kernel change if adopted) | running | 12-13 | — | — | exp/w361 |
+| 350 | w362 group A rechecks from #348: #198 QAD soup, #129 swj at K ≥ 4.5 (5.00 fixed codes), #178 GDN a/b at 4.00; F2-CX A / F2-XC A + LC-A / LD-A | allocation / QAD | none | running | 12-13 | — | — | exp/w362 |
