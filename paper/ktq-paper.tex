@@ -868,7 +868,10 @@ output-side or broader-text information to it, and on the 27B even the broader-t
 reorder or regroup what the quantiser sees (act order, chained tail-biting, row-slab rates) are mostly neutralised by the
 Hadamard rotation. Third, effects below a few percent are below the resolution of end-to-end KL on our slices, and on the
 27B below the seed floor, which shaped the whole test design. Fourth, scale distillation is limited by gradient noise: the
-signal is a small fraction of the gradient, clever steps did not help, and only more rows did (its median gain has not plateaued).
+signal is a small fraction of the gradient, clever steps did not help, and only more rows did (its median gain has not plateaued); the joint-FTR noise scale
+(\S\ref{sec:v4}) puts the needed batch in the millions of rows. Fifth, models of the allocation that fit well on the search's own history
+did not extrapolate: every standalone use of fitted prices lost, and the search's gains at 3.0--3.25\,bpw were mostly selected noise (\#342, \#346, \#353). Sixth, a candidate can only be
+read on a fresh pool, with a tail read on long chats and long documents; reads on one pool wore it out in two days (\#323).
 
 \begin{table*}[tp]\centering\small
 \caption{What did not work (0.8B proxy unless marked; ratios are KL, or proxy error where marked, vs the stated
@@ -889,24 +892,24 @@ after healing $1.10$ / $1.04$; parallel variant no better: closed\\
 Activation-denoising LDLQ target (\#88) & $K3$ 1.031, $K2$ 1.10\\
 Sequential (quantised-upstream) target for \emph{all} tensors (\#88-02) & $K3$ 1.53$\times$, $K2$ 2.31$\times$: only the writers
 benefit\\
-Gen-weighted input Hessians (\#86) & $K3$ 0.998, $K2$ 0.976 (short of the 0.97 bar): inconclusive\\
-Joint scale refits beyond the MLP (\#108) & GDN alone $0.95$--$0.99$, but $0.999$ ($K3$) / $0.986$ ($K2$) on top of the full stack (rule
+Gen-weighted input Hessians (\#86) & $K3$ 0.998 (null), $K2$ 0.976 with every seed $z=-4$ to $-5$ (short of the 0.97 bar): positive at $K2$ on the proxy, inconclusive overall (relabelled 12 Dec.)\\
+Joint scale refits beyond the MLP (\#108) & GDN alone $0.95$--$0.99$, but $0.999$ ($K3$, null) / $0.986$ ($K2$, positive on 0.8B) on top of the full stack (rule
 $\le0.98$ at both); attention $\ge1.00$\\
 Per-level sequential writers in mixed-width mixes (\#111) & $1.08$--$1.24$ vs plain writers next to siblings of another width;
 a per-mix pass keeps the gain\\
-Writers on the 27B (\#105, \#165 D0) & per-level $1.0067$; per-mix $0.983$ [0.964, 1.005] on calib, no gain on top of distillation\\
+Writers on the 27B (\#105, \#165 D0) & per-level $1.0067$ (null, $z=+0.59$); per-mix $0.983$ [0.964, 1.005] on calib, no gain on top of distillation\\
 Down\_proj coded as the residual after a prediction from up (\#81-04, KL) & $0.984$ / $0.971$ / $0.970$ at $K2$ / $K3$ / $K4$
 (rule $\le0.97$ at $K2$ and $K3$), for one or two extra GEMMs: dropped\\
 Analytic SwiGLU diagonal for gate/up $H_\text{out}$ (\#84) & fails its cosine gate (median 0.86)\\
 Chained tail-biting (\#102, 27B CPU) & proxy error 0.996--0.998 at $K2$--$3$ (rule $\le0.98$)\\
-Block act order for down\_proj via gate/up row permutation (\#103, 27B CPU) & proxy error 0.994--0.998 at $K2$--$4$ (rule $\le0.98$; 0.990 with the proxy's block order fixed)\\
+Block act order for down\_proj via gate/up row permutation (\#103, 27B CPU) & proxy error 0.994--0.998 at $K2$--$4$ (rule $\le0.98$; 0.990 with the proxy's block order fixed): never worse, small, proxy only\\
 IQR-style hash codebook, real 0.8B run (\#100) & KL $\times1.016$--$1.040$ at $K2$--$4$ (rule $\le1.01$); later reopened and adopted as \texttt{mad} (\#177)\\
 IQR-V4's act order in 16-column sub-blocks (\#95, 27B CPU) & 0.998--1.000: the Hadamard flattens the sub-block mass\\
 bf16 per-(row, 128) scales refitted after the trellis (\#95, \#110, 27B CPU) & $\times1.12$--$1.29$ proxy error at equal
 bits\\
 Per-group weight scales at low $K$ (\#40, 27B CPU) & 1.3--1.8\% better at equal $K$, 8--20\% worse at equal bits\\
 Row-slab $K$ with output-side row importance (\#96, 27B CPU) & ceiling 0.036\,bit (rule 0.10); a column-wise split ceiling is 0.013 bit (\#264)\\
-Re-LDLQ after the scale refit (\#152); tile CD on more families (\#153) & negative at the real-quantiser gates (re-LDLQ: $\times1.89$ quant time; more CD families: +0.6--22 card-hours per ladder each)\\
+Re-LDLQ after the scale refit (\#152); tile CD on more families (\#153) & negative at the real-quantiser gates (re-LDLQ: null, $\times1.89$ quant time; more CD families: positive but tiny on the proxy, 0.995--0.999, +0.6--22 card-hours per ladder each)\\
 int8-grid levels above $K7$ (\#94, 27B CPU + 0.8B real) & $\times1.69$ at $K7.25$ to $\times4.5$ at $K8$ (rule
 $\le1.20$); accepted anyway for a single kernel path (\S\ref{sec:kernels})\\
 A finer int8 step per rate at $K6.5$--$8$ (\#109, 27B CPU) & never helps at $K\le7$, $\le3\%$ above\\
@@ -924,7 +927,7 @@ idea & result\\
 \midrule
 Sub-1 rates in the knapsack above 1.3\,bpw (\#90) & $-0.07\%$ predicted at 1.5\,bpw, 0 from 2.0: research ladder only\\
 A 2$^{20}$-state trellis searched by a beam (\#113) & worse at $K2$ (1.0096, 27 of 27 tensors), exact $L18$ 0.994; encode $\times3.7$--10: kept the 16-bit window\\
-Output-row tile interleave P16 (\#130, \#146, \#148) & first two 27B slices 0.9933 / 0.9903, third 1.0038 (P16-TP 1.0005): not adopted\\
+Output-row tile interleave P16 (\#130, \#146, \#148) & first two 27B slices 0.9933 / 0.9903, third 1.0038 (P16-TP 1.0005); joint $z=-0.79$ over three slices: positive but unconfirmed, dropped by the project lead\\
 Upstream's automatic output-scale rule (27B; \#48) & +2.5\% ($z$ 2.1)\\
 Best-of-$N$ rotation seeds (27B; \#41) & proxy-error spread 0.5\%: nothing to select\\
 Residual-stream rotation for integer activations (27B CPU; \#47) & int8 per-128 activation error 6.6$\times$ worse\\
@@ -945,6 +948,17 @@ Post-hoc edits of the V1.1 scale delta (27B; \#306) & null or worse: scale 0.75 
 Qronos full-prefix target, layers 0--7 (27B 2.50; \#307) & negative: 1.061 [1.047, 1.075] / 1.050 [1.040, 1.060] against a same-seed control; overfits its 262K-token sample\\
 Free-then-requant single tensors, tail behaviour (27B; \#305, \#295) & gains 0.3--4\% on a typical document in all 18 arms, but the tail guard fires on 11 of 18 on F-CX even with a per-document clip: not shippable as is\\
 Kernel pass 7 items (\#309) & RMSNorm activation-quant with fewer workgroups: $2\times$ alone, null end to end; fewer LDS loads in the reranker score: slower; \#153 on Qwen4-35B-A3B $\times0.999$--$1.007$, null\\
+\midrule
+\multicolumn{2}{l}{\emph{12--13 December additions}}\\
+Fitted prices as a standalone allocator (27B; \#313, \#342) & knapsack on the quantiser's own proxy error at the shipped 2.50 bytes: F2-CX A 1.268 [1.220, 1.314], F2-XC A 1.244 (24--27\% \emph{worse}; the proxy mis-ranks depth: it moved 3.5\,Gbit out of layers 48--63); on a fitted gradient-price model +6 to +75\% (2.50 and 3.00\,bpw; the global re-solve exploits model error): negative\\
+Prices as a search prior (replay of 3,662 moves; \#346) & second-order and fitted-model prices null (recall@20 0.272 = the search's own order, pre-registered rule 0 of 6); unweighted f2s 0.360 [0.299, 0.417] against 0.237 for naive: positive but unconfirmed, evaluations saved negligible\\
+Decode-code search (\#343, \#347, \#355, \#357) & 2.4M programs: at \texttt{mad}'s cost the best code gains $+0.0023$ bit ($K2$ / 2.5), $+0.0014$ ($K3$), 0 above; with more VALU work $+0.004$--0.010 bit for 1.2--2$\times$ the cost; a two-weight table code ties \texttt{mad} at $K2$ ($+0.0004$) and loses 0.005--0.04 at $K2.5$--3.5; four-weight codes $-0.06$ to $-0.32$; in keptn's serving path two-weight codes are slower (\S\ref{sec:perf}): no code dominates, codebook work closed\\
+Per-tensor trellis tables (\#356) & a global Lloyd table over \texttt{mad}: 0.9951 [0.9941, 0.9961], 19 / 19 tensors (positive at tensor level, $\sim$0.0035 bit); refitting it per tensor: null (0.99998 / 0.99990); table codes cost 1--4\% in \texttt{nt\_pass}; stopped by the project lead\\
+GDN \texttt{a}/\texttt{b} above T4 at 4.00\,bpw (\#350) & bf16 1.0006, RTN int8 0.9988 / 0.9984, int8-codebook T5 1.0039 / 0.9971: all null; the shipped T4 costs nothing measurable and none of them pays its bytes\\
+QAD soups, recheck (\#350) & no surviving pair; old reads favour a single run of twice the compute at equal cost (unverified)\\
+Continuation heal of V1.1 at $2.5\times10^{-4}$ (\#333) & typical documents $+0.2\%$, long chats LC-A $\times1.83$ [1.33, 2.19] (16 of 20 worse); needs a low or decayed rate\\
+Weights-only FTR dynamics (\#305--\#338; \emph{all unverified for joint training}) & round 2 of the sliding grid reversed round 1 (damage scaling with learning rate); FTR round 1 spliced into V1.1 is $+6\%$ worse than V1.1 (F2); FTR at 3--4\,bpw null or negative; long windows or fewer documents per step broke long chats ($\times2.9$--4.4); five spike and clip guards at $10^{-4}$ all failed; psp as the FTR re-encoder null (\#322) / fail (\#333). The scales were frozen in all of these\\
+Per-expert $K$ across domains (MoE model, \#334) & selection on random halves holds (0.86--0.98) but across domains is negative (multilingual $-33\%$ if absent from calibration); placement-tied buckets null (at most 11\% time, 3.7\% VRAM)\\
 \bottomrule
 \end{tabularx}
 \end{table*}
