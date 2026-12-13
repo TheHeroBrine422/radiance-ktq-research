@@ -15,7 +15,7 @@ negligible (embedding lookup) · `P` = prefill compute (`gemm_us`, scored by the
 but the user cares and may test it) · `P+D` = both (`?` = expected, not yet timed) · `speed` = the experiment is
 itself a speed measurement · `n/a` = no model change (eval, data, tooling).
 
-Next free number: **360**.
+Next free number: **361**.
 
 | # | title | area | runtime | status | started | updated | result | folder |
 |---|---|---|---|---|---|---|---|---|
@@ -465,3 +465,4 @@ Next free number: **360**.
 | 357 | w366 decode-path prototype in keptn's ktqi: mad L16 / mad L24 (24-bit states) / V = 2 LUT / V = 2 two-word in nt_pass + the ≤ 2-row GEMV, M 1–16, K2–4, 27B + MoE shapes, dad1 | kernels / format | **done 12-13: mad L24 free at decode; V = 2 codes lose in the real serving path**| keptn's ktqi on dad1, byte-exact vs CPU refs, ratios vs mad L16 (gate_up / down / qkv): **mad L24** M1 ×0.99–1.03, M 4–16 (nt_pass) ×0.98–1.00, prefill ×1.00 (no mask before the multiply: 1–2.5 % faster at K2 / 2.5). **V = 2 LUT** M1 ×0.94–1.14, nt_pass ×1.01–1.04. **V = 2 two-word** nt_pass ×1.09–1.16 at K2–3. V = 2 wins only in the byte-sum GEMV at M 4–8 (×0.85–0.96), which serving does not use above 2 rows (nt_pass 1.3–2× faster there; confirmed via bench_twopass). 27B trunk at M8: 20.8–25.7 ms a step; LUT +0.5–0.7 ms, two-word +2.7–3.3 ms, L24 ±0.4. Checks on 1122ae8: shipped ktqi.so code objects byte-identical to main, verify_oot pass, 14 / 14 GPU ctests, 0 spills; radisa 2 MISSING_ALU_WAIT on prototype-only LUT GEMV kernels (likely the known false positive). MoE routed kernels not run. | 12-13 | — | — | wip/w366-codes |
 | 358 | w367 Qronos retry on L0–7 (2.50): dyluhn's recipe, ≥ 2M whole-document moments, shrinkage, skip down_proj; screened on held-out residual error, best ≤ 2 read on F2 vs w321's control | quant | none | running | 12-13 | — | — | exp/w367 |
 | w368 / w368b joint FTR sp8 (down_proj L8 / 24 / 40 / 56, o_proj L19, GDN out_proj L12 / 36 / 60) **on top of V1.1 2.50** (user 12-13): F8 (gentle lr_w = lr_s = 2.5e-5, 2 seeds) vs S (continued scale heal, lr_s 2.5e-5, 2 seeds) vs V1.1, 2M rows; the earlier JHH-LR sp8-from-V1 arms were replaced before running | w368 joint FTR sp8 (user's mix: down_proj L8 / 24 / 40 / 56, o_proj L19, GDN out_proj L12 / 36 / 60) at JHH's LRs, 2M from shipped 2.50, 2 seeds, vs HEAL / JHH (sp4) | QAD / FTR | none | running | 12-13 | — | — | exp/w368 |
+| 360 | w369 IQ8R (rotated int8, GPTQ, per-row scale) as the top trunk menu level: encoder option + per-tensor equal-byte proxy vs K6–K7 trellis; serving-path design from keptn's hybrid i8a8h + KTQ containers (stop for the user's port decision); then 6.0 / 7.0 reads | format / quantizer / kernels | decode (int8 tensors) | running | 12-13 | — | — | exp/w369 |
