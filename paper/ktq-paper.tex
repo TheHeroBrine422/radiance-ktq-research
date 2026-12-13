@@ -502,7 +502,7 @@ This matches IQR-V4's report that Hessian reweightings follow a heavy tail of pe
 \textbf{Adoption.} At $K2.5$ three seed pairs gave $0.972$, $0.992$, $0.976$ (geometric mean 0.9801), missing the rule's
 $\le0.98$ by a hair; a $K4$ pair gave $0.961$ and $0.967$ (geometric mean 0.9643, pass). The project lead adopted $H_\text{out}$
 at every level on 8 Nov.\ on the strength of every pair being below 1, i.e.\ \emph{against} the written rule and at the
-noise line. The later factorial screen (#298 P1b, 12-run Plackett--Burman at uniform $K2.5$, three pools) confirms it: switching $H_\text{out}$ on
+noise line. The later factorial screen (\#298 P1b, 12-run Plackett--Burman at uniform $K2.5$, three pools) confirms it: switching $H_\text{out}$ on
 lowers KL by $5.75\%$ [5.28, 6.24] pooled ($-6.2$, $-4.1$, $-6.0\%$ on the three pools); the block scaling of $H$ adds a further $2.1\%$. % #33-28 #116 #298
 A block-diagonal two-sided LDLQ (the diagonal $H_\text{out}$ is exactly block diagonal after the output Hadamard) makes
 a level cost about $1.07\times$ a one-sided one: 34.4 against 32\,s per layer at $K4$, versus 178\,s dense. % #115
@@ -592,7 +592,7 @@ quantisation noise. The second $K4$ $H_\text{out}$ pair (0.967, the one that mad
 and $0.935$ / $0.932$ on the verify slice, $2.5\times$ the 0.8B's $K3$ gain. It stacks on $H_\text{out}$ ($0.924$,
 $0.921$). At $K4$, head-matched, it gives only $0.990$ / $0.987$ ($-1.1\%$); an earlier $K4$ reading of $-22\%$ came from
 mismatched heads and is withdrawn. % #104
-\item \textbf{Diagonal $H_\text{out}$: adopted, confirmed by the factorial} (above: $-5.75\%$ at uniform $K2.5$, #298 P1b). A new collection ($\sim$18\,h on two cards, $\sim$36 card-hours) is not justified for a future model unless a
+\item \textbf{Diagonal $H_\text{out}$: adopted, confirmed by the factorial} (above: $-5.75\%$ at uniform $K2.5$, \#298 P1b). A new collection ($\sim$18\,h on two cards, $\sim$36 card-hours) is not justified for a future model unless a
 cheap estimator appears. % #33-28 #33-24
 \item \textbf{xcorp input-Hessian blend: dropped.} \item \textbf{Tile coordinate descent: no harm, adopted}
 (0.9994 / 0.9997; the gain itself is below resolution). % #101 #77
