@@ -293,7 +293,7 @@ through 10 December was 8K-capped and is labelled so. A trainer that could not r
 (intervals, a second slice), never whether it is big enough, and cost is weighed against the gain. A 13 December audit of skipped near-misses (results dropped for missing a
 magnitude bar although within one standard error of a gain; \#348) found 34 recheck candidates in 457 tracker lines (16 real-model reads, 14 proxy-only, 4 FTR) and relabelled 19 tracker rows;
 the largest pattern is estimand drift (decisions made on the ratio of means that the typical-document rule would decide differently). Separately, picking the best of many moves on a slice inflates its
-gain: in the V3 search an apparent improvement kept about a third of its gain at 2.0--2.75\,bpw and almost none at 3.0--3.25\,bpw on the other half of the same slice (\#353), so fresh-slice confirm
+gain: in the KTQ-V1 (V3) search an apparent improvement kept about a third of its gain at 2.0--2.75\,bpw and almost none at 3.0--3.25\,bpw on the other half of the same slice (\#353), so fresh-slice confirm
 reads and more documents per move are required of any later search. Surprising results stay ``unverified'' until both arms are shown identical outside what they change and the effect holds on a second slice. % #348 #353; AGENTS.md data rules
 
 \textbf{Runtime accounting.} Every experiment records its inference cost: none (codes or scales only), prefill, decode,
@@ -1059,7 +1059,7 @@ $(2.5\times10^{-4}, 10^{-4})$, $(5\times10^{-5}, 10^{-4})$ and $(10^{-4}, 2.5\ti
 \begin{table*}[t]\centering\small
 \caption{Joint sp4 FTR, 2M rows from the shipped 2.50 level (\#345): HL ratio of per-document KL, 90\% document bootstrap, half A of F2-CX, F2-XC and the long-chat panel LC. Left: against the shipped level; right:
 against the plain scales-only heal of the same rows (HEAL; 720 scale vectors, scale rate $2.5\times10^{-4}$). \emph{These ratios are the author's paired read of the run's per-document files and are not yet in the tracker;
-the best cells were chosen on the trainer's monitors, not on these pools.} Cell label = (scales rate, weights rate). Shipped baseline scored KL: 0.05517 / 0.03513 / 0.11853.}\label{tab:jointftr}
+the best cells were chosen on the trainer's monitors, not on these pools.} Cell label = (scales rate, weights rate). Plan-seed-1000 cells resume from their step-50 screens (the resume check read $1.33\times10^{-3}$, accepted by amendment, \S\ref{sec:v4}); the seed-1001 twins run straight through. Shipped baseline scored KL: 0.05517 / 0.03513 / 0.11853.}\label{tab:jointftr}
 \scriptsize\setlength{\tabcolsep}{3pt}\resizebox{\textwidth}{!}{%
 \begin{tabular}{lrcccccc}
 \toprule
