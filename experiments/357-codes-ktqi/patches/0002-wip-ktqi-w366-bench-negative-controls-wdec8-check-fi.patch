@@ -1,7 +1,7 @@
 From 816c0ade0055621c3642ee51a83c105a1e80d938 Mon Sep 17 00:00:00 2001
 From: Hero <caleb@calebgj.io>
 Date: Sun, 13 Dec 2026 11:33:50 +0000
-Subject: [PATCH 2/3] wip(ktqi): w366 bench -- negative controls, wdec8 check
+Subject: [PATCH 2/4] wip(ktqi): w366 bench -- negative controls, wdec8 check
  fix, CMake target
 
 ---

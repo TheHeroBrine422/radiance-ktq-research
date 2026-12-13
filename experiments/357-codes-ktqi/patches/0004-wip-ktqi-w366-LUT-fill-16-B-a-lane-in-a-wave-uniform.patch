@@ -1,0 +1,41 @@
+From 1122ae87be84a070fc9cb72089c6b6f157c3a195 Mon Sep 17 00:00:00 2001
+From: Hero <caleb@calebgj.io>
+Date: Sun, 13 Dec 2026 11:59:08 +0000
+Subject: [PATCH 4/4] wip(ktqi): w366 LUT fill -- 16 B a lane in a wave-uniform
+ loop (radisa MISSING_ALU_WAIT after the per-lane bound's v_cmp)
+
+---
+ plugins/ktqi/ktqi_codes366.hip.h | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/plugins/ktqi/ktqi_codes366.hip.h b/plugins/ktqi/ktqi_codes366.hip.h
+index dbb51e3..8d14ec4 100644
+--- a/plugins/ktqi/ktqi_codes366.hip.h
++++ b/plugins/ktqi/ktqi_codes366.hip.h
+@@ -162,8 +162,8 @@ struct RateFracL24 : RateFrac<KTQI_DEV_CB_MAD, 0, true> {
+ // ---------------------------------------------------------------------------------------------------- V = 2 codes
+ // The LUT code's table: [2048] u16 entries n0 | n1 << 8, uploaded by the host (one rate's table at a time), copied into
+ // LDS by every workgroup that decodes it.
+-__device__ unsigned ktqi366_lut_g[1024];
+-__shared__ unsigned ktqi366_lut_s[1024];
++__device__ __attribute__((aligned(16))) unsigned ktqi366_lut_g[1024];
++__shared__ __attribute__((aligned(16))) unsigned ktqi366_lut_s[1024];
+ 
+ struct CodeLut366 {
+   static constexpr bool LUT = true;
+@@ -220,8 +220,10 @@ struct RatePair {
+       }
+     }
+     jsel = de[1] != de[0];
+-    if constexpr (C::LUT) {
+-      for (int i = (int)threadIdx.x; i < 1024; i += (int)blockDim.x) ktqi366_lut_s[i] = ktqi366_lut_g[i];
++    if constexpr (C::LUT) {   // 16 B a lane, a wave-uniform loop (no per-lane bound: no VALU compare into an SGPR mask)
++      const int wv = __builtin_amdgcn_readfirstlane((int)threadIdx.x / 32), nwv = (int)blockDim.x / 32;
++      for (int b = 32 * wv; b < 256; b += 32 * nwv)
++        ((uint4*)ktqi366_lut_s)[b + (int)threadIdx.x % 32] = ((const uint4*)ktqi366_lut_g)[b + (int)threadIdx.x % 32];
+       __syncthreads();
+     }
+   }
+-- 
+2.56.0
+

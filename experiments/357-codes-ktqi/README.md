@@ -6,7 +6,7 @@ policies inside keptn's `radiance-ktq` kernels (byte-sum GEMV, nt_pass decode fo
 `wip/w366-codes` (local only), also as `patches/` here (`git am` onto keptn main `a1c28b0`).
 
 ## Files
-- `patches/000[1-3]-*.patch` — the branch: `plugins/ktqi/ktqi_codes366.hip.h` (policies + oracle), `ktqi_mad.hip.h` (the GEMV's
+- `patches/000[1-4]-*.patch` — the branch: `plugins/ktqi/ktqi_codes366.hip.h` (policies + oracle), `ktqi_mad.hip.h` (the GEMV's
   V = 2 branch; mad code objects byte-identical), `tests/bench_codes366.hip` (+ `tests/prog355.h`, CMake target).
 - `agg366.py` — jsonl → full per-point table; `summ366.py` — headline ratios (geomean over shapes) and 27B trunk sums per step.
 - `loops.sh` (GEMV hot loop via radiance `libr4d/isa` dis.sh / loop.sh), `ntloop.py` (nt_pass main loop: the backward branch

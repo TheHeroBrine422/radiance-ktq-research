@@ -1,7 +1,7 @@
 From f40a1bcbfcb9e717633a6a7bf2ee9bed9bab051b Mon Sep 17 00:00:00 2001
 From: Hero <caleb@calebgj.io>
 Date: Sun, 13 Dec 2026 11:55:39 +0000
-Subject: [PATCH 3/3] wip(ktqi): w366 bench -- codes interleaved launch by
+Subject: [PATCH 3/4] wip(ktqi): w366 bench -- codes interleaved launch by
  launch, the 27B trunk shapes
 
 ---
