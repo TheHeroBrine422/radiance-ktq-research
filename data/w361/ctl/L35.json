@@ -1,0 +1,28 @@
+{
+ "model.language_model.layers.35.self_attn.o_proj": {
+  "K": 3.0,
+  "tiles": 122880,
+  "trellis_words_identical": 1.593695742485579e-05,
+  "suh_identical": false,
+  "svh_identical": false,
+  "plain_err_shipped": 0.023278770968317986,
+  "plain_err_ctl": 0.023317832499742508,
+  "hproxy_shipped": 0.007163391914218664,
+  "hproxy_ctl": 0.007145102601498365,
+  "ctl_vs_shipped_rel": 0.04662758484482765,
+  "wq_vs_ctl_decode_rel": 1.5992038981949008e-07
+ },
+ "model.language_model.layers.35.mlp.down_proj": {
+  "K": 2.625,
+  "tiles": 348160,
+  "trellis_words_identical": 1.5592175259371288e-05,
+  "suh_identical": false,
+  "svh_identical": false,
+  "plain_err_shipped": 0.033880189061164856,
+  "plain_err_ctl": 0.033874865621328354,
+  "hproxy_shipped": 0.015468914061784744,
+  "hproxy_ctl": 0.015463825315237045,
+  "ctl_vs_shipped_rel": 0.06726336479187012,
+  "wq_vs_ctl_decode_rel": 1.3603138881990162e-07
+ }
+}
