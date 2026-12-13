@@ -25,3 +25,9 @@ Control = the same code path with n = 1.
 - CPU RNG: the su / sv sign draws differ from the GPU's → the control is not byte-identical to the shipped tensor (it is a same-recipe re-encode with other signs).
 - Tile CD (attn_qg only, −0.4…−1.3 %) is off: it re-searches tiles and cannot run on chains.
 - gate / up get no swj refit (a GPU pass over the fit pool); fp32 costs instead of the GPU search's fp16 costs.
+
+## Result (12-13, stage 1 complete; full report `rad-local/workers/out/w361.md`)
+19 tensors × n = 1 / 4 / 16 + seed-1 arms (1s1 / 4s1, 13 tensors): H_in-weighted decoded-weight error vs n = 1: n = 4 0.9977 [0.9975, 0.9978], n = 16 0.9977 [0.9975, 0.9978] (19 / 19 < 1);
+second draw 4s1 / 1s1 0.9976 [0.9974, 0.9978]; noise floor 1s1 / 1 1.0001 [0.9996, 1.0005]. KL not read. Numbers: `data/w361/analysis_final.{txt,json}`; control vs shipped: `data/w361/ctl/`.
+`gpu/` = decode-cost emulation (patch against radiance-ktq `afe284d`, `runb_and_cfg.sh` = build config + driver, `summ.py` = summary; log / summary in `data/w361/gpu/`).
+Rerun stage 1: `lane.sh jobs1.txt <out> 9` (x2), `lane2.sh jobs2.txt <out> 9`, then `analyze1.py <out> $HOUT <out>/analysis.json` (colo, `env361.sh`).
