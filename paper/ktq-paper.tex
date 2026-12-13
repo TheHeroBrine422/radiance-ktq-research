@@ -215,7 +215,10 @@ that are not claimed as wins and single-tensor swaps (0.1--0.5\% effects) are me
 per-document KL against the control, i.e.\ what happens to a typical document, with a 90\% bootstrap interval over documents (the interval
 of the ratio of means under-covers: 0.71 against 0.92 for HL on stored data), beside the ratio of means. A tail guard flags a read whose
 mean is dominated by a few documents that blow up. The statistic is \#267, and its re-scoring of 117 old decisions \#272 (\S\ref{sec:v4}); it
-was a rule proposal when the first reads were made, and about 150 documents resolve a 1.5\% decision. % #267 #272
+was a rule proposal when the first reads were made, and about 150 documents resolve a 1.5\% decision. Short WildChat-style chats blow up at
+random (a low baseline KL turns a tiny change into a huge ratio), so since 10 December every per-document ratio is reported beside its absolute KL change, and the
+guard fires only when the ratio is at least 1.5 \emph{and} the absolute increase exceeds half the pool's median document KL; the tail itself is judged on
+whole-panel means and the per-assistant-turn slope, not on the worst document. % #267 #272 #317 #321; project rule 12-10
 
 \textbf{Fresh judge pools (\#303, 8 December).} The older judges (jc228, j217 and the V1.1 read sets) had been touched by many
 decisions, so three never-used pools of about 300 documents each were built for the break-day experiments, with bf16 goldens
@@ -227,6 +230,17 @@ whose 13-gram windows hit no golden or training file (0.68M tokens; no agent tra
 essays; 0.93M tokens). Each pool is split by document into halves A and B. The rule is: \emph{decide} on F-CX half A, \emph{confirm} on F-XC
 half A, report F-OOD half A only, and never read any half B (kept for a final check). Every use is recorded in the document ledger. The
 xcorp ``unused'' status is approximate (there is no per-document xcorp ledger). % #303; corpora/pools/ledger.jsonl
+
+\textbf{Wearing out a pool: F2, LC and LD (10--11 December).} A data-use audit found that F-CX half A and F-XC half A had each been read 186
+times since 8 December (F-OOD half A 23 times) while half B was never read (399 read files, all half A; \#323). Reads that choose between arms bias a pool,
+so F-CX A is now descriptive only and two fresh pools were built with the same recipe and deduplicated against every golden, calibration, public and earlier fresh
+document (maximum overlap 0.58, templated tool answers only): \textbf{F2-CX} (301 documents, 783k tokens; xgap-holdout only, fewer web, code and math documents, five long chats)
+and \textbf{F2-XC} (304 documents, 711k tokens; xcorp-like, no agent traces), halves A 149 / 150. F2-CX A decides, F2-XC A confirms, and half B is read once per final candidate set (\#324).
+Two further read sets exist because the first pools are mostly short documents. The \textbf{long-chat panel LC} holds 40 fresh public WildChat chats with at
+least five assistant turns (halves 20 / 20); it exists because training changes that were neutral on typical documents turned out to damage such chats by factors of 1.5 to 3 (\#321).
+The \textbf{long-document slice LD} holds 60 fresh public documents of 67k--205k tokens (16 agent traces, 10 long chats, 12 repositories, 10 books, 12 mathematical or technical
+texts; 7.2M tokens; halves 29 / 31; the cap is the radiance TP2 KV pool of 209,872 tokens, and 256K would need TP4), with a bf16 golden; on it V1.1 / V1 reads 0.930 [0.915, 0.940] with all 29 half-A
+documents better and no trend with context length (0.92 at 0--8K to 0.947 beyond 128K; \#330). % #321 #323 #324 #330
 
 \textbf{Pass rules before data.} Every experiment has a rule written before its data (pass, null, negative,
 inconclusive); amendments are allowed only before the data they affect and are logged with a timestamp. Experiment
@@ -263,10 +277,24 @@ rest of calib into training (LOG 11-26); the final reads are held-out sets drawn
 Hessians are collected over all of calib, verify documents included, by decision; the resulting bias is averaged over
 the whole corpus and judged small.
 
-\textbf{Long context.} Routine scoring caps documents at 8K tokens; the calibration corpus's eight $\sim$250K-token agent
-traces are scored as $\le$32K-token turn-aligned chunks. Long-context capability is tested separately with
+\textbf{Long context.} Routine scoring caps documents at 8K tokens (the older pools; the fresh F2 pools are $\le$16K); the calibration corpus's eight $\sim$250K-token agent
+traces are scored as $\le$32K-token turn-aligned chunks. The LD slice (above) reads 64K--205K-token documents whole. Long-context capability is tested separately with
 RULER~\cite{ruler} (our port reproduces NVIDIA's generator byte for byte on 27 cells), and the public corpus's two long
 traces are scored whole. % LOG 11-07 (w66); #208; pools-v3.json
+
+\textbf{Training-context rule (user, 10 December).} No training run on the 27B (healing, FTR, distillation) may cap documents at 8K tokens: the model's context is 256K with
+RoPE, so short-capped training never sees the activations, positions and attention patterns of long contexts. Tests and screens use documents of at least 64K tokens and full runs up
+to 256K; gradients must cross segments (a long cap with detached 1,024-token pieces still trains an effective 1K cap, unless the truncation length is stated and justified); a training
+change is also read on the LD slice before it is adopted; and the length mix stays natural (mostly short documents plus a real long tail) rather than forced long. Every FTR result
+through 10 December was 8K-capped and is labelled so. A trainer that could not reach 64K in memory is stopped, not run short: the longest gradient window at depth 245K on two cards is 8K
+(\#331), and a four-card layer split (one card computes at a time, $\sim$67\,s a step against 45--55 on a pair) reaches 12K and 16K windows (\#336). % #331 #336; AGENTS.md data rules
+
+\textbf{Any real gain counts; report everything; winner's curse.} The goal is a better size--KL trade, not a forecast: a pass rule decides whether an effect is \emph{real}
+(intervals, a second slice), never whether it is big enough, and cost is weighed against the gain. A 12 December audit of skipped near-misses (results dropped for missing a
+magnitude bar although within one standard error of a gain; \#348) found 34 recheck candidates in 457 tracker lines (16 real-model reads, 14 proxy-only, 4 FTR) and relabelled 19 tracker rows;
+the largest pattern is estimand drift (decisions made on the ratio of means that the typical-document rule would decide differently). Separately, picking the best of many moves on a slice inflates its
+gain: in the V3 search an apparent improvement kept about a third of its gain at 2.0--2.75\,bpw and almost none at 3.0--3.25\,bpw on the other half of the same slice (\#353), so fresh-slice confirm
+reads and more documents per move are required of any later search. Surprising results stay ``unverified'' until both arms are shown identical outside what they change and the effect holds on a second slice. % #348 #353; AGENTS.md data rules
 
 \textbf{Runtime accounting.} Every experiment records its inference cost: none (codes or scales only), prefill, decode,
 or both. The board scores prefill; we also care about decode.
