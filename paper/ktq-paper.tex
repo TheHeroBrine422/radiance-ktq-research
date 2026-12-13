@@ -147,8 +147,8 @@ matched seed (\#304). A longer trellis state is decode-free in keptn's kernels a
 beam at $L24$) at an encode cost that is not yet measured on a GPU; it is deferred (\#280, \#355, \#357). A systematic search for a better decode
 code (360 operation sequences, 2.4M programs, multi-weight and table codes, per-tensor tables; \#343, \#347, \#355, \#356, \#357)
 found nothing that beats \texttt{mad} at its cost, and the codebook work is closed. Chained tail-biting lowers the real-tensor decode error to 0.9977 of
-plain tail-biting on 19 of 19 tensors, replicated, with no KL read yet (positive at tensor level, \#349); swj above $K4.5$ is positive but unconfirmed at 5.00\,bpw (\#350); the Qronos retry
-with the larger sample dyluhn describes is running (\#358). Levers: native fused quantiser (decides whether T2 fits the
+plain tail-biting on 19 of 19 tensors, replicated, with no KL read yet (positive at tensor level, \#349); swj above $K4.5$ is positive but unconfirmed at 5.00\,bpw (\#350); a Qronos retry
+with a much larger whole-document sample (after dyluhn's public description) is running (\#358). Levers: native fused quantiser (decides whether T2 fits the
 budget), per-slab $K$, per-output bias. % #115 #104 #298 #288 #280 #117 #311 #304 #343 #347 #349 #350 #355 #356 #357 #358
 
 \textbf{3. Allocation.} A per-tensor sensitivity fit gives the predicted KL cost of each (tensor, level); an exact knapsack
@@ -1124,7 +1124,7 @@ largest 1, 3 or 10\% of the entries is worse (1.069 / 1.050 / 1.022), although t
 lead, not a quality one); extrapolating the late trajectory is worse (1.001 / 1.009). On these fresh pools V1.1 beats V1 at 2.50\,bpw (V1 / V1.1
 1.103 and 1.085), confirming the heal. \emph{Qronos full-prefix target on layers 0--7: negative} (\#307): re-encoding with the target taken from the
 quantised prefix reads 1.061 [1.047, 1.075] and 1.050 [1.040, 1.060] against a same-seed control, because the correction overfits its
-262K-token sample (layer-7 residual error $-55\%$ on its own documents, $-13\%$ held out); a retry with a much larger whole-document sample, after the recipe dyluhn describes, is running (\#358). % #306 #307 #358
+262K-token sample (layer-7 residual error $-55\%$ on its own documents, $-13\%$ held out); a retry with a much larger whole-document sample (after dyluhn's public description, whose own code is not public) is running (\#358). % #306 #307 #358
 
 \textbf{Open directions (proposals and running items, not results).} The project's current focus is the dense pipeline first (user, 12 December), with MoE work parked. (i) \emph{FTR from scratch with joint training} (\#345, \#359):
 the question is no longer whether single tensors gain, but whether freed weights add anything to what a long scale heal already gives, and at what rate they stay safe on long chats and long documents.

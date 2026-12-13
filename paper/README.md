@@ -1,17 +1,36 @@
-# Paper draft: KTQ (Knapsack Trellis Quant) for Qwen3.8-27B (DRAFT — LLM-assisted, updated 2026-12-10)
+# Paper draft: KTQ (Knapsack Trellis Quant) for Qwen3.8-27B (DRAFT — LLM-assisted, updated 2026-12-13)
 
-**Status: still a draft, written with LLM agents, not peer reviewed.** Refreshed 2026-12-10 (w329) after 2026-12-07 (w311, the first refresh after the KTQ
+**Status: still a draft, written with LLM agents, not peer reviewed.** Refreshed 2026-12-13 (w372), 2026-12-10 (w329) and 2026-12-07 (w311, the first refresh after the KTQ
 rename; from the 2026-12-04 version, w276). `docs/` (INDEX.md, the monthly logs in `docs/experiments/log/`, the design docs) stays the
 source of truth; every quantitative claim in the `.tex` carries a LaTeX comment `% #NNN` with its INDEX number (or a LOG / data-file
 pointer). The paper is the readable entry point for new people: refresh it every few days (AGENTS.md "Docs and logging").
 
-- `ktq-paper.tex` — the draft; `ktq-paper.pdf` — its last build (21 pages). Renamed from `exl3-v2v3.*` on 2026-12-07.
+- `ktq-paper.tex` — the draft; `ktq-paper.pdf` — its last build (27 pages). Renamed from `exl3-v2v3.*` on 2026-12-07.
 - `figs.py` — figures from the repo's data files (`fig/pdf`, `fig/png`) and the KTQ-V1 leaderboard table fragment
   (`fig/tab_ktq1.tex`, from `tools/search/lb/results-2026-12-06.json`); `fig/pipeline.tex` is the hand-written TikZ pipeline figure.
 - `createpaper.sh` — builds figures + PDF (two `pdflatex` passes; needs `pdflatex` with the `tikz` package, `python3` with
   `numpy` and `matplotlib`). Run `./createpaper.sh` from anywhere; the log is `build.log`.
 - `AUDIT-2026-12-04.md` — claim-by-claim audit of the 11-07 draft (refers to the old file name), the basis of the 12-04 rewrite.
-- `history/` — earlier drafts (11-05 … 11-07, and the 12-04 text and PDF as `exl3-v2v3-2026-12-04.*`), a review (w15) and change notes.
+- `history/` — earlier drafts (11-05 … 11-07, the 12-04 text and PDF as `exl3-v2v3-2026-12-04.*`, the 12-10 text, PDF and `figs.py` as `ktq-paper-2026-12-10.*`), a review (w15) and change notes. `fig/pipeline.tex.2026-12-10` = the previous TikZ pipeline figure.
+
+## What changed on 2026-12-13 (w372; INDEX #363)
+Everything since w329 (INDEX rows #310–#362, the 19 rows relabelled by the 12-13 near-miss audit, LOG 12-10 → 12-13, `docs/design/v4.md` §0, `v4-pipeline.md`).
+**Numbers not in the tracker are marked in the text** (Table "Joint sp4 FTR": the author's paired reads of w357's per-document files, script `experiments/372-paper-refresh/w357_pairs.py`).
+- **Abstract, pipeline figure and steps 0–8:** new status-coloured TikZ figure (`fig/pipeline.tex`; green shipped / brown running / blue planned / grey deferred / red negative) and the full Mermaid map
+  (`docs/design/fig/pipeline-map-1213.png`) as an appendix page; each step paragraph carries the new results.
+- **Methodology:** fresh pools F2-CX / F2-XC (#324), long-chat panel LC (#321), long-document slice LD (#330); the data-use audit (#323); tail-guard rule (ratio ≥ 1.5 and absolute increase > 0.5 × median doc KL); the
+  training-context rule (≥ 64k-token documents, gradients across segments, LD read); "any real gain counts", the near-miss audit (#348) and the winner's curse in the V3 search (#353).
+- **V1.1:** F2 / LD / vision / drafter-acceptance reads (#327, #330, #340, #318); a continuation heal of V1.1 hurts long chats (#333).
+- **Kernels / runtime:** keptn's serving split (byte-sum GEMV ≤ 2 rows, nt_pass above), decode design point M ≈ 4–16, mad L24 free at decode, V = 2 codes slower in nt_pass (#355, #357), speculation per category (#334),
+  GDN state f16 (#341), vision KL (#340).
+- **Negative-results table:** nine new rows (fitted-price allocators, prior replay, decode-code search, per-tensor tables, a/b above T4, soups, continuation heal, weights-only FTR dynamics, per-expert K across domains) and the
+  12-13 relabels of existing rows (#86, #101, #103, #108, #129, #152 / #153, P16, #105).
+- **KTQ-V2 section rewritten:** standing rules (judge against V1.1, training context, decode design point, codebook research closed); the FTR **weights-only defect** (scales frozen in #305–#338; their dynamics findings are
+  unverified for joint training) with the old record condensed; the **joint-FTR restart** (checks, noise scale, 9-cell LR grid, 2M-row runs and seed twins vs the scales-only heal: ≈ equal on a typical document, a high
+  weight rate hurts long chats, the benchmark rule is inconclusive across seeds); refit-off pass at 2.50; psp real at a matched seed; allocation failures and the running price model; the codes gap and the deferred longer state;
+  tables / host embedding / vision / GDN state; MoE per-expert K findings; open directions (the 12-10 sliding-grid "plan" paragraph was replaced).
+- **Appendix:** new data rows (F2, LC, LD), compute row, two pass rules, the full pipeline map page.
+- Not folded in: the #298 factorial and the plain-psp F2 read (still unread in the tracker), #354 / #358 / #359 / #360 / #361 / #362 results (all running at the time of writing); the lead should rebuild the paper when they land.
 
 ## What changed on 2026-12-10 (w329; INDEX #315)
 Everything since w311 (INDEX rows 295–309, log 12-07 → 12-09, v4.md, v4-pipeline.md, profiling-protocol.md). **Interim / unconfirmed material is labelled
