@@ -9,19 +9,22 @@ pointer). The paper is the readable entry point for new people: refresh it every
 - `figs.py` — figures from the repo's data files (`fig/pdf`, `fig/png`) and the KTQ-V1 leaderboard table fragment
   (`fig/tab_ktq1.tex`, from `tools/search/lb/results-2026-12-06.json`); `fig/pipeline.tex` is the hand-written TikZ pipeline figure.
 - `createpaper.sh` — builds figures + PDF (two `pdflatex` passes; needs `pdflatex` with the `tikz` package, `python3` with
-  `numpy` and `matplotlib`). Run `./createpaper.sh` from anywhere; the log is `build.log`.
+  `numpy` and `matplotlib`; the appendix map page also needs `rsvg-convert` and `python3` with `PIL`, see `svgmap2pdf.py`). Run `./createpaper.sh` from anywhere; the log is `build.log`.
 - `AUDIT-2026-12-04.md` — claim-by-claim audit of the 11-07 draft (refers to the old file name), the basis of the 12-04 rewrite.
 - `history/` — earlier drafts (11-05 … 11-07, the 12-04 text and PDF as `exl3-v2v3-2026-12-04.*`, the 12-10 text, PDF and `figs.py` as `ktq-paper-2026-12-10.*`), a review (w15) and change notes. `fig/pipeline.tex.2026-12-10` = the previous TikZ pipeline figure.
+
+## Checked 2026-12-13 (w373; INDEX #363 part 2)
+Independent accuracy / completeness pass over the 12-13 text: date and count fixes, the row-threshold description reconciled with keptn's `nt.c`, the appendix map made vector; findings and open flags are in the worker report (`rad-local/workers/out/w373.md`). The joint-FTR table was re-run from w357's per-document files and reproduces; it stays labelled preliminary until `W357-FINAL` / `W357-BENCH` have run.
 
 ## What changed on 2026-12-13 (w372; INDEX #363)
 Everything since w329 (INDEX rows #310–#362, the 19 rows relabelled by the 12-13 near-miss audit, LOG 12-10 → 12-13, `docs/design/v4.md` §0, `v4-pipeline.md`).
 **Numbers not in the tracker are marked in the text** (Table "Joint sp4 FTR": the author's paired reads of w357's per-document files, script `experiments/372-paper-refresh/w357_pairs.py`).
 - **Abstract, pipeline figure and steps 0–8:** new status-coloured TikZ figure (`fig/pipeline.tex`; green shipped / brown running / blue planned / grey deferred / red negative) and the full Mermaid map
-  (`docs/design/fig/pipeline-map-1213.png`) as an appendix page; each step paragraph carries the new results.
+  (`docs/design/fig/pipeline-map-1213.svg`, converted to a vector PDF page `fig/pipeline-map-1213.pdf` by `svgmap2pdf.py`: Mermaid's HTML labels are replaced by text first, because rsvg-convert does not draw `foreignObject`) as an appendix page; each step paragraph carries the new results.
 - **Methodology:** fresh pools F2-CX / F2-XC (#324), long-chat panel LC (#321), long-document slice LD (#330); the data-use audit (#323); tail-guard rule (ratio ≥ 1.5 and absolute increase > 0.5 × median doc KL); the
   training-context rule (≥ 64k-token documents, gradients across segments, LD read); "any real gain counts", the near-miss audit (#348) and the winner's curse in the V3 search (#353).
 - **V1.1:** F2 / LD / vision / drafter-acceptance reads (#327, #330, #340, #318); a continuation heal of V1.1 hurts long chats (#333).
-- **Kernels / runtime:** keptn's serving split (byte-sum GEMV ≤ 2 rows, nt_pass above), decode design point M ≈ 4–16, mad L24 free at decode, V = 2 codes slower in nt_pass (#355, #357), speculation per category (#334),
+- **Kernels / runtime:** keptn's serving split (byte-sum GEMV for one row, two rows at K ≤ 2; nt_pass above, up to 128 rows; checked against keptn `main` 163ff57 in w373), decode design point M ≈ 4–16, mad L24 free at decode, V = 2 codes slower in nt_pass (#355, #357), speculation per category (#334),
   GDN state f16 (#341), vision KL (#340).
 - **Negative-results table:** nine new rows (fitted-price allocators, prior replay, decode-code search, per-tensor tables, a/b above T4, soups, continuation heal, weights-only FTR dynamics, per-expert K across domains) and the
   12-13 relabels of existing rows (#86, #101, #103, #108, #129, #152 / #153, P16, #105).

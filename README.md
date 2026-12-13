@@ -86,7 +86,7 @@ used for training or selection. These are our own reads, not the leaderboard (V3
 
 ### How KTQ-V1 is made
 
-- **Menu:** our trellis quant of every linear at 49 levels (K 0.5–6.0 in ⅛ steps, then 6.25–7.0 in ¼ steps), on the challenge's
+- **Menu:** our trellis quant of every linear at 49 levels (K 0.125–5.0 in ⅛ steps, 5.25–7.0 in ¼ steps, and 7.5; `tools/pipeline/config/v3.toml` `[ladder]`), on the challenge's
   calibration Hessians, with a joint SwiGLU scale refit (swj) for the gate / up pairs.
 - **Allocation:** a per-tensor sensitivity fit, priced with measured compute costs, then an exact knapsack solve per target
   size.

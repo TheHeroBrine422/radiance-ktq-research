@@ -71,7 +71,7 @@ names (the KTQ-V1 files are in \texttt{Hero422/qwen3.8-27b-exl3-v3-rad}). The re
 \texttt{radiance-ktq-research}; the runtime is keptn's out-of-tree repository \texttt{codeberg.org/keptn42/radiance-ktq},
 which holds our kernels (\texttt{ktqi}, formerly \texttt{exl3i}) and the qwen35 plugin, keptn's own plugins for other
 architectures and the MoE kernels. Its release \texttt{ktq-2.7.0-r0.6.3} (8 December; radiance 2.7.0) contains our kernel pass 6
-(\S\ref{sec:perf}). % README; AGENTS.md Names; INDEX header; LOG 12-09
+(\S\ref{sec:perf}); the repository has since tagged releases up to \texttt{ktq-2.9.0-r0.6.10} (12 December; radiance 2.9.0), and the kernel passes below were measured on earlier builds (radiance 2.4--2.7) unless a result says otherwise. % README; AGENTS.md Names; INDEX header; LOG 12-09; git tags of keptn42/radiance-ktq
 
 \textbf{Task.} The radiance quantisation challenge~\cite{challenge} scores a quantised Qwen3.8-27B by its mean KL
 divergence to the bf16 model (teacher-forced, bf16 KV cache, the reference's top-512 distribution) on a private corpus
@@ -124,7 +124,7 @@ then, because F-CX half A and F-XC half A had each been read 186 times in two da
 and F2-XC (304, 711k) built with the same recipe and deduplicated against every earlier pool (\#324); a long-chat panel LC (40 public WildChat chats
 with at least five assistant turns, \#321) and a long-document slice LD (60 fresh public documents of 67k--205k tokens, \#330), both read for training
 decisions (\S\ref{sec:method}). Levers: one shared public corpus (planned); mixed or gen-masked $H_\text{in}$ (the xcorp blend, relabelled
-12 December from ``dropped'' to \emph{positive but unconfirmed} on the 27B, a cost call, \#101; gen-masked $H_\text{in}$ positive on the proxy at $K2$, null at $K3$, \#86). Both change the codes, so
+13 December from ``dropped'' to \emph{positive but unconfirmed} on the 27B, a cost call, \#101; gen-masked $H_\text{in}$ positive on the proxy at $K2$, null at $K3$, \#86). Both change the codes, so
 a healed scale set no longer matches them: they are to be tested as one bundle with one distillation per size (\#348). % #234 #101 #86 #303 #321 #323 #324 #330 #348
 
 \textbf{1. Statistics (not counted in the T2 budget).} The input Gram matrix $H_\text{in}$ of every linear comes from
@@ -190,8 +190,8 @@ at every size from 2.50 to 5.00\,bpw (\#341), which frees 144\,MiB per sequence.
 and give QAD more freedom (QAD-ready fields), a window-length field for a longer trellis state, an optional per-output bias, and a codebook id
 per record. % #174 #197 #240 #341 #351 #352 #361 v4.md §0.4, §5C
 
-\textbf{7. Runtime.} Prefill runs an int8-activation (A8) GEMM; decode, in keptn's current kernels, runs a byte-sum GEMV up to two rows and an
-``nt\_pass'' (decode to int8 fragments, then matrix instructions) from three rows up, which is 1.3--2$\times$ faster than the GEMV there; TP1, TP2 and TP4.
+\textbf{7. Runtime.} Prefill runs an int8-activation (A8) GEMM; decode, in keptn's current kernels, runs a byte-sum GEMV for one row (two rows at $K\le2$) and an
+``nt\_pass'' (decode to int8 fragments, then matrix instructions) for everything above that up to 128 rows, 1.3--2$\times$ faster than the GEMV from three rows; TP1, TP2 and TP4.
 The design point for decode is $M\approx4$--16 rows (speculative decoding plus several agents), not one, so codes and kernels are judged at batch 4, 8 and
 16 first (\#355, \#357). Measured: int8 compute roughly doubles prefill over EXL3-V2; the kernel passes are in \S\ref{sec:perf}. A profile of the trunk GEMMs on
 radiance 2.7.0 (\#309) puts them at 70--80\% of the weight-read roofline, so the next speed lies in radiance's GDN recurrent
@@ -290,10 +290,10 @@ through 10 December was 8K-capped and is labelled so. A trainer that could not r
 (\#331), and a four-card layer split (one card computes at a time, $\sim$67\,s a step against 45--55 on a pair) reaches 12K and 16K windows (\#336). % #331 #336; AGENTS.md data rules
 
 \textbf{Any real gain counts; report everything; winner's curse.} The goal is a better size--KL trade, not a forecast: a pass rule decides whether an effect is \emph{real}
-(intervals, a second slice), never whether it is big enough, and cost is weighed against the gain. A 12 December audit of skipped near-misses (results dropped for missing a
+(intervals, a second slice), never whether it is big enough, and cost is weighed against the gain. A 13 December audit of skipped near-misses (results dropped for missing a
 magnitude bar although within one standard error of a gain; \#348) found 34 recheck candidates in 457 tracker lines (16 real-model reads, 14 proxy-only, 4 FTR) and relabelled 19 tracker rows;
 the largest pattern is estimand drift (decisions made on the ratio of means that the typical-document rule would decide differently). Separately, picking the best of many moves on a slice inflates its
-gain: in the V3 search an apparent improvement kept about a third of its gain at 2.0--2.75\,bpw and almost none at 3.0--3.25\,bpw on the other half of the same slice (\#353), so fresh-slice confirm
+gain: in the KTQ-V1 (V3) search an apparent improvement kept about a third of its gain at 2.0--2.75\,bpw and almost none at 3.0--3.25\,bpw on the other half of the same slice (\#353), so fresh-slice confirm
 reads and more documents per move are required of any later search. Surprising results stay ``unverified'' until both arms are shown identical outside what they change and the effect holds on a second slice. % #348 #353; AGENTS.md data rules
 
 \textbf{Runtime accounting.} Every experiment records its inference cost: none (codes or scales only), prefill, decode,
@@ -401,9 +401,9 @@ is $\times1.0014$; on searched mixes, A8 against f16 rows reads $\times0.99$--$1
 $\times1.05$--$1.07$ at 5--6\,bpw. % #26 #122 #172
 In the out-of-tree build kernel selection is by launch rows: 1--16 rows use the decode form on f16 rows, 17--128 a staged-slab form (f16 rows;
 int8 verify rows are used automatically in the \texttt{qwen35\_ktq} plugin up to 5.1\,bpw since pass 3b, \S\ref{sec:perf}), and 129 rows
-and up the A8 path. In keptn's current \texttt{ktqi} the serving split is different: the byte-sum GEMV takes up to two rows and three rows and up go to
-\texttt{nt\_pass} (decode once to int8 fragments, then matrix instructions), 1.3--2$\times$ faster than the GEMV at those sizes; our decode-code
-prototypes are judged on that path (\#355, \#357). The two descriptions are of different builds; we have not reconciled the row thresholds. % #256 #263 #355 #357
+and up the A8 path. In keptn's current \texttt{ktqi} (\texttt{main}, 163ff57 of 13 December) the bands are the same, with the byte-sum GEMV placed in front of \texttt{nt\_pass}: the GEMV takes the one-row launches that read the producer's int8 rows and, on its own, two rows at $K\le2$ on trunk shapes; every other launch up to 128 rows goes to \texttt{nt\_pass}
+(decode once to int8 fragments, then matrix instructions; its decode form up to 16 rows, the staged-slab form from 17), and 129 rows and up to the A8 path. At 3--16 rows \texttt{nt\_pass} is 1.3--2$\times$ faster than the GEMV; our decode-code
+prototypes are judged on that path (\#355, \#357). The 1--16 / 17--128 rows above are the forms of the f16 \texttt{nt\_pass} itself, so the two descriptions agree. % #256 #263 #355 #357
 
 \textbf{Int4 activations (A4) are out.} RDNA4's int4 matrix instruction multiplies int4 by int4, so A4 needs int4-grid
 weights. An A4 path was built and tested byte-exact, but quality was the obstacle: A4 on every MLP tensor failed its 0.8B
@@ -552,7 +552,7 @@ scale healing became the 27B distillation of \S\ref{sec:qad}.}\label{fig:stack}
 The published input Hessians cover only calib. Blending them at weight 0.5 with input Hessians from xcorp (a 96M-token
 corpus rebuilt from calib's upstream sources, deduplicated against calib and public) passed its rule on the 0.8B (calib
 $0.974$ / $0.984$ at $K3$/$K2$, held-out verify $0.975$ / $0.981$, fresh text $0.950$ / $0.934$) but on the 27B the gain
-mostly vanished (two pairs $0.988$ and $0.997$, pooled $\approx0.993$ against $\le0.98$); the 12 December near-miss audit relabelled this
+mostly vanished (two pairs $0.988$ and $0.997$, pooled $\approx0.993$ against $\le0.98$); the 13 December near-miss audit relabelled this
 \emph{positive but unconfirmed} (the project lead judged it not worth the cost; \#101, \#348). % #101 #348
 
 \subsection{Orders and settings settled on a faithful proxy}\label{sec:settle}
@@ -863,7 +863,7 @@ only for architectures where TP matters, a short anchor set run on every archite
 interleaved A/B against the previous build on the same card. Packets are dated and tagged with the radiance and ktq commits. % #299; docs/design/profiling-protocol.md
 
 \section{Negative and null results}
-Table~\ref{tab:neg} lists them with their measured cost (rows marked inconclusive are included so that nothing is dropped). Four patterns stand out. First, replacing the calibration input
+Table~\ref{tab:neg} lists them with their measured cost (rows marked inconclusive are included so that nothing is dropped). Six patterns stand out. First, replacing the calibration input
 Hessian by gradient-weighted, denoised or quantised-upstream estimates lost; the gains come from \emph{adding}
 output-side or broader-text information to it, and on the 27B even the broader-text gain vanished. Second, ideas that
 reorder or regroup what the quantiser sees (act order, chained tail-biting, row-slab rates) are mostly neutralised by the
@@ -893,7 +893,7 @@ after healing $1.10$ / $1.04$; parallel variant no better: closed\\
 Activation-denoising LDLQ target (\#88) & $K3$ 1.031, $K2$ 1.10\\
 Sequential (quantised-upstream) target for \emph{all} tensors (\#88-02) & $K3$ 1.53$\times$, $K2$ 2.31$\times$: only the writers
 benefit\\
-Gen-weighted input Hessians (\#86) & $K3$ 0.998 (null), $K2$ 0.976 with every seed $z=-4$ to $-5$ (short of the 0.97 bar): positive at $K2$ on the proxy, inconclusive overall (relabelled 12 Dec.)\\
+Gen-weighted input Hessians (\#86) & $K3$ 0.998 (null), $K2$ 0.976 with every seed $z=-4$ to $-5$ (short of the 0.97 bar): positive at $K2$ on the proxy, inconclusive overall (relabelled 13 Dec.)\\
 Joint scale refits beyond the MLP (\#108) & GDN alone $0.95$--$0.99$, but $0.999$ ($K3$, null) / $0.986$ ($K2$, positive on 0.8B) on top of the full stack (rule
 $\le0.98$ at both); attention $\ge1.00$\\
 Per-level sequential writers in mixed-width mixes (\#111) & $1.08$--$1.24$ vs plain writers next to siblings of another width;
@@ -953,7 +953,7 @@ Kernel pass 7 items (\#309) & RMSNorm activation-quant with fewer workgroups: $2
 \multicolumn{2}{l}{\emph{12--13 December additions}}\\
 Fitted prices as a standalone allocator (27B; \#313, \#342) & knapsack on the quantiser's own proxy error at the shipped 2.50 bytes: F2-CX A 1.268 [1.220, 1.314], F2-XC A 1.244 (24--27\% \emph{worse}; the proxy mis-ranks depth: it moved 3.5\,Gbit out of layers 48--63); on a fitted gradient-price model +6 to +75\% (2.50 and 3.00\,bpw; the global re-solve exploits model error): negative\\
 Prices as a search prior (replay of 3,662 moves; \#346) & second-order and fitted-model prices null (recall@20 0.272 = the search's own order, pre-registered rule 0 of 6); unweighted f2s 0.360 [0.299, 0.417] against 0.237 for naive: positive but unconfirmed, evaluations saved negligible\\
-Decode-code search (\#343, \#347, \#355, \#357) & 2.4M programs: at \texttt{mad}'s cost the best code gains $+0.0023$ bit ($K2$ / 2.5), $+0.0014$ ($K3$), 0 above; with more VALU work $+0.004$--0.010 bit for 1.2--2$\times$ the cost; a two-weight table code ties \texttt{mad} at $K2$ ($+0.0004$) and loses 0.005--0.04 at $K2.5$--3.5; four-weight codes $-0.06$ to $-0.32$; in keptn's serving path two-weight codes are slower (\S\ref{sec:perf}): no code dominates, codebook work closed\\
+Decode-code search (\#343, \#347, \#355, \#357) & 2.4M programs: at \texttt{mad}'s cost the best code gains $+0.0023$ bit ($K2$ / 2.5), $+0.0014$ ($K3$), 0 above; with more VALU work $+0.004$--0.010 bit for 1.2--2.2$\times$ the cost; a two-weight table code ties \texttt{mad} at $K2$ ($+0.0004$) and loses 0.005--0.04 at $K2.5$--3.5; four-weight codes $-0.06$ to $-0.32$; in keptn's serving path two-weight codes are slower (\S\ref{sec:perf}): no code dominates, codebook work closed\\
 Per-tensor trellis tables (\#356) & a global Lloyd table over \texttt{mad}: 0.9951 [0.9941, 0.9961], 19 / 19 tensors (positive at tensor level, $\sim$0.0035 bit); refitting it per tensor: null (0.99998 / 0.99990); table codes cost 1--4\% in \texttt{nt\_pass}; stopped by the project lead\\
 GDN \texttt{a}/\texttt{b} above T4 at 4.00\,bpw (\#350) & bf16 1.0006, RTN int8 0.9988 / 0.9984, int8-codebook T5 1.0039 / 0.9971: all null; the shipped T4 costs nothing measurable and none of them pays its bytes\\
 QAD soups, recheck (\#350) & no surviving pair; old reads favour a single run of twice the compute at equal cost (unverified)\\
@@ -1059,7 +1059,7 @@ $(2.5\times10^{-4}, 10^{-4})$, $(5\times10^{-5}, 10^{-4})$ and $(10^{-4}, 2.5\ti
 \begin{table*}[t]\centering\small
 \caption{Joint sp4 FTR, 2M rows from the shipped 2.50 level (\#345): HL ratio of per-document KL, 90\% document bootstrap, half A of F2-CX, F2-XC and the long-chat panel LC. Left: against the shipped level; right:
 against the plain scales-only heal of the same rows (HEAL; 720 scale vectors, scale rate $2.5\times10^{-4}$). \emph{These ratios are the author's paired read of the run's per-document files and are not yet in the tracker;
-the best cells were chosen on the trainer's monitors, not on these pools.} Cell label = (scales rate, weights rate). Shipped baseline scored KL: 0.05517 / 0.03513 / 0.11853.}\label{tab:jointftr}
+the best cells were chosen on the trainer's monitors, not on these pools.} Cell label = (scales rate, weights rate). Plan-seed-1000 cells resume from their step-50 screens (the resume check read $1.33\times10^{-3}$, accepted by amendment, \S\ref{sec:v4}); the seed-1001 twins run straight through. Shipped baseline scored KL: 0.05517 / 0.03513 / 0.11853.}\label{tab:jointftr}
 \scriptsize\setlength{\tabcolsep}{3pt}\resizebox{\textwidth}{!}{%
 \begin{tabular}{lrcccccc}
 \toprule
@@ -1076,7 +1076,7 @@ $(5\mathrm{e}{-5},1\mathrm{e}{-4})$ & 1001 & 0.9411 & 0.9552 & 0.987 & 0.9900 [0
 \end{table*}
 
 \emph{Reading (labels: positive but unconfirmed for the typical-document gain; negative for the high weight rate on long chats).} A plain two-million-row scale heal of the shipped level already takes about 4.5\% off a typical document and 23\% off long chats (HEAL / shipped; V1.1's own training curve at 2M rows, on a training-distribution set, reads
-0.986 for the mean and 0.958 for the median document). Joint sp4 adds at most 0.2--1.6\% on top, by seed (F2-CX A 0.984--0.996, F2-XC A 0.985--0.998 against HEAL; most intervals just below 1, one just above): joint FTR $\approx$ the heal on a typical document. The benchmark rule of the run's pre-registration (F2-CX A $\le0.985$ against HEAL with the interval below 1, F2-XC A below 1, long chats not worse) is missed at plan seed 1000 (best cell 0.9939) and met at seed 1001 by the cell $(10^{-4},2.5\times10^{-5})$ (0.9836 [0.977, 0.989], 0.9907, LC-A 0.920): the seeds disagree, so the label is \emph{inconclusive}. A high weight rate ($10^{-4}$) damages long chats against the heal in every cell
+0.986 for the mean and 0.958 for the median document). Joint sp4 adds at most 0.2--1.6\% on top, by seed (F2-CX A 0.984--0.996, F2-XC A 0.985--0.998 against HEAL; of the ten intervals six lie below 1, two end at 1.000 and two cover 1): joint FTR $\approx$ the heal on a typical document. The benchmark rule of the run's pre-registration (F2-CX A $\le0.985$ against HEAL with the interval below 1, F2-XC A below 1, long chats not worse) is missed at plan seed 1000 (best cell 0.9939) and met at seed 1001 by the cell $(10^{-4},2.5\times10^{-5})$ (0.9836 [0.977, 0.989], 0.9907, LC-A 0.920): the seeds disagree, so the label is \emph{inconclusive}. A high weight rate ($10^{-4}$) damages long chats against the heal in every cell
 and seed ($\times1.2$--1.5, bold), whereas the gentle rate ($2.5\times10^{-5}$) does not (LC-A 1.02 and 0.92 against HEAL) --- the weights-only finding that long-chat damage scales with rate survives joint training in this one test, unreplicated beyond two seeds. The cell
 $(5\times10^{-5},10^{-4})$ was run for one seed only. Running now: sp8 joint FTR (down projections at layers 8, 24, 40 and 56, attention o 19, GDN out 12, 36 and 60) \emph{on top of V1.1 2.50} at a gentle rate against a continued scale heal and V1.1 itself, two seeds
 (\#359; pre-registered pass: F2-CX A $\le0.985$ against V1.1 with the upper bound below 1, F2-XC A upper bound below 1, a clean long-chat tail guard, and better than the continued heal); no result yet, and nothing adoptable until a long-document read agrees. % #345 #359; w357 events.log and per-document reads (author's pairs)
@@ -1108,7 +1108,7 @@ GDN \texttt{a}/\texttt{b} tensors (0.01\,bpw) join the knapsack on a $K3$--$K6$ 
 quality is being read (VRAM $-\sim$420\,MB if served), per size, because at low rates the trunk's own image error dominates; radiance does not serve a quantised tower yet. GDN state in f16 is at the numerical floor (\S\ref{sec:perf}, \#341).
 
 \textbf{Re-scoring past decisions (\#272).} A robust statistic (Hodges--Lehmann on per-document log ratios, a bootstrap
-interval and a tail guard) applied to 117 stored A/B decisions: 74 hold, 3 are weaker, 10 inconclusive, 8 flip, 22 trip the guard (16 of them by construction). The 12 December near-miss audit (\#348) applied the same view to the whole tracker (\S\ref{sec:method}); it found that codes-side candidates (psp, xcorp and gen-masked Hessians, P16, joint refits, tile-CD families) each change the codes and should be tested as one bundle with one distillation per size,
+interval and a tail guard) applied to 117 stored A/B decisions: 74 hold, 3 are weaker, 10 inconclusive, 8 flip, 22 trip the guard (16 of them by construction). The 13 December near-miss audit (\#348) applied the same view to the whole tracker (\S\ref{sec:method}); it found that codes-side candidates (psp, xcorp and gen-masked Hessians, P16, joint refits, tile-CD families) each change the codes and should be tested as one bundle with one distillation per size,
 whereas scale-side and configuration-side candidates (QAD soups and rates, swj above $K4.5$, the GDN \texttt{a}/\texttt{b} rate) are independent and cheap. Estimated stackable zero-runtime gains from the latter: about $-2.7\%$ at 2.00, $-0.5\%$ at 4.00 and $-1.1\%$ at 5.0--7.0\,bpw (an estimate from the audit, not a measurement). % #272 #348
 
 \textbf{Kernel passes and MoE.} See \S\ref{sec:perf}: TP2 decode at 2.00\,bpw 70.4 $\to$ 79.6\,tok/s across passes 5a--5c and a further
@@ -1306,9 +1306,9 @@ joint-FTR test (sp4, 2M rows, 8K windows) & 1.1--3.0\,h on a card pair per arm (
 \clearpage
 \subsection{Full pipeline map (13 December)}\label{app:map}
 \begin{figure}[p]\centering
-\includegraphics[height=0.86\textheight,keepaspectratio]{../docs/design/fig/pipeline-map-1213.png}
-\caption{Full map of the pipeline (rendered from \texttt{docs/design/v4-pipeline.md}; the source is a Mermaid file next to the image). Green: shipped in KTQ-V1 / V1.1; yellow: running;
-blue: planned or decided for KTQ-V2; grey: deferred; red dashed: tried and closed. Tracker numbers in the boxes. The image is a raster of 1568$\times$2950 pixels: zoom in, or open the SVG in the repository.}\label{fig:map}
+\includegraphics[height=0.86\textheight,keepaspectratio]{fig/pipeline-map-1213.pdf}
+\caption{Full map of the pipeline (rendered from \texttt{docs/design/v4-pipeline.md}; the source is a Mermaid file next to the SVG). Green: shipped in KTQ-V1 / V1.1; yellow: running;
+blue: planned or decided for KTQ-V2; grey: deferred; red dashed: tried and closed. Tracker numbers in the boxes. The page is a vector drawing (labels are real text): zoom in; the SVG and the Mermaid source are in the repository.}\label{fig:map}
 \end{figure}
 
 \end{document}
