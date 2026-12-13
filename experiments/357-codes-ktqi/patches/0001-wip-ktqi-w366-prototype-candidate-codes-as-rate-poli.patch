@@ -1,0 +1,1214 @@
+From e1fab4c02e9bccd4f9508173b7c7e731537474fd Mon Sep 17 00:00:00 2001
+From: Hero <caleb@calebgj.io>
+Date: Sun, 13 Dec 2026 11:08:06 +0000
+Subject: [PATCH 1/3] wip(ktqi): w366 prototype -- candidate codes as rate
+ policies, V=2 GEMV form, bench_codes366
+
+---
+ plugins/ktqi/ktqi_codes366.hip.h      | 313 ++++++++++++++
+ plugins/ktqi/ktqi_mad.hip.h           |  19 +
+ plugins/ktqi/tests/bench_codes366.hip | 569 ++++++++++++++++++++++++++
+ plugins/ktqi/tests/prog355.h          | 248 +++++++++++
+ 4 files changed, 1149 insertions(+)
+ create mode 100644 plugins/ktqi/ktqi_codes366.hip.h
+ create mode 100644 plugins/ktqi/tests/bench_codes366.hip
+ create mode 100644 plugins/ktqi/tests/prog355.h
+
+diff --git a/plugins/ktqi/ktqi_codes366.hip.h b/plugins/ktqi/ktqi_codes366.hip.h
+new file mode 100644
+index 0000000..dbb51e3
+--- /dev/null
++++ b/plugins/ktqi/ktqi_codes366.hip.h
+@@ -0,0 +1,313 @@
++/* SPDX-License-Identifier: Apache-2.0
++ * Copyright 2026 Deadcode, Hero422, keptn42, and the radiance contributors */
++// ktqi_codes366.hip.h -- PROTOTYPE (w366, research INDEX #357; branch wip/w366-codes, not for main): candidate trellis
++// codes as rate policies with RateInt / RateFrac's interface (ktqi_rate.hip.h), so nt_pass's decode form, nt_pass_i8,
++// wdec8 and the byte-sum GEMV (ktqi_mad.hip.h) run them unchanged; only the decode differs. Timed against mad L16 by
++// tests/bench_codes366.hip, which checks every policy bit for bit against the CPU reference
++// (tests/prog355.h, radiance-ktq-research experiments/355-code-search/src/prog355.h).
++//
++// The tile is ktqi's: 256 positions, a ring of 32 words() bits (MSB first), lane (n, h) decoding positions
++// base + 8 r + i (i 0..3, r 0..1, base = 32 (n & 7) + 4 (n >> 3) + 16 h), element e of the fragment = run r's position i
++// at e = 2 r + i (i < 2) or 4 + 2 r + i - 2 (madh_put's order).
++//
++//   RateIntL24<BITS> / RateFracL24<M>  mad with 24-bit states (the format's L field, #270): position q's state is the 24
++//       ring bits ending at S(q) (the 16-bit window grown by 8 older bits), hashed by mad's (s A + B) & 0x3F3F3F3F (s < 2^24
++//       still fits v_mad_u32_u24). Same words, plans and fp16 / int8 / GEMV forms as mad; a state whose 24 bits are not
++//       inside the 32 bits ending at its run's e3 is read from the 64 (alignbit of the word above).
++//   RatePair<PB, C>  a V = 2 code: one 16-bit state a pair of positions (2 q, 2 q + 1), PB = 2 K bits a state, pair p's
++//       state ending at ring bit (p + 1) PB (K.5 rates are integer here: PB odd). A run = two states, at PB and 0 below
++//       e3 = (base / 2 + 4 r + 2) PB; always inside the 32 bits ending at e3; the runs share words (JOIN, 3 loads a tile).
++//       C::pw(s) = n0 | n1 << 8 (n = q + 128) in the low 16 bits (bits 16..31 ignored), C::gw(s) the GEMV word whose
++//       sudot4 against (x0, x1, x0, x1) is (q0 + OFF0) x0 + (q1 + OFF1) x1.
++//   CodeLut366  `v=2;i=0;A=b4d163;B=aac316bf;o=addsl:2;o=-;o=-;t=lut;b=11;sh=9`: idx = ((t + (t << 2)) >> 9) & 2047,
++//       t = s A + B; entry = the table's [2048][2] int8 as q + 128 bytes (4 KiB), copied once a workgroup into LDS (the
++//       policy's constructor, a barrier: every kernel constructs its plan with all waves).
++//   CodeW2_366  `v=2;i=0;A=bc6967;B=1361b7bf;o=remad:15:3f304e;o=-;o=-;w=2:madt:0:178a09/d5d9dbab;t=bs;M=3f3e3830.3f3e3830`:
++//       t = s A + B, t += ((t >> 15) mod 2^24) 0x3F304E, w1 = (t mod 2^24) 0x178A09 + 0xD5D9DBAB, word = (t & M) + (w1 & M)
++//       (byte sums <= 126: no carry), q0 = bytes 0 + 2 - 110, q1 = bytes 1 + 3 - 119.
++//   RateRef366  the check's oracle: the CPU reference's int8 values stored per (tile, lane) (64 words a tile), read back
++//       as the same operand forms (GEMV: q + 128 a byte, bias 128 x): a candidate's output must equal the oracle's byte
++//       for byte (same sums in the same order).
++#pragma once
++#include "ktqi_mad.hip.h"   // ktqi_r_vals (the GEMV's V = 2 form)
++
++// A pair state's two int8 indices n0 | n1 << 8 (n = q + 128, bytes 0 / 1) -> the fragment's fp16 pair: q exact (DQ) or
++// q x mad's step (the prefill forms; the same rounding as ktqi_fin16: one fp16 product).
++template <bool Q>
++static __device__ __forceinline__ unsigned ktqi366_f16pair(unsigned n01) {
++  const unsigned a = __builtin_amdgcn_perm(0x64u, n01, 0x04010400u);   // fp16(1024 + n0), fp16(1024 + n1)
++  const v2h q = __builtin_bit_cast(v2h, a) - (v2h){(_Float16)1152.0f, (_Float16)1152.0f};
++  if constexpr (Q) return __builtin_bit_cast(unsigned, q);
++  const _Float16 ws = __builtin_bit_cast(_Float16, (unsigned short)KTQI_I8_STEP);
++  return __builtin_bit_cast(unsigned, q * (v2h){ws, ws});
++}
++// Two pair states (a: elements e, e + 1; b: e + 2, e + 3) -> four int8 bytes.
++static __device__ __forceinline__ unsigned ktqi366_pack8(unsigned a, unsigned b) {
++  return __builtin_amdgcn_perm(b, a, 0x05040100u) ^ 0x80808080u;
++}
++
++// ---------------------------------------------------------------------------------------------------- mad L24
++static __device__ __forceinline__ unsigned ktqi366_mad24_hash(unsigned s) {
++  return ((s & 0xFFFFFFu) * KTQI_MAD_A + KTQI_MAD_B) & 0x3F3F3F3Fu;
++}
++
++template <int BITS>
++struct RateIntL24 : RateInt<BITS, KTQI_DEV_CB_MAD> {
++  using Base = RateInt<BITS, KTQI_DEV_CB_MAD>;
++  static_assert(BITS >= 2 && BITS <= 4, "L24 integer rates built: K2..K4 (two words a run; host-checked)");
++  static constexpr int VALS = 1;
++  using Base::NW;
++  __device__ __forceinline__ RateIntL24(int lane, int m) : Base(lane, m) {}
++  // the run's four 24-bit states -> hashes (states at (3 - i) BITS below e3)
++  __device__ __forceinline__ void hash_run(const unsigned (&w)[NW], unsigned s, unsigned (&h)[4]) const {
++    const unsigned lo = __builtin_amdgcn_alignbit(w[NW - 2], w[NW - 1], s);
++    const unsigned hi = w[0] >> s;   // the ring bits above lo (NW == 2)
++#pragma unroll
++    for (int i = 0; i < 4; i++) {
++      const int off = (3 - i) * BITS;
++      const unsigned st = off + 24 <= 32 ? __builtin_amdgcn_ubfe(lo, off, 24) : __builtin_amdgcn_alignbit(hi, lo, off);
++      h[i] = ktqi366_mad24_hash(st);
++    }
++  }
++  template <bool Q = false>
++  __device__ __forceinline__ v8h decode(const unsigned (&w)[2][NW]) const {
++    v4u xu;
++#pragma unroll
++    for (int r = 0; r < 2; r++) {
++      unsigned h[4];
++      hash_run(w[r], this->shift[r], h);
++      xu[r] = ktqi_fin16x<KTQI_DEV_CB_MAD, Q>(h[0], h[1]);
++      xu[2 + r] = ktqi_fin16x<KTQI_DEV_CB_MAD, Q>(h[2], h[3]);
++    }
++    return __builtin_bit_cast(v8h, xu);
++  }
++  __device__ __forceinline__ void decode8(const unsigned (&w)[2][NW], unsigned (&d)[2]) const {
++    unsigned p[4];
++#pragma unroll
++    for (int r = 0; r < 2; r++) {
++      unsigned h[4];
++      hash_run(w[r], this->shift[r], h);
++      p[r] = ktqi_fin8<KTQI_DEV_CB_MAD>(h[0], h[1]);
++      p[2 + r] = ktqi_fin8<KTQI_DEV_CB_MAD>(h[2], h[3]);
++    }
++    d[0] = ktqi_pack8(p[0], p[1]);
++    d[1] = ktqi_pack8(p[2], p[3]);
++  }
++  __device__ __forceinline__ void madh(const unsigned (&w)[2][NW], unsigned (&h)[8]) const {
++#pragma unroll
++    for (int r = 0; r < 2; r++) {
++      unsigned hr[4];
++      hash_run(w[r], this->shift[r], hr);
++      ktqi_madh_put(hr, r, h);
++    }
++  }
++};
++
++// Fractional K at KA 2 (m 34..46): RateFrac's MODE 0 JOIN plan (the same words); every state's 24 bits lie in the 32
++// ending at e3 (offsets <= 8, host-checked by the bench's CPU comparison).
++template <int M>
++struct RateFracL24 : RateFrac<KTQI_DEV_CB_MAD, 0, true> {
++  using Base = RateFrac<KTQI_DEV_CB_MAD, 0, true>;
++  static_assert(M > 32 && M < 48 && M % 2 == 0, "L24 fractional rates built: KA 2 (offsets + 24 <= 32)");
++  static constexpr int VALS = 1;
++  __device__ __forceinline__ RateFracL24(int lane, int m) : Base(lane, m) {}
++  __device__ __forceinline__ void hashes24(const unsigned (&w)[2], int r, unsigned (&h)[4]) const {
++    const unsigned lo = __builtin_amdgcn_alignbit(w[0], w[1], shift[r]);
++#pragma unroll
++    for (int i = 0; i < 3; i++) h[i] = ktqi366_mad24_hash(__builtin_amdgcn_ubfe(lo, off[r][i], 24));
++    h[3] = ktqi366_mad24_hash(lo);
++  }
++  __device__ __forceinline__ void hashes_run24(const unsigned (&w)[2][2], int r, unsigned (&hr)[4]) const {
++    if (r == 0) {
++      const unsigned w0[2] = {w[0][0], jsel ? w[1][0] : w[1][1]};
++      hashes24(w0, 0, hr);
++      return;
++    }
++    hashes24(w[1], 1, hr);
++  }
++  template <bool Q = false>
++  __device__ __forceinline__ v8h decode(const unsigned (&w)[2][2]) const {
++    v4u xu;
++#pragma unroll
++    for (int r = 0; r < 2; r++) {
++      unsigned h[4];
++      hashes_run24(w, r, h);
++      xu[r] = ktqi_fin16x<KTQI_DEV_CB_MAD, Q>(h[0], h[1]);
++      xu[2 + r] = ktqi_fin16x<KTQI_DEV_CB_MAD, Q>(h[2], h[3]);
++    }
++    return __builtin_bit_cast(v8h, xu);
++  }
++  __device__ __forceinline__ void decode8(const unsigned (&w)[2][2], unsigned (&d)[2]) const {
++    unsigned p[4];
++#pragma unroll
++    for (int r = 0; r < 2; r++) {
++      unsigned h[4];
++      hashes_run24(w, r, h);
++      p[r] = ktqi_fin8<KTQI_DEV_CB_MAD>(h[0], h[1]);
++      p[2 + r] = ktqi_fin8<KTQI_DEV_CB_MAD>(h[2], h[3]);
++    }
++    d[0] = ktqi_pack8(p[0], p[1]);
++    d[1] = ktqi_pack8(p[2], p[3]);
++  }
++  __device__ __forceinline__ void madh(const unsigned (&w)[2][2], unsigned (&h)[8]) const {
++#pragma unroll
++    for (int r = 0; r < 2; r++) {
++      unsigned hr[4];
++      hashes_run24(w, r, hr);
++      ktqi_madh_put(hr, r, h);
++    }
++  }
++};
++
++// ---------------------------------------------------------------------------------------------------- V = 2 codes
++// The LUT code's table: [2048] u16 entries n0 | n1 << 8, uploaded by the host (one rate's table at a time), copied into
++// LDS by every workgroup that decodes it.
++__device__ unsigned ktqi366_lut_g[1024];
++__shared__ unsigned ktqi366_lut_s[1024];
++
++struct CodeLut366 {
++  static constexpr bool LUT = true;
++  static constexpr int OFF0 = 128, OFF1 = 128;
++  static __device__ __forceinline__ unsigned idx(unsigned s) {
++    unsigned t = (s & 0xFFFFu) * 0xB4D163u + 0xAAC316BFu;
++    t += t << 2;
++    return __builtin_amdgcn_ubfe(t, 9, 11);
++  }
++  static __device__ __forceinline__ unsigned pw(unsigned s) { return ((const unsigned short*)ktqi366_lut_s)[idx(s)]; }
++  static __device__ __forceinline__ unsigned gw(unsigned s) { return pw(s); }
++};
++
++struct CodeW2_366 {
++  static constexpr bool LUT = false;
++  static constexpr int OFF0 = 110, OFF1 = 119;
++  static __device__ __forceinline__ unsigned word(unsigned s) {
++    unsigned t = (s & 0xFFFFu) * 0xBC6967u + 0x1361B7BFu;
++    t += __builtin_amdgcn_ubfe(t, 15, 24) * 0x3F304Eu;
++    const unsigned w1 = (t & 0xFFFFFFu) * 0x178A09u + 0xD5D9DBABu;
++    return (t & 0x3F3E3830u) + (w1 & 0x3F3E3830u);
++  }
++  // n0 | n1 << 8 in bits 0..15: byte sums + (128 - OFF)
++  static __device__ __forceinline__ unsigned pw(unsigned s) {
++    const unsigned w = word(s);
++    return w + (w >> 16) + (unsigned)((128 - OFF0) | (128 - OFF1) << 8);
++  }
++  static __device__ __forceinline__ unsigned gw(unsigned s) { return word(s); }
++};
++
++template <int PB, class C>
++struct RatePair {
++  static_assert(PB >= 2 && PB <= 8, "a run's 4 PB + 16 bits: JOIN needs the runs' words within one of each other");
++  static constexpr int CBV = KTQI_DEV_CB_MAD;   // the kernels' mad-only static_asserts and DQ (their forms are q's)
++  static constexpr int NW = 2, VALS = 2;
++  static constexpr bool K4 = false, JOIN = true, JOIN3 = false, FRAC = false, SUB1 = false;
++  static __device__ __forceinline__ constexpr int words(int) { return 4 * PB; }
++  int woff[2][NW];
++  unsigned shift[2];
++  bool jsel;   // de1 != de0: run 0's second word is run 1's first (else its second)
++  __device__ __forceinline__ RatePair(int lane, int) {
++    const int n = lane & 15, h = lane >> 4;
++    const int pbase = 16 * (n & 7) + 2 * (n >> 3) + 8 * h;   // the lane's first pair (base / 2)
++    int de[2];
++#pragma unroll
++    for (int r = 0; r < 2; r++) {
++      const int e3 = (pbase + 4 * r + 2) * PB;   // end bit of the run's second state
++      de[r] = (e3 - 1) >> 5;
++      shift[r] = (unsigned)(32 * (de[r] + 1) - e3);
++#pragma unroll
++      for (int x = 0; x < NW; x++) {
++        const int d = de[r] - (NW - 1) + x;
++        woff[r][x] = d + ((d >> 31) & (4 * PB));
++      }
++    }
++    jsel = de[1] != de[0];
++    if constexpr (C::LUT) {
++      for (int i = (int)threadIdx.x; i < 1024; i += (int)blockDim.x) ktqi366_lut_s[i] = ktqi366_lut_g[i];
++      __syncthreads();
++    }
++  }
++  // run r's two states: s0 = pair (q0, q1) at PB below e3, s1 = pair (q2, q3) ending at e3
++  __device__ __forceinline__ void states(const unsigned (&w)[2][NW], int r, unsigned& s0, unsigned& s1) const {
++    const unsigned a = r == 0 ? w[0][0] : w[1][0];
++    const unsigned b = r == 0 ? (jsel ? w[1][0] : w[1][1]) : w[1][1];
++    const unsigned lo = __builtin_amdgcn_alignbit(a, b, shift[r]);
++    s0 = __builtin_amdgcn_ubfe(lo, PB, 16);
++    s1 = lo & 0xFFFFu;
++  }
++  template <bool Q = false>
++  __device__ __forceinline__ v8h decode(const unsigned (&w)[2][NW]) const {
++    v4u xu;
++#pragma unroll
++    for (int r = 0; r < 2; r++) {
++      unsigned s0, s1;
++      states(w, r, s0, s1);
++      xu[r] = ktqi366_f16pair<Q>(C::pw(s0));
++      xu[2 + r] = ktqi366_f16pair<Q>(C::pw(s1));
++    }
++    return __builtin_bit_cast(v8h, xu);
++  }
++  __device__ __forceinline__ void decode8(const unsigned (&w)[2][NW], unsigned (&d)[2]) const {
++    unsigned p[4];
++#pragma unroll
++    for (int r = 0; r < 2; r++) {
++      unsigned s0, s1;
++      states(w, r, s0, s1);
++      p[r] = C::pw(s0);
++      p[2 + r] = C::pw(s1);
++    }
++    d[0] = ktqi366_pack8(p[0], p[1]);
++    d[1] = ktqi366_pack8(p[2], p[3]);
++  }
++  // the GEMV's pair words: g[j] for elements 2 j, 2 j + 1 (j 0..3)
++  __device__ __forceinline__ void pairw(const unsigned (&w)[2][NW], unsigned (&g)[4]) const {
++#pragma unroll
++    for (int r = 0; r < 2; r++) {
++      unsigned s0, s1;
++      states(w, r, s0, s1);
++      g[r] = C::gw(s0);
++      g[2 + r] = C::gw(s1);
++    }
++  }
++};
++
++// ---------------------------------------------------------------------------------------------------- the oracle
++// Tile data: lane l's words 2 l (elements 0..3) and 2 l + 1 (elements 4..7), int8 q a byte.
++struct RateRef366 {
++  static constexpr int CBV = KTQI_DEV_CB_MAD;
++  static constexpr int NW = 2, VALS = 1;
++  static constexpr bool K4 = false, JOIN = false, JOIN3 = false, FRAC = false, SUB1 = false;
++  static __device__ __forceinline__ constexpr int words(int) { return 64; }
++  int woff[2][NW];
++  unsigned shift[2];
++  __device__ __forceinline__ RateRef366(int lane, int) {
++#pragma unroll
++    for (int r = 0; r < 2; r++) {
++      woff[r][0] = 2 * lane;
++      woff[r][1] = 2 * lane + 1;
++      shift[r] = 0;
++    }
++  }
++  static __device__ __forceinline__ int q_at(const unsigned (&w)[2][NW], int e) {
++    return (int)(signed char)((w[0][e >> 2] >> (8 * (e & 3))) & 0xFFu);
++  }
++  template <bool Q = false>
++  __device__ __forceinline__ v8h decode(const unsigned (&w)[2][NW]) const {
++    v8h o;
++    const _Float16 ws = __builtin_bit_cast(_Float16, (unsigned short)KTQI_I8_STEP);
++#pragma unroll
++    for (int e = 0; e < 8; e += 2) {
++      v2h q = (v2h){(_Float16)(float)q_at(w, e), (_Float16)(float)q_at(w, e + 1)};
++      if constexpr (!Q) q = q * (v2h){ws, ws};
++      o[e] = q[0];
++      o[e + 1] = q[1];
++    }
++    return o;
++  }
++  __device__ __forceinline__ void decode8(const unsigned (&w)[2][NW], unsigned (&d)[2]) const {
++    d[0] = w[0][0];
++    d[1] = w[0][1];
++  }
++  __device__ __forceinline__ void madh(const unsigned (&w)[2][NW], unsigned (&h)[8]) const {
++#pragma unroll
++    for (int e = 0; e < 8; e++) h[e] = (unsigned)(q_at(w, e) + 128);
++  }
++};
+diff --git a/plugins/ktqi/ktqi_mad.hip.h b/plugins/ktqi/ktqi_mad.hip.h
+index acace6d..8c867bc 100644
+--- a/plugins/ktqi/ktqi_mad.hip.h
++++ b/plugins/ktqi/ktqi_mad.hip.h
+@@ -26,9 +26,15 @@
+ // are moved into. The int sums are the A8 tile's integers; the f32 fold is a lane half at a time, so y is the A8
+ // path's within f32 rounding, not its bytes.
+ #pragma once
++#include <type_traits>
+ #include "ktqi_nt.hip.h"
+ #include "ktqi_a8q.hip.h"
+ 
++// Values a trellis state decodes to: 1 (mad, every shipped policy: madh's eight hashes) or a policy's VALS (2: a V = 2
++// prototype code's pairw words against paired activations, ktqi_codes366.hip.h; w366).
++template <class R, class = void> struct ktqi_r_vals { static constexpr int v = 1; };
++template <class R> struct ktqi_r_vals<R, std::void_t<decltype(R::VALS)>> { static constexpr int v = R::VALS; };
++
+ #ifndef KTQI_MAD_PF   // weight load stages in flight (a divisor of 8: a block's eight k steps). 2: at 4 the registers cost
+ #define KTQI_MAD_PF 2  // more than the depth gains above K2
+ #endif
+@@ -169,6 +175,18 @@ static __device__ __forceinline__ void ktqi_mad_gemv_body(const KtqiGemm& q, flo
+       if constexpr (R::FRAC && !(R::SUB1 && TT == 8)) __builtin_amdgcn_sched_barrier(0);
+ #pragma unroll
+       for (int j = 0; j < NPW; j++) {
++        if constexpr (ktqi_r_vals<R>::v == 2) {   // V = 2 (prototype): one sudot4 a state against (x_e, x_e+1, x_e, x_e+1)
++          unsigned g[4];
++          plan.pairw(wb[u % PF][j], g);
++#pragma unroll
++          for (int t = 0; t < TT; t++)
++#pragma unroll
++            for (int jp = 0; jp < 4; jp++)
++              ai[j][t] = __builtin_amdgcn_sudot4(
++                  false, (int)g[jp], true,
++                  (int)__builtin_amdgcn_perm((unsigned)xr[u % PFX][t][2 * jp + 1], (unsigned)xr[u % PFX][t][2 * jp], 0x04000400u),
++                  ai[j][t], false);
++        } else {
+         unsigned hh[8];
+         plan.madh(wb[u % PF][j], hh);
+ #pragma unroll
+@@ -176,6 +194,7 @@ static __device__ __forceinline__ void ktqi_mad_gemv_body(const KtqiGemm& q, flo
+ #pragma unroll
+           for (int e = 0; e < 8; e++)
+             ai[j][t] = __builtin_amdgcn_sudot4(false, (int)hh[e], true, xr[u % PFX][t][e], ai[j][t], false);
++        }
+       }
+     }
+ #pragma unroll
+diff --git a/plugins/ktqi/tests/bench_codes366.hip b/plugins/ktqi/tests/bench_codes366.hip
+new file mode 100644
+index 0000000..6d4358a
+--- /dev/null
++++ b/plugins/ktqi/tests/bench_codes366.hip
+@@ -0,0 +1,569 @@
++// SPDX-License-Identifier: Apache-2.0
++// Copyright 2026 Deadcode, Hero422, keptn42, and the radiance contributors
++// bench_codes366.hip -- PROTOTYPE (w366, research INDEX #357): candidate trellis codes (ktqi_codes366.hip.h) in ktqi's own
++// decode-band kernels, against mad L16 (the shipped RateInt / RateFrac), launched through the kernels' own launch logic
++// (ktqi_mad_launch_t: the byte-sum GEMV on the producer's rows, AQ form xb, as serving runs T 1..8; ktqi_launch_t: nt_pass's
++// decode form, DQ, with nt.c's K split, PREP and DOT choices; wdec8_go: the A8 prefill's decode pass), not through the plugin
++// ABI (the codebook field knows mad only). Usage:
++//   bench_codes366 [--check 1] [--time 1] [--codes mad,l24,lut,w2] [--K 2,2.5,3,4] [--paths gemv,nt,wdec8]
++//                  [--T 1,2,4,8,16] [--shapes gate_up,down,qkv] [--reps 50] [--passes 3] [--lut DIR] [--out FILE.jsonl]
++// CHECKS (always before timing, every code x K): (1) the decode function on every state (2^16; mad L24 2^24) against the CPU
++// reference (tests/prog355.h); (2) GEMV (T 1, 2, 4, 8), nt_pass (T 1, 2, 4, 8, 16) and wdec8 on a small stacked and an
++// unstacked weight (N 512, K 1024; the K split on): the code's output byte for byte the oracle's (RateRef366: the CPU
++// reference's values per lane, the same kernel and sums). The shipped mad passes the same check (the harness's own check).
++// TIMING: per (path, shape, T, K) the codes interleaved, --passes rounds in rotated order; each the median (and min) of
++// --reps launches with events around each, after 3 warm-ups, every launch reading its own copy of the weight (copies past
++// 256 MB: the 64 MB Infinity Cache never holds it). The weight is random words (every word valid for every code);
++// a code's tile is m / 2 words at every K for all four, so the same bytes serve all of them.
++#define KTQI_NT_SHARED_IMPL 1
++#include "ktqi_codes366.hip.h"
++#include "ktqi_a8_prep.hip"
++#include "prog355.h"
++
++#include <algorithm>
++#include <cmath>
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <functional>
++#include <string>
++#include <vector>
++
++#define HC(x) do { hipError_t e_ = (x); if (e_ != hipSuccess) { std::fprintf(stderr, "%s: %s (%s:%d)\n", #x, hipGetErrorString(e_), __FILE__, __LINE__); std::exit(2); } } while (0)
++
++// ------------------------------------------------------------------------------------------------ the codes (host)
++enum CodeId { C_MAD = 0, C_L24, C_LUT, C_W2, C_N };
++static const char* CODE_NAMES[C_N] = {"mad", "l24", "lut", "w2"};
++static const char* CODE_SPECS[C_N] = {
++    "v=1;i=0;A=d0474b;B=2545f491;o=-;o=-;o=-;t=bs;M=3f3f3f3f (L16, shipped)",
++    "v=1;i=0;A=d0474b;B=2545f491;o=-;o=-;o=-;t=bs;M=3f3f3f3f (L24)",
++    "v=2;i=0;A=b4d163;B=aac316bf;o=addsl:2;o=-;o=-;t=lut;b=11;sh=9 (L16)",
++    "v=2;i=0;A=bc6967;B=1361b7bf;o=remad:15:3f304e;o=-;o=-;w=2:madt:0:178a09/d5d9dbab;t=bs;M=3f3e3830.3f3e3830 (L16)"};
++
++static Prog host_prog(int c) {
++  if (c == C_MAD || c == C_L24) return prog_mad();
++  Prog P = {};
++  P.V = 2;
++  if (c == C_LUT) {
++    P.A = 0xB4D163u; P.B = 0xAAC316BFu; P.op[0] = {OP_ADDSL, 2, 0}; P.term = TERM_LUT; P.lb = 11; P.lsh = 9;
++  } else {
++    P.A = 0xBC6967u; P.B = 0x1361B7BFu; P.op[0] = {OP_REMAD, 15, 0x3F304Eu}; P.term = TERM_BS; P.M = 0x3F3E3830u;
++    P.W = 2; P.wk = WK_MADT; P.wa = 0; P.wA[0] = 0x178A09u; P.wB[0] = 0xD5D9DBABu; P.Mw[0] = 0x3F3E3830u;
++  }
++  return P;
++}
++static int code_L(int c) { return c == C_L24 ? 24 : 16; }
++static int code_V(int c) { return c >= C_LUT ? 2 : 1; }
++
++static std::vector<uint8_t> LUT_BYTES;   // the current K's table, q + 128, [2048][2]
++static std::string LUT_DIR = ".";
++static bool load_lut(double K) {
++  char fn[512];
++  std::snprintf(fn, sizeof fn, "%s/999726708.K%g.L16.lut", LUT_DIR.c_str(), K);
++  FILE* f = std::fopen(fn, "rb");
++  if (!f) { std::fprintf(stderr, "no LUT %s\n", fn); return false; }
++  std::vector<uint8_t> raw(4096);
++  const size_t n = std::fread(raw.data(), 1, 4096, f);
++  std::fclose(f);
++  if (n != 4096) { std::fprintf(stderr, "LUT %s: %zu bytes\n", fn, n); return false; }
++  LUT_BYTES.resize(4096);
++  for (int i = 0; i < 4096; i++) LUT_BYTES[i] = (uint8_t)((int)(int8_t)raw[i] + 128);
++  HC(hipMemcpyToSymbol(HIP_SYMBOL(ktqi366_lut_g), LUT_BYTES.data(), 4096));
++  return true;
++}
++
++// q of state s (value v of V)
++static void host_q(int c, const Prog& P, uint32_t s, int* q) {
++  int off[4] = {prog_off(P, 0), P.V > 1 ? prog_off(P, 1) : 0, 0, 0};
++  prog_q(P, s, off, q, c == C_LUT ? LUT_BYTES.data() : nullptr);
++}
++
++// ------------------------------------------------------------------------------------------------ the tile ring (host)
++static int ring_bit(const uint32_t* tile, int64_t R, int64_t b) {
++  b %= R;
++  if (b < 0) b += R;
++  return (int)((tile[b / 32] >> (31 - b % 32)) & 1u);
++}
++static uint32_t ring_state(const uint32_t* tile, int64_t R, int64_t e, int L) {
++  uint32_t s = 0;
++  for (int64_t b = e - L; b < e; b++) s = (s << 1) | (uint32_t)ring_bit(tile, R, b);
++  return s;
++}
++// window end of V = 1 position q at rate m (integer: (q + 1) m / 16; fractional: ktqi_plan.h's S)
++static int64_t pos_end(int q, int m) {
++  if (m % 16 == 0) return (int64_t)(q + 1) * (m / 16);
++  return ktqi_S(q, m / 16, ktqi_mask_n(m % 16));
++}
++// The 256 values of one tile in the fragment order: out[lane][e]
++static void tile_values(int c, const Prog& P, const uint32_t* tile, int m, int8_t (*out)[8]) {
++  const int64_t R = 32LL * (m / 2);
++  const int L = code_L(c), V = code_V(c), PB = m / 8;
++  for (int lane = 0; lane < 32; lane++) {
++    const int n = lane & 15, h = lane >> 4, base = 32 * (n & 7) + 4 * (n >> 3) + 16 * h;
++    for (int e = 0; e < 8; e++) {
++      const int r = (e >> 1) & 1, i = (e & 1) + 2 * (e >> 2), q = base + 8 * r + i;
++      int v[4];
++      if (V == 1) {
++        host_q(c, P, ring_state(tile, R, pos_end(q, m), L), v);
++        out[lane][e] = (int8_t)v[0];
++      } else {
++        host_q(c, P, ring_state(tile, R, (int64_t)(q / 2 + 1) * PB, 16), v);
++        out[lane][e] = (int8_t)v[q & 1];
++      }
++    }
++  }
++}
++
++// ------------------------------------------------------------------------------------------------ policies by (code, m)
++template <class T> struct Tag { using type = T; };
++// f(Tag<R>) for the code's policy at rate m; false when not built
++template <class F>
++static bool with_policy(int c, int m, F&& f) {
++  constexpr int CB = KTQI_DEV_CB_MAD;
++  switch (c) {
++    case C_MAD:
++      if (m == 32) { f(Tag<RateInt<2, CB>>{}); return true; }
++      if (m == 40) { f(Tag<RateFrac<CB, 0, true>>{}); return true; }
++      if (m == 48) { f(Tag<RateInt<3, CB>>{}); return true; }
++      if (m == 64) { f(Tag<RateInt<4, CB>>{}); return true; }
++      return false;
++    case C_L24:
++      if (m == 32) { f(Tag<RateIntL24<2>>{}); return true; }
++      if (m == 40) { f(Tag<RateFracL24<40>>{}); return true; }
++      if (m == 48) { f(Tag<RateIntL24<3>>{}); return true; }
++      if (m == 64) { f(Tag<RateIntL24<4>>{}); return true; }
++      return false;
++    case C_LUT:
++      if (m == 32) { f(Tag<RatePair<4, CodeLut366>>{}); return true; }
++      if (m == 40) { f(Tag<RatePair<5, CodeLut366>>{}); return true; }
++      if (m == 48) { f(Tag<RatePair<6, CodeLut366>>{}); return true; }
++      if (m == 64) { f(Tag<RatePair<8, CodeLut366>>{}); return true; }
++      return false;
++    case C_W2:
++      if (m == 32) { f(Tag<RatePair<4, CodeW2_366>>{}); return true; }
++      if (m == 40) { f(Tag<RatePair<5, CodeW2_366>>{}); return true; }
++      if (m == 48) { f(Tag<RatePair<6, CodeW2_366>>{}); return true; }
++      if (m == 64) { f(Tag<RatePair<8, CodeW2_366>>{}); return true; }
++      return false;
++  }
++  return false;
++}
++// GEMV bias constants of a policy (per element parity): mad 126, the oracle 128, V = 2 codes OFF0 / OFF1
++static void bias_of(int c, bool oracle, int& b0, int& b1) {
++  if (oracle) { b0 = b1 = 128; return; }
++  if (c == C_LUT) { b0 = CodeLut366::OFF0; b1 = CodeLut366::OFF1; return; }
++  if (c == C_W2) { b0 = CodeW2_366::OFF0; b1 = CodeW2_366::OFF1; return; }
++  b0 = b1 = 126;
++}
++
++// ------------------------------------------------------------------------------------------------ (1) every state
++template <class C> __global__ void k_pair_states(unsigned* pw, unsigned* gw) {
++  const unsigned s = blockIdx.x * blockDim.x + threadIdx.x;
++  if constexpr (C::LUT) {
++    for (int i = (int)threadIdx.x; i < 1024; i += (int)blockDim.x) ktqi366_lut_s[i] = ktqi366_lut_g[i];
++    __syncthreads();
++  }
++  pw[s] = C::pw(s) & 0xFFFFu;
++  gw[s] = C::gw(s);
++}
++__global__ void k_mad24_states(unsigned* h, unsigned base) {
++  const unsigned s = base + blockIdx.x * blockDim.x + threadIdx.x;
++  h[s - base] = ktqi366_mad24_hash(s);
++}
++static int check_states(int c) {
++  const Prog P = host_prog(c);
++  int bad = 0;
++  if (c == C_L24) {
++    const unsigned chunk = 1u << 22;
++    unsigned* d;
++    HC(hipMalloc(&d, chunk * 4));
++    std::vector<unsigned> h(chunk);
++    for (unsigned base = 0; base < (1u << 24); base += chunk) {
++      hipLaunchKernelGGL(k_mad24_states, dim3(chunk / 256), dim3(256), 0, 0, d, base);
++      HC(hipMemcpy(h.data(), d, chunk * 4, hipMemcpyDeviceToHost));
++      for (unsigned i = 0; i < chunk; i++) {
++        int q[4];
++        host_q(c, P, base + i, q);
++        if ((int)p355_bytesum(h[i]) - 126 != q[0]) bad++;
++      }
++    }
++    HC(hipFree(d));
++  } else if (c >= C_LUT) {
++    unsigned *dp, *dg;
++    HC(hipMalloc(&dp, 65536 * 4));
++    HC(hipMalloc(&dg, 65536 * 4));
++    if (c == C_LUT) hipLaunchKernelGGL(k_pair_states<CodeLut366>, dim3(256), dim3(256), 0, 0, dp, dg);
++    else hipLaunchKernelGGL(k_pair_states<CodeW2_366>, dim3(256), dim3(256), 0, 0, dp, dg);
++    std::vector<unsigned> hp(65536), hg(65536);
++    HC(hipMemcpy(hp.data(), dp, 65536 * 4, hipMemcpyDeviceToHost));
++    HC(hipMemcpy(hg.data(), dg, 65536 * 4, hipMemcpyDeviceToHost));
++    int o0, o1;
++    bias_of(c, false, o0, o1);
++    for (unsigned s = 0; s < 65536; s++) {
++      int q[4];
++      host_q(c, P, s, q);
++      const unsigned p = hp[s], g = hg[s];
++      if ((int)(p & 0xFF) - 128 != q[0] || (int)(p >> 8) - 128 != q[1]) bad++;
++      const int g0 = (int)(g & 0xFF) + (int)((g >> 16) & 0xFF), g1 = (int)((g >> 8) & 0xFF) + (int)(g >> 24);
++      if (g0 - o0 != q[0] || g1 - o1 != q[1]) bad++;
++    }
++    HC(hipFree(dp));
++    HC(hipFree(dg));
++  }   // mad L16: the shipped hash (ktqi_gpu_test checks it against the oracle; here through the kernels' check below)
++  return bad;
++}
++
++// ------------------------------------------------------------------------------------------------ the weight and rows
++struct Weight {
++  int N, K, m;
++  bool stacked;
++  size_t words;          // one copy's u32
++  int copies;
++  uint32_t* d = nullptr;  // copies x words
++  void *suh = nullptr, *suh1 = nullptr, *svh = nullptr;
++};
++static uint64_t RNG = 0x9E3779B97F4A7C15ull;
++static uint32_t rnd() { RNG ^= RNG << 13; RNG ^= RNG >> 7; RNG ^= RNG << 17; return (uint32_t)(RNG >> 16) ^ (uint32_t)(RNG << 16); }
++static void* dev_f16_vec(int n) {
++  std::vector<uint16_t> v((size_t)n);
++  for (auto& q : v) { _Float16 hh = (_Float16)((rnd() & 1 ? -1.f : 1.f) * (0.5f + (rnd() & 1023) / 1024.f)); std::memcpy(&q, &hh, 2); }
++  void* p;
++  HC(hipMalloc(&p, (size_t)n * 2));
++  HC(hipMemcpy(p, v.data(), (size_t)n * 2, hipMemcpyHostToDevice));
++  return p;
++}
++static void weight_alloc(Weight& w, int N, int K, int m, bool stacked, size_t min_bytes, std::vector<uint32_t>* host) {
++  w.N = N; w.K = K; w.m = m; w.stacked = stacked;
++  w.words = (size_t)(N / 16) * (K / 16) * (m / 2);
++  w.copies = (int)std::max<size_t>(1, (min_bytes + w.words * 4 - 1) / (w.words * 4));
++  HC(hipMalloc(&w.d, w.words * 4 * w.copies));
++  std::vector<uint32_t> h(w.words);
++  for (auto& x : h) x = rnd();
++  for (int c = 0; c < w.copies; c++) HC(hipMemcpy(w.d + c * w.words, h.data(), w.words * 4, hipMemcpyHostToDevice));
++  if (host) *host = h;
++  w.suh = dev_f16_vec(K);
++  w.suh1 = stacked ? dev_f16_vec(K) : nullptr;
++  w.svh = dev_f16_vec(N);
++}
++static void weight_free(Weight& w) {
++  HC(hipFree(w.d));
++  HC(hipFree(w.suh));
++  if (w.suh1) HC(hipFree(w.suh1));
++  HC(hipFree(w.svh));
++  w.d = nullptr;
++}
++
++// nt.c's ks_slices (KS), verbatim but for the pin
++static int ks_slices(int64_t T, int64_t N, int64_t K) {
++  const int64_t wg = T > 16 ? 320 : 512;
++  if (T > KTQI_KS_MAX_ROWS || T < 1) return 1;
++  const int64_t nkb = K / 128, cbs = N / 128 * (T > 16 ? (T + KTQI_KS_SLAB_ROWS - 1) / KTQI_KS_SLAB_ROWS : 1);
++  int64_t s = cbs > 0 ? (wg + cbs - 1) / cbs : 1;
++  if (T <= 16 && s > 1 && cbs * s >= 505 && cbs * (s - 1) >= 384) --s;
++  const int64_t min_blocks = T > 16 ? 5 : N / 128 >= 16 ? 6 : 4;
++  if (s > nkb / min_blocks) s = nkb / min_blocks;
++  if (s > 32) s = 32;
++  return s < 2 ? 1 : (int)s;
++}
++
++// The launch's buffers at T rows (largest T used): x bf16, y bf16, scratch (region + K split), GEMV rows (form xb)
++struct Rows {
++  int Tmax, N, K, mats;
++  void *x = nullptr, *y = nullptr, *scratch = nullptr, *xq = nullptr;
++  size_t scratch_bytes = 0, xq_ld = 0;
++  std::vector<int8_t> x8;       // [Tmax][mats][K]: the GEMV rows' int8 values
++  std::vector<float> sa;        // [Tmax][mats][K / 128]
++};
++static void rows_alloc(Rows& r, int Tmax, int N, int K, int mats) {
++  r.Tmax = Tmax; r.N = N; r.K = K; r.mats = mats;
++  HC(hipMalloc(&r.x, (size_t)Tmax * K * 2));
++  std::vector<uint16_t> hx((size_t)Tmax * K);
++  for (auto& v : hx) { float f = ((int)(rnd() & 0xFFFF) - 32768) / 16384.0f; uint32_t u; std::memcpy(&u, &f, 4); v = (uint16_t)(u >> 16); }
++  HC(hipMemcpy(r.x, hx.data(), hx.size() * 2, hipMemcpyHostToDevice));
++  HC(hipMalloc(&r.y, (size_t)Tmax * N * 4));
++  r.scratch_bytes = ((size_t)Tmax * 2 * K * 2 + 255) / 256 * 256 + (size_t)32 * Tmax * N * 4 + 2 * (size_t)Tmax * KTQI_MAD_ROW_BYTES(K);
++  HC(hipMalloc(&r.scratch, r.scratch_bytes));
++  r.xq_ld = (size_t)mats * KTQI_MAD_ROW_BYTES(K);
++  HC(hipMalloc(&r.xq, (size_t)Tmax * r.xq_ld));
++  r.x8.resize((size_t)Tmax * mats * K);
++  for (auto& v : r.x8) v = (int8_t)((int)(rnd() % 255) - 127);
++  r.sa.resize((size_t)Tmax * mats * (K / 128));
++  for (auto& v : r.sa) v = 1e-3f * (1 + (rnd() & 255) / 256.0f);
++}
++static void rows_free(Rows& r) {
++  HC(hipFree(r.x)); HC(hipFree(r.y)); HC(hipFree(r.scratch)); HC(hipFree(r.xq));
++}
++// The GEMV rows (form xb) with a policy's bias: 4 K bytes x * 0x01010101, f32 scales, bias [K / 128][2]
++static void rows_write_xb(Rows& r, int b0, int b1) {
++  const int K = r.K, nkb = K / 128;
++  const size_t RB = (size_t)KTQI_MAD_ROW_BYTES(K);
++  std::vector<uint8_t> h((size_t)r.Tmax * r.xq_ld, 0);
++  for (int t = 0; t < r.Tmax; t++)
++    for (int mt = 0; mt < r.mats; mt++) {
++      uint8_t* rb = h.data() + (size_t)t * r.xq_ld + mt * RB;
++      const int8_t* x = r.x8.data() + ((size_t)t * r.mats + mt) * K;
++      for (int k = 0; k < K; k++) ((uint32_t*)rb)[k] = (uint32_t)(uint8_t)x[k] * 0x01010101u;
++      for (int kb = 0; kb < nkb; kb++) ((float*)(rb + 4 * (size_t)K))[kb] = r.sa[((size_t)t * r.mats + mt) * nkb + kb];
++      for (int kb = 0; kb < nkb; kb++)
++        for (int hh = 0; hh < 2; hh++) {
++          int s = 0;
++          for (int k = 0; k < 16 * 8; k++) {
++            const int kk = k & 15;
++            if (((kk >> 2) & 1) != hh) continue;   // lane half h: k % 16 in 4 h .. 4 h + 3, 8 + 4 h ..
++            const int v = x[kb * 128 + k];
++            s += (kk & 1 ? b1 : b0) * v;
++          }
++          ((int*)(rb + 4 * (size_t)K + 4 * nkb))[2 * kb + hh] = s;
++        }
++    }
++  HC(hipMemcpy(r.xq, h.data(), h.size(), hipMemcpyHostToDevice));
++}
++
++// The KtqiGemm of a launch: copy c of the weight, T rows
++static KtqiGemm make_q(const Weight& w, const uint32_t* codes, const Rows& r, int T, bool gemv, int ks_on) {
++  KtqiGemm q;
++  std::memset(&q, 0, sizeof q);
++  Ktqr4dDenseGemm* d = &q.g;
++  d->cls[0].codes = codes;
++  d->cls[0].suh = w.suh;
++  d->cls[0].suh1 = w.suh1;
++  d->cls[0].svh = w.svh;
++  d->cls[0].codes_s0 = 1; d->cls[0].suh_s0 = 1; d->cls[0].suh1_s0 = w.suh1 ? 1 : 0; d->cls[0].svh_s0 = 1;
++  d->cls[0].rows = w.N;
++  d->cls[0].cols = w.K;
++  d->x = r.x;
++  d->y = r.y;
++  d->xr = r.scratch;
++  d->raw = nullptr;
++  d->xr_pitch = 2 * w.K;
++  d->x_pitch = w.K;
++  d->y_pitch = w.N;
++  d->T = T; d->n_tok = T; d->n_expert = 1; d->top_k = 1; d->n_class = 1; d->y_cols = w.N;
++  d->x_bf16 = 1; d->y_dt = 0; d->sk = 1; d->chunk = 16; d->nslot = 1;
++  q.m = w.m;
++  q.cb = KTQI_CB_MAD;
++  q.ksn = 1;
++  const int64_t at = gemv ? 0 : ((int64_t)T * 2 * w.K * 2 + 255) / 256 * 256;
++  const int s = ks_on ? ks_slices(T, w.N, w.K) : 1;
++  if (s > 1) { q.ksn = s; q.part = (float*)((char*)r.scratch + at); }
++  if (gemv) { q.xq = (const unsigned char*)r.xq; q.xq_ld = (int64_t)r.xq_ld; q.xq_plane = 0; }
++  return q;
++}
++
++enum PathId { P_GEMV = 0, P_NT, P_WDEC8, P_N };
++static const char* PATH_NAMES[P_N] = {"gemv", "nt", "wdec8"};
++
++template <class R>
++static int launch_path(int path, const Weight& w, const uint32_t* codes, const Rows& r, int T, int8_t* wq, hipStream_t st) {
++  if (path == P_GEMV) {
++    KtqiGemm q = make_q(w, codes, r, T, true, 1);
++    return ktqi_mad_launch_t<R>(&q, KTQI_MAD_NPW, st);
++  }
++  if (path == P_NT) {
++    KtqiGemm q = make_q(w, codes, r, T, false, 1);
++    return ktqi_launch_t<R>(&q, 2, st);
++  }
++  KtqiA8Args a;
++  std::memset(&a, 0, sizeof a);
++  a.codes = codes; a.N = w.N; a.K = w.K; a.m = w.m; a.c0 = 0; a.nc = w.N; a.wq = wq; a.cb = KTQI_CB_MAD;
++  return wdec8_go<R>(&a, st);
++}
++
++// ------------------------------------------------------------------------------------------------ (2) kernel checks
++static int FAILS = 0;
++static size_t out_bytes(int path, const Weight& w, int T) { return path == P_WDEC8 ? (size_t)w.N * w.K : (size_t)T * w.N * 2; }
++
++static void check_kernels(int c, int m) {
++  const Prog P = host_prog(c);
++  for (int stacked = 0; stacked < 2; stacked++) {
++    const int N = 512, K = 1024;
++    Weight w;
++    std::vector<uint32_t> hw;
++    weight_alloc(w, N, K, m, stacked, 0, &hw);
++    // the oracle's tiles: per tile 32 lanes x 2 words
++    const int ntiles = (N / 16) * (K / 16);
++    std::vector<uint32_t> ref((size_t)ntiles * 64);
++    for (int t = 0; t < ntiles; t++) {
++      int8_t v[32][8];
++      tile_values(c, P, hw.data() + (size_t)t * (m / 2), m, v);
++      std::memcpy(ref.data() + (size_t)t * 64, v, 256);
++    }
++    uint32_t* dref;
++    HC(hipMalloc(&dref, ref.size() * 4));
++    HC(hipMemcpy(dref, ref.data(), ref.size() * 4, hipMemcpyHostToDevice));
++    Rows r;
++    rows_alloc(r, 16, N, K, stacked ? 2 : 1);
++    int8_t* wq;
++    HC(hipMalloc(&wq, (size_t)N * K));
++    for (int path = 0; path < P_N; path++) {
++      const std::vector<int> Ts = path == P_GEMV ? std::vector<int>{1, 2, 4, 8} : path == P_NT ? std::vector<int>{1, 2, 4, 8, 16} : std::vector<int>{0};
++      for (int T : Ts) {
++        const size_t nb = out_bytes(path, w, T);
++        std::vector<uint8_t> a(nb), b(nb);
++        int b0, b1;
++        // the code
++        bias_of(c, false, b0, b1);
++        if (path == P_GEMV) rows_write_xb(r, b0, b1);
++        int rc = -99;
++        with_policy(c, m, [&](auto tag) { rc = launch_path<typename decltype(tag)::type>(path, w, w.d, r, T, wq, 0); });
++        HC(hipDeviceSynchronize());
++        HC(hipMemcpy(a.data(), path == P_WDEC8 ? (void*)wq : r.y, nb, hipMemcpyDeviceToHost));
++        // the oracle
++        bias_of(c, true, b0, b1);
++        if (path == P_GEMV) rows_write_xb(r, b0, b1);
++        HC(hipMemset(r.y, 0, nb));
++        HC(hipMemset(wq, 0, (size_t)N * K));
++        Weight wr = w;
++        wr.m = m;
++        const int rc2 = launch_path<RateRef366>(path, wr, dref, r, T, wq, 0);
++        HC(hipDeviceSynchronize());
++        HC(hipMemcpy(b.data(), path == P_WDEC8 ? (void*)wq : r.y, nb, hipMemcpyDeviceToHost));
++        size_t nd = 0;
++        for (size_t i = 0; i < nb; i++) nd += a[i] != b[i];
++        bool zero = true;
++        for (size_t i = 0; i < nb && zero; i++) zero = b[i] == 0;
++        const bool ok = rc == RAD_OK && rc2 == RAD_OK && nd == 0 && !zero;
++        if (!ok) FAILS++;
++        std::printf("check %-4s K%-4g %-5s %s T %2d: rc %d / %d, %zu of %zu bytes differ%s %s\n", CODE_NAMES[c], m / 16.0,
++                    PATH_NAMES[path], stacked ? "stacked" : "plain  ", T, rc, rc2, nd, nb, zero ? " (oracle all zero)" : "",
++                    ok ? "ok" : "FAIL");
++      }
++    }
++    HC(hipFree(wq));
++    HC(hipFree(dref));
++    rows_free(r);
++    weight_free(w);
++  }
++}
++
++// ------------------------------------------------------------------------------------------------ timing
++struct Shape { const char* name; int N, K; bool stacked; };
++static const Shape SHAPES[] = {
++    {"gate_up", 34816, 5120, true}, {"down", 5120, 17408, false}, {"qkv", 8192, 5120, false},
++    {"moe1536", 1536, 2048, false},   // one expert's shape (dense launch; the routed kernels are not this path)
++};
++
++static std::vector<std::string> split(const std::string& v) {
++  std::vector<std::string> o;
++  size_t p = 0;
++  while (p <= v.size()) { size_t q = v.find(',', p); if (q == std::string::npos) q = v.size(); if (q > p) o.push_back(v.substr(p, q - p)); p = q + 1; }
++  return o;
++}
++
++int main(int argc, char** argv) {
++  std::string codes_s = "mad,l24,lut,w2", K_s = "2,2.5,3,4", paths_s = "gemv,nt,wdec8", T_s = "1,2,4,8,16", shapes_s = "gate_up,down,qkv",
++              out_s = "codes366.jsonl";
++  int reps = 50, passes = 3, do_check = 1, do_time = 1;
++  for (int i = 1; i + 1 < argc; i += 2) {
++    const std::string k = argv[i], v = argv[i + 1];
++    if (k == "--codes") codes_s = v;
++    else if (k == "--K") K_s = v;
++    else if (k == "--paths") paths_s = v;
++    else if (k == "--T") T_s = v;
++    else if (k == "--shapes") shapes_s = v;
++    else if (k == "--reps") reps = std::atoi(v.c_str());
++    else if (k == "--passes") passes = std::atoi(v.c_str());
++    else if (k == "--check") do_check = std::atoi(v.c_str());
++    else if (k == "--time") do_time = std::atoi(v.c_str());
++    else if (k == "--lut") LUT_DIR = v;
++    else if (k == "--out") out_s = v;
++    else { std::fprintf(stderr, "unknown %s\n", k.c_str()); return 2; }
++  }
++  hipDeviceProp_t pr;
++  HC(hipGetDeviceProperties(&pr, 0));
++  std::printf("device 0: %s (%s), %d CUs\n", pr.name, pr.gcnArchName, pr.multiProcessorCount);
++  if (std::strncmp(pr.gcnArchName, "gfx1201", 7)) { std::fprintf(stderr, "not gfx1201: refusing\n"); return 2; }
++  std::vector<int> codes, Ts, paths;
++  std::vector<double> Ks;
++  for (auto& s : split(codes_s)) for (int c = 0; c < C_N; c++) if (s == CODE_NAMES[c]) codes.push_back(c);
++  for (auto& s : split(K_s)) Ks.push_back(std::atof(s.c_str()));
++  for (auto& s : split(T_s)) Ts.push_back(std::atoi(s.c_str()));
++  for (auto& s : split(paths_s)) for (int p = 0; p < P_N; p++) if (s == PATH_NAMES[p]) paths.push_back(p);
++
++  if (do_check) {
++    for (int c : codes) {
++      if (c == C_LUT && !load_lut(Ks[0])) return 2;
++      if (c != C_MAD && c != C_LUT) {
++        const int bad = check_states(c);
++        std::printf("states %-4s: %d differ %s\n", CODE_NAMES[c], bad, bad ? "FAIL" : "ok");
++        if (bad) FAILS++;
++      }
++      for (double K : Ks) {
++        const int m = (int)std::lround(K * 16);
++        if (c == C_LUT) {
++          if (!load_lut(K)) return 2;
++          const int bad = check_states(c);
++          std::printf("states %-4s K%g: %d differ %s\n", CODE_NAMES[c], K, bad, bad ? "FAIL" : "ok");
++          if (bad) FAILS++;
++        }
++        check_kernels(c, m);
++      }
++    }
++    std::printf("checks: %s (%d failed)\n", FAILS ? "FAIL" : "PASS", FAILS);
++    if (FAILS) return 1;
++  }
++  if (!do_time) return 0;
++
++  FILE* out = std::fopen(out_s.c_str(), "w");
++  std::vector<hipEvent_t> ev((size_t)2 * reps);
++  for (auto& e : ev) HC(hipEventCreate(&e));
++  hipStream_t st;
++  HC(hipStreamCreate(&st));
++  for (auto& sn : split(shapes_s)) {
++    const Shape* sh = nullptr;
++    for (auto& s : SHAPES) if (sn == s.name) sh = &s;
++    if (!sh) { std::fprintf(stderr, "unknown shape %s\n", sn.c_str()); return 2; }
++    for (double K : Ks) {
++      const int m = (int)std::lround(K * 16);
++      Weight w;
++      weight_alloc(w, sh->N, sh->K, m, sh->stacked, 256u << 20, nullptr);
++      Rows r;
++      rows_alloc(r, 16, sh->N, sh->K, sh->stacked ? 2 : 1);
++      rows_write_xb(r, 126, 126);
++      int8_t* wq;
++      HC(hipMalloc(&wq, (size_t)sh->N * sh->K));
++      for (int path : paths) {
++        const std::vector<int> Tp = path == P_WDEC8 ? std::vector<int>{0} : Ts;
++        for (int T : Tp) {
++          if (path == P_GEMV && T > 8) continue;
++          for (int pass = 0; pass < passes; pass++)
++            for (size_t ci = 0; ci < codes.size(); ci++) {
++              const int c = codes[(ci + pass) % codes.size()];
++              if (c == C_LUT && !load_lut(K)) return 2;
++              std::vector<float> t;
++              int rc = RAD_OK;
++              with_policy(c, m, [&](auto tag) {
++                using R = typename decltype(tag)::type;
++                for (int i = 0; i < 3; i++) rc |= launch_path<R>(path, w, w.d + (size_t)(i % w.copies) * w.words, r, T, wq, st);
++                for (int i = 0; i < reps; i++) {   // back to back, an event pair around each launch
++                  HC(hipEventRecord(ev[2 * i], st));
++                  rc |= launch_path<R>(path, w, w.d + (size_t)((i + 3) % w.copies) * w.words, r, T, wq, st);
++                  HC(hipEventRecord(ev[2 * i + 1], st));
++                }
++                HC(hipEventSynchronize(ev[2 * reps - 1]));
++                for (int i = 0; i < reps; i++) {
++                  float ms;
++                  HC(hipEventElapsedTime(&ms, ev[2 * i], ev[2 * i + 1]));
++                  t.push_back(ms * 1000.f);
++                }
++              });
++              if (rc != RAD_OK) { std::fprintf(stderr, "launch rc %d: %s %s K%g T %d\n", rc, CODE_NAMES[c], PATH_NAMES[path], K, T); return 1; }
++              std::sort(t.begin(), t.end());
++              const double med = t[t.size() / 2], mn = t[0];
++              const double bytes = (double)w.words * 4;
++              std::fprintf(out, "{\"code\":\"%s\",\"path\":\"%s\",\"shape\":\"%s\",\"N\":%d,\"Kd\":%d,\"K\":%g,\"T\":%d,\"pass\":%d,\"us\":%.3f,\"us_min\":%.3f,\"GBps\":%.1f,\"copies\":%d}\n",
++                           CODE_NAMES[c], PATH_NAMES[path], sh->name, sh->N, sh->K, K, T, pass, med, mn, bytes / med * 1e-3, w.copies);
++              std::fflush(out);
++              std::printf("%-4s %-5s %-8s K%-4g T %2d pass %d: %9.2f us (min %9.2f) %7.1f GB/s\n", CODE_NAMES[c], PATH_NAMES[path], sh->name, K, T,
++                          pass, med, mn, bytes / med * 1e-3);
++            }
++        }
++      }
++      HC(hipFree(wq));
++      rows_free(r);
++      weight_free(w);
++    }
++  }
++  std::fclose(out);
++  return 0;
++}
+diff --git a/plugins/ktqi/tests/prog355.h b/plugins/ktqi/tests/prog355.h
+new file mode 100644
+index 0000000..2c5794e
+--- /dev/null
++++ b/plugins/ktqi/tests/prog355.h
+@@ -0,0 +1,248 @@
++// Copied verbatim from radiance-ktq-research experiments/355-code-search/src/prog355.h (w366 prototype: the CPU reference of the candidate codes).
++#include <cstdlib>
++// prog355.h (w355, INDEX #343) -- the decode-program space: a code is a short gfx1201 op sequence that maps a trellis
++// state s (L <= 24 bits) to one or two int8-grid values. Plain C++ / HIP: the same function is the CPU reference, the
++// enumerator's table builder and (with a constexpr Prog) the GPU bench's decode (gpu/bench355.hip), so a finalist is a
++// code-gen parameter and the device result is checked byte for byte against this file.
++//
++// Program (all arithmetic mod 2^32):
++//   u  = s >> I                                   hash input (I = 0..7; the dropped low bits are the newest trellis bits)
++//   t  = u * A + B                                v_mad_u32_u24 (A < 2^24, u < 2^24)                         [1 VALU]
++//   t  = op_j(t, s) for j = 0..2 (NONE or one of):
++//     ADDC  a c : t += (s & (2^a - 1)) * c        new bits times a second multiplier (ubfe + v_mad_u32_u24)  [2]
++//     FLIP  a c : t ^= -((s >> a) & 1) & c        sign / complement by one state bit (v_bfe_i32 + xor [+ and]) [2 | 3]
++//     XSR   a   : t ^= t >> a                     (v_lshrrev + v_xor)                                         [2]
++//     XSL   a   : t ^= t << a                     (v_lshlrev + v_xor)                                         [2]
++//     ROT   a   : t ^= rotr(t, a)                 (v_alignbit + v_xor)                                        [2]
++//     ADDSL a   : t += t << a                     (v_lshl_add_u32)                                            [1]
++//     REMAD a c : t += bfe(t, a, 24) * c          (v_bfe_u32 + v_mad_u32_u24)                                 [2]
++//     XORS  a   : t ^= s << a                     (v_lshlrev + v_xor)                                         [2]
++//   terminal:
++//     BS   M    : w = t & M                       byte-sum read: GEMV sudot4(w, x*0x01010101), prefill v_sad_u8 [1 + sum]
++//     PERM M T  : w = perm(T, t & M)              v_perm_b32 LUT of 8 bytes T[0..7]; M selects 3-bit fields   [2 + sum]
++//   V = 1: q  = bytesum(w) - OFF                  OFF = floor(bytesum(Mmax) / 2) (Mmax = per-byte maximum)
++//   V = 2: q0 = byte0 + byte2 - OFF0, q1 = byte1 + byte3 - OFF1   (pair code: one state, two weights; sudot4(w, (x0, x1, x0, x1)))
++// mad (production, common/ktqi_decode.h) = {V 1, I 0, A 0xD0474B, B 0x2545F491, no ops, BS 0x3F3F3F3F}: q = bytesum - 126.
++// Values must lie in [-127, 127] (int8 compute everywhere; no wider-than-int8 codes, user 12-05): prog_valid() checks.
++//
++// w359 (INDEX #347) extensions -- multi-weight decodes; a zero-initialised extension keeps every run1 program unchanged:
++//   V = 4: one state, four weights; value v reads byte v of every terminal word (V = 2: bytes v, v + 2; V = 1: all four).
++//   W terminal words (1..4): word 0 = t (after the ops); word j >= 1 derives from u / the previous raw word by one kind:
++//     MADU  w_j = u * A_j + B_j                       v_mad_u32_u24                                              [1]
++//     MADT  w_j = (w_{j-1} mod 2^24) * A_j + B_j      v_mad_u32_u24 on the previous word (carry-nonlinear chain) [1]
++//     MADH  w_j = ((w_{j-1} >> a) mod 2^24) * A_j + B_j   v_lshrrev / v_bfe + v_mad_u32_u24                       [2]
++//     ROT   w_j = rotr(w_{j-1}, a)                    v_alignbit (new fields from the same bits)                  [1]
++//   each word masked (BS: Mw) or perm'd (PERM: one table T, per-word selector); the GEMV runs one sudot4 a word against
++//   (x0..x3) (V = 4), (x0, x1, x0, x1) (V = 2) or the broadcast (V = 1), accumulating: value v = sum over words of its bytes.
++//   LUT terminal (lead 12-13, QTIP HYB-style): idx = (t >> lsh) & (2^lb - 1) indexes a fitted table of 2^lb entries x V int8
++//     values (lb 8..12, table <= 4 KiB, kept in LDS): one v_bfe + one address op + one ds_read + one sudot4 a state. The
++//     table is data (spec key F=, int8 [2^lb][V]); the program only defines the index map. Stored on the device as q + 128
++//     bytes (offset 128) so the GEMV keeps mad's unsigned-word sudot4 + folded bias.
++#pragma once
++#include <stdint.h>
++#ifdef __HIPCC__
++#define P355_HD __host__ __device__ __forceinline__ constexpr
++#else
++#define P355_HD inline constexpr
++#endif
++
++enum P355Op : uint8_t { OP_NONE = 0, OP_ADDC, OP_FLIP, OP_XSR, OP_XSL, OP_ROT, OP_ADDSL, OP_REMAD, OP_XORS, OP_COUNT };
++enum P355Term : uint8_t { TERM_BS = 0, TERM_PERM = 1, TERM_LUT = 2 };
++enum P355Word : uint8_t { WK_NONE = 0, WK_MADU, WK_MADT, WK_MADH, WK_ROT, WK_COUNT };
++
++struct P355Step { uint8_t kind, a; uint32_t c; };
++struct Prog {
++  uint8_t V, I;                 // values per state (1 / 2), hash-input shift
++  uint32_t A, B;                // the multiply-add (A < 2^24)
++  P355Step op[3];
++  uint8_t term;                 // TERM_BS / TERM_PERM
++  uint32_t M;                   // BS: the byte mask; PERM: the selector mask (bytes 0 / 7: 3-bit fields or a constant T[0])
++  uint32_t Tlo, Thi;            // PERM table T[0..3] = Tlo bytes, T[4..7] = Thi bytes (each byte <= 63)
++  // w359: zero = run1's single-word program
++  uint8_t W;                    // terminal words 1..4 (0 means 1)
++  uint8_t wk, wa;               // derivation of words 1..W-1 (P355Word) and its shift (MADH / ROT)
++  uint32_t wA[3], wB[3];        // word j = 1..3 constants (MADU / MADT / MADH)
++  uint32_t Mw[3];               // word j = 1..3 mask (BS) / selector (PERM)
++  uint8_t lb, lsh;              // LUT terminal: idx = (t >> lsh) & (2^lb - 1)
++};
++P355_HD int prog_nw(const Prog& P) { return P.W ? P.W : 1; }
++P355_HD uint32_t prog_mask(const Prog& P, int j) { return j == 0 ? P.M : P.Mw[j - 1]; }
++
++P355_HD uint32_t p355_rotr(uint32_t x, int r) { r &= 31; return r ? (x >> r) | (x << (32 - r)) : x; }
++P355_HD uint32_t p355_perm(uint32_t hi, uint32_t lo, uint32_t sel) {   // v_perm_b32 for selectors 0..7 (all this file emits)
++#if defined(__HIP_DEVICE_COMPILE__)
++  if (!__builtin_is_constant_evaluated()) return __builtin_amdgcn_perm(hi, lo, sel);   // one v_perm_b32 (the loop below is not matched)
++#endif
++  uint32_t r = 0;
++  for (int i = 0; i < 4; i++) {
++    const uint32_t b = (sel >> (8 * i)) & 0xFF;
++    const uint32_t v = b < 4 ? (lo >> (8 * b)) & 0xFF : (hi >> (8 * (b - 4))) & 0xFF;
++    r |= v << (8 * i);
++  }
++  return r;
++}
++
++// t after the multiply-add and the ops (the hash). Pure function of s.
++P355_HD uint32_t prog_hash(const Prog& P, uint32_t s) {
++  const uint32_t u = (s >> P.I) & 0xFFFFFFu;
++  uint32_t t = u * (P.A & 0xFFFFFFu) + P.B;
++#ifdef __HIPCC__
++#pragma unroll
++#endif
++  for (int j = 0; j < 3; j++) {
++    const P355Step o = P.op[j];
++    switch (o.kind) {
++      case OP_ADDC: t += (s & ((1u << o.a) - 1u)) * (o.c & 0xFFFFFFu); break;
++      case OP_FLIP: t ^= (0u - ((s >> o.a) & 1u)) & o.c; break;
++      case OP_XSR: t ^= t >> o.a; break;
++      case OP_XSL: t ^= t << o.a; break;
++      case OP_ROT: t ^= p355_rotr(t, o.a); break;
++      case OP_ADDSL: t += t << o.a; break;
++      case OP_REMAD: t += ((t >> o.a) & 0xFFFFFFu) * (o.c & 0xFFFFFFu); break;
++      case OP_XORS: t ^= s << o.a; break;
++      default: break;
++    }
++  }
++  return t;
++}
++// Raw word j >= 1 from u = s >> I and the previous raw word.
++P355_HD uint32_t prog_wderive(const Prog& P, uint32_t s, uint32_t prev, int j) {
++  const uint32_t u = (s >> P.I) & 0xFFFFFFu;
++  switch (P.wk) {
++    case WK_MADU: return u * (P.wA[j - 1] & 0xFFFFFFu) + P.wB[j - 1];
++    case WK_MADT: return (prev & 0xFFFFFFu) * (P.wA[j - 1] & 0xFFFFFFu) + P.wB[j - 1];
++    case WK_MADH: return ((prev >> P.wa) & 0xFFFFFFu) * (P.wA[j - 1] & 0xFFFFFFu) + P.wB[j - 1];
++    case WK_ROT: return p355_rotr(prev, P.wa);
++    default: return prev;
++  }
++}
++// Terminal of one raw word: BS mask / PERM lookup.
++P355_HD uint32_t prog_term(const Prog& P, uint32_t t, uint32_t M) {
++  if (P.term == TERM_PERM) return p355_perm(P.Thi, P.Tlo, t & M);
++  return t & M;
++}
++// The 32-bit word whose bytes are summed (V = 1) or paired (V = 2): word 0. LUT: the table index. Pure function of s.
++P355_HD uint32_t prog_word(const Prog& P, uint32_t s) {
++  const uint32_t t = prog_hash(P, s);
++  if (P.term == TERM_LUT) return (t >> P.lsh) & ((1u << P.lb) - 1u);
++  return prog_term(P, t, P.M);
++}
++// All W terminal words (non-LUT).
++P355_HD void prog_words(const Prog& P, uint32_t s, uint32_t* w) {
++  uint32_t t = prog_hash(P, s); w[0] = prog_term(P, t, P.M);
++  for (int j = 1; j < prog_nw(P); j++) { t = prog_wderive(P, s, t, j); w[j] = prog_term(P, t, P.Mw[j - 1]); }
++}
++// Which value byte i of a word feeds (i mod V).
++// Per-byte maxima of the word (what bytesum can reach) and the offsets.
++P355_HD uint32_t prog_bytemax(const Prog& P, int i, int j = 0) {
++  const uint32_t mb = (prog_mask(P, j) >> (8 * i)) & 0xFF;
++  if (P.term == TERM_BS) return mb;
++  uint32_t m = 0;   // PERM: max of T over the selectors this byte can take (sel = field & mb, mb in {0, 7}: 0 -> T[0])
++  for (uint32_t f = 0; f < 8; f++) {
++    const uint32_t sel = f & mb;
++    const uint32_t v = sel < 4 ? (P.Tlo >> (8 * sel)) & 0xFF : (P.Thi >> (8 * (sel - 4))) & 0xFF;
++    if (v > m) m = v;
++  }
++  return m;
++}
++P355_HD uint32_t prog_bytemin(const Prog& P, int i, int j = 0) {
++  if (P.term == TERM_BS) return 0;
++  const uint32_t mb = (prog_mask(P, j) >> (8 * i)) & 0xFF; uint32_t m = 255;
++  for (uint32_t f = 0; f < 8; f++) {
++    const uint32_t sel = f & mb;
++    const uint32_t v = sel < 4 ? (P.Tlo >> (8 * sel)) & 0xFF : (P.Thi >> (8 * (sel - 4))) & 0xFF;
++    if (v < m) m = v;
++  }
++  return m;
++}
++// V = 1: OFF = floor((min + max) / 2) of the byte sum. V = 2: per value (bytes 0 + 2, 1 + 3). w359: V = 4 byte v; summed over
++// the W words. LUT: 128 (table bytes are q + 128).
++P355_HD void prog_range(const Prog& P, int v, int& lo, int& hi) {
++  lo = 0; hi = 0;
++  for (int j = 0; j < prog_nw(P); j++)
++    for (int i = v; i < 4; i += P.V) { lo += (int)prog_bytemin(P, i, j); hi += (int)prog_bytemax(P, i, j); }
++}
++P355_HD int prog_off(const Prog& P, int v) {
++  if (P.term == TERM_LUT) return 128;
++  int lo = 0, hi = 0; prog_range(P, v, lo, hi);
++  return (lo + hi) / 2;
++}
++P355_HD uint32_t p355_bytesum(uint32_t w) { return (w & 0xFF) + ((w >> 8) & 0xFF) + ((w >> 16) & 0xFF) + (w >> 24); }
++
++// The value(s) of state s: q[0..V-1]. off[] from prog_off (hoisted by callers). LUT: lut = the table bytes (q + 128, [2^lb][V]).
++P355_HD void prog_q(const Prog& P, uint32_t s, const int* off, int* q, const uint8_t* lut = nullptr) {
++  if (P.term == TERM_LUT) { const uint32_t idx = prog_word(P, s); for (int v = 0; v < P.V; v++) q[v] = (int)lut[idx * P.V + v] - off[v]; return; }
++  if (prog_nw(P) == 1) {
++    const uint32_t w = prog_word(P, s);
++    if (P.V == 1) { q[0] = (int)p355_bytesum(w) - off[0]; return; }
++    if (P.V == 2) { q[0] = (int)((w & 0xFF) + ((w >> 16) & 0xFF)) - off[0]; q[1] = (int)(((w >> 8) & 0xFF) + (w >> 24)) - off[1]; return; }
++  }
++  uint32_t w[4] = {0, 0, 0, 0}; prog_words(P, s, w);
++  for (int v = 0; v < P.V; v++) {
++    int a = 0;
++    for (int j = 0; j < prog_nw(P); j++) for (int i = v; i < 4; i += P.V) a += (int)((w[j] >> (8 * i)) & 0xFF);
++    q[v] = a - off[v];
++  }
++}
++
++// Range check: every value within [-127, 127] by construction (byte extremes), PERM tables <= 63 a byte.
++inline bool prog_valid(const Prog& P, int L) {
++  if (P.V != 1 && P.V != 2 && P.V != 4) return false;
++  if (P.A >= (1u << 24) || P.I > 7 || L - P.I > 24) return false;
++  for (int j = 0; j < 3; j++) {
++    const P355Step o = P.op[j];
++    if (o.kind >= OP_COUNT) return false;
++    if ((o.kind == OP_ADDC || o.kind == OP_REMAD) && o.c >= (1u << 24)) return false;
++    if (o.kind == OP_ADDC && (o.a < 1 || o.a > 8)) return false;
++    if ((o.kind == OP_XSR || o.kind == OP_XSL || o.kind == OP_ROT || o.kind == OP_ADDSL) && (o.a < 1 || o.a > 31)) return false;
++    if (o.kind == OP_REMAD && (o.a < 1 || o.a > 31)) return false;
++    if (o.kind == OP_FLIP && o.a >= 24) return false;
++    if (o.kind == OP_XORS && o.a > 31) return false;
++  }
++  const int nw = prog_nw(P);
++  if (nw < 1 || nw > 4) return false;
++  if (nw > 1) {
++    if (P.wk == WK_NONE || P.wk >= WK_COUNT || P.term == TERM_LUT) return false;
++    if ((P.wk == WK_MADH && (P.wa < 1 || P.wa > 8)) || (P.wk == WK_ROT && (P.wa < 1 || P.wa > 31))) return false;
++    for (int j = 1; j < nw; j++) if (P.wA[j - 1] >= (1u << 24)) return false;
++  }
++  if (P.term == TERM_LUT) {   // 4 KiB cap (search space); CS355_LUT_MAXLB=14 lifts it for the #355 table-size test (CPU keff / lutfit only)
++    static const int maxlb = [] { const char* e = getenv("CS355_LUT_MAXLB"); return e ? atoi(e) : 12; }();
++    return P.lb >= 8 && P.lb <= maxlb && P.lsh + P.lb <= 32 && ((P.V << P.lb) <= (4096 << (maxlb - 12)));
++  }
++  if (P.term > TERM_LUT) return false;
++  if (P.term == TERM_PERM) {
++    for (int j = 0; j < nw; j++) for (int i = 0; i < 4; i++) { const uint32_t mb = (prog_mask(P, j) >> (8 * i)) & 0xFF; if (mb != 0 && mb != 7) return false; }
++    for (int i = 0; i < 4; i++) if (((P.Tlo >> (8 * i)) & 0xFF) > 63 || ((P.Thi >> (8 * i)) & 0xFF) > 63) return false;
++  }
++  for (int v = 0; v < P.V; v++) {
++    const int off = prog_off(P, v); int lo = 0, hi = 0; prog_range(P, v, lo, hi);
++    if (hi - off > 127 || lo - off < -127) return false;
++  }
++  return true;
++}
++
++// gfx1201 VALU per weight of the c1 byte-sum GEMV (hand count; the GPU bench is the arbiter). mad = 4.25:
++// state extraction 1.25 (ubfe + a quarter alignbit), mad24 1, and 1, sudot4 1. V = 2 / 4: the per-state work is shared by V weights.
++// w359: every extra terminal word costs its derivation (MADU / MADT / ROT 1, MADH 2) + and (+ perm) + sudot4; the LUT terminal
++// costs bfe + address + sudot4 = 3 VALU (+ one LDS read a state, prog_lds) instead of and + sudot4 = 2.
++inline int prog_wk_cost(int wk) { return wk == WK_MADH ? 2 : wk == WK_NONE ? 0 : 1; }
++inline int prog_extra_ops(const Prog& P) {   // VALU a state beyond mad's 4.25 (integer)
++  int c = 0;
++  for (int j = 0; j < 3; j++) {
++    const P355Step o = P.op[j];
++    if (o.kind == OP_NONE) continue;
++    c += o.kind == OP_ADDSL ? 1 : (o.kind == OP_FLIP && o.c != 0xFFFFFFFFu) ? 3 : 2;
++  }
++  if (P.term == TERM_LUT) return c + 1;
++  const int nw = prog_nw(P), per = P.term == TERM_PERM ? 3 : 2;
++  return c + (P.term == TERM_PERM ? 1 : 0) + (nw - 1) * (per + prog_wk_cost(P.wk));
++}
++inline double prog_valu(const Prog& P) { return (4.25 + prog_extra_ops(P)) / P.V; }
++inline double prog_lds(const Prog& P) { return P.term == TERM_LUT ? 1.0 / P.V : 0.0; }   // LDS reads a weight
++
++inline Prog prog_mad() {
++  Prog P = {};
++  P.V = 1; P.I = 0; P.A = 0xD0474Bu; P.B = 0x2545F491u; P.term = TERM_BS; P.M = 0x3F3F3F3Fu;
++  return P;
++}
+-- 
+2.56.0
+

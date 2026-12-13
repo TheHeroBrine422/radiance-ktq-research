@@ -1,0 +1,59 @@
+ktqi 0.4.0 -- KTQ's dense linear (ktqi_dense) and MoE ops on gfx1201: any rate in 1/8 steps, mad, f16 WMMA, A8 two-pass prefill on mad (build nogit); device AMD Radeon RX 9070 XT gfx1201; rate K2 mad, a / y bf16, 100 reps
+shape         N      K     M  mode        us_med     us_min TFLOP/s
+gate_up   34816   5120     1  f16          122.0      109.1     2.9  y ab69cddff1f860a3
+gate_up   34816   5120     1  a8q           95.9       91.8     3.7  y a9ccf20cb6c152dc
+gate_up   34816   5120     2  f16          118.2      117.0     6.0  y ae2388c64a4c844c
+gate_up   34816   5120     2  a8q          101.8       99.8     7.0  y 434aa51d71b0d0f8
+gate_up   34816   5120     4  f16          120.8      118.7    11.8  y 28031ec57a7a8f84
+gate_up   34816   5120     4  a8q          161.6      157.0     8.8  y b91b8183ad464e3e
+gate_up   34816   5120     8  f16          122.2      118.7    23.3  y 0b5ddd9b343fb0d2
+gate_up   34816   5120     8  a8q          245.4      232.4    11.6  y 727d7c110617df31
+gate_up   34816   5120    16  f16          126.0      123.0    45.3  y 5fa94524e1f2fbed
+down       5120  17408     1  f16           69.4       67.6     2.6  y 0699e1443532c095
+down       5120  17408     1  a8q           55.7       55.2     3.2  y a053da1eabbb24c5
+down       5120  17408     2  f16           80.5       79.2     4.4  y 90562eb97eb2fe69
+down       5120  17408     2  a8q           66.9       58.7     5.3  y 381c48c79ebd893e
+down       5120  17408     4  f16           69.4       68.8    10.3  y c84d253d085751e6
+down       5120  17408     4  a8q           89.8       88.7     7.9  y 79ebf055a6dc8de9
+down       5120  17408     8  f16           70.8       69.9    20.1  y d7901880ee87c8de
+down       5120  17408     8  a8q          133.0      127.5    10.7  y a192fbbad886fba3
+down       5120  17408    16  f16           75.1       73.2    38.0  y 655adf4c6bad0969
+gdn_qkv   10240   5120     1  f16           45.8       44.9     2.3  y a14c5fecfa129e62
+gdn_qkv   10240   5120     1  a8q           38.4       37.8     2.7  y 9d4a1fc281fbbcec
+gdn_qkv   10240   5120     2  f16           52.0       51.3     4.0  y 4ccbb1e07a59b1c2
+gdn_qkv   10240   5120     2  a8q           45.1       44.2     4.6  y da007bf075cb5df0
+gdn_qkv   10240   5120     4  f16           53.4       47.4     7.8  y fc4fcdb8d5d597b7
+gdn_qkv   10240   5120     4  a8q           57.4       56.6     7.3  y bf4a1b2be927e40e
+gdn_qkv   10240   5120     8  f16           47.9       47.0    17.5  y b05b2441f154ec31
+gdn_qkv   10240   5120     8  a8q           82.6       81.2    10.2  y 97c988423e773848
+gdn_qkv   10240   5120    16  f16           50.3       49.7    33.4  y 8f7fd621a706a6b1
+ktqi 0.4.0 -- KTQ's dense linear (ktqi_dense) and MoE ops on gfx1201: any rate in 1/8 steps, mad, f16 WMMA, A8 two-pass prefill on mad (build nogit); device AMD Radeon RX 9070 XT gfx1201; rate K3 mad, a / y bf16, 100 reps
+shape         N      K     M  mode        us_med     us_min TFLOP/s
+gate_up   34816   5120     1  f16          134.1      132.1     2.7  y b3649be0451972a1
+gate_up   34816   5120     1  a8q          148.6      147.1     2.4  y ea5120e0695a088e
+gate_up   34816   5120     2  f16          134.2      132.5     5.3  y 710d44b16440b093
+gate_up   34816   5120     2  a8q          137.4      131.8     5.2  y 480035ea87c7fc00
+gate_up   34816   5120     4  f16          136.0      134.9    10.5  y 8b9b9b77a44499e0
+gate_up   34816   5120     4  a8q          166.1      159.8     8.6  y 80cde857ecd7790d
+gate_up   34816   5120     8  f16          138.7      136.9    20.6  y 5776e2660cb4ff66
+gate_up   34816   5120     8  a8q          284.6      270.9    10.0  y a6392b7e96f58c65
+gate_up   34816   5120    16  f16          147.4      144.4    38.7  y 955557ddd8000697
+down       5120  17408     1  f16           71.7       70.7     2.5  y d276dc0234537a45
+down       5120  17408     1  a8q           77.6       75.9     2.3  y 04a2edce86b15a8e
+down       5120  17408     2  f16           80.3       79.2     4.4  y 083269533ff88721
+down       5120  17408     2  a8q           76.5       75.0     4.7  y 28066b552b916fe8
+down       5120  17408     4  f16           75.4       73.6     9.5  y 4fd2c6aab0edaf8e
+down       5120  17408     4  a8q           92.7       90.9     7.7  y 5dedc6db7ac25529
+down       5120  17408     8  f16           78.1       76.8    18.3  y 9a4dd9a53c7cf952
+down       5120  17408     8  a8q          149.8      145.6     9.5  y c08f664f6a16c2f6
+down       5120  17408    16  f16           85.2       83.5    33.5  y 2a5499257cadb67f
+gdn_qkv   10240   5120     1  f16           47.1       46.4     2.2  y 74e89ddf7b50efa2
+gdn_qkv   10240   5120     1  a8q           48.6       47.6     2.2  y 66851ba2a4791064
+gdn_qkv   10240   5120     2  f16           53.0       52.2     4.0  y c60620c3ccab1c88
+gdn_qkv   10240   5120     2  a8q           50.7       48.8     4.1  y 6b6c5aa8a3acbf56
+gdn_qkv   10240   5120     4  f16           53.1       48.5     7.9  y 5af8243ec5d3945a
+gdn_qkv   10240   5120     4  a8q           59.7       57.8     7.0  y 3548e7a025d5d507
+gdn_qkv   10240   5120     8  f16           50.7       49.1    16.5  y fa4082b8dc78dd30
+gdn_qkv   10240   5120     8  a8q           92.6       90.8     9.1  y cc2ff0a6a2d02007
+gdn_qkv   10240   5120    16  f16           53.8       52.9    31.2  y a95bd0e9ee42beda
+EXIT 0

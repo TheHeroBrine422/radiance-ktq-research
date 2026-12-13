@@ -19,8 +19,8 @@ for line in open(sys.argv[1]):
             if cur: kern[cur] = []
         elif cur: kern[cur].append(('LABEL', name))
         continue
-    if cur and line.startswith('\t'):
-        kern[cur].append(('I', line.strip()))
+    if cur and '\t' in line:
+        kern[cur].append(('I', line.split('\t', 1)[1].strip()))
 for name, body in kern.items():
     c, K, pl = want[name]
     lab = {}; ins = []

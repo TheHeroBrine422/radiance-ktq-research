@@ -1,0 +1,109 @@
+From f40a1bcbfcb9e717633a6a7bf2ee9bed9bab051b Mon Sep 17 00:00:00 2001
+From: Hero <caleb@calebgj.io>
+Date: Sun, 13 Dec 2026 11:55:39 +0000
+Subject: [PATCH 3/3] wip(ktqi): w366 bench -- codes interleaved launch by
+ launch, the 27B trunk shapes
+
+---
+ plugins/ktqi/tests/bench_codes366.hip | 64 ++++++++++++++++-----------
+ 1 file changed, 39 insertions(+), 25 deletions(-)
+
+diff --git a/plugins/ktqi/tests/bench_codes366.hip b/plugins/ktqi/tests/bench_codes366.hip
+index 94071ae..57c464a 100644
+--- a/plugins/ktqi/tests/bench_codes366.hip
++++ b/plugins/ktqi/tests/bench_codes366.hip
+@@ -443,6 +443,9 @@ struct Shape { const char* name; int N, K; bool stacked; };
+ static const Shape SHAPES[] = {
+     {"gate_up", 34816, 5120, true}, {"down", 5120, 17408, false}, {"qkv", 8192, 5120, false},
+     {"moe1536", 1536, 2048, false},   // one expert's shape (dense launch; the routed kernels are not this path)
++    // the rest of Qwen3.8-27B's trunk (bench_twopass's list): the layer sums
++    {"gdn_qkv", 10240, 5120, false}, {"gdn_z", 6144, 5120, false}, {"attn_qg", 12288, 5120, false},
++    {"attn_k", 1024, 5120, false}, {"attn_o", 5120, 6144, false},   // attn_v = attn_k, ssm_out = attn_o
+ };
+ 
+ static std::vector<std::string> split(const std::string& v) {
+@@ -507,7 +510,7 @@ int main(int argc, char** argv) {
+   if (!do_time) return 0;
+ 
+   FILE* out = std::fopen(out_s.c_str(), "w");
+-  std::vector<hipEvent_t> ev((size_t)2 * reps);
++  std::vector<hipEvent_t> ev((size_t)2 * reps * C_N);
+   for (auto& e : ev) HC(hipEventCreate(&e));
+   hipStream_t st;
+   HC(hipStreamCreate(&st));
+@@ -528,30 +531,40 @@ int main(int argc, char** argv) {
+         const std::vector<int> Tp = path == P_WDEC8 ? std::vector<int>{0} : Ts;
+         for (int T : Tp) {
+           if (path == P_GEMV && T > 8) continue;
+-          for (int pass = 0; pass < passes; pass++)
+-            for (size_t ci = 0; ci < codes.size(); ci++) {
+-              const int c = codes[(ci + pass) % codes.size()];
+-              if (c == C_LUT && !load_lut(K)) return 2;
+-              std::vector<float> t;
+-              int rc = RAD_OK;
+-              with_policy(c, m, [&](auto tag) {
+-                using R = typename decltype(tag)::type;
+-                for (int i = 0; i < 3; i++) rc |= launch_path<R>(path, w, w.d + (size_t)(i % w.copies) * w.words, r, T, wq, st);
+-                for (int i = 0; i < reps; i++) {   // back to back, an event pair around each launch
+-                  HC(hipEventRecord(ev[2 * i], st));
+-                  rc |= launch_path<R>(path, w, w.d + (size_t)((i + 3) % w.copies) * w.words, r, T, wq, st);
+-                  HC(hipEventRecord(ev[2 * i + 1], st));
+-                }
+-                HC(hipEventSynchronize(ev[2 * reps - 1]));
+-                for (int i = 0; i < reps; i++) {
+-                  float ms;
+-                  HC(hipEventElapsedTime(&ms, ev[2 * i], ev[2 * i + 1]));
+-                  t.push_back(ms * 1000.f);
+-                }
+-              });
+-              if (rc != RAD_OK) { std::fprintf(stderr, "launch rc %d: %s %s K%g T %d\n", rc, CODE_NAMES[c], PATH_NAMES[path], K, T); return 1; }
+-              std::sort(t.begin(), t.end());
+-              const double med = t[t.size() / 2], mn = t[0];
++          // the codes interleaved launch by launch (one thermal / clock state for all), each launch on its own copy
++          if (std::find(codes.begin(), codes.end(), (int)C_LUT) != codes.end() && !load_lut(K)) return 2;
++          const int nc = (int)codes.size();
++          std::vector<std::function<int(int)>> fn((size_t)nc);
++          for (int ci = 0; ci < nc; ci++)
++            with_policy(codes[ci], m, [&](auto tag) {
++              using R = typename decltype(tag)::type;
++              fn[ci] = [&, path, T](int i) { return launch_path<R>(path, w, w.d + (size_t)(i % w.copies) * w.words, r, T, wq, st); };
++            });
++          int rc = RAD_OK, li = 0;
++          for (int i = 0; i < 20; i++) for (int ci = 0; ci < nc; ci++) rc |= fn[ci](li++);
++          for (int pass = 0; pass < passes; pass++) {
++            std::vector<std::vector<float>> t((size_t)nc);
++            for (int i = 0; i < reps; i++)
++              for (int cj = 0; cj < nc; cj++) {
++                const int ci = (cj + i + pass) % nc, ei = 2 * (i * nc + cj);
++                HC(hipEventRecord(ev[ei], st));
++                rc |= fn[ci](li++);
++                HC(hipEventRecord(ev[ei + 1], st));
++                (void)ci;
++              }
++            HC(hipEventSynchronize(ev[2 * reps * nc - 1]));
++            for (int i = 0; i < reps; i++)
++              for (int cj = 0; cj < nc; cj++) {
++                const int ci = (cj + i + pass) % nc, ei = 2 * (i * nc + cj);
++                float ms;
++                HC(hipEventElapsedTime(&ms, ev[ei], ev[ei + 1]));
++                t[ci].push_back(ms * 1000.f);
++              }
++            if (rc != RAD_OK) { std::fprintf(stderr, "launch rc %d: %s K%g T %d\n", rc, PATH_NAMES[path], K, T); return 1; }
++            for (int ci = 0; ci < nc; ci++) {
++              const int c = codes[ci];
++              std::sort(t[ci].begin(), t[ci].end());
++              const double med = t[ci][t[ci].size() / 2], mn = t[ci][0];
+               const double bytes = (double)w.words * 4;
+               std::fprintf(out, "{\"code\":\"%s\",\"path\":\"%s\",\"shape\":\"%s\",\"N\":%d,\"Kd\":%d,\"K\":%g,\"T\":%d,\"pass\":%d,\"us\":%.3f,\"us_min\":%.3f,\"GBps\":%.1f,\"copies\":%d}\n",
+                            CODE_NAMES[c], PATH_NAMES[path], sh->name, sh->N, sh->K, K, T, pass, med, mn, bytes / med * 1e-3, w.copies);
+@@ -559,6 +572,7 @@ int main(int argc, char** argv) {
+               std::printf("%-4s %-5s %-8s K%-4g T %2d pass %d: %9.2f us (min %9.2f) %7.1f GB/s\n", CODE_NAMES[c], PATH_NAMES[path], sh->name, K, T,
+                           pass, med, mn, bytes / med * 1e-3);
+             }
++          }
+         }
+       }
+       HC(hipFree(wq));
+-- 
+2.56.0
+

@@ -1,0 +1,19 @@
+nt K2 l24 PL0: loop 288 insts, wmma 6, valu 220 (36.7 a wmma = a 16x16 tile, 4.58 a weight a lane), loads 18, ds_load 0
+nt K2 lut PL0: loop 277 insts, wmma 6, valu 160 (26.7 a wmma = a 16x16 tile, 3.33 a weight a lane), loads 18, ds_load 24
+nt K2 mad PL0: loop 300 insts, wmma 6, valu 232 (38.7 a wmma = a 16x16 tile, 4.83 a weight a lane), loads 18, ds_load 0
+nt K2 w2 PL0: loop 373 insts, wmma 6, valu 304 (50.7 a wmma = a 16x16 tile, 6.33 a weight a lane), loads 18, ds_load 0
+nt K2.5 l24 PL0: loop 302 insts, wmma 6, valu 226 (37.7 a wmma = a 16x16 tile, 4.71 a weight a lane), loads 24, ds_load 0
+nt K2.5 l24 PL1: loop 302 insts, wmma 6, valu 226 (37.7 a wmma = a 16x16 tile, 4.71 a weight a lane), loads 24, ds_load 0
+nt K2.5 lut PL0: loop 289 insts, wmma 6, valu 166 (27.7 a wmma = a 16x16 tile, 3.46 a weight a lane), loads 24, ds_load 24
+nt K2.5 mad PL0: loop 314 insts, wmma 6, valu 238 (39.7 a wmma = a 16x16 tile, 4.96 a weight a lane), loads 24, ds_load 0
+nt K2.5 mad PL1: loop 314 insts, wmma 6, valu 238 (39.7 a wmma = a 16x16 tile, 4.96 a weight a lane), loads 24, ds_load 0
+nt K2.5 w2 PL0: loop 385 insts, wmma 6, valu 310 (51.7 a wmma = a 16x16 tile, 6.46 a weight a lane), loads 24, ds_load 0
+nt K3 l24 PL0: loop 317 insts, wmma 6, valu 232 (38.7 a wmma = a 16x16 tile, 4.83 a weight a lane), loads 30, ds_load 0
+nt K3 lut PL0: loop 289 insts, wmma 6, valu 166 (27.7 a wmma = a 16x16 tile, 3.46 a weight a lane), loads 24, ds_load 24
+nt K3 mad PL0: loop 316 insts, wmma 6, valu 232 (38.7 a wmma = a 16x16 tile, 4.83 a weight a lane), loads 30, ds_load 0
+nt K3 w2 PL0: loop 385 insts, wmma 6, valu 310 (51.7 a wmma = a 16x16 tile, 6.46 a weight a lane), loads 24, ds_load 0
+nt K4 l24 PL0: loop 310 insts, wmma 6, valu 232 (38.7 a wmma = a 16x16 tile, 4.83 a weight a lane), loads 24, ds_load 0
+nt K4 lut PL0: loop 285 insts, wmma 6, valu 160 (26.7 a wmma = a 16x16 tile, 3.33 a weight a lane), loads 24, ds_load 24
+nt K4 mad PL0: loop 309 insts, wmma 6, valu 232 (38.7 a wmma = a 16x16 tile, 4.83 a weight a lane), loads 24, ds_load 0
+nt K4 w2 PL0: loop 382 insts, wmma 6, valu 304 (50.7 a wmma = a 16x16 tile, 6.33 a weight a lane), loads 24, ds_load 0
+NTDONE

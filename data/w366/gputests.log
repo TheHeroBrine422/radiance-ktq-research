@@ -1,0 +1,27 @@
+Test project /data/w366/build-k
+    Start 13: ktqi_gpu_test
+1/9 Test #13: ktqi_gpu_test ....................   Passed    6.43 sec
+    Start 14: ktqi_twopass
+2/9 Test #14: ktqi_twopass .....................   Passed   38.83 sec
+    Start 15: ktqi_twopass_nofuse
+3/9 Test #15: ktqi_twopass_nofuse ..............   Passed   38.88 sec
+    Start 16: ktqi_ks
+4/9 Test #16: ktqi_ks ..........................   Passed   24.99 sec
+    Start 17: ktqi_r16
+5/9 Test #17: ktqi_r16 .........................   Passed    5.02 sec
+    Start 18: ktqi_aq
+6/9 Test #18: ktqi_aq ..........................   Passed   40.71 sec
+    Start 19: ktqi_rerank
+7/9 Test #19: ktqi_rerank ......................   Passed   18.16 sec
+    Start 20: ktqi_moe
+8/9 Test #20: ktqi_moe .........................   Passed   36.21 sec
+    Start 21: embed_ktqi_gpu_test
+9/9 Test #21: embed_ktqi_gpu_test ..............   Passed    7.13 sec
+
+100% tests passed, 0 tests failed out of 9
+
+Label Time Summary:
+gpu    = 216.37 sec*proc (9 tests)
+
+Total Test time (real) = 216.37 sec
+EXIT 0

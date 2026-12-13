@@ -1,0 +1,24 @@
+device 0: AMD Radeon RX 9070 XT (gfx1201), 32 CUs
+states w2  : 65536 differ FAIL
+check w2   K2    gemv  plain   T  1: rc 0 / 0, 5 of 1024 bytes differ FAIL
+check w2   K2    gemv  plain   T  2: rc 0 / 0, 10 of 2048 bytes differ FAIL
+check w2   K2    gemv  plain   T  4: rc 0 / 0, 16 of 4096 bytes differ FAIL
+check w2   K2    gemv  plain   T  8: rc 0 / 0, 35 of 8192 bytes differ FAIL
+check w2   K2    nt    plain   T  1: rc 0 / 0, 0 of 1024 bytes differ ok
+check w2   K2    nt    plain   T  2: rc 0 / 0, 0 of 2048 bytes differ ok
+check w2   K2    nt    plain   T  4: rc 0 / 0, 0 of 4096 bytes differ ok
+check w2   K2    nt    plain   T  8: rc 0 / 0, 0 of 8192 bytes differ ok
+check w2   K2    nt    plain   T 16: rc 0 / 0, 0 of 16384 bytes differ ok
+check w2   K2    wdec8 plain   T  0: rc 0 / 0, 0 of 524288 bytes differ ok
+check w2   K2    gemv  stacked T  1: rc 0 / 0, 6 of 1024 bytes differ FAIL
+check w2   K2    gemv  stacked T  2: rc 0 / 0, 12 of 2048 bytes differ FAIL
+check w2   K2    gemv  stacked T  4: rc 0 / 0, 22 of 4096 bytes differ FAIL
+check w2   K2    gemv  stacked T  8: rc 0 / 0, 46 of 8192 bytes differ FAIL
+check w2   K2    nt    stacked T  1: rc 0 / 0, 0 of 1024 bytes differ ok
+check w2   K2    nt    stacked T  2: rc 0 / 0, 0 of 2048 bytes differ ok
+check w2   K2    nt    stacked T  4: rc 0 / 0, 0 of 4096 bytes differ ok
+check w2   K2    nt    stacked T  8: rc 0 / 0, 0 of 8192 bytes differ ok
+check w2   K2    nt    stacked T 16: rc 0 / 0, 0 of 16384 bytes differ ok
+check w2   K2    wdec8 stacked T  0: rc 0 / 0, 0 of 524288 bytes differ ok
+checks: FAIL (9 failed)
+EXIT 1

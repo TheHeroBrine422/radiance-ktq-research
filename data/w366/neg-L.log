@@ -1,0 +1,44 @@
+device 0: AMD Radeon RX 9070 XT (gfx1201), 32 CUs
+states l24 : 0 differ ok
+check l24  K2    gemv  plain   T  1: rc 0 / 0, 872 of 1024 bytes differ FAIL
+check l24  K2    gemv  plain   T  2: rc 0 / 0, 1744 of 2048 bytes differ FAIL
+check l24  K2    gemv  plain   T  4: rc 0 / 0, 3470 of 4096 bytes differ FAIL
+check l24  K2    gemv  plain   T  8: rc 0 / 0, 6900 of 8192 bytes differ FAIL
+check l24  K2    nt    plain   T  1: rc 0 / 0, 859 of 1024 bytes differ FAIL
+check l24  K2    nt    plain   T  2: rc 0 / 0, 1734 of 2048 bytes differ FAIL
+check l24  K2    nt    plain   T  4: rc 0 / 0, 3477 of 4096 bytes differ FAIL
+check l24  K2    nt    plain   T  8: rc 0 / 0, 6950 of 8192 bytes differ FAIL
+check l24  K2    nt    plain   T 16: rc 0 / 0, 13895 of 16384 bytes differ FAIL
+check l24  K2    wdec8 plain   T  0: rc 0 / 0, 509525 of 524288 bytes differ FAIL
+check l24  K2    gemv  stacked T  1: rc 0 / 0, 861 of 1024 bytes differ FAIL
+check l24  K2    gemv  stacked T  2: rc 0 / 0, 1735 of 2048 bytes differ FAIL
+check l24  K2    gemv  stacked T  4: rc 0 / 0, 3464 of 4096 bytes differ FAIL
+check l24  K2    gemv  stacked T  8: rc 0 / 0, 6873 of 8192 bytes differ FAIL
+check l24  K2    nt    stacked T  1: rc 0 / 0, 866 of 1024 bytes differ FAIL
+check l24  K2    nt    stacked T  2: rc 0 / 0, 1696 of 2048 bytes differ FAIL
+check l24  K2    nt    stacked T  4: rc 0 / 0, 3420 of 4096 bytes differ FAIL
+check l24  K2    nt    stacked T  8: rc 0 / 0, 6898 of 8192 bytes differ FAIL
+check l24  K2    nt    stacked T 16: rc 0 / 0, 13830 of 16384 bytes differ FAIL
+check l24  K2    wdec8 stacked T  0: rc 0 / 0, 509624 of 524288 bytes differ FAIL
+check l24  K3    gemv  plain   T  1: rc 0 / 0, 847 of 1024 bytes differ FAIL
+check l24  K3    gemv  plain   T  2: rc 0 / 0, 1704 of 2048 bytes differ FAIL
+check l24  K3    gemv  plain   T  4: rc 0 / 0, 3441 of 4096 bytes differ FAIL
+check l24  K3    gemv  plain   T  8: rc 0 / 0, 6838 of 8192 bytes differ FAIL
+check l24  K3    nt    plain   T  1: rc 0 / 0, 868 of 1024 bytes differ FAIL
+check l24  K3    nt    plain   T  2: rc 0 / 0, 1727 of 2048 bytes differ FAIL
+check l24  K3    nt    plain   T  4: rc 0 / 0, 3456 of 4096 bytes differ FAIL
+check l24  K3    nt    plain   T  8: rc 0 / 0, 6920 of 8192 bytes differ FAIL
+check l24  K3    nt    plain   T 16: rc 0 / 0, 13844 of 16384 bytes differ FAIL
+check l24  K3    wdec8 plain   T  0: rc 0 / 0, 509798 of 524288 bytes differ FAIL
+check l24  K3    gemv  stacked T  1: rc 0 / 0, 847 of 1024 bytes differ FAIL
+check l24  K3    gemv  stacked T  2: rc 0 / 0, 1713 of 2048 bytes differ FAIL
+check l24  K3    gemv  stacked T  4: rc 0 / 0, 3424 of 4096 bytes differ FAIL
+check l24  K3    gemv  stacked T  8: rc 0 / 0, 6884 of 8192 bytes differ FAIL
+check l24  K3    nt    stacked T  1: rc 0 / 0, 863 of 1024 bytes differ FAIL
+check l24  K3    nt    stacked T  2: rc 0 / 0, 1722 of 2048 bytes differ FAIL
+check l24  K3    nt    stacked T  4: rc 0 / 0, 3450 of 4096 bytes differ FAIL
+check l24  K3    nt    stacked T  8: rc 0 / 0, 6933 of 8192 bytes differ FAIL
+check l24  K3    nt    stacked T 16: rc 0 / 0, 13856 of 16384 bytes differ FAIL
+check l24  K3    wdec8 stacked T  0: rc 0 / 0, 509756 of 524288 bytes differ FAIL
+checks: FAIL (40 failed)
+EXIT 1

@@ -1,0 +1,75 @@
+From 816c0ade0055621c3642ee51a83c105a1e80d938 Mon Sep 17 00:00:00 2001
+From: Hero <caleb@calebgj.io>
+Date: Sun, 13 Dec 2026 11:33:50 +0000
+Subject: [PATCH 2/3] wip(ktqi): w366 bench -- negative controls, wdec8 check
+ fix, CMake target
+
+---
+ plugins/ktqi/CMakeLists.txt           |  8 +++++++-
+ plugins/ktqi/tests/bench_codes366.hip | 10 ++++++----
+ 2 files changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/plugins/ktqi/CMakeLists.txt b/plugins/ktqi/CMakeLists.txt
+index 12b09f0..33e54d0 100644
+--- a/plugins/ktqi/CMakeLists.txt
++++ b/plugins/ktqi/CMakeLists.txt
+@@ -226,6 +226,12 @@ if(KTQ_OOT_HIP AND KTQ_BUILD_TESTS)
+   target_include_directories(bench_twopass PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+   rad_hipify(bench_twopass ${KTQI_TARGETS})
+ 
++  # w366 prototype: candidate trellis codes in the decode-band kernels (not a test; wip/w366-codes only)
++  add_executable(bench_codes366 tests/bench_codes366.hip pin.c)
++  set_source_files_properties(tests/bench_codes366.hip PROPERTIES LANGUAGE HIP)
++  target_include_directories(bench_codes366 PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
++  rad_hipify(bench_codes366 ${KTQI_TARGETS})
++
+   add_executable(embed_ktqi_gpu_test
+     tests/embed_ktqi_gpu_test.hip
+     embed_ktqi.hip embed_tq.hip
+@@ -235,7 +241,7 @@ if(KTQ_OOT_HIP AND KTQ_BUILD_TESTS)
+   set_source_files_properties(tests/embed_ktqi_gpu_test.hip PROPERTIES LANGUAGE HIP)
+   target_include_directories(embed_ktqi_gpu_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+ 
+-  foreach(t ktqi_gpu_test test_twopass test_ks test_r16 test_aq test_rerank test_moe bench_twopass embed_ktqi_gpu_test)
++  foreach(t ktqi_gpu_test test_twopass test_ks test_r16 test_aq test_rerank test_moe bench_twopass bench_codes366 embed_ktqi_gpu_test)
+     target_link_libraries(${t} PRIVATE ktq_import_headers)
+     if(KTQI_DL)
+       target_link_libraries(${t} PRIVATE ${KTQI_DL})
+diff --git a/plugins/ktqi/tests/bench_codes366.hip b/plugins/ktqi/tests/bench_codes366.hip
+index 6d4358a..94071ae 100644
+--- a/plugins/ktqi/tests/bench_codes366.hip
++++ b/plugins/ktqi/tests/bench_codes366.hip
+@@ -52,7 +52,9 @@ static Prog host_prog(int c) {
+   }
+   return P;
+ }
+-static int code_L(int c) { return c == C_L24 ? 24 : 16; }
++// W366_NEG (negative controls of the check): L = the L24 reference read with 16-bit windows; O = w2's GEMV bias off by one
++static char neg() { static const char* e = std::getenv("W366_NEG"); return e ? e[0] : 0; }
++static int code_L(int c) { return c == C_L24 && neg() != 'L' ? 24 : 16; }
+ static int code_V(int c) { return c >= C_LUT ? 2 : 1; }
+ 
+ static std::vector<uint8_t> LUT_BYTES;   // the current K's table, q + 128, [2048][2]
+@@ -152,7 +154,7 @@ static bool with_policy(int c, int m, F&& f) {
+ static void bias_of(int c, bool oracle, int& b0, int& b1) {
+   if (oracle) { b0 = b1 = 128; return; }
+   if (c == C_LUT) { b0 = CodeLut366::OFF0; b1 = CodeLut366::OFF1; return; }
+-  if (c == C_W2) { b0 = CodeW2_366::OFF0; b1 = CodeW2_366::OFF1; return; }
++  if (c == C_W2) { b0 = CodeW2_366::OFF0; b1 = CodeW2_366::OFF1 + (neg() == 'O'); return; }
+   b0 = b1 = 126;
+ }
+ 
+@@ -411,8 +413,8 @@ static void check_kernels(int c, int m) {
+         // the oracle
+         bias_of(c, true, b0, b1);
+         if (path == P_GEMV) rows_write_xb(r, b0, b1);
+-        HC(hipMemset(r.y, 0, nb));
+-        HC(hipMemset(wq, 0, (size_t)N * K));
++        if (path == P_WDEC8) HC(hipMemset(wq, 0, nb));
++        else HC(hipMemset(r.y, 0, nb));
+         Weight wr = w;
+         wr.m = m;
+         const int rc2 = launch_path<RateRef366>(path, wr, dref, r, T, wq, 0);
+-- 
+2.56.0
+
