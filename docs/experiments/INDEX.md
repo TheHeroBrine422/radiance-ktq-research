@@ -15,7 +15,7 @@ negligible (embedding lookup) · `P` = prefill compute (`gemm_us`, scored by the
 but the user cares and may test it) · `P+D` = both (`?` = expected, not yet timed) · `speed` = the experiment is
 itself a speed measurement · `n/a` = no model change (eval, data, tooling).
 
-Next free number: **364**.
+Next free number: **365**.
 
 | # | title | area | runtime | status | started | updated | result | folder |
 |---|---|---|---|---|---|---|---|---|
@@ -469,3 +469,4 @@ Next free number: **364**.
 | 361 | w370 int8 vision tower (per-row / per-128 RTN) spliced into V1.1 2.50 / 4.00, read on the vision golden (vis352, per kind) + can radiance serve a quantized tower | format / VRAM | none (VRAM −~420 MB if served) | running | 12-13 | — | — | exp/w370 |
 | 362 | w371 serve an int8 vision tower in radiance (weight-only int8 first; equivalence vs w370's splice; VRAM / latency) | kernels / format | vision encode | running | 12-13 | — | — | wip/w371-int8-tower |
 | 363 | w372 paper refresh 12-13 (+ a second Sonnet worker checks the paper and the repo for accuracy and gaps) | docs | n/a | running | 12-13 | — | — | exp/w372 |
+| 364 | w374 FTR train → reprice → shrink loop on V1.1 2.50 (user 12-13): 6 rounds × 8 tensors (2 down / gate / up, GDN qkv / z / out, 1 attn) × 1M rows, per-family depth-Gaussian picker, fixed-eval repricing to K − ¼ / − ½, confirm reads; controls S-6M and a random picker | QAD / FTR / allocation | none | running | 12-13 | — | — | exp/w374 |
