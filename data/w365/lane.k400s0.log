@@ -1,0 +1,80 @@
+11:42:07 start r1/k400s0/a model.language_model.layers.35.self_attn.q_proj K=4.125 seed+0 tab_in=mad
+11:44:34 start r1/k400s0/a model.language_model.layers.58.linear_attn.in_proj_qkv K=4.375 seed+0 tab_in=mad
+11:44:55 start r1/k400s0/a model.language_model.layers.8.linear_attn.in_proj_qkv K=3.625 seed+0 tab_in=mad
+11:45:50 start r1/k400s0/a model.language_model.layers.35.self_attn.o_proj K=4.5 seed+0 tab_in=mad
+11:50:05 start r1/k400s0/a model.language_model.layers.58.linear_attn.in_proj_z K=4.375 seed+0 tab_in=mad
+11:50:49 done r1/k400s0/a model.language_model.layers.35.self_attn.q_proj
+11:50:49 start r1/k400s0/b model.language_model.layers.35.self_attn.q_proj K=4.125 seed+0 tab_in=/data/work/w365/tabs/global.K4.npz
+11:50:53 done r1/k400s0/a model.language_model.layers.35.self_attn.o_proj
+11:50:53 start r1/k400s0/b model.language_model.layers.35.self_attn.o_proj K=4.5 seed+0 tab_in=/data/work/w365/tabs/global.K4.npz
+11:51:56 done r1/k400s0/a model.language_model.layers.8.linear_attn.in_proj_qkv
+11:51:56 start r1/k400s0/b model.language_model.layers.8.linear_attn.in_proj_qkv K=3.625 seed+0 tab_in=/data/work/w365/tabs/global.K4.npz
+11:52:27 done r1/k400s0/a model.language_model.layers.58.linear_attn.in_proj_qkv
+11:52:27 start r1/k400s0/b model.language_model.layers.58.linear_attn.in_proj_qkv K=4.375 seed+0 tab_in=/data/work/w365/tabs/global.K4.npz
+11:54:04 start r1/k400s0/a model.language_model.layers.58.linear_attn.out_proj K=4.625 seed+0 tab_in=mad
+11:54:45 done r1/k400s0/a model.language_model.layers.58.linear_attn.in_proj_z
+11:54:45 start r1/k400s0/b model.language_model.layers.58.linear_attn.in_proj_z K=4.375 seed+0 tab_in=/data/work/w365/tabs/global.K4.npz
+11:55:42 done r1/k400s0/b model.language_model.layers.35.self_attn.o_proj
+11:55:42 start r1/k400s0/c1 model.language_model.layers.35.self_attn.o_proj K=4.5 seed+0 tab_in=r1/k400s0/tabs/35.self_attn.o_proj.t1.npz
+11:58:02 done r1/k400s0/b model.language_model.layers.35.self_attn.q_proj
+11:58:02 start r1/k400s0/c1 model.language_model.layers.35.self_attn.q_proj K=4.125 seed+0 tab_in=r1/k400s0/tabs/35.self_attn.q_proj.t1.npz
+11:58:48 done r1/k400s0/a model.language_model.layers.58.linear_attn.out_proj
+11:58:48 start r1/k400s0/b model.language_model.layers.58.linear_attn.out_proj K=4.625 seed+0 tab_in=/data/work/w365/tabs/global.K4.npz
+11:59:14 done r1/k400s0/b model.language_model.layers.8.linear_attn.in_proj_qkv
+11:59:14 start r1/k400s0/c1 model.language_model.layers.8.linear_attn.in_proj_qkv K=3.625 seed+0 tab_in=r1/k400s0/tabs/8.linear_attn.in_proj_qkv.t1.npz
+11:59:31 done r1/k400s0/b model.language_model.layers.58.linear_attn.in_proj_z
+11:59:31 start r1/k400s0/c1 model.language_model.layers.58.linear_attn.in_proj_z K=4.375 seed+0 tab_in=r1/k400s0/tabs/58.linear_attn.in_proj_z.t1.npz
+12:00:04 done r1/k400s0/b model.language_model.layers.58.linear_attn.in_proj_qkv
+12:00:04 start r1/k400s0/c1 model.language_model.layers.58.linear_attn.in_proj_qkv K=4.375 seed+0 tab_in=r1/k400s0/tabs/58.linear_attn.in_proj_qkv.t1.npz
+12:00:36 done r1/k400s0/c1 model.language_model.layers.35.self_attn.o_proj
+12:00:36 start r1/k400s0/c2 model.language_model.layers.35.self_attn.o_proj K=4.5 seed+0 tab_in=r1/k400s0/tabs/35.self_attn.o_proj.t2.npz
+12:03:29 done r1/k400s0/b model.language_model.layers.58.linear_attn.out_proj
+12:03:29 start r1/k400s0/c1 model.language_model.layers.58.linear_attn.out_proj K=4.625 seed+0 tab_in=r1/k400s0/tabs/58.linear_attn.out_proj.t1.npz
+12:04:17 done r1/k400s0/c1 model.language_model.layers.58.linear_attn.in_proj_z
+12:04:17 start r1/k400s0/c2 model.language_model.layers.58.linear_attn.in_proj_z K=4.375 seed+0 tab_in=r1/k400s0/tabs/58.linear_attn.in_proj_z.t2.npz
+12:05:13 done r1/k400s0/c1 model.language_model.layers.8.linear_attn.in_proj_qkv
+12:05:13 start r1/k400s0/c2 model.language_model.layers.8.linear_attn.in_proj_qkv K=3.625 seed+0 tab_in=r1/k400s0/tabs/8.linear_attn.in_proj_qkv.t2.npz
+12:05:22 done r1/k400s0/c2 model.language_model.layers.35.self_attn.o_proj
+12:05:22 start r1/k400s0/a model.language_model.layers.8.linear_attn.in_proj_z K=3.625 seed+0 tab_in=mad
+12:06:50 done r1/k400s0/c1 model.language_model.layers.35.self_attn.q_proj
+12:06:50 start r1/k400s0/c2 model.language_model.layers.35.self_attn.q_proj K=4.125 seed+0 tab_in=r1/k400s0/tabs/35.self_attn.q_proj.t2.npz
+12:07:23 done r1/k400s0/c1 model.language_model.layers.58.linear_attn.in_proj_qkv
+12:07:23 start r1/k400s0/c2 model.language_model.layers.58.linear_attn.in_proj_qkv K=4.375 seed+0 tab_in=r1/k400s0/tabs/58.linear_attn.in_proj_qkv.t2.npz
+12:08:21 done r1/k400s0/c1 model.language_model.layers.58.linear_attn.out_proj
+12:08:21 start r1/k400s0/c2 model.language_model.layers.58.linear_attn.out_proj K=4.625 seed+0 tab_in=r1/k400s0/tabs/58.linear_attn.out_proj.t2.npz
+12:08:50 done r1/k400s0/c2 model.language_model.layers.58.linear_attn.in_proj_z
+12:08:50 start r1/k400s0/a model.language_model.layers.8.linear_attn.out_proj K=4.375 seed+0 tab_in=mad
+12:09:30 done r1/k400s0/a model.language_model.layers.8.linear_attn.in_proj_z
+12:09:30 start r1/k400s0/b model.language_model.layers.8.linear_attn.in_proj_z K=3.625 seed+0 tab_in=/data/work/w365/tabs/global.K4.npz
+12:12:20 done r1/k400s0/c2 model.language_model.layers.8.linear_attn.in_proj_qkv
+12:12:20 start r1/k400s0/a model.language_model.layers.35.self_attn.k_proj K=4.25 seed+0 tab_in=mad
+12:13:12 done r1/k400s0/c2 model.language_model.layers.58.linear_attn.out_proj
+12:13:12 start r1/k400s0/a model.language_model.layers.35.self_attn.v_proj K=4.5 seed+0 tab_in=mad
+12:13:32 done r1/k400s0/a model.language_model.layers.35.self_attn.k_proj
+12:13:32 start r1/k400s0/b model.language_model.layers.35.self_attn.k_proj K=4.25 seed+0 tab_in=/data/work/w365/tabs/global.K4.npz
+12:13:40 done r1/k400s0/a model.language_model.layers.8.linear_attn.out_proj
+12:13:40 start r1/k400s0/b model.language_model.layers.8.linear_attn.out_proj K=4.375 seed+0 tab_in=/data/work/w365/tabs/global.K4.npz
+12:14:13 done r1/k400s0/b model.language_model.layers.8.linear_attn.in_proj_z
+12:14:13 start r1/k400s0/c1 model.language_model.layers.8.linear_attn.in_proj_z K=3.625 seed+0 tab_in=r1/k400s0/tabs/8.linear_attn.in_proj_z.t1.npz
+12:14:16 done r1/k400s0/c2 model.language_model.layers.35.self_attn.q_proj
+12:14:18 done r1/k400s0/a model.language_model.layers.35.self_attn.v_proj
+12:14:18 start r1/k400s0/b model.language_model.layers.35.self_attn.v_proj K=4.5 seed+0 tab_in=/data/work/w365/tabs/global.K4.npz
+12:14:32 done r1/k400s0/b model.language_model.layers.35.self_attn.k_proj
+12:14:32 start r1/k400s0/c1 model.language_model.layers.35.self_attn.k_proj K=4.25 seed+0 tab_in=r1/k400s0/tabs/35.self_attn.k_proj.t1.npz
+12:14:47 done r1/k400s0/c2 model.language_model.layers.58.linear_attn.in_proj_qkv
+12:15:27 done r1/k400s0/b model.language_model.layers.35.self_attn.v_proj
+12:15:27 start r1/k400s0/c1 model.language_model.layers.35.self_attn.v_proj K=4.5 seed+0 tab_in=r1/k400s0/tabs/35.self_attn.v_proj.t1.npz
+12:15:34 done r1/k400s0/c1 model.language_model.layers.35.self_attn.k_proj
+12:15:34 start r1/k400s0/c2 model.language_model.layers.35.self_attn.k_proj K=4.25 seed+0 tab_in=r1/k400s0/tabs/35.self_attn.k_proj.t2.npz
+12:16:34 done r1/k400s0/c2 model.language_model.layers.35.self_attn.k_proj
+12:16:34 done r1/k400s0/c1 model.language_model.layers.35.self_attn.v_proj
+12:16:34 start r1/k400s0/c2 model.language_model.layers.35.self_attn.v_proj K=4.5 seed+0 tab_in=r1/k400s0/tabs/35.self_attn.v_proj.t2.npz
+12:17:46 done r1/k400s0/c2 model.language_model.layers.35.self_attn.v_proj
+12:18:27 done r1/k400s0/b model.language_model.layers.8.linear_attn.out_proj
+12:18:27 start r1/k400s0/c1 model.language_model.layers.8.linear_attn.out_proj K=4.375 seed+0 tab_in=r1/k400s0/tabs/8.linear_attn.out_proj.t1.npz
+12:18:55 done r1/k400s0/c1 model.language_model.layers.8.linear_attn.in_proj_z
+12:18:55 start r1/k400s0/c2 model.language_model.layers.8.linear_attn.in_proj_z K=3.625 seed+0 tab_in=r1/k400s0/tabs/8.linear_attn.in_proj_z.t2.npz
+12:23:09 done r1/k400s0/c2 model.language_model.layers.8.linear_attn.in_proj_z
+12:23:31 done r1/k400s0/c1 model.language_model.layers.8.linear_attn.out_proj
+12:23:31 start r1/k400s0/c2 model.language_model.layers.8.linear_attn.out_proj K=4.375 seed+0 tab_in=r1/k400s0/tabs/8.linear_attn.out_proj.t2.npz
+12:27:33 FAILED rc=143 r1/k400s0/c2 model.language_model.layers.8.linear_attn.out_proj

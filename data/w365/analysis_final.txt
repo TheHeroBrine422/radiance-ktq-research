@@ -1,0 +1,174 @@
+own a (4 threads) / w361 n1 (9 threads), hin: {"tensors": 19, "geomean": 0.9999610841436486, "ci90": [0.9999188584835815, 0.9999952626494181], "abs_log_mean": 5.745423516314249e-05}
+
+=== set k250s0: arms ['a', 'b', 'c1', 'c2', 'c3', 'c1regrid']; ratios H_in-weighted decoded-weight error arm / a (mad)
+tensor                                   K   a (mad)       b/a      c1/a      c2/a      c3/a c1regrid/a  |  h2s ratios
+8.linear_attn.in_proj_qkv            2.125 1.343e-02    0.9936    0.9934    0.9933         -         -  |  0.9935 0.9934 0.9934 - -
+8.linear_attn.in_proj_z              2.125 1.000e-02    0.9935    0.9937    0.9935         -         -  |  0.9938 0.9936 0.9934 - -
+8.linear_attn.out_proj               2.750 6.653e-03    0.9960    0.9955    0.9956         -         -  |  0.9962 0.9957 0.9957 - -
+8.mlp.down_proj                      2.625 1.856e-02    0.9949    0.9947    0.9946         -         -  |  0.9948 0.9946 0.9946 - -
+8.mlp.gate_proj                      2.375 2.229e-02    0.9932    0.9931    0.9931         -         -  |  0.9933 0.9933 0.9931 - -
+8.mlp.up_proj                        2.375 2.782e-02    0.9932    0.9932    0.9932         -         -  |  0.9931 0.9930 0.9931 - -
+35.mlp.down_proj                     2.625 1.546e-02    0.9948    0.9946    0.9946         -         -  |  0.9949 0.9946 0.9946 - -
+35.mlp.gate_proj                     2.375 8.397e-03    0.9932    0.9930    0.9930         -    0.9928  |  0.9931 0.9930 0.9930 - 0.9930
+35.mlp.up_proj                       2.375 2.311e-02    0.9931    0.9931    0.9930         -    0.9931  |  0.9931 0.9931 0.9930 - 0.9931
+35.self_attn.k_proj                  2.625 5.049e-03    0.9935    0.9953    0.9941         -         -  |  0.9932 0.9948 0.9942 - -
+35.self_attn.o_proj                  3.000 7.144e-03    0.9976    0.9976    0.9977         -         -  |  0.9976 0.9975 0.9977 - -
+35.self_attn.q_proj                  2.500 5.397e-03    0.9874    0.9867    0.9868    0.9864         -  |  0.9892 0.9888 0.9887 0.9884 -
+35.self_attn.v_proj                  2.875 7.753e-03    0.9972    0.9970    0.9972         -         -  |  0.9968 0.9962 0.9964 - -
+58.linear_attn.in_proj_qkv           2.875 4.889e-03    0.9965    0.9965    0.9964         -         -  |  0.9966 0.9965 0.9964 - -
+58.linear_attn.in_proj_z             2.875 2.755e-03    0.9960    0.9962    0.9961         -         -  |  0.9962 0.9965 0.9962 - -
+58.linear_attn.out_proj              3.125 6.244e-03    0.9981    0.9985    0.9985         -         -  |  0.9981 0.9985 0.9986 - -
+58.mlp.down_proj                     3.375 4.101e-03    0.9992    0.9990    0.9989         -         -  |  0.9993 0.9990 0.9990 - -
+58.mlp.gate_proj                     3.250 1.691e-03    0.9983    0.9980    0.9980         -    0.9983  |  0.9983 0.9981 0.9981 - 0.9983
+58.mlp.up_proj                       3.250 6.739e-03    0.9984    0.9984    0.9983         -    0.9986  |  0.9985 0.9983 0.9982 - 0.9986
+b/a hin {"tensors": 19, "geomean": 0.9951470395544663, "ci90": [0.9940830623676122, 0.9961457820076866], "median": 0.9948748751536286, "n_below_1": 19, "min": 0.9874247293458297, "max": 0.9992428762621706}
+b/a h2s {"tensors": 19, "geomean": 0.9952451830249283, "ci90": [0.9943074575451476, 0.9961474108219442], "median": 0.9948675792285372, "n_below_1": 19, "min": 0.9891625750240085, "max": 0.9992703418864499}
+c1/a hin {"tensors": 19, "geomean": 0.9951236907515895, "ci90": [0.9939883137985507, 0.9961573341131296], "median": 0.9952900094892565, "n_below_1": 19, "min": 0.9867093506926827, "max": 0.9990209417669123}
+c1/a h2s {"tensors": 19, "geomean": 0.9951923848348238, "ci90": [0.994247078576595, 0.9961089481105951], "median": 0.9948260095098602, "n_below_1": 19, "min": 0.9888219318874766, "max": 0.9990439674274727}
+c2/a hin {"tensors": 19, "geomean": 0.9950513397637892, "ci90": [0.9939956588725124, 0.9960743419618869], "median": 0.9946092498269353, "n_below_1": 19, "min": 0.9868221502423141, "max": 0.9989316473033375}
+c2/a h2s {"tensors": 19, "geomean": 0.9951156786494441, "ci90": [0.9941775769109931, 0.996057526796919], "median": 0.9945972183986916, "n_below_1": 19, "min": 0.9886620881757064, "max": 0.9989778233982362}
+c3/a hin {"tensors": 1, "geomean": 0.9863789987264019, "ci90": [0.9863789987264019, 0.9863789987264019], "median": 0.9863789987264019, "n_below_1": 1, "min": 0.9863789987264019, "max": 0.9863789987264019}
+c3/a h2s {"tensors": 1, "geomean": 0.988378249191748, "ci90": [0.988378249191748, 0.988378249191748], "median": 0.988378249191748, "n_below_1": 1, "min": 0.988378249191748, "max": 0.988378249191748}
+c1regrid/a hin {"tensors": 4, "geomean": 0.9956942321698192, "ci90": [0.9930353583770241, 0.9983461536052247], "median": 0.9956835510457864, "n_below_1": 4, "min": 0.9928426236532463, "max": 0.99858218013663}
+c1regrid/a h2s {"tensors": 4, "geomean": 0.9957573057552013, "ci90": [0.9930958446401618, 0.9983937162789632], "median": 0.9957286150325624, "n_below_1": 4, "min": 0.9930112721266878, "max": 0.9985753081722446}
+c1/b hin {"tensors": 19, "geomean": 0.9999765373337318, "ci90": [0.9998148354845275, 1.0001755844380025], "n_below_1": 14}
+c2/c1 hin {"tensors": 19, "geomean": 0.9999272944775884, "ci90": [0.9998053299408161, 1.0000115275462544], "n_below_1": 12}
+c3/c2 hin {"tensors": 1, "geomean": 0.9995509307165396, "ci90": [0.9995509307165396, 0.9995509307165396], "n_below_1": 1}
+c2/b hin {"tensors": 19, "geomean": 0.9999038335171857, "ci90": [0.9998031275594226, 1.0000085021252478], "n_below_1": 14}
+c3/b hin {"tensors": 1, "geomean": 0.9989409515598009, "ci90": [0.9989409515598009, 0.9989409515598009], "n_below_1": 1}
+c1regrid/b hin {"tensors": 4, "geomean": 0.9999384070797074, "ci90": [0.9997796241965894, 1.0000712510967453], "n_below_1": 2}
+family b/attn_k {"tensors": 1, "geomean_hin": 0.9935011373480688, "min": 0.9935011373480688, "max": 0.9935011373480688}
+family b/attn_output {"tensors": 1, "geomean_hin": 0.9976051802311655, "min": 0.9976051802311655, "max": 0.9976051802311655}
+family b/attn_qg {"tensors": 1, "geomean_hin": 0.9874247293458297, "min": 0.9874247293458297, "max": 0.9874247293458297}
+family b/attn_v {"tensors": 1, "geomean_hin": 0.9972038919451661, "min": 0.9972038919451661, "max": 0.9972038919451661}
+family b/ffn_down {"tensors": 3, "geomean_hin": 0.9963075357512449, "min": 0.9948113270867919, "max": 0.9992428762621706}
+family b/ffn_gate {"tensors": 3, "geomean_hin": 0.9948671988532418, "min": 0.9931676153181548, "max": 0.9982626494662493}
+family b/ffn_up {"tensors": 3, "geomean_hin": 0.9949272392413541, "min": 0.9931484008421955, "max": 0.9984447370786496}
+family b/ssm_out {"tensors": 2, "geomean_hin": 0.9970841171770454, "min": 0.9960434822034501, "max": 0.9981258393734052}
+family b/ssm_qkv {"tensors": 2, "geomean_hin": 0.9950449624533467, "min": 0.9936181918882145, "max": 0.9964737817674472}
+family b/ssm_z {"tensors": 2, "geomean_hin": 0.9947687528976311, "min": 0.9935048477565255, "max": 0.9960342659384962}
+family c1/attn_k {"tensors": 1, "geomean_hin": 0.9952900094892565, "min": 0.9952900094892565, "max": 0.9952900094892565}
+family c1/attn_output {"tensors": 1, "geomean_hin": 0.9975812821243571, "min": 0.9975812821243571, "max": 0.9975812821243571}
+family c1/attn_qg {"tensors": 1, "geomean_hin": 0.9867093506926827, "min": 0.9867093506926827, "max": 0.9867093506926827}
+family c1/attn_v {"tensors": 1, "geomean_hin": 0.9969686063171876, "min": 0.9969686063171876, "max": 0.9969686063171876}
+family c1/ffn_down {"tensors": 3, "geomean_hin": 0.9960861685009106, "min": 0.9945818965439839, "max": 0.9990209417669123}
+family c1/ffn_gate {"tensors": 3, "geomean_hin": 0.9947085753877771, "min": 0.9929849133448332, "max": 0.9980131238019653}
+family c1/ffn_up {"tensors": 3, "geomean_hin": 0.9948824138960684, "min": 0.9930515501057937, "max": 0.9984219961731551}
+family c1/ssm_out {"tensors": 2, "geomean_hin": 0.9970171775373756, "min": 0.9955469326306189, "max": 0.9984895937331143}
+family c1/ssm_qkv {"tensors": 2, "geomean_hin": 0.9949532729603418, "min": 0.993396885128266, "max": 0.99651209923683}
+family c1/ssm_z {"tensors": 2, "geomean_hin": 0.994937217145396, "min": 0.9936662518632966, "max": 0.9962098080766962}
+family c2/attn_k {"tensors": 1, "geomean_hin": 0.9941305273726541, "min": 0.9941305273726541, "max": 0.9941305273726541}
+family c2/attn_output {"tensors": 1, "geomean_hin": 0.9977026777466628, "min": 0.9977026777466628, "max": 0.9977026777466628}
+family c2/attn_qg {"tensors": 1, "geomean_hin": 0.9868221502423141, "min": 0.9868221502423141, "max": 0.9868221502423141}
+family c2/attn_v {"tensors": 1, "geomean_hin": 0.9971960679073025, "min": 0.9971960679073025, "max": 0.9971960679073025}
+family c2/ffn_down {"tensors": 3, "geomean_hin": 0.9960374301243696, "min": 0.9945776856222528, "max": 0.9989316473033375}
+family c2/ffn_gate {"tensors": 3, "geomean_hin": 0.9946930608090954, "min": 0.993005009208523, "max": 0.9980146927063883}
+family c2/ffn_up {"tensors": 3, "geomean_hin": 0.9948261507565093, "min": 0.9930490955895094, "max": 0.9982771421913466}
+family c2/ssm_out {"tensors": 2, "geomean_hin": 0.9970785304078943, "min": 0.9956458200016334, "max": 0.9985133024499969}
+family c2/ssm_qkv {"tensors": 2, "geomean_hin": 0.9948393176478677, "min": 0.993282365730839, "max": 0.996398710058512}
+family c2/ssm_z {"tensors": 2, "geomean_hin": 0.9948324204745824, "min": 0.9935449234381559, "max": 0.9961215859293963}
+family c3/attn_qg {"tensors": 1, "geomean_hin": 0.9863789987264019, "min": 0.9863789987264019, "max": 0.9863789987264019}
+family c1regrid/ffn_gate {"tensors": 2, "geomean_hin": 0.9955513619941821, "min": 0.9928426236532463, "max": 0.9982674904926564}
+family c1regrid/ffn_up {"tensors": 2, "geomean_hin": 0.9958371228485543, "min": 0.9930996115989165, "max": 0.99858218013663}
+table 8.linear_attn.in_proj_qkv t1: rms 0.0018 (usage-w 0.0014) float rms 0.0039; in-sample SSE gain float 0.0237 % int8 0.0028 %; unused 0 D[9.64e-06,2.04e-05] t2: rms 0.0013 (usage-w 0.0011) float rms 0.0038; in-sample SSE gain float 0.0233 % int8 0.0009 %; unused 0 D[9.64e-06,2.04e-05] t3: rms 0.0011 (usage-w 0.0009) float rms 0.0038; in-sample SSE gain float 0.0232 % int8 0.0003 %; unused 0 D[9.63e-06,2.04e-05]
+table 8.linear_attn.in_proj_z t1: rms 0.0020 (usage-w 0.0017) float rms 0.0042; in-sample SSE gain float 0.0282 % int8 0.0026 %; unused 0 D[1.01e-05,2.76e-05] t2: rms 0.0017 (usage-w 0.0014) float rms 0.0043; in-sample SSE gain float 0.0296 % int8 0.0009 %; unused 0 D[1.01e-05,2.76e-05] t3: rms 0.0012 (usage-w 0.0010) float rms 0.0041; in-sample SSE gain float 0.0280 % int8 0.0005 %; unused 0 D[1.01e-05,2.76e-05]
+table 8.linear_attn.out_proj t1: rms 0.0022 (usage-w 0.0018) float rms 0.0044; in-sample SSE gain float 0.0595 % int8 0.0092 %; unused 0 D[1.82e-08,3.16e-07] t2: rms 0.0015 (usage-w 0.0011) float rms 0.0042; in-sample SSE gain float 0.0556 % int8 0.0034 %; unused 0 D[1.82e-08,3.16e-07] t3: rms 0.0015 (usage-w 0.0011) float rms 0.0039; in-sample SSE gain float 0.0509 % int8 0.0031 %; unused 0 D[1.82e-08,3.16e-07]
+table 8.mlp.down_proj t1: rms 0.0019 (usage-w 0.0015) float rms 0.0038; in-sample SSE gain float 0.0380 % int8 0.0067 %; unused 0 D[5.26e-08,1.27e-07] t2: rms 0.0013 (usage-w 0.0010) float rms 0.0036; in-sample SSE gain float 0.0345 % int8 0.0027 %; unused 0 D[5.26e-08,1.27e-07] t3: rms 0.0013 (usage-w 0.0010) float rms 0.0034; in-sample SSE gain float 0.0322 % int8 0.0022 %; unused 0 D[5.26e-08,1.27e-07]
+table 8.mlp.gate_proj t1: rms 0.0015 (usage-w 0.0012) float rms 0.0035; in-sample SSE gain float 0.0254 % int8 0.0034 %; unused 0 D[3.66e-06,6.04e-06] t2: rms 0.0013 (usage-w 0.0010) float rms 0.0034; in-sample SSE gain float 0.0239 % int8 0.0020 %; unused 0 D[3.66e-06,6.04e-06] t3: rms 0.0011 (usage-w 0.0009) float rms 0.0032; in-sample SSE gain float 0.0224 % int8 0.0009 %; unused 0 D[3.66e-06,6.04e-06]
+table 8.mlp.up_proj t1: rms 0.0016 (usage-w 0.0013) float rms 0.0035; in-sample SSE gain float 0.0256 % int8 0.0034 %; unused 0 D[3.42e-06,5.76e-06] t2: rms 0.0012 (usage-w 0.0010) float rms 0.0034; in-sample SSE gain float 0.0238 % int8 0.0017 %; unused 0 D[3.42e-06,5.76e-06] t3: rms 0.0012 (usage-w 0.0009) float rms 0.0033; in-sample SSE gain float 0.0226 % int8 0.0014 %; unused 0 D[3.42e-06,5.77e-06]
+table 35.mlp.down_proj t1: rms 0.0018 (usage-w 0.0014) float rms 0.0038; in-sample SSE gain float 0.0373 % int8 0.0063 %; unused 0 D[1.74e-06,5.16e-06] t2: rms 0.0011 (usage-w 0.0009) float rms 0.0036; in-sample SSE gain float 0.0351 % int8 0.0028 %; unused 0 D[1.74e-06,5.16e-06] t3: rms 0.0011 (usage-w 0.0009) float rms 0.0034; in-sample SSE gain float 0.0325 % int8 0.0022 %; unused 0 D[1.74e-06,5.16e-06]
+table 35.mlp.gate_proj t1: rms 0.0014 (usage-w 0.0011) float rms 0.0034; in-sample SSE gain float 0.0246 % int8 0.0034 %; unused 0 D[2.15e-05,3.6e-05] t2: rms 0.0012 (usage-w 0.0009) float rms 0.0034; in-sample SSE gain float 0.0245 % int8 0.0022 %; unused 0 D[2.15e-05,3.6e-05] t3: rms 0.0012 (usage-w 0.0010) float rms 0.0033; in-sample SSE gain float 0.0227 % int8 0.0015 %; unused 0 D[2.15e-05,3.6e-05]
+table 35.mlp.up_proj t1: rms 0.0017 (usage-w 0.0013) float rms 0.0035; in-sample SSE gain float 0.0253 % int8 0.0036 %; unused 0 D[2.55e-05,3.92e-05] t2: rms 0.0015 (usage-w 0.0012) float rms 0.0034; in-sample SSE gain float 0.0246 % int8 0.0021 %; unused 0 D[2.55e-05,3.92e-05] t3: rms 0.0012 (usage-w 0.0009) float rms 0.0032; in-sample SSE gain float 0.0227 % int8 0.0013 %; unused 0 D[2.55e-05,3.92e-05]
+table 35.self_attn.k_proj t1: rms 0.0035 (usage-w 0.0032) float rms 0.0060; in-sample SSE gain float 0.1155 % int8 0.0137 %; unused 0 D[3.73e-05,0.000124] t2: rms 0.0030 (usage-w 0.0028) float rms 0.0058; in-sample SSE gain float 0.1102 % int8 0.0057 %; unused 0 D[3.73e-05,0.000123] t3: rms 0.0035 (usage-w 0.0033) float rms 0.0058; in-sample SSE gain float 0.1126 % int8 0.0066 %; unused 0 D[3.73e-05,0.000123]
+table 35.self_attn.o_proj t1: rms 0.0015 (usage-w 0.0011) float rms 0.0031; in-sample SSE gain float 0.0500 % int8 0.0042 %; unused 0 D[3.33e-06,3.51e-05] t2: rms 0.0009 (usage-w 0.0006) float rms 0.0029; in-sample SSE gain float 0.0466 % int8 0.0011 %; unused 0 D[3.32e-06,3.5e-05] t3: rms 0.0000 (usage-w 0.0000) float rms 0.0029; in-sample SSE gain float 0.0458 % int8 0.0000 %; unused 0 D[3.32e-06,3.5e-05]
+table 35.self_attn.q_proj t1: rms 0.0024 (usage-w 0.0017) float rms 0.0065; in-sample SSE gain float 0.0919 % int8 0.0111 %; unused 0 D[3.91e-05,0.000109] t2: rms 0.0025 (usage-w 0.0017) float rms 0.0061; in-sample SSE gain float 0.0811 % int8 0.0079 %; unused 0 D[3.9e-05,0.000108] t3: rms 0.0010 (usage-w 0.0007) float rms 0.0057; in-sample SSE gain float 0.0716 % int8 0.0020 %; unused 0 D[3.9e-05,0.000108]
+table 35.self_attn.v_proj t1: rms 0.0024 (usage-w 0.0020) float rms 0.0049; in-sample SSE gain float 0.1140 % int8 0.0091 %; unused 0 D[5.25e-05,0.000149] t2: rms 0.0017 (usage-w 0.0014) float rms 0.0047; in-sample SSE gain float 0.1092 % int8 0.0026 %; unused 0 D[5.25e-05,0.000149] t3: rms 0.0017 (usage-w 0.0015) float rms 0.0047; in-sample SSE gain float 0.1088 % int8 0.0025 %; unused 0 D[5.25e-05,0.000149]
+table 58.linear_attn.in_proj_qkv t1: rms 0.0011 (usage-w 0.0008) float rms 0.0029; in-sample SSE gain float 0.0367 % int8 0.0027 %; unused 0 D[0.000155,0.000283] t2: rms 0.0008 (usage-w 0.0005) float rms 0.0027; in-sample SSE gain float 0.0340 % int8 0.0015 %; unused 0 D[0.000155,0.000283] t3: rms 0.0008 (usage-w 0.0005) float rms 0.0026; in-sample SSE gain float 0.0328 % int8 0.0007 %; unused 0 D[0.000155,0.000283]
+table 58.linear_attn.in_proj_z t1: rms 0.0013 (usage-w 0.0009) float rms 0.0030; in-sample SSE gain float 0.0414 % int8 0.0023 %; unused 0 D[0.000141,0.00037] t2: rms 0.0006 (usage-w 0.0004) float rms 0.0029; in-sample SSE gain float 0.0384 % int8 0.0011 %; unused 0 D[0.000141,0.00037] t3: rms 0.0006 (usage-w 0.0004) float rms 0.0029; in-sample SSE gain float 0.0387 % int8 0.0010 %; unused 0 D[0.000141,0.00037]
+table 58.linear_attn.out_proj t1: rms 0.0016 (usage-w 0.0011) float rms 0.0031; in-sample SSE gain float 0.0589 % int8 0.0050 %; unused 0 D[2.37e-06,0.000144] t2: rms 0.0009 (usage-w 0.0007) float rms 0.0028; in-sample SSE gain float 0.0531 % int8 0.0012 %; unused 0 D[2.36e-06,0.000144] t3: rms 0.0004 (usage-w 0.0004) float rms 0.0028; in-sample SSE gain float 0.0524 % int8 0.0001 %; unused 0 D[2.36e-06,0.000143]
+table 58.mlp.down_proj t1: rms 0.0015 (usage-w 0.0011) float rms 0.0028; in-sample SSE gain float 0.0604 % int8 0.0090 %; unused 0 D[1.29e-05,6.86e-05] t2: rms 0.0009 (usage-w 0.0006) float rms 0.0026; in-sample SSE gain float 0.0540 % int8 0.0026 %; unused 0 D[1.29e-05,6.85e-05] t3: rms 0.0008 (usage-w 0.0005) float rms 0.0026; in-sample SSE gain float 0.0538 % int8 0.0008 %; unused 0 D[1.29e-05,6.84e-05]
+table 58.mlp.gate_proj t1: rms 0.0014 (usage-w 0.0009) float rms 0.0028; in-sample SSE gain float 0.0504 % int8 0.0062 %; unused 0 D[0.000127,0.000267] t2: rms 0.0009 (usage-w 0.0006) float rms 0.0026; in-sample SSE gain float 0.0461 % int8 0.0017 %; unused 0 D[0.000127,0.000266] t3: rms 0.0006 (usage-w 0.0004) float rms 0.0025; in-sample SSE gain float 0.0447 % int8 0.0004 %; unused 0 D[0.000127,0.000266]
+table 58.mlp.up_proj t1: rms 0.0015 (usage-w 0.0010) float rms 0.0028; in-sample SSE gain float 0.0503 % int8 0.0066 %; unused 0 D[0.000116,0.000194] t2: rms 0.0009 (usage-w 0.0006) float rms 0.0025; in-sample SSE gain float 0.0449 % int8 0.0019 %; unused 0 D[0.000116,0.000194] t3: rms 0.0006 (usage-w 0.0004) float rms 0.0025; in-sample SSE gain float 0.0442 % int8 0.0003 %; unused 0 D[0.000116,0.000194]
+
+=== set k400s0: arms ['a', 'b', 'c1', 'c2']; ratios H_in-weighted decoded-weight error arm / a (mad)
+tensor                                   K   a (mad)       b/a      c1/a      c2/a  |  h2s ratios
+8.linear_attn.in_proj_qkv            3.625 1.701e-03    1.0008    1.0004    1.0003  |  1.0010 1.0008 1.0006
+8.linear_attn.in_proj_z              3.625 1.270e-03    1.0011    1.0006    1.0007  |  1.0013 1.0011 1.0012
+8.linear_attn.out_proj               4.375 7.253e-04    0.9956    0.9947         -  |  0.9955 0.9946 -
+35.self_attn.k_proj                  4.250 5.439e-04    0.9974    0.9958    0.9950  |  0.9976 0.9966 0.9955
+35.self_attn.o_proj                  4.500 9.321e-04    0.9921    0.9912    0.9905  |  0.9921 0.9912 0.9906
+35.self_attn.q_proj                  4.125 6.171e-04    0.9704    0.9670    0.9672  |  0.9722 0.9691 0.9692
+35.self_attn.v_proj                  4.500 8.485e-04    0.9917    0.9906    0.9904  |  0.9923 0.9916 0.9913
+58.linear_attn.in_proj_qkv           4.375 6.372e-04    0.9944    0.9941    0.9938  |  0.9954 0.9945 0.9942
+58.linear_attn.in_proj_z             4.375 3.591e-04    0.9944    0.9938    0.9930  |  0.9944 0.9935 0.9934
+58.linear_attn.out_proj              4.625 8.164e-04    0.9898    0.9893    0.9890  |  0.9899 0.9893 0.9890
+b/a hin {"tensors": 10, "geomean": 0.9927248194991266, "ci90": [0.9880107258553694, 0.9964405053283326], "median": 0.9943855004742814, "n_below_1": 8, "min": 0.9703909784238424, "max": 1.0011318558468807}
+b/a h2s {"tensors": 10, "geomean": 0.9931405554769912, "ci90": [0.9886209358378389, 0.9967700786121236], "median": 0.9948862718926226, "n_below_1": 8, "min": 0.9721612821520904, "max": 1.0013070446809331}
+c1/a hin {"tensors": 10, "geomean": 0.991715703777329, "ci90": [0.9864102790997201, 0.9958039140105723], "median": 0.9939626148913545, "n_below_1": 8, "min": 0.9670144670288423, "max": 1.0006115738535821}
+c1/a h2s {"tensors": 10, "geomean": 0.9921856572850095, "ci90": [0.9871919303658766, 0.996083627710211], "median": 0.9939957802747256, "n_below_1": 8, "min": 0.9691036135338832, "max": 1.001094221185474}
+c2/a hin {"tensors": 9, "geomean": 0.9910624163838269, "ci90": [0.9853653243806648, 0.9955917344509618], "median": 0.9930342664909615, "n_below_1": 7, "min": 0.9671768380415141, "max": 1.0007185676758257}
+c2/a h2s {"tensors": 9, "geomean": 0.9916227678245474, "ci90": [0.9864278721535308, 0.995911351937922], "median": 0.9934156575090781, "n_below_1": 7, "min": 0.9691970739497903, "max": 1.0012355914729716}
+c1/b hin {"tensors": 10, "geomean": 0.998983488977029, "ci90": [0.9984670694055128, 0.9993837550777647], "n_below_1": 10}
+c2/c1 hin {"tensors": 9, "geomean": 0.9996696392138338, "ci90": [0.9994770632323865, 0.9998560729331095], "n_below_1": 7}
+c2/b hin {"tensors": 9, "geomean": 0.99864114663809, "ci90": [0.9980975634003404, 0.9991216540423131], "n_below_1": 9}
+family b/attn_k {"tensors": 1, "geomean_hin": 0.9973508493021226, "min": 0.9973508493021226, "max": 0.9973508493021226}
+family b/attn_output {"tensors": 1, "geomean_hin": 0.9921404668833386, "min": 0.9921404668833386, "max": 0.9921404668833386}
+family b/attn_qg {"tensors": 1, "geomean_hin": 0.9703909784238424, "min": 0.9703909784238424, "max": 0.9703909784238424}
+family b/attn_v {"tensors": 1, "geomean_hin": 0.9916594297093778, "min": 0.9916594297093778, "max": 0.9916594297093778}
+family b/ssm_out {"tensors": 2, "geomean_hin": 0.9926939259602, "min": 0.9898420193202837, "max": 0.9955540494380805}
+family b/ssm_qkv {"tensors": 2, "geomean_hin": 0.997559832297051, "min": 0.9943770792224024, "max": 1.0007527725706464}
+family b/ssm_z {"tensors": 2, "geomean_hin": 0.9977572010767795, "min": 0.9943939217261606, "max": 1.0011318558468807}
+family c1/attn_k {"tensors": 1, "geomean_hin": 0.9958470248974288, "min": 0.9958470248974288, "max": 0.9958470248974288}
+family c1/attn_output {"tensors": 1, "geomean_hin": 0.9911714209615166, "min": 0.9911714209615166, "max": 0.9911714209615166}
+family c1/attn_qg {"tensors": 1, "geomean_hin": 0.9670144670288423, "min": 0.9670144670288423, "max": 0.9670144670288423}
+family c1/attn_v {"tensors": 1, "geomean_hin": 0.9906482311685316, "min": 0.9906482311685316, "max": 0.9906482311685316}
+family c1/ssm_out {"tensors": 2, "geomean_hin": 0.9919744794875864, "min": 0.9893037046304947, "max": 0.9946524645050202}
+family c1/ssm_qkv {"tensors": 2, "geomean_hin": 0.9972431839493301, "min": 0.9941014406558112, "max": 1.0003948563612657}
+family c1/ssm_z {"tensors": 2, "geomean_hin": 0.9972119061520454, "min": 0.9938237891268977, "max": 1.0006115738535821}
+family c2/attn_k {"tensors": 1, "geomean_hin": 0.9950286410115955, "min": 0.9950286410115955, "max": 0.9950286410115955}
+family c2/attn_output {"tensors": 1, "geomean_hin": 0.9905003594247705, "min": 0.9905003594247705, "max": 0.9905003594247705}
+family c2/attn_qg {"tensors": 1, "geomean_hin": 0.9671768380415141, "min": 0.9671768380415141, "max": 0.9671768380415141}
+family c2/attn_v {"tensors": 1, "geomean_hin": 0.9904239147159511, "min": 0.9904239147159511, "max": 0.9904239147159511}
+family c2/ssm_out {"tensors": 1, "geomean_hin": 0.9889959800450588, "min": 0.9889959800450588, "max": 0.9889959800450588}
+family c2/ssm_qkv {"tensors": 2, "geomean_hin": 0.9970353556442384, "min": 0.99379306254301, "max": 1.0002882268677646}
+family c2/ssm_z {"tensors": 2, "geomean_hin": 0.9968690128677133, "min": 0.9930342664909615, "max": 1.0007185676758257}
+table 8.linear_attn.in_proj_qkv t1: rms 0.0015 (usage-w 0.0010) float rms 0.0023; in-sample SSE gain float 0.0634 % int8 0.0139 %; unused 0 D[1.04e-05,2.21e-05] t2: rms 0.0009 (usage-w 0.0006) float rms 0.0020; in-sample SSE gain float 0.0533 % int8 0.0030 %; unused 0 D[1.04e-05,2.2e-05] t3: rms 0.0005 (usage-w 0.0003) float rms 0.0019; in-sample SSE gain float 0.0502 % int8 0.0000 %; unused 0 D[1.04e-05,2.2e-05]
+table 8.linear_attn.in_proj_z t1: rms 0.0015 (usage-w 0.0010) float rms 0.0025; in-sample SSE gain float 0.0713 % int8 0.0171 %; unused 0 D[1.08e-05,2.97e-05] t2: rms 0.0009 (usage-w 0.0006) float rms 0.0021; in-sample SSE gain float 0.0591 % int8 0.0035 %; unused 0 D[1.08e-05,2.97e-05] t3: rms 0.0005 (usage-w 0.0003) float rms 0.0020; in-sample SSE gain float 0.0561 % int8 0.0006 %; unused 0 D[1.08e-05,2.96e-05]
+table 8.linear_attn.out_proj t1: rms 0.0019 (usage-w 0.0011) float rms 0.0022; in-sample SSE gain float 0.1150 % int8 0.0413 %; unused 0 D[1.96e-08,3.4e-07] t2: rms 0.0007 (usage-w 0.0004) float rms 0.0016; in-sample SSE gain float 0.0808 % int8 0.0079 %; unused 0 D[1.95e-08,3.37e-07]
+table 35.self_attn.k_proj t1: rms 0.0019 (usage-w 0.0011) float rms 0.0026; in-sample SSE gain float 0.1714 % int8 0.0369 %; unused 0 D[4.03e-05,0.000133] t2: rms 0.0010 (usage-w 0.0006) float rms 0.0021; in-sample SSE gain float 0.1418 % int8 0.0076 %; unused 0 D[4e-05,0.000133] t3: rms 0.0005 (usage-w 0.0003) float rms 0.0021; in-sample SSE gain float 0.1385 % int8 0.0021 %; unused 0 D[3.99e-05,0.000132]
+table 35.self_attn.o_proj t1: rms 0.0015 (usage-w 0.0008) float rms 0.0021; in-sample SSE gain float 0.1196 % int8 0.0377 %; unused 0 D[3.6e-06,3.79e-05] t2: rms 0.0010 (usage-w 0.0005) float rms 0.0017; in-sample SSE gain float 0.0952 % int8 0.0108 %; unused 0 D[3.57e-06,3.76e-05] t3: rms 0.0007 (usage-w 0.0004) float rms 0.0016; in-sample SSE gain float 0.0908 % int8 0.0068 %; unused 0 D[3.55e-06,3.74e-05]
+table 35.self_attn.q_proj t1: rms 0.0028 (usage-w 0.0011) float rms 0.0039; in-sample SSE gain float 0.1503 % int8 0.0551 %; unused 0 D[4.97e-05,0.000138] t2: rms 0.0007 (usage-w 0.0003) float rms 0.0032; in-sample SSE gain float 0.1142 % int8 0.0025 %; unused 0 D[4.92e-05,0.000137] t3: rms 0.0008 (usage-w 0.0003) float rms 0.0034; in-sample SSE gain float 0.1191 % int8 0.0022 %; unused 0 D[4.91e-05,0.000137]
+table 35.self_attn.v_proj t1: rms 0.0015 (usage-w 0.0009) float rms 0.0024; in-sample SSE gain float 0.1982 % int8 0.0472 %; unused 0 D[5.66e-05,0.000161] t2: rms 0.0010 (usage-w 0.0006) float rms 0.0020; in-sample SSE gain float 0.1561 % int8 0.0108 %; unused 0 D[5.63e-05,0.00016] t3: rms 0.0007 (usage-w 0.0004) float rms 0.0020; in-sample SSE gain float 0.1557 % int8 0.0058 %; unused 0 D[5.62e-05,0.00016]
+table 58.linear_attn.in_proj_qkv t1: rms 0.0015 (usage-w 0.0008) float rms 0.0020; in-sample SSE gain float 0.0961 % int8 0.0318 %; unused 0 D[0.000166,0.000303] t2: rms 0.0010 (usage-w 0.0006) float rms 0.0016; in-sample SSE gain float 0.0761 % int8 0.0090 %; unused 0 D[0.000165,0.000302] t3: rms 0.0007 (usage-w 0.0004) float rms 0.0015; in-sample SSE gain float 0.0711 % int8 0.0052 %; unused 0 D[0.000164,0.000301]
+table 58.linear_attn.in_proj_z t1: rms 0.0015 (usage-w 0.0008) float rms 0.0021; in-sample SSE gain float 0.1090 % int8 0.0380 %; unused 0 D[0.000151,0.000396] t2: rms 0.0010 (usage-w 0.0006) float rms 0.0018; in-sample SSE gain float 0.0835 % int8 0.0117 %; unused 0 D[0.00015,0.000394] t3: rms 0.0007 (usage-w 0.0004) float rms 0.0016; in-sample SSE gain float 0.0770 % int8 0.0050 %; unused 0 D[0.00015,0.000393]
+table 58.linear_attn.out_proj t1: rms 0.0015 (usage-w 0.0008) float rms 0.0019; in-sample SSE gain float 0.1304 % int8 0.0319 %; unused 0 D[2.55e-06,0.000155] t2: rms 0.0007 (usage-w 0.0004) float rms 0.0016; in-sample SSE gain float 0.1118 % int8 0.0095 %; unused 0 D[2.53e-06,0.000154] t3: rms 0.0007 (usage-w 0.0003) float rms 0.0016; in-sample SSE gain float 0.1097 % int8 0.0080 %; unused 0 D[2.53e-06,0.000154]
+own a (4 threads) / w361 n1 (9 threads), hin: {"tensors": 4, "geomean": 0.9999598604872115, "ci90": [0.9998856080887882, 1.000025333748475], "abs_log_mean": 7.425813606518698e-05}
+
+=== set k250s1: arms ['a', 'b', 'c1', 'c2']; ratios H_in-weighted decoded-weight error arm / a (mad)
+tensor                                   K   a (mad)       b/a      c1/a      c2/a  |  h2s ratios
+35.self_attn.k_proj                  2.625 5.058e-03    0.9940    0.9931    0.9930  |  0.9941 0.9934 0.9932
+35.self_attn.o_proj                  3.000 7.146e-03    0.9973         -         -  |  0.9973 - -
+35.self_attn.v_proj                  2.875 7.760e-03    0.9964    0.9966    0.9960  |  0.9966 0.9969 0.9965
+58.linear_attn.in_proj_z             2.875 2.755e-03    0.9961    0.9964         -  |  0.9961 0.9960 -
+b/a hin {"tensors": 4, "geomean": 0.9959707368628382, "ci90": [0.9948473449989687, 0.996881573464125], "median": 0.9962724585650317, "n_below_1": 4, "min": 0.9940262461503911, "max": 0.9973147133164963}
+b/a h2s {"tensors": 4, "geomean": 0.9959981292045975, "ci90": [0.9950867360649555, 0.9969103570829865], "median": 0.9963156369480297, "n_below_1": 4, "min": 0.9941018556459629, "max": 0.9972621566010578}
+c1/a hin {"tensors": 3, "geomean": 0.9953941636269125, "ci90": [0.9942363601128517, 0.9965533154209507], "median": 0.9964346337505872, "n_below_1": 3, "min": 0.993139042599958, "max": 0.996612661556929}
+c1/a h2s {"tensors": 3, "geomean": 0.9954177909376704, "ci90": [0.9942319007511212, 0.9966050956186986], "median": 0.9959733214085256, "n_below_1": 3, "min": 0.9933623325577563, "max": 0.9969211329900334}
+c2/a hin {"tensors": 2, "geomean": 0.9945308686157918, "ci90": [0.9930153653853292, 0.996048684751091], "median": 0.9945320250682101, "n_below_1": 2, "min": 0.9930153653853292, "max": 0.996048684751091}
+c2/a h2s {"tensors": 2, "geomean": 0.9948173785337184, "ci90": [0.9931540225610628, 0.9964835203311595], "median": 0.9948187714461112, "n_below_1": 2, "min": 0.9931540225610628, "max": 0.9964835203311595}
+c1/b hin {"tensors": 3, "geomean": 0.9998704362823251, "ci90": [0.9994597270524279, 1.0002813142854774], "n_below_1": 1}
+c2/c1 hin {"tensors": 2, "geomean": 0.9996547629915193, "ci90": [0.9994341063207476, 0.9998754683792261], "n_below_1": 2}
+c2/b hin {"tensors": 2, "geomean": 0.9992907935098408, "ci90": [0.9989830441912608, 0.9995986376344776], "n_below_1": 2}
+family b/attn_k {"tensors": 1, "geomean_hin": 0.9940262461503911, "min": 0.9940262461503911, "max": 0.9940262461503911}
+family b/attn_output {"tensors": 1, "geomean_hin": 0.9973147133164963, "min": 0.9973147133164963, "max": 0.9973147133164963}
+family b/attn_v {"tensors": 1, "geomean_hin": 0.9964486217270289, "min": 0.9964486217270289, "max": 0.9964486217270289}
+family b/ssm_z {"tensors": 1, "geomean_hin": 0.9960962954030345, "min": 0.9960962954030345, "max": 0.9960962954030345}
+family c1/attn_k {"tensors": 1, "geomean_hin": 0.993139042599958, "min": 0.993139042599958, "max": 0.993139042599958}
+family c1/attn_v {"tensors": 1, "geomean_hin": 0.996612661556929, "min": 0.996612661556929, "max": 0.996612661556929}
+family c1/ssm_z {"tensors": 1, "geomean_hin": 0.9964346337505872, "min": 0.9964346337505872, "max": 0.9964346337505872}
+family c2/attn_k {"tensors": 1, "geomean_hin": 0.9930153653853292, "min": 0.9930153653853292, "max": 0.9930153653853292}
+family c2/attn_v {"tensors": 1, "geomean_hin": 0.996048684751091, "min": 0.996048684751091, "max": 0.996048684751091}
+table 35.self_attn.k_proj t1: rms 0.0034 (usage-w 0.0031) float rms 0.0060; in-sample SSE gain float 0.1151 % int8 0.0111 %; unused 0 D[3.73e-05,0.000125] t2: rms 0.0030 (usage-w 0.0028) float rms 0.0058; in-sample SSE gain float 0.1072 % int8 0.0055 %; unused 0 D[3.73e-05,0.000125] t3: rms 0.0030 (usage-w 0.0028) float rms 0.0058; in-sample SSE gain float 0.1122 % int8 0.0055 %; unused 0 D[3.73e-05,0.000125]
+table 35.self_attn.o_proj t1: rms 0.0014 (usage-w 0.0010) float rms 0.0031; in-sample SSE gain float 0.0501 % int8 0.0048 %; unused 0 D[3.36e-06,2.53e-05]
+table 35.self_attn.v_proj t1: rms 0.0021 (usage-w 0.0018) float rms 0.0048; in-sample SSE gain float 0.1105 % int8 0.0054 %; unused 0 D[5.24e-05,0.000149] t2: rms 0.0016 (usage-w 0.0014) float rms 0.0045; in-sample SSE gain float 0.1025 % int8 0.0026 %; unused 0 D[5.23e-05,0.000148] t3: rms 0.0015 (usage-w 0.0013) float rms 0.0046; in-sample SSE gain float 0.1038 % int8 0.0021 %; unused 0 D[5.23e-05,0.000148]
+table 58.linear_attn.in_proj_z t1: rms 0.0015 (usage-w 0.0011) float rms 0.0031; in-sample SSE gain float 0.0417 % int8 0.0033 %; unused 0 D[0.000142,0.00038] t2: rms 0.0006 (usage-w 0.0004) float rms 0.0029; in-sample SSE gain float 0.0383 % int8 0.0008 %; unused 0 D[0.000142,0.00038]
