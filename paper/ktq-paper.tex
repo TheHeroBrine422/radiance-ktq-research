@@ -22,9 +22,9 @@
 \title{\textbf{KTQ (Knapsack Trellis Quant) for Qwen3.8-27B on AMD RDNA4:\\
 measured mixed widths (EXL3-V2), integer compute (KTQ-V1, formerly EXL3-V3), scale-only distillation (KTQ-V1.1), the pipeline
 behind them and KTQ-V2 in research}\\[6pt]
-\normalsize\colorbox{orange!20}{\textbf{Draft --- LLM-assisted, updated 10 December 2026; our own measurements, not peer reviewed}}}
+\normalsize\colorbox{orange!20}{\textbf{Draft --- LLM-assisted, updated 13 December 2026; our own measurements, not peer reviewed}}}
 \author{Hero422\\\small\url{https://github.com/TheHeroBrine422/radiance-ktq-research}}
-\date{10 December 2026}
+\date{13 December 2026}
 
 \begin{document}
 \maketitle
@@ -50,12 +50,17 @@ Kernel passes lowered batch-1 decode step time by 13--24\% and DFlash2 batch-4 s
 community out-of-tree build's \texttt{main} (part of it a recovered regression), with later passes taking TP2 decode of the
 2.0\,bpw file from 70.4 to 79.6\,tok/s, all at unchanged stored bytes; pass 6 is merged and released upstream, and a seventh
 pass kept one item worth about 1\%. % #243 #256 #282 #283 #284 #308 #309
-We lay out the pipeline step by step and summarise what we have measured toward \textbf{KTQ-V2}: the value of allocation,
-a family of ``free-then-requant'' experiments that train selected tensors densely and re-encode them (every single-tensor arm
-we screened gains 0.3--4\% for a typical document, still \emph{unconfirmed} and with a tail guard that fires; a sliding-grid
-schedule is planned), and several closed or negative leads. Every unconfirmed or interim result is labelled. Throughout we use
+We lay out the pipeline step by step and summarise what we have measured toward \textbf{KTQ-V2}, which is still research.
+Mostly negative or null so far: allocation from fitted gradient or proxy-error prices loses to the searched pick (24--27\% worse), a
+split-half re-read shows that most of the search's apparent gains at 3.0--3.25\,bpw were noise-selected, and a systematic search of decode
+codes finds nothing that beats the shipped \texttt{mad} codebook at its cost (the one free lever left is a longer trellis state,
++0.014 to +0.036\,bit, deferred). Positive: refit-off passes at 2.50\,bpw, whole-trunk psp is real at a matched seed, an 8-bit
+host-resident embedding costs no measurable KL, and lossless packing of host tables is decided. For ``free-then-requant'' (FTR), single-tensor arms
+gain 0.3--4\% for a typical document, but every FTR run through 12 December trained only the freed weights (a defect: the scales were frozen), so
+its dynamics findings are unverified; a joint restart (weights and all scales) finds, at 2M rows, a typical-document gain over a plain scales-only
+heal of at most 1.6\% (our paired read, not yet in the tracker), with long chats hurt at a high weight learning rate. Every unconfirmed or interim result is labelled. Throughout we use
 paired per-document bootstrap intervals on fresh judge pools, state the seed floor, mark differences that one read
-cannot resolve, and list the negative results. % #305 #306 #307
+cannot resolve, and list the negative results. % #305 #306 #307 #313 #342 #343 #345 #353 #311 #304 #352 #351
 \end{abstract}
 
 \section{Setting}
