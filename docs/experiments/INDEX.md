@@ -15,7 +15,7 @@ negligible (embedding lookup) · `P` = prefill compute (`gemm_us`, scored by the
 but the user cares and may test it) · `P+D` = both (`?` = expected, not yet timed) · `speed` = the experiment is
 itself a speed measurement · `n/a` = no model change (eval, data, tooling).
 
-Next free number: **365**.
+Next free number: **366**.
 
 | # | title | area | runtime | status | started | updated | result | folder |
 |---|---|---|---|---|---|---|---|---|
@@ -470,3 +470,4 @@ Next free number: **365**.
 | 362 | w371 serve an int8 vision tower in radiance (weight-only int8 first; equivalence vs w370's splice; VRAM / latency) | kernels / format | **built 12-13: works, bitwise; box2 reads queued**| new ktqi op `ktq_gemm_nt_w8_bias` (stock gemm_nt_bias tiles over int8 codes + bf16 row / group scale) + qwen35_ktq vendored VisionTower running each linear as stored (bf16 containers unchanged); container via radiance's existing int8 encoding (no format change). dad1: vision golden r8 2.50 rows **bitwise = w370's dequantised splice** (450 / 450 image, 120 / 120 text); kernel = stock tower GEMM on the dequantised weight, 84 / 84 cases; **tower VRAM 443.6 vs 879.2 MiB (−435.6)**; one image c1 +1.0 % (1,200 patches) / +0.5 % (4,000); `vision-tower-placement ram` works and is ~5 % faster with int8. KL cost = w370's reads (pending). | 12-13 | — | — | wip/w371-int8-tower |
 | 363 | w372 paper refresh 12-13 (+ a second Sonnet worker checks the paper and the repo for accuracy and gaps) | docs | n/a | running | 12-13 | — | — | exp/w372 |
 | 364 | w374 FTR train → reprice → shrink loop on V1.1 2.50 (user 12-13): 6 rounds × 8 tensors (2 down / gate / up, GDN qkv / z / out, 1 attn) × 1M rows, per-family depth-Gaussian picker, fixed-eval repricing to K − ¼ / − ½, confirm reads; controls S-6M and a random picker | QAD / FTR / allocation | none | running | 12-13 | — | — | exp/w374 |
+| 365 | w375 per-tensor stock int8 (IQ8R / i8g128, i8a8h) records in qwen35_ktq at radiance's fused-tensor boundaries (keptn's recommendation 12-13: Option B, no format bump, reuse libr4d's int8 kernels; q/k/v and GDN qkv / z switch as groups) | kernels / format | decode / prefill (int8 groups) | running | 12-13 | — | — | wip/w375-int8-records |
