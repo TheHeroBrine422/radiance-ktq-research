@@ -226,6 +226,46 @@ __global__ __launch_bounds__(128) void k_prefill(const uint32_t* __restrict__ co
     for (int j = 0; j < 8; j++) out[(size_t)(m0 + 16 * wave + 8 * (lane >> 4) + j) * N + n0 + 16 * nt + (lane & 15)] = acc[nt][j];
 }
 
+// ------------------------------------------------------------------ #355 packed GEMV (V = 1): decode 64 weights to int8 once, then one sudot4 per FOUR weights a row
+// xp: [rows][Kd / 4] int32 words (x0, x1, x2, x3). out = sum q x exactly (signed q, no offset to fold).
+template <class C, int KM, int ROWS, int KC>
+__global__ __launch_bounds__(256) void k_gemvp(const uint32_t* __restrict__ codes, const int32_t* __restrict__ xp, int32_t* __restrict__ out,
+                                                int N, int Kd, size_t estride, const uint32_t* __restrict__ lut) {
+  static_assert(C::P.V == 1, "packed GEMV: V = 1 codes");
+  constexpr int XW = KC / 4;
+  __shared__ int32_t xs[ROWS][XW];
+  __shared__ uint32_t tab[lut_words<C>()];
+  load_lut<C>(tab, lut, threadIdx.x, 256);
+  const int e = blockIdx.z; codes += e * estride; out += (size_t)e * ROWS * N;
+  const int n = blockIdx.x * 256 + threadIdx.x, z = blockIdx.y;
+  for (int i = threadIdx.x; i < ROWS * XW; i += 256) { const int r = i / XW, c = i % XW; xs[r][c] = xp[(size_t)r * (Kd / 4) + (size_t)z * XW + c]; }
+  __syncthreads();
+  const int64_t w0 = (int64_t)z * (KC / 64) * KM;
+  uint32_t ext[KM + 1];
+  ext[0] = z ? codes[(w0 - 1) * N + n] : 0u;
+  int32_t acc[ROWS] = {};
+  uint32_t nxt[KM];
+#pragma unroll
+  for (int j = 0; j < KM; j++) nxt[j] = codes[(w0 + j) * N + n];
+  for (int b = 0; b < KC / 64; b++) {
+#pragma unroll
+    for (int j = 0; j < KM; j++) ext[1 + j] = nxt[j];
+    if (b + 1 < KC / 64) {
+#pragma unroll
+      for (int j = 0; j < KM; j++) nxt[j] = codes[(w0 + (int64_t)(b + 1) * KM + j) * N + n];
+    }
+    uint32_t q[16];
+    decode_half<C, KM, 0>(ext, (uint8_t*)q, tab); decode_half<C, KM, 1>(ext, (uint8_t*)(q + 8), tab);
+#pragma unroll
+    for (int j = 0; j < 16; j++)
+#pragma unroll
+      for (int r = 0; r < ROWS; r++) acc[r] = __builtin_amdgcn_sudot4(true, (int)q[j], true, xs[r][b * 16 + j], acc[r], false);
+    ext[0] = ext[KM];
+  }
+#pragma unroll
+  for (int r = 0; r < ROWS; r++) atomicAdd(&out[(size_t)r * N + n], acc[r]);
+}
+
 // ------------------------------------------------------------------ host side
 struct Opt { int reps = 50; std::vector<std::string> benches = {"c1", "c8", "prefill", "moe"}; std::vector<double> Ks = {2, 2.5, 3, 3.5, 4, 5}; std::string out = "bench355.jsonl"; };
 static std::mt19937_64 rng(355);
@@ -254,6 +294,19 @@ template <class C, int KM, int ROWS>
 static void launch_gemv(const uint32_t* dcodes, const int32_t* dxb, int32_t* dout, int N, int Kd, int E, size_t estride, hipStream_t st) {
   if (Kd % KC == 0) hipLaunchKernelGGL((k_gemv<C, KM, ROWS, KC>), dim3(N / 256, Kd / KC, E), dim3(256), 0, st, dcodes, dxb, dout, N, Kd, estride, dev_lut<C>());
   else hipLaunchKernelGGL((k_gemv<C, KM, ROWS, 256>), dim3(N / 256, Kd / 256, E), dim3(256), 0, st, dcodes, dxb, dout, N, Kd, estride, dev_lut<C>());   // Kd % 256 == 0 (moe_down 768)
+}
+
+template <class C, int KM, int ROWS>
+static void launch_gemvp(const uint32_t* dcodes, const int32_t* dxp, int32_t* dout, int N, int Kd, int E, size_t estride, hipStream_t st) {
+  if constexpr (C::P.V == 1) {
+    if (Kd % KC == 0) hipLaunchKernelGGL((k_gemvp<C, KM, ROWS, KC>), dim3(N / 256, Kd / KC, E), dim3(256), 0, st, dcodes, dxp, dout, N, Kd, estride, dev_lut<C>());
+    else hipLaunchKernelGGL((k_gemvp<C, KM, ROWS, 256>), dim3(N / 256, Kd / 256, E), dim3(256), 0, st, dcodes, dxp, dout, N, Kd, estride, dev_lut<C>());
+  }
+}
+template <class C, int KM>
+static void launch_rows(bool packed, int rows, const uint32_t* c, const int32_t* x, int32_t* o, int N, int Kd, int E, size_t W) {
+  if (packed) { if (rows == 4) launch_gemvp<C, KM, 4>(c, x, o, N, Kd, E, W, 0); else if (rows == 8) launch_gemvp<C, KM, 8>(c, x, o, N, Kd, E, W, 0); else launch_gemvp<C, KM, 16>(c, x, o, N, Kd, E, W, 0); }
+  else { if (rows == 1) launch_gemv<C, KM, 1>(c, x, o, N, Kd, E, W, 0); else if (rows == 4) launch_gemv<C, KM, 4>(c, x, o, N, Kd, E, W, 0); else if (rows == 8) launch_gemv<C, KM, 8>(c, x, o, N, Kd, E, W, 0); else launch_gemv<C, KM, 16>(c, x, o, N, Kd, E, W, 0); }
 }
 
 // The activation words for V: [rows][Kd] (x * 0x01010101), [rows][Kd / 2] ((x0, x1, x0, x1)) or [rows][Kd / 4] ((x0, x1, x2, x3)); also returns x.
@@ -289,6 +342,17 @@ static bool check_code_rate(FILE* log) {
       if ((int64_t)got[(size_t)r * N + n] - bias != ref) bad++;
     }
     if (bad) { ok = false; fprintf(log, "CHECK FAIL gemv rows %d KM %d %s: %d / %d outputs differ\n", rows, KM, C::spec, bad, rows * N); }
+    HC(hipFree(dx)); HC(hipFree(dout));
+  }
+  if constexpr (P.V == 1) for (int rows : {4, 8, 16}) {   // #355 packed GEMV
+    std::vector<int32_t> xb; std::vector<int> x; make_x(4, rows, Kd, xb, x);
+    int32_t *dx, *dout; HC(hipMalloc(&dx, xb.size() * 4)); HC(hipMalloc(&dout, (size_t)rows * N * 4));
+    HC(hipMemcpy(dx, xb.data(), xb.size() * 4, hipMemcpyHostToDevice)); HC(hipMemset(dout, 0, (size_t)rows * N * 4));
+    launch_rows<C, KM>(true, rows, dc, dx, dout, N, Kd, 1, 0); HC(hipDeviceSynchronize());
+    std::vector<int32_t> got((size_t)rows * N); HC(hipMemcpy(got.data(), dout, got.size() * 4, hipMemcpyDeviceToHost));
+    int bad = 0;
+    for (int r = 0; r < rows; r++) for (int n = 0; n < N; n++) { int64_t ref = 0; for (int k = 0; k < Kd; k++) ref += (int64_t)host_val<C>(words.data(), N, n, KM, k) * x[(size_t)r * Kd + k]; if (got[(size_t)r * N + n] != ref) bad++; }
+    if (bad) { ok = false; fprintf(log, "CHECK FAIL packed gemv rows %d KM %d %s: %d / %d outputs differ\n", rows, KM, C::spec, bad, rows * N); }
     HC(hipFree(dx)); HC(hipFree(dout));
   }
   HC(hipFree(dc));
@@ -331,18 +395,20 @@ static void bench_code_rate(const Opt& o, FILE* out) {
     fprintf(out, "{\"spec\":\"%s\",\"lut_bytes\":%d,\"bench\":\"%s\",\"K\":%g,\"shape\":\"%s\",\"N\":%d,\"Kd\":%d,\"E\":%d,\"us\":%.3f,\"code_GBps\":%.1f}\n", C::spec, C::lut_bytes, bench, K, s.name, s.N, s.Kd, s.E, us, bytes / us * 1e-3);
     fflush(out);
   };
-  for (const char* bench : {"c1", "c8", "moe"}) {
+  for (const char* bench : {"c1", "c4", "c8", "c16", "c4p", "c8p", "c16p", "moe"}) {
     if (!has(bench)) continue;
-    const bool moe = !strcmp(bench, "moe"); const int rows = !strcmp(bench, "c8") ? 8 : 1;
+    const bool moe = !strcmp(bench, "moe"), packed = bench[strlen(bench) - 1] == 'p';
+    if (packed && P.V != 1) continue;
+    const int rows = moe ? 1 : atoi(bench + 1);
     for (const Shape& s : (moe ? std::vector<Shape>(std::begin(MOE_SHAPES), std::end(MOE_SHAPES)) : std::vector<Shape>(std::begin(GEMV_SHAPES), std::end(GEMV_SHAPES)))) {
       const size_t W = (size_t)s.Kd * KM / 64 * s.N, per = W * s.E;
       const int copies = (int)std::max<size_t>(2, (768ull << 20) / (per * 4) + 1);   // rotate >= 768 MB so the 64 MB Infinity Cache does not serve the weights
       uint32_t* dc; HC(hipMalloc(&dc, per * 4 * copies)); HC(hipMemset(dc, 0x5A, per * 4 * copies));
-      std::vector<int32_t> xb; std::vector<int> x; make_x(P.V, rows, s.Kd, xb, x);
+      std::vector<int32_t> xb; std::vector<int> x; make_x(packed ? 4 : P.V, rows, s.Kd, xb, x);
       int32_t *dx, *dout; HC(hipMalloc(&dx, xb.size() * 4)); HC(hipMalloc(&dout, (size_t)rows * s.N * s.E * 4)); HC(hipMemcpy(dx, xb.data(), xb.size() * 4, hipMemcpyHostToDevice));
       auto run = [&](int i) {
         const uint32_t* c = dc + (size_t)(i % copies) * per;
-        if (rows == 1) launch_gemv<C, KM, 1>(c, dx, dout, s.N, s.Kd, s.E, W, 0); else launch_gemv<C, KM, 8>(c, dx, dout, s.N, s.Kd, s.E, W, 0);
+        launch_rows<C, KM>(packed, rows, c, dx, dout, s.N, s.Kd, s.E, W);
       };
       for (int i = 0; i < 5; i++) run(i);
       std::vector<double> t;
