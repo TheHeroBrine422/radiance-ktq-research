@@ -9,6 +9,9 @@ two-sided LDLQ, #117 block order, scale refit; su / sv signs + Hadamard 128 both
   I8_MODE=col     int8 + one f32 step per output column of the rotated domain (IQ8R's per-row scale; applied before the output
                   Hadamard): D_j = c_j / 127, c_j the MSE-best clip of column j of the regularized weight (ratios 0.50..1.00 of its max)
   I8_MODE=g128    int8 + one step per (128-input-row block, output column) (G128), same clip search per group
+  I8_MODE=tmse    int8, one global step = the MSE-best clip over the whole regularized weight (instead of g_scale's sample search)
+  I8_MODE=ob128   int8 + one step per 128-column block of the rotated output: block-constant, so it commutes with the output Hadamard
+                  and folds into svh (no new plane: the format of `tensor`)
 
 Run with -K 8 for the int8 modes (ldlq_drift(8) = 1, 16 K = 128 int16 words a tile = the 256 int8 codes; the stored "trellis" is the int8
 codes, two per int16). Steps are computed from the weight the LDLQ actually sees (frame local of ldlq_2hess_blocks / ldlq, after #117's
@@ -29,7 +32,8 @@ from rxq import cpukern, engine
 import chaincpu
 
 MODE = os.environ.get("I8_MODE") or None
-assert MODE in (None, "tensor", "col", "g128"), MODE
+assert MODE in (None, "tensor", "col", "g128", "tmse", "ob128"), MODE
+GROUP = {"col": (0, 1), "g128": (128, 1), "tmse": (0, 0), "ob128": (0, 128)}   # (input rows, output columns) a step; 0 = all
 D0 = 0.04                                  # the global grid step in the regularized domain (rms ~1.24 * g): +-5.08 at g = 1; g_scale picks the clip
 CLIP_RATIOS = np.linspace(0.5, 1.0, 26)
 ST = {"wid": None, "step": None, "clip_frac": [0, 0]}
@@ -63,11 +67,10 @@ def steps_for(lc):
     if ST["wid"] is not W:
         X = W.detach().cpu().double().numpy()
         k, n = X.shape
-        if MODE == "col":
-            S = np.broadcast_to(best_steps(X)[None, :], (k, n))
-        else:
-            G = X.reshape(k // 128, 128, n).transpose(1, 0, 2).reshape(128, -1)
-            S = np.repeat(best_steps(G).reshape(k // 128, n), 128, axis=0)
+        rb, cb = GROUP[MODE]; rb = rb or k; cb = cb or n
+        G = X.reshape(k // rb, rb, n // cb, cb).transpose(1, 3, 0, 2).reshape(rb * cb, -1)          # one column a group
+        d = best_steps(G).reshape(k // rb, n // cb)
+        S = np.repeat(np.repeat(d, rb, axis=0), cb, axis=1)
         ST["wid"], ST["step"] = W, np.ascontiguousarray(S, dtype=np.float32)
         ST["step_stats"] = (float(S.min()), float(np.median(S)), float(S.max()))
     return ST["step"]
@@ -78,7 +81,7 @@ def encode(tiles, ka, mask, cb):
     x = tiles.detach().to("cpu", torch.float32).numpy()
     D = D0
     fr = _frame()
-    if MODE in ("col", "g128") and fr is not None:
+    if MODE in GROUP and fr is not None:
         lc = fr.f_locals; S = steps_for(lc)
         a, c = lc["a"], lc["c"]
         a = (a.expand(c.shape) if a.shape != c.shape else a).reshape(-1).cpu().numpy().astype(np.int64)

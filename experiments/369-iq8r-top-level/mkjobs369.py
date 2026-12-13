@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """mkjobs369.py MAP214.json OUT.txt [ARMS] -- one line per (arm, tensor): "arm key", the 19 w361 / w365 tensors (L8 / L35 / L58, all ten families),
-biggest tensors first so the lanes finish together. Arms: t6 t6.5 t7 t7.5 t8 (mad trellis at that K) and i8 / i8col / i8g128 (run369 int8 modes, K8)."""
+biggest tensors first so the lanes finish together. Arms: t6 t6.5 t7 t7.5 t8 (mad trellis at that K) and i8 / i8col / i8g128 / i8tmse / i8ob128 (run369 int8 modes, K8)."""
 import json, sys
 m = json.load(open(sys.argv[1]))["weights"]
 ARMS = (sys.argv[3] if len(sys.argv) > 3 else "i8,i8col,i8g128,t8,t7,t7.5,t6.5,t6").split(",")

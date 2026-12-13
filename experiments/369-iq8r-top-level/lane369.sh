@@ -12,6 +12,8 @@ while read arm key; do
     i8)     export I8_MODE=tensor; K=8 ;;
     i8col)  export I8_MODE=col; K=8 ;;
     i8g128) export I8_MODE=g128; K=8 ;;
+    i8tmse) export I8_MODE=tmse; K=8 ;;
+    i8ob128) export I8_MODE=ob128; K=8 ;;
   esac
   mkdir -p $O/$arm/logs
   echo "$(date +%T) start $arm $key K=$K" >> $O/lane.log
