@@ -74,9 +74,8 @@ template <class C, int ROWS, class XF>
 __device__ __forceinline__ void state_dot(uint32_t s, const uint32_t* tab, int32_t* acc, XF xw) {
   constexpr Prog P = C::P;
   if constexpr (P.term == TERM_LUT) {
-    static_assert(P.V >= 2, "LUT codes are V = 2 / 4");
-    const uint32_t idx = prog_word(P, s);
-    const uint32_t w = P.V == 4 ? tab[idx] : (uint32_t)((const uint16_t*)tab)[idx];
+    const uint32_t idx = prog_word(P, s);   // #355: V = 1 LUT = one q + 128 byte (lane 0) a state
+    const uint32_t w = P.V == 4 ? tab[idx] : P.V == 2 ? (uint32_t)((const uint16_t*)tab)[idx] : (uint32_t)((const uint8_t*)tab)[idx];
 #pragma unroll
     for (int r = 0; r < ROWS; r++) acc[r] = __builtin_amdgcn_sudot4(false, (int)w, true, xw(r), acc[r], false);
   } else {
@@ -136,7 +135,7 @@ constexpr int PT = 64, PITCH = 80;   // tile 64 (n) x 64 (m), k step 64; LDS row
 template <class C>
 __device__ __forceinline__ uint32_t state_sum(uint32_t s, const uint32_t* tab) {
   constexpr Prog P = C::P;
-  if constexpr (P.term == TERM_LUT) { const uint32_t idx = prog_word(P, s); return P.V == 4 ? tab[idx] : (uint32_t)((const uint16_t*)tab)[idx]; }
+  if constexpr (P.term == TERM_LUT) { const uint32_t idx = prog_word(P, s); return P.V == 4 ? tab[idx] : P.V == 2 ? (uint32_t)((const uint16_t*)tab)[idx] : (uint32_t)((const uint8_t*)tab)[idx]; }
   else { uint32_t w[4]; prog_words(P, s, w); uint32_t t = w[0];
 #pragma unroll
     for (int j = 1; j < prog_nw(P); j++) t += w[j];
@@ -152,6 +151,10 @@ __device__ __forceinline__ void decode_half(const uint32_t* ext, uint8_t* dst, c
     [&]<int... I>(std::integer_sequence<int, I...>) {
       ([&] { pk[I] = state_sum<C>(state_at<end_bit(KM, 4, 8 * H + I)>(ext), tab) + bias; }(), ...);
     }(std::make_integer_sequence<int, 8>{});
+  } else if constexpr (P.term == TERM_LUT && V == 1) {   // #355 V = 1 LUT: one q + 128 byte a state
+    [&]<int... I>(std::integer_sequence<int, I...>) {
+      ([&] { pk[I / 4] |= (state_sum<C>(state_at<end_bit(KM, 1, 32 * H + I)>(ext), tab) & 0xFFu) << (8 * (I % 4)); }(), ...);
+    }(std::make_integer_sequence<int, 32>{});
   } else if constexpr (P.term == TERM_LUT) {   // V = 2 LUT: the entry's two bytes are q + 128 already
     [&]<int... I>(std::integer_sequence<int, I...>) {
       ([&] { pk[I / 2] |= (state_sum<C>(state_at<end_bit(KM, 2, 16 * H + I)>(ext), tab) & 0xFFFFu) << (16 * (I % 2)); }(), ...);

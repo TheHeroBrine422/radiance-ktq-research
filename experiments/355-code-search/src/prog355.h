@@ -1,3 +1,4 @@
+#include <cstdlib>
 // prog355.h (w355, INDEX #343) -- the decode-program space: a code is a short gfx1201 op sequence that maps a trellis
 // state s (L <= 24 bits) to one or two int8-grid values. Plain C++ / HIP: the same function is the CPU reference, the
 // enumerator's table builder and (with a constexpr Prog) the GPU bench's decode (gpu/bench355.hip), so a finalist is a
@@ -204,7 +205,10 @@ inline bool prog_valid(const Prog& P, int L) {
     if ((P.wk == WK_MADH && (P.wa < 1 || P.wa > 8)) || (P.wk == WK_ROT && (P.wa < 1 || P.wa > 31))) return false;
     for (int j = 1; j < nw; j++) if (P.wA[j - 1] >= (1u << 24)) return false;
   }
-  if (P.term == TERM_LUT) return P.lb >= 8 && P.lb <= 12 && P.lsh + P.lb <= 32 && ((P.V << P.lb) <= 4096);
+  if (P.term == TERM_LUT) {   // 4 KiB cap (search space); CS355_LUT_MAXLB=14 lifts it for the #355 table-size test (CPU keff / lutfit only)
+    static const int maxlb = [] { const char* e = getenv("CS355_LUT_MAXLB"); return e ? atoi(e) : 12; }();
+    return P.lb >= 8 && P.lb <= maxlb && P.lsh + P.lb <= 32 && ((P.V << P.lb) <= (4096 << (maxlb - 12)));
+  }
   if (P.term > TERM_LUT) return false;
   if (P.term == TERM_PERM) {
     for (int j = 0; j < nw; j++) for (int i = 0; i < 4; i++) { const uint32_t mb = (prog_mask(P, j) >> (8 * i)) & 0xFF; if (mb != 0 && mb != 7) return false; }
