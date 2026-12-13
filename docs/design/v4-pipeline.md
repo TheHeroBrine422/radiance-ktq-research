@@ -39,7 +39,7 @@ flowchart TD
 
     subgraph S1["1 · Statistics"]
         HIN["H_in: input Gram per linear<br/>radiance collector, calib fit pool"]:::ship
-        HOUT["H_out: diagonal Σdy² (backward pass)<br/>used by two-sided LDLQ at K ≥ 4"]:::ship
+        HOUT["H_out: diagonal Σdy² (backward pass)<br/>used by two-sided LDLQ at every level (#298: −5.75 % at K2.5)"]:::ship
         GOLD["bf16 goldens (bf16 KV)<br/>+ gen mask: scored positions only"]:::ship
         GRAD["backprop gradient prices (A2)<br/>1st / 2nd order per unit"]:::run
         XBN["xcorp-blended / gen-masked H_in<br/>(#101 / #86 near-misses)"]:::plan
@@ -48,7 +48,7 @@ flowchart TD
     subgraph S2["2 · Encode one tensor at one K  (exllamav3-frac fork, patches 0001–0008, GPU)"]
         ROT["128-pt Hadamard rotation<br/>with sign vectors su / sv (suh, svh)"]:::ship
         PERM["#117 residual-stream 128-block permutation<br/>(block act order for residual readers)"]:::ship
-        LDLQ["LDLQ error feedback<br/>one-sided (H_in) · two-sided block-diagonal (H_in + H_out, #115) at K ≥ 4"]:::ship
+        LDLQ["LDLQ error feedback<br/>one-sided (H_in) · then two-sided block-diagonal (H_in + H_out, #115), every level"]:::ship
         VIT["exact Viterbi trellis encode<br/>mad codebook (IQR's byte-sum hash) · L16 states<br/>256-weight tail-biting tiles · fractional K (1/8 steps)"]:::ship
         SCL["scale search per row / column"]:::ship
         RF["post-LDLQ su / sv refit<br/>OFF at 2.50-class (#138: −0.7…−1.0 %)"]:::ship
