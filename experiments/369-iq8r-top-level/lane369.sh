@@ -7,7 +7,12 @@ mkdir -p $O/locks
 while read arm key; do
   [ -e $O/$arm/wq/$key.rowerr.npz ] && continue
   mkdir $O/locks/$arm-$key 2>/dev/null || continue
+  export I8_BITS=8
   case $arm in
+    i[4-7]*) export I8_BITS=${arm:1:1}; a2=i8${arm:2} ;;
+    *) a2=$arm ;;
+  esac
+  case $a2 in
     t*)     unset I8_MODE; K=${arm#t} ;;
     i8)     export I8_MODE=tensor; K=8 ;;
     i8col)  export I8_MODE=col; K=8 ;;

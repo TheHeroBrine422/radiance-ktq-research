@@ -13,6 +13,8 @@ two-sided LDLQ, #117 block order, scale refit; su / sv signs + Hadamard 128 both
   I8_MODE=ob128   int8 + one step per 128-column block of the rotated output: block-constant, so it commutes with the output Hadamard
                   and folds into svh (no new plane: the format of `tensor`)
 
+I8_BITS (default 8): narrower signed integer codes on the same machinery, q in [-(2^(b-1) - 1), 2^(b-1) - 1] (b = 6, 7: the "where does an
+integer grid beat the trellis" probe; stored here in int8 bytes, a real format would pack them -- IQR's iN forms). The g_scale grid D0 scales by 2^(8 - b).
 Run with -K 8 for the int8 modes (ldlq_drift(8) = 1, 16 K = 128 int16 words a tile = the 256 int8 codes; the stored "trellis" is the int8
 codes, two per int16). Steps are computed from the weight the LDLQ actually sees (frame local of ldlq_2hess_blocks / ldlq, after #117's
 permutation), lazily per tensor. The g_scale search's sample calls (outside LDLQ) use the global grid in every mode (col / g128 are
@@ -34,7 +36,9 @@ import chaincpu
 MODE = os.environ.get("I8_MODE") or None
 assert MODE in (None, "tensor", "col", "g128", "tmse", "ob128"), MODE
 GROUP = {"col": (0, 1), "g128": (128, 1), "tmse": (0, 0), "ob128": (0, 128)}   # (input rows, output columns) a step; 0 = all
-D0 = 0.04                                  # the global grid step in the regularized domain (rms ~1.24 * g): +-5.08 at g = 1; g_scale picks the clip
+BITS = int(os.environ.get("I8_BITS", "8")); assert 4 <= BITS <= 8, BITS
+QMAX = (1 << (BITS - 1)) - 1
+D0 = 0.04 * (1 << (8 - BITS))              # the global grid step in the regularized domain (rms ~1.24 * g): +-5.08 at g = 1; g_scale picks the clip
 CLIP_RATIOS = np.linspace(0.5, 1.0, 26)
 ST = {"wid": None, "step": None, "clip_frac": [0, 0]}
 
@@ -51,12 +55,12 @@ def _frame():
 
 
 def best_steps(X):
-    """X [m, groups] f64 (each column one scale group) -> per-group step c / 127 with c the MSE-best clip among CLIP_RATIOS * max|x|"""
+    """X [m, groups] f64 (each column one scale group) -> per-group step c / QMAX with c the MSE-best clip among CLIP_RATIOS * max|x|"""
     mx = np.abs(X).max(0); mx[mx <= 0] = 1e-30
-    best_e = np.full(X.shape[1], np.inf); best_d = mx / 127.0
+    best_e = np.full(X.shape[1], np.inf); best_d = mx / QMAX
     for r in CLIP_RATIOS:
-        d = r * mx / 127.0
-        e = ((np.clip(np.rint(X / d), -127, 127) * d - X) ** 2).sum(0)
+        d = r * mx / QMAX
+        e = ((np.clip(np.rint(X / d), -QMAX, QMAX) * d - X) ** 2).sum(0)
         b = e < best_e; best_e[b] = e[b]; best_d[b] = d[b]
     return best_d
 
@@ -91,8 +95,8 @@ def encode(tiles, ka, mask, cb):
         D = S[(a[:, None] * 16 + rr[None, :]), (c[:, None] * 16 + cc[None, :])]
     q = np.rint(x / D)
     if fr is not None:                                                            # LDLQ calls only (not the g_scale search samples)
-        ST["clip_frac"][0] += int((np.abs(q) > 127).sum()); ST["clip_frac"][1] += q.size
-    q = np.clip(q, -127, 127)
+        ST["clip_frac"][0] += int((np.abs(q) > QMAX).sum()); ST["clip_frac"][1] += q.size
+    q = np.clip(q, -QMAX, QMAX)
     return torch.from_numpy((q * D).astype(np.float32)), torch.from_numpy((q + 128).astype(np.int64))
 
 
@@ -127,7 +131,7 @@ if MODE is not None:
             ST["wid"] = None; ST["clip_frac"] = [0, 0]; ST.pop("step_stats", None)
             assert float(aa[2]["K"]) == 8, "int8 modes run at -K 8"
             r = orig(*aa, **kk)
-            print("I8369", MODE, "clipped", ST["clip_frac"][0], "of", ST["clip_frac"][1], "steps", ST.get("step_stats"), "g_scale", aa[2].get("g_scale"), flush=True)
+            print("I8369", MODE, "bits", BITS, "clipped", ST["clip_frac"][0], "of", ST["clip_frac"][1], "steps", ST.get("step_stats"), "g_scale", aa[2].get("g_scale"), flush=True)
             return r
         qe._w369 = True
         Q.quantize_exl3 = qe

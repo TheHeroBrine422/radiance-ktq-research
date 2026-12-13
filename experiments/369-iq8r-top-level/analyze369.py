@@ -2,11 +2,11 @@
 """analyze369.py ROOT HOUT OUT.json [DRAW2_ROOT] -- per-tensor decoded-weight error of the arms (w361's measure: err = e H_in e^T, ref = w H_in w^T per
 output row, e = original - decoded f16 weight after the refit; hin = sum err / sum ref; h2s = rows weighted by the H_out diagonal).
 
-Trellis arms tK (mad, K = 6 / 6.5 / 7 / 7.5 / 8) give each tensor an error-vs-bits curve; every int8 arm (i8, i8col, i8g128) is read
+Trellis arms tK (mad, K = 6 / 6.5 / 7 / 7.5 / 8) give each tensor an error-vs-bits curve; every int8 arm (i8, i8tmse, i8ob128, i8col, i8g128) is read
   (a) as the ratio to the trellis at K8 (equal code bytes; the int8 arm's scale overhead is listed) and to T7 / T7.5,
   (b) as its trellis-equivalent rate K_eq: the K where the tensor's own trellis curve (piecewise linear in ln error) reaches the int8
       arm's error -- beyond T8 extrapolated with the T7.5 -> T8 slope (flagged) -- and bits_saved = K_eq - the int8 arm's bits a weight
-      (i8 8, i8col 8 + 32 / k, i8g128 8 + 16 / 128: one bf16 / f16 scale a 128 inputs).
+      (i8 / i8tmse / i8ob128 8 (their steps fold into svh), i8col 8 + 32 / k, i8g128 8 + 16 / 128: one bf16 / f16 scale a 128 inputs).
 Unit = tensor; geomean ratio / mean K_eq with a 90 % tensor bootstrap CI. Also the trellis's own slope (ln error per bit) per segment."""
 import glob, json, os, sys
 import numpy as np
@@ -14,7 +14,7 @@ from safetensors import safe_open
 root, hout, outp = sys.argv[1:4]
 rng = np.random.default_rng(0)
 TK = {"t6": 6.0, "t6.5": 6.5, "t7": 7.0, "t7.5": 7.5, "t8": 8.0}
-I8 = ("i8", "i8col", "i8g128")
+I8 = ("i8", "i8tmse", "i8ob128", "i8col", "i8g128", "i7", "i7g128", "i6", "i6g128")
 FAM = (("self_attn.q_proj", "attn_qg"), ("self_attn.k_proj", "attn_k"), ("self_attn.v_proj", "attn_v"), ("self_attn.o_proj", "attn_output"),
        ("linear_attn.in_proj_qkv", "ssm_qkv"), ("linear_attn.in_proj_z", "ssm_z"), ("linear_attn.out_proj", "ssm_out"),
        ("mlp.gate_proj", "ffn_gate"), ("mlp.up_proj", "ffn_up"), ("mlp.down_proj", "ffn_down"))
@@ -63,14 +63,16 @@ for k in rows:                                          # input features k (the 
         p = f"{root}/{a}/t-{k}.safetensors"
         if os.path.exists(p):
             with safe_open(p, "pt") as f: KIN[k] = int(f.get_slice(f"{k}.suh").get_shape()[0]); break
-BITS = {"i8": lambda k: 8.0, "i8col": lambda k: 8.0 + 32.0 / KIN[k], "i8g128": lambda k: 8.0 + 16.0 / 128}
+BITS = {"i8": lambda k: 8.0, "i8tmse": lambda k: 8.0, "i8ob128": lambda k: 8.0, "i8col": lambda k: 8.0 + 32.0 / KIN[k], "i8g128": lambda k: 8.0 + 16.0 / 128,
+        "i7": lambda k: 7.0, "i7g128": lambda k: 7.0 + 16.0 / 128, "i6": lambda k: 6.0, "i6g128": lambda k: 6.0 + 16.0 / 128}
 out = {"tensors": rows, "summary": {}, "family": {}, "keq": {}}
 for m in ("hin", "h2s"):
     for a in I8:
-        keys = [k for k in rows if a in rows[k] and "t8" in rows[k]]
+        keys = [k for k in rows if a in rows[k]]
         if not keys: continue
-        for ref in ("t8", "t7.5", "t7"):
+        for ref in ("t8", "t7.5", "t7", "t6.5", "t6"):
             kk = [k for k in keys if ref in rows[k]]
+            if not kk: continue
             r = [rows[k][a][m] / rows[k][ref][m] for k in kk]
             g, lo, hi = boot(r)
             out["summary"][f"{a}/{ref} {m}"] = {"tensors": len(kk), "geomean": g, "ci90": [lo, hi], "min": float(min(r)), "max": float(max(r)), "n_below_1": int(sum(x < 1 for x in r))}
