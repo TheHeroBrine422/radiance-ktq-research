@@ -38,3 +38,10 @@ share with z ≤ −1 about 19 % / 13 %; document-half labels exist). No prior w
 Per round-half the CI is the batch bootstrap of the difference within that round. Also reported: pooled P (all rounds), S, each kind group (local: pair / block / explore;
 manual; global: partial / solve / thompson), size by size. Labels: pass (rule met and pooled difference CI lower bound > 0) / positive but unconfirmed (rule met, pooled not) /
 inconclusive / null / negative. Caveat fixed in advance: the 2.50 price pass sits at the shipped (end-of-search) pick, so the prices see the end state of the search the history comes from.
+
+## Amendment 1 (written AFTER the first results were seen; none of it changes the rule above)
+- Round-halves: a round-half needs ≥ 3 batches and ≥ 1 improving move; s186 has only 2 batches (size × slice), so the rule is evaluated on **6 cells** (s173 / s190 / s195s × A / B), not 8.
+- Added after seeing f2s lead the pooled recall (post-hoc, labelled so in every table): controls `j_nchanged` / `j_bytes` (bigger moves first; improving moves are more frequent among
+  large moves, 17 % → 25 % from the smallest to the largest third, so a size artefact had to be excluded), size-tercile strata (rank within batch × third of Σ numel·|ΔK|), the
+  within-batch Spearman of each prior vs the measured effect z·se, and the label noise ceiling (order by half A's z, read on half B's labels, and back).
+- Random order is the mean over 200 permutations of the per-batch statistics (recall's expectation is exact).
