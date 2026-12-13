@@ -401,7 +401,9 @@ is $\times1.0014$; on searched mixes, A8 against f16 rows reads $\times0.99$--$1
 $\times1.05$--$1.07$ at 5--6\,bpw. % #26 #122 #172
 In the out-of-tree build kernel selection is by launch rows: 1--16 rows use the decode form on f16 rows, 17--128 a staged-slab form (f16 rows;
 int8 verify rows are used automatically in the \texttt{qwen35\_ktq} plugin up to 5.1\,bpw since pass 3b, \S\ref{sec:perf}), and 129 rows
-and up the A8 path. % #256 #263
+and up the A8 path. In keptn's current \texttt{ktqi} the serving split is different: the byte-sum GEMV takes up to two rows and three rows and up go to
+\texttt{nt\_pass} (decode once to int8 fragments, then matrix instructions), 1.3--2$\times$ faster than the GEMV at those sizes; our decode-code
+prototypes are judged on that path (\#355, \#357). The two descriptions are of different builds; we have not reconciled the row thresholds. % #256 #263 #355 #357
 
 \textbf{Int4 activations (A4) are out.} RDNA4's int4 matrix instruction multiplies int4 by int4, so A4 needs int4-grid
 weights. An A4 path was built and tested byte-exact, but quality was the obstacle: A4 on every MLP tensor failed its 0.8B
@@ -448,8 +450,10 @@ The GDN \texttt{a}/\texttt{b} projections are quantised as one trellis $K4$ weig
 \textbf{Serving.} TP2 and TP4 are supported by per-rank extents (the head and trellis embedding stay whole so logits are
 whole-vocabulary); equivalence to TP1 is at the bf16-ulp level (whole-model KL $+0.12\%$ at 2.5\,bpw, $-3.2\%$ at 7.0,
 unbiased and deterministic); 7.0\,bpw fits two cards at 262,144 tokens. DFlash2 and the vision tower run from the
-bundled container; image answer KL against bf16 is $\times1.0 / 1.3 / 1.6$ the text figure at $K2.5 / 4 / 6$, and A8
-alone gives $\times1.7$ (images are perturbation-sensitive; nothing singles out text-only Hessians). % #209 #211 #180 #182
+bundled container; image answer KL against bf16 was $\times1.0 / 1.3 / 1.6$ the text figure at $K2.5 / 4 / 6$, and A8
+alone gives $\times1.7$ (images are perturbation-sensitive; nothing singles out text-only Hessians). A re-port of the vision read to the current stack (450 image documents
+and a 120-document text control; \#340) reads image-answer KL over the text control's at $\times1.05$--1.09 (2.50\,bpw), $\times1.19$--1.24 (3.00) and $\times1.38$--1.41 (4.00): pictures
+degrade relatively more as the rate rises, worst on scene text ($\times1.9$--2.1) and photos ($\times1.36$--1.47), while charts and documents track the text. % #209 #211 #180 #182 #340
 
 \section{KTQ-V1: quantiser stack as shipped}
 The frozen settings are pinned in one file (Appendix~\ref{app:settings}); Table~\ref{tab:stack} gives each with its status.
@@ -737,6 +741,15 @@ V1.1 / KTQ-V1 (Hodges--Lehmann ratio of per-document KL, 90\% CI) on two pools t
 against 0.8604. Both pools pass. Caveats: $\le$64-row launches are a lower bound on, not the same as, the one-row GEMV (radiance
 refuses fewer than 64 rows), and it is one build. % #297 (E1); LOG 12-06
 
+\textbf{Fresh pools, long documents, pictures, drafter.} At 2.50\,bpw V1.1 / KTQ-V1 reads 0.895 on F2-CX half A and 0.920 on F2-XC half A (\#327), and on
+the LD slice of 64K--205K-token documents 0.930 [0.915, 0.940] with 29 of 29 half-A documents better and no trend with context length (\#330). Image answers
+(a re-port of the vision read to the current stack, 450 image documents against a 120-document text control; \#340): V1.1 / KTQ-V1 reads 0.909 / 0.932 / 0.979 on image answers
+against 0.935 / 0.966 / 0.988 on the text control at 2.50 / 3.00 / 4.00\,bpw, so the text-only heal helps pictures at least as much as text. The DFlash2 drafter's acceptance
+(tokens per verify step, greedy, 180 public prompts, batch 1) is 4.59 / 4.63 for KTQ-V1 at 2.50 / 3.00\,bpw and 4.57 for V1.1 at 2.50; level and QAD are null (ratios 0.998 / 0.996, intervals
+cover 1), with code prompts reading a little lower under V1.1 (0.977 / 0.941; positive but unconfirmed, \#318). Continuing to train a healed level at the finals' learning rate is not free:
+re-heating V1.1 at $2.5\times10^{-4}$ (a warm restart on a rebuilt heal block) left typical documents unchanged and made long chats worse (LC-A $\times1.83$ [1.33, 2.19], 16 of 20 worse; \#333, one of the weights-only-FTR
+era runs, so read with that caveat); any continuation of V1.1 needs a low or decayed rate. % #327 #330 #333 #340 #318
+
 \textbf{Mean against median.} The mean is not the whole story. In the training-distribution learning curve (not held out)
 the final mean ratio against KTQ-V1 is $0.72$, $0.78$, $0.86$, $0.84$ and $1.03$ at 2.0--4.0\,bpw while the median document's
 is $0.82$, $0.89$, $0.94$, $0.96$ and $0.98$, with 165, 161, 159, 148 and 130 of 166 documents better; the median
@@ -828,6 +841,17 @@ the fused kernels' benefit on Qwen4-35B-A3B (\#153), reads null ($\times0.999$--
 what comes next: the trunk GEMMs already run at 70--80\% of the weight-read roofline with a chained launch of about
 2.5\,\textmu s, and the largest drafter-on pieces are radiance's own GDN recurrent update (14\% at batch 8), attention and the drafter, so
 we stop dense micro-kernel work. % #309
+
+\textbf{Speculation, state precision and decode codes (12--13 December).} \emph{Speculation:} with V1.1 at 3.00\,bpw the DFlash2 drafter gives a
+2.46$\times$ decode speed-up overall (code 4.03$\times$, prose 1.76$\times$, multilingual 1.58$\times$); no category falls below 1.15$\times$ and the weakest are
+Telugu, Turkish and Yoruba at 1.2--1.5$\times$ (\#334); the acceptance read itself is in \S\ref{sec:qad} (\#318). \emph{GDN recurrent state in f16}: the native reads
+(state rounded to f16 at each 2,048-token chunk boundary) give an f16 / f32 ratio of 0.9995 [0.9989, 0.9998] on LD-A at the shipped 2.50 (flat to 128K and beyond), 1.0013 [0.9999, 1.0038] at 4.00 and 0.9981 [0.9949, 1.0013] at
+5.00; a per-token emulation of decode-time rounding overstated the cost (+1.3\% on LC-A at 2.50), but real generation
+(20 long-chat turns, speculation off) puts KL(f32$\|$f16) at 2.8, 2.6 and $3.1\times10^{-4}$ per token at 2.50, 4.00 and 5.00\,bpw, against $3.2\times10^{-4}$ and $3.1\times10^{-4}$ for the control of f32 against f32 with a different prefill chunk, i.e.\ at the
+numerical floor at every size (\#334, \#341). It frees 144\,MiB per sequence (1.12\,GiB at batch 8 with speculation) and lifts decode $\sim$2\%; we propose it as keptn's default, noting that upstream radiance measured $+0.9$ to $+2.2\%$ mean
+KL on MXFP4 models and keeps f32 as its default. \emph{Decode codes in the serving path} (\#357, prototypes in keptn's \texttt{ktqi}, 16\,GB RDNA4 card, byte-exact against CPU references): a 24-bit state for \texttt{mad} costs nothing at decode ($\times0.99$--1.03 at one row,
+$\times0.98$--1.00 in \texttt{nt\_pass}, prefill $\times1.00$), whereas two-weight codes lose in \texttt{nt\_pass} ($\times1.01$--1.04 for a 4\,KiB-table code, $\times1.09$--1.16 for a two-word code); they win only in the byte-sum GEMV at 4--8 rows,
+which serving does not use. At batch 8 the 27B trunk takes 20.8--25.7\,ms a step. % #334 #341 #357
 
 \textbf{Profiling protocol.} The first full profiling map (\#299: TP1/2/4 $\times$ batch 1--16 $\times$ prefill/decode $\times$ 4K--128K
 $\times$ 2--6\,bpw $\times$ six models, $\sim$30 hours) was stale a day later, because upstream landed a kernel pass and radiance 2.7.0 came out.
