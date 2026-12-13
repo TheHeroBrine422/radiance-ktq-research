@@ -2,7 +2,7 @@
 """mkjobs.py MAP214.json LAYERS ARMS OUT.txt -- one line per (arm n, tensor key, shipped K): "n key K" for the layers' trunk linears, smallest tensors first.
 LAYERS "8,35,58"; ARMS "1,4,16"."""
 import json, sys
-m = json.load(open(sys.argv[1]))["weights"]; layers = [int(x) for x in sys.argv[2].split(",")]; arms = [int(x) for x in sys.argv[3].split(",")]
+m = json.load(open(sys.argv[1]))["weights"]; layers = [int(x) for x in sys.argv[2].split(",")]; arms = sys.argv[3].split(",")
 rows = []
 for name, v in m.items():
     l = int(name.split(".")[1])
