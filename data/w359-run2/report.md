@@ -1913,66 +1913,49 @@ mad L16 absolute K_eff (B2 tiles): K2 1.9303, K2.5 2.4213, K3 2.9168, K3.5 3.407
 Rule (README): at a rate, a code dominates mad if (a) dK ≥ 0 (CI) and every measured time ≤ mad, or (b) dK > +0.01 at ≤ 1.02× mad's time on every bench, or (c) every time ≤ 0.9× mad at dK ≥ −0.002. dK judged on the B2 lower CI bound for (a) / (b), the point for (c).
 
 **K2**
-- `v=4;i=0;A=884b3b;B=31c371d7;o=-;o=-;o=-;t=bs;M=3f3e3e3f`: dK -0.2261 [-0.2274, -0.2247]; VALU ×0.25; time pending
-- `v=4;i=0;A=f098ed;B=d223599b;o=-;o=-;o=-;t=lut;b=10;sh=3;F=/data/work/w359/run2/LUT/693622642.K2.L16.lut`: dK -0.1148 [-0.1158, -0.1139]; VALU ×0.31; time pending
-- `v=4;i=0;A=dce9dd;B=3b4be71e;o=addsl:2;o=-;o=-;t=lut;b=10;sh=17;F=/data/work/w359/run2/LUT/291561867.K2.L16.lut`: dK -0.0714 [-0.0724, -0.0705]; VALU ×0.37; time pending
-- `v=4;i=0;A=4b87db;B=baf00895;o=xsr:22;o=-;o=-;t=lut;b=10;sh=16;F=/data/work/w359/run2/LUT/58608196.K2.L16.lut`: dK -0.0694 [-0.0703, -0.0684]; VALU ×0.43; time pending
-- `v=4;i=0;A=3cdea7;B=13a9acbd;o=-;o=-;o=-;w=2:madh:6:ef2edf/1a2d5135;t=bs;M=3f3f3f3f.3f3f3f3f`: dK -0.0571 [-0.0579, -0.0563]; VALU ×0.49; time pending
-- `v=2;i=0;A=661cb5;B=f1618a3b;o=-;o=-;o=-;t=bs;M=1f1f1c1e`: dK -0.0301 [-0.0308, -0.0293]; VALU ×0.50; time pending
-- `v=2;i=0;A=fc833f;B=c568fdd5;o=-;o=-;o=-;t=lut;b=11;sh=16;F=/data/work/w359/run2/LUT/920367363.K2.L16.lut`: dK +0.0002 [-0.0005, +0.0008]; VALU ×0.62; time pending
-- `v=2;i=0;A=b4d163;B=aac316bf;o=addsl:2;o=-;o=-;t=lut;b=11;sh=9;F=/data/work/w359/run2/LUT/999726708.K2.L16.lut`: dK +0.0004 [-0.0003, +0.0010]; VALU ×0.74; time pending
-- `v=1;i=0;A=d9ac93;B=d0228da4;o=-;o=-;o=-;t=bs;M=3f3c3f18`: dK +0.0023 [+0.0017, +0.0028]; VALU ×1.00; time pending
-- `v=1;i=0;A=558307;B=c42f28e6;o=flip:15:ffffffff;o=addsl:25;o=-;t=bs;M=3e3e3f3e`: dK +0.0092 [+0.0087, +0.0098]; VALU ×1.71; time pending
+- `v=4;i=0;A=884b3b;B=324b7356;o=-;o=-;o=-;t=bs;M=3f3e3e3f`: dK -0.2273 [-0.2287, -0.2259]; worst time ratio a bench: c1 ×0.944, c8 ×0.282, prefill ×0.929, moe ×0.938; no
+- `v=4;i=0;A=884b3b;B=320b73d6;o=-;o=-;o=-;t=bs;M=3f3f3e3f`: dK -0.2269 [-0.2283, -0.2255]; worst time ratio a bench: c1 ×0.943, c8 ×0.285, prefill ×0.929, moe ×0.948; no
+- `v=4;i=0;A=733c35;B=d22334e5;o=-;o=-;o=-;w=2:rot:28;t=bs;M=7c7f7f7c.7f7f7f7c`: dK -0.1099 [-0.1109, -0.1090]; worst time ratio a bench: c1 ×0.949, c8 ×0.334, prefill ×0.935, moe ×0.948; no
+- `v=4;i=0;A=b206c3;B=a7969072;o=addsl:31;o=-;o=-;w=2:madu:0:d1dc51/c5ffd064;t=bs;M=7c787f7f.7c787f7f`: dK -0.1063 [-0.1073, -0.1054]; worst time ratio a bench: c1 ×0.948, c8 ×0.331, prefill ×0.932, moe ×0.949; no
+- `v=2;i=0;A=661cb5;B=f1618a3b;o=-;o=-;o=-;t=bs;M=1f1f1c1e`: dK -0.0301 [-0.0308, -0.0293]; worst time ratio a bench: c1 ×0.970, c8 ×0.531, prefill ×0.959, moe ×0.951; no
+- `v=1;i=0;A=d0474b;B=2545f491;o=-;o=-;o=-;t=bs;M=3f3f3f3f`: dK -0.0000 [-0.0000, +0.0000]; worst time ratio a bench: c1 ×1.000, c8 ×1.000, prefill ×1.000, moe ×1.000; DOMINATES mad
+- `v=2;i=0;A=fc833f;B=c568fdd5;o=-;o=-;o=-;t=lut;b=11;sh=16;F=/data/work/w359/run2/LUT/920367363.K2.L16.lut`: dK +0.0002 [-0.0005, +0.0008]; worst time ratio a bench: c1 ×1.091, c8 ×0.626, prefill ×1.083, moe ×1.025; no
+- `v=1;i=0;A=d9ac93;B=d0228da4;o=-;o=-;o=-;t=bs;M=3f3c3f18`: dK +0.0023 [+0.0017, +0.0028]; worst time ratio a bench: c1 ×1.092, c8 ×1.001, prefill ×1.030, moe ×1.005; no
+- `v=1;i=0;A=558307;B=c42f28e6;o=flip:15:ffffffff;o=addsl:25;o=-;t=bs;M=3e3e3f3e`: dK +0.0092 [+0.0087, +0.0098]; worst time ratio a bench: c1 ×1.655, c8 ×1.025, prefill ×1.272, moe ×1.342; no
 **K2.5**
-- `v=4;i=0;A=884b3b;B=320b73d6;o=-;o=-;o=-;t=bs;M=3f3f3e3f`: dK -0.3179 [-0.3197, -0.3162]; VALU ×0.25; time pending
-- `v=4;i=0;A=f098ed;B=d223599b;o=-;o=-;o=-;t=lut;b=10;sh=3;F=/data/work/w359/run2/LUT/693622642.K2.5.L16.lut`: dK -0.2881 [-0.2894, -0.2867]; VALU ×0.31; time pending
-- `v=4;i=0;A=733c35;B=d22334e5;o=-;o=-;o=-;w=2:rot:28;t=bs;M=7c7f7f7c.7f7f7f7c`: dK -0.1259 [-0.1270, -0.1247]; VALU ×0.43; time pending
-- `v=4;i=0;A=3cdea7;B=12abacbd;o=-;o=-;o=-;w=2:madh:6:ef2edf/1a0d51b5;t=bs;M=3f3f3f3f.3f3f3f3f`: dK -0.1021 [-0.1032, -0.1010]; VALU ×0.49; time pending
-- `v=2;i=0;A=661cb5;B=f1618a3b;o=-;o=-;o=-;t=bs;M=1f1f1c1e`: dK -0.0502 [-0.0513, -0.0492]; VALU ×0.50; time pending
-- `v=2;i=0;A=5b223b;B=1059dd6e;o=-;o=-;o=-;t=lut;b=11;sh=8;F=/data/work/w359/run2/LUT/263461946.K2.5.L16.lut`: dK -0.0065 [-0.0072, -0.0058]; VALU ×0.62; time pending
-- `v=2;i=0;A=b4d163;B=aac316bf;o=addsl:2;o=-;o=-;t=lut;b=11;sh=9;F=/data/work/w359/run2/LUT/999726708.K2.5.L16.lut`: dK -0.0054 [-0.0061, -0.0047]; VALU ×0.74; time pending
-- `v=2;i=0;A=1572a1;B=3e473feb;o=xsl:19;o=-;o=-;t=lut;b=11;sh=6;F=/data/work/w359/run2/LUT/611485164.K2.5.L16.lut`: dK -0.0054 [-0.0061, -0.0047]; VALU ×0.85; time pending
-- `v=1;i=0;A=d9ac93;B=d0228da4;o=-;o=-;o=-;t=bs;M=3f3c3f18`: dK +0.0023 [+0.0017, +0.0029]; VALU ×1.00; time pending
-- `v=1;i=0;A=558307;B=c42f28e6;o=flip:15:ffffffff;o=addsl:25;o=-;t=bs;M=3e3e3f3e`: dK +0.0090 [+0.0084, +0.0096]; VALU ×1.71; time pending
+- `v=4;i=0;A=884b3b;B=324b7356;o=-;o=-;o=-;t=bs;M=3f3e3e3f`: dK -0.3182 [-0.3200, -0.3165]; worst time ratio a bench: c1 ×0.963, c8 ×0.299, prefill ×0.906, moe ×0.958; no
+- `v=4;i=0;A=884b3b;B=320b73d6;o=-;o=-;o=-;t=bs;M=3f3f3e3f`: dK -0.3179 [-0.3197, -0.3162]; worst time ratio a bench: c1 ×0.962, c8 ×0.300, prefill ×0.904, moe ×0.966; no
+- `v=4;i=0;A=733c35;B=d22334e5;o=-;o=-;o=-;w=2:rot:28;t=bs;M=7c7f7f7c.7f7f7f7c`: dK -0.1259 [-0.1270, -0.1247]; worst time ratio a bench: c1 ×0.965, c8 ×0.312, prefill ×0.917, moe ×0.966; no
+- `v=4;i=0;A=3cdea7;B=12abacbd;o=-;o=-;o=-;w=2:madh:6:ef2edf/1a0d51b5;t=bs;M=3f3f3f3f.3f3f3f3f`: dK -0.1021 [-0.1032, -0.1010]; worst time ratio a bench: c1 ×0.970, c8 ×0.313, prefill ×0.913, moe ×0.969; no
+- `v=2;i=0;A=661cb5;B=f1618a3b;o=-;o=-;o=-;t=bs;M=1f1f1c1e`: dK -0.0502 [-0.0513, -0.0492]; worst time ratio a bench: c1 ×0.974, c8 ×0.524, prefill ×0.928, moe ×0.968; no
+- `v=1;i=0;A=d0474b;B=2545f491;o=-;o=-;o=-;t=bs;M=3f3f3f3f`: dK -0.0000 [-0.0000, +0.0000]; worst time ratio a bench: c1 ×1.000, c8 ×1.000, prefill ×1.000, moe ×1.000; DOMINATES mad
+- `v=1;i=0;A=9da893;B=90228d34;o=-;o=-;o=-;t=bs;M=3f3c3f18`: dK +0.0022 [+0.0016, +0.0029]; worst time ratio a bench: c1 ×1.000, c8 ×1.001, prefill ×1.005, moe ×1.000; no
+- `v=1;i=0;A=d9ac93;B=d0228da4;o=-;o=-;o=-;t=bs;M=3f3c3f18`: dK +0.0023 [+0.0017, +0.0029]; worst time ratio a bench: c1 ×1.000, c8 ×1.000, prefill ×1.015, moe ×0.996; no
+- `v=1;i=0;A=558307;B=c42f28e6;o=flip:15:ffffffff;o=addsl:25;o=-;t=bs;M=3e3e3f3e`: dK +0.0090 [+0.0084, +0.0096]; worst time ratio a bench: c1 ×1.393, c8 ×1.024, prefill ×1.229, moe ×1.177; no
 **K3**
-- `v=4;i=0;A=884b3b;B=320b73d6;o=-;o=-;o=-;t=bs;M=3f3f3e3f`: dK -0.4140 [-0.4161, -0.4118]; VALU ×0.25; time pending
-- `v=4;i=0;A=a94675;B=331e7c12;o=-;o=-;o=-;w=2:madt:0:52dfa5/b1119f29;t=bs;M=7e7f7078.7e7f7078`: dK -0.1848 [-0.1861, -0.1833]; VALU ×0.43; time pending
-- `v=4;i=0;A=3cdea7;B=122b6cad;o=-;o=-;o=-;w=2:madh:6:ef2edf/1a0d51b5;t=bs;M=3f3f3f3f.3f3f3f3f`: dK -0.1560 [-0.1574, -0.1546]; VALU ×0.49; time pending
-- `v=2;i=0;A=661cb5;B=f1618a3b;o=-;o=-;o=-;t=bs;M=1f1f1c1e`: dK -0.0802 [-0.0815, -0.0788]; VALU ×0.50; time pending
-- `v=2;i=0;A=5b223b;B=1059dd6e;o=-;o=-;o=-;t=lut;b=11;sh=8;F=/data/work/w359/run2/LUT/263461946.K3.L16.lut`: dK -0.0220 [-0.0228, -0.0211]; VALU ×0.62; time pending
-- `v=2;i=0;A=b4d163;B=aac316bf;o=addsl:2;o=-;o=-;t=lut;b=11;sh=9;F=/data/work/w359/run2/LUT/999726708.K3.L16.lut`: dK -0.0214 [-0.0222, -0.0206]; VALU ×0.74; time pending
-- `v=2;i=0;A=1572a1;B=3e473feb;o=xsl:19;o=-;o=-;t=lut;b=11;sh=6;F=/data/work/w359/run2/LUT/611485164.K3.L16.lut`: dK -0.0206 [-0.0214, -0.0198]; VALU ×0.85; time pending
-- `v=1;i=0;A=9da893;B=90228d34;o=-;o=-;o=-;t=bs;M=3f3c3f18`: dK +0.0014 [+0.0007, +0.0020]; VALU ×1.00; time pending
-- `v=1;i=0;A=558307;B=c42f28e6;o=flip:15:ffffffff;o=addsl:25;o=-;t=bs;M=3e3e3f3e`: dK +0.0067 [+0.0062, +0.0074]; VALU ×1.71; time pending
+- `v=4;i=0;A=3cdea7;B=12abacbd;o=-;o=-;o=-;w=2:madh:6:ef2edf/1a0d51b5;t=bs;M=3f3f3f3f.3f3f3f3f`: dK -0.1561 [-0.1575, -0.1547]; worst time ratio a bench: c1 ×0.975, c8 ×0.358, prefill ×0.912, moe ×0.974; no
+- `v=2;i=0;A=661cb5;B=f1618a3b;o=-;o=-;o=-;t=bs;M=1f1f1c1e`: dK -0.0802 [-0.0815, -0.0788]; worst time ratio a bench: c1 ×0.976, c8 ×0.532, prefill ×0.926, moe ×0.976; no
+- `v=1;i=0;A=d0474b;B=2545f491;o=-;o=-;o=-;t=bs;M=3f3f3f3f`: dK -0.0000 [-0.0000, +0.0000]; worst time ratio a bench: c1 ×1.000, c8 ×1.000, prefill ×1.000, moe ×1.000; DOMINATES mad
+- `v=1;i=0;A=9da893;B=90228d34;o=-;o=-;o=-;t=bs;M=3f3c3f18`: dK +0.0014 [+0.0007, +0.0020]; worst time ratio a bench: c1 ×1.002, c8 ×1.004, prefill ×1.009, moe ×1.000; no
+- `v=1;i=0;A=558307;B=c42f28e6;o=flip:15:ffffffff;o=addsl:25;o=-;t=bs;M=3e3e3f3e`: dK +0.0067 [+0.0062, +0.0074]; worst time ratio a bench: c1 ×1.181, c8 ×1.031, prefill ×1.229, moe ×1.073; no
 **K3.5**
-- `v=4;i=0;A=884b3b;B=320b73d6;o=-;o=-;o=-;t=bs;M=3f3f3e3f`: dK -0.5026 [-0.5054, -0.4998]; VALU ×0.25; time pending
-- `v=4;i=0;A=733c35;B=d22334e5;o=-;o=-;o=-;w=2:rot:28;t=bs;M=7c7f7f7c.7f7f7f7c`: dK -0.2781 [-0.2798, -0.2764]; VALU ×0.43; time pending
-- `v=4;i=0;A=b206c3;B=a7969072;o=addsl:31;o=-;o=-;w=2:madu:0:d1dc51/c5ffd064;t=bs;M=7c787f7f.7c787f7f`: dK -0.2723 [-0.2741, -0.2705]; VALU ×0.49; time pending
-- `v=2;i=0;A=661cb5;B=f1618a3b;o=-;o=-;o=-;t=bs;M=1f1f1c1e`: dK -0.1171 [-0.1190, -0.1152]; VALU ×0.50; time pending
-- `v=2;i=0;A=5b223b;B=1059dd6e;o=-;o=-;o=-;t=lut;b=11;sh=8;F=/data/work/w359/run2/LUT/263461946.K3.5.L16.lut`: dK -0.0388 [-0.0398, -0.0378]; VALU ×0.62; time pending
-- `v=2;i=0;A=b4d163;B=aac316bf;o=addsl:2;o=-;o=-;t=lut;b=11;sh=9;F=/data/work/w359/run2/LUT/999726708.K3.5.L16.lut`: dK -0.0385 [-0.0396, -0.0375]; VALU ×0.74; time pending
-- `v=2;i=0;A=f09379;B=d9ed4c2a;o=-;o=-;o=-;w=2:madh:6:8f20a5/314421e;t=bs;M=3c3e3c38.3c3e3c3f`: dK -0.0331 [-0.0339, -0.0323]; VALU ×0.97; time pending
-- `v=1;i=0;A=d0474b;B=2545f491;o=-;o=-;o=-;t=bs;M=3f3f3f3f`: dK -0.0000 [-0.0000, +0.0000]; VALU ×1.00; time pending
-- `v=1;i=0;A=558307;B=c42f28e6;o=flip:15:ffffffff;o=addsl:25;o=-;t=bs;M=3e3e3f3e`: dK +0.0047 [+0.0040, +0.0053]; VALU ×1.71; time pending
+- `v=4;i=0;A=3cdea7;B=122b6cad;o=-;o=-;o=-;w=2:madh:6:ef2edf/1a0d51b5;t=bs;M=3f3f3f3f.3f3f3f3f`: dK -0.2796 [-0.2813, -0.2780]; worst time ratio a bench: c1 ×0.977, c8 ×0.392, prefill ×0.917, moe ×0.980; no
+- `v=4;i=0;A=b206c3;B=a7969072;o=addsl:31;o=-;o=-;w=2:madu:0:d1dc51/c5ffd064;t=bs;M=7c787f7f.7c787f7f`: dK -0.2723 [-0.2741, -0.2705]; worst time ratio a bench: c1 ×0.977, c8 ×0.384, prefill ×0.912, moe ×0.986; no
+- `v=2;i=0;A=661cb5;B=f1618a3b;o=-;o=-;o=-;t=bs;M=1f1f1c1e`: dK -0.1171 [-0.1190, -0.1152]; worst time ratio a bench: c1 ×0.978, c8 ×0.530, prefill ×0.926, moe ×0.991; no
+- `v=1;i=0;A=d0474b;B=2545f491;o=-;o=-;o=-;t=bs;M=3f3f3f3f`: dK -0.0000 [-0.0000, +0.0000]; worst time ratio a bench: c1 ×1.000, c8 ×1.000, prefill ×1.000, moe ×1.000; DOMINATES mad
+- `v=1;i=0;A=558307;B=c42f28e6;o=flip:15:ffffffff;o=addsl:25;o=-;t=bs;M=3e3e3f3e`: dK +0.0047 [+0.0040, +0.0053]; worst time ratio a bench: c1 ×1.052, c8 ×1.033, prefill ×1.225, moe ×1.035; no
 **K4**
-- `v=4;i=0;A=884b3b;B=320b73d6;o=-;o=-;o=-;t=bs;M=3f3f3e3f`: dK -0.6742 [-0.6776, -0.6710]; VALU ×0.25; time pending
-- `v=4;i=0;A=ed2733;B=408e43a0;o=-;o=-;o=-;w=2:madu:0:7e1775/b4940b8d;t=bs;M=7e7e7c7e.7e7e7c7e`: dK -0.4301 [-0.4322, -0.4280]; VALU ×0.43; time pending
-- `v=4;i=0;A=3cdea7;B=13a9acbd;o=-;o=-;o=-;w=2:madh:6:ef2edf/1a2d5135;t=bs;M=3f3f3f3f.3f3f3f3f`: dK -0.4299 [-0.4320, -0.4279]; VALU ×0.49; time pending
-- `v=2;i=0;A=661cb5;B=f1618a3b;o=-;o=-;o=-;t=bs;M=1f1f1c1e`: dK -0.1608 [-0.1634, -0.1583]; VALU ×0.50; time pending
-- `v=2;i=0;A=5b223b;B=1059dd6e;o=-;o=-;o=-;t=lut;b=11;sh=8;F=/data/work/w359/run2/LUT/263461946.K4.L16.lut`: dK -0.0775 [-0.0789, -0.0762]; VALU ×0.62; time pending
-- `v=2;i=0;A=b4d163;B=aac316bf;o=addsl:2;o=-;o=-;t=lut;b=11;sh=9;F=/data/work/w359/run2/LUT/999726708.K4.L16.lut`: dK -0.0708 [-0.0721, -0.0696]; VALU ×0.74; time pending
-- `v=2;i=0;A=5c1d35;B=97be5156;o=-;o=-;o=-;w=2:rot:4;t=bs;M=303e3c3c.303e3c30`: dK -0.0621 [-0.0631, -0.0610]; VALU ×0.85; time pending
-- `v=2;i=0;A=f01279;B=d9e9686a;o=-;o=-;o=-;w=2:madh:6:8f20a5/314421e;t=bs;M=3c3e3c38.3c3e3c38`: dK -0.0519 [-0.0530, -0.0510]; VALU ×0.97; time pending
-- `v=1;i=0;A=d0474b;B=2545f491;o=-;o=-;o=-;t=bs;M=3f3f3f3f`: dK -0.0000 [-0.0000, +0.0000]; VALU ×1.00; time pending
-- `v=1;i=0;A=558307;B=c42f28e6;o=flip:15:ffffffff;o=addsl:25;o=-;t=bs;M=3e3e3f3e`: dK +0.0057 [+0.0050, +0.0064]; VALU ×1.71; time pending
+- `v=2;i=0;A=661cb5;B=f1618a3b;o=-;o=-;o=-;t=bs;M=1f1f1c1e`: dK -0.1608 [-0.1634, -0.1583]; worst time ratio a bench: c1 ×0.985, c8 ×0.528, prefill ×0.921, moe ×0.995; no
+- `v=1;i=0;A=d0474b;B=2545f491;o=-;o=-;o=-;t=bs;M=3f3f3f3f`: dK -0.0000 [-0.0000, +0.0000]; worst time ratio a bench: c1 ×1.000, c8 ×1.000, prefill ×1.000, moe ×1.000; DOMINATES mad
+- `v=1;i=0;A=558307;B=c42f28e6;o=flip:15:ffffffff;o=addsl:25;o=-;t=bs;M=3e3e3f3e`: dK +0.0057 [+0.0050, +0.0064]; worst time ratio a bench: c1 ×1.114, c8 ×1.030, prefill ×1.188, moe ×1.015; no
 **K5**
 - `v=1;i=0;A=d0474b;B=2545f491;o=-;o=-;o=-;t=bs;M=3f3f3f3f`: dK -0.0000 [-0.0000, +0.0000]; VALU ×1.00; time pending
 - `v=1;i=0;A=558307;B=c42f28e6;o=flip:15:ffffffff;o=addsl:25;o=-;t=bs;M=3e3e3f3e`: dK +0.0063 [+0.0053, +0.0073]; VALU ×1.71; time pending
 
-**Smallest code sets** (cost ≤ mad: time ×1.02 if measured, else VALU ≤ 4.25; objective Σ over rates of the best dK ≥ 0); all frontier codes: 0.0059
-- 1: 0.0056 (95 %): `v=1;i=0;A=9da893;B=90228d34;o=-;o=-;o=-;t=bs;M=3f3c3f18`
-- 2: 0.0059 (100 %): `v=1;i=0;A=9da893;B=90228d34;o=-;o=-;o=-;t=bs;M=3f3c3f18`; `v=1;i=0;A=d9ac93;B=d0228da4;o=-;o=-;o=-;t=bs;M=3f3c3f18`
-- 3: 0.0059 (100 %): `v=1;i=0;A=558307;B=c42f28e6;o=flip:15:ffffffff;o=addsl:25;o=-;t=bs;M=3e3e3f3e`; `v=1;i=0;A=9da893;B=90228d34;o=-;o=-;o=-;t=bs;M=3f3c3f18`; `v=1;i=0;A=d9ac93;B=d0228da4;o=-;o=-;o=-;t=bs;M=3f3c3f18`
+**Smallest code sets** (cost ≤ mad: time ×1.02 if measured, else VALU ≤ 4.25; objective Σ over rates of the best dK ≥ 0); all frontier codes: 0.0036
+- 1: 0.0036 (99 %): `v=1;i=0;A=9da893;B=90228d34;o=-;o=-;o=-;t=bs;M=3f3c3f18`
+- 2: 0.0036 (100 %): `v=1;i=0;A=9da893;B=90228d34;o=-;o=-;o=-;t=bs;M=3f3c3f18`; `v=1;i=0;A=d9ac93;B=d0228da4;o=-;o=-;o=-;t=bs;M=3f3c3f18`
+- 3: 0.0036 (100 %): `v=1;i=0;A=558307;B=c42f28e6;o=flip:15:ffffffff;o=addsl:25;o=-;t=bs;M=3e3e3f3e`; `v=1;i=0;A=9da893;B=90228d34;o=-;o=-;o=-;t=bs;M=3f3c3f18`; `v=1;i=0;A=d9ac93;B=d0228da4;o=-;o=-;o=-;t=bs;M=3f3c3f18`
 
 ## Window L (seed 777): dK vs mad L16 on the same tiles; L20 exact (scale picked on 128 seed-555 tiles), L24 beam (B = 65536, the L16 scale); encode cost = window evaluations a weight vs mad L16 exact (2^17)
 
