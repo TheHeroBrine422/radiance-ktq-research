@@ -148,7 +148,7 @@ flowchart TD
 ```
 
 **Reading it for improvement chances (lead, 12-13):**
-- **Stage 4 (healing) is where the large, proven gains are** (V1.1 −4…−23 %); joint FTR (running) is the open lever there.
+- **Stage 4 (healing) is where the large, proven gains are** (V1.1 −4…−23 %); joint FTR (#345 restarted 12-12 after the weights-only defect; first 2M-row reads are preliminary, see the paper) is the open lever there.
 - **Stage 3 (allocation):** the search's own measurements are noise-limited (#353); better measurement (price model #354, more documents
   per move, confirm reads) beats better priors.
 - **Stage 2 (encode)** is mostly settled at L16 + mad; the remaining real levers are longer L (deferred) and small recipe items
@@ -240,7 +240,7 @@ flowchart TD
     off-distribution (#234).
   - **Levers:**
     - one shared public corpus (v4 §1);
-    - **B1** mixed Hessians calib + xgap: earlier blends ~0.99 (#101); now a factor in w309 P1b (#298, reads pending);
+    - **B1** mixed Hessians calib + xgap: earlier blends ~0.99 (#101); now a factor in w309 P1b (#298: the 12-run factorial finished 12-08, its table `box2:/data/q27/w309/results/p1b-table.md` is not yet read into the tracker);
     - per-pool size rules.
 
 ### 1 · Statistics *(not counted in the T2 budget)*
@@ -267,7 +267,7 @@ flowchart TD
   - mad codebook chosen over GF2 / tables (#276).
 - **Levers:**
   - refit off for 2.50-class levels (confirmed on the mixed pick; 3.0 / 3.5 unread, 4.00 null) — a free gain plus a simpler T2;
-  - psp: read on F-CX A / F-XC A, psp × refit-off stacking, psp as the FTR re-encoder (#322 running), cost study (w299 levers);
+  - psp: read on F-CX A / F-XC A, psp × refit-off stacking, psp as the FTR re-encoder (#322: null on 3 tensors, underpowered), cost study (w299 levers);
   - L20 (T3, needs the format field);
   - B19 salts;
   - B23 soft LDLQ;
@@ -283,8 +283,8 @@ flowchart TD
   - the shipped menu is within 0.16% of continuous allocation (#224);
   - a neighbouring size's pick shifted by family offsets matches the pick on 3 / 3 pools (#297 A1 shift2).
 - **Levers:**
-  - **T2 candidate (running, #313):** f2s = knapsack over the quantizer's own `proxy_err_2s` (no probe pass); log f2s(K) is near-linear (slope ≈ −2.0 / bit),
-    two variants fixed before any read, reads on F-CX A / F-XC A vs shipped 2.50 pending. Others: equalized gradient prices (B15 / B35; A2 data partial; step-0
+  - **T2 candidate ([12-13] NEGATIVE as an allocator, #313 / #342):** f2s = knapsack over the quantizer's own `proxy_err_2s` (no probe pass); log f2s(K) is near-linear (slope ≈ −2.0 / bit),
+    two variants fixed before any read; read 12-10: 24–27 % worse than the searched pick (F-CX A 1.268 / F-XC A 1.244). Others: equalized gradient prices (B15 / B35; A2 data partial; step-0
     gradients do not predict FTR gain, abs(ρ) ≤ 0.37, #311) or forward-only ±½-bit probes (#298 P3: 51 s per probe, reliability ~0.4, correlation with gradients 0.20, inconclusive);
   - B20 drafter acceptance as a constraint;
   - B17 per-expert K for MoE as 2–4 K buckets per layer, one launch per projection (#319 design; at equal read bytes the modelled gain is ~0, so it trades VRAM for decode speed);
@@ -344,9 +344,9 @@ flowchart TD
 
 ## Where the chances look best (lead's read 12-07; updated 12-10 by w337)
 
-1. **Healing that sticks, at T3:** FTR singles gain 0.3–4 % each (measured, #305) and far-apart tensors add (0.77–0.96); the sliding grid (running) tests whether a whole trunk
+1. **Healing that sticks, at T3:** FTR singles gain 0.3–4 % each (measured, #305) and far-apart tensors add (0.77–0.96); the sliding grid (paused after round 2, #312; weights-only runs, unverified for joint training) was to test whether a whole trunk
    of them keeps adding, with the long-chat tail as the risk (#317). V1.1 scale QAD stays the baseline (−23 % at 2.00 … −4 % at 4.00); FTR-on-V1.1 stacking is the first check.
-2. **A cheap allocator, at T2:** A1 says shape is worth 13–25 %. f2s (running, #313) is the cheapest candidate; whoever captures that without a search wins T2.
+2. **A cheap allocator, at T2:** A1 says shape is worth 13–25 %. f2s (#313) and a fitted gradient-price model (#342) both lost to the searched pick as standalone allocators (24–27 % and 6–75 % worse); f2s is at most an ordering key for the search (#346, positive but unconfirmed); whoever captures the shape without a search still wins T2.
 3. **Free recipe fixes (now measured):** refit off at 2.50 (−1.0 / −0.7 %), psp (−1.8 / −2.4 % same-seed, 13–30× encode); mixed Hessians and gen-masked H_in remain untested on the 27B.
 4. **Encode cost:** psp and FTR re-encodes add to it; it still decides whether T2 fits 50 card-h (native quantizer).
 5. **Runtime:** ktqi dense is near roofline; next is the MoE pass and the drafter; MoE per-expert buckets trade VRAM for decode speed.
