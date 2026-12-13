@@ -14,7 +14,7 @@ from safetensors import safe_open
 root, hout, outp = sys.argv[1:4]
 rng = np.random.default_rng(0)
 TK = {"t6": 6.0, "t6.5": 6.5, "t7": 7.0, "t7.5": 7.5, "t8": 8.0}
-I8 = ("i8", "i8tmse", "i8ob128", "i8col", "i8g128", "i7", "i7g128", "i6", "i6g128")
+I8 = ("i8", "i8tmse", "i8ob128", "i8col", "i8g128", "i7", "i7g128", "i6", "i6g128", "sgptq", "srtn")
 FAM = (("self_attn.q_proj", "attn_qg"), ("self_attn.k_proj", "attn_k"), ("self_attn.v_proj", "attn_v"), ("self_attn.o_proj", "attn_output"),
        ("linear_attn.in_proj_qkv", "ssm_qkv"), ("linear_attn.in_proj_z", "ssm_z"), ("linear_attn.out_proj", "ssm_out"),
        ("mlp.gate_proj", "ffn_gate"), ("mlp.up_proj", "ffn_up"), ("mlp.down_proj", "ffn_down"))
@@ -64,7 +64,8 @@ for k in rows:                                          # input features k (the 
         if os.path.exists(p):
             with safe_open(p, "pt") as f: KIN[k] = int(f.get_slice(f"{k}.suh").get_shape()[0]); break
 BITS = {"i8": lambda k: 8.0, "i8tmse": lambda k: 8.0, "i8ob128": lambda k: 8.0, "i8col": lambda k: 8.0 + 32.0 / KIN[k], "i8g128": lambda k: 8.0 + 16.0 / 128,
-        "i7": lambda k: 7.0, "i7g128": lambda k: 7.0 + 16.0 / 128, "i6": lambda k: 6.0, "i6g128": lambda k: 6.0 + 16.0 / 128}
+        "i7": lambda k: 7.0, "i7g128": lambda k: 7.0 + 16.0 / 128, "i6": lambda k: 6.0, "i6g128": lambda k: 6.0 + 16.0 / 128,
+        "sgptq": lambda k: 8.0 + 16.0 / 128, "srtn": lambda k: 8.0 + 16.0 / 128}
 out = {"tensors": rows, "summary": {}, "family": {}, "keq": {}}
 for m in ("hin", "h2s"):
     for a in I8:
