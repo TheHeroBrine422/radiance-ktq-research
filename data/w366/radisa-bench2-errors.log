@@ -1,0 +1,4 @@
+3706:bench_codes366.co:_Z20ktqi_mad_gemv_kernelI8RatePairILi5E10CodeLut366ELi2ELi2ELb0E12R4dUnchainedEv8KtqiGemm+0x2020: error: [MISSING_ALU_WAIT] v_lshl_add_u32 reads s0 before the last write to it is committed (the SGPR pair is read by vector instructions); insert s_wait_alu depctr_va_sdst(0) before it
+3967:bench_codes366.co:_Z20ktqi_mad_gemv_kernelI8RatePairILi6E10CodeLut366ELi2ELi2ELb0E12R4dUnchainedEv8KtqiGemm+0x2008: error: [MISSING_ALU_WAIT] v_lshl_add_u32 reads s0 before the last write to it is committed (the SGPR pair is read by vector instructions); insert s_wait_alu depctr_va_sdst(0) before it
+radisa check: 1301 kernel(s) + 2 function(s), 4142811/4142811 instructions in the AMD operand model; 2 error(s), 0 warning(s), 2112 note(s) -> FAIL
+EXIT 1

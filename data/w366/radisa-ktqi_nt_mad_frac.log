@@ -1,0 +1,3 @@
+    see LLVM AMDGPU User Guide (AMDGPUUsage), Initial Kernel Execution State: SGPR Register Set Up Order, Packed Work-Item ID Method, Preloaded Kernel Arguments; LLVM SIISelLowering.cpp allocateSpecialEntryInputVGPRs, allocateSystemSGPRs, getPreloadedValue (gfx1201: FeaturePackedTID, FeatureArchitectedSGPRs in FeatureISAVersion12: GCNFeatures.td upstream, AMDGPU.td at ROCm d6f6cb69); LLVM SILowerI1Copies.cpp buildMergeLaneMasks (AndN2Opc/AndOpc/OrOpc/OrN2Opc with ExecReg), insertUndefLaneMask (IMPLICIT_DEF); RDNA4 ISA §3.5.3 SGPR Initialization, PDF p.41; RDNA4 ISA §3.5.4 VGPR Initialization, PDF p.44
+radisa check: 484 kernel(s) + 2 function(s), 1547456/1547456 instructions in the AMD operand model; 0 error(s), 0 warning(s), 904 note(s) -> PASS
+EXIT 0
