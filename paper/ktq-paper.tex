@@ -525,7 +525,7 @@ nonlinearity, per channel
 $\min_{c_g,c_u} \sum_t (\mathrm{silu}(g_t)u_t - c_u\,\mathrm{silu}(c_g\hat g_t)\hat u_t)^2$ ($c_u$ in closed form, $c_g$ on a
 grid): 0.8B $0.970$ ($K3$) and $0.912$ ($K2$) on top of $H_\text{out}$; 27B $-6.5\%$ at $K2.5$ (below). It needs no
 requantisation and has no runtime cost; it is applied up to $K4.5$ because at $K6$ it measured $\times1.026$ pooled
-(per-document geometric mean 0.989; calib documents 1.021: the estimands disagree, so the cut at $K4.5$ is inconclusive; a recheck on the shipped 5.00\,bpw level, 51 gate/up tensors, reads 0.9964 [0.9880, 1.0056] on F-CX A and 0.9981 on F-XC A, positive but unconfirmed, \#129, \#350). More tokens for the fit (2M, 4M instead of 1M) did not help.
+(per-document geometric mean 0.989; calib documents 1.021: the estimands disagree, so the cut at $K4.5$ is inconclusive; a recheck on the shipped 5.00\,bpw level, 51 gate/up tensors, reads 0.9964 [0.9880, 1.0056] on F2-CX A and 0.9981 on F2-XC A, positive but unconfirmed, \#129, \#350). More tokens for the fit (2M, 4M instead of 1M) did not help.
 % #85-03 #104 #129 #150 #350
 \textbf{Other refits.} The post-LDLQ $s_u/s_v$ refit weighted by $H_\text{out}$ (held-out geometric mean 0.99907, 87\% of cells
 below 1) and a closed-form gain on the writers' rows (C9; 27B pair 0.9911, $z=-4.2$, verify 0.9936) are adopted in KTQ-V1 (the first is later found to be a net loss at 2.50\,bpw, \S\ref{sec:v4});
@@ -988,8 +988,12 @@ Every tier-2 choice must be automatic and fit the budget; anything that needs tu
 Everything below is a research measurement, not a release claim. Labels: \textbf{pass} (the pre-written rule holds),
 \textbf{positive but unconfirmed} (the interval is below 1 or the average is positive, but one slice, seed or tensor), \textbf{inconclusive},
 \textbf{null} and \textbf{negative}. Reads below are paired per-document ratios on the 27B (mostly Hodges--Lehmann ratios of per-document KL with 90\% intervals; below 1
-is better), on retired judges for the earlier reads and on the fresh pools F-CX half A / F-XC half A (\S\ref{sec:method}) for those from 8 December on, so they
-are screens, not finals.
+is better), on retired judges for the earliest reads, on F-CX / F-XC half A for 8--10 December and on the fresh F2-CX / F2-XC half A (with LC-A and LD-A as tail reads;
+\S\ref{sec:method}) from 10 December on, so they are screens, not finals. The consolidated plan lives in the repository's KTQ-V2 design document; its standing rules are these.
+\emph{Candidates are judged against V1.1}, not V1 (the release users have): a component screened on the V1 trunk (FTR arms, refit-off, psp, allocation) still needs an ``over V1.1'' read before its
+gain is quoted as a KTQ-V2 gain. \emph{Training uses documents of at least 64K tokens} (\S\ref{sec:method}). The \emph{target} (user, 11 December) is better sizes across the board for many models of different size, not one bit rate and not
+per-card VRAM tables; for MoE models a per-expert $K$ is both a placement (hot experts on the card, cold ones in host RAM) and a quality feature. \emph{Decode is judged at $M\approx4$--16 rows} (\S\ref{sec:pipeline}).
+\emph{The codebook research is closed} (user, 13 December): \texttt{mad} stays. % v4.md §0 (user 12-10 .. 12-13); #343 #347 #355 #357
 
 \textbf{A1, the value of allocation (pass; \#297).} Uniform-$K$ trunks requantised with the release's quantiser (252 of 252
 records byte-identical) read $+13$ / $+13$ / $+15\%$ worse than the frozen pick (snapped to the quarter-bit grid) on three pools;
@@ -1002,7 +1006,8 @@ anchor searches plus shifted sizes for tier 2, with the caveat that the regulari
 (\#258). % #297 A1; LOG 12-06
 
 \textbf{Free-then-requant (tier 3).} The idea: train a few selected tensors densely against bf16 (freeing them from the codes), then
-re-encode them with the production quantiser, so the freed tensors compensate the error of the rest.
+re-encode them with the production quantiser, so the freed tensors compensate the error of the rest. \emph{Read the next paragraph first: a defect found on 12 December affects most of
+what follows.}
 \begin{itemize}
 \item \emph{0.8B: confirmed} (\#279; gold set, 206 documents, gen-masked): the alternating run against a scale-only control reads
 0.898 (seed 0) and 0.932 (seed 1), both intervals below 1; requantising without free training reads 1.016 (negative). An earlier
@@ -1011,74 +1016,106 @@ sequential version was not additive (best $-1.5$ to $-2.3\%$, one seed, \#253).
 scale-only control, mean ratio 1.0955 (negative; three documents, one blowing up 16$\times$). The learning rate and batch size were
 untuned, so this is not evidence against the method.
 \item \emph{27B, one tensor (layer-44 down projection): positive but unconfirmed} (\#295). A learning-rate probe on 2M rows put the
-optimum near $10^{-4}$ (about twice the 0.8B's value in units of the weight's standard deviation, i.e.\ no downward shift with
-scale). Trained for 10M rows and re-encoded, the tensor reads 0.9654 [0.9577, 0.9728] against the release on the clean half of the
-judge (83 documents; ratio of means 0.969), i.e.\ $-3.5\%$ for a typical document; the re-encode costs only $+0.33$ to $+0.73\%$
-against the dense end. The tail guard on all documents still fires (a few documents blow up), the gain was still falling at 10M
-rows, and it is one tensor, one seed and one judge whose other half selected the follow-up runs. A $K$ sweep of the same tensor read
-on the same judge shows that training barely changes the tensor's own sensitivity: re-encoded at $K$ = 2, 2.5, 3, 3.5 the trained weight
-reads 0.9702, 0.9654, 0.9651, 0.9640 against the release's $K2.5$ tensor, the original weight 1.0063, 1, 0.9976, 0.9971.
-The gain (about $-3.5\%$) is almost independent of $K$, so a trained tensor can be re-encoded half a bit cheaper and still beat the release;
-the benefit sits in the target weight, which compensates the error of other tensors. One tensor, one seed (positive, unconfirmed).
-\item \emph{27B, family screen on fresh pools: positive but unconfirmed} (\#305). One tensor per family at layers 12 and 44 (18 arms; 2M
-rows, learning rate $10^{-4}$, per-document clip 3), re-encoded at the shipped $K$ and read as typical-document HL ratios against the release on
-F-CX half A / F-XC half A: \emph{every} arm improves on both pools (0.972--0.997 and 0.961--0.996). The best are GDN output
-projections (layer 44: 0.9724 / 0.9641; layer 12: 0.9736 / 0.9643), the attention output projection at layer 11 (0.9744 / 0.9612) and the MLP down
-projection at layer 12 (0.9757 / 0.9612); the key projection gains least (0.994--0.997). Re-encoding costs at most 0.4\%. But the tail guard fires on F-CX
-for 11 of 18 arms even with the document clip, so a tail-safe objective is needed before anything ships, and a tensor's gain does not track its
-forward-probe price (Spearman 0.15). One seed per arm; a second seed is queued. % #305
-\item \emph{27B, pairs, windows and depth (interim, from the queue running on the 4-card host; not yet analysed in the tracker).} Early reads
-as summarised in the project's planning notes: two tensors far apart (about 40 layers) realise roughly 0.8--0.96 of the sum of their single
-gains, two within 1--4 layers (any family mix) only about 0.4--0.6, and training both in one run costs one run and is about as good as
-training them one after the other. The gain is largest in the middle layers (about $-3$ to $-4\%$ at layers 27--31) and smallest late (about $-2\%$ at
-layers 50--51), with a spread comparable to seed noise. Whether making the \emph{downstream} layers exact shrinks the gain (steering rather
-than repairing upstream error) is being read with windows of $\pm$1--4 layers.
+optimum near $10^{-4}$. Trained for 10M rows and re-encoded, the tensor reads 0.9654 [0.9577, 0.9728] against the
+release on the clean half of the judge (83 documents), i.e.\ $-3.5\%$ for a typical document, still falling at 10M rows; the re-encode costs only $+0.33$ to $+0.73\%$
+against the dense end. A $K$ sweep of the same tensor (re-encoded at $K$ = 2, 2.5, 3, 3.5 the trained weight reads 0.9702, 0.9654, 0.9651, 0.9640 against the release's $K2.5$ tensor) shows that the gain is almost
+independent of $K$, so a trained tensor could be re-encoded half a bit cheaper and still beat the release. One tensor, one seed.
+\item \emph{27B, family screen on fresh pools: positive but unconfirmed} (\#305, weights-only, see below). One tensor per family at layers 12 and 44 (18 arms; 2M
+rows, learning rate $10^{-4}$, per-document clip 3) read as typical-document HL ratios against the release on F-CX / F-XC half A: \emph{every} arm improves on both pools (0.972--0.997 and 0.961--0.996).
+The best are GDN output projections (layer 44: 0.9724 / 0.9641), the attention output projection at layer 11 (0.9744 / 0.9612) and the MLP down projection at layer 12 (0.9757 / 0.9612);
+the key projection gains least (0.994--0.997). But the tail guard fires on F-CX for 11 of 18 arms.
+\item \emph{27B, pairs and windows (\#311, 74 arms, one seed, weights-only).} Two tensors within four layers realise only 0.37--0.71 of the sum of their single gains
+(three near pairs were worse than the better single), two 32--40 layers apart 0.77--0.96 (+1.3 to +2.2\% over the better single); 5--29 layers apart is unmeasured; joint and sequential training agree within 1\%.
+Bf16 windows around a tensor keep 0.86--0.98 of its gain whether they are upstream or downstream, so the gain is \emph{regional} (a region offers $\sim$2.5--3.5\%, one writer captures it) and not a repair of the neighbours' error.
+No cheap predictor of the gain exists (step-0 gradient, probe price, depth: $|\rho|\le0.37$); the family is the prior (writers $\sim$2.7\%, readers $\sim$2\%, q/v 1.4\%, k 0.5\%).
 \end{itemize}
-Untested: whether gains add up across many tensors at once (the next plan below), which families pay most after the writers, and whether a
-step-0 gradient norm predicts the gain. % #279 #253 #287 #295 #305
 
-\textbf{The $\#138$ refit off (positive at uniform $K2.5$, unconfirmed on the shipped mix; \#298).} Turning the post-LDLQ
-$H_\text{out}$-weighted scale refit \emph{off} reads 0.9919 [0.9908, 0.9932], 0.9934 [0.9894, 0.9974] and 0.9919 [0.9896, 0.9943] on
-three pools ($-0.8\%$; means $-0.6$ to $-0.7\%$), the two arms differing only in $s_u/s_v$. It is a pass at uniform $K2.5$ and
-surprising, so it stays unverified until it is read on the release's mixed-$K$ pick; the refit was adopted on an older
-recipe and KTQ-V1 uses it at every level. In the same screen the C9 gain refit off is $+1.0$ to $+1.4\%$ worse (C9
-stays) and swj fitted on scored rows only is null (0.9987--0.9992). A 12-run factorial of $H_\text{out}$, scaled Hessian,
-block order, tile CD, damping and an xgap-blended $H_\text{in}$ has run (finished 8 December) and is not yet read. The check that decides
-whether the refit-off result is real is queued on the 4-card host: the shipped 2.50 and 4.00 mixes re-encoded with the refit on and off at
-two seeds each, read on F-CX half A and F-XC half A, with F-OOD half A report-only; no result of it is in this paper. % #298
+\textbf{The weights-only defect (found 12 December).} The plan trains the trunk's scale vectors together with the freed weights. In every FTR run from \#305 through \#338 the run log reads
+``trainable: 1 vectors / 89M values (frozen: 719 vectors)'': \emph{only the freed weights trained and all $\sim$715 scale vectors were frozen}. Everything below that was learned from those runs is therefore
+labelled \emph{weights-only} and treated as unverified for joint training, including their learning-rate thresholds, guard screens, episodic chat breaks, window and batch arms and the round-2 reversal; our
+hypothesis, not a result, is that the scale gradients (model-wide, low-noise) temper the weights' noise. The weights-only record, briefly, with every row marked unverified for joint training:
+\begin{itemize}
+\item \emph{Sliding-grid pass 1} (\#312): round 1 (down projections at layers 0, 16, 32, 48, GDN out at 9, 24, 56, attention o at 39) reads 0.958 / 0.930 against the release on F-CX / F-XC half A; round 2 (the next
+offset) adds only $+4.3\%$ on both pools cumulatively (1.007 / 0.970) and pushed long chats from $\times2.4$ to $\times9.2$, so the tail rule paused it. The cause is training damage that scales with the learning rate (\#325):
+a long WildChat document that round 1 had left $\times23$ worse was hit at step 11 at full rate; against step 0 the held-out score at step 50 was $+8.7\%$ at $10^{-4}$, $+2.1\%$ at $5\times10^{-5}$,
+$-0.3\%$ at $2.5\times10^{-5}$.
+\item \emph{FTR against V1.1} (\#327, \#333): round 1 spliced into the V1.1 2.50 level is 6\% \emph{worse} than V1.1 (1.062 [1.047, 1.080] / 1.065, because V1.1's scales were healed against the old codes); training
+on V1.1 and then healing (HFVb) against the same heal without FTR (HC) reads 0.9968 [0.9926, 1.0013] / 0.9957 and 0.938 on long chats: FTR adds at most 0.4\% on top of an equal heal. FTR at 4.00\,bpw is null or negative (\#327).
+\item \emph{The tail} (\#317, \#321): the long-chat harm is real on fresh documents (LC panel, step 0 against the release: out44 $\times1.50$ [1.20, 1.86], a stack of two layers $\times2.95$), tracks the number of assistant turns
+(Spearman 0.5--0.7), and long-chat rows in the training mix fix a part of it (stack 0.48 of the old stack's harm, still 1.37 of the release's).
+\item \emph{Long windows, batch composition, guards} (\#331, \#336, \#337, \#335): moving to $\ge$64K documents with a 12K gradient window (P12) or two streams (A8b) broke long chats ($\times4.4$, $\times2.9$, 20 of 20 worse) at $10^{-4}$;
+a four-times larger batch with more documents per step did too ($\times2.95$); five guards (trust ratio, spike rollback, clip-document off, spike-skip off, Huber cap) all failed their step-50 screen; low-rate arms do not break chats. The segmented
+1,024-token forward is exact up to rounding (40 documents 0.9997).
+\item \emph{Gradient noise} (\#338): from the shipped start the noise scale is $\approx7.0$M positions [2.1M, $\infty$) and from V1.1 its lower bound is 5.2M (the mean gradient is indistinguishable from zero): at the 10k-position step FTR is $\sim$0.3\% signal.
+\end{itemize}
 
-\textbf{The psp encoder (positive but unconfirmed; \#285, \#288, \#297).} A tile-metric encoder that couples a block's error across
-its output side (``psp'') lowers proxy error to 0.9646 [0.9610, 0.9681] of the plain encoder on all 172 tensors of the families
-tried (172 of 172 better); its GPU kernel is bit-exact against the CPU one. In whole-model KL against the shipped 2.50 level:
-attention only (64 tensors) 0.9985 [0.9954, 1.0015] (inconclusive); attention plus the GDN z and output projections (160)
-0.9957 [0.9897, 1.0017]; attention plus all GDN (208) \textbf{null}, 1.0032 [0.9965, 1.0098] on one pool and 0.9969 on another;
-attention, all GDN and MLP down (272) 0.9940 [0.9861, 1.0021] and 0.9933 [0.9852, 1.0016] on two pools, about $-0.6\%$ for
-a typical document with means $-3$ to $-5\%$ (positive but unconfirmed; the MLP may be where it pays). Proxy to KL transfer is
-$\sim$0.12. It costs 13--30$\times$ the plain encoder's time (about 25 card-hours for the whole trunk). The whole trunk including gate/up
-(336 tensors) reads 0.9921 [0.9826, 1.0015] and 0.9907 [0.9804, 1.0011] on two pools against the release, but the same tensors
-re-encoded \emph{plain} with another rotation seed read 1.0121 and 1.0073, so the seed-to-seed spread of a plain re-encode ($\sim\pm1\%$) is as large as the gain:
-inconclusive, direction positive. A second-seed psp arm to separate the two (\#304) was still encoding on 8 December and is not read. % #285 #288 #297 #304; LOG 12-07
+\textbf{Joint FTR restart (\#345; running; labelled by the run's own reads).} The trainer now trains the freed weights \emph{and} all trunk scales (718 trainable vectors and values, 0 frozen, checked on every run; peak 18.8--23.5\,GiB a card).
+With the weights' rate set to zero it reproduces the scale heal bitwise; a resume check missed its pre-set bar by 1.33 against $10^{-3}$ and was accepted by a lead amendment as rounding. The test model is sp4: down projections at layers 4 and 52, attention o at 19 and GDN out at 36, from the shipped 2.50 level,
+2M rows in windows of 8K (carried state, 146 optimiser steps of about 14k rows), against the plain scales-only heal of the same rows. \emph{Noise scale} (joint gradients, 1,473 documents, Adam and raw metrics): scales $\infty$ [1.1M, $\infty$] raw, weights 28M [6M, 400M],
+combined 43M [4.2M, $\infty$] raw and 24M [6.9M, 370M] in the Adam metric (positions), so a batch of 12--14k rows is deep in the noise-dominated regime but the pre-registered go rule (at least 1M in both metrics) held. \emph{LR grid}: scales rate $\{2.5\times10^{-4}, 10^{-4}, 5\times10^{-5}\}$ $\times$ weights rate
+$\{10^{-4}, 5\times10^{-5}, 2.5\times10^{-5}\}$, nine step-50 screens on the trainer's fixed-eval and chat monitors (a cell fails if the chat monitor exceeds 1.10 or the fixed eval is not below 1): five failed (four on the chat monitor), and the best three,
+$(2.5\times10^{-4}, 10^{-4})$, $(5\times10^{-5}, 10^{-4})$ and $(10^{-4}, 2.5\times10^{-5})$, went to full 2M runs with plan-seed twins.
 
-\textbf{Codes and speed (measured).} Decoding is not compute-bound where we thought: the mad GEMV already runs at 85--95\% of memory
-bandwidth from $K2$ up, so a pair code (one hash per two weights) speeds the 2.0\,bpw model by $\times1.03$ only (\#271); GF2 as shipped
-in radiance is $\times2.35$ / $1.92$ / $1.47$ slower than mad at $K2$ / 3 / 4 (\#276); mad $L16$ is within 0.001--0.006\,bit of an
-ideal random table, so quality ideas on codes are worth at most 0.04\,bit (\#262). A 20-bit window passes on real tensors at $K2.5$ and
-$K4$ ($+0.020$ / $+0.028$\,bit) and fails at $K2$ ($+0.014$), and needs a record field (\#280). The fractional-$K$ decode plan's 12--13\%
-cost was found and fixed (\S\ref{sec:perf}). Other results from the 0.8B and CPU work are unchanged: a per-output bias gave 0.974
-at $K2.5$ but did not replicate on the 2B, and the other QAD-ready fields were seed-level or worse (\#240); QAD's median-document
-gain grows with rows$^{0.4\text{--}0.6}$ with no plateau at 14.5M rows (\#265). % #271 #276 #262 #280 #240 #265
+\begin{table*}[t]\centering\small
+\caption{Joint sp4 FTR, 2M rows from the shipped 2.50 level (\#345): HL ratio of per-document KL, 90\% document bootstrap, half A of F2-CX, F2-XC and the long-chat panel LC. Left: against the shipped level; right:
+against the plain scales-only heal of the same rows (HEAL; 720 scale vectors, scale rate $2.5\times10^{-4}$). \emph{These ratios are the author's paired read of the run's per-document files and are not yet in the tracker;
+the best cells were chosen on the trainer's monitors, not on these pools.} Cell label = (scales rate, weights rate). Shipped baseline scored KL: 0.05517 / 0.03513 / 0.11853.}\label{tab:jointftr}
+\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrcccccc}
+\toprule
+arm & plan seed & F2-CX A / shipped & F2-XC A / shipped & LC-A / shipped & F2-CX A / HEAL & F2-XC A / HEAL & LC-A / HEAL\\
+\midrule
+HEAL (scales only) & 1000 & 0.9551 [0.9455, 0.9624] & 0.9592 [0.9538, 0.9641] & 0.768 [0.664, 0.856] & --- & --- & ---\\
+$(2.5\mathrm{e}{-4},1\mathrm{e}{-4})$ & 1000 & 0.9486 & 0.9514 & 1.165 [0.979, 1.422] & 0.9955 [0.986, 1.005] & 0.9888 [0.983, 0.995] & \textbf{1.474 [1.278, 1.809]}\\
+$(2.5\mathrm{e}{-4},1\mathrm{e}{-4})$ & 1001 & 0.9379 & 0.9458 & 0.932 & 0.9846 [0.976, 0.993] & 0.9852 [0.978, 0.992] & \textbf{1.211 [1.079, 1.399]}\\
+$(1\mathrm{e}{-4},2.5\mathrm{e}{-5})$ & 1000 & 0.9475 & 0.9608 & 0.847 & 0.9939 [0.987, 1.000] & 0.9983 [0.995, 1.002] & 1.021 [0.992, 1.137]\\
+$(1\mathrm{e}{-4},2.5\mathrm{e}{-5})$ & 1001 & 0.9387 & 0.9508 & 0.720 & 0.9836 [0.977, 0.989] & 0.9907 [0.986, 0.995] & 0.920 [0.837, 0.980]\\
+$(5\mathrm{e}{-5},1\mathrm{e}{-4})$ & 1001 & 0.9411 & 0.9552 & 0.987 & 0.9900 [0.980, 0.999] & 0.9939 [0.988, 1.000] & \textbf{1.315 [1.095, 1.590]}\\
+\bottomrule
+\end{tabular}
+\end{table*}
 
-\textbf{Allocation without a search (inconclusive; \#298).} The leading tier-2 candidate sets bits so that the marginal KL per byte is equal
-across tensors, from gradient prices (a backward pass) or forward-only $\pm\tfrac12$-bit probes. A probe costs 51\,s with a single-probe
-reliability of $\sim$0.4; the first 50 tensors correlate with the gradient prices at Spearman 0.20 [$-0.03$, 0.41]; the full probe sweep has since run and
-the gradient-price sets (two bit rates, 4-card queue) are partly collected, none of it read yet. % #298 P3; #297 A2
+\emph{Reading (labels: positive but unconfirmed for the typical-document gain; negative for the high weight rate on long chats).} A plain two-million-row scale heal of the shipped level already takes about 4.5\% off a typical document and 23\% off long chats (HEAL / shipped; V1.1's own training curve at 2M rows, on a training-distribution set, reads
+0.986 for the mean and 0.958 for the median document). Joint sp4 adds at most 0.2--1.6\% on top, by seed (F2-CX A 0.984--0.996, F2-XC A 0.985--0.998 against HEAL; most intervals just below 1, one just above): joint FTR $\approx$ the heal on a typical document. A high weight rate ($10^{-4}$) damages long chats against the heal in every cell
+and seed ($\times1.2$--1.5, bold), whereas the gentle rate ($2.5\times10^{-5}$) does not (LC-A 1.02 and 0.92 against HEAL) --- the weights-only finding that long-chat damage scales with rate survives joint training in this one test, unreplicated beyond two seeds. The cell
+$(5\times10^{-5},10^{-4})$ was run for one seed only. Running now: sp8 joint FTR (down projections at layers 8, 24, 40 and 56, attention o 19, GDN out 12, 36 and 60) \emph{on top of V1.1 2.50} at a gentle rate against a continued scale heal and V1.1 itself, two seeds
+(\#359; pre-registered pass: F2-CX A $\le0.985$ against V1.1 with the upper bound below 1, F2-XC A upper bound below 1, a clean long-chat tail guard, and better than the continued heal); no result yet, and nothing adoptable until a long-document read agrees. % #345 #359; w357 events.log and per-document reads (author's pairs)
+
+\textbf{The \#138 refit off (pass at 2.50\,bpw; null at 4.00; \#298, \#311).} Turning the post-LDLQ $H_\text{out}$-weighted scale refit \emph{off} reads 0.9919 [0.9908, 0.9932], 0.9934 [0.9894, 0.9974] and 0.9919 [0.9896, 0.9943] on
+three pools at uniform $K2.5$ ($-0.8\%$, the two arms differing only in $s_u/s_v$), and on the shipped 2.50 mix $-1.0\%$ and $-0.7\%$ on F-CX A and F-XC A at two seeds each with the tail guard clear (\#311); at 4.00 it is null. KTQ-V1 uses the refit at every level, so refit-off is a KTQ-V2 default for 2.50-class levels
+(adopt, then read over V1.1). In the same screen the C9 gain refit off is $+1.0$ to $+1.4\%$ worse (C9 stays) and swj fitted on scored rows only is null (0.9987--0.9992). A 12-run factorial of $H_\text{out}$, scaled Hessian, block order, tile CD, damping and an xgap-blended $H_\text{in}$ finished
+on 8 December and is not read in the tracker. % #298 #311
+
+\textbf{The psp encoder (whole-trunk real at a matched seed; \#285, \#288, \#297, \#304).} A tile-metric encoder that couples a block's error across its output side (``psp'') lowers proxy error to 0.9646 [0.9610, 0.9681] of the plain encoder on all 172 tensors of the families
+tried; its GPU kernel is bit-exact against the CPU one. In whole-model KL on the whole trunk (336 tensors), psp against a plain re-encode \emph{with the same rotation seed}: 0.9816 [0.9713, 0.9920] (jc228) and 0.9763 [0.9662, 0.9861] (public16k, an older pool),
+both intervals below 1; psp's own seed spread is $\approx0$ (1.0003 / 0.9969 between two psp seeds) while plain re-encodes vary by $\sim\pm1\%$ (\#304). The wildchat tail that the guard shows there is re-encode noise (\#317). Smaller families were inconclusive or null (attention only 0.9985; attention plus all GDN null;
+\#297). It costs 13--30$\times$ the plain encoder's time (about 25 card-hours for the whole trunk) and no runtime. As the re-encoder inside FTR it did nothing measurable on three trained tensors (1.0002 / 1.0004, 0.9994 / 1.0009, 0.9988 / 1.0012; \#322, underpowered) and failed once in a V1.1-start test (\#333). Not yet read on F2-CX / F2-XC as a plain encoder; its effect is one of the codes-side candidates to bundle with one distillation.
+
+\textbf{Codes and speed (measured; codebook research closed 13 December).} Decoding is not compute-bound where we thought: the mad GEMV already runs at 85--95\% of memory
+bandwidth from $K2$ up, so a pair code speeds the 2.0\,bpw model by $\times1.03$ only (\#271); GF2 as shipped in radiance is $\times2.35$ / 1.92 / 1.47 slower than mad at $K2$ / 3 / 4 (\#276). The gap between mad $L16$ and the Gaussian rate--distortion bound is 0.070 / 0.079 / 0.083 / 0.092 / 0.101 / 0.135\,bit at $K2$ / 2.5 / 3 / 3.5 / 4 / 5 (\#355), so
+a better code can buy at most $\sim$0.07--0.10\,bit. The search for such a code found nothing that beats mad at its cost (\#343, \#347, \#355; table in \S\ref{sec:v2neg}); mad itself stays. The one lever that remains is a \emph{longer trellis state}: exact $L20$ gains $+0.014$ / 0.022 / 0.021 / 0.025\,bit at $K2$ / 2.5 / 3 / 4 and a 64k-wide beam at $L24$ $+0.018$ / 0.020 / 0.021 / 0.036, at 16$\times$ (exact $L20$)
+to hundreds of times (beam) the CPU encode cost, and a 24-bit state is free at decode in keptn's kernels (\#355, \#357). It is \emph{deferred} (user, 13 December): research continues at $L16$, and the GPU $L20$/$L24$ encoder and the length field come when the format is finalised. Chained tail-biting is a second small structural lead (0.9977 of plain decode error, 19 of 19 tensors, replicated; whole-model KL $\lesssim-0.2\%$ estimated, not read; \#349).
+Other results from the 0.8B and CPU work are unchanged: a per-output bias gave 0.974 at $K2.5$ but did not replicate on the 2B, and the other QAD-ready fields were seed-level or worse (\#240); QAD's median-document gain grows with rows$^{0.4\text{--}0.6}$ with no plateau at 14.5M rows (\#265). % #271 #276 #262 #280 #240 #265 #343 #347 #349 #355 #357
+
+\textbf{Allocation: what failed, what is running (\#313, \#342, \#346, \#353, \#354, \#350).} Per-tensor shape is worth 13--25\% (A1), so the question is how to find it more cheaply than a search. Using the quantiser's own proxy error as the price (f2s: log f2s is near-linear in $K$, slope $\approx-2.0$ per bit) in a knapsack at exactly the shipped bytes is \textbf{negative}: 1.268 [1.220, 1.314] and 1.244 on F-CX A / F-XC A, i.e.\ 24--27\% worse than the searched pick, because it moves
+3.5\,Gbit out of layers 48--63 (proxy sum $-22\%$, KL $+25\%$): the two-sided proxy mis-ranks depth (\#313). A price model fitted on 981 search-history pairs with second-order gradient prices (leave-one-round-out $R^2$ 0.32 against 0.23 for $\mathrm{numel}\cdot4^{-K}$) is negative as an allocator at 2.50 (1.158 / 1.257) and 3.00 (1.08--1.75): the fit predicted $-36\%$ at 2.50 and measured $+16$ and $+26\%$; global re-solves exploit model error (\#342).
+Used instead as a \emph{prior for the search} (replay of 3,662 of its moves), second-order prices are null (recall of improving moves in the top 20\% 0.272 = the search's own order) and unweighted f2s is positive but unconfirmed (0.360 [0.299, 0.417] against 0.237 for naive, same sign in all four rounds, each interval covering 0; not in the 3.00 band) and saves few evaluations (\#346).
+The search itself was less informative than thought: of the moves that looked improving on half A of its slice only $\sim$8\% of the gain survived on half B (about a third at 2.0--2.75\,bpw, $\sim$3\% [$-5$, $+10$] at 3.0--3.25\,bpw; per-move noise $\sim$2.3\% in log KL; analysis unverified, \#353). Running: a price model fitted on $\sim$37 designed band-level reads with gradient prices as covariates and validated on held-out mixes before any re-solve (\#354). Decided (user, 13 December): the
+GDN \texttt{a}/\texttt{b} tensors (0.01\,bpw) join the knapsack on a $K3$--$K6$ menu with one pooled price curve: across $K3$, 3.5 and 5 at 2.50 and 4.00 one curve fits all twelve points ($-0.105\%$ KL per $+0.001$\,bpw [$-0.189$, $-0.022$], heterogeneity $\chi^2$ 11.6 on 11 degrees of freedom), equal to the trunk's marginal price, so the shipped T4 is about right (\#350). % #313 #342 #346 #350 #353 #354
+
+\textbf{Tables, VRAM and format.} Lossless coding headroom (\#351): QAT FP4 expert codes are nearly incompressible (3.894 bits entropy of 4; the E8M0 scales carry $\sim$1 bit of 8, so lossless packing gives 3.93--3.97 against 4.25\,bpw, $-7\%$); FP8 E4M3 tables 6.5--6.6 bits per byte ($-17$ to $-19\%$); bf16 embedding and head 10.6 bits per value ($-34\%$); the DeepSeek engram table $\sim$101 $\to$ $\sim$81\,GB. Host embedding at 8 bits (\#352, 27B, V1.1 2.50 / 4.00, against the bf16 host embedding): int8 per row is free
+(0.9993 / 1.0009 at 2.50, 1.0013 / 1.0039 at 4.00 on F2-CX A / F2-XC A; relative error 0.92\%; 1.056\,GB packed against 2.37\,GB bf16 and 1.57\,GB lossless bf16), E4M3 with a scale per 32 is free too, and E4M3 with one scale per row costs a little (F2-XC A 1.0022 [1.0004, 1.0041] at 2.50). Decided: host-placed tables ship lossless-packed, with int8 per row as the lossy option. Vision (\#340, \#361, \#362): a bf16 tower is always offered; whether an int8 tower costs image
+quality is being read (VRAM $-\sim$420\,MB if served), per size, because at low rates the trunk's own image error dominates; radiance does not serve a quantised tower yet. GDN state in f16 is at the numerical floor (\S\ref{sec:perf}, \#341).
 
 \textbf{Re-scoring past decisions (\#272).} A robust statistic (Hodges--Lehmann on per-document log ratios, a bootstrap
-interval and a tail guard) applied to 117 stored A/B decisions: 74 hold, 3 are weaker, 10 inconclusive, 8 flip, 22 trip the guard (16 of them by construction).
+interval and a tail guard) applied to 117 stored A/B decisions: 74 hold, 3 are weaker, 10 inconclusive, 8 flip, 22 trip the guard (16 of them by construction). The 12 December near-miss audit (\#348) applied the same view to the whole tracker (\S\ref{sec:method}); it found that codes-side candidates (psp, xcorp and gen-masked Hessians, P16, joint refits, tile-CD families) each change the codes and should be tested as one bundle with one distillation per size,
+whereas scale-side and configuration-side candidates (QAD soups and rates, swj above $K4.5$, the GDN \texttt{a}/\texttt{b} rate) are independent and cheap. Estimated stackable zero-runtime gains from the latter: about $-2.7\%$ at 2.00, $-0.5\%$ at 4.00 and $-1.1\%$ at 5.0--7.0\,bpw (an estimate from the audit, not a measurement). % #272 #348
 
-\textbf{Kernel passes.} See \S\ref{sec:perf}: TP2 decode at 2.00\,bpw 70.4 $\to$ 79.6\,tok/s across passes 5a--5c and a further
+\textbf{Kernel passes and MoE.} See \S\ref{sec:perf}: TP2 decode at 2.00\,bpw 70.4 $\to$ 79.6\,tok/s across passes 5a--5c and a further
 $\times0.967$ from the head split (\#283, \#284, \#286, \#294); pass 6 merged and released (\#308), pass 7 kept one item worth about 1\%
-(\#309), and the dense trunk GEMMs sit at 70--80\% of the weight-read roofline, so KTQ-V2's speed work moves to MoE and per-expert kernels.
+(\#309), and the dense trunk GEMMs sit at 70--80\% of the weight-read roofline, so KTQ-V2's speed work moves to MoE and per-expert kernels. The per-expert $K$ design (\#319) uses two to four $K$ buckets per layer in one launch per projection;
+in a usage-only model the kept share of the free per-expert gain is 0.67 / 0.85 / 0.92 / 0.95 at 2 / 3 / 4 / 5 buckets, but \emph{at equal file bytes hot experts get more bits, so 12--18\% more expert bytes are read per token and at equal read bytes the modelled gain is $\sim$0}: per-expert $K$ trades VRAM for decode speed, and every allocation read must report both. A held-out check
+holds on random halves (0.86--0.98) and is negative across domains (multilingual $-33\%$ if absent from calibration), so protected floors and a balanced mix are required (\#334). keptn's MoE recipe (router-weighted $H_\text{down}$, a 17-level ladder) is his work and unconfirmed on our side. % #319 #334
 
 \textbf{Closed leads (QAD and sequential targets).} \emph{Post-hoc edits of the V1.1 scale delta: null or worse} (\#306; F-CX half A /
 F-XC half A, F-OOD report-only). Scaling the learned delta by 0.75 or 1.25 at 2.50\,bpw reads 1.006 / 1.005 against V1.1 (intervals above 1,
@@ -1087,38 +1124,19 @@ largest 1, 3 or 10\% of the entries is worse (1.069 / 1.050 / 1.022), although t
 lead, not a quality one); extrapolating the late trajectory is worse (1.001 / 1.009). On these fresh pools V1.1 beats V1 at 2.50\,bpw (V1 / V1.1
 1.103 and 1.085), confirming the heal. \emph{Qronos full-prefix target on layers 0--7: negative} (\#307): re-encoding with the target taken from the
 quantised prefix reads 1.061 [1.047, 1.075] and 1.050 [1.040, 1.060] against a same-seed control, because the correction overfits its
-262K-token sample (layer-7 residual error $-55\%$ on its own documents, $-13\%$ held out). % #306 #307
+262K-token sample (layer-7 residual error $-55\%$ on its own documents, $-13\%$ held out); a retry with a much larger whole-document sample, after the recipe dyluhn describes, is running (\#358). % #306 #307 #358
 
-\textbf{What KTQ-V2 is researching next: the FTR sliding grid (a plan; no results yet).} The single-tensor and pair reads above suggest
-training \emph{many} well-separated tensors in one run, and then letting the allocation move. The plan, to be run per main size, is:
-\begin{itemize}
-\item \emph{Grid.} In round $r$ train jointly the tensors of layers $n_r + 8i$ (eight tensors, so no two share a layer or sit within a few layers of one another, where
-pairs were only $\sim$0.4--0.6 additive); successive rounds use offsets $n_r$ in the spread-out order 0, 4, 2, 6, 1, 5, 3, 7, so consecutive rounds are far apart and
-eight rounds touch every layer once (one tensor per layer, so half of the MLP-down, GDN and attention tensors). Per round: four MLP down projections plus four mixer writers, the writer slots split 3 GDN output
-projections to 1 attention output projection (the model's 48:16 layer ratio, snapped to the nearest layer of the right type), the attention slot
-rotating between rounds. The first pass uses writers only (the largest single gains, and no extra scale refit for the fused gate/up tensors).
-Comparison arms at equal total rows: a single joint grid of eight; a grid of eight followed by a staggered second grid; one mixer type per round;
-two GDN plus two attention per round; one family per pass.
-\item \emph{Re-search after each pass.} Re-price only the tensors just trained (their re-encodes give the quantiser's own two-sided proxy error at every
-candidate $K$ for free), re-solve the knapsack \emph{over those tensors only} at the same byte budget, and never re-encode an untrained
-tensor (its neighbours compensated its exact code error; even a same-$K$ re-encode moved KL by $\sim$0.6--1\% in earlier tests). The $K$ menu is coarse to fine:
-the original $K\pm1$ in quarter-bit steps, extended until the pick is interior, then eighth-bit steps. A Lagrangian sweep over the price curves would give the whole
-KL-against-size frontier in seconds, from which ladder sizes are read, with every used point confirmed by a read.
-\item \emph{Heal at the end.} A light scales-only pass on frozen codes (about 2M rows), with a tail-safe loss if the tail-safe arms of the queue
-find one; arms with and without it, and with trained scales kept or discarded per round. Stacking needs a check: all FTR reads so far start from the
-V1-scale trunk, so FTR must also be started from the V1.1 container to see whether it adds to or overlaps the scale heal.
-\item \emph{Anchors.} Real use is at 3--4\,bpw, so the anchors are 3 and 4 (and 3.5), then a test whether FTR reaches KL below 0.001 in fewer bits near 5.5\,bpw;
-2.0 and 2.5 later. Most data so far is at 2.50; the queue's 4.00 arms are the first look at higher rates. The aim stated for 2.50\,bpw is a leaderboard KL in
-the low 0.03s (KTQ-V1: 0.0448); it is an aim, not a measurement.
-\end{itemize}
-The plan depends on the interim pair results holding up in a read of the joint grid of eight, and nothing ships before a tail-safe objective exists.
+\textbf{What KTQ-V2 is researching next.} (i) \emph{FTR from scratch with joint training} (\#345, \#359): the question is no longer whether single tensors gain, but whether freed weights add anything to what a long scale heal already gives, and at what rate they stay safe on long chats and long documents.
+The sliding-grid design (train eight well-separated tensors per round, re-price only the trained tensors from their own re-encodes and re-solve their $K$ at the same bytes, never re-encode an untrained tensor, light scale heal at the end, anchors at 3 and 4\,bpw first) remains the planned
+schedule, but its round-1 numbers and its round-2 reversal are weights-only (above) and are not evidence for or against it. (ii) \emph{A bundle of codes-side candidates} (refit-off, psp, chained tail-biting, the xcorp and gen-masked Hessians, the joint refits, P16) re-encoded once and healed once at each of a few sizes, judged on
+F2-CX A, F2-XC A, LC-A and LD-A against V1.1. (iii) \emph{Scale-side and configuration items}: swj above $K4.5$, the \texttt{a}/\texttt{b} prior, and a continuation heal at a low rate. (iv) \emph{Allocation}: the designed-read price model (\#354) and, at most, f2s as an ordering key for large multi-unit moves in the next search, run as a prospective A/B with more documents per move and a fresh-slice confirm.
+(v) \emph{Format and tables}: lossless-packed host tables, the int8 host embedding, vision-tower options, GDN state f16 as a runtime default, IQ8R as the top level of the menu (\#360, running). (vi) \emph{Kernels}: ktqi MoE profiling. Nothing is shipped, and no KTQ-V2 level exists yet.
 
 \textbf{Other planned items (not results).}
 \begin{itemize}
-\item Read the refit-off check on the shipped mixes, the mixed-Hessian candidates and the 12-run factorial (\#298).
-\item A tier-2 allocator: equalised gradient prices, forward probes, or the quantiser's logged proxy error directly (untested on the 27B), judged against the searched mix and the prior; combined with a gradient-driven loop that re-prices after each round.
-\item A native fused quantiser in radiance's libquant, which decides whether tier 2 fits 50 card-hours.
-\item MoE: kernels for the KTQ formats on keptn's repository, profiled per architecture; per-expert $K$ as KTQ-V2 work with its own kernel set;
+\item Read the factorial (\#298) and the mixed-Hessian candidates, and the F2 reads of the shipped-versus-psp plain encode.
+\item A native fused quantiser in radiance's libquant, which decides whether tier 2 fits 50 card-hours; a GPU encoder for longer trellis states.
+\item MoE: kernels for the KTQ formats on keptn's repository, profiled per architecture; per-expert $K$ buckets tested first by a fake-quantised simulated allocation on Gemma-4-26B-A4B reporting KL at equal file bytes and at equal read bytes;
 MoE reads judged as the excess over the bf16 floor (routing noise); DeepSeek-V4.1-Flash quantisation later.
 \end{itemize}
 
