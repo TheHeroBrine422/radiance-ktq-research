@@ -1,0 +1,120 @@
+flowchart TD
+    classDef ship fill:#cfeccf,stroke:#2e7d32,color:#000
+    classDef run fill:#fff3bf,stroke:#b8860b,color:#000
+    classDef plan fill:#d6e6ff,stroke:#1f5fbf,color:#000
+    classDef defer fill:#e6e6e6,stroke:#777,color:#333
+    classDef nope fill:#fde2e2,stroke:#c62828,color:#555,stroke-dasharray: 5 4
+
+    subgraph S0["0 · Inputs"]
+        CK["bf16 checkpoint<br/>(Qwen3.8-27B: 64 layers, GDN + global attn, SwiGLU)"]:::ship
+        CAL["calibration pools<br/>calib fit / search / qad / verify (pools-v3)<br/>+ xcorp · F2-CX / F2-XC · LC (long chats) · LD (64k–205k docs)"]:::ship
+    end
+
+    subgraph S1["1 · Statistics"]
+        HIN["H_in: input Gram per linear<br/>radiance collector, calib fit pool"]:::ship
+        HOUT["H_out: diagonal Σdy² (backward pass)<br/>used by two-sided LDLQ at K ≥ 4"]:::ship
+        GOLD["bf16 goldens (bf16 KV)<br/>+ gen mask: scored positions only"]:::ship
+        GRAD["backprop gradient prices (A2)<br/>1st / 2nd order per unit"]:::run
+        XBN["xcorp-blended / gen-masked H_in<br/>(#101 / #86 near-misses)"]:::plan
+    end
+
+    subgraph S2["2 · Encode one tensor at one K  (exllamav3-frac fork, patches 0001–0008, GPU)"]
+        ROT["128-pt Hadamard rotation<br/>with sign vectors su / sv (suh, svh)"]:::ship
+        PERM["#117 residual-stream 128-block permutation<br/>(block act order for residual readers)"]:::ship
+        LDLQ["LDLQ error feedback<br/>one-sided (H_in) · two-sided block-diagonal (H_in + H_out, #115) at K ≥ 4"]:::ship
+        VIT["exact Viterbi trellis encode<br/>mad codebook (IQR's byte-sum hash) · L16 states<br/>256-weight tail-biting tiles · fractional K (1/8 steps)"]:::ship
+        SCL["scale search per row / column"]:::ship
+        RF["post-LDLQ su / sv refit<br/>OFF at 2.50-class (#138: −0.7…−1.0 %)"]:::ship
+        C9["C9: per-family gain α refit (#112)"]:::ship
+        SWJ["swj: joint SwiGLU gate / up scale refit on frozen codes<br/>(−6.5 % at K2.5; off above K4.5)"]:::ship
+        SWJ45["swj above K4.5 (#350: 0.996 / 0.998, unconfirmed)"]:::plan
+        PSP["psp encoder (two-sided in-tile coupling)<br/>−1.8 / −2.4 % same-seed, 13–30× encode"]:::defer
+        CHTB["chained tail-biting (#349: −0.24 % error, needs a format change)"]:::defer
+        LONGL["longer trellis state L20 / L24 (+0.014…0.036 bit, decode-free #357)<br/>needs GPU L20 / beam encoder + L field"]:::defer
+        QRON["Qronos full-prefix target (#307: ×1.06)"]:::nope
+        CODES["other codebooks: hash search, V = 2 / V = 4, LDS tables,<br/>per-tensor tables, GF2 (#343 #347 #355 #356 #357)"]:::nope
+        ACT["act order inside the trellis (#95 null under Hadamard)"]:::nope
+    end
+
+    subgraph S2b["2b · Non-trunk tensors"]
+        AB["GDN a / b: fused ssm_ab, trellis T4 (fixed rule)"]:::ship
+        ABK["a / b as knapsack units K3–K6, pooled prices<br/>(#350 price curve ≈ trunk price)"]:::plan
+        HEAD["LM head: trellis rows, K chosen by the knapsack"]:::ship
+        EMB["token embedding: bf16, host RAM, not counted in size"]:::ship
+        EMBQ["host tables: lossless packing (+ int8 per-row option, #352)"]:::plan
+        VIS["vision tower bf16 · DFlash2 / MTP drafter"]:::ship
+        GDNS["GDN recurrent state f16 (#341 pass, runtime option)"]:::defer
+    end
+
+    MENU["the menu: every tensor encoded at every K level it may take<br/>(cached per tensor × K)"]:::ship
+
+    subgraph S3["3 · Allocation"]
+        PRIOR["prior: weight error × depth fit (#169)"]:::ship
+        KN["exact knapsack per target size<br/>(1/4-bit menu, measured bytes)"]:::ship
+        SRCH["streaming local search on the search pools<br/>per-doc bootstrap, confirm slice (#183)<br/>(#353: noise ≈ 2.3 %/move; 3.x gains mostly noise)"]:::ship
+        FSEL["final selection on a fresh slice"]:::ship
+        PM["price model: designed band-level ±½ K reads<br/>+ gradient covariates, hierarchical fit (#354)"]:::run
+        F2S["f2s / fitted prices as a standalone knapsack<br/>(#313 #342 negative)"]:::nope
+    end
+
+    subgraph S4["4 · Healing / training"]
+        QAD["V1.1: scale QAD (codes fixed), 2M rows,<br/>whole docs to 128k, lr per size: −23 % (2.00) … −4 % (4.00)"]:::ship
+        JFTR["joint FTR: free weights + all scales train together,<br/>batch ≈ 12–14k rows, LR grid → top 3 × 2 seeds (#345)"]:::run
+        REENC["re-encode trained weights (FTR's requant)<br/>+ re-search over trained tensors"]:::plan
+        SOUP["QAD soups (#350: a 2N run likely beats it)"]:::nope
+        WOFTR["weights-only FTR (scales frozen: defect, #305–#338 ⚠)"]:::nope
+    end
+
+    subgraph S5["5 · Assembly"]
+        ASM["quantmix → asm323 → swj323 → rxq.post<br/>.rad container per size + settings / code stamps"]:::ship
+    end
+
+    subgraph S6["6 · Runtime (radiance + keptn's radiance-ktq)"]
+        AQ["activations: rotated int8, a8g128 (AQ)"]:::ship
+        GEMV["M ≤ 2: byte-sum GEMV (one sudot4 a weight a row)"]:::ship
+        NT["M ≥ 3 (spec decode, agents): nt_pass<br/>decode to int8 fragments + WMMA"]:::ship
+        PFG["prefill: A8 GEMM (int8 WMMA)"]:::ship
+        TP["TP1 / TP2 / TP4 · DFlash2 / MTP speculation"]:::ship
+    end
+
+    subgraph S7["7 · Evaluation"]
+        KL["KLD vs bf16 on scored positions<br/>F2-CX A decides · F2-XC A confirms · LC-A / LD-A tail guard<br/>half B only for finals"]:::ship
+        SPD["speed: c1–c8 with speculation · prefill · drafter acceptance"]:::ship
+        VKL["vision KL (#340): image answers vs text control"]:::ship
+    end
+
+    CK --> HIN & HOUT & GOLD & ROT
+    CAL --> HIN & HOUT & GOLD
+    HIN --> LDLQ
+    HOUT --> LDLQ
+    ROT --> PERM --> LDLQ --> VIT --> SCL --> RF --> C9 --> SWJ --> MENU
+    PSP -.-> VIT
+    CHTB -.-> VIT
+    LONGL -.-> VIT
+    QRON -.-> LDLQ
+    CODES -.-> VIT
+    ACT -.-> LDLQ
+    XBN -.-> HIN
+    SWJ45 -.-> SWJ
+    AB --> MENU
+    ABK -.-> AB
+    HEAD --> MENU
+    MENU --> KN
+    PRIOR --> KN
+    GRAD -.-> PM
+    PM -.-> KN
+    F2S -.-> KN
+    KN --> SRCH --> FSEL
+    GOLD -.-> SRCH
+    FSEL --> QAD
+    FSEL --> JFTR --> REENC --> QAD
+    SOUP -.-> QAD
+    WOFTR -.-> JFTR
+    QAD --> ASM
+    EMB & VIS --> ASM
+    EMBQ -.-> EMB
+    ASM --> AQ --> GEMV & NT & PFG
+    TP --- NT
+    GDNS -.-> TP
+    ASM --> KL & SPD & VKL
+    GOLD --> KL
