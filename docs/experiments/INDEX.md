@@ -15,7 +15,7 @@ negligible (embedding lookup) · `P` = prefill compute (`gemm_us`, scored by the
 but the user cares and may test it) · `P+D` = both (`?` = expected, not yet timed) · `speed` = the experiment is
 itself a speed measurement · `n/a` = no model change (eval, data, tooling).
 
-Next free number: **361**.
+Next free number: **362**.
 
 | # | title | area | runtime | status | started | updated | result | folder |
 |---|---|---|---|---|---|---|---|---|
@@ -466,3 +466,4 @@ Next free number: **361**.
 | 358 | w367 Qronos retry on L0–7 (2.50): dyluhn's recipe, ≥ 2M whole-document moments, shrinkage, skip down_proj; screened on held-out residual error, best ≤ 2 read on F2 vs w321's control | quant | none | running | 12-13 | — | — | exp/w367 |
 | w368 / w368b joint FTR sp8 (down_proj L8 / 24 / 40 / 56, o_proj L19, GDN out_proj L12 / 36 / 60) **on top of V1.1 2.50** (user 12-13): F8 (gentle lr_w = lr_s = 2.5e-5, 2 seeds) vs S (continued scale heal, lr_s 2.5e-5, 2 seeds) vs V1.1, 2M rows; the earlier JHH-LR sp8-from-V1 arms were replaced before running | w368 joint FTR sp8 (user's mix: down_proj L8 / 24 / 40 / 56, o_proj L19, GDN out_proj L12 / 36 / 60) at JHH's LRs, 2M from shipped 2.50, 2 seeds, vs HEAL / JHH (sp4) | QAD / FTR | none | running | 12-13 | — | — | exp/w368 |
 | 360 | w369 IQ8R (rotated int8, GPTQ, per-row scale) as the top trunk menu level: encoder option + per-tensor equal-byte proxy vs K6–K7 trellis; serving-path design from keptn's hybrid i8a8h + KTQ containers (stop for the user's port decision); then 6.0 / 7.0 reads | format / quantizer / kernels | decode (int8 tensors) | running | 12-13 | — | — | exp/w369 |
+| 361 | w370 int8 vision tower (per-row / per-128 RTN) spliced into V1.1 2.50 / 4.00, read on the vision golden (vis352, per kind) + can radiance serve a quantized tower | format / VRAM | none (VRAM −~420 MB if served) | running | 12-13 | — | — | exp/w370 |
