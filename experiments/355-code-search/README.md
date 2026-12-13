@@ -121,7 +121,7 @@ cd /data/work/w359 && g++ -O3 -march=native -std=c++17 -o cs355 src/src/cs355.cp
 bash src/scripts/regress_run1.sh /data/work/w359        # last line "regress_run1: 0 differences" (needs /data/work/w355/run1, /data/work/w277)
 ```
 
-### 6.2 The search (colo, `--par 30`; ~55–60 CPU-h, ~2–2.5 h wall)
+### 6.2 The search (colo, `--par 30`; ~65–70 CPU-h, ~2.5–3 h wall)
 ```
 mkdir -p /data/work/w359/run2 && cp /data/work/w359/cs355 /data/work/w359/run2/
 cd /data/work/w359/src && python3 search355.py plan --root /data/work/w359/run2 --cfg run2.json
@@ -130,17 +130,17 @@ python3 agg355.py --root /data/work/w359/run2 --out /data/work/w359/run2/report.
 ```
 Phases (restartable as run1; AM / CALM / FITM are no-ops, PRIOR copies run1's best V = 2 masks):
 
-| phase | what | CPU-h (colo, ~3 ms a V ≤ 2 L16 tile encode, ~2–3 ms V = 4 L16, ~35 ms a feat=2 stage-A program) |
+| phase | what | CPU-h (colo under load 12-13: ~4.3 ms a V ≤ 2 L16 tile encode, ~5 ms V = 4 L16, ~45 ms a feat=2 stage-A program) |
 |---|---|---|
 | REF | mad / i8c / GF2 on B0 / B1 tiles | < 0.3 |
-| A | 908 structures: V = 2 one-word 538 × 3,000, two-word 44 × 3,000, V = 4 313 × 1,500, LUT 26 × 600 = 2.21 M programs | ~21 |
-| CAL / FIT | 12 random programs a non-LUT structure → B0 (K2 / K4, 64 tiles, 3 scales); ridge predictor (feat2 features) | ~3.5 |
-| B0 / B0V | 15,000 by prediction (10 % control) + ≤ 300 a VALU class + ≤ 10 a structure | ~8.5 |
-| LS | 3 generations × 200 elites × 10 mutants | ~2 |
+| A | 908 structures: V = 2 one-word 538 × 2,000, two-word 44 × 3,000, V = 4 313 × 1,500, LUT 26 × 600 = 1.67 M programs | ~21 |
+| CAL / FIT | 12 random programs a non-LUT structure → B0 (K2 / K4, 64 tiles, 3 scales); ridge predictor (feat2 features) | ~5 |
+| B0 / B0V | 15,000 by prediction (10 % control) + ≤ 300 a VALU class + ≤ 10 a structure | ~12 |
+| LS | 3 generations × 200 elites × 10 mutants | ~3 |
 | LF | 24 index maps a V (25 % random control) × rates with V·K ≤ min(16, L, lb) → 168 Lloyd fits (8 rounds × 2,048 tiles) + B1 at each fit's rate | ~3 |
-| B1 / B1E | ~1,100 programs (top 300, best a structure / VALU class, run1's carried frontier codes) × rates × 512 tiles × 5 scales; 3 edge rounds | ~15 |
-| B2 | finalists + refs + carried run1 codes × rates × 4,096 seed-777 tiles, per-tile D | ~2 |
-| LX | top 8 programs at L20 exact / L24 (V ≤ 2, k ≤ 6: beam; else exact on 64 tiles) | ~1.5 |
+| B1 / B1E | ~1,100 programs (top 300, best a structure / VALU class, run1's carried frontier codes) × rates × 512 tiles × 5 scales; 3 edge rounds | ~22 |
+| B2 | finalists + refs + carried run1 codes × rates × 4,096 seed-777 tiles, per-tile D | ~2.5 |
+| LX | top 8 programs at L20 exact / L24 (V ≤ 2, k ≤ 6: beam; else exact on 64 tiles) | ~2 |
 
 Report (agg355.py): as run1 plus "Best B1 dK a family" (V2 W1 / W2 / LUT, V4 W2–W4 / LUT, with VALU and LDS reads a weight).
 Copy back `report.md`, `frontier.json`, `predictor.json`, `lists/`, `LUT/` (tables, ≤ 4 KiB each) and the B2 / LX jsonl into
@@ -165,4 +165,6 @@ its 2 × 5 KiB activation / weight tiles); every code / rate is checked against 
 ### 6.5 Smoke results (12-13; NOT search results)
 See `data/w359-smoke/` and the report. Headline (seed 555 tiles 3,000..3,255, 7-point scale grid, dK vs mad L16):
 V = 2 LUT (2^11 × 2, Lloyd) −0.001 / −0.025 / −0.080 at K2 / 3 / 4; V = 2 two-word (madt) −0.023 / −0.032 / −0.070; run1 pair
-−0.028 / −0.075 / −0.148; V = 4 L16 ≤ −0.087 at K2; GF2 +0.017 / +0.027 / +0.031.
+−0.028 / −0.075 / −0.148; V = 4 L16 ≤ −0.087 at K2; V = 4 L20 ≤ −0.037 at K2, ≤ −0.108 at K3; GF2 +0.017 / +0.027 / +0.031.
+Paired (2,048 fresh seed-555 tiles from 5,000, `scripts/smoke_paired.sh`, `data/w359-smoke/paired/table.md`): V = 2 LUT K2 −0.0018
+[−0.0027, −0.0009].
