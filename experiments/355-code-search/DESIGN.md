@@ -124,3 +124,65 @@ the pair layout (#271's producer xb form).
 Per K: a code dominates mad if (a) ΔK_eff ≥ 0 and every measured time ≤ mad's, or (b) ΔK_eff > +0.01 bit at ≤ 1.02× mad's
 time on every bench, or (c) every time ≤ 0.9× mad's at ΔK_eff ≥ −0.002. ΔK_eff: the B2 lower CI bound for (a) / (b), the
 point estimate for (c). Times: the GPU bench's four kernels at that K (all shapes), on box2's R9700.
+
+## 6. run2 (w359, INDEX #347): multi-weight decodes at ≤ 5 VALU a weight, and a small-LUT terminal
+
+Why (user 12-13): run1 found nothing that dominates mad; one-weight codes at ≤ 5 VALU are exhausted (best +0.002 bit at zero extra
+ops). Pair codes (V = 2) were capped at 4 extra ops and lost 0.02–0.16 bit but run ~2× faster at batched decode. run2 searches the
+multi-weight region with the hand-count cap **VALU a weight ≤ 5.0** (hard filter on every program, `valu_max`), plus (lead 12-13) a
+**small-LUT terminal** (QTIP HYB-style hash → table, extended to 4-D). run1 stays reproducible bit for bit (§6.6).
+
+### 6.1 V = 4 trellis semantics
+One state, four weights. A step reads **4K bits** (K = 2 / 2.5 / 3 / 3.5 / 4 → 8 / 10 / 12 / 14 / 16; K.5 rates are integer
+steps at V = 4, no alternation), the state is the L-bit window ending at the step's last bit, so the **memory is L − 4K bits**
+(L16: 8 / 6 / 4 / 2 / 0 at K2 / 2.5 / 3 / 3.5 / 4 — K4 at L16 is a plain 16-bit 4-D VQ, no trellis). V = 2 in comparison: 2K bits a
+step, memory 16 − 2K (12 / 11 / 10 / 9 / 8); V = 1 (mad): 16 − K. Tile = 256 weights = 64 steps; tail-biting = the same two-pass
+heuristic (free pass on the tile rolled by half → memory at step 32 → pass constrained to start / end there). The encoder takes a
+**generic exact step** (`trellis355.h`): any V ≤ 4, k ≤ 16, memories narrower than a step (Wn < k: every previous memory reaches
+every new one), 16-bit back pointers; same visiting order / strict-< tie rule as the scalar step (selftest: brute force on tiny
+rings incl. Wn < k and Wn = 0; on V ≤ 2 bit-identical to the scalar step); an AVX2 / FMA version for V = 4 (8× faster). Beam stays V ≤ 2.
+GPU layout: state j of a 64-weight block ends at bit (j + 1) · 4K; 16-bit window as V = 1 / 2; activations packed (x0, x1, x2, x3).
+**L > 16 is the format's L field (#270)**; prior: w260 (#254) FITQ V = 4 codes never reached mad L16 at K2 / K3 even at L28–32 (−0.025 /
+−0.075 bit), so V = 4 is a speed family, not a quality one.
+
+### 6.2 Value function: W terminal words
+`t` (hash after the ops) is word 0; words 1..W−1 derive by one kind a program (`prog355.h`): **madu** `u·A_j + B_j` [1 VALU],
+**madt** `(w_{j−1} mod 2^24)·A_j + B_j` [1], **madh** `((w_{j−1} >> a) mod 2^24)·A_j + B_j` [2], **rot** `rotr(w_{j−1}, a)` [1]. Every
+word is masked (byte-sum fields, per-word mask) or perm'd (shared table T, per-word selector); value v = Σ over words of the bytes
+i ≡ v (mod V) − OFF_v. GEMV: one `sudot4` a word against (x0..x3) (V = 4) / (x0, x1, x0, x1) (V = 2), accumulated; prefill adds the
+words (per-value byte sums ≤ 254 never carry) and packs. So **V = 4 with 4 words of 6-bit fields gives every weight mad's
+Irwin–Hall marginal** at 13.25 VALU a state = 3.31 a weight, and **V = 2 with 2 words** does the same for pairs at 3.63 (run1's pair
+codes had the 2-field triangular marginal that #262 blamed for their loss). Hand count a state: 1.25 extraction + 1 mad + ops +
+Σ word derivations + W · (and [+ perm] + sudot4); / V. Masks: per-word lists with W·S_v ≤ 254, ≥ 30 (S_v = value v's field maxima
+in one word); a grid digit picks word 0's mask and whether the other words share it or draw their own.
+
+### 6.3 LUT terminal (lead 12-13)
+`idx = (t >> lsh) & (2^lb − 1)` indexes a table of 2^lb entries × V int8 values (lb 8–12, **table ≤ 4 KiB**: V = 2 lb ≤ 11, V = 4
+lb ≤ 10), kept in LDS (stored q + 128, offset 128: the GEMV keeps mad's unsigned-word sudot4 + folded bias). Cost a state: bfe + address
++ sudot4 = 3 VALU + 1 mad + 1.25 extraction (+ ops) and **one LDS read** (ds_read_b32 / u16) → V = 4: 1.31 VALU + 0.25 LDS reads a
+weight; V = 2: 2.63 + 0.5. The table contents are **fitted, not searched** (`cs355 lutfit`): Lloyd / k-means on Viterbi-encoded
+N(0,1) tiles (encode with the current table, each entry ← the mean of the targets of the states that index it, int8 grid rescaled each
+round; rounds = 8, 2,048 fit tiles = seed 555 from 200,000: ≥ 128 targets an entry; 128 tiles overfit badly: in-sample +0.2 bit, fresh
+tiles none). A table is fitted **per rate** (and per L). Only the hash / index extraction is brute-forced (stage A with a fixed
+stand-in Gaussian table: the index map's successor spread / distinct-successor share). GF2 (#270 / #276: 4 KiB per-weight table,
+×1.5–2.4 slower than mad as shipped) is the reference table code.
+
+### 6.4 Stage A (feat=2) and the structure space
+V ≥ 2 rows add Monte-Carlo V-dimensional features at k = V·K bits a step (K = 2..5, k ≤ min(L, 20)): `s1_K` = −log4 of the
+per-dimension error of N(0, I_V) targets quantised to one memory's 2^k successor vectors (values standardised × base_scale(K)),
+`p1_K` the same for the 2^k states that merge into one memory, `nd_K` = distinct successor vectors / 2^k, `rho_2` = mean |in-state
+correlation| over value pairs, `lds` = LDS reads a weight (~30 ms a program on the VM, ~40–60 on colo; MC budget 2^21 terms a rate). `cs355 structs family=run2`: **908
+structures** at VALU ≤ 5.0 (V = 2 one-word: 538 = run1's 180 + the extra-5 ones; V = 2 two-word: 44; V = 2 LUT: 13; V = 4: 312
+multi-word + 13 LUT + the one-word control `v4-bs-x-x-x`); op cost caps: V = 2 ≤ 6 (binding: VALU), V = 4 and LUT ≤ 2 (without
+them V = 4 has ~19,000 structures, almost all hash variants on top of the word layouts). Op slots stay 3 (they reach the cap at V = 2:
+2 + 2 + 1; only V = 4 with ≤ 2 words could spend more).
+
+### 6.5 Dominance rule
+Unchanged (§5, pre-registered). Times: the GPU bench's kernels at that K; the LUT codes' LDS reads are inside the measured time
+(prefill shares the LDS with its GEMM tiles). c8 in this harness is LDS-bound on activation words (§4): V = 2 / 4's c8 gain is mostly
+fewer activation reads and needs a production-kernel confirmation.
+
+### 6.6 run1 reproducibility (checked on colo, `scripts/regress_run1.sh`)
+Selftest 0 failures; mad / i8c / GF2 reproduce w277's per-tile D (11 arms × 128 tiles, max |dD| = 0); 12 run1 B2 chunks (V = 1 and
+V = 2 finalists, K2 / K4) reproduce their first 64 per-tile D exactly; 4 run1 stage-A chunks (3 A + 1 AM) and the LS g0 mutants
+regenerate byte-identical.

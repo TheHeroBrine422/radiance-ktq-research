@@ -1,0 +1,30 @@
+cs355 selftest: 0 failures
+w277 gf2_K2     max|dD| per tile = 0 (128 tiles)
+w277 gf2_K3     max|dD| per tile = 0 (128 tiles)
+w277 gf2_K4     max|dD| per tile = 0 (128 tiles)
+w277 i8c_K2     max|dD| per tile = 0 (128 tiles)
+w277 i8c_K2p5   max|dD| per tile = 0 (128 tiles)
+w277 i8c_K3     max|dD| per tile = 0 (128 tiles)
+w277 i8c_K4     max|dD| per tile = 0 (128 tiles)
+w277 mad_K2     max|dD| per tile = 0 (128 tiles)
+w277 mad_K2p5   max|dD| per tile = 0 (128 tiles)
+w277 mad_K3     max|dD| per tile = 0 (128 tiles)
+w277 mad_K4     max|dD| per tile = 0 (128 tiles)
+run1 B2 K2 v=1;i=0;A=558307;B=44272826;o=flip:15:ffffffff;o=addsl:28;o= max|dD| first 64 tiles = 0
+run1 B2 K2 v=1;i=1;A=64bc63;B=f02e0287;o=addc:2:57ddbd;o=addsl:8;o=-;t= max|dD| first 64 tiles = 0
+run1 B2 K2 v=1;i=0;A=558307;B=c42f28e6;o=flip:15:ffffffff;o=addsl:25;o= max|dD| first 64 tiles = 0
+run1 B2 K4 v=1;i=0;A=558307;B=44272826;o=flip:15:ffffffff;o=addsl:28;o= max|dD| first 64 tiles = 0
+run1 B2 K4 v=1;i=1;A=64bc63;B=f02e0287;o=addc:2:57ddbd;o=addsl:8;o=-;t= max|dD| first 64 tiles = 0
+run1 B2 K4 v=1;i=0;A=558307;B=c42f28e6;o=flip:15:ffffffff;o=addsl:25;o= max|dD| first 64 tiles = 0
+run1 B2 K2 v=2;i=0;A=368cf7;B=fd82894b;o=flip:8:ffff;o=-;o=-;t=perm;M=0 max|dD| first 64 tiles = 0
+run1 B2 K2 v=2;i=0;A=edf0c3;B=631ddf56;o=xsr:26;o=-;o=-;t=perm;M=070707 max|dD| first 64 tiles = 0
+run1 B2 K2 v=2;i=0;A=f47ebd;B=911a514a;o=addsl:19;o=-;o=-;t=bs;M=3f3e3f max|dD| first 64 tiles = 0
+run1 B2 K4 v=2;i=0;A=368cf7;B=fd82894b;o=flip:8:ffff;o=-;o=-;t=perm;M=0 max|dD| first 64 tiles = 0
+run1 B2 K4 v=2;i=0;A=edf0c3;B=631ddf56;o=xsr:26;o=-;o=-;t=perm;M=070707 max|dD| first 64 tiles = 0
+run1 B2 K4 v=2;i=0;A=f47ebd;B=911a514a;o=addsl:19;o=-;o=-;t=bs;M=3f3e3f max|dD| first 64 tiles = 0
+run1 stage A v2-bs-flip-x-x.0.tsv regenerated: identical
+run1 stage A v1-perm-addsl-x-x.0.tsv regenerated: identical
+run1 stage A v2-bs-addsl-addc-x-i.0.tsv regenerated: identical
+run1 stage A AM.v2-bs-x-x-x.7.tsv regenerated: identical
+run1 LS g0 mutants regenerated: identical
+regress_run1: 0 differences

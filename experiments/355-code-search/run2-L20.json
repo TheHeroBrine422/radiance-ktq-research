@@ -1,0 +1,94 @@
+{
+ "_doc": "w359 run2-L20: V = 4 only at L20 (memory 12 / 10 / 8 / 4 bits at K2 / 2.5 / 3 / 4); needs the format's L field (#270) to ship; run after run2 L16 and only if V = 4 is still wanted",
+ "family": "run2",
+ "L": 20,
+ "valu_max": 5.0,
+ "opcap": 6,
+ "opcap4": 2,
+ "opcap_lut": 2,
+ "v2": false,
+ "v4": true,
+ "AM_structs": [],
+ "mask_prior": {
+  "2": "/data/work/w355/run1/lists/masks_v2.txt"
+ },
+ "n_A": 3000,
+ "n_A_v4": 300,
+ "n_A_lut": 200,
+ "A_chunk": 1500,
+ "feat": 2,
+ "pmask": 0.7,
+ "n_cal": 8,
+ "n_B0": 4000,
+ "n_B0V_per_valu": 100,
+ "n_B0V_per_struct": 4,
+ "B0_K": [
+  2,
+  4
+ ],
+ "B0_nt": 64,
+ "B0_rel": [
+  0.9,
+  1.0,
+  1.1
+ ],
+ "B0_shard": 20,
+ "LS_gens": 2,
+ "LS_elites": 60,
+ "LS_children": 10,
+ "LS_strat": true,
+ "n_LF": 8,
+ "LF_control": 0.25,
+ "LF_K": [
+  2,
+  2.5,
+  3,
+  3.5,
+  4
+ ],
+ "LF_nt": 1024,
+ "LF_first": 200000,
+ "LF_rounds": 6,
+ "N1": 80,
+ "B1_K": [
+  2,
+  2.5,
+  3,
+  3.5,
+  4
+ ],
+ "B1_nt": 512,
+ "B1_first": 1000,
+ "B1_rel": [
+  0.9,
+  0.95,
+  1.0,
+  1.05,
+  1.1
+ ],
+ "B1_shard": 2,
+ "N2_top": 12,
+ "B2_K": [
+  2,
+  2.5,
+  3,
+  3.5,
+  4
+ ],
+ "B2_nt": 2048,
+ "B2_chunk": 1024,
+ "NX": 0,
+ "LX_K": [
+  2,
+  2.5,
+  3,
+  4
+ ],
+ "L20_nt": 512,
+ "L24_nt": 128,
+ "L24x_nt": 64,
+ "L24_B": 65536,
+ "LX_scale_nt": 128,
+ "B1E_rounds": 3,
+ "carry": []
+}

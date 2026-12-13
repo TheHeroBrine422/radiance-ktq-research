@@ -5,6 +5,11 @@
 // tail-biting and per-tile D as bt.cpp, so exact arms reproduce w277's numbers bit for bit (checked by cs355 selftest + the
 // smoke test in README.md).
 //
+// w359 (INDEX #347): V = 4 codes (4K bits a step at rate K) and steps with k > 8 or a memory narrower than the step (L - k_{t+1} <
+// k_t: V = 4 at K >= 2.5 on L16) take a generic exact step (any V <= 4, k <= 16, 16-bit back pointers; same visiting order and strict-<
+// tie rule as the scalar step, so on V <= 2 it gives the scalar step's result -- cs355 selftest checks it). The V <= 2, k <= 8 path
+// (run1, w277) is unchanged. Beam encoding stays V <= 2 / k <= 6.
+//
 // bt.cpp's header comment:
 // State s (L bits), step t reads k_t new bits r: s_t = ((m_{t-1} << k_t) | r), m_{t-1} = the memory (low L - k_t bits of s_{t-1}). Value of s: cb[s] (V values).
 // DP over memories. Exact: every memory, 2^L window evaluations per step. Beam: keep the B cheapest memories after every step (B <= memory count
@@ -35,7 +40,30 @@ struct Cfg {
   const u8 *cells=nullptr; bool beam=false; size_t B=0; int kmin=99, kmax=0;
   int k(int t) const { return kp[t % P]; }
   int Wn(int t) const { return L - kp[(t + 1) % P]; }   // memory width after step t
+  bool force_generic = false;   // selftest: run V <= 2 through the generic step
+  bool generic() const {   // w359: the generic exact step (V = 4, k > 8, or a memory narrower than a step)
+    if (force_generic || V > 2 || kmax > 8) return true;
+    for (int i = 0; i < P; i++) if (Wn(i) < k(i)) return true;
+    return false;
+  }
 };
+
+// w359: generic exact step, any V <= 4, k <= 16, Wn >= 0. s = (top << Wn) | m visits states in increasing order (= the scalar step's
+// order); the previous memory of s is s >> k.
+template<int V>
+static void exact_step_generic(const float *cur, float *nw, uint16_t *bt, const Q *cb, size_t S, int L, int k, int Wn, const float *x) {
+  const size_t Mn = (size_t)1 << Wn; const int ntop = 1 << (L - Wn);
+  for (size_t m = 0; m < Mn; m++) nw[m] = 3e30f;
+  for (int top = 0; top < ntop; top++) {
+    const size_t base = (size_t)top << Wn;
+    for (size_t m = 0; m < Mn; m++) {
+      const size_t s = base | m;
+      float d = cur[s >> k];
+      for (int v = 0; v < V; v++) { const float a = (float)cb[(size_t)v * S + s] - x[v]; d += a * a; }
+      if (d < nw[m]) { nw[m] = d; bt[m] = (uint16_t)top; }
+    }
+  }
+}
 
 // scalar reference (BT_SCALAR=1 forces it): x0, x1 in cb units (x / (scale qs))
 template<int K, int V>
@@ -119,13 +147,14 @@ static void exact_step_dispatch(const Cfg &C, int k, const float *cur, float *nw
 }
 
 struct Work {
-  vector<float> c0, c1; vector<u8> bp;                 // exact
+  vector<float> c0, c1; vector<u8> bp; vector<uint16_t> bp16;   // exact (bp16: the generic step)
   vector<u32> ids, par; vector<u8> rr; vector<float> cost[2]; vector<u32> slot;   // beam: survivor lists per step, costs of the current / next list, block slots
   vector<float> bc; vector<u32> bpar, bg; vector<pair<float,u32>> sel; vector<float> smp;   // candidate blocks (one per distinct g), selection scratch
   u64 evals = 0; int bad = 0; double csum[256] = {0}, ccnt[256] = {0};
   void init(const Cfg &C) {
     if (!C.beam) {
-      size_t M = (size_t)1 << (C.L - C.kmin); c0.assign(M, 0); c1.assign(M, 0); bp.assign((size_t)C.T * M, 0);
+      size_t M = (size_t)1 << (C.L - C.kmin); c0.assign(M, 0); c1.assign(M, 0);
+      if (C.generic()) bp16.assign((size_t)C.T * M, 0); else bp.assign((size_t)C.T * M, 0);
     } else {
       size_t Bn = C.B; int Gmax = C.L - C.kmin - 1;   // g has L - k_t - k_{t+1} <= L - 2 kmin bits; slots for the largest case
       Gmax = C.L - 2 * C.kmin;
@@ -137,13 +166,49 @@ struct Work {
 };
 
 // ---- exact pass. x: T*V scaled values. returns best cost; path (T states) if not null; c_out = memory before step T/2 (free pass)
+#if defined(__AVX2__) && defined(__FMA__)
+// w359: AVX2 / FMA generic step for V = 4 (8 memories a block, all tops fused; k >= 3 so a block shares its previous memory;
+// strict-< in top order = the scalar generic's tie rule; the fused multiply-adds may round differently from it)
+static void exact_step_generic4_avx(const float *cur, float *nw, uint16_t *bt, const Q *cb, size_t S, int L, int k, int Wn, const float *x) {
+  const size_t Mn = (size_t)1 << Wn; const int ntop = 1 << (L - Wn);
+  const __m256 x0 = _mm256_set1_ps(x[0]), x1 = _mm256_set1_ps(x[1]), x2 = _mm256_set1_ps(x[2]), x3 = _mm256_set1_ps(x[3]);
+  for (size_t m = 0; m < Mn; m += 8) {
+    __m256 acc = _mm256_set1_ps(3e30f); __m256i arg = _mm256_setzero_si256();
+    for (int top = 0; top < ntop; top++) {
+      const size_t s = ((size_t)top << Wn) | m;
+      const __m256 cv = _mm256_set1_ps(cur[s >> k]);
+      __m256 a = _mm256_sub_ps(LOAD8(cb + s), x0), d = _mm256_fmadd_ps(a, a, cv);
+      a = _mm256_sub_ps(LOAD8(cb + S + s), x1); d = _mm256_fmadd_ps(a, a, d);
+      a = _mm256_sub_ps(LOAD8(cb + 2 * S + s), x2); d = _mm256_fmadd_ps(a, a, d);
+      a = _mm256_sub_ps(LOAD8(cb + 3 * S + s), x3); d = _mm256_fmadd_ps(a, a, d);
+      const __m256 lt = _mm256_cmp_ps(d, acc, _CMP_LT_OQ);
+      acc = _mm256_blendv_ps(acc, d, lt); arg = _mm256_blendv_epi8(arg, _mm256_set1_epi32(top), _mm256_castps_si256(lt));
+    }
+    _mm256_storeu_ps(nw + m, acc);
+    alignas(32) int32_t ta[8]; _mm256_store_si256((__m256i *)ta, arg); for (int l = 0; l < 8; l++) bt[m + l] = (uint16_t)ta[l];
+  }
+}
+#endif
+
 static float exact_pass(const Cfg &C, Work &W, const float *x, bool free, u32 c, u32 *path, u32 *c_out, bool *ok) {
   const int T = C.T, L = C.L; const size_t Mmax = (size_t)1 << (L - C.kmin);
-  float *cur = W.c0.data(), *nw = W.c1.data(); u8 *bp = W.bp.data();
+  float *cur = W.c0.data(), *nw = W.c1.data(); u8 *bp = W.bp.data(); uint16_t *bp16 = W.bp16.data(); const bool gen = C.generic();
   size_t Mp = (size_t)1 << (L - C.k(0));
   if (free) for (size_t m = 0; m < Mp; m++) cur[m] = 0; else { for (size_t m = 0; m < Mp; m++) cur[m] = 1e30f; cur[c] = 0; }
   for (int t = 0; t < T; t++) {
-    exact_step_dispatch(C, C.k(t), cur, nw, bp + (size_t)t * Mmax, C.Wn(t), x[t * C.V], C.V == 2 ? x[t * C.V + 1] : 0.f);
+    if (gen) {
+      const float *xt = x + (size_t)t * C.V; uint16_t *b = bp16 + (size_t)t * Mmax;
+      switch (C.V) {
+        case 1: exact_step_generic<1>(cur, nw, b, C.cb, C.S, L, C.k(t), C.Wn(t), xt); break;
+        case 2: exact_step_generic<2>(cur, nw, b, C.cb, C.S, L, C.k(t), C.Wn(t), xt); break;
+        case 4:
+#if defined(__AVX2__) && defined(__FMA__)
+          if (!g_scalar && C.Wn(t) >= 3 && C.k(t) >= 3) { exact_step_generic4_avx(cur, nw, b, C.cb, C.S, L, C.k(t), C.Wn(t), xt); break; }
+#endif
+          exact_step_generic<4>(cur, nw, b, C.cb, C.S, L, C.k(t), C.Wn(t), xt); break;
+        default: fprintf(stderr, "V=%d unsupported\n", C.V); exit(2);
+      }
+    } else exact_step_dispatch(C, C.k(t), cur, nw, bp + (size_t)t * Mmax, C.Wn(t), x[t * C.V], C.V == 2 ? x[t * C.V + 1] : 0.f);
     swap(cur, nw);
   }
   W.evals += (u64)T << L;
@@ -152,7 +217,8 @@ static float exact_pass(const Cfg &C, Work &W, const float *x, bool free, u32 c,
   best = cur[me];
   size_t m = me; int tstop = (path || !free) ? 0 : T / 2;
   for (int t = T - 1; t >= tstop; t--) {
-    u32 s = ((u32)bp[(size_t)t * Mmax + m] << C.Wn(t)) | (u32)m; if (path) path[t] = s; m = s >> C.k(t);
+    const u32 top = gen ? (u32)bp16[(size_t)t * Mmax + m] : (u32)bp[(size_t)t * Mmax + m];
+    u32 s = (top << C.Wn(t)) | (u32)m; if (path) path[t] = s; m = s >> C.k(t);
   }
   if (free) { if (c_out) *c_out = (u32)m; } else if (ok) *ok = (m == c);
   return best;
@@ -226,6 +292,7 @@ static float beam_pass(const Cfg &C, Work &W, const float *x, bool free, u32 c, 
 }
 
 static float pass(const Cfg &C, Work &W, const float *x, bool free, u32 c, u32 *path, u32 *c_out, bool *ok) {
+  if (C.beam && (C.V > 2 || C.kmax > 6)) { fprintf(stderr, "beam: V <= 2 and k <= 6 only\n"); exit(2); }
   return C.beam ? beam_pass(C, W, x, free, c, path, c_out, ok) : exact_pass(C, W, x, free, c, path, c_out, ok);
 }
 
@@ -252,12 +319,15 @@ static void setpat(Cfg &C, const char *s) {
 // ---- selftest: brute force on a tiny ring
 static int bt_selftest() {
   int fails = 0;
-  struct Case { int L, V, N; const char *pat; } cases[] = { {6,1,8,"2"}, {6,1,8,"1,2"}, {7,1,6,"2,3"}, {6,2,8,"2"}, {7,2,6,"2,3"}, {6,1,12,"1"} };
+  // w359: V = 4 cases (generic step): memory >= step, memory < step (L5 k3), memory 0 (L4 k4: plain VQ), mixed steps; and the V <= 2
+  // cases again through the generic step (gen = 1)
+  struct Case { int L, V, N; const char *pat; int gen; } cases[] = { {6,1,8,"2",0}, {6,1,8,"1,2",0}, {7,1,6,"2,3",0}, {6,2,8,"2",0}, {7,2,6,"2,3",0}, {6,1,12,"1",0},
+    {6,4,8,"2",0}, {6,4,12,"3",0}, {5,4,8,"3",0}, {4,4,8,"4",0}, {7,4,8,"3,4",0}, {6,1,8,"1,2",1}, {7,2,6,"2,3",1} };
   for (auto &cs : cases) {
-    Cfg C; C.L = cs.L; C.V = cs.V; C.N = cs.N; C.T = cs.N / cs.V; setpat(C, cs.pat); C.S = (size_t)1 << C.L;
+    Cfg C; C.L = cs.L; C.V = cs.V; C.N = cs.N; C.T = cs.N / cs.V; setpat(C, cs.pat); C.S = (size_t)1 << C.L; C.force_generic = cs.gen;
     vector<Q> cb(C.S * C.V); u64 rs = 99; for (auto &v : cb) v = (Q)lround(gauss(&rs) * 30); C.cb = cb.data();
     int nbad = 0, ntest = 12;
-    for (int mode = 0; mode < 3; mode++) {   // 0 exact, 1 beam B = all memories, 2 beam B = 2^5 (only checked to be >= exact optimum)
+    for (int mode = 0; mode < (C.generic() ? 1 : 3); mode++) {   // 0 exact, 1 beam B = all memories, 2 beam B = 2^5 (only checked to be >= exact optimum)
       Cfg D = C; D.beam = mode > 0; D.B = mode == 1 ? ((size_t)1 << (C.L - C.kmin)) : 32; Work W; W.init(D);
       for (int it = 0; it < ntest; it++) {
         u64 r2 = 1000 + it; vector<float> x(C.N); for (auto &v : x) v = (float)(gauss(&r2) * 30);
@@ -280,7 +350,7 @@ static int bt_selftest() {
         if (ok) { double d = 0; for (int t = 0; t < C.T; t++) for (int v = 0; v < C.V; v++) { double a = cb[(size_t)v * C.S + path[t]] - x[t * C.V + v]; d += a * a; } if (fabs(d - g) > 1e-2) { nbad++; fprintf(stderr, "path cost != reported cost\n"); } }
       }
     }
-    printf("selftest L=%d V=%d N=%d pat=%s: %d failures\n", cs.L, cs.V, cs.N, cs.pat, nbad); fails += nbad;
+    printf("selftest L=%d V=%d N=%d pat=%s%s: %d failures\n", cs.L, cs.V, cs.N, cs.pat, C.generic() ? " (generic step)" : "", nbad); fails += nbad;
   }
   printf("selftest total failures %d\n", fails); return fails != 0;
 }

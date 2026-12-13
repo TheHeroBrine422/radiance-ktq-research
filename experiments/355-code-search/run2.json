@@ -1,0 +1,104 @@
+{
+ "_doc": "w359 run2 (INDEX #347): V = 2 / 4 multi-weight codes at hand-count VALU <= 5.0 a weight + the LUT terminal; python3 search355.py run --root ROOT --cfg run2.json. L20 variant for V = 4: {\"L\": 20, \"v2\": false} on its own root (see README run2).",
+ "family": "run2",
+ "L": 16,
+ "valu_max": 5.0,
+ "opcap": 6,
+ "opcap4": 2,
+ "opcap_lut": 2,
+ "v2": true,
+ "v4": true,
+ "AM_structs": [],
+ "mask_prior": {
+  "2": "/data/work/w355/run1/lists/masks_v2.txt"
+ },
+ "n_A": 2000,
+ "n_A_v4": 1500,
+ "n_A_lut": 600,
+ "A_chunk": 1500,
+ "feat": 2,
+ "pmask": 0.7,
+ "n_cal": 12,
+ "n_B0": 15000,
+ "n_B0V_per_valu": 300,
+ "n_B0V_per_struct": 10,
+ "B0_K": [
+  2,
+  4
+ ],
+ "B0_nt": 64,
+ "B0_rel": [
+  0.9,
+  1.0,
+  1.1
+ ],
+ "B0_shard": 20,
+ "LS_gens": 3,
+ "LS_elites": 200,
+ "LS_children": 10,
+ "LS_strat": true,
+ "n_LF": 24,
+ "LF_control": 0.25,
+ "LF_K": [
+  2,
+  2.5,
+  3,
+  3.5,
+  4
+ ],
+ "LF_nt": 2048,
+ "LF_first": 200000,
+ "LF_rounds": 8,
+ "N1": 300,
+ "B1_K": [
+  2,
+  2.5,
+  3,
+  3.5,
+  4,
+  5
+ ],
+ "B1_nt": 512,
+ "B1_first": 1000,
+ "B1_rel": [
+  0.9,
+  0.95,
+  1.0,
+  1.05,
+  1.1
+ ],
+ "B1_shard": 2,
+ "N2_top": 12,
+ "B2_K": [
+  2,
+  2.5,
+  3,
+  3.5,
+  4,
+  5
+ ],
+ "B2_nt": 4096,
+ "B2_chunk": 1024,
+ "NX": 8,
+ "LX_K": [
+  2,
+  2.5,
+  3,
+  4
+ ],
+ "L20_nt": 512,
+ "L24_nt": 128,
+ "L24x_nt": 64,
+ "L24_B": 65536,
+ "LX_scale_nt": 128,
+ "B1E_rounds": 3,
+ "carry": [
+  "v=1;i=0;A=d9ac93;B=d0228da4;o=-;o=-;o=-;t=bs;M=3f3c3f18",
+  "v=1;i=0;A=9da893;B=90228d34;o=-;o=-;o=-;t=bs;M=3f3c3f18",
+  "v=1;i=0;A=558307;B=c42f28e6;o=flip:15:ffffffff;o=addsl:25;o=-;t=bs;M=3e3e3f3e",
+  "v=2;i=0;A=661cb5;B=f1618a3b;o=-;o=-;o=-;t=bs;M=1f1f1c1e",
+  "v=2;i=0;A=f47ebd;B=911a514a;o=addsl:19;o=-;o=-;t=bs;M=3f3e3f3e"
+ ],
+ "_carry_doc": "run1 (INDEX #343) frontier codes carried into B1 / B2 so run2's finalists are paired with them on the same tiles",
+ "n_A_v2w2": 3000
+}

@@ -1,0 +1,38 @@
+selftest L=6 V=1 N=8 pat=2: 0 failures
+selftest L=6 V=1 N=8 pat=1,2: 0 failures
+selftest L=7 V=1 N=6 pat=2,3: 0 failures
+selftest L=6 V=2 N=8 pat=2: 0 failures
+selftest L=7 V=2 N=6 pat=2,3: 0 failures
+selftest L=6 V=1 N=12 pat=1: 0 failures
+selftest L=6 V=4 N=8 pat=2 (generic step): 0 failures
+selftest L=6 V=4 N=12 pat=3 (generic step): 0 failures
+selftest L=5 V=4 N=8 pat=3 (generic step): 0 failures
+selftest L=4 V=4 N=8 pat=4 (generic step): 0 failures
+selftest L=7 V=4 N=8 pat=3,4 (generic step): 0 failures
+selftest L=6 V=1 N=8 pat=1,2 (generic step): 0 failures
+selftest L=7 V=2 N=6 pat=2,3 (generic step): 0 failures
+selftest total failures 0
+mad table == ktqi formula: 0 mismatches
+spec round trip ok: v=1;i=0;A=d0474b;B=2545f491;o=-;o=-;o=-;t=bs;M=3f3f3f3f
+spec round trip ok: v=1;i=1;A=12345;B=dead;o=flip:0:ffffffff;o=xsr:13;o=-;t=bs;M=3f3f3f3f
+spec round trip ok: v=2;i=0;A=abcdef;B=1;o=addc:2:10203;o=rot:7;o=addsl:3;t=perm;M=07070707;T=3f201000.0a1b2c3d
+pattern K2: 2 ok
+pattern K2.5: 2,3 ok
+pattern K3.5: 3,4 ok
+pattern K2.25: 2,2,2,3 ok
+pattern K5: 5 ok
+pattern pair K2.5: 5
+antipode program: 0 violations
+random programs: 7200 / 7200 valid, 0 range / round-trip failures
+SIMD vs scalar exact (mad L16 K2.5, 2 tiles): 0 differences
+run1 space unchanged (masks 594326 / 734449, 360 structures): 594326 / 734449 / 360 ok
+w359 spec round trip + valid ok: v=2;i=0;A=661cb5;B=f1618a3b;o=-;o=-;o=-;w=2:madu:0:abcdef/12345678;t=bs;M=3f3f3f3f.1f1f3f3f
+w359 spec round trip + valid ok: v=4;i=1;A=d0474b;B=2545f491;o=flip:0:ffffffff;o=-;o=-;w=4:madt:0:1/2:3/4:5/6;t=bs;M=3f3f3f3f.3f3f3f3f.3f3f3f3f.3f3f3f3f
+w359 spec round trip + valid ok: v=4;i=0;A=d0474b;B=2545f491;o=xsr:9;o=-;o=-;w=3:rot:11;t=perm;M=07070707.07070707.07070707;T=3f201000.0a1b2c3d
+w359 spec round trip + valid ok: v=2;i=0;A=d0474b;B=2545f491;o=-;o=-;o=-;w=2:madh:8:abc/def;t=bs;M=3f3f3f3f.3f3f3f3f
+w359 spec round trip + valid ok: v=4;i=0;A=d0474b;B=2545f491;o=addsl:5;o=-;o=-;t=lut;b=10;sh=22
+one-word programs through the multi-word value path: 0 mismatches
+run2: 908 structures, random programs 5444 / 5448 valid, 0 range / round-trip / value failures, 0 above VALU 5 (non-flip)
+generic step vs scalar step (mad K2.5, pair K2; 2 tiles each): 0 differences
+V4 SIMD vs scalar generic step (K2 / 2.5 / 3, 2 tiles each): 0 differences, 0 beyond 1e-6 relative
+cs355 selftest: 0 failures

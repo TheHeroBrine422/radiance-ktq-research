@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""codegen355.py (w355) -- finalist specs -> codes_gen.h for bench355.hip: one struct per code with a constexpr Prog (the
-device decode is prog355.h's prog_word on that constant, folded to straight-line gfx1201 code), mad always code 0.
+"""codegen355.py (w355; w359 extended) -- finalist specs -> codes_gen.h for bench355.hip: one struct per code with a constexpr
+Prog (the device decode is prog355.h's prog_word / prog_words on that constant, folded to straight-line gfx1201 code), mad
+always code 0. w359: multi-word terminals (w=), V = 4, and the LUT terminal (t=lut; the table F= is embedded as q + 128 bytes,
+uploaded by the bench and copied into LDS by every workgroup).
     python3 codegen355.py SPECS.txt OUT.h        (SPECS: one program spec a line; ref=tab: lines are skipped -- tables are
                                                  not op programs; '#' comments ignored)
 """
@@ -8,17 +10,31 @@ import sys
 
 MAD = "v=1;i=0;A=d0474b;B=2545f491;o=-;o=-;o=-;t=bs;M=3f3f3f3f"
 OPS = {"-": "OP_NONE", "addc": "OP_ADDC", "flip": "OP_FLIP", "xsr": "OP_XSR", "xsl": "OP_XSL", "rot": "OP_ROT", "addsl": "OP_ADDSL", "remad": "OP_REMAD", "xors": "OP_XORS"}
+WK = {"madu": "WK_MADU", "madt": "WK_MADT", "madh": "WK_MADH", "rot": "WK_ROT"}
+TERM = {"bs": "TERM_BS", "perm": "TERM_PERM", "lut": "TERM_LUT"}
 
 
 def parse(spec):
-    d = {"ops": []}
+    d = {"ops": [], "W": 0, "wk": "WK_NONE", "wa": 0, "wA": [0, 0, 0], "wB": [0, 0, 0], "M": ["0"], "b": 0, "sh": 0}
     for kv in spec.split(";"):
         k, v = kv.split("=", 1)
         if k == "o":
             f = v.split(":"); d["ops"].append((OPS[f[0]], int(f[1]) if len(f) > 1 else 0, int(f[2], 16) if len(f) > 2 else 0))
         elif k == "T": lo, hi = v.split("."); d["Tlo"], d["Thi"] = int(lo, 16), int(hi, 16)
+        elif k == "w":
+            f = v.split(":"); d["W"], d["wk"], d["wa"] = int(f[0]), WK[f[1]], int(f[2])
+            for j, ab in enumerate(f[3:]): a, b = ab.split("/"); d["wA"][j], d["wB"][j] = int(a, 16), int(b, 16)
+        elif k == "M": d["M"] = v.split(".")
+        elif k in ("b", "sh"): d[k] = int(v)
         else: d[k] = v
     return d
+
+
+def lut_bytes(d):
+    """the table file (int8 [2^b][V]) -> q + 128 bytes"""
+    n = int(d["v"]) << d["b"]; raw = open(d["F"], "rb").read()
+    assert len(raw) == n, f"{d['F']}: {len(raw)} bytes, want {n}"
+    return [(x if x < 128 else x - 256) + 128 for x in raw]
 
 
 def emit(specs):
@@ -27,10 +43,19 @@ def emit(specs):
     for i, s in enumerate(specs):
         d = parse(s)
         ops = ", ".join(f"{{{k}, {a}, 0x{c:x}u}}" for k, a, c in d["ops"])
-        term = "TERM_PERM" if d["t"] == "perm" else "TERM_BS"
+        M = [int(x, 16) for x in d["M"]] + [0] * 4
         out.append(f"struct Code{i} {{  // {s}")
-        out.append(f"  static constexpr Prog P = {{{d['v']}, {d['i']}, 0x{d['A']}u, 0x{d['B']}u, {{{ops}}}, {term}, 0x{d['M']}u, 0x{d.get('Tlo', 0):x}u, 0x{d.get('Thi', 0):x}u}};")
+        out.append(f"  static constexpr Prog P = {{{d['v']}, {d['i']}, 0x{d['A']}u, 0x{d['B']}u, {{{ops}}}, {TERM[d['t']]}, 0x{M[0]:x}u, 0x{d.get('Tlo', 0):x}u, 0x{d.get('Thi', 0):x}u, "
+                   f"{d['W']}, {d['wk']}, {d['wa']}, {{0x{d['wA'][0]:x}u, 0x{d['wA'][1]:x}u, 0x{d['wA'][2]:x}u}}, {{0x{d['wB'][0]:x}u, 0x{d['wB'][1]:x}u, 0x{d['wB'][2]:x}u}}, "
+                   f"{{0x{M[1]:x}u, 0x{M[2]:x}u, 0x{M[3]:x}u}}, {d['b']}, {d['sh']}}};")
         out.append(f'  static constexpr const char* spec = "{s}";')
+        if d["t"] == "lut":
+            b = lut_bytes(d)
+            out.append(f"  static constexpr int lut_bytes = {len(b)};")
+            out.append("  static inline const uint8_t lut[] = {" + ",".join(str(x) for x in b) + "};")
+        else:
+            out.append("  static constexpr int lut_bytes = 0;")
+            out.append("  static inline const uint8_t* const lut = nullptr;")
         out.append("};")
         names.append(f"Code{i}")
     out.append("")
