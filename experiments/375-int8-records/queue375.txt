@@ -1,0 +1,9 @@
+W375-BUILD	@cpu @mem=16 @needs=/data/q27/w323/queue/W371-BUILD.done bash /hero/q27/w375/code/run375.sh build
+W375-MK	@cpu @mem=24 @needs=/hero/q27/w375/enc-gptq/.done bash /hero/q27/w375/code/run375.sh mk
+W375-R-base	@mem=20 @needs=/data/q27/w323/queue/W375-BUILD.done bash /hero/q27/w375/code/run375.sh read base-7.00 /hero/q27/xgap/refs/host-emb/qwen3.8-27b-exl3-v3-7.00bpw.rad
+W375-R-i8	@mem=20 @needs=/data/q27/w323/queue/W375-BUILD.done,/data/q27/w323/queue/W375-MK.done bash /hero/q27/w375/code/run375.sh read i8-s7-7.00 /hero/q27/w375/rel/i8-s7-7.00.rad
+W375-R-sp	@mem=20 @needs=/data/q27/w323/queue/W375-BUILD.done,/data/q27/w323/queue/W375-MK.done bash /hero/q27/w375/code/run375.sh read sp-s7-7.00 /hero/q27/w375/rel/sp-s7-7.00.rad
+W375-R2-i8	@cpu @mem=24 @needs=/data/q27/w323/queue/W375-BUILD.done,/data/q27/w323/queue/W375-MK.done bash /hero/q27/w375/code/run375.sh read2 i8-s7-7.00-tp2 /hero/q27/w375/rel/i8-s7-7.00.rad
+W375-BENCH	@mem=24 @needs=/data/q27/w323/queue/W375-BUILD.done,/data/q27/w323/queue/W375-MK.done bash /hero/q27/w375/code/run375.sh benchset
+W375-BENCH2	@cpu @mem=30 @needs=/data/q27/w323/queue/W375-BUILD.done,/data/q27/w323/queue/W375-MK.done bash /hero/q27/w375/code/run375.sh benchset2
+W375-ANA	@cpu @mem=4 @needs=/data/q27/w323/queue/W375-R-base.done,/data/q27/w323/queue/W375-R-i8.done,/data/q27/w323/queue/W375-R-sp.done,/data/q27/w323/queue/W375-R2-i8.done bash /hero/q27/w375/code/run375.sh ana

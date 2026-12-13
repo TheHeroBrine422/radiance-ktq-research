@@ -1,0 +1,8 @@
+# w375 test sets (container weight names). s7 = the shipped 7.00 pick's K7.5 tensors' groups (data/w369/map-7.00.json:
+# blk.0 ssm_z, blk.51/55/59/63 attn_v, blk.61/62 ssm_out, blk.63 ffn_down) with their shared-input siblings;
+# ssm_ab joins the blk.0 group only where the container has one. t25 = s7 + every other block kind once (dad1, 2.50 base):
+# blk.0 ssm_out / ffn_gate_up / ffn_down, blk.3 attention group + attn_output, blk.63 attn_output / ffn_gate_up (the
+# last layer: FV-A3's back half). s7ab = s7 with blk.0.ssm_ab (the shipped containers fuse a | b: it joins the GDN input group).
+s7 blk.0.ssm_qkv.weight blk.0.ssm_z.weight blk.51.attn_qg.weight blk.51.attn_k.weight blk.51.attn_v.weight blk.55.attn_qg.weight blk.55.attn_k.weight blk.55.attn_v.weight blk.59.attn_qg.weight blk.59.attn_k.weight blk.59.attn_v.weight blk.63.attn_qg.weight blk.63.attn_k.weight blk.63.attn_v.weight blk.61.ssm_out.weight blk.62.ssm_out.weight blk.63.ffn_down.weight
+t25extra blk.0.ssm_ab.weight blk.0.ssm_out.weight blk.0.ffn_gate_up.weight blk.0.ffn_down.weight blk.3.attn_qg.weight blk.3.attn_k.weight blk.3.attn_v.weight blk.3.attn_output.weight blk.63.attn_output.weight blk.63.ffn_gate_up.weight
+s7ab blk.0.ssm_qkv.weight blk.0.ssm_z.weight blk.51.attn_qg.weight blk.51.attn_k.weight blk.51.attn_v.weight blk.55.attn_qg.weight blk.55.attn_k.weight blk.55.attn_v.weight blk.59.attn_qg.weight blk.59.attn_k.weight blk.59.attn_v.weight blk.63.attn_qg.weight blk.63.attn_k.weight blk.63.attn_v.weight blk.61.ssm_out.weight blk.62.ssm_out.weight blk.63.ffn_down.weight blk.0.ssm_ab.weight
