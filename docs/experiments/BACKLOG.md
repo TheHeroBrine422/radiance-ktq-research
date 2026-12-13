@@ -207,3 +207,6 @@ Candidates for v4 §1 "one combined set of kernels" [V4 cand. N8]; status open f
 - **Acceptance is corpus-dependent** (code ≫ prose / chat): every acceptance read reports per category on a fixed labelled public mix.
 - **Spec decode at high concurrency** (user 12-07): is the drafter net positive or negative at c16 (and c8)? If negative, ship drafter-less
   or lighter-drafter variants / runtime-flag guidance for heavily concurrent users. First data: w310's ON / OFF factor (#299).
+
+## Re-opened 12-13 (user: gains under a magnitude bar still count)
+- **Chained / longer tail-biting runs** (#102: one wrap per 4 tiles, median 0.996 on the proxy at K2 / 2.5, 0.998 at K3; tail-biting itself costs 4–6 % vs a free start, #57). IQR-V4 uses 512–1024-row runs. Cheapest real test: encode chained-TB tensors, dequantise to bf16, read KL in the python path vs the same tensors with today's 256-weight runs (no kernel needed). If the KL gain holds, it becomes a KTQ-V2 format / kernel item (a decode that starts mid-run).
