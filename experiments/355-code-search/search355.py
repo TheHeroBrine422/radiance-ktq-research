@@ -238,6 +238,7 @@ class Search:
             n, ch = c["n_A"], c["A_chunk"]
             if self.run2 and "-lut-" in sid: n = c.get("n_A_lut", n)
             elif self.run2 and sid.startswith("v4"): n = c.get("n_A_v4", n)
+            elif self.run2 and sid.startswith("v2w"): n = c.get("n_A_v2w2", n)
             sweep = gsize <= n
             for ci in range(0, n, ch):
                 o = self.p("A", f"{sid}.{ci // ch}.tsv")
@@ -391,8 +392,10 @@ class Search:
             self.R.run(self.keff_jobs(f"g{g}", specs, c["B0_K"], self.L, c["B0_nt"], 0, 555, rel=c["B0_rel"], shard=c["B0_shard"], sub="LS"), f"LS g{g} B0")
 
     # -- LF (w359): LUT terminal tables fitted per rate, then B1 at that rate
-    def lut_rates(self, V):
-        return [K for K in self.cfg["LF_K"] if V * K <= min(16, self.L)]
+    def lut_rates(self, V, lb=12):
+        """rates a LUT code is fitted at: V K <= min(16, L) and V K <= lb (a step's 2^(V K) successors index at most 2^lb distinct
+        entries: above it the code saturates -- smoke: V = 4, lb 10 at K3 / K4 K_eff ~2.14)"""
+        return [K for K in self.cfg["LF_K"] if V * K <= min(16, self.L) and V * K <= lb]
 
     def phase_LF(self):
         c = self.cfg; rows = {}
@@ -408,8 +411,8 @@ class Search:
         pick = list(dict.fromkeys(pick)); self.write_list("LF.txt", pick)
         jobs, fitted = [], []
         for sp in pick:
-            V = int(sp.split(";")[0][2:])
-            for K in self.lut_rates(V):
+            V = int(sp.split(";")[0][2:]); lb = int([x for x in sp.split(";") if x.startswith("b=")][0][2:])
+            for K in self.lut_rates(V, lb):
                 o = self.p("LUT", f"{seed_of(sp) % 10 ** 9}.K{K}.L{self.L}.lut")
                 jobs.append((o, ["lutfit", f"code={sp}", f"K={K}", f"L={self.L}", f"nt={c['LF_nt']}", f"first={c['LF_first']}", "seed=555", f"rounds={c['LF_rounds']}", f"out={o}"]))
                 fitted.append((sp + ";F=" + o, K))
@@ -428,6 +431,7 @@ class Search:
         for s in el: bystruct.setdefault(struct_key(s), []).append(s); byvalu.setdefault(valu_of(s), []).append(s)
         for v in bystruct.values(): pick += v[:c.get("B1_per_struct", 1)]
         for v in byvalu.values(): pick += v[:c.get("B1_per_valu", 3)]
+        pick += self.cfg.get("carry", [])   # w359: earlier runs' finalists, scored on the same B1 / B2 tiles (paired comparisons)
         pick = list(dict.fromkeys(pick))
         self.write_list("B1.txt", pick)
         self.R.run(self.keff_jobs("b1", pick, c["B1_K"], self.L, c["B1_nt"], c["B1_first"], 555, rel=c["B1_rel"], shard=c["B1_shard"], sub="B1"), "B1")
@@ -442,7 +446,11 @@ class Search:
         return {k: best_keff({"res": list(d.values())}) for k, d in pts.items()}
 
     def phase_B1E(self):
-        """optima on a grid edge: extend the grid (3 more points beyond the edge), B1's tiles"""
+        """optima on a grid edge: extend the grid (3 more points beyond the edge), B1's tiles; w359: repeated B1E_rounds times (run2's
+        multi-value codes at small memory want scales well below the V = 1 centre)"""
+        for i in range(self.cfg.get("B1E_rounds", 1)): self.b1e_round(i)
+
+    def b1e_round(self, rnd):
         c = self.cfg; jobs = []; mins = {}
         for f in glob.glob(self.p("B1", "*.jsonl")):   # w359: the smallest scale tried a (code, K), read once (was a re-read of every B1 file an edge)
             for r in read_jsonl(f):
@@ -452,7 +460,7 @@ class Search:
             base = c["B1_rel"]; lo = sc <= mins.get((s, K), 1e9) * 1.0001
             new = [sc * f for f in ((0.85, 0.9, 0.95) if lo else (1.05, 1.1, 1.15))]
             jobs += self.keff_jobs(f"b1e.{seed_of(s + str(K) + str(round(sc, 5))) % 10 ** 9}", [s], [K], self.L, c["B1_nt"], c["B1_first"], 555, scales=new, shard=1, sub="B1")
-        self.R.run(jobs, "B1E (grid edges)")
+        self.R.run(jobs, f"B1E round {rnd} (grid edges)")
 
     def b1_min_scale(self, s, K):
         m = 1e9
@@ -475,7 +483,7 @@ class Search:
         return sorted(fin)
 
     def phase_B2(self):
-        c = self.cfg; b1 = self.b1_results(); fin = self.finalists() + [s for _, s in self.ref_specs(self.L)]
+        c = self.cfg; b1 = self.b1_results(); fin = self.finalists() + [s for _, s in self.ref_specs(self.L)] + c.get("carry", [])
         fin = list(dict.fromkeys(fin)); self.write_list("B2.txt", fin); jobs = []
         for s in fin:
             for K in c["B2_K"]:
@@ -570,11 +578,12 @@ def main():
     if a.cmd == "plan":
         st = S.structures(); am = sum(int(g) for sid, _, g in st if sid in S.AM_STRUCTS)
         if S.run2:
-            na = sum(cfg.get("n_A_lut", cfg["n_A"]) if "-lut-" in sid else cfg.get("n_A_v4", cfg["n_A"]) if sid.startswith("v4") else cfg["n_A"] for sid, _, _ in st)
+            na = sum(cfg.get("n_A_lut", cfg["n_A"]) if "-lut-" in sid else cfg.get("n_A_v4", cfg["n_A"]) if sid.startswith("v4") else
+                     cfg.get("n_A_v2w2", cfg["n_A"]) if sid.startswith("v2w") else cfg["n_A"] for sid, _, _ in st)
             fam = {}
             for sid, _, _ in st: k = sid.split("-")[0] + ("-lut" if "-lut-" in sid else ""); fam[k] = fam.get(k, 0) + 1
             print(f"run2 structures (VALU <= {cfg['valu_max']}, L{S.L}): {len(st)} {fam}; stage A {na:,} programs")
-            nlf = sum(len(S.lut_rates(V)) for V in (2, 4) if cfg[f"v{V}"]) * cfg["n_LF"]
+            nlf = sum(len(S.lut_rates(V, 11 if V == 2 else 10)) for V in (2, 4) if cfg[f"v{V}"]) * cfg["n_LF"]
             print(f"LF: {cfg['n_LF']} index maps a V x rates = {nlf} Lloyd fits ({cfg['LF_rounds']} rounds x {cfg['LF_nt']} tiles)")
         print(f"calibration B0: {len(st) * cfg['n_cal']} x K {cfg['B0_K']}; main B0: {cfg['n_B0']}; LS: {cfg['LS_gens']} x {cfg['LS_elites']} x {cfg['LS_children']}")
         return

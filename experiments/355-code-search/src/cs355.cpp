@@ -94,14 +94,14 @@ struct GroupMSE {   // closed-form E[(X - nearest)^2], X ~ N(0,1), for sets of i
 
 // w359: V-dim successor / merge quality at rate K (k = V K bits a step): over sampled memories, N(0, I_V) targets quantised to the
 // 2^k successor vectors (states m << k | r) -> s1 = -log4(mse a dim); the 2^k states sharing their low L - k bits (merging paths)
-// -> p1; nd = distinct successor vectors / 2^k. Values standardised and scaled by base_scale(K). Budget ~2^23 distance terms a K.
+// -> p1; nd = distinct successor vectors / 2^k. Values standardised and scaled by base_scale(K). Budget ~2^21 distance terms a K.
 static double g_nd[4] = {NAN, NAN, NAN, NAN};
 static void vfeat(const Table& T, double mu, double sd, int K, double& s1, double& p1, double& nd) {
   const int V = T.V, L = T.L, k = V * K; s1 = p1 = nd = NAN;
   if (k > L || k > 20) return;
   const size_t S = (size_t)1 << L, NB = (size_t)1 << k, nm = (size_t)1 << (L - k);
   const double a = base_scale(K) / sd;
-  const size_t budget = (size_t)1 << 23, per = NB * V;
+  const size_t budget = (size_t)1 << 21, per = NB * V;
   size_t NM = std::min<size_t>(nm, 64), nx = std::max<size_t>(4, budget / (per * NM));
   if (nx > 256) nx = 256;
   u64 rs = 0x359 + (u64)K * 7919;
@@ -424,6 +424,17 @@ static int mode_selftest() {
         if (a != b) { bad++; printf("  V%d tile %d: scalar %.9g generic %.9g\n", V, it, a, b); } }
     }
     printf("generic step vs scalar step (mad K2.5, pair K2; 2 tiles each): %d differences\n", bad); fails += bad != 0; }
+  // V = 4: the SIMD generic step vs the scalar generic step (fused multiply-adds may round differently: reported, a failure only if
+  // the D differ by more than 1e-6 relative)
+  { int diff = 0, bad = 0; Prog P; prog_parse("v=4;i=0;A=d0474b;B=2545f491;o=-;o=-;o=-;w=4:madu:0:9e3779/7f4a7c15:85ebca/c2b2ae35:27d4eb/165667b1;t=bs;M=3f3f3f3f.3f3f3f3f.3f3f3f3f.3f3f3f3f", P);
+    Table T; prog_table(P, 16, T);
+    for (double K : {2.0, 2.5, 3.0}) {
+      Cfg C; C.L = 16; C.V = 4; C.N = 256; C.T = 64; setpat(C, rate_pattern(K, 4).c_str()); C.S = 65536; C.cb = T.q.data(); C.qs = (float)T.qs; Work W; W.init(C);
+      for (int it = 0; it < 2; it++) { u64 rs = 777 * 1000003ULL + (u64)it * 7919ULL + 17; vector<float> xo(256); for (auto& v : xo) v = (float)gauss(&rs);
+        g_scalar = true; const double a = encode_tile(C, W, xo.data(), 1.03, nullptr); g_scalar = false; const double b = encode_tile(C, W, xo.data(), 1.03, nullptr);
+        diff += a != b; bad += fabs(a - b) > 1e-6 * a; }
+    }
+    printf("V4 SIMD vs scalar generic step (K2 / 2.5 / 3, 2 tiles each): %d differences, %d beyond 1e-6 relative\n", diff, bad); fails += bad != 0; }
   printf("cs355 selftest: %d failures\n", fails);
   return fails != 0;
 }

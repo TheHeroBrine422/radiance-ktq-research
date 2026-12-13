@@ -1,4 +1,8 @@
-# 355-code-search — a search tool for decode codes that dominate mad (w355, INDEX #343)
+# 355-code-search — a search tool for decode codes that dominate mad (w355, INDEX #343; run2 extension w359, INDEX #347)
+
+**w359 (12-13): run2** = V = 2 / V = 4 multi-weight codes at hand-count VALU ≤ 5.0 a weight + a small-LUT terminal (fitted
+tables in LDS). Design: `DESIGN.md` §6; how to run: §6 below; report `rad-local/workers/out/w359.md` (lab-local). run1 is
+unchanged and reproducible (`scripts/regress_run1.sh`).
 
 Design and the searched space: `DESIGN.md`. Report: `rad-local/workers/out/w355.md` (lab-local). Everything here is CPU
 (colo) except `gpu/` (one gfx1201 card). Nothing has been run at scale yet: the lead runs the commands below.
@@ -103,3 +107,62 @@ Real-tensor ΔK (§3) must agree in sign before a code goes to a KL read; L > 16
 - i.i.d. smoke of five hand-made programs + i8c (`data/iid-smoke.txt`, selection tiles, NOT a search result).
 - Real-tensor harness on one tensor (`data/realcheck-smoke-10-ffn_gate_up-K2.jsonl`).
 - GPU (dad1, 6 codes × K2 / 2.5 / 4, all checks exact): `data/gpu-smoke*-dad1.jsonl`.
+
+## 6. run2 (w359, INDEX #347) — multi-weight codes and the LUT terminal
+
+Files added: `run2.json` (L16, V = 2 + V = 4 + LUT), `run2-L20.json` (optional: V = 4 only at L20), `scripts/regress_run1.sh`
+(run1 / w277 bit-for-bit check), `scripts/smoke_w359.sh` + `scripts/smoke_table.py` (hand-made programs vs mad / GF2),
+`data/w359-*` (smoke results). New cs355 modes / arguments: `structs family=run2`, `stageA feat=2 valu_max=5`, `lutfit`.
+
+### 6.1 Build and check (colo, ~10 min)
+```
+# sync this folder to colo /data/work/w359/src (scp), then
+cd /data/work/w359 && g++ -O3 -march=native -std=c++17 -o cs355 src/src/cs355.cpp && ./cs355 selftest     # 0 failures
+bash src/scripts/regress_run1.sh /data/work/w359        # last line "regress_run1: 0 differences" (needs /data/work/w355/run1, /data/work/w277)
+```
+
+### 6.2 The search (colo, `--par 30`; ~55–60 CPU-h, ~2–2.5 h wall)
+```
+mkdir -p /data/work/w359/run2 && cp /data/work/w359/cs355 /data/work/w359/run2/
+cd /data/work/w359/src && python3 search355.py plan --root /data/work/w359/run2 --cfg run2.json
+setsid nohup python3 search355.py run --root /data/work/w359/run2 --cfg run2.json --par 30 > ../run2.log 2>&1 < /dev/null &
+python3 agg355.py --root /data/work/w359/run2 --out /data/work/w359/run2/report.md --json /data/work/w359/run2/frontier.json
+```
+Phases (restartable as run1; AM / CALM / FITM are no-ops, PRIOR copies run1's best V = 2 masks):
+
+| phase | what | CPU-h (colo, ~3 ms a V ≤ 2 L16 tile encode, ~2–3 ms V = 4 L16, ~35 ms a feat=2 stage-A program) |
+|---|---|---|
+| REF | mad / i8c / GF2 on B0 / B1 tiles | < 0.3 |
+| A | 908 structures: V = 2 one-word 538 × 3,000, two-word 44 × 3,000, V = 4 313 × 1,500, LUT 26 × 600 = 2.21 M programs | ~21 |
+| CAL / FIT | 12 random programs a non-LUT structure → B0 (K2 / K4, 64 tiles, 3 scales); ridge predictor (feat2 features) | ~3.5 |
+| B0 / B0V | 15,000 by prediction (10 % control) + ≤ 300 a VALU class + ≤ 10 a structure | ~8.5 |
+| LS | 3 generations × 200 elites × 10 mutants | ~2 |
+| LF | 24 index maps a V (25 % random control) × rates with V·K ≤ min(16, L, lb) → 168 Lloyd fits (8 rounds × 2,048 tiles) + B1 at each fit's rate | ~3 |
+| B1 / B1E | ~1,100 programs (top 300, best a structure / VALU class, run1's carried frontier codes) × rates × 512 tiles × 5 scales; 3 edge rounds | ~15 |
+| B2 | finalists + refs + carried run1 codes × rates × 4,096 seed-777 tiles, per-tile D | ~2 |
+| LX | top 8 programs at L20 exact / L24 (V ≤ 2, k ≤ 6: beam; else exact on 64 tiles) | ~1.5 |
+
+Report (agg355.py): as run1 plus "Best B1 dK a family" (V2 W1 / W2 / LUT, V4 W2–W4 / LUT, with VALU and LDS reads a weight).
+Copy back `report.md`, `frontier.json`, `predictor.json`, `lists/`, `LUT/` (tables, ≤ 4 KiB each) and the B2 / LX jsonl into
+`data/w359-run2/`. Merge with run1: run1's frontier codes are carried (`carry`) into run2's B1 / B2, so every run2 finalist is paired
+with them and mad / GF2 on the same seed-777 tiles; nothing needs joining across roots.
+
+### 6.3 Optional: V = 4 at L20 (`run2-L20.json`, separate root)
+V = 4 at L16 has memories of 8 / 4 / 0 bits at K2 / 3 / 4 (DESIGN §6.1) and loses ≥ 0.09 bit; L20 is the cheapest window that gives
+V = 4 a real trellis, but L > 16 needs the format's L field and kernel support (#270). Reduced counts (~70 CPU-h: V = 4 encodes are
+16× dearer at L20); run only if the L16 run leaves V = 4 interesting and the L field is on the table.
+
+### 6.4 GPU (dad1 / box2, one card)
+```
+python3 gpu/codegen355.py run2/lists/B2.txt gpu/codes_gen.h && bash gpu/build.sh run2/lists/B2.txt   # LUT specs: F= paths readable here
+HIP_VISIBLE_DEVICES=0 LOCK=/root/card0.lock bash gpu/run_bench.sh times.jsonl reps=50 Ks=2,2.5,3,3.5,4   # dad1
+python3 agg355.py --root RUN --times times.jsonl
+```
+V = 4 and pair codes run K ≤ 4. The LUT is uploaded once and copied into LDS by every workgroup (GEMV: 256 threads; prefill: next to
+its 2 × 5 KiB activation / weight tiles); every code / rate is checked against the CPU reference (all 65,536 states' values, GEMV 1 /
+8 rows, prefill tile) before timing.
+
+### 6.5 Smoke results (12-13; NOT search results)
+See `data/w359-smoke/` and the report. Headline (seed 555 tiles 3,000..3,255, 7-point scale grid, dK vs mad L16):
+V = 2 LUT (2^11 × 2, Lloyd) −0.001 / −0.025 / −0.080 at K2 / 3 / 4; V = 2 two-word (madt) −0.023 / −0.032 / −0.070; run1 pair
+−0.028 / −0.075 / −0.148; V = 4 L16 ≤ −0.087 at K2; GF2 +0.017 / +0.027 / +0.031.

@@ -1,0 +1,8 @@
+v=2;i=0;A=661cb5;B=f1618a3b;o=-;o=-;o=-;t=bs;M=1f1f1c1e
+v=2;i=0;A=d0474b;B=2545f491;o=-;o=-;o=-;w=2:madu:0:9e3779/7f4a7c15;t=bs;M=3f3f3f3f.3f3f3f3f
+v=2;i=0;A=d0474b;B=2545f491;o=-;o=-;o=-;w=2:madt:0:9e3779/7f4a7c15;t=bs;M=3f3f3f3f.3f3f3f3f
+v=4;i=0;A=d0474b;B=2545f491;o=-;o=-;o=-;w=2:madu:0:9e3779/7f4a7c15;t=bs;M=7f7f7f7f.7f7f7f7f
+v=4;i=0;A=d0474b;B=2545f491;o=-;o=-;o=-;w=4:madu:0:9e3779/7f4a7c15:85ebca/c2b2ae35:27d4eb/165667b1;t=bs;M=3f3f3f3f.3f3f3f3f.3f3f3f3f.3f3f3f3f
+v=4;i=0;A=d0474b;B=2545f491;o=xsr:9;o=-;o=-;w=3:rot:11;t=perm;M=07070707.07070707.07070707;T=3f201000.0a1b2c3d
+v=2;i=0;A=d0474b;B=2545f491;o=-;o=-;o=-;t=lut;b=11;sh=21;F=/data/w359/gpu/lut2_K2.lut
+v=4;i=0;A=d0474b;B=2545f491;o=-;o=-;o=-;t=lut;b=10;sh=22;F=/data/w359/gpu/lut4_K2.lut

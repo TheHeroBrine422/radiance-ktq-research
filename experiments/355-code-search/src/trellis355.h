@@ -166,6 +166,30 @@ struct Work {
 };
 
 // ---- exact pass. x: T*V scaled values. returns best cost; path (T states) if not null; c_out = memory before step T/2 (free pass)
+#if defined(__AVX2__) && defined(__FMA__)
+// w359: AVX2 / FMA generic step for V = 4 (8 memories a block, all tops fused; k >= 3 so a block shares its previous memory;
+// strict-< in top order = the scalar generic's tie rule; the fused multiply-adds may round differently from it)
+static void exact_step_generic4_avx(const float *cur, float *nw, uint16_t *bt, const Q *cb, size_t S, int L, int k, int Wn, const float *x) {
+  const size_t Mn = (size_t)1 << Wn; const int ntop = 1 << (L - Wn);
+  const __m256 x0 = _mm256_set1_ps(x[0]), x1 = _mm256_set1_ps(x[1]), x2 = _mm256_set1_ps(x[2]), x3 = _mm256_set1_ps(x[3]);
+  for (size_t m = 0; m < Mn; m += 8) {
+    __m256 acc = _mm256_set1_ps(3e30f); __m256i arg = _mm256_setzero_si256();
+    for (int top = 0; top < ntop; top++) {
+      const size_t s = ((size_t)top << Wn) | m;
+      const __m256 cv = _mm256_set1_ps(cur[s >> k]);
+      __m256 a = _mm256_sub_ps(LOAD8(cb + s), x0), d = _mm256_fmadd_ps(a, a, cv);
+      a = _mm256_sub_ps(LOAD8(cb + S + s), x1); d = _mm256_fmadd_ps(a, a, d);
+      a = _mm256_sub_ps(LOAD8(cb + 2 * S + s), x2); d = _mm256_fmadd_ps(a, a, d);
+      a = _mm256_sub_ps(LOAD8(cb + 3 * S + s), x3); d = _mm256_fmadd_ps(a, a, d);
+      const __m256 lt = _mm256_cmp_ps(d, acc, _CMP_LT_OQ);
+      acc = _mm256_blendv_ps(acc, d, lt); arg = _mm256_blendv_epi8(arg, _mm256_set1_epi32(top), _mm256_castps_si256(lt));
+    }
+    _mm256_storeu_ps(nw + m, acc);
+    alignas(32) int32_t ta[8]; _mm256_store_si256((__m256i *)ta, arg); for (int l = 0; l < 8; l++) bt[m + l] = (uint16_t)ta[l];
+  }
+}
+#endif
+
 static float exact_pass(const Cfg &C, Work &W, const float *x, bool free, u32 c, u32 *path, u32 *c_out, bool *ok) {
   const int T = C.T, L = C.L; const size_t Mmax = (size_t)1 << (L - C.kmin);
   float *cur = W.c0.data(), *nw = W.c1.data(); u8 *bp = W.bp.data(); uint16_t *bp16 = W.bp16.data(); const bool gen = C.generic();
@@ -177,7 +201,11 @@ static float exact_pass(const Cfg &C, Work &W, const float *x, bool free, u32 c,
       switch (C.V) {
         case 1: exact_step_generic<1>(cur, nw, b, C.cb, C.S, L, C.k(t), C.Wn(t), xt); break;
         case 2: exact_step_generic<2>(cur, nw, b, C.cb, C.S, L, C.k(t), C.Wn(t), xt); break;
-        case 4: exact_step_generic<4>(cur, nw, b, C.cb, C.S, L, C.k(t), C.Wn(t), xt); break;
+        case 4:
+#if defined(__AVX2__) && defined(__FMA__)
+          if (!g_scalar && C.Wn(t) >= 3 && C.k(t) >= 3) { exact_step_generic4_avx(cur, nw, b, C.cb, C.S, L, C.k(t), C.Wn(t), xt); break; }
+#endif
+          exact_step_generic<4>(cur, nw, b, C.cb, C.S, L, C.k(t), C.Wn(t), xt); break;
         default: fprintf(stderr, "V=%d unsupported\n", C.V); exit(2);
       }
     } else exact_step_dispatch(C, C.k(t), cur, nw, bp + (size_t)t * Mmax, C.Wn(t), x[t * C.V], C.V == 2 ? x[t * C.V + 1] : 0.f);

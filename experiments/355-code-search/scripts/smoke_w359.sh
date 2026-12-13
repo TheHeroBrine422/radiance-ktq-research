@@ -1,5 +1,5 @@
 #!/bin/bash
-# smoke_w359.sh WORKDIR -- hand-made V = 2 / V = 4 / LUT programs vs mad and GF2 (colo; NOT a search result).
+# smoke_w359.sh WORKDIR -- (restartable: finished arms are skipped) hand-made V = 2 / V = 4 / LUT programs vs mad and GF2 (colo; NOT a search result).
 # Tiles: seed 555 from 3000 (outside B0 0..63, B1 1000..1511 and LF 200000..; never seed 777, the finals' set), 256 tiles,
 # scale = parabola over 5 points around the rate's centre. LUT tables: lutfit on seed 555 tiles 200000.. (2048 tiles, 8 rounds).
 set -e
@@ -33,5 +33,11 @@ for K in 2 3 4; do
   for v in 2 4; do s=$LUT2; [ $v = 4 ] && s=$LUT4
     [ -f smoke/lut${v}_K${K}_L16.jsonl ] || ./cs355 keff code="$s;F=$W/smoke/lut${v}_K$K.lut" K=$K L=16 nt=256 first=3000 seed=555 rel=0.85,0.9,0.95,1,1.05 out=smoke/lut${v}_K${K}_L16 2>/dev/null &
   done
+done; wait
+# 3. wide scale grid (0.6..1.2) for every arm (multi-value codes at small memory want scales well below 1)
+mkdir -p smoke_w
+for f in smoke/*_K*_L*.jsonl; do b=$(basename $f .jsonl)
+  code=$(python3 -c "import json,sys; print(json.loads(open(sys.argv[1]).readline())['code'])" $f); K=${b%_L*}; K=${K##*_K}; L=${b##*_L}
+  [ -f smoke_w/$b.jsonl ] || ./cs355 keff code="$code" K=$K L=$L nt=256 first=3000 seed=555 rel=0.6,0.7,0.8,0.9,1,1.1,1.2 out=smoke_w/$b 2>/dev/null &
 done; wait
 echo smoke done
