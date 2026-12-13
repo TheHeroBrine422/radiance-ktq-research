@@ -80,6 +80,14 @@ for S in sets:
                 sse = lambda v: x2w - 2 * float((v * xw).sum()) + float((v * v * wsum).sum())
                 mv[f"t{r}"]["fixed_assignment_sse_gain_pct"] = {"float_refit": 100 * (1 - sse(v_f) / sse(v_old)), "int8_refit": 100 * (1 - sse(v_q) / sse(v_old))}
         if mv: R["tables"][short(k)] = mv
+    ref361 = os.environ.get("REF361")           # w361's n = 1 (9 threads) controls: the same recipe, other thread count -> reduction-order noise
+    if ref361 and S in ("k250s0", "k250s1"):
+        w = load_arm(f"{ref361}/n1" if S == "k250s0" else f"{ref361}/n1s1")
+        ks = [k for k in keys if k in w]
+        if ks:
+            r = [arms["a"][k]["hin"] / w[k]["hin"] for k in ks]; g, lo, hi = boot(r)
+            R["a_vs_w361_n1"] = {"tensors": len(ks), "geomean": g, "ci90": [lo, hi], "abs_log_mean": float(np.mean(np.abs(np.log(r)))), "ratios": dict(zip(map(short, ks), r))}
+            print("own a (4 threads) / w361 n1 (9 threads), hin:", json.dumps({k: v for k, v in R["a_vs_w361_n1"].items() if k != "ratios"}))
     res[S] = R
     print(f"\n=== set {S}: arms {list(arms)}; ratios H_in-weighted decoded-weight error arm / a (mad)")
     hdr = ["a (mad)"] + [f"{a}/a" for a in arms if a != "a"]
