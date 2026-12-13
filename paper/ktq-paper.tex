@@ -468,14 +468,14 @@ setting & status\\
 \midrule
 diagonal $H_\text{out}$, block-normalised, two-sided block-diagonal LDLQ (\#33-28, \#115) & adopted at every level\\
 joint SwiGLU scale refit (swj; \#104, \#129) & adopted, $K\le4.5$\\
-post-LDLQ scale refit weighted by $H_\text{out}$ (\#138) & adopted; reads $-0.8\%$ \emph{off} at uniform $K2.5$ (\#298), unconfirmed on the mix\\
+post-LDLQ scale refit weighted by $H_\text{out}$ (\#138) & adopted in KTQ-V1; \emph{off} is a pass at 2.50 on the shipped mix ($-1.0$ / $-0.7\%$) and null at 4.00 (\#298, \#311)\\
 gain refit on the writers, C9 (\#112) & adopted; off reads $+1.0$ to $+1.4\%$ (\#298)\\
 tile coordinate descent, attention q/gate (\#77) & adopted\\
 residual-stream 128-block order (\#117) & adopted\\
 mad codebook, 1/8 steps (\#177) & adopted\\
 sub-1 damping, K0.125 $\sigma=0.2$ (\#114-02) & adopted\\
 sibling-sequential writers (\#87, \#105, \#111) & not shipped\\
-xcorp input-Hessian blend (\#101) & dropped on the 27B; one factor of a running screen (\#298)\\
+xcorp input-Hessian blend (\#101) & dropped on the 27B (pooled 0.993; relabelled positive but unconfirmed, a cost call, \#101)\\
 output-row interleave P16 (\#130, \#146, \#148) & not adopted\\
 \bottomrule
 \end{tabular}
@@ -525,10 +525,10 @@ nonlinearity, per channel
 $\min_{c_g,c_u} \sum_t (\mathrm{silu}(g_t)u_t - c_u\,\mathrm{silu}(c_g\hat g_t)\hat u_t)^2$ ($c_u$ in closed form, $c_g$ on a
 grid): 0.8B $0.970$ ($K3$) and $0.912$ ($K2$) on top of $H_\text{out}$; 27B $-6.5\%$ at $K2.5$ (below). It needs no
 requantisation and has no runtime cost; it is applied up to $K4.5$ because at $K6$ it measured $\times1.026$ pooled
-(per-document geometric mean 0.989; calib documents 1.021). More tokens for the fit (2M, 4M instead of 1M) did not help.
-% #85-03 #104 #129 #150
+(per-document geometric mean 0.989; calib documents 1.021: the estimands disagree, so the cut at $K4.5$ is inconclusive; a recheck on the shipped 5.00\,bpw level, 51 gate/up tensors, reads 0.9964 [0.9880, 1.0056] on F-CX A and 0.9981 on F-XC A, positive but unconfirmed, \#129, \#350). More tokens for the fit (2M, 4M instead of 1M) did not help.
+% #85-03 #104 #129 #150 #350
 \textbf{Other refits.} The post-LDLQ $s_u/s_v$ refit weighted by $H_\text{out}$ (held-out geometric mean 0.99907, 87\% of cells
-below 1) and a closed-form gain on the writers' rows (C9; 27B pair 0.9911, $z=-4.2$, verify 0.9936) are adopted;
+below 1) and a closed-form gain on the writers' rows (C9; 27B pair 0.9911, $z=-4.2$, verify 0.9936) are adopted in KTQ-V1 (the first is later found to be a net loss at 2.50\,bpw, \S\ref{sec:v4});
 refits beyond the MLP (attention q/k/v, GDN) failed on the full stack (0.999 at $K3$, 0.986 at $K2$ against a rule of
 $\le0.98$). % #138 #112 #108
 
@@ -552,7 +552,8 @@ scale healing became the 27B distillation of \S\ref{sec:qad}.}\label{fig:stack}
 The published input Hessians cover only calib. Blending them at weight 0.5 with input Hessians from xcorp (a 96M-token
 corpus rebuilt from calib's upstream sources, deduplicated against calib and public) passed its rule on the 0.8B (calib
 $0.974$ / $0.984$ at $K3$/$K2$, held-out verify $0.975$ / $0.981$, fresh text $0.950$ / $0.934$) but on the 27B the gain
-mostly vanished (two pairs $0.988$ and $0.997$, pooled $\approx0.993$ against $\le0.98$). % #101
+mostly vanished (two pairs $0.988$ and $0.997$, pooled $\approx0.993$ against $\le0.98$); the 12 December near-miss audit relabelled this
+\emph{positive but unconfirmed} (the project lead judged it not worth the cost; \#101, \#348). % #101 #348
 
 \subsection{Orders and settings settled on a faithful proxy}\label{sec:settle}
 We rebuilt the CPU trellis proxy to follow exllamav3's real steps after finding artefacts in the old one. On 27
