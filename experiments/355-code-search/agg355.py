@@ -12,7 +12,7 @@ bootstrap (2,000 resamples). B2 = seed 777, 4,096 tiles, the scale chosen on B1'
 import argparse, glob, json, math, os, sys, itertools
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from search355 import read_tsv, read_jsonl, best_keff, struct_key, valu_of, MAD
+from search355 import read_tsv, read_jsonl, best_keff, struct_key, valu_of, lds_of, words_of, MAD
 
 BENCHES = ["c1", "c8", "prefill", "moe"]
 
@@ -60,7 +60,11 @@ def main():
     grid = {}
     try:
         import subprocess
-        for l in subprocess.run([os.path.join(R, "cs355"), "structs", f"cap={cfg['cap']}"], capture_output=True, text=True).stdout.splitlines():
+        sa = [os.path.join(R, "cs355"), "structs", f"cap={cfg['cap']}"]
+        if cfg.get("family") == "run2":   # w359
+            sa = [os.path.join(R, "cs355"), "structs", "family=run2", f"valu={cfg['valu_max']}", f"opcap={cfg['opcap']}", f"opcap4={cfg['opcap4']}",
+                  f"opcap_lut={cfg['opcap_lut']}", f"v2={int(cfg['v2'])}", f"v4={int(cfg['v4'])}"]
+        for l in subprocess.run(sa, capture_output=True, text=True).stdout.splitlines():
             f = l.split("\t"); grid[f[0]] = (int(f[1]), float(f[2]))
     except OSError: pass
     nA = 0
@@ -124,6 +128,20 @@ def main():
             b = best(lambda v: True); b425 = best(lambda v: v <= 4.25); b525 = best(lambda v: v <= 5.25)
             rf = ", ".join(f"{label(s, refs)} {v[0] - madb1[K]:+.4f}" for (s, kk), v in b1.items() if kk == K and s.startswith("ref="))
             w(f"| {K} | {madb1[K]:.4f} | {b[0]:+.4f} (`{b[1]}`) | {b425[0]:+.4f} | {b525[0]:+.4f} | {rf} |")
+        if cfg.get("family") == "run2":   # w359: best a family (V, one / several words, LUT) and rate
+            def fam(sp):
+                V = sp.split(";")[0][2:]
+                return f"V{V} LUT" if ";t=lut" in sp else f"V{V} W{words_of(sp)}"
+            fams = sorted(set(fam(sp) for (sp, kk) in b1 if not sp.startswith("ref=") and sp != MAD))
+            w("\nBest B1 dK vs mad a family (VALU a weight, LDS reads a weight in brackets):\n")
+            w("| K | " + " | ".join(fams) + " |"); w("|---|" + "---|" * len(fams))
+            for K in sorted(madb1):
+                cells = []
+                for fm in fams:
+                    c = [(v[0] - madb1[K], sp) for (sp, kk), v in b1.items() if kk == K and not sp.startswith("ref=") and sp != MAD and fam(sp) == fm]
+                    if not c: cells.append("–"); continue
+                    d, sp = max(c); cells.append(f"{d:+.4f} ({valu_of(sp):.2f}{', %.2f LDS' % lds_of(sp) if lds_of(sp) else ''})")
+                w(f"| {K} | " + " | ".join(cells) + " |")
 
     # ---------------- B2 finals (paired, per-tile)
     D2 = load_tile_D(os.path.join(R, "B2", "*"))
