@@ -28,6 +28,11 @@ def lut_of(q8, step):
     return v.astype(np.float32)
 
 
+def lut_of_values(v):
+    """float32 [65536] state values of an arbitrary float table (f16-rounded): the float-table bound arms"""
+    return np.asarray(v, dtype=np.float64)[IDX].astype(np.float16).astype(np.float32)
+
+
 def band(K):
     """nearest fitted global-table K (2 / 2.5 / 3 / 4), ties to the lower"""
     return min(GLOBAL_KS, key=lambda k: (abs(k - K), k))
@@ -46,6 +51,12 @@ def quantize_values(val):
     mx = float(np.abs(val).max())
     q8 = np.clip(np.rint(val * (127.0 / mx)), -127, 127).astype(np.int8)
     return q8, mx / 127.0
+
+
+def quantize_fixed_step(val, step):
+    """Lloyd means -> int8 on the table's own grid (q = round(v / step), +-127): per entry the nearest grid point to the centroid, so the table
+    in-sample never does worse than the input table at the same assignments (the step is free in the format: it folds into the scale)"""
+    return np.clip(np.rint(np.asarray(val) / float(step)), -127, 127).astype(np.int8), float(step)
 
 
 def values(q8, step):

@@ -5,7 +5,7 @@ and a swappable V = 1 table code in place of mad.
 env TAB_IN   npz (q8, step) of the table code to encode with; unset = mad (control arm).
 env TAB_OUT  npz written after the tensor: the weighted-Lloyd refit of TAB_IN to this tensor's final-LDLQ encoder targets
              (entry = sum_w w x / sum_w w over the positions mapped to it; w = diag of the tile row's LDL block D = L_ii L_ii^T, the weight LDLQ puts on the
-             residual of that input row; entries with no position keep their value; refit values go to int8 on the max-abs grid), plus the raw sums.
+             residual of that input row; entries with no position keep their value; refit values go to int8 on the input table's own grid, step kept), plus the raw sums.
 Only the quantizer's own LDLQ calls count (not the g-scale search samples).
 """
 import os, sys, json
@@ -21,12 +21,14 @@ from rxq import cpukern, engine, deq
 import chaincpu, tab365
 
 TAB_IN, TAB_OUT = os.environ.get("TAB_IN"), os.environ.get("TAB_OUT")
-ST = {"q8": None, "step": None, "Dk": None, "acc": None, "ldlq_positions": 0}
+TAB_FLOAT = os.environ.get("TAB_FLOAT") == "1"      # float-table bound arm: encode with the npz's valf (refit means, no int8), refit again without rounding
+ST = {"q8": None, "step": None, "val": None, "Dk": None, "acc": None, "ldlq_positions": 0}
 
 if TAB_IN:
     z = np.load(TAB_IN)
     ST["q8"], ST["step"] = z["q8"].astype(np.int8), float(z["step"])
-    _tab_lut = tab365.lut_of(ST["q8"], ST["step"])
+    ST["val"] = z["valf"] if TAB_FLOAT else tab365.values(ST["q8"], ST["step"])
+    _tab_lut = tab365.lut_of_values(ST["val"])
     _orig_cl = deq.codebook_lut
     deq.codebook_lut = lambda cb, mad=None: _tab_lut.copy() if cb == "mad" else _orig_cl(cb, mad)       # every reader (encoder, C9, decode) sees the table
     deq._LUT.clear()
@@ -90,15 +92,15 @@ def wrap_quantize(Q):
         if TAB_OUT:
             acc = ST["acc"]; Dk = ST["Dk"]
             assert acc["cnt"].sum() == ST["ldlq_positions"] == a[0].shape[0] * a[0].shape[1], (acc["cnt"].sum(), ST["ldlq_positions"], a[0].shape)
-            v_old = tab365.values(ST["q8"], ST["step"])
+            v_old = np.asarray(ST["val"], dtype=np.float64)
             v_new, unused = tab365.refit(v_old, acc["wsum"], acc["xw"], acc["cnt"])
-            q8, step = tab365.quantize_values(v_new)
-            v_q = tab365.values(q8, step)
+            q8, step = tab365.quantize_fixed_step(v_new, ST["step"])           # the table's own int8 grid (step kept)
+            v_q = v_new if TAB_FLOAT else tab365.values(q8, step)
             info = {"unused_entries": unused, "positions": int(acc["cnt"].sum()), "D_min": float(Dk.min()), "D_max": float(Dk.max()), "D_mean": float(Dk.mean()),
                     "sd_old": float(v_old[tab365.IDX].std()), "sd_new": float(v_q[tab365.IDX].std()),
                     "float_refit_change": tab365.entry_change(v_old, v_new, acc["cnt"]), "int8_change": tab365.entry_change(v_old, v_q, acc["cnt"])}
             tmp = TAB_OUT + ".part.npz"
-            np.savez(tmp, q8=q8, step=step, q8_in=ST["q8"], step_in=ST["step"], cnt=acc["cnt"], wsum=acc["wsum"], xw=acc["xw"], xsum=acc["xsum"], x2w=acc["x2w"],
+            np.savez(tmp, q8=q8, step=step, valf=v_new, q8_in=ST["q8"], step_in=ST["step"], cnt=acc["cnt"], wsum=acc["wsum"], xw=acc["xw"], xsum=acc["xsum"], x2w=acc["x2w"],
                      info=json.dumps(info))
             os.replace(tmp, TAB_OUT)
             print("TAB365", json.dumps(info), flush=True)

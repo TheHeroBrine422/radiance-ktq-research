@@ -15,7 +15,7 @@ FAM = (("self_attn.q_proj", "attn_qg"), ("self_attn.k_proj", "attn_k"), ("self_a
        ("mlp.gate_proj", "ffn_gate"), ("mlp.up_proj", "ffn_up"), ("mlp.down_proj", "ffn_down"))
 fam = lambda k: next(f for sfx, f in FAM if k.endswith(sfx))
 short = lambda k: k.split("layers.")[1]
-ARMS = ("a", "b", "c1", "c2", "c3")
+ARMS = ("a", "b", "c1", "c2", "c3", "f1", "f2", "c1regrid")
 
 
 def boot(r):
@@ -27,7 +27,7 @@ def boot(r):
 
 def load_arm(d):
     out = {}
-    if not os.path.isdir(d): return out
+    if not os.path.exists(f"{d}/log.jsonl"): return out
     log = {}
     for l in open(f"{d}/log.jsonl"):
         r = json.loads(l); log[r["key"]] = r
@@ -60,7 +60,7 @@ for S in sets:
             if ks:
                 r = [arms[a][k]["hin"] / arms["a"][k]["hin"] for k in ks]
                 R["family"][f"{a}/{f}"] = {"tensors": len(ks), "geomean_hin": float(np.exp(np.mean(np.log(r)))), "min": min(r), "max": max(r)}
-    for pair in (("c1", "b"), ("c2", "c1"), ("c3", "c2"), ("c2", "b"), ("c3", "b")):
+    for pair in (("c1", "b"), ("c2", "c1"), ("c3", "c2"), ("c2", "b"), ("c3", "b"), ("f1", "b"), ("f2", "f1"), ("f2", "b"), ("c1regrid", "b")):
         if pair[0] in arms and pair[1] in arms:
             ks = [k for k in keys if k in arms[pair[0]] and k in arms[pair[1]]]
             r = [arms[pair[0]][k]["hin"] / arms[pair[1]][k]["hin"] for k in ks]
@@ -73,6 +73,12 @@ for S in sets:
             p = f"{root}/{S}/tabs/{short(k)}.t{r}.npz"
             if os.path.exists(p):
                 z = np.load(p); mv[f"t{r}"] = json.loads(str(z["info"]))
+                # in-sample weighted SSE of the encode's targets x against a table at the SAME assignments: sum_w w (x - v_e)^2 = x2w - 2 sum v xw + sum v^2 wsum
+                v_old, v_q = tab365.values(z["q8_in"], z["step_in"]), tab365.values(z["q8"], z["step"])
+                wsum, xw, x2w = z["wsum"], z["xw"], float(z["x2w"])
+                v_f = np.where(wsum > 0, xw / np.maximum(wsum, 1e-300), v_old)
+                sse = lambda v: x2w - 2 * float((v * xw).sum()) + float((v * v * wsum).sum())
+                mv[f"t{r}"]["fixed_assignment_sse_gain_pct"] = {"float_refit": 100 * (1 - sse(v_f) / sse(v_old)), "int8_refit": 100 * (1 - sse(v_q) / sse(v_old))}
         if mv: R["tables"][short(k)] = mv
     res[S] = R
     print(f"\n=== set {S}: arms {list(arms)}; ratios H_in-weighted decoded-weight error arm / a (mad)")
@@ -85,5 +91,5 @@ for S in sets:
     for k, v in R["summary"].items(): print(k, json.dumps(v))
     for k, v in R["family"].items(): print("family", k, json.dumps(v))
     for k, v in R["tables"].items():
-        print("table", k, " ".join(f"{t}: rms {x['int8_change']['rms_entries']:.4f} (usage-w {x['int8_change'].get('rms_usage_weighted', 0):.4f}) unused {x['unused_entries']} D[{x['D_min']:.3g},{x['D_max']:.3g}]" for t, x in v.items()))
+        print("table", k, " ".join(f"{t}: rms {x['int8_change']['rms_entries']:.4f} (usage-w {x['int8_change'].get('rms_usage_weighted', 0):.4f}) float rms {x['float_refit_change']['rms_entries']:.4f}; in-sample SSE gain float {x['fixed_assignment_sse_gain_pct']['float_refit']:.4f} % int8 {x['fixed_assignment_sse_gain_pct']['int8_refit']:.4f} %; unused {x['unused_entries']} D[{x['D_min']:.3g},{x['D_max']:.3g}]" for t, x in v.items()))
 json.dump(res, open(outp, "w"), indent=1)
