@@ -146,8 +146,8 @@ scored rows only are null (\#298); the psp encoder (\S\ref{sec:v4}) costs 13--30
 matched seed (\#304). A longer trellis state is decode-free in keptn's kernels and worth $+0.014$ to $+0.036$\,bit at $K2$--4 (exact $L20$ and a
 beam at $L24$) at an encode cost that is not yet measured on a GPU; it is deferred (\#280, \#355, \#357). A systematic search for a better decode
 code (360 operation sequences, 2.4M programs, multi-weight and table codes, per-tensor tables; \#343, \#347, \#355, \#356, \#357)
-found nothing that beats \texttt{mad} at its cost, and the codebook work is closed. Chained tail-biting lowers the real-tensor decode error by
-0.24\% on 19 of 19 tensors, replicated, with no KL read yet (positive at tensor level, \#349); swj above $K4.5$ is positive but unconfirmed at 5.00\,bpw (\#350); the Qronos retry
+found nothing that beats \texttt{mad} at its cost, and the codebook work is closed. Chained tail-biting lowers the real-tensor decode error to 0.9977 of
+plain tail-biting on 19 of 19 tensors, replicated, with no KL read yet (positive at tensor level, \#349); swj above $K4.5$ is positive but unconfirmed at 5.00\,bpw (\#350); the Qronos retry
 with the larger sample dyluhn describes is running (\#358). Levers: native fused quantiser (decides whether T2 fits the
 budget), per-slab $K$, per-output bias. % #115 #104 #298 #288 #280 #117 #311 #304 #343 #347 #349 #350 #355 #356 #357 #358
 
@@ -185,7 +185,7 @@ embedding) and the bf16 vision tower and DFlash2 drafter. A host-memory embeddin
 (embedding, and the engram or n-gram tables of other models) ship \emph{lossless-packed}: an exponent code over bf16 or FP8 that is bit-exact, measured at $-34\%$ for
 bf16 and $-17$ to $-19\%$ for FP8 (the 101\,GB DeepSeek engram table to $\sim$81\,GB; \#351), plus an \emph{int8 per-row} lossy option for the 27B
 embedding whose KL cost is not measurable at 2.50 and 4.00\,bpw (1.06\,GB packed against 2.37\,GB bf16; \#352). The bf16 vision tower is always offered lossless-packed, and an int8 tower
-(about 420\,MB less VRAM) is under test (\#361, \#362; radiance serves only a bf16 tower today). The GDN recurrent state can be held in f16 at the numerical floor
+(about 420\,MB less VRAM) is under test (\#361, \#362; by the \#361 worker's code read, radiance 2.9.0 and keptn's repository serve only a bf16 tower today). The GDN recurrent state can be held in f16 at the numerical floor
 at every size from 2.50 to 5.00\,bpw (\#341), which frees 144\,MiB per sequence. KTQ-V2 also plans container fields that are free in PTQ
 and give QAD more freedom (QAD-ready fields), a window-length field for a longer trellis state, an optional per-output bias, and a codebook id
 per record. % #174 #197 #240 #341 #351 #352 #361 v4.md §0.4, §5C
@@ -196,7 +196,7 @@ The design point for decode is $M\approx4$--16 rows (speculative decoding plus s
 16 first (\#355, \#357). Measured: int8 compute roughly doubles prefill over EXL3-V2; the kernel passes are in \S\ref{sec:perf}. A profile of the trunk GEMMs on
 radiance 2.7.0 (\#309) puts them at 70--80\% of the weight-read roofline, so the next speed lies in radiance's GDN recurrent
 update, attention and the drafter rather than in more dense micro-kernels; next: MoE kernels, measured with a focused per-architecture
-profiling protocol (\S\ref{sec:perf}). The DFlash2 drafter's acceptance does not depend on the quantisation level or on V1.1 (\#318, \S\ref{sec:perf}). % #299 #309 #318 #355 #357
+profiling protocol (\S\ref{sec:perf}). The DFlash2 drafter's acceptance is level- and V1.1-null in its first read (\#318, \S\ref{sec:perf}). % #299 #309 #318 #355 #357
 
 \textbf{8. Evaluation.} KL against bf16 on scored positions only; paired per-document comparison (ratio of means with a
 bootstrap interval; the recent reads use the typical-document Hodges--Lehmann ratio with a 90\% bootstrap interval and a tail guard, \#267) on
