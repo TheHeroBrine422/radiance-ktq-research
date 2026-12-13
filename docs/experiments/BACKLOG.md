@@ -63,11 +63,12 @@ sweep's proposals (`rad-local/workers/out/w251.md` §1A); they are not in v4.md 
 
   → **Tested #254 (w260):** V = 4 below mad and lc1 at K2 / K3 at any L; K1 at par only at L24 (beam, 27× encode). Open: a K1-only V = 4 code
   in the exl3i kernels if K1 tensors' decode cost matters (GPU bench needed); FITQ's −15.8 % claim stays unverified.
+  → **V = 4 again at K2–5 in #347 (12-13): −0.06…−0.32 bit vs mad, dead** (codebook research closed by the user 12-13).
 - **Statistics collection for a new model** [V4 cand. N10] · old BACKLOG:573-585, 381-388 (user 11-08). One combined H_in + Σdy² run, two-card
   pipelined micro-batches (~1.5–1.7×), real `causal_conv1d`, stop Σdy² at convergence; est. ~10–12 h for a dense 27B on two cards vs ~24 h.
   (Correction 12-04: V3 uses H_out at every level, #33-28 / #115; this line was stale.) Default stays H_in only (H_out gained ~−3 % at 27B). Status: open; sets the tier-2 price in v4.
 - **Vision-tower calibration (image-token activations)** [V4 cand. N6] · old BACKLOG:642-645 (user 11-12). #182 measured vision KLD ×1.0 / ×1.3 / ×1.6
-  (K2.5 / K4 / K6) and found nothing singling out the text-only Hessians. Status: partly tested; low.
+  (K2.5 / K4 / K6) and found nothing singling out the text-only Hessians. Status: partly tested; low. #340 (12-12) re-ported the vision read to the current stack: image KL ×1.05–1.09 / 1.19–1.24 / 1.38–1.41 of the text control at 2.50 / 3.00 / 4.00; a calibration-side fix is still untested.
 - **Embedding-specific "true QAT" etc.** → see Closed (embedding is bf16 in host RAM).
 - → v4.md B1 (mixed Hessians + xgap; prior #101), B2 (row-scale polish; note #138 / #196-U), B3, B8 (error feedback), B9 (asymmetric writers;
   **27B tested: #105, #165-D0**), B7 (permutation; #117 adopted, #106 dropped).
@@ -210,6 +211,7 @@ Candidates for v4 §1 "one combined set of kernels" [V4 cand. N8]; status open f
 
 ## Re-opened 12-13 (user: gains under a magnitude bar still count)
 - **Chained / longer tail-biting runs** (#102: one wrap per 4 tiles, median 0.996 on the proxy at K2 / 2.5, 0.998 at K3; tail-biting itself costs 4–6 % vs a free start, #57). IQR-V4 uses 512–1024-row runs. Cheapest real test: encode chained-TB tensors, dequantise to bf16, read KL in the python path vs the same tensors with today's 256-weight runs (no kernel needed). If the KL gain holds, it becomes a KTQ-V2 format / kernel item (a decode that starts mid-run).
+  → **Tested #349 (12-13): tensor-level positive, replicated** (0.9977 of plain tail-biting decode error, 19 / 19 tensors; no KL read; whole-model est. ≲ −0.2 %); the KL read is bundled into the next KTQ-V2 re-encode (see v4.md; a format question stays open).
 
 ## Closed 12-13 — codebook research (user)
 - Decode-code search (hash programs, V = 2 / V = 4, LDS tables, per-K / per-tensor tables, GF2-style indexes): nothing beats mad at equal decode cost in keptn's serving path (#343, #347, #355, #356 partial, #357). Longer state length L (decode-free, encode-time cost) remains a possible format / encoder item only if the user reopens it.
