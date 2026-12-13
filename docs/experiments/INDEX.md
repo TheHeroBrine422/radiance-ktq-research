@@ -15,7 +15,7 @@ negligible (embedding lookup) · `P` = prefill compute (`gemm_us`, scored by the
 but the user cares and may test it) · `P+D` = both (`?` = expected, not yet timed) · `speed` = the experiment is
 itself a speed measurement · `n/a` = no model change (eval, data, tooling).
 
-Next free number: **348**.
+Next free number: **350**.
 
 | # | title | area | runtime | status | started | updated | result | folder |
 |---|---|---|---|---|---|---|---|---|
@@ -453,3 +453,5 @@ Next free number: **348**.
 | 345 | w357 joint FTR restart on shipped 2.50: joint trainer (weights + all scales) + checks, B_noise scales / combined (SGD + Adam metrics), scales-lr × weights-lr grid at 2M rows (step-50 screens, top 3 × 2 seeds), early benchmark joint FTR 2M vs scales-only heal 2M | QAD / FTR | queued 12-12 (93 W357 lines, self-gating; verdicts → /data/q27/w357/events.log)| qad357 joint trainer: sp4 weights + 714 scales (718 trainable; heal arm 720; weights-only control 4), scales on the V1.1 heal schedule, weights cosine, clip-doc on weights only, clip-gnorm 3, spike-skip 5; window 8k, N8 / K3 ≈ 13.7k rows / step (146 steps / 2M). Chain: checks (lr_w 0 vs heal, trainable count, memory) → 30-step warm-up → B_noise (scales exact, weights sketched; raw + Adam) → GO_GRID only if scales-only and combined ≥ 1M positions in both metrics → 9-cell LR grid step-50 screens → top 3 × 2 seeds full 2M + reads → benchmark vs scales-only heal 2M. ETA: checks ~noon CT, B_noise verdict ~4–5 PM CT | 12-12 | — | — | exp/w357 |
 | 346 | w358 gradient / f2s prices as search priors: offline replay of the V3 search history (recall of improving moves, evaluations saved) — the intended use (user 12-12), not a standalone allocator | allocation | none | running | 12-13 | — | — | exp/w358 |
 | 347 | w359 multi-weight decode codes at ≤ 5 VALU / weight: V = 2 with more ops + new V = 4 (one state → 4 weights) in w355's tool; lead runs on colo + dad1 timing | format / kernels | decode | running | 12-13 | — | — | exp/w359 |
+| 348 | w360 audit of skipped near-misses (results dropped for a magnitude bar although within 1 SD of a gain; user 12-13) | process | none | running | 12-13 | — | — | — |
+| 349 | w361 chained / longer tail-biting runs (reopened #102) on the real 27B: chained vs plain TB, same path, F2 KL read | format | decode (kernel change if adopted) | running | 12-13 | — | — | exp/w361 |
