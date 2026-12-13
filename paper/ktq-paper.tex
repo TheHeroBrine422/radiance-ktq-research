@@ -111,10 +111,10 @@ but rests on one slice or seed; \emph{untested} has no data. % v4-pipeline.md (1
 
 \begin{figure*}[t]\centering
 \input{fig/pipeline.tex}
-\caption{The KTQ pipeline. Orange boxes are tier-3-only steps (the output-side statistic needs a backward pass); yellow boxes
+\caption{The KTQ pipeline, status of 13 December. Orange boxes are tier-3-only steps (the output-side statistic needs a backward pass); yellow boxes
 are tier 3 as built for KTQ-V1, while tier 2 would use at most an anchor search plus shifted sizes. Solid arrows are data flow;
-dashed arrows are feedback: a sliding-grid train--re-search schedule (planned, \S\ref{sec:v4}) and the KL reads that judge healing and the assembled mixes.
-Step numbers match the paragraphs below.}\label{fig:pipeline}
+dashed arrows are feedback (the re-search after healing is planned, \S\ref{sec:v4}) and the KL reads that judge healing and the assembled mixes. Coloured phrases give the status of
+KTQ-V2 items. Step numbers match the paragraphs below; the full map with every node and tracker number is in Appendix~\ref{app:map}.}\label{fig:pipeline}
 \end{figure*}
 
 \textbf{0. Inputs.} The bf16 checkpoint and a calibration corpus (calib, the broader xgap and xcorp sets). The KTQ-V1.1 gains
@@ -1006,7 +1006,7 @@ anchor searches plus shifted sizes for tier 2, with the caveat that the regulari
 (\#258). % #297 A1; LOG 12-06
 
 \textbf{Free-then-requant (tier 3).} The idea: train a few selected tensors densely against bf16 (freeing them from the codes), then
-re-encode them with the production quantiser, so the freed tensors compensate the error of the rest. \emph{Read the next paragraph first: a defect found on 12 December affects most of
+re-encode them with the production quantiser, so the freed tensors compensate the error of the rest. \emph{A defect found on 12 December (described after this list) affects most of
 what follows.}
 \begin{itemize}
 \item \emph{0.8B: confirmed} (\#279; gold set, 206 documents, gen-masked): the alternating run against a scale-only control reads
@@ -1060,7 +1060,7 @@ $(2.5\times10^{-4}, 10^{-4})$, $(5\times10^{-5}, 10^{-4})$ and $(10^{-4}, 2.5\ti
 \caption{Joint sp4 FTR, 2M rows from the shipped 2.50 level (\#345): HL ratio of per-document KL, 90\% document bootstrap, half A of F2-CX, F2-XC and the long-chat panel LC. Left: against the shipped level; right:
 against the plain scales-only heal of the same rows (HEAL; 720 scale vectors, scale rate $2.5\times10^{-4}$). \emph{These ratios are the author's paired read of the run's per-document files and are not yet in the tracker;
 the best cells were chosen on the trainer's monitors, not on these pools.} Cell label = (scales rate, weights rate). Shipped baseline scored KL: 0.05517 / 0.03513 / 0.11853.}\label{tab:jointftr}
-\scriptsize\setlength{\tabcolsep}{3pt}
+\scriptsize\setlength{\tabcolsep}{3pt}\resizebox{\textwidth}{!}{%
 \begin{tabular}{lrcccccc}
 \toprule
 arm & plan seed & F2-CX A / shipped & F2-XC A / shipped & LC-A / shipped & F2-CX A / HEAL & F2-XC A / HEAL & LC-A / HEAL\\
@@ -1072,11 +1072,11 @@ $(1\mathrm{e}{-4},2.5\mathrm{e}{-5})$ & 1000 & 0.9475 & 0.9608 & 0.847 & 0.9939 
 $(1\mathrm{e}{-4},2.5\mathrm{e}{-5})$ & 1001 & 0.9387 & 0.9508 & 0.720 & 0.9836 [0.977, 0.989] & 0.9907 [0.986, 0.995] & 0.920 [0.837, 0.980]\\
 $(5\mathrm{e}{-5},1\mathrm{e}{-4})$ & 1001 & 0.9411 & 0.9552 & 0.987 & 0.9900 [0.980, 0.999] & 0.9939 [0.988, 1.000] & \textbf{1.315 [1.095, 1.590]}\\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table*}
 
 \emph{Reading (labels: positive but unconfirmed for the typical-document gain; negative for the high weight rate on long chats).} A plain two-million-row scale heal of the shipped level already takes about 4.5\% off a typical document and 23\% off long chats (HEAL / shipped; V1.1's own training curve at 2M rows, on a training-distribution set, reads
-0.986 for the mean and 0.958 for the median document). Joint sp4 adds at most 0.2--1.6\% on top, by seed (F2-CX A 0.984--0.996, F2-XC A 0.985--0.998 against HEAL; most intervals just below 1, one just above): joint FTR $\approx$ the heal on a typical document. A high weight rate ($10^{-4}$) damages long chats against the heal in every cell
+0.986 for the mean and 0.958 for the median document). Joint sp4 adds at most 0.2--1.6\% on top, by seed (F2-CX A 0.984--0.996, F2-XC A 0.985--0.998 against HEAL; most intervals just below 1, one just above): joint FTR $\approx$ the heal on a typical document. The benchmark rule of the run's pre-registration (F2-CX A $\le0.985$ against HEAL with the interval below 1, F2-XC A below 1, long chats not worse) is missed at plan seed 1000 (best cell 0.9939) and met at seed 1001 by the cell $(10^{-4},2.5\times10^{-5})$ (0.9836 [0.977, 0.989], 0.9907, LC-A 0.920): the seeds disagree, so the label is \emph{inconclusive}. A high weight rate ($10^{-4}$) damages long chats against the heal in every cell
 and seed ($\times1.2$--1.5, bold), whereas the gentle rate ($2.5\times10^{-5}$) does not (LC-A 1.02 and 0.92 against HEAL) --- the weights-only finding that long-chat damage scales with rate survives joint training in this one test, unreplicated beyond two seeds. The cell
 $(5\times10^{-5},10^{-4})$ was run for one seed only. Running now: sp8 joint FTR (down projections at layers 8, 24, 40 and 56, attention o 19, GDN out 12, 36 and 60) \emph{on top of V1.1 2.50} at a gentle rate against a continued scale heal and V1.1 itself, two seeds
 (\#359; pre-registered pass: F2-CX A $\le0.985$ against V1.1 with the upper bound below 1, F2-XC A upper bound below 1, a clean long-chat tail guard, and better than the continued heal); no result yet, and nothing adoptable until a long-document read agrees. % #345 #359; w357 events.log and per-document reads (author's pairs)
@@ -1251,6 +1251,9 @@ JN-calib / JN-gap / JN-ood & report-only V1.1 reads, 13-gram deduplicated agains
 F-CX & fresh judge (8 Dec.): 115 calib verify documents never trained on + 185 xgap holdout documents; halves A (decide) / B (unread) & 300 & 0.71M tokens; no agent traces (all used) (\#303)\\
 F-XC & fresh judge: xcorp documents in calib's category mix with no 13-gram hit in any golden or training file; A (confirm) / B (unread) & 304 & 0.68M tokens (xcorp ``unused'' approximate)\\
 F-OOD & fresh judge: new public sources (non-English web, code, Lean, reasoning and tool-use chats, essays); A report-only / B unread & 300 & 0.93M tokens\\
+F2-CX / F2-XC & fresh judges (10 Dec.), replacing F-CX / F-XC for decisions: F2-CX xgap-holdout only, F2-XC xcorp-like; deduplicated against all earlier pools; A decides / confirms, B read once per final candidate set & 301 / 304 & 783k / 711k tokens (\#324)\\
+LC & long-chat panel: public WildChat chats with $\ge5$ assistant turns, halves 20 / 20; tail read for training changes & 40 & (\#321)\\
+LD & long-document slice: 16 agent traces, 10 long chats, 12 repositories, 10 books, 12 mathematical / technical texts, 67K--205K tokens; bf16 golden; halves 29 / 31 & 60 & 7.2M tokens (\#330)\\
 \bottomrule
 \end{tabularx}\end{center}
 Pools keep the corpus's category mix and are fixed once; one amendment (1 Nov.) moved 11 qad documents to verify. A ledger
@@ -1276,7 +1279,9 @@ CPU-proxy settings (\#38, \#39, \#114) & a change needs $\ge$1\% at $\ge$2 rates
 int8 above $K7$ (\#94) & median $\le1.10$ and p90 $\le1.20$ --- failed; accepted by decision for one kernel path\\
 A4 per tensor (\#46-03) & knapsack $\ge$10\% faster at equal KL --- failed; out\\
 mad-only heads (\#205) & swapped picks not significantly worse --- rejected by the rule, adopted by the project lead\\
-P16 interleave (\#130, \#146, \#148) & 27B dense-splice pairs on three slices --- 0.9933 and 0.9903, then 1.0038 on the third: not adopted\\
+P16 interleave (\#130, \#146, \#148) & 27B dense-splice pairs on three slices --- 0.9933 and 0.9903, then 1.0038 on the third: not adopted (relabelled positive but unconfirmed, joint $z=-0.79$)\\
+joint FTR on V1.1 (\#359) & sp8, gentle rate, plan seed 1000 against V1.1: pass iff F2-CX A HL $\le0.985$ with the upper bound below 1, F2-XC A upper bound below 1, a clean long-chat tail guard, and better than a continued scale heal (same seed) --- running, no read\\
+joint FTR benchmark (\#345) & FTR beats the scales-only heal iff F2-CX A HL $\le0.985$ with the upper bound below 1, F2-XC A below 1, and long chats not worse beyond the null band --- by seed: not met at plan seed 1000 (best 0.9939), met by one cell at seed 1001 (0.9836); inconclusive\\
 \bottomrule
 \end{tabularx}\end{center}
 
@@ -1291,9 +1296,19 @@ one 27B ladder level & $\sim$37\,min on one R9700 with $H_\text{out}$ on the blo
 ladder throughput & 20 $K2.5$ jobs: 211 jobs/h per process, 370 jobs/h with three persistent workers on one card (\#143)\\
 27B $\Sigma dy^2$ collection & 1,077\,min for 1,923 sequences on two cards (fp32)\\
 V1.1 QAD & $\sim$7--8\,h of four R9700 per size, 14.8M scored rows\\
+joint-FTR test (sp4, 2M rows, 8K windows) & 1.1--3.0\,h on a card pair per arm (varies with card contention), plus a $\sim$2--3\,min re-encode and $\sim$10\,min of reads; the scales-only heal of the same rows 2.3\,h; the joint noise-scale measurement 4.3\,h on a pair (\#345)\\
 0.8B quant + evaluation & a few minutes per arm on a 12\,GB GPU\\
 \bottomrule
 \end{tabularx}\end{center}
 % #115 #144 #143 #33-24 #234
+
+
+\clearpage
+\subsection{Full pipeline map (13 December)}\label{app:map}
+\begin{figure}[p]\centering
+\includegraphics[height=0.86\textheight,keepaspectratio]{../docs/design/fig/pipeline-map-1213.png}
+\caption{Full map of the pipeline (rendered from \texttt{docs/design/v4-pipeline.md}; the source is a Mermaid file next to the image). Green: shipped in KTQ-V1 / V1.1; yellow: running;
+blue: planned or decided for KTQ-V2; grey: deferred; red dashed: tried and closed. Tracker numbers in the boxes. The image is a raster of 1568$\times$2950 pixels: zoom in, or open the SVG in the repository.}\label{fig:map}
+\end{figure}
 
 \end{document}
