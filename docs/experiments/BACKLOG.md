@@ -34,7 +34,9 @@ sweep's proposals (`rad-local/workers/out/w251.md` §1A); they are not in v4.md 
   **Mode (user 12-14): fold** (re-encode W + A·B; no side-car) → all-400-at-once is out (nothing quantized left to compensate for).
   **First test: set-size sweep** — tensors freed per round N = 4 / 8 / 16 / 32 (rank 16, spread over depth, joint with scales, equal rows),
   read after re-encode: gain per round, requant retention (trained → re-encoded), LC-A; expect gain to rise with N until the freed set's own
-  re-encode error dominates. Prior hint (full rank, one seed, unverified): sp4 0.9546 beat sp8 0.9742 (#327 E5).
+  re-encode error dominates. Prior hint (full rank, one seed, unverified): sp4 0.9546 beat sp8 0.9742 (#327 E5) — confounded: sp8 had 2× the trainable values on the same rows, so it may simply be under-trained (user 12-14).
+  The sweep separates the two: low rank keeps values per tensor small, and each N gets a second arm at **equal rows per tensor** (rows ∝ N);
+  if the larger N catches up at equal rows per tensor, it was under-training, not re-encode error.
 - **Low-rank error capture (I10)** · old TODO 11-01 ("fraction of tr(dW H dW^T) in the top 16 / 32 / 64 directions, ~10 tensors"). Status: open, low;
   IQR2 reports the low-rank shortcut as 1.2–1.5× params for 1 %.
 - **Deferred V3.5 list, never tested:** hidden-state error profile (I9), layer-cache evals (I12), SwiGLU epilogue fusion (I13), sequential
