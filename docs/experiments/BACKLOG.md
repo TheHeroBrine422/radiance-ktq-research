@@ -27,6 +27,10 @@ sweep's proposals (`rad-local/workers/out/w251.md` §1A); they are not in v4.md 
   with all scales, instead of a full ΔW; fewer degrees of freedom → less gradient noise (B_noise ≫ batch) and less over-fitting / long-chat harm per row.
   Evidence so far is only **post-hoc SVD truncation** of a full, weights-only (scales-frozen) update (#327 E2, out44: rank-16 kept ~95 % of the
   F2-CX gain with LC 1.17 vs 1.50; rank-1 60 %, LC 1.00) — training in low rank is untested. Decide after the w374 loop's curve vs FIN25.
+  Scale-out (user 12-14): at rank 16 the update is ~0.1–0.4M values a tensor, so **16 tensors per round (or all 400: ~40–100M values, still
+  ≈ one full freed tensor)** fits the same noise budget. Open: does a rank-r delta survive the trellis re-encode (fold W + A·B, requant) or is it
+  snapped away below the step (check retention per tensor as in #295); else keep A·B as a runtime side-car (decode cost + format change).
+  Prior art: QA-LoRA, LoftQ, PEQA / EfficientQAT (low-rank / scale-only QAT).
 - **Low-rank error capture (I10)** · old TODO 11-01 ("fraction of tr(dW H dW^T) in the top 16 / 32 / 64 directions, ~10 tensors"). Status: open, low;
   IQR2 reports the low-rank shortcut as 1.2–1.5× params for 1 %.
 - **Deferred V3.5 list, never tested:** hidden-state error profile (I9), layer-cache evals (I12), SwiGLU epilogue fusion (I13), sequential
