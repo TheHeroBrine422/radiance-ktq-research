@@ -1,0 +1,28 @@
+/hero/q27/w370/code/experiments/370-int8-vision/robust_paired.py:75: RuntimeWarning: invalid value encountered in scalar divide
+  "top_doc_share_of_abs_delta": float(d.max() / d.sum()), "worse_docs": int((b > a).sum()), "better_docs": int((b < a).sum())}
+| rate | arm | image HL (90 % CI) | rom | abs change in image answer KL (ctl -> arm) | better / worse | tail flags | top-1 img ctl -> arm | text rows bitwise | label |
+|---|---|---|---|---|---|---|---|---|---|
+| 2.50 | r8 | 1.0042 [1.0013, 1.0071] | 1.0061 | +0.00031 (0.05062 -> 0.05093) | 195 / 255 of 450 | 0 | 94.11 -> 94.12 % | yes | cost (image CI lower > 1) |
+| 2.50 | g128 | 1.0043 [1.0016, 1.0069] | 1.0047 | +0.00024 (0.05062 -> 0.05086) | 198 / 252 of 450 | 0 | 94.11 -> 94.07 % | yes | cost (image CI lower > 1) |
+| 4.00 | r8 | 1.0639 [1.0531, 1.0753] | 1.0816 | +0.00068 (0.00836 -> 0.00904) | 140 / 310 of 450 | 5 | 97.71 -> 97.63 % | yes | cost (image CI lower > 1); kind cost: photo, scenetext, document, infographic, chart, screenshot; tail: 5 image doc(s) flagged |
+| 4.00 | g128 | 1.0441 [1.0343, 1.0543] | 1.0464 | +0.00039 (0.00836 -> 0.00875) | 160 / 290 of 450 | 5 | 97.71 -> 97.67 % | yes | cost (image CI lower > 1); kind cost: photo, scenetext, infographic, chart; tail: 5 image doc(s) flagged |
+
+per kind HL (90 % CI), arm / control; the rule flags HL > 1.05 with CI lower > 1
+| rate | arm | photo | scenetext | document | infographic | chart | screenshot | multiimage |
+|---|---|---|---|---|---|---|---|---|
+| 2.50 | r8 | 1.009 [1.004, 1.014] | 1.006 [0.993, 1.020] | 0.995 [0.985, 1.006] | 1.009 [0.994, 1.026] | 1.001 [0.993, 1.009] | 1.001 [0.995, 1.007] | 1.007 [1.002, 1.012] |
+| 2.50 | g128 | 1.008 [1.004, 1.013] | 1.009 [0.998, 1.022] | 0.999 [0.989, 1.011] | 1.006 [0.992, 1.021] | 1.007 [0.998, 1.016] | 0.999 [0.994, 1.004] | 1.005 [1.001, 1.009] |
+| 4.00 | r8 | 1.091 [1.073, 1.112] | 1.066 [1.015, 1.114] | 1.059 [1.032, 1.092] | 1.114 [1.064, 1.181] | 1.068 [1.038, 1.105] | 1.071 [1.049, 1.092] | 1.007 [0.989, 1.027] |
+| 4.00 | g128 | 1.067 [1.049, 1.087] | 1.055 [1.004, 1.106] | 1.041 [1.012, 1.072] | 1.102 [1.042, 1.171] | 1.054 [1.029, 1.082] | 1.026 [1.008, 1.045] | 1.011 [0.995, 1.028] |
+
+2.50:r8: image docs guard ok (pool median doc KL 0.0577); image docs with identical rows 0 of 450; text docs HL 1.0000 [1.0000, 1.0000]
+  worst image docs: scenetext:textvqa-34810 (9 rows) 0.0383 -> 0.0481 (x1.26, +0.0098); document:docvqa-58485-ocr (288 rows) 0.0128 -> 0.0153 (x1.20, +0.0025); document:docvqa-794 (10 rows) 0.0751 -> 0.0895 (x1.19, +0.0144); chart:chartqa-28 (339 rows) 0.0121 -> 0.0140 (x1.16, +0.0019); scenetext:textvqa-35698 (21 rows) 0.0420 -> 0.0486 (x1.16, +0.0065)
+
+2.50:g128: image docs guard ok (pool median doc KL 0.0577); image docs with identical rows 0 of 450; text docs HL 1.0000 [1.0000, 1.0000]
+  worst image docs: scenetext:textvqa-34810 (9 rows) 0.0383 -> 0.0498 (x1.30, +0.0115); document:docvqa-794 (10 rows) 0.0751 -> 0.0976 (x1.30, +0.0225); document:docvqa-60480-ocr (63 rows) 0.0373 -> 0.0458 (x1.23, +0.0085); photo:aokvqa-feGFfp3nMKyVUYRboCosh9 (149 rows) 0.0585 -> 0.0713 (x1.22, +0.0128); infographic:infovqa-92723 (304 rows) 0.0825 -> 0.0974 (x1.18, +0.0148)
+
+4.00:r8: image docs guard FIRED 2 documents above 2.0x (> 1); 9 documents above 1.5x (> 5) (pool median doc KL 0.0083); image docs with identical rows 0 of 450; text docs HL 1.0000 [1.0000, 1.0000]
+  worst image docs: infographic:infovqa-92591 (221 rows) 0.0113 -> 0.0290 (x2.57, +0.0177); document:docvqa-58587 (105 rows) 0.0073 -> 0.0152 (x2.10, +0.0080); chart:chartqa-13 (301 rows) 0.0023 -> 0.0040 (x1.74, +0.0017); scenetext:textvqa-34762 (181 rows) 0.0113 -> 0.0191 (x1.69, +0.0078); chart:chartqa-28 (339 rows) 0.0014 -> 0.0022 (x1.65, +0.0009)
+
+4.00:g128: image docs guard FIRED 6 documents above 1.5x (> 5) (pool median doc KL 0.0083); image docs with identical rows 0 of 450; text docs HL 1.0000 [1.0000, 1.0000]
+  worst image docs: chart:chartqa-18 (134 rows) 0.0040 -> 0.0076 (x1.90, +0.0036); document:docvqa-50519 (6 rows) 0.0302 -> 0.0543 (x1.80, +0.0241); document:docvqa-58587 (105 rows) 0.0073 -> 0.0123 (x1.70, +0.0051); scenetext:textvqa-36164 (30 rows) 0.0164 -> 0.0264 (x1.60, +0.0099); photo:aokvqa-UcsK83RofE8rYDQoLmWhwK (195 rows) 0.0143 -> 0.0223 (x1.57, +0.0081)
