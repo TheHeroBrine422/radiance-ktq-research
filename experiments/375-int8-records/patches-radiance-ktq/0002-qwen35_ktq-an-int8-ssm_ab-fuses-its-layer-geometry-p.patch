@@ -1,7 +1,7 @@
 From 2675e270e6e7f4eee1e7735b7a7d2f1fb3d4785d Mon Sep 17 00:00:00 2001
 From: Hero <caleb@calebgj.io>
 Date: Sun, 13 Dec 2026 23:58:48 +0000
-Subject: [PATCH 2/2] qwen35_ktq: an int8 ssm_ab fuses its layer (geometry
+Subject: [PATCH 2/3] qwen35_ktq: an int8 ssm_ab fuses its layer (geometry
  pre-pass) and joins the qkv / z pair; ktq_act_same leaves int8 groups to
  KtqI8In
 

@@ -1,0 +1,15 @@
+memory:
+  host-headroom-mib: 4096
+server:
+  host: 127.0.0.1
+  port: 8375
+models:
+  q:
+    model: /data/w375/rel/mad-s7.rad
+    tp: 1
+    kv-cache-dtype: bf16
+    max-model-len: 36864
+    max-num-seqs: 16
+    max-num-batched-tokens: 2048
+    embedding-placement: ram
+    num-speculative-tokens: 0

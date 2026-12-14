@@ -1,0 +1,2 @@
+  static weights       7.82 GiB   off the top: every rank's own shard, and not a share of anything
+    kv cache           4.99 GiB   100% of it -- 7% backing of the worst case (16 sequences all at 36864 tokens): 1.2 full-length

@@ -17,7 +17,9 @@ A **shared-input group is int8 as a whole or not at all**: its members read one 
 | MLP input | `ffn_gate_up` (one stacked weight) | alone |
 | MLP output | `ffn_down` | alone |
 | head | `output.weight` | **not offered** (the plugin refuses an int8 head: it writes f32 logits, which `gemm_nt_q` does not) |
-MTP / DFlash1 linears also refuse int8. The plugin refuses a mixed group by name; `int8rec375.py pack` refuses an incomplete one.
+The MTP head runs the same attention / MLP blocks (its groups would follow the same rule; untested, no container has one); `mtp.fc`, the
+MTP / DFlash1 draft heads refuse an int8 weight by name. The plugin refuses a mixed group by name; `int8rec375.py pack` refuses an
+incomplete one.
 Price per group = the members' int8 bytes (8 bits + 16 / 128 a weight for the bf16 scales) minus their ktqi bytes; the runtime adds one
 `had_quant_act_i8g` launch per int8 group (it replaces the group's ktqi AQ plane, so no second quantisation).
 

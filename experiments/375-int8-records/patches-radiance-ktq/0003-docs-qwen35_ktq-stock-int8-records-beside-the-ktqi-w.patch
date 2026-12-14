@@ -1,0 +1,25 @@
+From bce2517bc5bff6565a5a75e0614e57dfbcf2a045 Mon Sep 17 00:00:00 2001
+From: Hero <caleb@calebgj.io>
+Date: Mon, 14 Dec 2026 00:17:06 +0000
+Subject: [PATCH 3/3] docs(qwen35_ktq): stock int8 records beside the ktqi
+ weights (one quantiser a shared-input group)
+
+---
+ plugins/qwen35_ktq/README.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/plugins/qwen35_ktq/README.md b/plugins/qwen35_ktq/README.md
+index 89a7c55..dd90d4c 100644
+--- a/plugins/qwen35_ktq/README.md
++++ b/plugins/qwen35_ktq/README.md
+@@ -13,6 +13,7 @@ This plugin declares the model graph, weight map, and step ops. It runs linear p
+ 
+ - **Trunk:** Gated attention layers (`bf16`, `i8`, `i4r`, and `i6r` KV cache), Gated DeltaNet (GDN) linear-attention layers (`state_f16_ok = 1`, `ckpt_snap_ok = 1`), gated MLP, RMSNorm, and RoPE (`rad_block_attn_gated_ktq.h`, `rad_block_gdn_ktq.h`, `rad_block_mlp_ktq.h`).
+ - **KTQ linears:** Serves every KTQ weight at any 1/8-bit rate with codebook `mad` and the activation mode recorded in `ktq.act.<weight>` (`f16`, `a8t`, `a8g<N>`). Unknown modes fail load by name (`ktq_dense_op.h`). V1/V2 containers are not served.
++- **Stock int8 records beside them:** a trunk weight stored as Radiance's rotated int8 (`i8*bf16[1x128]/fwht128`, or IQ8R) is served per tensor by stock `gemm_nt_q` (`i8a8h`). A shared-input group (attention `qg / k / v`; GDN `qkv / z`, and `ab` where fused) is int8 as a whole or not at all, so its input is quantised once (`had_quant_act_i8g`, `KtqI8In` in `ktq_dense_op.h`) and never also by `ktqi_actq`; a mixed group fails load by name. `attn_output`, `ssm_out`, `ffn_gate_up` and `ffn_down` choose alone. The head (`output.weight`) refuses an int8 weight.
+ - **Token embedding and head:** Serves `token_embd.weight` as a KTQ trellis table (`embed_ktqi`, natural or R16 rows), a table-quantized `fwht128` table (`embed_tq`), or plain BF16. Serves `output.weight` in R16 row order (replicated across ranks) or natural order (row-sharded), and rescores DFlash2 candidates via `ktqi_rerank` across TP1, TP2, and TP4.
+ - **Speculation and media:** Supports native MTP, DFlash (`rad_block_dflash1_ktq.h`), and DFlash2 (with `tree_pays = 1` on dense models), plus the BF16 vision/video tower.
+ - **Fusions and engine contracts:** Fuses small decode ops (`ktq_fuse.h`: `addnorm`, `gdn`, `qk`, `gate`), drives `ktqi_actq` down into the decode band for MAD GEMV, and sets `chain_pays = RAD_CHAIN_ALWAYS`, `shape_probe_ok = 1`, `control_vector_ok = 1`, and `RAD_ARCH_MULTI_INSTANCE`.
+-- 
+2.56.0
+
