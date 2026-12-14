@@ -198,3 +198,5 @@ The challenge scores mean KLD vs the bf16 model on a **private** corpus drawn li
   than the `vram/` twin (= the vram file's trellis table, 0.23–1.04 GiB) — no bpw column for host-emb.
   head × 8 / 25,625,844,224 (the bf16 table is in host RAM), its own table. Tower + drafter in neither
   (optional, noted "come on top", IQR-V4 convention). Both formulas stay the record for other reports.
+
+- **MoE routing floor (user 12-14):** on MoE models (e.g. Qwen4-35B-A3B) *any* numeric change — even 1-ulp noise or int8 on the token embedding — reads ~0.012 KL against an unperturbed record, because near-tie expert choices flip. Never read an MoE arm against its own control record as an absolute cost: report **excess over a floor arm** (paired per-document arm − floor), or compare arms with each other. w363 Qwen4 PLE reads (12-14) fell into this.
