@@ -1,0 +1,106 @@
+From 2675e270e6e7f4eee1e7735b7a7d2f1fb3d4785d Mon Sep 17 00:00:00 2001
+From: Hero <caleb@calebgj.io>
+Date: Sun, 13 Dec 2026 23:58:48 +0000
+Subject: [PATCH 2/2] qwen35_ktq: an int8 ssm_ab fuses its layer (geometry
+ pre-pass) and joins the qkv / z pair; ktq_act_same leaves int8 groups to
+ KtqI8In
+
+---
+ common/ktq_arch/ktq_dense_op.h               |  2 +
+ plugins/qwen35_ktq/qwen35_ktq.cpp            |  5 ++-
+ plugins/qwen35_ktq/tests/qwen35_ktq_test.cpp | 43 ++++++++++++++++++++
+ 3 files changed, 48 insertions(+), 2 deletions(-)
+
+diff --git a/common/ktq_arch/ktq_dense_op.h b/common/ktq_arch/ktq_dense_op.h
+index 15a85e9..ab066e8 100644
+--- a/common/ktq_arch/ktq_dense_op.h
++++ b/common/ktq_arch/ktq_dense_op.h
+@@ -164,6 +164,8 @@ inline bool ktq_i8_encoding(const RadEncoding& e) {
+ }
+ 
+ inline int ktq_act_same(const char* group, int layer, std::initializer_list<const KtqDenseWeight*> ws) {
++    /* a group with an int8 member reads stock's int8 pair, whatever the metadata's mode: KtqI8In checks it whole */
++    for (const KtqDenseWeight* w : ws) if (w->is_i8) return RAD_OK;
+     const KtqDenseWeight* first = nullptr;
+     for (const KtqDenseWeight* w : ws) {
+         if (!first) { first = w; continue; }
+diff --git a/plugins/qwen35_ktq/qwen35_ktq.cpp b/plugins/qwen35_ktq/qwen35_ktq.cpp
+index 7d3d474..e60f9af 100644
+--- a/plugins/qwen35_ktq/qwen35_ktq.cpp
++++ b/plugins/qwen35_ktq/qwen35_ktq.cpp
+@@ -861,7 +861,8 @@ static int declare(RadBuilder* b, const RadModelMeta* meta, const RadBuildCtx* c
+      * A layer may instead hold them as one trellis weight, ssm_ab: a's rows, b's, then the first rows of a
+      * again up to a multiple of 128 (the quantizer's LDLQ takes 128s; the padding is stored and its outputs unread),
+      * one row per value head each. It is mapped for every GDN layer; a layer whose ssm_ab is an ktqi weight (a
+-     * recipe line at convert, the container's entry at load) serves it, every other its plain a / b. */
++     * recipe line at convert, the container's entry at load) serves it, every other its plain a / b. A stock int8 ssm_ab
++     * (ktq_i8_encoding) is served the same way, in an int8 qkv / z group (KtqI8In). */
+     const int64_t ab_pair = 2 * n_head_v_all;
+     const int64_t ab_rows = (ab_pair + 127) / 128 * 128;
+     m.ab_rows.assign((size_t)g.n_layer, 0);
+@@ -882,7 +883,7 @@ static int declare(RadBuilder* b, const RadModelMeta* meta, const RadBuildCtx* c
+             int64_t sh[RAD_MAX_RANK] = {0};
+             uint32_t rk = 0;
+             if (rad_weight_encoding(b, nm.f("blk.%d.ssm_ab.weight", l), &enc, sh, &rk) == RAD_OK &&
+-                ktqi_encoding_is(&enc)) {
++                (ktqi_encoding_is(&enc) || ktq_i8_encoding(enc))) {
+                 if (rk != 2 || sh[0] != ab_rows || sh[1] != g.n_embd) {
+                     fprintf(stderr, QWEN35_KTQ_TAG ": blk.%d.ssm_ab is [%lld, %lld]; a | b | padding is [%lld, %lld]\n", l,
+                             (long long)sh[0], (long long)sh[1], (long long)ab_rows, (long long)g.n_embd);
+diff --git a/plugins/qwen35_ktq/tests/qwen35_ktq_test.cpp b/plugins/qwen35_ktq/tests/qwen35_ktq_test.cpp
+index 25768b3..5cb9414 100644
+--- a/plugins/qwen35_ktq/tests/qwen35_ktq_test.cpp
++++ b/plugins/qwen35_ktq/tests/qwen35_ktq_test.cpp
+@@ -4974,6 +4974,49 @@ void test_int8_records() {
+     }
+     printf("  -> OK (6 int8 groups: one had_quant_act_i8g each, 9 gemm_nt_q i8a8h over its pair, views at the rank's "
+            "extents; 1 / 16 / 1024 rows at TP1 and TP2, lint clean)\n");
++    {   /* layer 0 with the fused a | b (ssm_ab) int8 too: the layer fuses, ab joins the qkv / z pair (one quantiser), whole on
++         * every rank at TP2 */
++        static std::vector<V3Weight> va;
++        va = v3;
++        va.push_back({ "blk.0.ssm_ab.weight", 64, KTQI_CB_MAD, 0, 128, 5120, 0, 0, 1 });
++        V3_WEIGHTS = va.data(); N_V3 = (int)va.size();
++        for (int world : { 1, 2 }) {
++            RadBuildCtx ctx = make_ctx(0, world, 4096, 262144);
++            RadBuilder b{};
++            assert(qwen35_ktq::declare(&b, &m, &ctx) == RAD_OK);
++            int n_q = 0, n_gq = 0, n_ab = 0;
++            rad_buf ab_q8 = 0, qkv_q8 = 0;
++            for (const auto& op : b.ops) {
++                n_q += op.op == "had_quant_act_i8g";
++                if (op.op != "gemm_nt_q") continue;
++                ++n_gq;
++                const auto& wc = b.weights[op.w[0] - 1];
++                if (wc.name == "blk.0.ssm_ab.weight") {
++                    ++n_ab; ab_q8 = op.reads[0];
++                    assert(wc.d.shard == RAD_SHARD_NONE && wc.d.shape[0] == 128 && pint(op, "N", 0) == 128);
++                }
++                if (wc.name == "blk.0.ssm_qkv.weight") qkv_q8 = op.reads[0];
++            }
++            assert(n_q == 6 && n_gq == 10 && n_ab == 1 && ab_q8 && ab_q8 == qkv_q8);
++            for (int64_t T : { (int64_t)1, (int64_t)1024 }) {
++                static std::vector<int32_t> toks;
++                toks.assign((size_t)T, 0);
++                static int32_t out1[1] = { 0 };
++                static int32_t cu[3];
++                cu[0] = 0; cu[1] = (int32_t)T; cu[2] = (int32_t)T;
++                RadCtx c{};
++                c.rank = 0;
++                c.world = world;
++                RadBatch batch{};
++                batch.n_tok = T; batch.n_seq = 1; batch.n_out = 1;
++                batch.token_ids = toks.data(); batch.out_ids = out1; batch.cu_seqlens = cu;
++                qwen35_ktq::step(&c, &batch);
++                assert(report_lint(lint_step(b, { &c })) == 0);
++            }
++        }
++        V3_WEIGHTS = v3.data(); N_V3 = (int)v3.size();
++        printf("  -> OK (an int8 ssm_ab: the layer fuses, ab reads the qkv / z pair; whole at TP2; lint clean)\n");
++    }
+     {   /* a group mixing int8 with ktqi: refused by name */
+         for (auto& w : v3) if (!std::strcmp(w.name, "blk.0.ssm_z.weight")) w.i8 = 0;
+         RadBuildCtx ctx = make_ctx(0, 1, 4096, 262144);
+-- 
+2.56.0
+

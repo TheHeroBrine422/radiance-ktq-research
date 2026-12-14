@@ -1,0 +1,21 @@
+{
+ "rows": 843275,
+ "scored_rows": 737597,
+ "docs": 642,
+ "docs_bitwise": 0,
+ "bitwise_all": false,
+ "max_abs_row_kl_diff": 29.71845245361328,
+ "max_abs_row_kl_diff_scored": 2.357144355773926,
+ "kl_scored_a": 0.04315883272527909,
+ "kl_scored_b": 0.04311683402913829,
+ "kl_rel_diff_b_over_a": -0.000973119370677503,
+ "ratio_of_doc_sums": 0.9990268806293223,
+ "ratio_ci90": [
+  0.9962530962695557,
+  1.0015381728447725
+ ],
+ "hl_doc_ratio": 1.0002544785279084,
+ "docs_b_worse": 328,
+ "docs_b_better": 314,
+ "tier": "rounding-level"
+}

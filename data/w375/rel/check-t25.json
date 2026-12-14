@@ -1,0 +1,1 @@
+{"ok": true, "int8_entries_decode_to_splice": 27, "int8_entries": 27, "other_entries_identical": 1122, "other_entries": 1122, "metadata_identical": true, "bad": [], "bytes_base_entries": 410701184, "bytes_int8_entries": 1161472000, "bytes_splice_entries": 2286878720, "file_bytes": {"base": 13230493696, "packed": 13985402880, "spliced": 15110807552}}

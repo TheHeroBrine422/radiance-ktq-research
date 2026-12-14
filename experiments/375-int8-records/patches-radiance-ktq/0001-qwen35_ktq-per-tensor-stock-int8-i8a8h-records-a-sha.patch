@@ -1,0 +1,697 @@
+From 5e89374f0d2830542dc6efd7db774089886e118e Mon Sep 17 00:00:00 2001
+From: Hero <caleb@calebgj.io>
+Date: Sun, 13 Dec 2026 23:26:36 +0000
+Subject: [PATCH 1/2] qwen35_ktq: per-tensor stock int8 (i8a8h) records: a
+ shared-input group int8 as a whole, one had_quant_act_i8g a group, gemm_nt_q
+ over its pair (test_int8_records)
+
+---
+ common/ktq_arch/ktq_dense_op.h                | 176 ++++++++++++++++-
+ common/ktq_arch/rad_block_mlp_ktq.h           |   5 +
+ plugins/qwen35_ktq/qwen35_ktq.cpp             |   7 +
+ plugins/qwen35_ktq/rad_block_attn_gated_ktq.h |   8 +
+ plugins/qwen35_ktq/rad_block_gdn_ktq.h        |  14 +-
+ plugins/qwen35_ktq/tests/qwen35_ktq_test.cpp  | 178 +++++++++++++++++-
+ 6 files changed, 378 insertions(+), 10 deletions(-)
+
+diff --git a/common/ktq_arch/ktq_dense_op.h b/common/ktq_arch/ktq_dense_op.h
+index 5905691..15a85e9 100644
+--- a/common/ktq_arch/ktq_dense_op.h
++++ b/common/ktq_arch/ktq_dense_op.h
+@@ -19,6 +19,9 @@
+ #include <initializer_list>
+ #include <rad_abi.h>
+ #include <rad_builder.h>
++#include <arch/rad_linear.h>   /* the stock rotated-int8 (i8a8h) weight forms and views */
++#include <deque>
++#include <string>
+ #include <vector>
+ 
+ namespace rad::ktq {
+@@ -53,8 +56,17 @@ struct KtqDenseWeight {
+     char act[KTQ_ACT_STR] = "f16";   /* the activation mode (ktq_act.h), from the container's metadata */
+     int64_t codes_bytes = 0;         /* exact byte size of pf_weight() on this rank (for prefetch clamping) */
+ 
++    /* A stock rotated-int8 weight (ktq_i8_encoding: radiance's i8a8h form, int8 codes with a bf16 scale a (row, 128 of K)
++     * under fwht128, or IQ8R's u8 scale a (row, 256) under a bf16 one a row), read by stock gemm_nt_q (i8a8h) over the
++     * rotated int8 activation pair its shared-input group's KtqI8In writes once from the group's bf16 input. */
++    bool is_i8 = false;
++    rad_weight w_i8 = 0, w_i8_scale = 0;   /* the codes view and the scale view (rad_linear.h decl_w8h_views) */
++    int64_t i8_group = 0;                  /* the scale group along K, which the activation pair shares */
++    rad_buf i8_q8 = 0, i8_s8 = 0;          /* the activation pair, set by the group's KtqI8In::declare */
++    const char* name = nullptr;            /* the logical weight's name, for refusals */
++
+     /* The primary weight handle read from memory during decode, for prefetch_beside. */
+-    rad_weight pf_weight() const { return is_ktq ? w_codes : w_bf16; }
++    rad_weight pf_weight() const { return is_ktq ? w_codes : is_i8 ? w_i8 : w_bf16; }
+ 
+     /* Clamped prefetch byte count for pf_weight(): KTQI_DT_TILES has rad_dtype_bits() == 0 so
+      * libr4d's prefetch cannot self-clamp past the end of the weight buffer. */
+@@ -136,6 +148,21 @@ inline int ktq_act_of(const char* name, char* out) {
+ /* A shared-input group (attention q / k / v, GDN qkv / z; gate_up is one weight) runs one activation mode: the
+  * mix writes one mode for the group, and a container whose metadata gives its members different
+  * modes is refused here, by name, instead of serving a mode mix no search priced. */
++/* Declared names outlive the declare that made them (rad_arch.h Names); the helpers here have no Names in hand. */
++inline const char* ktq_name(const std::string& s) {
++    static std::deque<std::string> pool;
++    pool.push_back(s);
++    return pool.back().c_str();
++}
++
++/* A container entry stored as one of radiance's own rotated-int8 forms, served per tensor beside the ktqi weights:
++ * plain int8 codes under fwht128 with a bf16 scale a (row, 128 of K) (libquant `codes=i8 group=128 scale=bf16
++ * transform=fwht128`), or IQ8R (the same at a u8 scale a (row, 256) under a bf16 one a row). The narrower i8a8h forms
++ * (signed, zero point, table, grid, trellis codes) are not taken. */
++inline bool ktq_i8_encoding(const RadEncoding& e) {
++    return rad::arch::linear_w8h_form(e) == rad::arch::W8hForm::I8;
++}
++
+ inline int ktq_act_same(const char* group, int layer, std::initializer_list<const KtqDenseWeight*> ws) {
+     const KtqDenseWeight* first = nullptr;
+     for (const KtqDenseWeight* w : ws) {
+@@ -214,7 +241,60 @@ inline int decl_ktq_weight_span(RadBuilder* b, const char* name, int64_t rows, i
+      * it is the entry itself. Querying the checkpoint's source name would answer bf16 (the
+      * checkpoint's own) and fall every weight back to a gemm_nt. */
+     int status = rad_weight_encoding(b, name, &enc, logical_shape, &rank);
+-    if (status == RAD_OK && ktqi_encoding_is(&enc)) {
++    if (status == RAD_OK && ktq_i8_encoding(enc)) {
++        /* A stock rotated-int8 entry: the views LinearQ declares for it (codes, and the scale plane named
++         * `<base>.scale`), split as the ktqi record would be along the same shard, rows in 16s and K in whole scale
++         * groups. The op and its activation pair come from decl_ktq_proj and the group's KtqI8In. */
++        const int64_t wg = rad::arch::linear_w8h_group(enc);
++        const int64_t erw = (spanned && shard == RAD_SHARD_ROW)
++                                ? (n_parts > 0 ? span_total * n_parts : span_total)
++                                : ((shard == RAD_SHARD_ROW) ? rows * world : rows);
++        const int64_t ecw = (spanned && shard == RAD_SHARD_COL)
++                                ? span_total : ((shard == RAD_SHARD_COL) ? cols * world : cols);
++        if (rank != 2 || logical_shape[0] != erw || logical_shape[1] != ecw) {
++            std::fprintf(stderr, "radiance: %s: '%s' is an int8 weight [%lld, %lld] declared as [%lld, %lld] at %d rank(s)\n",
++                         ktq_log_tag(), name, (long long)logical_shape[0], (long long)logical_shape[1],
++                         (long long)rows, (long long)cols, world);
++            return RAD_E_SHAPE;
++        }
++        if (rows % 16 || cols % wg ||
++            (spanned && shard == RAD_SHARD_COL && (span_lo % wg || span_hi % wg))) {
++            std::fprintf(stderr, "radiance: %s: '%s' is an int8 weight of [%lld, %lld] on this rank: it takes rows in 16s "
++                                 "and K in whole %lld-column scale groups\n", ktq_log_tag(), name, (long long)rows,
++                         (long long)cols, (long long)wg);
++            return RAD_E_SHAPE;
++        }
++        rad::arch::RowParts rp;
++        for (int i = 0; i < n_parts; ++i) rp.w[i] = rp.s[i] = parts[i];
++        rp.n = n_parts;
++        std::string base(name);
++        if (base.size() > 7 && base.compare(base.size() - 7, 7, ".weight") == 0) base.resize(base.size() - 7);
++        const char* sn = ktq_name(base + ".scale");
++        bool two = false;
++        RAD_ARCH_TRY(rad::arch::decl_w8h_views(b, name, sn, enc, rows, cols, wg, false, RAD_ACCESS_PER_TOKEN, shard, grp,
++                                               rp, &out->w_i8, &out->w_i8_scale, &two));
++        if (spanned && world > 1) {
++            const bool col = shard == RAD_SHARD_COL;
++            if (!col) {
++                RAD_ARCH_TRY(apply_row_span(out->w_i8, 1));
++                RAD_ARCH_TRY(apply_row_span(out->w_i8_scale, 1));
++            } else {
++                if (rad_weight_shard_span(b, out->w_i8, span_lo, span_hi) != RAD_OK) return RAD_E_SHAPE;
++                /* a one-level scale plane is [N, K / group]: a column span is cut in groups (LinearQ::declare) */
++                const bool by_group = col && !two;
++                if (rad_weight_shard_span(b, out->w_i8_scale, by_group ? span_lo / wg : span_lo,
++                                          by_group ? span_hi / wg : span_hi) != RAD_OK)
++                    return RAD_E_SHAPE;
++            }
++        }
++        out->is_i8 = true;
++        out->i8_group = wg;
++        out->name = ktq_name(name);
++        out->bits = 8;
++        std::snprintf(out->rate, sizeof out->rate, "i8");
++        if (ktq_act_of(name, out->act) != RAD_OK) return RAD_E_FORMAT;
++        out->codes_bytes = rows * cols;
++    } else if (status == RAD_OK && ktqi_encoding_is(&enc)) {
+         int m = 0, cb = 0, r16 = 0;
+         int64_t er = 0, ec = 0;
+         if (ktqi_encoding_read_r16(&enc, &m, &cb, &stacked, &er, &ec, &r16) != RAD_OK) {
+@@ -725,12 +805,87 @@ inline int64_t ktq_aq_xb_row_width(std::initializer_list<std::pair<int64_t, int>
+     return w;
+ }
+ 
+-/* Helper to declare projection op: ktqi_dense (if ktqi) or gemm_nt (if BF16). aq (a site that is on, so every consumer
+- * is an AQ weight): the op also reads the producer-quantised rows, its planes from aq_plane (ktqi_abi.h). */
++/* The int8 activation pair of a shared-input group whose weights are stock rotated-int8 (KtqDenseWeight::is_i8): one
++ * had_quant_act_i8g over the group's bf16 input `x` (the 128-wide Hadamard, then int8 with an f32 scale a (row, group)),
++ * written once for every member, as stock LinearQ reads a fed pair (rad_linear.h ActQ::q8_fed / q8_rot). A group is
++ * int8 as a whole or not at all: its members share one input and one quantiser, so a group mixing int8 with ktqi or
++ * bf16 members is refused by name (the allocation switches q / k / v, GDN qkv / z / ab together). Its producer writes
++ * the bf16 input as for a bf16 weight (the group's KtqAq site is off: its consumers are not ktqi A8 weights). */
++struct KtqI8In {
++    rad_op  op_q = 0;   /* 0: the group is not int8 */
++    rad_buf x = 0, q8 = 0, s8 = 0;
++    int64_t K = 0, group = 0;
++
++    /* `site` names the pair's buffers (`<site>.q8`, `<site>.s8`); x_buf [max_tok, K] bf16, the members' input. */
++    int declare(RadBuilder* b, const char* site, int64_t max_tok, int64_t K_in, rad_buf x_buf,
++                std::initializer_list<KtqDenseWeight*> ws) {
++        *this = KtqI8In{};
++        const KtqDenseWeight* i8w = nullptr;
++        const KtqDenseWeight* other = nullptr;
++        for (const KtqDenseWeight* w : ws) (w->is_i8 ? i8w : other) = w;
++        if (!i8w) return RAD_OK;
++        if (other) {
++            std::fprintf(stderr, "radiance: %s: %s: a shared-input group is int8 as a whole or not at all: '%s' is int8 "
++                                 "and a sibling is %s\n", ktq_log_tag(), site, i8w->name,
++                         other->is_ktq ? "a ktqi weight" : "bf16");
++            return RAD_E_FORMAT;
++        }
++        const int64_t wg = i8w->i8_group;
++        for (const KtqDenseWeight* w : ws) {
++            if (w->i8_group != wg) {
++                std::fprintf(stderr, "radiance: %s: %s: the group's int8 weights keep one scale a %lld and a %lld of K; "
++                                     "they read one activation pair\n", ktq_log_tag(), site, (long long)wg,
++                             (long long)w->i8_group);
++                return RAD_E_FORMAT;
++            }
++        }
++        if (!b || !site || !x_buf || max_tok <= 0 || K_in <= 0 || K_in % wg) return RAD_E_INVAL;
++        q8 = rad::arch::decl_b(b, ktq_name(std::string(site) + ".q8"), RAD_I8, { max_tok, K_in });
++        s8 = rad::arch::decl_b(b, ktq_name(std::string(site) + ".s8"), RAD_F32, { max_tok, K_in / wg });
++        if (!q8 || !s8) return RAD_E_INVAL;
++        const rad_op o = rad::arch::decl_quant_act(b, "had_quant_act_i8g", max_tok, K_in, (int)wg, x_buf, q8, s8);
++        if (!o || !rad_op_resolved(b, o)) {
++            std::fprintf(stderr, "radiance: %s: %s: int8 weights need had_quant_act_i8g (libr4d), which no loaded kernel "
++                                 "library serves\n", ktq_log_tag(), site);
++            return RAD_E_UNSUPPORTED;
++        }
++        op_q = o; x = x_buf; K = K_in; group = wg;
++        for (KtqDenseWeight* w : ws) { w->i8_q8 = q8; w->i8_s8 = s8; }
++        return RAD_OK;
++    }
++
++    /* The pair for rows [0, T) of x, after the producer wrote them and before the members read them. */
++    void issue(RadCtx* c, int64_t T) const {
++        using rad::arch::brow_slice;
++        if (op_q && T > 0)
++            RAD_ISSUE_N(c, op_q, T, brow_slice(x, 0, T, K), brow_slice(q8, 0, T, K), brow_slice(s8, 0, T, K / group));
++    }
++    /* ... for rows [r0, r0 + n), into the same rows of the pair (issue_ktq_proj_rows reads them there) */
++    void issue_rows(RadCtx* c, int64_t r0, int64_t n) const {
++        using rad::arch::brow_slice;
++        if (op_q && n > 0)
++            RAD_ISSUE_N(c, op_q, n, brow_slice(x, r0, n, K), brow_slice(q8, r0, n, K),
++                        brow_slice(s8, r0, n, K / group));
++    }
++};
++
++/* Helper to declare projection op: ktqi_dense (if ktqi), gemm_nt_q at i8a8h (a stock rotated-int8 weight, over its group's
++ * KtqI8In pair) or gemm_nt (if BF16). aq (a site that is on, so every consumer is an AQ weight): the op also reads the
++ * producer-quantised rows, its planes from aq_plane (ktqi_abi.h). */
+ inline rad_op decl_ktq_proj(RadBuilder* b, int64_t max_tok, int64_t N, int64_t K,
+                             const char* default_dtype, const KtqDenseWeight& wt,
+                             rad_buf in_act, rad_buf out_act,
+                             const KtqAq* site = nullptr, int aq_plane = 0) {
++    if (wt.is_i8) {
++        if (!wt.i8_q8 || !wt.i8_s8) {
++            std::fprintf(stderr, "radiance: %s: '%s' is an int8 weight in a place that serves only ktqi or bf16 weights "
++                                 "(no int8 activation pair is declared for it)\n", ktq_log_tag(), wt.name);
++            return 0;
++        }
++        (void)in_act;
++        return rad::arch::decl_gemm_q(b, max_tok, N, K, (int)wt.i8_group, "i8a8h", wt.w_i8, wt.w_i8_scale,
++                                      { wt.i8_q8, wt.i8_s8 }, out_act);
++    }
+     if (wt.is_ktq) {
+         std::vector<rad_weight> wts = { wt.w_codes, wt.w_suh, wt.w_svh };
+         if (wt.w_suh1) wts.push_back(wt.w_suh1);
+@@ -771,7 +926,7 @@ inline rad_op decl_ktq_proj(RadBuilder* b, int64_t max_tok, int64_t N, int64_t K
+  * the whole weight's (the replicated R16 head split over the ranks); no AQ. Issued as issue_ktq_proj issues the whole. */
+ inline rad_op decl_ktq_proj_span(RadBuilder* b, int64_t max_tok, int64_t N, int64_t K, const KtqDenseWeight& wt,
+                                  int64_t row0, int64_t rec_rows, rad_buf in_act, rad_buf out_act) {
+-    if (!wt.is_ktqi) return 0;
++    if (!wt.is_ktqi) return 0;   /* int8 and bf16 weights have no row span op */
+     std::vector<rad_weight> wts = { wt.w_codes, wt.w_suh, wt.w_svh };
+     if (wt.w_suh1) wts.push_back(wt.w_suh1);
+     RadParam params[] = {
+@@ -795,6 +950,11 @@ inline rad_op decl_ktq_proj_span(RadBuilder* b, int64_t max_tok, int64_t N, int6
+ inline void issue_ktq_proj(RadCtx* c, rad_op op, int64_t T,
+                            const KtqDenseWeight& wt, rad_buf in_act, rad_buf out_act, const KtqAq* aq = nullptr) {
+     /* RAD_ISSUE_N: the band is T's (the logits run at n_out rows, not the step's n_tok) */
++    if (wt.is_i8) {   /* the group's KtqI8In wrote the pair's rows [0, T); operands as LinearQ::step issues them */
++        RAD_ISSUE_N(c, op, T, rad::arch::brows(wt.i8_q8, T), rad::arch::brows(wt.i8_s8, T),
++                    RAD_W(wt.w_i8), RAD_W(wt.w_i8_scale), rad::arch::brows(out_act, T), RAD_NONE, RAD_NONE);
++        return;
++    }
+     if (wt.is_ktq && aq) {
+         RAD_ISSUE_N(c, op, T, rad::arch::brows(aq->x, T),
+                   RAD_W(wt.w_codes), RAD_W(wt.w_suh), RAD_W(wt.w_svh), wt.w_suh1 ? RAD_W(wt.w_suh1) : RAD_NONE,
+@@ -822,6 +982,12 @@ inline void issue_ktq_proj_rows(RadCtx* c, rad_op op, int64_t rows, int64_t r0,
+                                 int64_t out_r0 = -1) {
+     using rad::arch::brow_slice;
+     const int64_t yr0 = out_r0 >= 0 ? out_r0 : r0;
++    if (wt.is_i8) {   /* the group's KtqI8In wrote the pair's rows [r0, r0 + rows) (issue_rows) */
++        RAD_ISSUE_N(c, op, rows, brow_slice(wt.i8_q8, r0, rows, in_w),
++                    brow_slice(wt.i8_s8, r0, rows, in_w / wt.i8_group), RAD_W(wt.w_i8), RAD_W(wt.w_i8_scale),
++                    brow_slice(out_act, yr0, rows, out_w), RAD_NONE, RAD_NONE);
++        return;
++    }
+     if (wt.is_ktq && aq) {
+         const int64_t aw = aq->x_width > 0 ? aq->x_width : in_w;
+         RAD_ISSUE_N(c, op, rows, brow_slice(aq->x, r0, rows, aw),
+diff --git a/common/ktq_arch/rad_block_mlp_ktq.h b/common/ktq_arch/rad_block_mlp_ktq.h
+index 11182f8..e1a5719 100644
+--- a/common/ktq_arch/rad_block_mlp_ktq.h
++++ b/common/ktq_arch/rad_block_mlp_ktq.h
+@@ -45,6 +45,7 @@ struct MlpKTQ {
+     rad_weight w_norm = 0;
+     KtqDenseWeight wt_gate_up{}, wt_down{};
+     KtqAq aq_in{}, aq_down{};   /* AQ: the norm for gate_up (its two planes), silu_mul for down */
++    KtqI8In i8_in{}, i8_down{};   /* int8 weights (ktq_dense_op.h): gate_up's pair from h, down's from ffn */
+ 
+     rad_op op_norm = 0, op_gate_up = 0, op_act = 0, op_down = 0, op_ar = 0, op_add = 0;
+     rad_op op_addnorm = 0;   /* ktq_fuse.h addnorm: the previous block's add and this norm, 0 if not served */
+@@ -113,6 +114,7 @@ inline int MlpKTQ::declare(RadBuilder* b, Names& nm, const Geom& geom, int l, co
+                                0, w_norm, 0));
+     if (ktq_fuse_on(KTQ_FUSE_ADDNORM)) aq_in.declare_res(b, w.h);   /* the previous block's add (ktq_fuse.h) */
+     if (want_arn) op_arn = decl_ar_rmsnorm(b, g, w_norm, w.h, w.x, w.h);
++    RAD_ARCH_TRY(i8_in.declare(b, nm.f("blk.%d.ffn_in", l), g.max_tok, g.n_embd, w.h, {&wt_gate_up}));
+     op_gate_up = decl_ktq_proj(b, g.max_tok, 2 * g.n_ff, g.n_embd, g.dtype, wt_gate_up, w.h, w.gate_up, &aq_in, 0);
+ 
+     op_act = rw(b, RAD_OP(b, "silu_mul",
+@@ -123,6 +125,7 @@ inline int MlpKTQ::declare(RadBuilder* b, Names& nm, const Geom& geom, int l, co
+ 
+     RAD_ARCH_TRY(aq_down.declare(b, g.max_tok, g.n_ff, "silu_mul", 0.0, 0.0, g.act_dtype, {&wt_down}, w.aq, w.gate_up,
+                                  0, 0, 0));
++    RAD_ARCH_TRY(i8_down.declare(b, nm.f("blk.%d.ffn_down_in", l), g.max_tok, g.n_ff, w.ffn, {&wt_down}));
+     op_down = decl_ktq_proj(b, g.max_tok, g.n_embd, g.n_ff, g.dtype, wt_down, w.ffn, w.h, &aq_down, 0);
+ 
+     if (g.world > 1)
+@@ -167,9 +170,11 @@ inline void MlpKTQ::step_rows(RadCtx* c, int64_t T, bool pend, bool defer,
+         RAD_ISSUE_N(c, op_arn, T, brows(w.h, T), brows(w.x, T), RAD_W(w_norm), brows(w.h, T));
+     else
+         aqi = issue_in_norm(c, T, pend, op_add, op_addnorm, op_norm, aq_in, w.x, w.h, w_norm);
++    i8_in.issue(c, T);
+     issue_ktq_proj(c, op_gate_up, T, wt_gate_up, w.h, w.gate_up, aqi);
+     const KtqAq* aqd = aq_down.issue(c, T);
+     if (!aqd) RAD_ISSUE_N(c, op_act, T, brows(w.gate_up, T), brows(w.ffn, T));
++    i8_down.issue(c, T);
+     issue_ktq_proj(c, op_down, T, wt_down, w.ffn, w.h, aqd);
+     if (op_ar) {
+         if (beside && beside->op_pf && beside->w)
+diff --git a/plugins/qwen35_ktq/qwen35_ktq.cpp b/plugins/qwen35_ktq/qwen35_ktq.cpp
+index bb5fab4..7d3d474 100644
+--- a/plugins/qwen35_ktq/qwen35_ktq.cpp
++++ b/plugins/qwen35_ktq/qwen35_ktq.cpp
+@@ -1162,6 +1162,11 @@ static int declare(RadBuilder* b, const RadModelMeta* meta, const RadBuildCtx* c
+      * reads rank 0 only (KLD) and every rank samples the same full distribution (serve). */
+     RAD_ARCH_TRY(decl_ktq_weight(b, nm.f("output.weight"), g.n_vocab, g.n_embd,
+                                   RAD_SHARD_ROW, grp_model(), 0, nullptr, &m.wt_head, g.world));
++    if (m.wt_head.is_i8) {   /* the trunk's int8 groups only: the head writes f32 logits, which gemm_nt_q does not */
++        fprintf(stderr, "radiance: " QWEN35_KTQ_TAG ": 'output.weight' is an int8 weight; the head is served as a ktqi or "
++                        "bf16 weight\n");
++        return RAD_E_FORMAT;
++    }
+     const int64_t head_vocab = m.wt_head.replicated ? g.n_vocab_all : g.n_vocab;
+     m.b_logits  = decl_b(b, nm.f("logits"),   RAD_F32,     {g.max_logit_rows, head_vocab});
+     if (!m.b_logits) return RAD_E_INVAL;
+@@ -1722,12 +1727,14 @@ static void pipe_mlp_piece(RadCtx* c, const Model& m, const Layer& l, int64_t r0
+     if (!aqi)
+         RAD_ISSUE_N(c, l.mlp.op_norm, n, brow_slice(m.b_x, r0, n, g.n_embd),
+                     RAD_W(l.mlp.w_norm), brow_slice(m.b_h, r0, n, g.n_embd));
++    l.mlp.i8_in.issue_rows(c, r0, n);
+     issue_ktq_proj_rows(c, l.mlp.op_gate_up, n, r0, l.mlp.wt_gate_up, m.b_h, g.n_embd,
+                         m.b_mlp_gate_up, 2 * g.n_ff, aqi);
+     const KtqAq* aqd = l.mlp.aq_down.issue_rows(c, r0, n);
+     if (!aqd)
+         RAD_ISSUE_N(c, l.mlp.op_act, n, brow_slice(m.b_mlp_gate_up, r0, n, 2 * g.n_ff),
+                     brow_slice(m.b_ffn, r0, n, g.n_ff));
++    l.mlp.i8_down.issue_rows(c, r0, n);
+     issue_ktq_proj_rows(c, l.mlp.op_down, n, r0, l.mlp.wt_down, m.b_ffn, g.n_ff,
+                         m.b_h, g.n_embd, aqd);
+ }
+diff --git a/plugins/qwen35_ktq/rad_block_attn_gated_ktq.h b/plugins/qwen35_ktq/rad_block_attn_gated_ktq.h
+index 95679af..121347b 100644
+--- a/plugins/qwen35_ktq/rad_block_attn_gated_ktq.h
++++ b/plugins/qwen35_ktq/rad_block_attn_gated_ktq.h
+@@ -191,6 +191,7 @@ struct AttnGatedKTQ {
+     rad_weight w_norm = 0, w_q_norm = 0, w_k_norm = 0;
+     KtqDenseWeight wt_qg{}, wt_k{}, wt_v{}, wt_o{};
+     KtqAq aq_in{}, aq_o{};   /* AQ: the norm for q / k / v, the gate's mul for o */
++    KtqI8In i8_in{}, i8_o{};   /* int8 groups (ktq_dense_op.h): q / k / v's pair from h, o's from the gated attention */
+ 
+     rad_op op_norm = 0, op_qg = 0, op_kp = 0, op_vp = 0;
+     rad_op op_q_norm = 0, op_k_norm = 0, op_rope_q = 0, op_rope_k = 0;
+@@ -308,6 +309,7 @@ inline int AttnGatedKTQ::declare(RadBuilder* b, Names& nm, const Geom& geom, int
+                                w.aq, w.x, 0, w_norm, 0));
+     if (want_arn && (!aq_in.op || arn_aq)) op_arn = decl_ar_rmsnorm(b, g, w_norm, w.h, w.x, w.h);
+     if (ktq_fuse_on(KTQ_FUSE_ADDNORM)) aq_in.declare_res(b, w.h);   /* the previous block's add (ktq_fuse.h) */
++    RAD_ARCH_TRY(i8_in.declare(b, nm.f("blk.%d.attn_in", l), g.max_tok, g.n_embd, w.h, {&wt_qg, &wt_k, &wt_v}));
+     op_qg = decl_ktq_proj(b, g.max_tok, qg_dim, g.n_embd, g.dtype, wt_qg, w.h, w.qg, &aq_in,
+                            KtqAq::plane_of({&wt_qg, &wt_k, &wt_v}, &wt_qg));
+     op_kp = decl_ktq_proj(b, g.max_tok, kv_dim, g.n_embd, g.dtype, wt_k, w.h, w.k, &aq_in,
+@@ -409,6 +411,7 @@ inline int AttnGatedKTQ::declare(RadBuilder* b, Names& nm, const Geom& geom, int
+     }
+ 
+     RAD_ARCH_TRY(aq_o.declare(b, g.max_tok, q_dim, "mul", 0.0, 0.0, g.act_dtype, {&wt_o}, w.aq, w.attn, w.gate, 0, 0));
++    RAD_ARCH_TRY(i8_o.declare(b, nm.f("blk.%d.attn_o", l), g.max_tok, q_dim, w.attn, {&wt_o}));
+     op_o = decl_ktq_proj(b, g.max_tok, g.n_embd, q_dim, g.dtype, wt_o, w.attn, w.h, &aq_o, 0);
+ 
+     if (g.world > 1) {
+@@ -447,6 +450,7 @@ inline void AttnGatedKTQ::store_kv(RadCtx* c, const RadBatch* batch, bool pend,
+         RAD_ISSUE_N(c, op_arn, T, brows(w.h, T), brows(w.x, T), RAD_W(w_norm), brows(w.h, T));
+     else
+         aqi = issue_in_norm(c, T, pend, op_add, op_addnorm, op_norm, aq_in, w.x, w.h, w_norm);
++    i8_in.issue(c, T);
+     issue_ktq_proj(c, op_kp, T, wt_k, w.h, w.k, aqi);
+     issue_ktq_proj(c, op_vp, T, wt_v, w.h, w.v, aqi);
+     RAD_ISSUE_N(c, op_k_norm, T * g.n_head_kv,
+@@ -478,6 +482,7 @@ inline const KtqAq* AttnGatedKTQ::step_front(RadCtx* c, const RadBatch* batch, b
+     } else {
+         aqi = issue_in_norm(c, T, pend, op_add, op_addnorm, op_norm, aq_in, w.x, w.h, w_norm);
+     }
++    i8_in.issue(c, T);
+     issue_ktq_proj(c, op_qg, T, wt_qg, w.h, w.qg, aqi);
+     issue_ktq_proj(c, op_kp, T, wt_k,  w.h, w.k, aqi);
+     issue_ktq_proj(c, op_vp, T, wt_v,  w.h, w.v, aqi);
+@@ -559,6 +564,7 @@ inline const KtqAq* AttnGatedKTQ::step_front(RadCtx* c, const RadBatch* batch, b
+ 
+ inline void AttnGatedKTQ::step_back(RadCtx* c, const RadBatch* batch, int64_t T, const KtqAq* aqo, bool defer,
+                                     bool skip_ar) const {
++    i8_o.issue(c, T);
+     issue_ktq_proj(c, op_o, T, wt_o, w.attn, w.h, aqo);
+     const bool ar_folded = skip_ar || (ar_out && ar_wire_is_exact(g, T));
+     /* a fold the caller chose without ar_out (skip_ar: the dense trunk's next op_arn) keeps the prefetch beside the
+@@ -593,6 +599,7 @@ inline void AttnGatedKTQ::step_pieces(RadCtx* c, const RadBatch* batch, ArPieces
+         if (!aqi)
+             RAD_ISSUE_N(c, op_norm, n, brow_slice(w.x, r0, n, g.n_embd), RAD_W(w_norm),
+                         brow_slice(w.h, r0, n, g.n_embd));
++        i8_in.issue_rows(c, r0, n);
+         issue_ktq_proj_rows(c, op_qg, n, r0, wt_qg, w.h, g.n_embd, w.qg, qgw, aqi);
+         issue_ktq_proj_rows(c, op_kp, n, r0, wt_k,  w.h, g.n_embd, w.k,  kvw, aqi);
+         issue_ktq_proj_rows(c, op_vp, n, r0, wt_v,  w.h, g.n_embd, w.v,  kvw, aqi);
+@@ -625,6 +632,7 @@ inline void AttnGatedKTQ::step_pieces(RadCtx* c, const RadBatch* batch, ArPieces
+                 RAD_ISSUE_N(c, op_gate, n, brow_slice(w.attn, r0, n, qw),
+                             brow_slice(w.gate, r0, n, qw), brow_slice(w.attn, r0, n, qw));
+         }
++        i8_o.issue_rows(c, r0, n);
+         issue_ktq_proj_rows(c, op_o, n, r0, wt_o, w.attn, qw, w.h, g.n_embd, aqo);
+         if (p == 0) pieces->hand(r0, n);
+     }
+diff --git a/plugins/qwen35_ktq/rad_block_gdn_ktq.h b/plugins/qwen35_ktq/rad_block_gdn_ktq.h
+index 1be5324..a696ac5 100644
+--- a/plugins/qwen35_ktq/rad_block_gdn_ktq.h
++++ b/plugins/qwen35_ktq/rad_block_gdn_ktq.h
+@@ -85,6 +85,7 @@ struct GdnKTQ {
+     KtqDenseWeight wt_in{}, wt_z{}, wt_out{};
+     KtqDenseWeight wt_ab{};   /* fused layers: a | b | padding, a trellis weight in the qkv / z group */
+     KtqAq aq_in{};   /* AQ: the norm for qkv / z (and ssm_ab); h still written when plain a / b read it */
++    KtqI8In i8_in{}, i8_out{};   /* int8 groups (ktq_dense_op.h): qkv / z (/ ab)'s pair from h, out's from o */
+     rad_weight w_a = 0, w_b = 0;   /* the plain gate and beta projections */
+ 
+     rad_op op_norm = 0, op_in = 0, op_a = 0, op_b = 0, op_ab = 0, op_z = 0;
+@@ -183,9 +184,9 @@ inline int GdnKTQ::declare(RadBuilder* b, Names& nm, const Geom& geom, const Con
+          * 128 rows of GEMM, and the ops read the rank's gate and beta as column views of the full output (step). */
+         RAD_ARCH_TRY(decl_ktq_weight(b, nm.f("blk.%d.ssm_ab.weight", l), cfg.ab_rows, g.n_embd,
+                                       RAD_SHARD_NONE, grp_layer(l), 0, nullptr, &wt_ab, g.world));
+-        if (!wt_ab.is_ktq) {
+-            fprintf(stderr, "radiance: blk.%d.ssm_ab.weight is not an ktqi weight (the fused a | b is one jointly "
+-                             "quantized record)\n", l);
++        if (!wt_ab.is_ktq && !wt_ab.is_i8) {
++            fprintf(stderr, "radiance: blk.%d.ssm_ab.weight is not an ktqi weight or an int8 one (the fused a | b is one "
++                             "jointly quantized record)\n", l);
+             return RAD_E_FORMAT;
+         }
+     } else {
+@@ -228,6 +229,7 @@ inline int GdnKTQ::declare(RadBuilder* b, Names& nm, const Geom& geom, const Con
+         RAD_ARCH_TRY(aq_in.declare(b, g.max_tok, g.n_embd, "rmsnorm", g.eps, g.wadd, g.act_dtype,
+                                    {&wt_in, &wt_z, &wt_ab}, w.aq, w.x, 0, w_norm, 0));
+         if (ktq_fuse_on(KTQ_FUSE_ADDNORM)) aq_in.declare_res(b, w.h);   /* the previous block's add (ktq_fuse.h) */
++        RAD_ARCH_TRY(i8_in.declare(b, nm.f("blk.%d.ssm_in", l), g.max_tok, g.n_embd, w.h, {&wt_in, &wt_z, &wt_ab}));
+         op_in = decl_ktq_proj(b, g.max_tok, conv_dim, g.n_embd, g.dtype, wt_in, w.h, w.in, &aq_in,
+                                KtqAq::plane_of({&wt_in, &wt_z, &wt_ab}, &wt_in));
+         op_ab = decl_ktq_proj(b, g.max_tok, cfg.ab_rows, g.n_embd, g.dtype, wt_ab, w.h, w.ab, &aq_in,
+@@ -238,6 +240,7 @@ inline int GdnKTQ::declare(RadBuilder* b, Names& nm, const Geom& geom, const Con
+         RAD_ARCH_TRY(aq_in.declare(b, g.max_tok, g.n_embd, "rmsnorm", g.eps, g.wadd, g.act_dtype, {&wt_in, &wt_z}, w.aq,
+                                    w.x, 0, w_norm, w.h));
+         if (ktq_fuse_on(KTQ_FUSE_ADDNORM)) aq_in.declare_res(b, w.h);   /* the previous block's add (ktq_fuse.h) */
++        RAD_ARCH_TRY(i8_in.declare(b, nm.f("blk.%d.ssm_in", l), g.max_tok, g.n_embd, w.h, {&wt_in, &wt_z}));
+         op_in = decl_ktq_proj(b, g.max_tok, conv_dim, g.n_embd, g.dtype, wt_in, w.h, w.in, &aq_in,
+                                KtqAq::plane_of({&wt_in, &wt_z}, &wt_in));
+         /* a/b: plain bf16 projections, the GDN ops' separate gate and beta operands. */
+@@ -342,6 +345,7 @@ inline int GdnKTQ::declare(RadBuilder* b, Names& nm, const Geom& geom, const Con
+ 
+     /* out_proj has a single consumer with no fusable pre-op: skip KtqAq so T=1 decode keeps
+      * ktqi_dense's single-launch nt_pass DOT above K2 and prefill uses built-in actq. */
++    RAD_ARCH_TRY(i8_out.declare(b, nm.f("blk.%d.ssm_out_in", l), g.max_tok, v_dim, w.o, {&wt_out}));
+     op_out = decl_ktq_proj(b, g.max_tok, g.n_embd, v_dim, g.dtype, wt_out, w.o, w.h);
+ 
+     if (g.world > 1) {
+@@ -390,6 +394,7 @@ inline void GdnKTQ::step(RadCtx* c, const RadBatch* batch, bool pend, bool defer
+     } else {
+         aqi = issue_in_norm(c, T, pend, op_add, op_addnorm, op_norm, aq_in, w.x, w.h, w_norm);
+     }
++    i8_in.issue(c, T);
+     issue_ktq_proj(c, op_in, T, wt_in, w.h, w.in, aqi);
+     const bool fused = cfg.ab_rows > 0;
+     if (fused) {
+@@ -514,6 +519,7 @@ inline void GdnKTQ::step(RadCtx* c, const RadBatch* batch, bool pend, bool defer
+                     RAD_W(w_out_norm), brow_slice(w.o, DT, PT, v_dim));
+     }
+ 
++    i8_out.issue(c, T);
+     issue_ktq_proj(c, op_out, T, wt_out, w.o, w.h);
+     const bool ar_folded = skip_ar || (ar_out && ar_wire_is_exact(g, T));
+     /* a fold the caller chose without ar_out (skip_ar: the dense trunk's next op_arn) keeps the prefetch beside the
+@@ -552,6 +558,7 @@ inline void GdnKTQ::step_pieces(RadCtx* c, const RadBatch* batch, ArPieces* piec
+         if (!aqi)
+             RAD_ISSUE_N(c, op_norm, n, brow_slice(w.x, r0, n, g.n_embd), RAD_W(w_norm),
+                         brow_slice(w.h, r0, n, g.n_embd));
++        i8_in.issue_rows(c, r0, n);
+         issue_ktq_proj_rows(c, op_in, n, r0, wt_in, w.h, g.n_embd, w.in, conv_dim, aqi);
+         if (fused) {
+             issue_ktq_proj_rows(c, op_ab, n, r0, wt_ab, w.h, g.n_embd, w.ab, cfg.ab_rows, aqi);
+@@ -581,6 +588,7 @@ inline void GdnKTQ::step_pieces(RadCtx* c, const RadBatch* batch, ArPieces* piec
+         RAD_ISSUE_N(c, op_gnorm, n,
+                     brow_slice(w.o, r0, n, v_dim), brow_slice(w.z, r0, n, v_dim),
+                     RAD_W(w_out_norm), brow_slice(w.o, r0, n, v_dim));
++        i8_out.issue_rows(c, r0, n);
+         issue_ktq_proj_rows(c, op_out, n, r0, wt_out, w.o, v_dim, w.h, g.n_embd);
+         if (p == 0) pieces->hand(r0, n);
+     }
+diff --git a/plugins/qwen35_ktq/tests/qwen35_ktq_test.cpp b/plugins/qwen35_ktq/tests/qwen35_ktq_test.cpp
+index 142e031..25768b3 100644
+--- a/plugins/qwen35_ktq/tests/qwen35_ktq_test.cpp
++++ b/plugins/qwen35_ktq/tests/qwen35_ktq_test.cpp
+@@ -19,8 +19,9 @@
+  * normed input: the shared gate [1, n_embd], the stacked gate_up [2 n_ff, n_embd], down [n_embd, n_ff]) and
+  * everything else as the fakes do. The GDN's fused a | b (ssm_ab) is absent unless listed. r16: the rows are
+  * stored in R16 order (ktqi_encoding_make_r16; the head). bad_cb: a transform the read refuses, to drive the
+- * codebook class of the routed refusals. */
+-struct V3Weight { const char* name; int m, cb, stacked; int64_t rows, cols; int r16 = 0; int bad_cb = 0; };
++ * codebook class of the routed refusals. i8: the entry is radiance's own rotated int8 (i8a8h: int8 codes, a bf16 scale a
++ * (row, 128 of K), fwht128), served per tensor beside the ktqi weights (test_int8_records). */
++struct V3Weight { const char* name; int m, cb, stacked; int64_t rows, cols; int r16 = 0; int bad_cb = 0; int i8 = 0; };
+ static const V3Weight* V3_WEIGHTS = nullptr;
+ static int N_V3 = 0;
+ static int EXPERTS_PLAIN = 0;   /* the routed build's refusal class: the experts' encoding answers plain bf16 */
+@@ -43,6 +44,11 @@ static int test_weight_encoding(RadBuilder* b, const char* source, RadEncoding*
+             }
+             if (shape) { shape[0] = V3_WEIGHTS[i].rows; shape[1] = V3_WEIGHTS[i].cols; }
+             if (rank) *rank = 2;
++            if (V3_WEIGHTS[i].i8) {
++                *out = rad_enc_affine(RAD_I8, RAD_BF16, 1, 128);
++                rad_enc_copy_str(out->transform, "fwht128");
++                return RAD_OK;
++            }
+             const int s = V3_WEIGHTS[i].r16 ? ktqi_encoding_make_r16(V3_WEIGHTS[i].m, V3_WEIGHTS[i].cb, V3_WEIGHTS[i].stacked,
+                                                                      V3_WEIGHTS[i].rows, V3_WEIGHTS[i].cols, out)
+                                            : ktqi_encoding_make(V3_WEIGHTS[i].m, V3_WEIGHTS[i].cb, V3_WEIGHTS[i].stacked,
+@@ -121,6 +127,7 @@ static int test_weight_encoding(RadBuilder* b, const char* source, RadEncoding*
+ #undef QWEN35_KTQ_MOE
+ #undef rad_weight_encoding
+ 
++#include <algorithm>
+ #include <cassert>
+ #include <cstdio>
+ #include <cstdlib>
+@@ -4836,6 +4843,172 @@ void test_mainline_sync_and_p0_fixes() {
+     printf("  -> OK (draft_head_off, TP2 MTP r16 span, cvec_row_gates, TP2 step_pipelined T=1024)\n");
+ }
+ 
++
++/* Per-tensor stock int8 records (ktq_dense_op.h KtqI8In; w375): a 4-layer trunk of ktqi a8g128 weights where layer 0's
++ * GDN input group (ssm_qkv / ssm_z), its ssm_out and ffn_gate_up, and layer 3's attention input group (qg / k / v), its
++ * attn_output and ffn_down are radiance's rotated int8 (i8a8h). Declared: each int8 group's one had_quant_act_i8g over
++ * the group's bf16 input (6 groups), one gemm_nt_q at i8a8h a weight (9) reading that pair, the codes and scale views at
++ * the rank's extents (row parts kept), no AQ plane for those groups; the other weights keep ktqi_dense and their sites.
++ * Steps of 1, 16 and 1024 rows issue every pair before its readers, lint clean; TP2 the same. Refused by name: a group
++ * mixing int8 with ktqi, an int8 head. */
++void test_int8_records() {
++    printf("[TEST] Checking per-tensor int8 records: one quantiser a group, gemm_nt_q at i8a8h, TP2, refusals...\n");
++    static std::vector<V3Weight> v3;
++    static std::vector<std::string> names, keys_s;
++    static std::vector<const char*> keys, vals;
++    v3.clear(); names.clear(); keys_s.clear(); keys.clear(); vals.clear();
++    names.reserve(64);
++    struct Sh { const char* fmt; int64_t rows, cols; int stacked; };
++    const Sh gdn[] = { { "blk.%d.ssm_qkv.weight", 10240, 5120, 0 }, { "blk.%d.ssm_z.weight", 6144, 5120, 0 },
++                       { "blk.%d.ssm_out.weight", 5120, 6144, 0 } };
++    const Sh att[] = { { "blk.%d.attn_qg.weight", 12288, 5120, 0 }, { "blk.%d.attn_k.weight", 1024, 5120, 0 },
++                       { "blk.%d.attn_v.weight", 1024, 5120, 0 }, { "blk.%d.attn_output.weight", 5120, 6144, 0 } };
++    const Sh mlp[] = { { "blk.%d.ffn_gate_up.weight", 34816, 5120, 1 }, { "blk.%d.ffn_down.weight", 5120, 17408, 0 } };
++    const char* int8[] = { "blk.0.ssm_qkv.weight", "blk.0.ssm_z.weight", "blk.0.ssm_out.weight", "blk.0.ffn_gate_up.weight",
++                           "blk.3.attn_qg.weight", "blk.3.attn_k.weight", "blk.3.attn_v.weight", "blk.3.attn_output.weight",
++                           "blk.3.ffn_down.weight" };
++    std::vector<std::pair<const Sh*, int>> all;
++    for (int l = 0; l < 4; ++l) {
++        if (l == 3) for (const Sh& x : att) all.push_back({ &x, l });
++        else for (const Sh& x : gdn) all.push_back({ &x, l });
++        for (const Sh& x : mlp) all.push_back({ &x, l });
++    }
++    for (auto& e : all) {
++        char nm[96];
++        std::snprintf(nm, sizeof nm, e.first->fmt, e.second);
++        names.push_back(nm);
++        keys_s.push_back(std::string("ktq.act.") + nm);
++    }
++    for (size_t i = 0; i < all.size(); ++i) {
++        const Sh& x = *all[i].first;
++        int is8 = 0;
++        for (const char* n : int8) is8 |= names[i] == n;
++        v3.push_back({ names[i].c_str(), 64, KTQI_CB_MAD, x.stacked, x.rows, x.cols, 0, 0, is8 });
++        keys.push_back(keys_s[i].c_str());
++        vals.push_back("a8g128");
++    }
++    V3_WEIGHTS = v3.data(); N_V3 = (int)v3.size();
++    RadModelMeta m = make_qwen35_meta(4);
++    m.n_kv = (int)keys.size(); m.kv_key = keys.data(); m.kv_val = vals.data();
++    auto pint = [](const RecOp& op, const char* k, long long dflt) {
++        for (const auto& p : op.p) if (p.key == k) return (long long)p.ival;
++        return dflt;
++    };
++    auto pstr = [](const RecOp& op, const char* k) {
++        for (const auto& p : op.p) if (p.key == k) return p.sval;
++        return std::string();
++    };
++    auto buf_name = [](const RadBuilder& b, rad_buf h) { return h && h <= b.bufs.size() ? b.bufs[h - 1].name : std::string(); };
++    for (int world : { 1, 2 }) {
++        RadBuildCtx ctx = make_ctx(0, world, 4096, 262144);
++        RadBuilder b{};
++        assert(qwen35_ktq::declare(&b, &m, &ctx) == RAD_OK);
++        int n_q = 0, n_gq = 0, n_ktqi = 0;
++        for (const auto& op : b.ops) {
++            if (op.op == "had_quant_act_i8g") {
++                ++n_q;
++                assert(pint(op, "group", 0) == 128 && op.reads.size() == 1 && op.writes.size() == 2);
++                const std::string x = buf_name(b, op.reads[0]);
++                const long long n = pint(op, "n", 0);
++                assert((x == "h" && n == 5120) || (x == "attn_out" && n == 6144 / world) || (x == "gdn_o" && n == 6144 / world) ||
++                       (x == "ffn" && n == 17408 / world));
++            } else if (op.op == "gemm_nt_q") {
++                ++n_gq;
++                assert(pstr(op, "dtype") == "i8a8h" && pint(op, "group", 0) == 128 && op.w.size() == 2 && op.reads.size() == 2);
++                const auto& wc = b.weights[op.w[0] - 1];
++                const auto& ws = b.weights[op.w[1] - 1];
++                bool listed = false;
++                for (const char* n : int8) listed |= wc.name == n;
++                assert(listed && wc.d.dtype == RAD_I8 && wc.d.planes && !std::strcmp(wc.d.planes, "codes"));
++                assert(ws.d.dtype == RAD_BF16 && ws.d.planes && !std::strcmp(ws.d.planes, "scale") &&
++                       ws.name == wc.name.substr(0, wc.name.size() - 7) + ".scale" &&
++                       ws.d.shape[0] == wc.d.shape[0] && ws.d.shape[1] * 128 == wc.d.shape[1] &&
++                       ws.d.shard == wc.d.shard && ws.d.n_row_parts == wc.d.n_row_parts);
++                assert(pint(op, "N", 0) == wc.d.shape[0] && pint(op, "K", 0) == wc.d.shape[1]);
++                if (wc.name == "blk.0.ssm_qkv.weight")
++                    assert(wc.d.shard == RAD_SHARD_ROW && wc.d.n_row_parts == 3 && wc.d.shape[0] == 10240 / world &&
++                           wc.d.row_parts[2] == 6144 / world);
++                if (wc.name == "blk.0.ffn_gate_up.weight")
++                    assert(wc.d.n_row_parts == 2 && wc.d.row_parts[0] == 17408 / world && wc.d.shape[0] == 34816 / world);
++                if (wc.name == "blk.3.ffn_down.weight")
++                    assert(wc.d.shard == RAD_SHARD_COL && wc.d.shape[1] == 17408 / world && ws.d.shape[1] == 136 / world);
++                /* its input is the pair one had_quant_act_i8g writes */
++                int writers = 0;
++                for (const auto& q : b.ops)
++                    if (q.op == "had_quant_act_i8g" && q.writes[0] == op.reads[0] && q.writes[1] == op.reads[1]) ++writers;
++                assert(writers == 1);
++            } else if (op.op == qwen35_ktq::kKtqiDenseOp) {
++                ++n_ktqi;
++                const std::string w = b.weights[op.w[0] - 1].name;
++                for (const char* n : int8) assert(w != std::string(n) + ".record");
++            }
++        }
++        assert(n_q == 6 && n_gq == 9 && n_ktqi == 21 - 9);   /* the 12 other trunk weights; the head is bf16 here */
++        for (int64_t T : { (int64_t)1, (int64_t)16, (int64_t)1024 }) {
++            static std::vector<int32_t> toks;
++            toks.assign((size_t)T, 0);
++            static int32_t out1[1] = { 0 };
++            static int32_t cu[3];
++            cu[0] = 0; cu[1] = (int32_t)T; cu[2] = (int32_t)T;
++            RadCtx c{};
++            c.rank = 0;
++            c.world = world;
++            RadBatch batch{};
++            batch.n_tok = T; batch.n_seq = 1; batch.n_out = 1;
++            batch.token_ids = toks.data(); batch.out_ids = out1; batch.cu_seqlens = cu;
++            qwen35_ktq::step(&c, &batch);
++            int iq = 0, ig = 0;
++            std::vector<rad_buf> written;
++            for (const auto& is : c.issues) {
++                const auto* d = b.op_of(is.op);
++                if (!d) continue;
++                if (d->op == "had_quant_act_i8g") { ++iq; written.push_back(d->writes[0]); }
++                if (d->op == "gemm_nt_q") {
++                    ++ig;
++                    assert(std::find(written.begin(), written.end(), d->reads[0]) != written.end());   /* pair first */
++                }
++            }
++            assert(iq == 6 && ig == 9);
++            assert(report_lint(lint_step(b, { &c })) == 0);
++        }
++    }
++    printf("  -> OK (6 int8 groups: one had_quant_act_i8g each, 9 gemm_nt_q i8a8h over its pair, views at the rank's "
++           "extents; 1 / 16 / 1024 rows at TP1 and TP2, lint clean)\n");
++    {   /* a group mixing int8 with ktqi: refused by name */
++        for (auto& w : v3) if (!std::strcmp(w.name, "blk.0.ssm_z.weight")) w.i8 = 0;
++        RadBuildCtx ctx = make_ctx(0, 1, 4096, 262144);
++        RadBuilder b{};
++        int st = 0;
++        std::string err;
++        {
++            AbStderr ce;
++            st = qwen35_ktq::declare(&b, &m, &ctx);
++            err = ce.text();
++        }
++        for (auto& w : v3) if (!std::strcmp(w.name, "blk.0.ssm_z.weight")) w.i8 = 1;
++        assert(st == RAD_E_FORMAT && err.find("int8 as a whole") != std::string::npos &&
++               err.find("blk.0.ssm_qkv.weight") != std::string::npos);
++    }
++    {   /* an int8 head: refused by name */
++        static std::vector<V3Weight> vh;
++        vh = v3;
++        vh.push_back({ "output.weight", 64, KTQI_CB_MAD, 0, 248320, 5120, 0, 0, 1 });
++        V3_WEIGHTS = vh.data(); N_V3 = (int)vh.size();
++        RadBuildCtx ctx = make_ctx(0, 1, 4096, 262144);
++        RadBuilder b{};
++        int st = 0;
++        std::string err;
++        {
++            AbStderr ce;
++            st = qwen35_ktq::declare(&b, &m, &ctx);
++            err = ce.text();
++        }
++        assert(st == RAD_E_FORMAT && err.find("'output.weight' is an int8 weight") != std::string::npos);
++    }
++    printf("  -> OK (refused by name: ssm_qkv int8 beside a ktqi ssm_z, an int8 head)\n");
++    V3_WEIGHTS = nullptr; N_V3 = 0;
++}
++
+ int main() {
+     qwen35_ktq::fv_test_off() = true;   /* the tests below count the step's issues with every row through
+                                                   * the last layer; test_fv has FV-A3 on */
+@@ -4847,6 +5020,7 @@ int main() {
+     test_kernel_opts();
+     test_fuse();
+     test_ab();
++    test_int8_records();
+     test_tp();
+     test_moe_ktqi();
+     test_moe_ktqi_tp2();
+-- 
+2.56.0
+

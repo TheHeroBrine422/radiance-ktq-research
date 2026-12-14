@@ -30,6 +30,9 @@ Commands:
   splice BASE OUT ENC NAME... the same entries as plain bf16 [n, k] = bf16((codes * scale) F) (f32 products and sums); an
                            ssm_ab becomes the plain pair blk.L.ssm_a / ssm_b (its a and b rows: the form qwen35_ktq serves by
                            gemm_nt beside fused layers; a plain fused ab is not served).
+  transplant BASE OUT DONOR NAME...  OUT = BASE with each NAME's entry copied as stored from the container DONOR (e.g. the
+                           shipped 7.00's K7 / K7.5 records into the 2.50, the mad side of a speed pair on a 16 GB card).
+  extract SRC OUT NAME...  a small container holding only NAMES' entries of SRC (and SRC's tables), a donor to copy elsewhere.
   check BASE PACKED SPLICED NAME...   every other entry byte-identical (encoding, shape, planes) in both, metadata identical,
                            each int8 entry decodes to the splice's bf16 plane exactly; one JSON line.
 numpy only, except `enc gptq` (torch + rxq)."""
@@ -257,8 +260,9 @@ def check_groups(B, names):
 
 
 def rewrite(base, out, encdir, names, mode):
-    """mode 'i8': int8 records; 'bf16': the dequantised splice"""
+    """mode 'i8': int8 records; 'bf16': the dequantised splice; 'donor': the entries copied from the container `encdir`"""
     B = Rad(base)
+    Dn = Rad(encdir) if mode == "donor" else None
     for n in names:
         if n not in B.idx: raise SystemExit(f"{n}: not in {base}")
     check_groups(B, names)
@@ -281,13 +285,25 @@ def rewrite(base, out, encdir, names, mode):
     if mode == "i8":
         ienc, q_name = enc_of(I8_ENC), intern("rtn")
         q_opts = intern("codes=i8,group=128,scale=bf16,transform=fwht128")
-    else:
+    elif mode == "bf16":
         ienc, q_name, q_opts = enc_of(BF16_ENC), 0, 0
     want = set(names)
     dirs, planes, src, newdata, tail = [], [], [], {}, []
     for e in B.dir:
         d = dict(e)
         n = B.name(e)
+        if n in want and mode == "donor":   # the donor's entry as it is stored (encoding, shape, planes, quantizer strings)
+            de = Dn.dir[Dn.idx[n]]
+            assert Dn.shape(de)[:2] == B.shape(e)[:2], f"{n}: donor {Dn.shape(de)}, base {B.shape(e)}"
+            d.update({k: de[k] for k in ["rank", "s0", "s1", "s2", "s3", "s4", "s5", "n_planes", "bytes"]})
+            d.update(enc=enc_of(Dn.encs[de["enc"]]), quantizer=intern(Dn.s(de["quantizer"])), options=intern(Dn.s(de["options"])))
+            d["plane_first"] = len(planes)
+            for p_ in range(de["n_planes"]):
+                po, pn = Dn.plane(de, p_)
+                planes.append([po - de["offset"], pn])
+            src.append(("donor", de["offset"]))
+            dirs.append(d)
+            continue
         if n in want:
             codes, sc = load_entry(encdir, n)
             shp = B.shape(e)
@@ -366,12 +382,50 @@ def rewrite(base, out, encdir, names, mode):
         os.pwrite(fd, b"".join(encs), h["enc_off"])
         for i, d in enumerate(dirs):
             if src[i] is None: os.pwrite(fd, newdata[i], d["offset"])
+            elif isinstance(src[i], tuple): copy_range(Dn.f.fileno(), fd, src[i][1], d["offset"], d["bytes"])
             else: copy_range(B.f.fileno(), fd, src[i], d["offset"], d["bytes"])
         os.pwrite(fd, HDR.pack(*[h[k] for k in H]), 0)
         os.fsync(fd)
     os.rename(part, out)
     print(json.dumps({"out": out, "mode": mode, "entries": len(dirs), "rewritten": len(names), "file_bytes": h["file_bytes"],
                       "base_bytes": B.h["file_bytes"]}))
+
+
+def extract(src, out, names):
+    """a small container of `src`'s pre-data region and only NAMES' entries (the donor for `transplant` on another machine)"""
+    S = Rad(src)
+    keep = [S.dir[S.idx[n]] for n in names]
+    h = dict(S.h)
+    planes, dirs = [], []
+    pre = S.h["data_off"]
+    o = al(pre, ALIGN_SUB)
+    h["str_off"], h["str_bytes"] = o, len(S.strs); o = al(o + len(S.strs), ALIGN_SUB)
+    h["dir_off"], h["dir_count"] = o, len(keep); o = al(o + len(keep) * ENT.size, ALIGN_SUB)
+    h["plane_off"] = o
+    for e in keep:
+        d = dict(e); d["plane_first"] = len(planes)
+        for p in range(e["n_planes"]):
+            po, pn = S.plane(e, p); planes.append([po - e["offset"], pn])
+        dirs.append((d, e["offset"]))
+    h["plane_count"] = len(planes); o = al(o + len(planes) * PLN.size, ALIGN_SUB)
+    h["enc_off"], h["enc_count"] = o, len(S.encs); o = al(o + len(S.encs) * ENC_SIZE, ALIGN_SUB)
+    h["data_off"] = cur = al(o, ALIGN_POOL)
+    for d, _ in dirs:
+        cur = al(cur, ALIGN_UNIT)
+        for p in range(d["n_planes"]): planes[d["plane_first"] + p][0] += cur
+        d["offset"] = cur; cur += d["bytes"]
+    h["data_bytes"] = al(cur, ALIGN_UNIT) - h["data_off"]; h["file_bytes"] = h["data_off"] + h["data_bytes"]
+    with open(out + ".part", "wb") as fo:
+        fo.truncate(h["file_bytes"]); fd = fo.fileno()
+        copy_range(S.f.fileno(), fd, 0, 0, pre)
+        os.pwrite(fd, bytes(S.strs), h["str_off"])
+        os.pwrite(fd, b"".join(ENT.pack(*[d[k] for k in E]) for d, _ in dirs), h["dir_off"])
+        os.pwrite(fd, b"".join(PLN.pack(*p) for p in planes), h["plane_off"])
+        os.pwrite(fd, b"".join(S.encs), h["enc_off"])
+        for d, so in dirs: copy_range(S.f.fileno(), fd, so, d["offset"], d["bytes"])
+        os.pwrite(fd, HDR.pack(*[h[k] for k in H]), 0)
+    os.rename(out + ".part", out)
+    print(json.dumps({"extracted": out, "entries": len(dirs), "file_bytes": h["file_bytes"]}))
 
 
 def copy_range(fin, fout, src, dst, n):
@@ -446,5 +500,7 @@ if __name__ == "__main__":
     elif c == "keys": print(" ".join(k for n in a for k in keys_of(n)))
     elif c == "pack": rewrite(a[0], a[1], a[2], a[3:], "i8")
     elif c == "splice": rewrite(a[0], a[1], a[2], a[3:], "bf16")
+    elif c == "transplant": rewrite(a[0], a[1], a[2], a[3:], "donor")
+    elif c == "extract": extract(a[0], a[1], a[2:])
     elif c == "check": sys.exit(check(a[0], a[1], a[2], a[3:]))
     else: sys.exit(__doc__)

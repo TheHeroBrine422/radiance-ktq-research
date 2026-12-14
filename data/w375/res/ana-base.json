@@ -1,0 +1,21 @@
+{
+ "rows": 843275,
+ "scored_rows": 737597,
+ "docs": 642,
+ "docs_bitwise": 642,
+ "bitwise_all": true,
+ "max_abs_row_kl_diff": 0.0,
+ "max_abs_row_kl_diff_scored": 0.0,
+ "kl_scored_a": 0.044416175938827185,
+ "kl_scored_b": 0.044416175938827185,
+ "kl_rel_diff_b_over_a": 0.0,
+ "ratio_of_doc_sums": 1.0,
+ "ratio_ci90": [
+  1.0,
+  1.0
+ ],
+ "hl_doc_ratio": 1.0,
+ "docs_b_worse": 0,
+ "docs_b_better": 0,
+ "tier": "bitwise"
+}
