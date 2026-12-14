@@ -23,6 +23,10 @@ sweep's proposals (`rad-local/workers/out/w251.md` §1A); they are not in v4.md 
   closed form, 0.8B ~2 h); `v3/e3/settle/w91/exl3i-fields.md`. β = (W − Ŵ)μ per linear: 0.8B K3 −1.1 % (3 / 3 seeds, #120-03), +0.005 bpw,
   an add per linear unless fused; never on the 27B. Status: open; belongs next to v4.md §C phase 1 arms.
 - **Faraway F4: exact last-layer output Hessian** · old BACKLOG:415. Status: open, low.
+- **Low-rank-parameterised FTR (user 12-14: interested, later)** · train each freed tensor's update directly as ΔW = A·B (rank 1–16) jointly
+  with all scales, instead of a full ΔW; fewer degrees of freedom → less gradient noise (B_noise ≫ batch) and less over-fitting / long-chat harm per row.
+  Evidence so far is only **post-hoc SVD truncation** of a full, weights-only (scales-frozen) update (#327 E2, out44: rank-16 kept ~95 % of the
+  F2-CX gain with LC 1.17 vs 1.50; rank-1 60 %, LC 1.00) — training in low rank is untested. Decide after the w374 loop's curve vs FIN25.
 - **Low-rank error capture (I10)** · old TODO 11-01 ("fraction of tr(dW H dW^T) in the top 16 / 32 / 64 directions, ~10 tensors"). Status: open, low;
   IQR2 reports the low-rank shortcut as 1.2–1.5× params for 1 %.
 - **Deferred V3.5 list, never tested:** hidden-state error profile (I9), layer-cache evals (I12), SwiGLU epilogue fusion (I13), sequential
