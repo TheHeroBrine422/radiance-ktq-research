@@ -1,0 +1,56 @@
+[1/43] PASS          0.86 s  /data/w375/src/plugins/ktqi/embed_tq.hip
+[2/43] PASS          1.55 s  /data/w375/src/plugins/ktqi/embed_ktqi.hip
+[3/43] PASS          1.62 s  /data/w375/src/plugins/ktqi/ktqi_a8_gemm.hip
+[4/43] NO_KERNELS    0.73 s  /data/w375/src/plugins/ktqi/tests/embed_ktqi_gpu_test.hip
+[5/43] NO_KERNELS    0.82 s  /data/w375/src/plugins/ktqi/tests/bench_twopass.hip
+[6/43] PASS          1.92 s  /data/w375/src/plugins/ktqi/ktqi_rerank.hip
+[7/43] PASS          1.06 s  /data/w375/src/plugins/ktqi/tests/test_aq.hip
+[8/43] NO_KERNELS    0.68 s  /data/w375/src/plugins/ktqi/tests/test_ks.hip
+[9/43] NO_KERNELS    0.64 s  /data/w375/src/plugins/ktqi/tests/test_r16.hip
+[10/43] NO_KERNELS    0.72 s  /data/w375/src/plugins/ktqi/tests/test_rerank.hip
+[11/43] NO_KERNELS    1.49 s  /data/w375/src/plugins/ktqi/tests/test_moe.hip
+[12/43] NO_KERNELS    0.75 s  /data/w375/src/plugins/ktqi/tests/test_twopass.hip
+[13/43] PASS          3.38 s  /data/w375/src/plugins/ktqi/tests/ktqi_gpu_test.hip
+[14/43] NO_KERNELS    0.56 s  /data/w375/src/plugins/libr4d_bailing/tests/libr4d_bailing_gpu_test.hip
+[15/43] NO_KERNELS    0.73 s  /data/w375/src/plugins/libr4d_hy4flash/r4d_ar_entry.hip
+[16/43] PASS          2.06 s  /data/w375/src/plugins/libr4d_hy4flash/r4d_dsa.hip
+[17/43] NO_KERNELS    0.68 s  /data/w375/src/plugins/libr4d_hy4flash/r4d_keyed.hip
+[18/43] PASS          2.41 s  /data/w375/src/plugins/libr4d_hy4flash/r4d_model_bf16.hip
+[19/43] PASS          9.14 s  /data/w375/src/plugins/libr4d_bailing/r4d_router_group_scatter.hip
+[20/43] PASS          2.53 s  /data/w375/src/plugins/libr4d_hy4flash/r4d_moe_gather_i8g.hip
+[21/43] PASS          3.04 s  /data/w375/src/plugins/libr4d_hy4flash/r4d_quant_act_fp8.hip
+[22/43] PASS          6.16 s  /data/w375/src/plugins/libr4d_hy4flash/r4d_qsa_select_bf16.hip
+[23/43] NO_KERNELS    0.79 s  /data/w375/src/plugins/libr4d_hy4flash/tests/libr4d_hy4flash_gpu_test.hip
+[24/43] PASS         23.77 s  /data/w375/src/plugins/ktqi/ktqi_a8_prep.hip
+[25/43] NO_KERNELS    0.61 s  /data/w375/src/plugins/libr4d_qwen4_prefill/tests/libr4d_qwen4_prefill_gpu_test.hip
+[26/43] PASS          4.11 s  /data/w375/src/plugins/libr4d_qwen4moe/r4d_ar_hc_junction.hip
+[27/43] PASS         10.74 s  /data/w375/src/plugins/libr4d_qwen4_prefill/r4d_attn_qsa_pair_i8.hip
+[28/43] PASS          1.33 s  /data/w375/src/plugins/libr4d_qwen4moe/r4d_hc_junction_bf16.hip
+[29/43] PASS         26.53 s  /data/w375/src/plugins/libr4d_hy4flash/r4d_rowtopk_bf16.hip
+[30/43] NO_KERNELS    0.78 s  /data/w375/src/plugins/libr4d_qwen4moe/tests/libr4d_qwen4moe_gpu_test.hip
+[31/43] PASS         15.90 s  /data/w375/src/plugins/libr4d_qwen4moe/r4d_qsa_score_h16_bf16.hip
+[32/43] PASS          1.00 s  /data/w375/src/plugins/libr4d_ricursive/r4d_dflash_conv_fused.hip
+[33/43] PASS          1.00 s  /data/w375/src/plugins/libr4d_ricursive/r4d_dflash_conv_t4_g16_bf16.hip
+[34/43] PASS          7.52 s  /data/w375/src/plugins/libr4d_ricursive/r4d_attn_paged_gqa10.hip
+[35/43] PASS          1.14 s  /data/w375/src/plugins/libr4d_ricursive/r4d_swiglu_clamped.hip
+[36/43] NO_KERNELS    0.90 s  /data/w375/src/plugins/libr4d_ricursive/tests/libr4d_ricursive_gpu_test.hip
+[37/43] PASS          1.28 s  /data/w375/src/plugins/libr4d_ricursive/r4d_valres.hip
+[38/43] PASS        119.18 s  /data/w375/src/plugins/libr4d_hy4flash/r4d_ar_ihc_junction.hip
+[39/43] PASS        100.92 s  /data/w375/src/plugins/libr4d_qwen4moe/r4d_hc_bf16.hip
+[40/43] PASS        270.77 s  /data/w375/src/plugins/ktqi/ktqi_moe_mad_frac.hip
+[41/43] PASS        468.61 s  /data/w375/src/plugins/ktqi/ktqi_nt_mad_frac.hip
+[42/43] PASS        575.86 s  /data/w375/src/plugins/ktqi/ktqi_nt_mad_int.hip
+[43/43] PASS        833.92 s  /data/w375/src/plugins/ktqi/ktqi_moe_mad_int.hip
+radisa check-all summary
+  files       43
+  kernels     2729
+  PASS 29  FAIL 0  INCOMPLETE 0  NO_KERNELS 14
+  findings    0 error(s), 16 warning(s), 6789 note(s)
+  slowest files
+       833.92 s  PASS       /data/w375/src/plugins/ktqi/ktqi_moe_mad_int.hip
+       575.86 s  PASS       /data/w375/src/plugins/ktqi/ktqi_nt_mad_int.hip
+       468.61 s  PASS       /data/w375/src/plugins/ktqi/ktqi_nt_mad_frac.hip
+       270.77 s  PASS       /data/w375/src/plugins/ktqi/ktqi_moe_mad_frac.hip
+       119.18 s  PASS       /data/w375/src/plugins/libr4d_hy4flash/r4d_ar_ihc_junction.hip
+  -> exit 0 (--fail-on error)
+EXIT 0
