@@ -31,6 +31,10 @@ sweep's proposals (`rad-local/workers/out/w251.md` §1A); they are not in v4.md 
   ≈ one full freed tensor)** fits the same noise budget. Open: does a rank-r delta survive the trellis re-encode (fold W + A·B, requant) or is it
   snapped away below the step (check retention per tensor as in #295); else keep A·B as a runtime side-car (decode cost + format change).
   Prior art: QA-LoRA, LoftQ, PEQA / EfficientQAT (low-rank / scale-only QAT).
+  **Mode (user 12-14): fold** (re-encode W + A·B; no side-car) → all-400-at-once is out (nothing quantized left to compensate for).
+  **First test: set-size sweep** — tensors freed per round N = 4 / 8 / 16 / 32 (rank 16, spread over depth, joint with scales, equal rows),
+  read after re-encode: gain per round, requant retention (trained → re-encoded), LC-A; expect gain to rise with N until the freed set's own
+  re-encode error dominates. Prior hint (full rank, one seed, unverified): sp4 0.9546 beat sp8 0.9742 (#327 E5).
 - **Low-rank error capture (I10)** · old TODO 11-01 ("fraction of tr(dW H dW^T) in the top 16 / 32 / 64 directions, ~10 tensors"). Status: open, low;
   IQR2 reports the low-rank shortcut as 1.2–1.5× params for 1 %.
 - **Deferred V3.5 list, never tested:** hidden-state error profile (I9), layer-cache evals (I12), SwiGLU epilogue fusion (I13), sequential
