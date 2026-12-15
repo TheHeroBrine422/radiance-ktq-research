@@ -23,6 +23,12 @@ sweep's proposals (`rad-local/workers/out/w251.md` §1A); they are not in v4.md 
   closed form, 0.8B ~2 h); `v3/e3/settle/w91/exl3i-fields.md`. β = (W − Ŵ)μ per linear: 0.8B K3 −1.1 % (3 / 3 seeds, #120-03), +0.005 bpw,
   an add per linear unless fused; never on the 27B. Status: open; belongs next to v4.md §C phase 1 arms.
 - **Faraway F4: exact last-layer output Hessian** · old BACKLOG:415. Status: open, low.
+- **Encoder search beyond longer L (user + lead 12-15, for ktquant's modular tile searcher)** · complementary to L20 / L24 beam
+  (#355 gap to bound 0.07–0.10 bit; #357 mad L24 free at decode): (a) **list Viterbi + re-ranking** of the K best paths per tile under the
+  true objective (cross-tile / cross-column H_in ⊗ H_out terms that per-tile Viterbi ignores); (b) **2–3 iterative LDLQ + Viterbi passes**
+  (later tiles feed back into earlier choices); (c) **joint code ↔ scale alternation** (re-encode under refit / swj scales, refit again);
+  (d) stochastic / annealed path search; (e) stack / Fano decoding as a cheaper large-L search. Screen (a)–(c) on ~10 tensors by proxy error
+  per encode-second next to L20 / L24 beam, then KL on the winners.
 - **Low-rank-parameterised FTR (user 12-14: interested, later)** · train each freed tensor's update directly as ΔW = A·B (rank 1–16) jointly
   with all scales, instead of a full ΔW; fewer degrees of freedom → less gradient noise (B_noise ≫ batch) and less over-fitting / long-chat harm per row.
   Evidence so far is only **post-hoc SVD truncation** of a full, weights-only (scales-frozen) update (#327 E2, out44: rank-16 kept ~95 % of the
