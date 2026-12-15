@@ -23,6 +23,12 @@ sweep's proposals (`rad-local/workers/out/w251.md` §1A); they are not in v4.md 
   closed form, 0.8B ~2 h); `v3/e3/settle/w91/exl3i-fields.md`. β = (W − Ŵ)μ per linear: 0.8B K3 −1.1 % (3 / 3 seeds, #120-03), +0.005 bpw,
   an add per linear unless fused; never on the 27B. Status: open; belongs next to v4.md §C phase 1 arms.
 - **Faraway F4: exact last-layer output Hessian** · old BACKLOG:415. Status: open, low.
+- **Qronos revisited as an ablation (user 12-15; gated on ktquant for cheap encodes)** · vanilla Qronos lost twice here (#358: Q1 L0–7
+  +1–2 % KL, QF full depth ×3) and in keptn's paper-recipe run. Our arms ran `--hin` only (no H_out), no shrinkage, full-rank correction.
+  One factor at a time, layers 0–15, each read on F2-CX A / F2-XC A / LC-A against a plain re-encode on the same path (never judged on
+  residual-stream error): **A0** vanilla (reference) · **A1** + H_out weighting (the objective our encoder already uses, #298 −5.75 %) ·
+  **A2** + shrinkage s = 0.5 (F′ = (1−s)F + sI; distinct from the Hessian damping alpha) · **A3** + low-rank drift correction (top 16
+  directions) · **A4** best two · **A5** all three. Dead if A1–A3 are all negative; ~6 encode + swj + read cycles (~1 card-h each on ktquant).
 - **Encoder search beyond longer L (user + lead 12-15, for ktquant's modular tile searcher)** · complementary to L20 / L24 beam
   (#355 gap to bound 0.07–0.10 bit; #357 mad L24 free at decode): (a) **list Viterbi + re-ranking** of the K best paths per tile under the
   true objective (cross-tile / cross-column H_in ⊗ H_out terms that per-tile Viterbi ignores); (b) **2–3 iterative LDLQ + Viterbi passes**
