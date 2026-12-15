@@ -29,6 +29,10 @@ sweep's proposals (`rad-local/workers/out/w251.md` §1A); they are not in v4.md 
   residual-stream error): **A0** vanilla (reference) · **A1** + H_out weighting (the objective our encoder already uses, #298 −5.75 %) ·
   **A2** + shrinkage s = 0.5 (F′ = (1−s)F + sI; distinct from the Hessian damping alpha) · **A3** + low-rank drift correction (top 16
   directions) · **A4** best two · **A5** all three. Dead if A1–A3 are all negative; ~6 encode + swj + read cycles (~1 card-h each on ktquant).
+  Shrinkage value: A2 as a 3-point KL grid (s = 0.25 / 0.5 / 0.75); if it matters, a cross-validated s (estimate the correction on
+  calibration half A, score its prediction of half B with the H_out-weighted objective; CPU only) **per layer × input group** (the
+  correction F comes from the input moments, so tensors sharing an input — q/k/v, gate/up, GDN qkv/z — share its noise); per-tensor s only
+  if the H_out-weighted CV differs materially within a group. Any data-driven s must beat the best fixed s on F2.
 - **Encoder search beyond longer L (user + lead 12-15, for ktquant's modular tile searcher)** · complementary to L20 / L24 beam
   (#355 gap to bound 0.07–0.10 bit; #357 mad L24 free at decode): (a) **list Viterbi + re-ranking** of the K best paths per tile under the
   true objective (cross-tile / cross-column H_in ⊗ H_out terms that per-tile Viterbi ignores); (b) **2–3 iterative LDLQ + Viterbi passes**
