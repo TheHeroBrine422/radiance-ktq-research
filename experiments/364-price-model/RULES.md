@@ -73,4 +73,4 @@ in the fit; (b)'s candidate is a fresh object on the judge slices (the slices ha
 the untouched slice for it). No half B. No training in this experiment (training-context rule: not applicable).
 
 ## Amendments
-(none yet)
+12-15, after all 37 reads were read and the fit / validation (a) were run, no rule above changed. Added after the data, diagnostics only (not gates): `analyze364.py` (tables, band prices), `withinband364.py` (GLS of b from the 8 within-band mixes), the F2-XC A diagnostic and the `--noomega` comparison fit.

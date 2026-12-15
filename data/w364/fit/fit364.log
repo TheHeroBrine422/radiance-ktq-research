@@ -1,0 +1,6 @@
+full g2 hyper {'sa': 0.00033, 'sb': 0.35338, 'tau': 0.00244, 'sx': 0.00959} rhat {'sa': 1.004, 'sb': 1.003, 'tau': 1.005, 'sx': 1.009} heldout {'inside90': 5, 'r2': 0.815, 'rmse': 0.016, 'pi_halfwidth': 0.037}
+full g1 hyper {'sa': 0.00054, 'sb': 0.5128, 'tau': 0.00346, 'sx': 0.0064} rhat {'sa': 1.005, 'sb': 1.002, 'tau': 1.002, 'sx': 1.001} heldout {'inside90': 5, 'r2': 0.705, 'rmse': 0.02, 'pi_halfwidth': 0.042}
+full both hyper {'sa': 0.00042, 'sb': 0.28152, 'tau': 0.00197, 'sx': 0.00782} rhat {'sa': 1.009, 'sb': 1.006, 'tau': 1.016, 'sx': 1.005} heldout {'inside90': 5, 'r2': 0.867, 'rmse': 0.013, 'pi_halfwidth': 0.033}
+band g2 hyper {'sa': 0.00076, 'sx': 0.0302} rhat {'sa': 1.004, 'sx': 1.0} heldout {'inside90': 5, 'r2': 0.606, 'rmse': 0.023, 'pi_halfwidth': 0.06}
+grad g2 hyper {'sb': 0.53149, 'sx': 0.02263} rhat {'sb': 1.0, 'sx': 1.0} heldout {'inside90': 5, 'r2': 0.625, 'rmse': 0.022, 'pi_halfwidth': 0.044}
+bandgrad g2 hyper {'sa': 0.00039, 'sb': 0.41853, 'sx': 0.02106} rhat {'sa': 1.002, 'sb': 1.004, 'sx': 1.001} heldout {'inside90': 5, 'r2': 0.751, 'rmse': 0.018, 'pi_halfwidth': 0.045}
