@@ -1,0 +1,4 @@
+mixes ['H4', 'H5', 'W01', 'W02', 'W03', 'W04', 'W05', 'W06'] band sums max |sum Delta over band|/0.5: 0.5
+g2 b = 0.802 ± 0.554 (z 1.45); chi2 gain over c0-only 2.10 (1 dof)
+g1 b = 0.166 ± 0.141 (z 1.18); chi2 gain over c0-only 1.39 (1 dof)
+both [1.118 0.256] [0.583 0.148] chi2 gain 5.07

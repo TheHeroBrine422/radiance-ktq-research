@@ -1,0 +1,129 @@
+{
+ "credible_swaps": 425,
+ "greedy_disjoint": 7,
+ "candidates": {
+  "5": {
+   "swaps": [
+    [
+     "blk.2.ffn_gate_up.weight",
+     "blk.7.ffn_down.weight",
+     0.25,
+     0.5,
+     0.0032065391956234363,
+     0.9775
+    ],
+    [
+     "blk.22.ffn_gate_up.weight",
+     "blk.7.ffn_gate_up.weight",
+     0.25,
+     0.25,
+     0.002140826517404328,
+     0.9975
+    ],
+    [
+     "blk.37.ffn_down.weight",
+     "blk.62.ffn_gate_up.weight",
+     0.25,
+     0.125,
+     0.0017922136008695294,
+     0.985
+    ],
+    [
+     "blk.25.ffn_gate_up.weight",
+     "blk.8.ffn_gate_up.weight",
+     0.25,
+     0.25,
+     0.0015535611502534464,
+     0.965
+    ],
+    [
+     "blk.2.ssm_qkv.weight",
+     "blk.52.ssm_qkv.weight",
+     0.25,
+     0.25,
+     0.0015429243729317493,
+     0.9575
+    ]
+   ],
+   "joint_gain_mean": 0.010236064837082488,
+   "joint_gain_ci90": [
+    0.006075853909027363,
+    0.015077783806817242
+   ],
+   "joint_P_gain_pos": 1.0,
+   "byte_distance": 0.005550774526678141,
+   "net_bits_rel": 0.0,
+   "credible": true
+  },
+  "7": {
+   "swaps": [
+    [
+     "blk.2.ffn_gate_up.weight",
+     "blk.7.ffn_down.weight",
+     0.25,
+     0.5,
+     0.0032065391956234363,
+     0.9775
+    ],
+    [
+     "blk.22.ffn_gate_up.weight",
+     "blk.7.ffn_gate_up.weight",
+     0.25,
+     0.25,
+     0.002140826517404328,
+     0.9975
+    ],
+    [
+     "blk.37.ffn_down.weight",
+     "blk.62.ffn_gate_up.weight",
+     0.25,
+     0.125,
+     0.0017922136008695294,
+     0.985
+    ],
+    [
+     "blk.25.ffn_gate_up.weight",
+     "blk.8.ffn_gate_up.weight",
+     0.25,
+     0.25,
+     0.0015535611502534464,
+     0.965
+    ],
+    [
+     "blk.2.ssm_qkv.weight",
+     "blk.52.ssm_qkv.weight",
+     0.25,
+     0.25,
+     0.0015429243729317493,
+     0.9575
+    ],
+    [
+     "blk.2.ssm_z.weight",
+     "blk.51.attn_qg.weight",
+     0.25,
+     0.125,
+     0.0011971367895074814,
+     0.96
+    ],
+    [
+     "blk.25.ffn_down.weight",
+     "blk.9.ffn_gate_up.weight",
+     0.25,
+     0.125,
+     0.0010749235896725534,
+     0.9625
+    ]
+   ],
+   "joint_gain_mean": 0.012508125216262522,
+   "joint_gain_ci90": [
+    0.007537254688455451,
+    0.0179367084211206
+   ],
+   "joint_P_gain_pos": 1.0,
+   "byte_distance": 0.006540447504302926,
+   "net_bits_rel": 0.0,
+   "credible": true
+  }
+ },
+ "p": 0.95
+}
