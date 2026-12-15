@@ -1,0 +1,25 @@
+13:48:50 qad191.py {"out": "/data/q27/w343/reads/w364-H4", "model": "/data/q27/models/qwen38-27b-bf16", "level": "/data/q27/w364/mix/H4/final", "chunks": "@/data/q27/w214/chunks214.txt", "calib": "/data/q27/challenge/golden/calib", "pools": "/data/q27/w214/pools214.json", "pool": "train214", "genmask": "/data/q27/w214/genmask", "head": "/data/q27/w214/lv/2.50/head", "head_perm": "/data/q27/w214/lv/2.50/R16.npy", "dynamo_limit": 64, "short_decay": null, "short_decay_rows": 50000.0, "plan_ext": null, "plan231": null, "ext_root": null, "head_train": "none", "cap": 8192, "len": 2048, "V": 24, "Q": 1024, "budgets": "1e6,4e6,16e6,48e6", "decay_frac": 0.2, "lr": 0.001, "warmup": 8, "trust": 0.3, "seed": 0, "monitor": 0, "mon_every": 2000000.0, "save_every": 20, "build_group": 2, "gate": false, "profile": false, "bench": false, "a8": true, "a8_int8": true, "compile_scales": true, "lora": 0, "lr_lora": 0.0001, "fixed_eval": 0, "fe_every": 10, "fe_seed": 2181, "init": null, "conv": "shift", "max_steps": 0, "emb": null, "ab": "/data/q27/w214/lv/2.50/ab.safetensors", "mix50": null, "block_frac": 0.0, "block_lr": 0.001, "block_batch": 4096, "taps": null, "tap_weight": 0.0, "make_taps": null, "tapcal": 0, "check": false, "build_lock": "/data/q27/locks/trainbuild.lock", "factors": "all", "norms": false, "unshrink": null, "export_only": false, "eps": 1e-08, "compile_ew": true, "cap_keep": null, "cap_keep_len": 8192, "expandable_segments": false, "lr_layers": null, "clip_doc": 0.0, "ema_params": null, "snap_at": "none", "exact_ckpt_names": false, "gradnoise_from": 0, "gradnoise": 0, "wd": 0.0, "accum": 1, "rows": null, "order_seed": null, "warmup_frac": null, "train_layers": null, "train_tensors": null, "tie_groups": 1, "tie_layers": null, "lr_steps": null, "decay_shape": "linear", "hard_rows": 0.0, "hard_cap": 10.0, "cont": null, "fork_from": null, "decay_data": "mix", "save_at": null, "prompt_weight": 0.0, "local_mse": null, "local_taps": null, "tap_layers": null, "clip_gnorm": 0.0, "beta2": 0.99, "no_frozen_prefix": false, "mask": null, "remap": null, "remap_lr": null, "remap_round": false, "eval_only": "sets", "eval_cap": 0, "split_layers": 0, "pipeline": false, "pipe_xfer": "host", "state_budget_gb": 0.0, "card_mem_gb": 0.0, "state_card_gb": 0.0, "attn_gqa": false, "pipe_procs": 0, "stage_bounds": null, "budget_evict_first": false, "park_pool_gb": 0.0, "pool_strict": false, "evict_fit": false, "kl_keep": false, "kv_full": false, "state_early": false, "pipe_ahead": 0, "keep_act": null, "depth_test": 0, "free_key": null, "eval_sets": "f2cxA=/data/q27/pools338/cx/golden@/data/q27/pools314b/f2cxA.json,f2xcA=/data/q27/pools338/xc/golden@/data/q27/pools314b/f2xcA.json", "free_eff_lr": 0.0001, "bf16_layers": null, "bf16_exclude": null, "seg_kl_cap": 0.0, "worst_frac": 0.1, "worst_weight": 0.0} world 1
+13:48:53 shift conv / MLP silu * up compiled
+13:49:46 student built in 30 s: 400 linears (mad, 400 int8-exact), 5668864 values, alloc 25.35 GiB
+13:49:46 GDN a / b: /data/q27/w214/lv/2.50/ab.safetensors (96 tensors, rel diff vs the checkpoint median 0.0735, max 0.0832)
+13:49:46 QLinear scales compiled (a8 True, int8 True)
+13:50:07 f2cxA: doc 1 / 149: running KL 0.044451 over 16178 rows, 21 s
+13:53:16 f2cxA: doc 21 / 149: running KL 0.062386 over 257097 rows, 210 s
+13:53:59 f2cxA: doc 41 / 149: running KL 0.063732 over 309284 rows, 253 s
+13:54:17 f2cxA: doc 61 / 149: running KL 0.065254 over 334707 rows, 271 s
+13:54:34 f2cxA: doc 81 / 149: running KL 0.066445 over 349957 rows, 288 s
+13:54:42 f2cxA: doc 101 / 149: running KL 0.067061 over 359265 rows, 295 s
+13:54:47 f2cxA: doc 121 / 149: running KL 0.067219 over 362957 rows, 301 s
+13:54:52 f2cxA: doc 141 / 149: running KL 0.067494 over 365919 rows, 306 s
+13:54:54 f2cxA: doc 149 / 149: running KL 0.067500 over 366148 rows, 308 s
+13:54:54 EVAL DONE /data/q27/w343/reads/w364-H4/eval-f2cxA.json: KL 0.067500 over 366148 gen rows, 149 documents, 308.2 s
+13:55:05 f2xcA: doc 1 / 150: running KL 0.016740 over 15779 rows, 11 s
+13:57:24 f2xcA: doc 21 / 150: running KL 0.038252 over 201085 rows, 150 s
+13:58:03 f2xcA: doc 41 / 150: running KL 0.039962 over 254050 rows, 188 s
+13:58:23 f2xcA: doc 61 / 150: running KL 0.041793 over 280116 rows, 209 s
+13:58:37 f2xcA: doc 81 / 150: running KL 0.042766 over 295498 rows, 223 s
+13:58:46 f2xcA: doc 101 / 150: running KL 0.043298 over 306043 rows, 231 s
+13:58:52 f2xcA: doc 121 / 150: running KL 0.043510 over 315222 rows, 238 s
+13:58:57 f2xcA: doc 141 / 150: running KL 0.043713 over 320973 rows, 243 s
+13:59:00 f2xcA: doc 150 / 150: running KL 0.044173 over 322412 rows, 245 s
+13:59:00 EVAL DONE /data/q27/w343/reads/w364-H4/eval-f2xcA.json: KL 0.044173 over 322412 gen rows, 150 documents, 245.4 s
