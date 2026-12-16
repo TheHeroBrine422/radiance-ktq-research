@@ -1,0 +1,26 @@
+-- K2.25
+e_model.layers.39.self_attn.o_proj tiles  96.71%  suh  36.98% svh  76.93%  kt-last/first 100.0/ 86.6%
+uage_model.layers.10.mlp.down_proj tiles  90.67%  suh  22.18% svh  69.30%  kt-last/first 100.0/ 76.6%
+-- K2
+e_model.layers.39.self_attn.o_proj tiles  93.81%  suh  26.55% svh  76.17%  kt-last/first 100.0/ 88.4%
+uage_model.layers.10.mlp.down_proj tiles  89.12%  suh  18.54% svh  64.24%  kt-last/first 100.0/ 72.2%
+-- K3.375
+e_model.layers.39.self_attn.o_proj tiles  95.97%  suh  63.95% svh  85.45%  kt-last/first 100.0/ 89.8%
+uage_model.layers.10.mlp.down_proj tiles  87.18%  suh  36.14% svh  73.52%  kt-last/first 100.0/ 72.8%
+-- K4
+e_model.layers.39.self_attn.o_proj tiles  84.51%  suh  57.01% svh  71.25%  kt-last/first 100.0/ 65.3%
+uage_model.layers.10.mlp.down_proj tiles  83.83%  suh  47.81% svh  75.33%  kt-last/first 100.0/ 55.5%
+-- K2.625
+del.layers.20.linear_attn.out_proj tiles  97.45%  suh  58.07% svh  86.80%  kt-last/first 100.0/ 93.1%
+-- K2
+del.layers.20.linear_attn.out_proj tiles  97.72%  suh  43.44% svh  92.60%  kt-last/first 100.0/ 96.9%
+-- K3.375
+del.layers.20.linear_attn.out_proj tiles  85.46%  suh  42.97% svh  76.45%  kt-last/first  98.4/ 80.3%
+-- K4
+del.layers.20.linear_attn.out_proj tiles  85.39%  suh  56.80% svh  72.25%  kt-last/first 100.0/ 73.4%
+-- noblk K2
+ge_model.layers.3.self_attn.k_proj tiles  96.32%  suh  29.02% svh  83.79%  kt-last/first 100.0/ 89.1%
+-- noblk K3.375
+ge_model.layers.3.self_attn.k_proj tiles 100.00%  suh 100.00% svh 100.00%  kt-last/first 100.0/100.0%
+-- noblk K4
+ge_model.layers.3.self_attn.k_proj tiles  95.04%  suh  23.01% svh  75.68%  kt-last/first 100.0/ 85.9%

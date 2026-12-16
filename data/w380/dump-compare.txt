@@ -1,0 +1,25 @@
+L39o.K2.25
+  g_scale  ours 0.76262451796934061  ktq 0.76262456065301243  rel diff 5.597e-08
+  su   equal  15.59%  maxabs 9.313e-09  max rel 5.736e-07  ulp-ish mean rel 1.594e-07
+  sv   equal  24.59%  maxabs 4.768e-07  max rel 4.948e-07  ulp-ish mean rel 1.134e-07
+  reg  equal   7.32%  maxabs 3.338e-06  max rel 3.541e+00  ulp-ish mean rel 3.368e-06
+L10down.K2.25
+  g_scale  ours 0.7651547046878151  ktq 0.76515482731560935  rel diff 1.603e-07
+  su   equal   1.38%  maxabs 8.382e-09  max rel 7.327e-07  ulp-ish mean rel 2.773e-07
+  sv   equal  20.21%  maxabs 5.960e-07  max rel 5.928e-07  ulp-ish mean rel 1.419e-07
+  reg  equal   5.86%  maxabs 3.815e-06  max rel 1.752e+01  ulp-ish mean rel 3.844e-06
+L3k.K2
+  g_scale  ours 0.77617786884481332  ktq 0.77617887404382202  rel diff 1.295e-06
+  su   equal   0.00%  maxabs 4.098e-08  max rel 1.563e-06  ulp-ish mean rel 1.289e-06
+  sv   equal  29.10%  maxabs 4.768e-07  max rel 4.316e-07  ulp-ish mean rel 9.410e-08
+  reg  equal   0.47%  maxabs 7.629e-06  max rel 1.110e+00  ulp-ish mean rel 3.783e-06
+L20out.K3.375
+  g_scale  ours 0.73260779325566983  ktq 0.73261633496586631  rel diff 1.166e-05
+  su   equal   0.00%  maxabs 2.366e-07  max rel 1.211e-05  ulp-ish mean rel 1.169e-05
+  sv   equal  30.70%  maxabs 4.768e-07  max rel 4.671e-07  ulp-ish mean rel 9.262e-08
+  reg  equal   0.01%  maxabs 5.817e-05  max rel 9.359e-01  ulp-ish mean rel 1.346e-05
+L10down.K3.375
+  g_scale  ours 0.73515659407878642  ktq 0.7351644901504456  rel diff 1.074e-05
+  su   equal   0.00%  maxabs 1.695e-07  max rel 1.126e-05  ulp-ish mean rel 1.076e-05
+  sv   equal  20.21%  maxabs 5.960e-07  max rel 5.928e-07  ulp-ish mean rel 1.419e-07
+  reg  equal   0.01%  maxabs 5.722e-05  max rel 1.752e+01  ulp-ish mean rel 1.357e-05
