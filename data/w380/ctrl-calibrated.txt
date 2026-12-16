@@ -1,0 +1,5 @@
+e_model.layers.39.self_attn.o_proj tiles  80.26%  suh  19.45% svh  45.66%  kt-last/first 100.0/ 58.6%
+uage_model.layers.10.mlp.down_proj tiles  65.75%  suh  11.86% svh  29.94%  kt-last/first  99.4/ 34.7%
+e_model.layers.39.self_attn.o_proj tiles   6.85%  suh  22.17% svh  20.88%  kt-last/first  86.1/  0.0%
+uage_model.layers.10.mlp.down_proj tiles   3.15%  suh  13.77% svh  33.28%  kt-last/first  84.7/  0.0%
+del.layers.20.linear_attn.out_proj tiles   6.85%  suh  19.29% svh  19.00%  kt-last/first  86.0/  0.0%
