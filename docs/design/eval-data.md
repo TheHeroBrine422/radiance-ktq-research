@@ -202,3 +202,9 @@ The challenge scores mean KLD vs the bf16 model on a **private** corpus drawn li
 - **MoE routing floor (user 12-14):** on MoE models (e.g. Qwen4-35B-A3B) *any* numeric change — even 1-ulp noise or int8 on the token embedding — reads ~0.012 KL against an unperturbed record, because near-tie expert choices flip. Never read an MoE arm against its own control record as an absolute cost: report **excess over a floor arm** (paired per-document arm − floor), or compare arms with each other. w363 Qwen4 PLE reads (12-14) fell into this.
 
 - **Each training row is used at most once per model (user rule 12-15; also no second epoch within a run).** A level never trains again on documents it was already trained on. Runs starting from a trained level (V1.1 etc.) draw only from documents outside its training set (ledger / run manifests); runs from an untrained level (V1) may use any training-pool data. Every training brief states its data source and the exclusion check. Context: all FTR / heal screens 12-12 → 12-15 that started from V1.1 drew from its own finals corpus (w344), which explains their flat held-out monitors.
+
+## Long-document reads: scope (user 12-16)
+
+Long-document (64k–256k) judge reads are required for **training** changes (QAD / FTR move far more than PTQ) and release candidates, once per
+adoption candidate (not per screen). PTQ / format / allocation settings skip them, **except settings touching attention-sensitive paths**
+(e.g. GDN a / b, attention projection formats), which get one long-doc read as a double check before adoption.
