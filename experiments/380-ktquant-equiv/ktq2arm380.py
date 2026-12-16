@@ -8,7 +8,7 @@ import numpy as np, torch
 from safetensors import safe_open
 from safetensors.torch import save_file
 from rxq import qwen35, config as C, post, quant
-kd, arm = sys.argv[1], sys.argv[2]
+kd, arm = sys.argv[1], sys.argv[2]   # --partial: only the tensors ktqtrunk380.py has finished (test)
 q = f"{arm}/q"; os.makedirs(q, exist_ok=True)
 cfg = C.load(None); mad = C.mad_params(cfg); e_clip = cfg["post"]["c9"]["e_clip"]
 mp = json.load(open("/data/q27/w214/lv/2.50/map214.json"))["weights"]
@@ -21,13 +21,14 @@ for key in qwen35.trunk_keys(64):
     tf = f"{q}/t-{key}.safetensors"
     if os.path.exists(tf): continue
     d = f"{kd}/{key}"
+    if "--partial" in sys.argv and not os.path.exists(f"{d}/done"): continue
+    assert os.path.exists(f"{d}/done"), f"{key}: ktquant record missing"
     suh = torch.from_numpy(np.fromfile(f"{d}/r.k{Ks}.suh.f16", dtype=np.uint16).view(np.int16).copy()).view(torch.float16)
     svh = torch.from_numpy(np.fromfile(f"{d}/r.k{Ks}.svh.f16", dtype=np.uint16).view(np.int16).copy()).view(torch.float16)
     rec = np.fromfile(f"{d}/r.k{Ks}.record.u32", dtype=np.uint32)
     nt, kt, nw = svh.numel() // 16, suh.numel() // 16, int(round(8 * K))
     tr = np.ascontiguousarray(rec.reshape(nt, kt, nw).transpose(1, 0, 2)).view(np.int16).reshape(kt, nt, 2 * nw)
     with safe_open(f"{ref}/t-{key}.safetensors", "pt") as f: mul1 = f.get_tensor(f"{key}.mul1"); md = f.metadata()
-    assert tuple(f.get_slice(f"{key}.trellis").get_shape()) == (kt, nt, 2 * nw) if False else True
     tensors = {f"{key}.mul1": mul1, f"{key}.suh": suh, f"{key}.svh": svh, f"{key}.trellis": torch.from_numpy(tr)}
     md = dict(md, rxq_code="ktquant-c7c74eb", level=f"K{Ks}", K=Ks)
     al = C.c9_injob(cfg, key)
