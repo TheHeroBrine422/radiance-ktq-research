@@ -143,6 +143,7 @@ sweep's proposals (`rad-local/workers/out/w251.md` §1A); they are not in v4.md 
   EXL3 was no better than bf16 free-then-requant on single tensors (#240 P4–P6, untuned recipe); revisit only for MXFP4-native sources.
 
 ## MoE
+- **MoE allocation ideas (user 12-16, parked)** for B17 / DS4.1-F: (1) **≤ P distinct expert rates per layer** (= "pools" + expert→pool assignment; matches ktqi's rate cohorts): exact in the DP via per-layer enumeration of rate sets (9-rate menu, P 4 → 255 sets) + a restricted knapsack per set; RCO as two-level logits (rate set, expert→pool); test P = 1 / 2 / 4 at equal bytes vs the routing floor. Shared experts are their own (trunk-like) units. (2) **Drop an expert** (RCO's pruning mode, 0-byte option) — only with router masking (logit −∞, top-k picks the next expert), not a near-zero K (K0.125 would still be routed and hurt); runtime change in the MoE plugins, parked (user: runtime concerns). (3) **Host-placed cold experts** as a third menu choice; with (4) **decode time as RCO's second budget** (latency table per shape × rate × format at M 4–16), see v4.md allocation follow-up.
 - **Grouped-GEMM speed at small M per expert** · old BACKLOG:69 (and TODO 10-30). In prefill each expert sees only its routed tokens, so it is
   closer to bandwidth-bound than a dense linear; measure at realistic tokens per expert. Status: open (w208 has an expert bench).
 - **W4A4 for cold / robust experts, 8-bit for hot ones** · TODO 10-30 (user), w208 madpop4 / mad4. Status: open → pairs with v4 B17 / B18 (R3).
