@@ -1,0 +1,13 @@
+{
+ "/data/q27/w380/arms/KTQ/lv/trunk": {
+  "missing": [],
+  "extra": [],
+  "nonlayer_not_shipped": [],
+  "layer_issues": [],
+  "linears": 400,
+  "linears_trellis_changed": 400,
+  "outside_linear_tensors": 400,
+  "outside_linear_identical": 400,
+  "ok": true
+ }
+}
