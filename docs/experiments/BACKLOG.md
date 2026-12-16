@@ -86,6 +86,7 @@ sweep's proposals (`rad-local/workers/out/w251.md` §1A); they are not in v4.md 
   channels into the same slabs before a split. Input-side (column-block) allocation not measured.
 
 ## Quantizer & calibration
+- **GSQ (Gumbel-Softmax scalar quantization, 2604.18556)** — not for trellis codes; candidates: HEPH / MXFP4 experts baseline, a scalar-SOTA comparison point on our 27B KL judges. `docs/research/gsq.md`.
 - **RLVR QAT (user 12-04, low confidence).** RL with verifiable rewards on the quantized model to recover benchmark scores. Concerns: it
   optimizes away from the bf16 model (our product is fidelity, judged by KL); NVIDIA's QAD report found task-loss QAT breaks RL-trained
   models while KL distillation preserves them; rollouts are expensive; student-written data already measured weaker than teacher text
@@ -104,6 +105,7 @@ sweep's proposals (`rad-local/workers/out/w251.md` §1A); they are not in v4.md 
   **27B tested: #105, #165-D0**), B7 (permutation; #117 adopted, #106 dropped).
 
 ## Allocation & search
+- **RCO as the allocation gradient step (user 12-16; a competitor uses it)** — #17's blocker (no 27B backward) is gone; local option set (K ± ⅛…½), real-KL objective, exact byte budget, then local search; also MoE per-expert (B17). `docs/research/rco.md` addendum 12-16.
 - **Uncertainty-targeted probes** · old BACKLOG:757-760 (user 11-15). Bootstrap the consensus / curve model → per-tensor K band; ± probes at
   fixed size where the band is wide. Status: open, low (V4 search).
 - **QAD-aware search (V3.2 question)** · old BACKLOG:493-496. Re-price sensitivities after healing; weight QAD lr by M1 sensitivity. Inputs from the

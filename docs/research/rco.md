@@ -4,6 +4,18 @@
 > model-based local search) was **adopted** (#70); RCO itself was **dropped** (#17, numbers =
 > `../experiments/INDEX.md`). The RCO paper's digest is in the 2026-11 paper corpus (`2605.00649`).
 
+> **Addendum 2026-12-16 (user: a competing quant maker uses RCO).** The 10-30 blocker no longer holds: the QAD / FTR trainers
+> (qad3xx) run a differentiable 27B forward + backward on box2 (2 cards, ~11.5 GiB student with codes decoded on the fly), and
+> w364 already showed the first-order signal is real but band-level (price model R² 0.815 held-out; gradient price ×1.28 ± 0.30).
+> RCO is now the natural form of the planned **gradient step** of the allocation loop (v4.md §0): logits over a **local** option set
+> (each tensor's K and its ±⅛ … ±½ neighbours, 3–5 options, so the per-step weight traffic stays ~3–5× the student's), objective =
+> real KL vs bf16 on fit rows, exact byte budget (option cost = real bytes incl. scales, not k), Gumbel-STE + our MCKP DP in the
+> forward pass, then the existing local search. The manifold is a convenience (App. E.3: a tuned penalty is within 1.3 %); the value
+> is optimising the real, non-additive KL. Expected edge vs measured-price knapsack + local search: 0–4 % (their Qwen3-8B numbers),
+> largest at ≤ 2.5 bpw. Also applies to MoE per-expert allocation (B17, DS4.1-F) and as a ktquant search plugin. Judge on
+> F2-CX A / F2-XC A vs the knapsack allocation at equal bytes; fit rows only (training-row rule: each row once per model).
+
+
 *Date: 2026-10-30.*
 
 **Sources read:**
