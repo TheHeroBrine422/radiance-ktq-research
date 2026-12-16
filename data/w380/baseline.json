@@ -1340,5 +1340,88 @@
    }
   }
  },
- "notes": "ours-prod = rxq quant production recipe (#117 block order on); ours-noblk = same with quant.block_order.enable=false (readers only; writers equal ours-prod); ktq-signs = ktquant c7c74eb with our torch sign draws; ktq-own = ktquant with its splitmix64 signs. encode_s: ours = job wall (profiler on) minus save_wq stage, queue-contended box (load ~10); ktq = tool 'quantize' seconds. Metrics definitions: see bench380.py docstring."
+ "notes": "ours-prod = rxq quant production recipe (#117 block order on); ours-noblk = same with quant.block_order.enable=false (readers only; writers equal ours-prod); ktq-signs = ktquant c7c74eb with our torch sign draws; ktq-own = ktquant with its splitmix64 signs. encode_s: ours = job wall (profiler on) minus save_wq stage, queue-contended box (load ~10); ktq = tool 'quantize' seconds. Metrics definitions: see bench380.py docstring.",
+ "tiles_gaussian": {
+  "tiles": 16384,
+  "note": "16,384 N(0,1) tiles (1/16 half-integer tie tiles), box2 card 0, box loaded (load avg ~7-30); ktquant f16 search (qtf2 v11.8) vs our rxq engine tile search (exl3hash mad + qtf2 via Q.quantize_tiles_multigpu, includes its launch overhead); identical states and values on all tiles at every rate",
+  "rates": {
+   "2": {
+    "ours_tiles_per_s": 67463,
+    "ktq_f16_tiles_per_s": 93754,
+    "ktq_f32_ref_tiles_per_s": 5134,
+    "identical_tiles": 16384,
+    "mse": 0.06883904337882996
+   },
+   "2.125": {
+    "ours_tiles_per_s": 45371,
+    "ktq_f16_tiles_per_s": 47865,
+    "ktq_f32_ref_tiles_per_s": 5464,
+    "identical_tiles": 16384,
+    "mse": 0.05813430994749069
+   },
+   "2.25": {
+    "ours_tiles_per_s": 46402,
+    "ktq_f16_tiles_per_s": 48639,
+    "ktq_f32_ref_tiles_per_s": 5836,
+    "identical_tiles": 16384,
+    "mse": 0.04911665990948677
+   },
+   "2.5": {
+    "ours_tiles_per_s": 48744,
+    "ktq_f16_tiles_per_s": 88857,
+    "ktq_f32_ref_tiles_per_s": 6751,
+    "identical_tiles": 16384,
+    "mse": 0.035040464252233505
+   },
+   "3": {
+    "ours_tiles_per_s": 72085,
+    "ktq_f16_tiles_per_s": 101986,
+    "ktq_f32_ref_tiles_per_s": 8709,
+    "identical_tiles": 16384,
+    "mse": 0.01774098351597786
+   },
+   "3.75": {
+    "ours_tiles_per_s": 58027,
+    "ktq_f16_tiles_per_s": 95385,
+    "ktq_f32_ref_tiles_per_s": 9445,
+    "identical_tiles": 16384,
+    "mse": 0.006500567775219679
+   },
+   "4": {
+    "ours_tiles_per_s": 76581,
+    "ktq_f16_tiles_per_s": 93915,
+    "ktq_f32_ref_tiles_per_s": 9712,
+    "identical_tiles": 16384,
+    "mse": 0.004667193163186312
+   },
+   "5": {
+    "ours_tiles_per_s": 48457,
+    "ktq_f16_tiles_per_s": 90044,
+    "ktq_f32_ref_tiles_per_s": 11892,
+    "identical_tiles": 16384,
+    "mse": 0.0013302370207384229
+   },
+   "6.25": {
+    "ours_tiles_per_s": 24379,
+    "ktq_f16_tiles_per_s": 65503,
+    "ktq_f32_ref_tiles_per_s": 12759,
+    "identical_tiles": 16384,
+    "mse": 0.00035128742456436157
+   },
+   "7": {
+    "ours_tiles_per_s": 54610,
+    "ktq_f16_tiles_per_s": 93066,
+    "ktq_f32_ref_tiles_per_s": 13142,
+    "identical_tiles": 16384,
+    "mse": 0.00021774476044811308
+   },
+   "8": {
+    "ours_tiles_per_s": 43325,
+    "ktq_f16_tiles_per_s": 91461,
+    "ktq_f32_ref_tiles_per_s": 13139,
+    "identical_tiles": 16384,
+    "mse": 0.00019541362416930497
+   }
+  }
+ }
 }
