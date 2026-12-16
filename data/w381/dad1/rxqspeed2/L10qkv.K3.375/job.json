@@ -1,0 +1,28 @@
+{
+ "spec": {
+  "type": "rxq.quant",
+  "version": 1,
+  "level": "K3.375",
+  "K": 3.375,
+  "codebook": "mad",
+  "seed_offset": 7,
+  "keys": [
+   "model.language_model.layers.10.linear_attn.in_proj_qkv"
+  ],
+  "settings_stamp": "635bac026792784c",
+  "inputs": {
+   "ckpt": "/data/w381/pack/ckpt",
+   "hessians": "/data/w381/pack/hess",
+   "hin": null,
+   "wpre": null,
+   "hout": "/data/w381/pack/hout"
+  }
+ },
+ "settings_stamp": "635bac026792784c",
+ "code_stamp": "4ed92869d69552b9",
+ "kernels": "gpu",
+ "device": "AMD Radeon RX 9070 XT",
+ "host": null,
+ "tensors": 1,
+ "seconds": 4.8
+}

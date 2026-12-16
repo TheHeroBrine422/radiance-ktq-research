@@ -1,0 +1,21 @@
+exl3hash: A 0xd0474b B 0x2545f491, builds in /data/w299/build/exl3hash-d0474b-2545f491
+{"variant": "v10", "K": "2.5", "tiles": 64, "best_s": 0.0013, "tiles_per_s": 49337}
+{"variant": "v10", "K": "4", "tiles": 64, "best_s": 0.00072, "tiles_per_s": 89492}
+exl3hash: A 0xd0474b B 0x2545f491, builds in /data/w299/build/exl3hash-d0474b-2545f491
+{"variant": "v10", "K": "2.5", "tiles": 128, "best_s": 0.00225, "tiles_per_s": 56917}
+{"variant": "v10", "K": "4", "tiles": 128, "best_s": 0.00135, "tiles_per_s": 94938}
+exl3hash: A 0xd0474b B 0x2545f491, builds in /data/w299/build/exl3hash-d0474b-2545f491
+{"variant": "v10", "K": "2.5", "tiles": 320, "best_s": 0.00559, "tiles_per_s": 57244}
+{"variant": "v10", "K": "4", "tiles": 320, "best_s": 0.00333, "tiles_per_s": 96195}
+exl3hash: A 0xd0474b B 0x2545f491, builds in /data/w299/build/exl3hash-d0474b-2545f491
+{"variant": "v10", "K": "2.5", "tiles": 512, "best_s": 0.00892, "tiles_per_s": 57385}
+{"variant": "v10", "K": "4", "tiles": 512, "best_s": 0.00523, "tiles_per_s": 97828}
+exl3hash: A 0xd0474b B 0x2545f491, builds in /data/w299/build/exl3hash-d0474b-2545f491
+{"variant": "v10", "K": "2.5", "tiles": 1024, "best_s": 0.01776, "tiles_per_s": 57664}
+{"variant": "v10", "K": "4", "tiles": 1024, "best_s": 0.01072, "tiles_per_s": 95543}
+exl3hash: A 0xd0474b B 0x2545f491, builds in /data/w299/build/exl3hash-d0474b-2545f491
+{"variant": "v10", "K": "2.5", "tiles": 4096, "best_s": 0.07109, "tiles_per_s": 57617}
+{"variant": "v10", "K": "4", "tiles": 4096, "best_s": 0.04572, "tiles_per_s": 89586}
+exl3hash: A 0xd0474b B 0x2545f491, builds in /data/w299/build/exl3hash-d0474b-2545f491
+{"variant": "v10", "K": "2.5", "tiles": 16384, "best_s": 0.28855, "tiles_per_s": 56780}
+{"variant": "v10", "K": "4", "tiles": 16384, "best_s": 0.18294, "tiles_per_s": 89562}

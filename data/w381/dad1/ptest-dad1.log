@@ -1,0 +1,34 @@
+START 03:18:45
+ 03:18:45 up 24 days,  1:42,  0 users,  load average: 1.28, 0.92, 0.95
+== L7v blk.7.attn_v.weight [1024 x 5120] K=2.5 sigma=0.005
+{"weight":"blk.7.attn_v.weight","gpu":0,"k":2.5,"stacked":0,"codebook":"mad","proxy_err":8.582594e-03,"proxy_before":8.614578e-03,"sec":2.58,"viterbi_sec":0.24}
+{"weight":"blk.7.attn_v.weight","gpu":0,"k":2.5,"stacked":0,"codebook":"mad","proxy_err":8.582594e-03,"proxy_before":8.614578e-03,"sec":2.56,"viterbi_sec":0.24}
+  P0 old plugin run twice: IDENTICAL
+{"weight":"blk.7.attn_v.weight","gpu":0,"k":2.5,"stacked":0,"codebook":"mad","block_order":0,"hout":0,"proxy_err":8.582594e-03,"proxy_before":8.614578e-03,"sec":2.53,"viterbi_sec":0.24}
+  P1 new(block_order=off) == old plugin: IDENTICAL
+{"weight":"blk.7.attn_v.weight","gpu":0,"k":2.5,"stacked":0,"codebook":"mad","block_order":0,"hout":0,"proxy_err":8.582594e-03,"proxy_before":8.614578e-03,"sec":2.55,"viterbi_sec":0.24}
+  P1 new plugin run twice: IDENTICAL
+{"weight":"blk.7.attn_v.weight","gpu":0,"k":2.5,"stacked":0,"codebook":"mad","block_order":0,"hout":1,"proxy_err":9.736937e-03,"proxy_before":9.771118e-03,"sec":2.65,"viterbi_sec":0.24}
+  P2 plugin hout (order off) == tool --hout: DIFFERENT
+{"weight":"blk.7.attn_v.weight","gpu":0,"k":2.5,"stacked":0,"codebook":"mad","block_order":1,"hout":1,"proxy_err":9.555480e-03,"proxy_before":9.586526e-03,"sec":2.61,"viterbi_sec":0.24}
+  P3 plugin hout (default order) == tool (auto): DIFFERENT
+  P3 default order == order off: DIFFERENT (expected for a reader)
+"block_order":true
+== L39o blk.39.attn_o.weight [5120 x 6144] K=2.375 sigma=0.025
+{"weight":"blk.39.attn_o.weight","gpu":0,"k":2.375,"stacked":0,"codebook":"mad","proxy_err":1.868568e-02,"proxy_before":1.873209e-02,"sec":4.86,"viterbi_sec":2.23}
+{"weight":"blk.39.attn_o.weight","gpu":0,"k":2.375,"stacked":0,"codebook":"mad","proxy_err":1.868568e-02,"proxy_before":1.873209e-02,"sec":4.87,"viterbi_sec":2.23}
+  P0 old plugin run twice: IDENTICAL
+{"weight":"blk.39.attn_o.weight","gpu":0,"k":2.375,"stacked":0,"codebook":"mad","block_order":0,"hout":0,"proxy_err":1.868568e-02,"proxy_before":1.873209e-02,"sec":4.85,"viterbi_sec":2.23}
+  P1 new(block_order=off) == old plugin: IDENTICAL
+{"weight":"blk.39.attn_o.weight","gpu":0,"k":2.375,"stacked":0,"codebook":"mad","block_order":0,"hout":0,"proxy_err":1.868568e-02,"proxy_before":1.873209e-02,"sec":4.86,"viterbi_sec":2.23}
+  P1 new plugin run twice: IDENTICAL
+{"weight":"blk.39.attn_o.weight","gpu":0,"k":2.375,"stacked":0,"codebook":"mad","block_order":0,"hout":1,"proxy_err":1.846662e-02,"proxy_before":1.851481e-02,"sec":4.98,"viterbi_sec":2.24}
+  P2 plugin hout (order off) == tool --hout: DIFFERENT
+{"weight":"blk.39.attn_o.weight","gpu":0,"k":2.375,"stacked":0,"codebook":"mad","block_order":0,"hout":1,"proxy_err":1.846662e-02,"proxy_before":1.851481e-02,"sec":5.04,"viterbi_sec":2.24}
+  P3 plugin hout (default order) == tool (auto): DIFFERENT
+  P3 default order == order off: IDENTICAL (expected for a writer)
+"block_order":false
+== P4 stacked gate_up + hout (L10)
+{"weight":"blk.10.ffn_gate_up.weight","gpu":0,"k":2.125,"stacked":1,"codebook":"mad","block_order":0,"hout":1,"proxy_err":3.124976e-02,"proxy_before":3.130029e-02,"sec":18.57,"viterbi_sec":13.14}
+  P4 stacked gate half == tool gate: DIFFERENT 11837440 5918720
+END 03:20:31

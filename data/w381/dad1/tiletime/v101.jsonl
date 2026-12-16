@@ -1,0 +1,11 @@
+exl3hash: A 0xd0474b B 0x2545f491, builds in /data/w299/build/exl3hash-d0474b-2545f491
+{"variant": "v10", "K": "1.5", "tiles": 1024, "best_s": 0.02014, "tiles_per_s": 50849}
+{"variant": "v10", "K": "2.5", "tiles": 1024, "best_s": 0.01774, "tiles_per_s": 57732}
+{"variant": "v10", "K": "2.75", "tiles": 1024, "best_s": 0.01717, "tiles_per_s": 59624}
+{"variant": "v10", "K": "3.5", "tiles": 1024, "best_s": 0.01212, "tiles_per_s": 84517}
+{"variant": "v10", "K": "3.75", "tiles": 1024, "best_s": 0.01201, "tiles_per_s": 85263}
+{"variant": "v10", "K": "5", "tiles": 1024, "best_s": 0.02224, "tiles_per_s": 46041}
+{"variant": "v10", "K": "6", "tiles": 1024, "best_s": 0.01057, "tiles_per_s": 96866}
+{"variant": "v10", "K": "6.25", "tiles": 1024, "best_s": 0.03649, "tiles_per_s": 28063}
+{"variant": "v10", "K": "7", "tiles": 1024, "best_s": 0.01808, "tiles_per_s": 56644}
+{"variant": "v10", "K": "7.5", "tiles": 1024, "best_s": 0.03764, "tiles_per_s": 27204}

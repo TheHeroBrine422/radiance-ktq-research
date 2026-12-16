@@ -1,0 +1,23 @@
+START 02:38:06
+ 02:38:06 up 7 days, 18:04,  7 users,  load average: 41.04, 41.19, 40.84
+{"check":"codebook mad vs exl3i oracle","states":65536,"diff":0}
+{"check":"tile permutation, rate masks, f16","diff":0}
+{"check":"host search -> pack -> ktqi_decode_tile","tiles":8,"diff":0}
+{"check":"scale clamp","diff":0}
+{"check":"block order (#117): built-in order, validity, reader rules","diff":0}
+{"check":"tiles","K":2,"m":32,"ntry":1,"tiles":2048,"f32_s":0.387,"f32_tiles_per_s":5290,"host_tiles":16,"host_state_diff":0,"host_tile_diff":0,"host_cost_diff":0,"decode_diff":0,"mse_gauss":0.068786,"f16_s":0.0216,"f16_tiles_per_s":94706,"f16_decode_diff":0,"f16_rerun_diff":0,"f16_mse_gauss":0.068796,"f16_mse_over_f32":1.00014,"f16_identical_tiles":1663,"f16_tiles_better":57,"f16_tiles_worse":328}
+{"check":"tiles","K":2.5,"m":40,"ntry":1,"tiles":2048,"f32_s":0.296,"f32_tiles_per_s":6919,"host_tiles":16,"host_state_diff":0,"host_tile_diff":0,"host_cost_diff":0,"decode_diff":0,"mse_gauss":0.035007,"f16_s":0.0227,"f16_tiles_per_s":90131,"f16_decode_diff":0,"f16_rerun_diff":0,"f16_mse_gauss":0.035016,"f16_mse_over_f32":1.00025,"f16_identical_tiles":1633,"f16_tiles_better":54,"f16_tiles_worse":361}
+{"check":"tiles","K":4,"m":64,"ntry":1,"tiles":2048,"f32_s":0.191,"f32_tiles_per_s":10747,"host_tiles":16,"host_state_diff":0,"host_tile_diff":0,"host_cost_diff":0,"decode_diff":0,"mse_gauss":0.004673,"f16_s":0.0214,"f16_tiles_per_s":95618,"f16_decode_diff":0,"f16_rerun_diff":0,"f16_mse_gauss":0.004674,"f16_mse_over_f32":1.00025,"f16_identical_tiles":1623,"f16_tiles_better":27,"f16_tiles_worse":398}
+{"check":"block order identity == off, bit for bit","n":256,"k":5120,"K":2.5,"hout":false,"tile_cd":0,"pass":true}
+{"check":"block order changes the codes, repeat is the same bytes","pass":true,"repeat":true}
+{"check":"permuted record decodes to the reported proxy","proxy_reported":1.234034e-03,"proxy_record":1.234122e-03,"proxy_plain":1.204553e-03,"pass":true}
+{"check":"block order identity == off, bit for bit","n":256,"k":5120,"K":2.5,"hout":true,"tile_cd":0,"pass":true}
+{"check":"block order changes the codes, repeat is the same bytes","pass":true,"repeat":true}
+{"check":"permuted record decodes to the reported proxy","proxy_reported":1.392845e-03,"proxy_record":1.392896e-03,"proxy_plain":1.363576e-03,"pass":true}
+{"check":"block order identity == off, bit for bit","n":256,"k":5120,"K":3.375,"hout":true,"tile_cd":3,"pass":true}
+{"check":"block order changes the codes, repeat is the same bytes","pass":true,"repeat":true}
+{"check":"permuted record decodes to the reported proxy","proxy_reported":4.007979e-04,"proxy_record":4.008926e-04,"proxy_plain":3.970196e-04,"pass":true}
+{"check":"block order identity == off, bit for bit","n":128,"k":1280,"K":4,"hout":false,"tile_cd":0,"pass":true}
+{"check":"block order changes the codes, repeat is the same bytes","pass":true,"repeat":true}
+{"check":"permuted record decodes to the reported proxy","proxy_reported":3.462853e-04,"proxy_record":3.463832e-04,"proxy_plain":3.529936e-04,"pass":true}
+END 02:38:34

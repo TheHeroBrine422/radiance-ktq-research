@@ -1,0 +1,7 @@
+{"variant": "old", "K": "1.5", "tiles": 1024, "best_s": 0.06576, "tiles_per_s": 15572}
+{"variant": "old", "K": "2.5", "tiles": 1024, "best_s": 0.06312, "tiles_per_s": 16224}
+{"variant": "old", "K": "2.75", "tiles": 1024, "best_s": 0.06268, "tiles_per_s": 16338}
+{"variant": "old", "K": "3.5", "tiles": 1024, "best_s": 0.06219, "tiles_per_s": 16466}
+{"variant": "old", "K": "3.75", "tiles": 1024, "best_s": 0.06229, "tiles_per_s": 16439}
+{"variant": "old", "K": "5", "tiles": 1024, "best_s": 0.02224, "tiles_per_s": 46053}
+{"variant": "old", "K": "6", "tiles": 1024, "best_s": 0.02275, "tiles_per_s": 45020}

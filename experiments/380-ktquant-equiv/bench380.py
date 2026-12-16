@@ -22,6 +22,10 @@ REPO_DATA = os.path.join(HERE, "..", "..", "data", "w380")
 BASE = os.environ.get("W380_BASELINE", os.path.join(REPO_DATA, "baseline.json") if os.path.exists(os.path.join(REPO_DATA, "baseline.json")) else f"{W}/baseline.json")
 BSET = os.environ.get("W380_BENCHSET", os.path.join(REPO_DATA, "bench-set.json") if os.path.exists(os.path.join(REPO_DATA, "bench-set.json")) else f"{W}/bench-set.json")
 CK, HESS, HOUT = "/data/q27/models/qwen38-27b-bf16", "/data/q27/challenge/hessians/calib", "/data/q27/w210/hout/bn1920"
+# w381: another box (dad1) runs the set from a pack (experiments/381-ktquant-117/mkpack381.py): W380_CK / W380_HESS / W380_HOUT / W380_SIGNS / W380_PIPE (the rxq tree)
+CK, HESS, HOUT = os.environ.get("W380_CK", CK), os.environ.get("W380_HESS", HESS), os.environ.get("W380_HOUT", HOUT)
+SIGNS = os.environ.get("W380_SIGNS", f"{W}/signs")
+PIPE = os.environ.get("W380_PIPE", os.path.join(W, "code/tools/pipeline"))
 FAM = lambda key: __import__("rxq.qwen35", fromlist=["x"]).family(key)
 
 
@@ -91,7 +95,7 @@ def read_ktq(d, tag, K):
 
 def score(d, kind, variant, tags=None, ks=None):
     import torch
-    sys.path.insert(0, os.path.join(W, "code/tools/pipeline"))
+    sys.path.insert(0, PIPE)
     dev = torch.device("cuda", 0); cache = {}; res = {}
     bs, todo = load_set(tags, ks)
     for t, K in todo:
@@ -124,7 +128,7 @@ def compare(res, variant, ref):
 
 
 def encode(variant, label, tags, ks, rxq_args, card):
-    bs, todo = load_set(tags, ks); out = f"{W}/bench/{label}"; os.makedirs(out, exist_ok=True)
+    bs, todo = load_set(tags, ks); out = f"{os.environ.get('W380_BENCHDIR', W + '/bench')}/{label}"; os.makedirs(out, exist_ok=True)
     env = dict(os.environ, ROCR_VISIBLE_DEVICES=str(card)); env.pop("HIP_VISIBLE_DEVICES", None)
     byt = collections.OrderedDict()
     for t, K in todo: byt.setdefault(t["tag"], (t, []))[1].append(K)
@@ -134,19 +138,19 @@ def encode(variant, label, tags, ks, rxq_args, card):
                    "-o", out + "/K{K}", "--device", "0", "--seed-offset", "0"] + rxq_args
             subprocess.run(cmd, env=env, check=True, stdout=open(f"{out}/{tag}.log", "w"), stderr=subprocess.STDOUT)
         else:
-            tool = f"{W}/build/tool-signs/exl3v3_tool" if variant == "ktq" else f"{W}/build/tool-rocm/exl3v3_tool"
+            tool = os.environ.get("KTQ_TOOL") or (f"{W}/build/tool-signs/exl3v3_tool" if variant == "ktq" else f"{W}/build/tool-rocm/exl3v3_tool")   # KTQ_TOOL: another ktquant build (w381)
             e2 = dict(env, LD_LIBRARY_PATH="/opt/rocm/lib")
-            if variant == "ktq": e2["KTQ_SIGNS_DIR"] = f"{W}/signs/{tag}"
+            if variant == "ktq": e2["KTQ_SIGNS_DIR"] = f"{SIGNS}/{tag}"
             else: e2.pop("KTQ_SIGNS_DIR", None)
             os.makedirs(f"{out}/{tag}", exist_ok=True)
             cmd = [tool, "tensor", "--key", t["key"], "--hname", t["hname"], "--K", ",".join(kn(K) for K in Ks), "--warm", "--ckpt", CK, "--hess", HESS, "--hout", HOUT,
-                   "--scaled-hessian", "--sigma", str(t["sigma_reg"]), "--seed", "0", "--out", f"{out}/{tag}/r"] + (["--tile-cd", "3"] if t["tile_cd"] else [])
+                   "--scaled-hessian", "--sigma", str(t["sigma_reg"]), "--seed", "0", "--out", f"{out}/{tag}/r"] + (["--tile-cd", "3"] if t["tile_cd"] else []) + os.environ.get("KTQ_TOOL_ARGS", "").split()   # KTQ_TOOL_ARGS: extra tool flags, e.g. "--block-order off"
             subprocess.run(cmd, env=e2, check=True, stdout=open(f"{out}/{tag}/tool.jsonl", "w"), stderr=open(f"{out}/{tag}/tool.err", "w"))
     return out
 
 
 def baseline(outp):
-    sys.path.insert(0, os.path.join(W, "code/tools/pipeline"))
+    sys.path.insert(0, PIPE)
     ent = {}
     for name, d, kind in (("ours-prod", f"{W}/ours/prod", "rxq"), ("ours-noblk", f"{W}/ours/noblk", "rxq"), ("ktq-signs", f"{W}/ktq/signs", "ktq"), ("ktq-own", f"{W}/ktq/own", "ktq")):
         ent[name] = score(d, kind, name); print(name, len(ent[name]), "entries")

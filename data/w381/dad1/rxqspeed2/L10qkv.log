@@ -1,0 +1,11 @@
+[92mSuccessfully preprocessed all matching files.[0m
+[92mSuccessfully preprocessed all matching files.[0m
+[92mSuccessfully preprocessed all matching files.[0m
+exl3hash: A 0xd0474b B 0x2545f491, builds in /data/w299/build/exl3hash-d0474b-2545f491
+block order: installed (LDLQ first visits natural block 31, last 6)
+  model.language_model.layers.10.linear_attn.in_proj_qkv       K2.5 proxy 7.803e-03 7.1s
+{"spec": {"type": "rxq.quant", "version": 1, "level": "K2.5", "K": 2.5, "codebook": "mad", "seed_offset": 7, "keys": ["model.language_model.layers.10.linear_attn.in_proj_qkv"], "settings_stamp": "635bac026792784c", "inputs": {"ckpt": "/data/w381/pack/ckpt", "hessians": "/data/w381/pack/hess", "hin": null, "wpre": null, "hout": "/data/w381/pack/hout"}}, "settings_stamp": "635bac026792784c", "code_stamp": "4ed92869d69552b9", "kernels": "gpu", "device": "AMD Radeon RX 9070 XT", "host": null, "tensors": 1, "seconds": 7.1}
+  model.language_model.layers.10.linear_attn.in_proj_qkv       K3.375 proxy 2.335e-03 4.8s
+{"spec": {"type": "rxq.quant", "version": 1, "level": "K3.375", "K": 3.375, "codebook": "mad", "seed_offset": 7, "keys": ["model.language_model.layers.10.linear_attn.in_proj_qkv"], "settings_stamp": "635bac026792784c", "inputs": {"ckpt": "/data/w381/pack/ckpt", "hessians": "/data/w381/pack/hess", "hin": null, "wpre": null, "hout": "/data/w381/pack/hout"}}, "settings_stamp": "635bac026792784c", "code_stamp": "4ed92869d69552b9", "kernels": "gpu", "device": "AMD Radeon RX 9070 XT", "host": null, "tensors": 1, "seconds": 4.8}
+  model.language_model.layers.10.linear_attn.in_proj_qkv       K4 proxy 9.942e-04 3.8s
+{"spec": {"type": "rxq.quant", "version": 1, "level": "K4", "K": 4, "codebook": "mad", "seed_offset": 7, "keys": ["model.language_model.layers.10.linear_attn.in_proj_qkv"], "settings_stamp": "635bac026792784c", "inputs": {"ckpt": "/data/w381/pack/ckpt", "hessians": "/data/w381/pack/hess", "hin": null, "wpre": null, "hout": "/data/w381/pack/hout"}}, "settings_stamp": "635bac026792784c", "code_stamp": "4ed92869d69552b9", "kernels": "gpu", "device": "AMD Radeon RX 9070 XT", "host": null, "tensors": 1, "seconds": 3.8}

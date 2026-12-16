@@ -1,0 +1,12 @@
+[92mSuccessfully preprocessed all matching files.[0m
+[92mSuccessfully preprocessed all matching files.[0m
+Traceback (most recent call last):
+  File "/data/w381/code/experiments/381-ktquant-117/tiletime381.py", line 17, in <module>
+    Q.quantize_tiles_multigpu(x.clone(), qa); torch.cuda.synchronize()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/data/w299/exl3/exllamav3/modules/quant/exl3_lib/quantize.py", line 267, in quantize_tiles_multigpu
+    return quantize_tiles_frac(tiles, quant_args)
+  File "/data/w299/exl3/exllamav3/modules/quant/exl3_lib/quantize.py", line 145, in quantize_tiles_frac
+    ext.quantize_tiles_frac(tiles, quantized_tiles, quantized_idx, temp_costs, temp_edges, ka, mask)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: quantize_tiles_frac: no instance for (KA, MASK) = (6, 34952)
