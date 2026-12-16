@@ -1,0 +1,14 @@
+# tag key shipped_K   (shipped 2.50 allocation, /data/q27/w214/lv/2.50/map214.json)
+L3q    model.language_model.layers.3.self_attn.q_proj          2.25
+L3k    model.language_model.layers.3.self_attn.k_proj          2.0
+L7v    model.language_model.layers.7.self_attn.v_proj          2.0
+L39o   model.language_model.layers.39.self_attn.o_proj         2.25
+L10qkv model.language_model.layers.10.linear_attn.in_proj_qkv  2.0
+L10z   model.language_model.layers.10.linear_attn.in_proj_z    2.0
+L20out model.language_model.layers.20.linear_attn.out_proj     2.625
+L10gate model.language_model.layers.10.mlp.gate_proj           2.125
+L10up  model.language_model.layers.10.mlp.up_proj              2.125
+L10down model.language_model.layers.10.mlp.down_proj           2.25
+L50down model.language_model.layers.50.mlp.down_proj           3.0
+L50gate model.language_model.layers.50.mlp.gate_proj           2.625
+L35q   model.language_model.layers.35.self_attn.q_proj         2.5
