@@ -1,0 +1,5 @@
+plain L3k K5,5.5,6,6.5,7 rc=0 "quantize":0.460 "quantize":0.465 "quantize":0.447 "quantize":0.462 "quantize":0.453 
+plain L39o K5,5.5,6,6.5,7 rc=0 "quantize":1.925 "quantize":1.891 "quantize":1.817 "quantize":1.888 "quantize":1.855 
+plain L10gate K5,5.5,6,6.5,7 rc=0 "quantize":4.980 "quantize":4.931 "quantize":4.730 "quantize":4.907 "quantize":4.831 
+c512r2 L3k K5,5.5,6,6.5,7 rc=0 "quantize":2.695 "quantize":2.982 "quantize":3.416 "quantize":4.275 "quantize":6.083 
+c512r2 L39o K5,5.5,6,6.5,7 rc=0 "quantize":14.586 "quantize":16.201 "quantize":18.640 "quantize":23.244 "quantize":33.561 

@@ -1,0 +1,122 @@
+{
+ "golden": "golden-jc228",
+ "positions": 737597,
+ "docs": 642,
+ "base": "scores/base250.json.rows",
+ "base_kl": 0.04441621790560098,
+ "arms": {
+  "scores/psp-kv.json.rows": {
+   "kl": 0.04407089884990452,
+   "hl": 0.9990697048580485,
+   "ci90": [
+    0.9971151506945736,
+    1.0009560700130062
+   ],
+   "ratio_of_means": 0.9922253836103206,
+   "rom_ci90": [
+    0.9825599703483414,
+    1.0011914812844558
+   ],
+   "decision": "inconclusive",
+   "guard": {
+    "docs": 642,
+    "blow_gt1.5": 1,
+    "blow_gt2": 1,
+    "gain_lt1/1.5": 5,
+    "gain_lt1/2": 1,
+    "top_doc_share_of_abs_delta": 0.1217853489877545,
+    "worse_docs": 316,
+    "better_docs": 326
+   },
+   "tail_guard_fired": false,
+   "halves": {
+    "even": {
+     "hl": 0.9979898037859691,
+     "ci90": [
+      0.9952931712320863,
+      1.0007994047616395
+     ],
+     "rom": 0.9888100602454326,
+     "docs": 321
+    },
+    "odd": {
+     "hl": 1.0001381576177377,
+     "ci90": [
+      0.9972999671150812,
+      1.0030061795083962
+     ],
+     "rom": 0.995488417796416,
+     "docs": 321
+    }
+   },
+   "by_source": {
+    "finemath-4plus": {
+     "docs": 41,
+     "rows": 48228,
+     "base_kl": 0.05065781151836918,
+     "ratio_of_means": 0.9981984998540034
+    },
+    "fineweb-edu": {
+     "docs": 111,
+     "rows": 126008,
+     "base_kl": 0.0431657299026918,
+     "ratio_of_means": 1.0002317077074243
+    },
+    "fineweb2-hq": {
+     "docs": 69,
+     "rows": 63587,
+     "base_kl": 0.06444143614820627,
+     "ratio_of_means": 1.0005387219857005
+    },
+    "glaive-fc-v2": {
+     "docs": 35,
+     "rows": 4748,
+     "base_kl": 0.02798646596836238,
+     "ratio_of_means": 0.9730597650894198
+    },
+    "smoltalk2": {
+     "docs": 40,
+     "rows": 50567,
+     "base_kl": 0.041494402956737376,
+     "ratio_of_means": 1.007058487839131
+    },
+    "stackexchange": {
+     "docs": 51,
+     "rows": 42897,
+     "base_kl": 0.03775569752309308,
+     "ratio_of_means": 0.9919154545532953
+    },
+    "stackv2-edu": {
+     "docs": 102,
+     "rows": 78168,
+     "base_kl": 0.026407699230163253,
+     "ratio_of_means": 1.006219871740153
+    },
+    "the-stack-smol-xl": {
+     "docs": 22,
+     "rows": 38930,
+     "base_kl": 0.030783423939915587,
+     "ratio_of_means": 0.9810452601600448
+    },
+    "when2call": {
+     "docs": 22,
+     "rows": 618,
+     "base_kl": 0.06732303949186304,
+     "ratio_of_means": 0.9567325461547765
+    },
+    "wikimedia": {
+     "docs": 51,
+     "rows": 48900,
+     "base_kl": 0.04699428543085816,
+     "ratio_of_means": 1.0000034478670403
+    },
+    "wildchat": {
+     "docs": 30,
+     "rows": 24025,
+     "base_kl": 0.1049771722444264,
+     "ratio_of_means": 0.9018143072527285
+    }
+   }
+  }
+ }
+}

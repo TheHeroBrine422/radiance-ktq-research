@@ -1,0 +1,8 @@
+{"psp_selftest":"pass"}
+rc=0
+off: identical 12 different 0
+psp: identical 12 different 0
+plain L3k K1.5,6 rc=0 "quantize":2.712 "quantize":0.455 
+c512r2 L3k K1.5,6 rc=0 "quantize":5.090 "quantize":3.455 
+psp L3k K1.5,6 rc=0 "quantize":50.291 "quantize":3.817 
+RUN392 g1 new build-g1 DONE

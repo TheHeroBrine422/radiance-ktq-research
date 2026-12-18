@@ -1,0 +1,32 @@
+{
+ "blk.19.attn_v.weight": {
+  "record": true,
+  "suh": true,
+  "svh": true
+ },
+ "blk.3.attn_qg.weight": {
+  "record": true,
+  "suh": true,
+  "svh": true
+ },
+ "blk.47.attn_k.weight": {
+  "record": true,
+  "suh": true,
+  "svh": true
+ },
+ "blk.63.attn_v.weight": {
+  "record": true,
+  "suh": true,
+  "svh": true
+ },
+ "blk.7.attn_k.weight": {
+  "record": true,
+  "suh": true,
+  "svh": true
+ },
+ "blk.7.attn_output.weight": {
+  "record": true,
+  "suh": true,
+  "svh": true
+ }
+}

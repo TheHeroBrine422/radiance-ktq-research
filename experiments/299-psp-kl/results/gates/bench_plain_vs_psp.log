@@ -1,0 +1,10 @@
+[92mSuccessfully preprocessed all matching files.[0m
+[92mSuccessfully preprocessed all matching files.[0m
+[92mSuccessfully preprocessed all matching files.[0m
+exl3hash: A 0xd0474b B 0x2545f491, builds in /data/w299/build/exl3hash-d0474b-2545f491
+block order: installed (LDLQ first visits natural block 31, last 6)
+[92mSuccessfully preprocessed all matching files.[0m
+K2.0: plain     86546 tiles/s (0.0116 ms/tile)   psp     821 tiles/s (1.219 ms/tile)   x105
+K2.5: plain     58133 tiles/s (0.0172 ms/tile)   psp    1146 tiles/s (0.872 ms/tile)   x51
+K3.0: plain     89993 tiles/s (0.0111 ms/tile)   psp    1757 tiles/s (0.569 ms/tile)   x51
+K4.0: plain     97045 tiles/s (0.0103 ms/tile)   psp    3968 tiles/s (0.252 ms/tile)   x24

@@ -1,0 +1,19 @@
+10:08:20 card 3 plain L3k K1.25,1.5,1.75 rc=0 "quantize":0.849 "quantize":0.720 "quantize":0.697 
+10:08:38 card 3 plain L39o K1.25,1.5,1.75 rc=0 "quantize":3.332 "quantize":2.686 "quantize":2.588 
+10:08:56 card 3 plain L20out K1.25,1.5,1.75 rc=0 "quantize":3.342 "quantize":2.691 "quantize":2.593 
+10:09:13 card 3 c512r2-g3 L3k K1.25,1.5,1.75 rc=0 "quantize":3.668 "quantize":3.244 "quantize":2.957 
+10:09:54 STAGE st g3 DONE (card 2)
+10:10:38 card 3 c512r2-g3 L39o K1.25,1.5,1.75 rc=0 "quantize":21.174 "quantize":18.787 "quantize":17.083 
+10:12:02 card 3 c512r2-g3 L20out K1.25,1.5,1.75 rc=0 "quantize":21.230 "quantize":18.822 "quantize":17.124 
+10:12:19 card 3 c256r2-g3 L3k K1.25,1.5,1.75 rc=0 "quantize":3.600 "quantize":3.171 "quantize":2.886 
+10:13:37 card 3 c256r2-g3 L39o K1.25,1.5,1.75 rc=0 "quantize":19.573 "quantize":17.182 "quantize":15.503 
+10:14:55 card 3 c256r2-g3 L20out K1.25,1.5,1.75 rc=0 "quantize":19.606 "quantize":17.193 "quantize":15.524 
+10:15:08 card 3 c512r1-g3 L3k K1.25,1.5,1.75 rc=0 "quantize":2.352 "quantize":2.068 "quantize":1.911 
+10:16:00 card 3 c512r1-g3 L39o K1.25,1.5,1.75 rc=0 "quantize":12.503 "quantize":10.945 "quantize":10.050 
+10:16:52 card 3 c512r1-g3 L20out K1.25,1.5,1.75 rc=0 "quantize":12.525 "quantize":10.952 "quantize":10.060 
+10:19:29 card 3 psp L3k K1.25,1.5,1.75 rc=0 "quantize":63.153 "quantize":50.214 "quantize":42.118 
+10:19:29 STAGE loA g3 DONE (card 3)
+10:23:36 card 2 psp L39o K1.25,1.5,1.75 rc=0 "quantize":323.696 "quantize":269.997 "quantize":225.103 
+10:23:36 STAGE loB g3 DONE (card 2)
+10:33:08 card 3 psp L20out K1.25,1.5,1.75 rc=0 "quantize":322.267 "quantize":269.339 "quantize":224.364 
+10:33:08 STAGE loC g3 DONE (card 3)

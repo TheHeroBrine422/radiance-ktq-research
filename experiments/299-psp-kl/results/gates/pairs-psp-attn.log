@@ -1,0 +1,1 @@
+PAIR OK {"a": "rad/qwen3.8-27b-exl3-v3-2.50bpw.host-emb.rad", "b": "rads/psp-attn.rad", "weights": 1149, "identical": 1085, "arm_weights": 64, "arm_weights_changed": 64, "planes_changed": ["record", "suh", "svh"], "problems": 0}

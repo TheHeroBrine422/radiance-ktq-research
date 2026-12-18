@@ -1,0 +1,5 @@
+{"psp_selftest":"pass"}
+rc=0
+off: identical 12 different 0
+psp: identical 12 different 0
+RUN392 g4 new build-g4 DONE

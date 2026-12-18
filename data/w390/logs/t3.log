@@ -1,0 +1,14 @@
+== mode 2 M 512 rounds 1
+{"psp_tiles":2,"tiles":256,"identity_diffs":0,"rerun_diffs":0,"vloss_ratio":0.75749,"tiles_not_worse":256,"psp_tiles_per_s":6924.0,"pass":true}
+{"psp_tiles":2.25,"tiles":256,"identity_diffs":0,"rerun_diffs":0,"vloss_ratio":0.74992,"tiles_not_worse":256,"psp_tiles_per_s":13419.5,"pass":true}
+{"psp_tiles":2.5,"tiles":256,"identity_diffs":0,"rerun_diffs":0,"vloss_ratio":0.73678,"tiles_not_worse":256,"psp_tiles_per_s":15580.0,"pass":true}
+{"psp_tiles":3,"tiles":256,"identity_diffs":0,"rerun_diffs":0,"vloss_ratio":0.73411,"tiles_not_worse":256,"psp_tiles_per_s":18276.9,"pass":true}
+{"psp_tiles":3.375,"tiles":256,"identity_diffs":0,"rerun_diffs":0,"vloss_ratio":0.72329,"tiles_not_worse":256,"psp_tiles_per_s":16164.7,"pass":true}
+{"psp_tiles":4,"tiles":256,"identity_diffs":0,"rerun_diffs":0,"vloss_ratio":0.70718,"tiles_not_worse":256,"psp_tiles_per_s":12548.9,"pass":true}
+== mode 2 M 512 rounds 2
+{"psp_tiles":2,"tiles":256,"identity_diffs":7139,"rerun_diffs":0,"vloss_ratio":0.72346,"tiles_not_worse":256,"psp_tiles_per_s":5284.0,"pass":false}
+{"psp_tiles":2.25,"tiles":256,"identity_diffs":5547,"rerun_diffs":0,"vloss_ratio":0.72058,"tiles_not_worse":256,"psp_tiles_per_s":6312.2,"pass":false}
+{"psp_tiles":2.5,"tiles":256,"identity_diffs":7349,"rerun_diffs":0,"vloss_ratio":0.70939,"tiles_not_worse":256,"psp_tiles_per_s":5428.3,"pass":false}
+{"psp_tiles":3,"tiles":256,"identity_diffs":3677,"rerun_diffs":0,"vloss_ratio":0.70697,"tiles_not_worse":256,"psp_tiles_per_s":7459.4,"pass":false}
+{"psp_tiles":3.375,"tiles":256,"identity_diffs":4948,"rerun_diffs":0,"vloss_ratio":0.69434,"tiles_not_worse":256,"psp_tiles_per_s":6997.6,"pass":false}
+{"psp_tiles":4,"tiles":256,"identity_diffs":2933,"rerun_diffs":0,"vloss_ratio":0.68224,"tiles_not_worse":256,"psp_tiles_per_s":6990.5,"pass":false}

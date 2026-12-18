@@ -1,0 +1,366 @@
+{
+ "golden": "golden-public16k",
+ "positions": 714535,
+ "docs": 585,
+ "base": "scores/base250-public16k.json.rows",
+ "base_kl": 0.047833546179127,
+ "arms": {
+  "scores/psp-attn-public16k.json.rows": {
+   "kl": 0.048693534305679964,
+   "hl": 0.9991134288522057,
+   "ci90": [
+    0.995517185512368,
+    1.0025026806544888
+   ],
+   "ratio_of_means": 1.0179787658504866,
+   "rom_ci90": [
+    0.9971634991740588,
+    1.0418915069442458
+   ],
+   "decision": "inconclusive",
+   "guard": {
+    "docs": 585,
+    "blow_gt1.5": 8,
+    "blow_gt2": 2,
+    "gain_lt1/1.5": 5,
+    "gain_lt1/2": 2,
+    "top_doc_share_of_abs_delta": 0.464702706139283,
+    "worse_docs": 292,
+    "better_docs": 293
+   },
+   "tail_guard_fired": true,
+   "halves": {
+    "even": {
+     "hl": 0.9982088730751962,
+     "ci90": [
+      0.9929203266976426,
+      1.0033697944751532
+     ],
+     "rom": 0.9998777699578086,
+     "docs": 293
+    },
+    "odd": {
+     "hl": 0.9999257493898394,
+     "ci90": [
+      0.995364062273916,
+      1.0044863255090246
+     ],
+     "rom": 1.031701887346578,
+     "docs": 292
+    }
+   },
+   "by_source": {
+    "doab": {
+     "docs": 15,
+     "rows": 29225,
+     "base_kl": 0.04124779059362813,
+     "ratio_of_means": 1.0012986379855313
+    },
+    "finemath-4plus": {
+     "docs": 28,
+     "rows": 37008,
+     "base_kl": 0.044265563024965975,
+     "ratio_of_means": 1.0036597395009903
+    },
+    "fineweb-edu": {
+     "docs": 101,
+     "rows": 113344,
+     "base_kl": 0.04242482779314829,
+     "ratio_of_means": 0.9971603479757526
+    },
+    "fineweb2-hq": {
+     "docs": 69,
+     "rows": 76932,
+     "base_kl": 0.06876724449503707,
+     "ratio_of_means": 0.9981116707768007
+    },
+    "glaive-fc-v2": {
+     "docs": 38,
+     "rows": 5176,
+     "base_kl": 0.029477406456884767,
+     "ratio_of_means": 0.9777951743643885
+    },
+    "hermes-fc": {
+     "docs": 17,
+     "rows": 6420,
+     "base_kl": 0.010157792298301126,
+     "ratio_of_means": 0.9459046844861853
+    },
+    "smoltalk2": {
+     "docs": 27,
+     "rows": 46990,
+     "base_kl": 0.028097865972099064,
+     "ratio_of_means": 1.0187358195972167
+    },
+    "stackexchange": {
+     "docs": 54,
+     "rows": 41522,
+     "base_kl": 0.03790469089785276,
+     "ratio_of_means": 0.9921280749791265
+    },
+    "stackv2-edu": {
+     "docs": 97,
+     "rows": 74016,
+     "base_kl": 0.021167554736422248,
+     "ratio_of_means": 1.0043001152380195
+    },
+    "the-stack-smol-xl": {
+     "docs": 23,
+     "rows": 38449,
+     "base_kl": 0.022326757229010834,
+     "ratio_of_means": 0.9926499093377199
+    },
+    "wikimedia": {
+     "docs": 33,
+     "rows": 43130,
+     "base_kl": 0.04816518528581457,
+     "ratio_of_means": 1.0026537592204932
+    },
+    "wildchat": {
+     "docs": 25,
+     "rows": 25759,
+     "base_kl": 0.24861650138584837,
+     "ratio_of_means": 1.1016013533362767
+    }
+   }
+  },
+  "scores/psp-attn-z-public16k.json.rows": {
+   "kl": 0.046776501019917475,
+   "hl": 0.9970245238535429,
+   "ci90": [
+    0.9923352941438474,
+    1.001869006055101
+   ],
+   "ratio_of_means": 0.9779015932615343,
+   "rom_ci90": [
+    0.9592634903958057,
+    0.9964600098030999
+   ],
+   "decision": "inconclusive",
+   "guard": {
+    "docs": 585,
+    "blow_gt1.5": 5,
+    "blow_gt2": 2,
+    "gain_lt1/1.5": 11,
+    "gain_lt1/2": 5,
+    "top_doc_share_of_abs_delta": 0.3170188764157694,
+    "worse_docs": 280,
+    "better_docs": 305
+   },
+   "tail_guard_fired": true,
+   "halves": {
+    "even": {
+     "hl": 0.9978185984638115,
+     "ci90": [
+      0.9910229844626941,
+      1.0046946619338724
+     ],
+     "rom": 0.9929087788271518,
+     "docs": 293
+    },
+    "odd": {
+     "hl": 0.9963655683903789,
+     "ci90": [
+      0.9900486896605128,
+      1.0029395395014795
+     ],
+     "rom": 0.9665240186765537,
+     "docs": 292
+    }
+   },
+   "by_source": {
+    "doab": {
+     "docs": 15,
+     "rows": 29225,
+     "base_kl": 0.04124779059362813,
+     "ratio_of_means": 0.9905563199434764
+    },
+    "finemath-4plus": {
+     "docs": 28,
+     "rows": 37008,
+     "base_kl": 0.044265563024965975,
+     "ratio_of_means": 1.0079514376091945
+    },
+    "fineweb-edu": {
+     "docs": 101,
+     "rows": 113344,
+     "base_kl": 0.04242482779314829,
+     "ratio_of_means": 0.9929277842960533
+    },
+    "fineweb2-hq": {
+     "docs": 69,
+     "rows": 76932,
+     "base_kl": 0.06876724449503707,
+     "ratio_of_means": 0.9944451610956457
+    },
+    "glaive-fc-v2": {
+     "docs": 38,
+     "rows": 5176,
+     "base_kl": 0.029477406456884767,
+     "ratio_of_means": 0.96826551095277
+    },
+    "hermes-fc": {
+     "docs": 17,
+     "rows": 6420,
+     "base_kl": 0.010157792298301126,
+     "ratio_of_means": 1.0038520105474509
+    },
+    "smoltalk2": {
+     "docs": 27,
+     "rows": 46990,
+     "base_kl": 0.028097865972099064,
+     "ratio_of_means": 1.0379994361669802
+    },
+    "stackexchange": {
+     "docs": 54,
+     "rows": 41522,
+     "base_kl": 0.03790469089785276,
+     "ratio_of_means": 0.990777176138156
+    },
+    "stackv2-edu": {
+     "docs": 97,
+     "rows": 74016,
+     "base_kl": 0.021167554736422248,
+     "ratio_of_means": 0.9965511099313137
+    },
+    "the-stack-smol-xl": {
+     "docs": 23,
+     "rows": 38449,
+     "base_kl": 0.022326757229010834,
+     "ratio_of_means": 0.9873167752301685
+    },
+    "wikimedia": {
+     "docs": 33,
+     "rows": 43130,
+     "base_kl": 0.04816518528581457,
+     "ratio_of_means": 0.9961362002953872
+    },
+    "wildchat": {
+     "docs": 25,
+     "rows": 25759,
+     "base_kl": 0.24861650138584837,
+     "ratio_of_means": 0.8963827734651733
+    }
+   }
+  },
+  "scores/psp-attn-zo-public16k.json.rows": {
+   "kl": 0.04638186657260274,
+   "hl": 0.9955395433077914,
+   "ci90": [
+    0.9896782757611682,
+    1.0016567495949265
+   ],
+   "ratio_of_means": 0.9696514324677493,
+   "rom_ci90": [
+    0.9388433435493377,
+    0.9990912407818799
+   ],
+   "decision": "inconclusive",
+   "guard": {
+    "docs": 585,
+    "blow_gt1.5": 8,
+    "blow_gt2": 2,
+    "gain_lt1/1.5": 11,
+    "gain_lt1/2": 5,
+    "top_doc_share_of_abs_delta": 0.3751400339182937,
+    "worse_docs": 275,
+    "better_docs": 310
+   },
+   "tail_guard_fired": true,
+   "halves": {
+    "even": {
+     "hl": 0.9938811849425774,
+     "ci90": [
+      0.9853155729544126,
+      1.0035322675091116
+     ],
+     "rom": 1.0009774804336473,
+     "docs": 293
+    },
+    "odd": {
+     "hl": 0.9970706619831642,
+     "ci90": [
+      0.9893416618917991,
+      1.0048360462876513
+     ],
+     "rom": 0.9459018462694389,
+     "docs": 292
+    }
+   },
+   "by_source": {
+    "doab": {
+     "docs": 15,
+     "rows": 29225,
+     "base_kl": 0.04124779059362813,
+     "ratio_of_means": 0.9912281201997959
+    },
+    "finemath-4plus": {
+     "docs": 28,
+     "rows": 37008,
+     "base_kl": 0.044265563024965975,
+     "ratio_of_means": 0.9962067504604122
+    },
+    "fineweb-edu": {
+     "docs": 101,
+     "rows": 113344,
+     "base_kl": 0.04242482779314829,
+     "ratio_of_means": 0.9934331757383285
+    },
+    "fineweb2-hq": {
+     "docs": 69,
+     "rows": 76932,
+     "base_kl": 0.06876724449503707,
+     "ratio_of_means": 0.990817930254222
+    },
+    "glaive-fc-v2": {
+     "docs": 38,
+     "rows": 5176,
+     "base_kl": 0.029477406456884767,
+     "ratio_of_means": 0.9687019837212925
+    },
+    "hermes-fc": {
+     "docs": 17,
+     "rows": 6420,
+     "base_kl": 0.010157792298301126,
+     "ratio_of_means": 0.9779347910374268
+    },
+    "smoltalk2": {
+     "docs": 27,
+     "rows": 46990,
+     "base_kl": 0.028097865972099064,
+     "ratio_of_means": 1.0530655761630023
+    },
+    "stackexchange": {
+     "docs": 54,
+     "rows": 41522,
+     "base_kl": 0.03790469089785276,
+     "ratio_of_means": 0.9901423060288311
+    },
+    "stackv2-edu": {
+     "docs": 97,
+     "rows": 74016,
+     "base_kl": 0.021167554736422248,
+     "ratio_of_means": 0.9959483576937807
+    },
+    "the-stack-smol-xl": {
+     "docs": 23,
+     "rows": 38449,
+     "base_kl": 0.022326757229010834,
+     "ratio_of_means": 0.9749182839937434
+    },
+    "wikimedia": {
+     "docs": 33,
+     "rows": 43130,
+     "base_kl": 0.04816518528581457,
+     "ratio_of_means": 0.9895852387686047
+    },
+    "wildchat": {
+     "docs": 25,
+     "rows": 25759,
+     "base_kl": 0.24861650138584837,
+     "ratio_of_means": 0.8659208035487661
+    }
+   }
+  }
+ }
+}

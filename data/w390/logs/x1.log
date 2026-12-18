@@ -1,0 +1,13 @@
+L3k K2 rc=0 "proxy_2s":4.193911e-03 "viterbi":1.995
+L39o K2.25 rc=0 "proxy_2s":2.399263e-02 "viterbi":11.940
+L3k K2 rc=0 "proxy_2s":4.197788e-03 "viterbi":1.916
+L39o K2.25 rc=0 "proxy_2s":2.398931e-02 "viterbi":10.416
+L3k K2 rc=0 "proxy_2s":4.408812e-03 "viterbi":1.387
+L39o K2.25 rc=0 "proxy_2s":2.430926e-02 "viterbi":8.231
+x-512 L3k {"psp_fast":1,"tiles":20480,"plain_kept":5001,"round1_won":8095,"sec_plain":0.217,"sec_dense":1.118,"sec_sparse":0.646} proxy_2s":4.193911e-03
+x-512 L39o {"psp_fast":1,"tiles":122880,"plain_kept":33099,"round1_won":45760,"sec_plain":2.222,"sec_dense":5.833,"sec_sparse":3.867} proxy_2s":2.399263e-02
+x-256 L3k {"psp_fast":1,"tiles":20480,"plain_kept":4983,"round1_won":8052,"sec_plain":0.216,"sec_dense":1.115,"sec_sparse":0.570} proxy_2s":4.197788e-03
+x-256 L39o {"psp_fast":1,"tiles":122880,"plain_kept":33028,"round1_won":45785,"sec_plain":2.252,"sec_dense":5.856,"sec_sparse":2.289} proxy_2s":2.398931e-02
+x-noalpha L3k {"psp_fast":1,"tiles":20480,"plain_kept":20480,"round1_won":0,"sec_plain":0.217,"sec_dense":0.938,"sec_sparse":0.217} proxy_2s":4.408812e-03
+x-noalpha L39o {"psp_fast":1,"tiles":122880,"plain_kept":122880,"round1_won":0,"sec_plain":2.211,"sec_dense":4.792,"sec_sparse":1.209} proxy_2s":2.430926e-02
+X1 DONE
