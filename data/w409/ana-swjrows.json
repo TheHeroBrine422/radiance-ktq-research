@@ -1,0 +1,489 @@
+{
+ "NEW_vs_OFF (swj on radiance rows, same recipe)": {
+  "f2cxA": {
+   "docs": 149,
+   "hl": 0.9347537026108723,
+   "ci90": [
+    0.9233213637316002,
+    0.94593425985659
+   ],
+   "rom": 0.935764922149337,
+   "better": 122,
+   "worse": 27,
+   "kl_A": 0.05754974591003929,
+   "kl_B": 0.05385303350122205,
+   "abs_change": -0.0036967124088172418,
+   "guard_fired": true,
+   "guard_docs": [
+    {
+     "doc": 188,
+     "ratio": 1.5168468716012415,
+     "abs_kl_per_row_increase": 0.04614016246096138
+    },
+    {
+     "doc": 236,
+     "ratio": 2.1370154953350755,
+     "abs_kl_per_row_increase": 0.05875370420258621
+    }
+   ]
+  },
+  "f2xcA": {
+   "docs": 150,
+   "hl": 0.9299998607680119,
+   "ci90": [
+    0.9207928185891874,
+    0.9405731137367535
+   ],
+   "rom": 0.9259154659698816,
+   "better": 125,
+   "worse": 25,
+   "kl_A": 0.03784613752870841,
+   "kl_B": 0.03504232406505427,
+   "abs_change": -0.002803813463654145,
+   "guard_fired": false,
+   "guard_docs": []
+  }
+ },
+ "NEW_vs_shipped2.50": {
+  "f2cxA": {
+   "docs": 149,
+   "hl": 1.0071356315400979,
+   "ci90": [
+    0.9830283340793144,
+    1.0289211820709827
+   ],
+   "rom": 0.9761111702128887,
+   "better": 69,
+   "worse": 80,
+   "kl_A": 0.05517100423046769,
+   "kl_B": 0.05385303350122205,
+   "abs_change": -0.0013179707292456377,
+   "guard_fired": true,
+   "guard_docs": [
+    {
+     "doc": 188,
+     "ratio": 3.151484702991026,
+     "abs_kl_per_row_increase": 0.09244470199920729
+    },
+    {
+     "doc": 204,
+     "ratio": 3.7523700619315448,
+     "abs_kl_per_row_increase": 0.09514193479404894
+    },
+    {
+     "doc": 236,
+     "ratio": 6.806103082628303,
+     "abs_kl_per_row_increase": 0.0942025719017818
+    },
+    {
+     "doc": 238,
+     "ratio": 3.0907623823680144,
+     "abs_kl_per_row_increase": 0.050156044960021975
+    }
+   ]
+  },
+  "f2xcA": {
+   "docs": 150,
+   "hl": 1.0100851741452697,
+   "ci90": [
+    0.9924654896256413,
+    1.0263645943570716
+   ],
+   "rom": 0.9975595112763623,
+   "better": 70,
+   "worse": 80,
+   "kl_A": 0.035128053683953296,
+   "kl_B": 0.03504232406505427,
+   "abs_change": -8.572961889902891e-05,
+   "guard_fired": true,
+   "guard_docs": [
+    {
+     "doc": 197,
+     "ratio": 1.5260833707052315,
+     "abs_kl_per_row_increase": 0.04142035976532967
+    },
+    {
+     "doc": 258,
+     "ratio": 1.614672285973853,
+     "abs_kl_per_row_increase": 0.01948645758250403
+    }
+   ]
+  }
+ },
+ "OFF_vs_shipped2.50 (the gap, reference)": {
+  "f2cxA": {
+   "docs": 149,
+   "hl": 1.0647883482467728,
+   "ci90": [
+    1.0393307866351327,
+    1.0909054809819134
+   ],
+   "rom": 1.0431157944784692,
+   "better": 50,
+   "worse": 99,
+   "kl_A": 0.05517100423046769,
+   "kl_B": 0.05754974591003929,
+   "abs_change": 0.002378741679571604,
+   "guard_fired": true,
+   "guard_docs": [
+    {
+     "doc": 50,
+     "ratio": 2.053703737818928,
+     "abs_kl_per_row_increase": 0.07866753250538946
+    },
+    {
+     "doc": 173,
+     "ratio": 1.5213487847155078,
+     "abs_kl_per_row_increase": 0.05474022896059098
+    },
+    {
+     "doc": 188,
+     "ratio": 2.0776551423837515,
+     "abs_kl_per_row_increase": 0.04630453953824591
+    },
+    {
+     "doc": 190,
+     "ratio": 4.427874028295583,
+     "abs_kl_per_row_increase": 0.043540019541978836
+    },
+    {
+     "doc": 204,
+     "ratio": 3.5499394607341688,
+     "abs_kl_per_row_increase": 0.08814446038978044
+    },
+    {
+     "doc": 221,
+     "ratio": 2.0534732401803675,
+     "abs_kl_per_row_increase": 0.042640832432529384
+    },
+    {
+     "doc": 236,
+     "ratio": 3.1848637024324113,
+     "abs_kl_per_row_increase": 0.0354488676991956
+    },
+    {
+     "doc": 238,
+     "ratio": 2.088037793742468,
+     "abs_kl_per_row_increase": 0.026101326942443846
+    }
+   ]
+  },
+  "f2xcA": {
+   "docs": 150,
+   "hl": 1.0896082015291453,
+   "ci90": [
+    1.068237919056872,
+    1.1114988747046692
+   ],
+   "rom": 1.0773764430335275,
+   "better": 36,
+   "worse": 114,
+   "kl_A": 0.035128053683953296,
+   "kl_B": 0.03784613752870841,
+   "abs_change": 0.002718083844755116,
+   "guard_fired": true,
+   "guard_docs": [
+    {
+     "doc": 151,
+     "ratio": 1.5878093617210771,
+     "abs_kl_per_row_increase": 0.05967850155300564
+    },
+    {
+     "doc": 197,
+     "ratio": 1.600520865436453,
+     "abs_kl_per_row_increase": 0.047281080676663305
+    },
+    {
+     "doc": 223,
+     "ratio": 1.5306743129162694,
+     "abs_kl_per_row_increase": 0.025970935821533203
+    },
+    {
+     "doc": 237,
+     "ratio": 1.7530806370098575,
+     "abs_kl_per_row_increase": 0.024236973222479762
+    },
+    {
+     "doc": 281,
+     "ratio": 1.7717088529506673,
+     "abs_kl_per_row_increase": 0.04691801151307691
+    },
+    {
+     "doc": 282,
+     "ratio": 1.682129973826505,
+     "abs_kl_per_row_increase": 0.02577381883646203
+    }
+   ]
+  }
+ },
+ "NEW_vs_KTQswj (tool path + swj on rxq rows, reference)": {
+  "f2cxA": {
+   "docs": 149,
+   "hl": 1.0175758649129647,
+   "ci90": [
+    0.9902431174176645,
+    1.0457296176918436
+   ],
+   "rom": 0.983851461060273,
+   "better": 71,
+   "worse": 78,
+   "kl_A": 0.054736955356234296,
+   "kl_B": 0.05385303350122205,
+   "abs_change": -0.0008839218550122444,
+   "guard_fired": true,
+   "guard_docs": [
+    {
+     "doc": 175,
+     "ratio": 1.8586482015746104,
+     "abs_kl_per_row_increase": 0.052497780615367425
+    },
+    {
+     "doc": 188,
+     "ratio": 2.9643591235135087,
+     "abs_kl_per_row_increase": 0.08973234964757794
+    },
+    {
+     "doc": 204,
+     "ratio": 2.909086274103095,
+     "abs_kl_per_row_increase": 0.08512159835460574
+    },
+    {
+     "doc": 236,
+     "ratio": 6.111929502485111,
+     "abs_kl_per_row_increase": 0.09235981620591262
+    },
+    {
+     "doc": 238,
+     "ratio": 4.400989670102104,
+     "abs_kl_per_row_increase": 0.05729796356625027
+    },
+    {
+     "doc": 241,
+     "ratio": 4.448489019756077,
+     "abs_kl_per_row_increase": 0.028866677022561793
+    }
+   ]
+  },
+  "f2xcA": {
+   "docs": 150,
+   "hl": 1.0010584811392647,
+   "ci90": [
+    0.981682191770156,
+    1.0205625732530577
+   ],
+   "rom": 1.0008227843311839,
+   "better": 76,
+   "worse": 74,
+   "kl_A": 0.03501351549312686,
+   "kl_B": 0.03504232406505427,
+   "abs_change": 2.8808571927406434e-05,
+   "guard_fired": true,
+   "guard_docs": [
+    {
+     "doc": 151,
+     "ratio": 1.8761023868741258,
+     "abs_kl_per_row_increase": 0.06781854452910246
+    },
+    {
+     "doc": 159,
+     "ratio": 2.1047083655559633,
+     "abs_kl_per_row_increase": 0.07616380641334936
+    },
+    {
+     "doc": 197,
+     "ratio": 1.7908545746041056,
+     "abs_kl_per_row_increase": 0.05306080848939957
+    },
+    {
+     "doc": 258,
+     "ratio": 1.7544747829486935,
+     "abs_kl_per_row_increase": 0.022012595524863593
+    },
+    {
+     "doc": 281,
+     "ratio": 1.5170804791383767,
+     "abs_kl_per_row_increase": 0.02855918387405011
+    },
+    {
+     "doc": 290,
+     "ratio": 2.0929152338252153,
+     "abs_kl_per_row_increase": 0.13893024738018328
+    }
+   ]
+  }
+ },
+ "NEW_vs_NSWJ (swj effect: same plugin / recipe, gate_up re-encoded without swj)": {
+  "f2cxA": {
+   "docs": 149,
+   "hl": 0.9376195878391235,
+   "ci90": [
+    0.9294274219056924,
+    0.944563196035935
+   ],
+   "rom": 0.9318214007560687,
+   "better": 133,
+   "worse": 16,
+   "kl_A": 0.057793299721949236,
+   "kl_B": 0.05385303350122205,
+   "abs_change": -0.003940266220727184,
+   "guard_fired": true,
+   "guard_docs": [
+    {
+     "doc": 236,
+     "ratio": 1.612899030733661,
+     "abs_kl_per_row_increase": 0.0419622043083454
+    }
+   ]
+  },
+  "f2xcA": {
+   "docs": 150,
+   "hl": 0.9358027939041286,
+   "ci90": [
+    0.9294255491904801,
+    0.9426680440460883
+   ],
+   "rom": 0.9277444788395224,
+   "better": 132,
+   "worse": 18,
+   "kl_A": 0.03777152531145998,
+   "kl_B": 0.03504232406505427,
+   "abs_change": -0.002729201246405716,
+   "guard_fired": false,
+   "guard_docs": []
+  }
+ },
+ "NSWJ_vs_OFF (control: re-encode of the gate_up, no swj)": {
+  "f2cxA": {
+   "docs": 149,
+   "hl": 1.0027810262893897,
+   "ci90": [
+    0.994962801800632,
+    1.0112752119583632
+   ],
+   "rom": 1.0042320571196033,
+   "better": 68,
+   "worse": 81,
+   "kl_A": 0.05754974591003929,
+   "kl_B": 0.057793299721949236,
+   "abs_change": 0.00024355381190994257,
+   "guard_fired": true,
+   "guard_docs": [
+    {
+     "doc": 188,
+     "ratio": 1.5027308125886094,
+     "abs_kl_per_row_increase": 0.044879987945183566
+    }
+   ]
+  },
+  "f2xcA": {
+   "docs": 150,
+   "hl": 0.9968084887860346,
+   "ci90": [
+    0.9898234713594934,
+    1.0037045230283805
+   ],
+   "rom": 0.9980285381251435,
+   "better": 78,
+   "worse": 72,
+   "kl_A": 0.03784613752870841,
+   "kl_B": 0.03777152531145998,
+   "abs_change": -7.461221724842926e-05,
+   "guard_fired": false,
+   "guard_docs": [
+    {
+     "doc": 193,
+     "ratio": 1.6186760896317685,
+     "abs_kl_per_row_increase": 0.022290063755852834
+    }
+   ]
+  }
+ },
+ "NSWJ_vs_shipped2.50": {
+  "f2cxA": {
+   "docs": 149,
+   "hl": 1.0776732541245315,
+   "ci90": [
+    1.0483928946857264,
+    1.1054632157990418
+   ],
+   "rom": 1.0475303201030624,
+   "better": 48,
+   "worse": 101,
+   "kl_A": 0.05517100423046769,
+   "kl_B": 0.057793299721949236,
+   "abs_change": 0.0026222954914815466,
+   "guard_fired": true,
+   "guard_docs": [
+    {
+     "doc": 50,
+     "ratio": 1.7122882135086415,
+     "abs_kl_per_row_increase": 0.05317809378315589
+    },
+    {
+     "doc": 175,
+     "ratio": 1.5316112480677102,
+     "abs_kl_per_row_increase": 0.05885200604430986
+    },
+    {
+     "doc": 188,
+     "ratio": 3.122156400393238,
+     "abs_kl_per_row_increase": 0.09118452748342948
+    },
+    {
+     "doc": 204,
+     "ratio": 4.067065492522236,
+     "abs_kl_per_row_increase": 0.10602009850879048
+    },
+    {
+     "doc": 236,
+     "ratio": 4.219794886684508,
+     "abs_kl_per_row_increase": 0.05224036759343641
+    },
+    {
+     "doc": 238,
+     "ratio": 2.5253951691529704,
+     "abs_kl_per_row_increase": 0.03659324910905626
+    }
+   ]
+  },
+  "f2xcA": {
+   "docs": 150,
+   "hl": 1.0843911574835456,
+   "ci90": [
+    1.0648794889063151,
+    1.1028521016717752
+   ],
+   "rom": 1.0752524364512184,
+   "better": 41,
+   "worse": 109,
+   "kl_A": 0.035128053683953296,
+   "kl_B": 0.03777152531145998,
+   "abs_change": 0.002643471627506687,
+   "guard_fired": true,
+   "guard_docs": [
+    {
+     "doc": 197,
+     "ratio": 1.5010721200625992,
+     "abs_kl_per_row_increase": 0.03945113766577936
+    },
+    {
+     "doc": 281,
+     "ratio": 1.5151504965759564,
+     "abs_kl_per_row_increase": 0.031319890703473775
+    },
+    {
+     "doc": 282,
+     "ratio": 1.6000591430387507,
+     "abs_kl_per_row_increase": 0.02267282810794214
+    }
+   ]
+  }
+ },
+ "label NEW_vs_OFF (swj on radiance rows, same recipe)": "pass-but-guard",
+ "label NEW_vs_shipped2.50": "inconclusive",
+ "label OFF_vs_shipped2.50 (the gap, reference)": "negative",
+ "label NEW_vs_KTQswj (tool path + swj on rxq rows, reference)": "inconclusive",
+ "label NEW_vs_NSWJ (swj effect: same plugin / recipe, gate_up re-encoded without swj)": "pass-but-guard",
+ "label NSWJ_vs_OFF (control: re-encode of the gate_up, no swj)": "null",
+ "label NSWJ_vs_shipped2.50": "negative"
+}

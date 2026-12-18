@@ -1,0 +1,16 @@
+{"stem": "model.language_model.layers.32.post_attention.input", "k": 5120, "rows": 16384, "stored": 16384, "seen": 919930, "rank": 0, "dtype": "BF16"}
+{"stem": "model.language_model.layers.33.post_attention.input", "k": 5120, "rows": 16384, "stored": 16384, "seen": 919930, "rank": 1, "dtype": "BF16"}
+{"stem": "model.language_model.layers.34.post_attention.input", "k": 5120, "rows": 16384, "stored": 16384, "seen": 919930, "rank": 0, "dtype": "BF16"}
+{"stem": "model.language_model.layers.35.post_attention.input", "k": 5120, "rows": 16384, "stored": 16384, "seen": 919930, "rank": 1, "dtype": "BF16"}
+{"stem": "model.language_model.layers.36.post_attention.input", "k": 5120, "rows": 16384, "stored": 16384, "seen": 919930, "rank": 0, "dtype": "BF16"}
+{"stem": "model.language_model.layers.37.post_attention.input", "k": 5120, "rows": 16384, "stored": 16384, "seen": 919930, "rank": 1, "dtype": "BF16"}
+{"stem": "model.language_model.layers.38.post_attention.input", "k": 5120, "rows": 16384, "stored": 16384, "seen": 919930, "rank": 0, "dtype": "BF16"}
+{"stem": "model.language_model.layers.39.post_attention.input", "k": 5120, "rows": 16384, "stored": 16384, "seen": 919930, "rank": 1, "dtype": "BF16"}
+{"stem": "model.language_model.layers.40.post_attention.input", "k": 5120, "rows": 16384, "stored": 16384, "seen": 919930, "rank": 0, "dtype": "BF16"}
+{"stem": "model.language_model.layers.41.post_attention.input", "k": 5120, "rows": 16384, "stored": 16384, "seen": 919930, "rank": 1, "dtype": "BF16"}
+{"stem": "model.language_model.layers.42.post_attention.input", "k": 5120, "rows": 16384, "stored": 16384, "seen": 919930, "rank": 0, "dtype": "BF16"}
+{"stem": "model.language_model.layers.43.post_attention.input", "k": 5120, "rows": 16384, "stored": 16384, "seen": 919930, "rank": 1, "dtype": "BF16"}
+{"stem": "model.language_model.layers.44.post_attention.input", "k": 5120, "rows": 16384, "stored": 16384, "seen": 919930, "rank": 0, "dtype": "BF16"}
+{"stem": "model.language_model.layers.45.post_attention.input", "k": 5120, "rows": 16384, "stored": 16384, "seen": 919930, "rank": 1, "dtype": "BF16"}
+{"stem": "model.language_model.layers.46.post_attention.input", "k": 5120, "rows": 16384, "stored": 16384, "seen": 919930, "rank": 0, "dtype": "BF16"}
+{"stem": "model.language_model.layers.47.post_attention.input", "k": 5120, "rows": 16384, "stored": 16384, "seen": 919930, "rank": 1, "dtype": "BF16"}

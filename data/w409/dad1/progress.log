@@ -1,0 +1,15 @@
+2026-12-18 02:50:08 CT acts ready: 64 files, 11G
+2026-12-18 02:50:08 CT recipe: 64 swj lines of 336
+2026-12-18 02:59:16 CT card lock taken
+2026-12-18 03:04:17 CT swj: 17 weights quantised, 17 with swj, elapsed 5 min
+2026-12-18 03:09:17 CT swj: 33 weights quantised, 33 with swj, elapsed 10 min
+2026-12-18 03:14:17 CT swj: 55 weights quantised, 55 with swj, elapsed 15 min
+2026-12-18 03:16:47 CT swj: 64 weights quantised, 64 with swj, elapsed 17 min
+2026-12-18 03:16:47 CT DONE rad-convert 17 min wall
+2026-12-18 03:16:47 CT swj report lines: 64; I --reuse: 1070 weight(s), 10.30 GiB, copied from /data/w382a/conv250/off.rad; the other 64 were written
+2026-12-18 03:17:06 CT trunk extracted: WROTE 336 trunk weights -> /data/w409/lv/swj/trunk
+2026-12-18 03:17:06 CT ALLDONE
+2026-12-18 03:27:10 CT nswj: card lock taken
+2026-12-18 03:42:22 CT nswj: DONE rad-convert 15 min wall; I --reuse: 1070 weight(s), 10.30 GiB, copied from /data/w382a/conv250/off.rad; the other 64 were written
+2026-12-18 03:42:41 CT nswj: trunk extracted: WROTE 336 trunk weights -> /data/w409/lv/nswj/trunk
+2026-12-18 03:42:41 CT nswj: ALLDONE-nswj

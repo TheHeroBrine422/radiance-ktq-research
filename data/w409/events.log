@@ -1,0 +1,20 @@
+2026-12-18 01:15:33 CT W409 smoke got card 0 after 0 s
+2026-12-18 01:15:33 CT W409 smoke got card 1 after 0 s
+2026-12-18 01:15:33 CT W409 smoke start cards 0,1 rows 1000000 layers '0:2' corpus /hero/q27/w409/corpusS.jsonl
+2026-12-18 01:15:56 CT W409 smoke OK: I calib: 3 documents, 1158 tokens in 2 s, 0 preemption(s)
+2026-12-18 01:17:09 CT W409 cal got card 0 after 0 s
+2026-12-18 01:17:09 CT W409 cal got card 1 after 0 s
+2026-12-18 01:17:09 CT W409 cal.0-16 start cards 0,1 rows 16384 corpus /hero/q27/w409/corpus/corpus.jsonl
+2026-12-18 01:33:58 CT W409 cal.0-16 OK: I calib: 551 documents, 919930 tokens in 991 s, 0 preemption(s)
+2026-12-18 01:33:58 CT W409 cal.16-32 start cards 0,1 rows 16384 corpus /hero/q27/w409/corpus/corpus.jsonl
+2026-12-18 01:34:06 CT W409 acts 0:16 converted (16 files)
+2026-12-18 01:50:54 CT W409 cal.16-32 OK: I calib: 551 documents, 919930 tokens in 993 s, 0 preemption(s)
+2026-12-18 01:50:54 CT W409 cal.32-48 start cards 0,1 rows 16384 corpus /hero/q27/w409/corpus/corpus.jsonl
+2026-12-18 01:51:12 CT W409 acts 16:32 converted (16 files)
+2026-12-18 02:07:44 CT W409 cal.32-48 OK: I calib: 551 documents, 919930 tokens in 1002 s, 0 preemption(s)
+2026-12-18 02:07:44 CT W409 cal.48-64 start cards 0,1 rows 16384 corpus /hero/q27/w409/corpus/corpus.jsonl
+2026-12-18 02:07:58 CT W409 acts 32:48 converted (16 files)
+2026-12-18 02:24:24 CT W409 cal.48-64 OK: I calib: 551 documents, 919930 tokens in 993 s, 0 preemption(s)
+2026-12-18 02:24:25 CT W409 cal all slices done
+2026-12-18 02:24:41 CT W409 acts 48:64 converted (16 files)
+2026-12-18 02:24:41 CT W409 acts all 64 converted

@@ -10,7 +10,7 @@ import numpy as np
 sys.path.insert(0, "/data/q27/w367/code/experiments/367-qronos2")
 import robust_paired as rp  # noqa: E402
 ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--reads", default="/data/q27/w343/reads"); a = ap.parse_args()
-SETS = ("f2cxA", "f2xcA"); NAMES = {"NEW": "w409-swjrows", "OFF": "w382a-pspoff", "base": "base2.50", "KTQSWJ": "w380-KTQswj"}
+SETS = ("f2cxA", "f2xcA"); NAMES = {"NEW": "w409-swjrows", "NSWJ": "w409-nswj", "OFF": "w382a-pspoff", "base": "base2.50", "KTQSWJ": "w380-KTQswj"}
 
 
 def load(name, s):
@@ -38,7 +38,9 @@ def label(x, y):
 
 R = {}; L = ["| pair (B / A) | set | docs | HL [90 % CI] | ratio of means | better / worse | KL A -> B (abs change) | guard |", "|---|---|---|---|---|---|---|---|"]
 PAIRS = {"NEW_vs_OFF (swj on radiance rows, same recipe)": ("NEW", "OFF"), "NEW_vs_shipped2.50": ("NEW", "base"), "OFF_vs_shipped2.50 (the gap, reference)": ("OFF", "base"),
-         "NEW_vs_KTQswj (tool path + swj on rxq rows, reference)": ("NEW", "KTQSWJ")}
+         "NEW_vs_KTQswj (tool path + swj on rxq rows, reference)": ("NEW", "KTQSWJ"),
+         "NEW_vs_NSWJ (swj effect: same plugin / recipe, gate_up re-encoded without swj)": ("NEW", "NSWJ"), "NSWJ_vs_OFF (control: re-encode of the gate_up, no swj)": ("NSWJ", "OFF"),
+         "NSWJ_vs_shipped2.50": ("NSWJ", "base")}
 for tag, (nb, na) in PAIRS.items():
     R[tag] = {}
     for s in SETS:
@@ -46,5 +48,5 @@ for tag, (nb, na) in PAIRS.items():
         L.append(f"| {tag} | {s} | {r['docs']} | {r['hl']:.4f} [{r['ci90'][0]:.4f}, {r['ci90'][1]:.4f}] | {r['rom']:.4f} | {r['better']} / {r['worse']} | {r['kl_A']:.5f} -> {r['kl_B']:.5f} ({r['abs_change']:+.5f}) | "
                  + ("FIRED " + str([(g['doc'], round(g['ratio'], 2), round(g['abs_kl_per_row_increase'], 4)) for g in r["guard_docs"]]) if r["guard_fired"] else "no") + " |")
 for t in list(R): R["label " + t] = label(R[t]["f2cxA"], R[t]["f2xcA"])
-L.append("\n" + "; ".join(f"**{t}: {R['label ' + t]}**" for t in list(R) if not t.startswith("label")) + ". Expectation (lead): NEW / OFF ~ 0.92-0.94, NEW / shipped ~ 1. Labels are anakl's rule (negative = CI above 1 on either set).")
+L.append("\n" + "; ".join(f"**{t}: {R['label ' + t]}**" for t in list(R) if not t.startswith("label")) + ". Expectation (lead): NEW / OFF ~ 0.92-0.94, NEW / shipped ~ 1; control: NSWJ / OFF ~ 1. Labels are anakl's rule (negative = CI above 1 on either set).")
 open(a.out + ".md", "w").write("\n".join(L) + "\n"); json.dump(R, open(a.out + ".json", "w"), indent=1); print("\n".join(L))
