@@ -1,0 +1,3316 @@
+{
+ "seed": 409,
+ "pool": "fit",
+ "want_tokens": 1000000,
+ "n_docs": 551,
+ "tokens": 919930,
+ "fit_docs": 551,
+ "docs": [
+  {
+   "doc": 2592,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 813
+  },
+  {
+   "doc": 2327,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 205
+  },
+  {
+   "doc": 1144,
+   "source": "the-stack-smol-xl",
+   "kind": "text",
+   "tokens": 140
+  },
+  {
+   "doc": 3600,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 678
+  },
+  {
+   "doc": 2171,
+   "source": "wildchat",
+   "kind": "chat",
+   "tokens": 669
+  },
+  {
+   "doc": 1000,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 753
+  },
+  {
+   "doc": 611,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 611
+  },
+  {
+   "doc": 4414,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 646
+  },
+  {
+   "doc": 4517,
+   "source": "smoltalk2/table-gpt",
+   "kind": "chat",
+   "tokens": 3346
+  },
+  {
+   "doc": 116,
+   "source": "wikimedia",
+   "kind": "text",
+   "tokens": 842
+  },
+  {
+   "doc": 1285,
+   "source": "finemath-4plus",
+   "kind": "text",
+   "tokens": 1155
+  },
+  {
+   "doc": 1203,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 600
+  },
+  {
+   "doc": 3663,
+   "source": "fineweb2-hq/swe_Latn",
+   "kind": "text",
+   "tokens": 437
+  },
+  {
+   "doc": 3854,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 1155
+  },
+  {
+   "doc": 1805,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 438
+  },
+  {
+   "doc": 3910,
+   "source": "caselaw",
+   "kind": "text",
+   "tokens": 2815
+  },
+  {
+   "doc": 4750,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 631
+  },
+  {
+   "doc": 1117,
+   "source": "libretexts",
+   "kind": "text",
+   "tokens": 206
+  },
+  {
+   "doc": 2127,
+   "source": "wildchat",
+   "kind": "chat",
+   "tokens": 1435
+  },
+  {
+   "doc": 3825,
+   "source": "pg19",
+   "kind": "text",
+   "tokens": 6473
+  },
+  {
+   "doc": 374,
+   "source": "smoltalk2/systemchats",
+   "kind": "chat",
+   "tokens": 811
+  },
+  {
+   "doc": 244,
+   "source": "wikimedia",
+   "kind": "text",
+   "tokens": 815
+  },
+  {
+   "doc": 87,
+   "source": "caselaw",
+   "kind": "text",
+   "tokens": 7433
+  },
+  {
+   "doc": 1675,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 464
+  },
+  {
+   "doc": 710,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 848
+  },
+  {
+   "doc": 1872,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 1077
+  },
+  {
+   "doc": 1533,
+   "source": "finemath-4plus",
+   "kind": "text",
+   "tokens": 1399
+  },
+  {
+   "doc": 2410,
+   "source": "smoltalk2/systemchats",
+   "kind": "chat",
+   "tokens": 1664
+  },
+  {
+   "doc": 4580,
+   "source": "finemath-4plus",
+   "kind": "text",
+   "tokens": 2357
+  },
+  {
+   "doc": 2118,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 545
+  },
+  {
+   "doc": 4039,
+   "source": "fineweb2-hq/deu_Latn",
+   "kind": "text",
+   "tokens": 1676
+  },
+  {
+   "doc": 2468,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 272
+  },
+  {
+   "doc": 1113,
+   "source": "wikimedia",
+   "kind": "text",
+   "tokens": 733
+  },
+  {
+   "doc": 3671,
+   "source": "fineweb2-hq/por_Latn",
+   "kind": "text",
+   "tokens": 422
+  },
+  {
+   "doc": 4578,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 747
+  },
+  {
+   "doc": 221,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 992
+  },
+  {
+   "doc": 3852,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 587
+  },
+  {
+   "doc": 742,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 623
+  },
+  {
+   "doc": 3526,
+   "source": "fineweb2-hq/dan_Latn",
+   "kind": "text",
+   "tokens": 835
+  },
+  {
+   "doc": 4208,
+   "source": "fineweb2-hq/ell_Grek",
+   "kind": "text",
+   "tokens": 358
+  },
+  {
+   "doc": 1211,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 692
+  },
+  {
+   "doc": 154,
+   "source": "wikipedia/uk",
+   "kind": "text",
+   "tokens": 699
+  },
+  {
+   "doc": 4406,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 613
+  },
+  {
+   "doc": 3144,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 735
+  },
+  {
+   "doc": 4202,
+   "source": "when2call",
+   "kind": "chat",
+   "tokens": 409
+  },
+  {
+   "doc": 1938,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 2788
+  },
+  {
+   "doc": 251,
+   "source": "peS2o",
+   "kind": "text",
+   "tokens": 4226
+  },
+  {
+   "doc": 2178,
+   "source": "smoltalk2/everyday",
+   "kind": "chat",
+   "tokens": 1743
+  },
+  {
+   "doc": 3170,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 168
+  },
+  {
+   "doc": 1329,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 282
+  },
+  {
+   "doc": 3184,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 545
+  },
+  {
+   "doc": 491,
+   "source": "wildchat",
+   "kind": "chat",
+   "tokens": 12929
+  },
+  {
+   "doc": 2865,
+   "source": "wikimedia",
+   "kind": "text",
+   "tokens": 259
+  },
+  {
+   "doc": 290,
+   "source": "smoltalk2/systemchats",
+   "kind": "chat",
+   "tokens": 647
+  },
+  {
+   "doc": 3383,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 614
+  },
+  {
+   "doc": 2353,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 559
+  },
+  {
+   "doc": 4359,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 287
+  },
+  {
+   "doc": 578,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 436
+  },
+  {
+   "doc": 3498,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 1071
+  },
+  {
+   "doc": 4003,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 710
+  },
+  {
+   "doc": 3606,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 760
+  },
+  {
+   "doc": 4389,
+   "source": "finemath-4plus",
+   "kind": "text",
+   "tokens": 621
+  },
+  {
+   "doc": 3060,
+   "source": "the-stack-smol-xl",
+   "kind": "text",
+   "tokens": 311
+  },
+  {
+   "doc": 4376,
+   "source": "smoltalk2/systemchats",
+   "kind": "chat",
+   "tokens": 1776
+  },
+  {
+   "doc": 1392,
+   "source": "openthoughts3",
+   "kind": "chat",
+   "tokens": 15803
+  },
+  {
+   "doc": 222,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 1240
+  },
+  {
+   "doc": 892,
+   "source": "doab",
+   "kind": "text",
+   "tokens": 867
+  },
+  {
+   "doc": 2524,
+   "source": "when2call",
+   "kind": "chat",
+   "tokens": 348
+  },
+  {
+   "doc": 2969,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 196
+  },
+  {
+   "doc": 2614,
+   "source": "fineweb2-hq/cmn_Hani",
+   "kind": "text",
+   "tokens": 514
+  },
+  {
+   "doc": 3250,
+   "source": "peS2o",
+   "kind": "text",
+   "tokens": 12048
+  },
+  {
+   "doc": 2006,
+   "source": "libretexts",
+   "kind": "text",
+   "tokens": 284
+  },
+  {
+   "doc": 2319,
+   "source": "wikimedia",
+   "kind": "text",
+   "tokens": 2207
+  },
+  {
+   "doc": 621,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 2165
+  },
+  {
+   "doc": 262,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 687
+  },
+  {
+   "doc": 2509,
+   "source": "when2call",
+   "kind": "chat",
+   "tokens": 1784
+  },
+  {
+   "doc": 953,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 656
+  },
+  {
+   "doc": 3370,
+   "source": "wildchat",
+   "kind": "chat",
+   "tokens": 863
+  },
+  {
+   "doc": 4282,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 1479
+  },
+  {
+   "doc": 12,
+   "source": "wikimedia",
+   "kind": "text",
+   "tokens": 1010
+  },
+  {
+   "doc": 3849,
+   "source": "wildchat",
+   "kind": "chat",
+   "tokens": 1454
+  },
+  {
+   "doc": 3699,
+   "source": "smoltalk2/everyday",
+   "kind": "chat",
+   "tokens": 897
+  },
+  {
+   "doc": 1132,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 385
+  },
+  {
+   "doc": 4606,
+   "source": "fineweb2-hq/jpn_Jpan",
+   "kind": "text",
+   "tokens": 257
+  },
+  {
+   "doc": 3229,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 2781
+  },
+  {
+   "doc": 1186,
+   "source": "wikipedia/he",
+   "kind": "text",
+   "tokens": 3855
+  },
+  {
+   "doc": 2993,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 746
+  },
+  {
+   "doc": 1189,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 145
+  },
+  {
+   "doc": 1376,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 183
+  },
+  {
+   "doc": 2288,
+   "source": "wikimedia",
+   "kind": "text",
+   "tokens": 1488
+  },
+  {
+   "doc": 2970,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 445
+  },
+  {
+   "doc": 4710,
+   "source": "doab",
+   "kind": "text",
+   "tokens": 1049
+  },
+  {
+   "doc": 2517,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 3504
+  },
+  {
+   "doc": 1593,
+   "source": "finemath-4plus",
+   "kind": "text",
+   "tokens": 1105
+  },
+  {
+   "doc": 358,
+   "source": "wildchat",
+   "kind": "chat",
+   "tokens": 782
+  },
+  {
+   "doc": 4627,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 955
+  },
+  {
+   "doc": 3591,
+   "source": "hermes-fc",
+   "kind": "chat",
+   "tokens": 3110
+  },
+  {
+   "doc": 2702,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 549
+  },
+  {
+   "doc": 2172,
+   "source": "fineweb2-hq/por_Latn",
+   "kind": "text",
+   "tokens": 215
+  },
+  {
+   "doc": 1049,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 473
+  },
+  {
+   "doc": 1733,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 281
+  },
+  {
+   "doc": 3681,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 582
+  },
+  {
+   "doc": 3392,
+   "source": "the-stack-smol-xl",
+   "kind": "text",
+   "tokens": 2574
+  },
+  {
+   "doc": 1844,
+   "source": "the-stack-smol-xl",
+   "kind": "text",
+   "tokens": 731
+  },
+  {
+   "doc": 4772,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 603
+  },
+  {
+   "doc": 749,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 702
+  },
+  {
+   "doc": 3102,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 356
+  },
+  {
+   "doc": 1612,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 141
+  },
+  {
+   "doc": 418,
+   "source": "smoltalk2/everyday",
+   "kind": "chat",
+   "tokens": 1819
+  },
+  {
+   "doc": 861,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 447
+  },
+  {
+   "doc": 1951,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 1732
+  },
+  {
+   "doc": 4626,
+   "source": "the-stack-smol-xl",
+   "kind": "text",
+   "tokens": 447
+  },
+  {
+   "doc": 3585,
+   "source": "fineweb2-hq/ces_Latn",
+   "kind": "text",
+   "tokens": 326
+  },
+  {
+   "doc": 1300,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 142
+  },
+  {
+   "doc": 4737,
+   "source": "wikimedia",
+   "kind": "text",
+   "tokens": 553
+  },
+  {
+   "doc": 3619,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 387
+  },
+  {
+   "doc": 1110,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 485
+  },
+  {
+   "doc": 3729,
+   "source": "hermes-fc",
+   "kind": "chat",
+   "tokens": 1069
+  },
+  {
+   "doc": 2239,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 250
+  },
+  {
+   "doc": 1240,
+   "source": "fineweb2-hq/dan_Latn",
+   "kind": "text",
+   "tokens": 344
+  },
+  {
+   "doc": 4622,
+   "source": "smoltalk2/systemchats",
+   "kind": "chat",
+   "tokens": 888
+  },
+  {
+   "doc": 3739,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 1298
+  },
+  {
+   "doc": 4110,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 228
+  },
+  {
+   "doc": 3815,
+   "source": "fineweb2-hq/vie_Latn",
+   "kind": "text",
+   "tokens": 889
+  },
+  {
+   "doc": 694,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 756
+  },
+  {
+   "doc": 2600,
+   "source": "the-stack-smol-xl",
+   "kind": "text",
+   "tokens": 264
+  },
+  {
+   "doc": 2095,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 469
+  },
+  {
+   "doc": 2574,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 274
+  },
+  {
+   "doc": 4280,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 425
+  },
+  {
+   "doc": 2641,
+   "source": "hermes-fc",
+   "kind": "chat",
+   "tokens": 1364
+  },
+  {
+   "doc": 1881,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 1368
+  },
+  {
+   "doc": 809,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 476
+  },
+  {
+   "doc": 592,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 262
+  },
+  {
+   "doc": 3027,
+   "source": "libretexts",
+   "kind": "text",
+   "tokens": 8038
+  },
+  {
+   "doc": 4355,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 418
+  },
+  {
+   "doc": 1721,
+   "source": "hermes-fc",
+   "kind": "chat",
+   "tokens": 1042
+  },
+  {
+   "doc": 3662,
+   "source": "finemath-4plus",
+   "kind": "text",
+   "tokens": 1006
+  },
+  {
+   "doc": 1396,
+   "source": "pg19",
+   "kind": "text",
+   "tokens": 6056
+  },
+  {
+   "doc": 827,
+   "source": "finemath-4plus",
+   "kind": "text",
+   "tokens": 1382
+  },
+  {
+   "doc": 3929,
+   "source": "wikimedia",
+   "kind": "text",
+   "tokens": 2867
+  },
+  {
+   "doc": 3902,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 1466
+  },
+  {
+   "doc": 3740,
+   "source": "smoltalk2/s1k",
+   "kind": "chat",
+   "tokens": 17305
+  },
+  {
+   "doc": 2543,
+   "source": "the-stack-smol-xl",
+   "kind": "text",
+   "tokens": 503
+  },
+  {
+   "doc": 1046,
+   "source": "wildchat",
+   "kind": "chat",
+   "tokens": 1273
+  },
+  {
+   "doc": 2540,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 372
+  },
+  {
+   "doc": 2808,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 361
+  },
+  {
+   "doc": 4462,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 1680
+  },
+  {
+   "doc": 3094,
+   "source": "wildchat",
+   "kind": "chat",
+   "tokens": 1076
+  },
+  {
+   "doc": 1825,
+   "source": "pubmed",
+   "kind": "text",
+   "tokens": 5052
+  },
+  {
+   "doc": 2082,
+   "source": "the-stack-smol-xl",
+   "kind": "text",
+   "tokens": 5514
+  },
+  {
+   "doc": 1715,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 784
+  },
+  {
+   "doc": 4362,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 519
+  },
+  {
+   "doc": 2386,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 365
+  },
+  {
+   "doc": 2843,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 196
+  },
+  {
+   "doc": 3927,
+   "source": "pg19",
+   "kind": "text",
+   "tokens": 2264
+  },
+  {
+   "doc": 2278,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 381
+  },
+  {
+   "doc": 3789,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 177
+  },
+  {
+   "doc": 975,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 507
+  },
+  {
+   "doc": 1882,
+   "source": "fineweb2-hq/ces_Latn",
+   "kind": "text",
+   "tokens": 420
+  },
+  {
+   "doc": 514,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 1368
+  },
+  {
+   "doc": 137,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 1531
+  },
+  {
+   "doc": 1094,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 691
+  },
+  {
+   "doc": 3864,
+   "source": "fineweb2-hq/ces_Latn",
+   "kind": "text",
+   "tokens": 181
+  },
+  {
+   "doc": 1409,
+   "source": "fineweb2-hq/fra_Latn",
+   "kind": "text",
+   "tokens": 471
+  },
+  {
+   "doc": 3143,
+   "source": "fineweb2-hq/hun_Latn",
+   "kind": "text",
+   "tokens": 254
+  },
+  {
+   "doc": 3064,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 263
+  },
+  {
+   "doc": 639,
+   "source": "when2call",
+   "kind": "chat",
+   "tokens": 949
+  },
+  {
+   "doc": 2791,
+   "source": "when2call",
+   "kind": "chat",
+   "tokens": 840
+  },
+  {
+   "doc": 2000,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 572
+  },
+  {
+   "doc": 2901,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 567
+  },
+  {
+   "doc": 728,
+   "source": "fineweb2-hq/por_Latn",
+   "kind": "text",
+   "tokens": 757
+  },
+  {
+   "doc": 3180,
+   "source": "fineweb2-hq/cmn_Hani",
+   "kind": "text",
+   "tokens": 617
+  },
+  {
+   "doc": 4309,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 460
+  },
+  {
+   "doc": 3468,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 213
+  },
+  {
+   "doc": 3297,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 1328
+  },
+  {
+   "doc": 3092,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 2311
+  },
+  {
+   "doc": 2916,
+   "source": "fineweb2-hq/vie_Latn",
+   "kind": "text",
+   "tokens": 513
+  },
+  {
+   "doc": 2571,
+   "source": "peS2o",
+   "kind": "text",
+   "tokens": 2002
+  },
+  {
+   "doc": 361,
+   "source": "wikimedia",
+   "kind": "text",
+   "tokens": 1516
+  },
+  {
+   "doc": 3348,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 475
+  },
+  {
+   "doc": 2435,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 157
+  },
+  {
+   "doc": 4231,
+   "source": "finemath-4plus",
+   "kind": "text",
+   "tokens": 211
+  },
+  {
+   "doc": 632,
+   "source": "the-stack-smol-xl",
+   "kind": "text",
+   "tokens": 3449
+  },
+  {
+   "doc": 2304,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 825
+  },
+  {
+   "doc": 1356,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 1180
+  },
+  {
+   "doc": 2762,
+   "source": "when2call",
+   "kind": "chat",
+   "tokens": 766
+  },
+  {
+   "doc": 1917,
+   "source": "wildchat",
+   "kind": "chat",
+   "tokens": 1670
+  },
+  {
+   "doc": 179,
+   "source": "smoltalk2/multilingual",
+   "kind": "chat",
+   "tokens": 376
+  },
+  {
+   "doc": 3521,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 735
+  },
+  {
+   "doc": 2392,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 345
+  },
+  {
+   "doc": 1529,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 2550
+  },
+  {
+   "doc": 3331,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 554
+  },
+  {
+   "doc": 4162,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 980
+  },
+  {
+   "doc": 434,
+   "source": "fineweb2-hq/fra_Latn",
+   "kind": "text",
+   "tokens": 182
+  },
+  {
+   "doc": 2001,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 565
+  },
+  {
+   "doc": 2712,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 327
+  },
+  {
+   "doc": 3764,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 443
+  },
+  {
+   "doc": 3685,
+   "source": "pg19",
+   "kind": "text",
+   "tokens": 6528
+  },
+  {
+   "doc": 3512,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 272
+  },
+  {
+   "doc": 4327,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 601
+  },
+  {
+   "doc": 692,
+   "source": "pubmed",
+   "kind": "text",
+   "tokens": 7893
+  },
+  {
+   "doc": 2074,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 401
+  },
+  {
+   "doc": 3818,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 2476
+  },
+  {
+   "doc": 2328,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 767
+  },
+  {
+   "doc": 1348,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 220
+  },
+  {
+   "doc": 4036,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 342
+  },
+  {
+   "doc": 4340,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 4426
+  },
+  {
+   "doc": 4747,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 3762
+  },
+  {
+   "doc": 4010,
+   "source": "smoltalk2/everyday",
+   "kind": "chat",
+   "tokens": 1250
+  },
+  {
+   "doc": 1294,
+   "source": "smoltalk2/everyday",
+   "kind": "chat",
+   "tokens": 1850
+  },
+  {
+   "doc": 3034,
+   "source": "smoltalk2/multi-turn-reasoning",
+   "kind": "chat",
+   "tokens": 2799
+  },
+  {
+   "doc": 206,
+   "source": "wikimedia",
+   "kind": "text",
+   "tokens": 1147
+  },
+  {
+   "doc": 2264,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 1069
+  },
+  {
+   "doc": 777,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 1768
+  },
+  {
+   "doc": 574,
+   "source": "wildchat",
+   "kind": "chat",
+   "tokens": 2271
+  },
+  {
+   "doc": 3118,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 392
+  },
+  {
+   "doc": 1147,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 832
+  },
+  {
+   "doc": 1051,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 2826
+  },
+  {
+   "doc": 324,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 136
+  },
+  {
+   "doc": 3944,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 1099
+  },
+  {
+   "doc": 406,
+   "source": "wildchat",
+   "kind": "chat",
+   "tokens": 946
+  },
+  {
+   "doc": 3377,
+   "source": "fineweb2-hq/por_Latn",
+   "kind": "text",
+   "tokens": 1935
+  },
+  {
+   "doc": 1708,
+   "source": "fineweb2-hq/dan_Latn",
+   "kind": "text",
+   "tokens": 1230
+  },
+  {
+   "doc": 3519,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 1482
+  },
+  {
+   "doc": 1718,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 1199
+  },
+  {
+   "doc": 4493,
+   "source": "the-stack-smol-xl",
+   "kind": "text",
+   "tokens": 2760
+  },
+  {
+   "doc": 2182,
+   "source": "fineweb2-hq/cmn_Hani",
+   "kind": "text",
+   "tokens": 1184
+  },
+  {
+   "doc": 2688,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 681
+  },
+  {
+   "doc": 431,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 1232
+  },
+  {
+   "doc": 3816,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 432
+  },
+  {
+   "doc": 644,
+   "source": "smoltalk2/systemchats",
+   "kind": "chat",
+   "tokens": 321
+  },
+  {
+   "doc": 2249,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 559
+  },
+  {
+   "doc": 2453,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 573
+  },
+  {
+   "doc": 4061,
+   "source": "wildchat",
+   "kind": "chat",
+   "tokens": 2641
+  },
+  {
+   "doc": 932,
+   "source": "wikimedia",
+   "kind": "text",
+   "tokens": 574
+  },
+  {
+   "doc": 213,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 494
+  },
+  {
+   "doc": 4395,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 184
+  },
+  {
+   "doc": 2036,
+   "source": "fineweb2-hq/nld_Latn",
+   "kind": "text",
+   "tokens": 702
+  },
+  {
+   "doc": 1503,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 526
+  },
+  {
+   "doc": 2580,
+   "source": "doab",
+   "kind": "text",
+   "tokens": 2216
+  },
+  {
+   "doc": 1106,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 598
+  },
+  {
+   "doc": 2910,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 501
+  },
+  {
+   "doc": 4363,
+   "source": "when2call",
+   "kind": "chat",
+   "tokens": 539
+  },
+  {
+   "doc": 3952,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 443
+  },
+  {
+   "doc": 993,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 1247
+  },
+  {
+   "doc": 286,
+   "source": "wikimedia",
+   "kind": "text",
+   "tokens": 2543
+  },
+  {
+   "doc": 2302,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 2070
+  },
+  {
+   "doc": 1021,
+   "source": "finemath-4plus",
+   "kind": "text",
+   "tokens": 2455
+  },
+  {
+   "doc": 2143,
+   "source": "wildchat",
+   "kind": "chat",
+   "tokens": 1072
+  },
+  {
+   "doc": 3604,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 200
+  },
+  {
+   "doc": 4145,
+   "source": "finemath-4plus",
+   "kind": "text",
+   "tokens": 275
+  },
+  {
+   "doc": 3808,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 945
+  },
+  {
+   "doc": 2047,
+   "source": "smoltalk2/systemchats",
+   "kind": "chat",
+   "tokens": 872
+  },
+  {
+   "doc": 596,
+   "source": "fineweb2-hq/arb_Arab",
+   "kind": "text",
+   "tokens": 1846
+  },
+  {
+   "doc": 590,
+   "source": "nemotron-swe",
+   "kind": "chat",
+   "tokens": 43689
+  },
+  {
+   "doc": 2829,
+   "source": "wikimedia",
+   "kind": "text",
+   "tokens": 264
+  },
+  {
+   "doc": 4060,
+   "source": "smoltalk2/everyday",
+   "kind": "chat",
+   "tokens": 1328
+  },
+  {
+   "doc": 2150,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 753
+  },
+  {
+   "doc": 4020,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 284
+  },
+  {
+   "doc": 1263,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 364
+  },
+  {
+   "doc": 257,
+   "source": "smoltalk2/multilingual",
+   "kind": "chat",
+   "tokens": 600
+  },
+  {
+   "doc": 2446,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 438
+  },
+  {
+   "doc": 3024,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 362
+  },
+  {
+   "doc": 1425,
+   "source": "when2call",
+   "kind": "chat",
+   "tokens": 651
+  },
+  {
+   "doc": 2403,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 814
+  },
+  {
+   "doc": 1996,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 543
+  },
+  {
+   "doc": 485,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 349
+  },
+  {
+   "doc": 3638,
+   "source": "when2call",
+   "kind": "chat",
+   "tokens": 380
+  },
+  {
+   "doc": 2458,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 518
+  },
+  {
+   "doc": 3115,
+   "source": "finemath-4plus",
+   "kind": "text",
+   "tokens": 1111
+  },
+  {
+   "doc": 94,
+   "source": "fineweb2-hq/dan_Latn",
+   "kind": "text",
+   "tokens": 1167
+  },
+  {
+   "doc": 4396,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 752
+  },
+  {
+   "doc": 844,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 1015
+  },
+  {
+   "doc": 2664,
+   "source": "finemath-4plus",
+   "kind": "text",
+   "tokens": 8192
+  },
+  {
+   "doc": 2735,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 863
+  },
+  {
+   "doc": 2436,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 1361
+  },
+  {
+   "doc": 1618,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 918
+  },
+  {
+   "doc": 2111,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 420
+  },
+  {
+   "doc": 487,
+   "source": "wikimedia",
+   "kind": "text",
+   "tokens": 433
+  },
+  {
+   "doc": 2732,
+   "source": "fineweb2-hq/tur_Latn",
+   "kind": "text",
+   "tokens": 434
+  },
+  {
+   "doc": 702,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 632
+  },
+  {
+   "doc": 2456,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 309
+  },
+  {
+   "doc": 3482,
+   "source": "when2call",
+   "kind": "chat",
+   "tokens": 405
+  },
+  {
+   "doc": 1272,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 1237
+  },
+  {
+   "doc": 767,
+   "source": "gutenberg",
+   "kind": "text",
+   "tokens": 6848
+  },
+  {
+   "doc": 2798,
+   "source": "gutenberg",
+   "kind": "text",
+   "tokens": 5925
+  },
+  {
+   "doc": 2252,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 373
+  },
+  {
+   "doc": 1891,
+   "source": "wikipedia/ko",
+   "kind": "text",
+   "tokens": 2177
+  },
+  {
+   "doc": 4664,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 396
+  },
+  {
+   "doc": 3375,
+   "source": "wikimedia",
+   "kind": "text",
+   "tokens": 1117
+  },
+  {
+   "doc": 4520,
+   "source": "the-stack-smol-xl",
+   "kind": "text",
+   "tokens": 380
+  },
+  {
+   "doc": 4431,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 1007
+  },
+  {
+   "doc": 2268,
+   "source": "wikipedia/bn",
+   "kind": "text",
+   "tokens": 1537
+  },
+  {
+   "doc": 2915,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 514
+  },
+  {
+   "doc": 3203,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 1615
+  },
+  {
+   "doc": 598,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 371
+  },
+  {
+   "doc": 2338,
+   "source": "wikimedia",
+   "kind": "text",
+   "tokens": 722
+  },
+  {
+   "doc": 1032,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 174
+  },
+  {
+   "doc": 2795,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 201
+  },
+  {
+   "doc": 447,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 190
+  },
+  {
+   "doc": 52,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 1231
+  },
+  {
+   "doc": 69,
+   "source": "the-stack-smol-xl",
+   "kind": "text",
+   "tokens": 1105
+  },
+  {
+   "doc": 3225,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 900
+  },
+  {
+   "doc": 2221,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 2619
+  },
+  {
+   "doc": 3484,
+   "source": "fineweb2-hq/deu_Latn",
+   "kind": "text",
+   "tokens": 169
+  },
+  {
+   "doc": 2599,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 278
+  },
+  {
+   "doc": 1558,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 762
+  },
+  {
+   "doc": 773,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 893
+  },
+  {
+   "doc": 3759,
+   "source": "pg19",
+   "kind": "text",
+   "tokens": 2218
+  },
+  {
+   "doc": 2817,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 658
+  },
+  {
+   "doc": 3514,
+   "source": "finemath-4plus",
+   "kind": "text",
+   "tokens": 8192
+  },
+  {
+   "doc": 3706,
+   "source": "finemath-4plus",
+   "kind": "text",
+   "tokens": 408
+  },
+  {
+   "doc": 4230,
+   "source": "when2call",
+   "kind": "chat",
+   "tokens": 421
+  },
+  {
+   "doc": 3309,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 1241
+  },
+  {
+   "doc": 966,
+   "source": "smoltalk2/longalign",
+   "kind": "chat",
+   "tokens": 31176
+  },
+  {
+   "doc": 1311,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 617
+  },
+  {
+   "doc": 1552,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 691
+  },
+  {
+   "doc": 4416,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 182
+  },
+  {
+   "doc": 4628,
+   "source": "fineweb2-hq/spa_Latn",
+   "kind": "text",
+   "tokens": 959
+  },
+  {
+   "doc": 1315,
+   "source": "fineweb2-hq/por_Latn",
+   "kind": "text",
+   "tokens": 1239
+  },
+  {
+   "doc": 985,
+   "source": "the-stack-smol-xl",
+   "kind": "text",
+   "tokens": 829
+  },
+  {
+   "doc": 2269,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 2152
+  },
+  {
+   "doc": 4368,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 196
+  },
+  {
+   "doc": 4312,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 139
+  },
+  {
+   "doc": 3802,
+   "source": "wildchat",
+   "kind": "chat",
+   "tokens": 1349
+  },
+  {
+   "doc": 1,
+   "source": "wildchat",
+   "kind": "chat",
+   "tokens": 3519
+  },
+  {
+   "doc": 3569,
+   "source": "the-stack-smol-xl",
+   "kind": "text",
+   "tokens": 688
+  },
+  {
+   "doc": 3540,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 217
+  },
+  {
+   "doc": 3056,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 194
+  },
+  {
+   "doc": 3119,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 2085
+  },
+  {
+   "doc": 57,
+   "source": "wildchat",
+   "kind": "chat",
+   "tokens": 648
+  },
+  {
+   "doc": 739,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 447
+  },
+  {
+   "doc": 3524,
+   "source": "finemath-4plus",
+   "kind": "text",
+   "tokens": 1095
+  },
+  {
+   "doc": 3202,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 569
+  },
+  {
+   "doc": 792,
+   "source": "fineweb2-hq/ita_Latn",
+   "kind": "text",
+   "tokens": 269
+  },
+  {
+   "doc": 2935,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 194
+  },
+  {
+   "doc": 458,
+   "source": "when2call",
+   "kind": "chat",
+   "tokens": 543
+  },
+  {
+   "doc": 716,
+   "source": "smoltalk2/everyday",
+   "kind": "chat",
+   "tokens": 972
+  },
+  {
+   "doc": 330,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 1208
+  },
+  {
+   "doc": 2705,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 326
+  },
+  {
+   "doc": 1962,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 875
+  },
+  {
+   "doc": 1488,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 2074
+  },
+  {
+   "doc": 4598,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 1116
+  },
+  {
+   "doc": 3752,
+   "source": "openthoughts3",
+   "kind": "chat",
+   "tokens": 8768
+  },
+  {
+   "doc": 2678,
+   "source": "wikimedia",
+   "kind": "text",
+   "tokens": 932
+  },
+  {
+   "doc": 2437,
+   "source": "wildchat",
+   "kind": "chat",
+   "tokens": 272
+  },
+  {
+   "doc": 3394,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 398
+  },
+  {
+   "doc": 3969,
+   "source": "fineweb2-hq/deu_Latn",
+   "kind": "text",
+   "tokens": 196
+  },
+  {
+   "doc": 3316,
+   "source": "smoltalk2/multilingual",
+   "kind": "chat",
+   "tokens": 1424
+  },
+  {
+   "doc": 517,
+   "source": "pg19",
+   "kind": "text",
+   "tokens": 7384
+  },
+  {
+   "doc": 4105,
+   "source": "fineweb2-hq/swe_Latn",
+   "kind": "text",
+   "tokens": 425
+  },
+  {
+   "doc": 603,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 726
+  },
+  {
+   "doc": 2711,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 659
+  },
+  {
+   "doc": 1638,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 2506
+  },
+  {
+   "doc": 1072,
+   "source": "smoltalk2/multilingual",
+   "kind": "chat",
+   "tokens": 1936
+  },
+  {
+   "doc": 4342,
+   "source": "wikipedia/ko",
+   "kind": "text",
+   "tokens": 2466
+  },
+  {
+   "doc": 3216,
+   "source": "hermes-fc",
+   "kind": "chat",
+   "tokens": 1317
+  },
+  {
+   "doc": 2461,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 337
+  },
+  {
+   "doc": 3768,
+   "source": "wikimedia",
+   "kind": "text",
+   "tokens": 321
+  },
+  {
+   "doc": 3445,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 391
+  },
+  {
+   "doc": 2216,
+   "source": "fineweb2-hq/pol_Latn",
+   "kind": "text",
+   "tokens": 162
+  },
+  {
+   "doc": 557,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 1658
+  },
+  {
+   "doc": 2982,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 157
+  },
+  {
+   "doc": 4159,
+   "source": "fineweb2-hq/spa_Latn",
+   "kind": "text",
+   "tokens": 524
+  },
+  {
+   "doc": 2106,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 1612
+  },
+  {
+   "doc": 4488,
+   "source": "hermes-fc",
+   "kind": "chat",
+   "tokens": 1527
+  },
+  {
+   "doc": 712,
+   "source": "smoltalk2/systemchats",
+   "kind": "chat",
+   "tokens": 590
+  },
+  {
+   "doc": 3846,
+   "source": "hermes-fc",
+   "kind": "chat",
+   "tokens": 1511
+  },
+  {
+   "doc": 3336,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 253
+  },
+  {
+   "doc": 2455,
+   "source": "wildchat",
+   "kind": "chat",
+   "tokens": 4055
+  },
+  {
+   "doc": 4452,
+   "source": "finemath-4plus",
+   "kind": "text",
+   "tokens": 405
+  },
+  {
+   "doc": 4768,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 422
+  },
+  {
+   "doc": 4390,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 422
+  },
+  {
+   "doc": 2004,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 750
+  },
+  {
+   "doc": 1982,
+   "source": "finemath-4plus",
+   "kind": "text",
+   "tokens": 2949
+  },
+  {
+   "doc": 4669,
+   "source": "finemath-4plus",
+   "kind": "text",
+   "tokens": 191
+  },
+  {
+   "doc": 4086,
+   "source": "wikipedia/fi",
+   "kind": "text",
+   "tokens": 4227
+  },
+  {
+   "doc": 3288,
+   "source": "fineweb2-hq/arb_Arab",
+   "kind": "text",
+   "tokens": 1022
+  },
+  {
+   "doc": 1516,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 493
+  },
+  {
+   "doc": 407,
+   "source": "fineweb2-hq/spa_Latn",
+   "kind": "text",
+   "tokens": 369
+  },
+  {
+   "doc": 1068,
+   "source": "the-stack-smol-xl",
+   "kind": "text",
+   "tokens": 616
+  },
+  {
+   "doc": 1472,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 668
+  },
+  {
+   "doc": 3694,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 1309
+  },
+  {
+   "doc": 4408,
+   "source": "finemath-4plus",
+   "kind": "text",
+   "tokens": 2966
+  },
+  {
+   "doc": 15,
+   "source": "fineweb2-hq/ind_Latn",
+   "kind": "text",
+   "tokens": 1526
+  },
+  {
+   "doc": 2852,
+   "source": "smoltalk2/systemchats",
+   "kind": "chat",
+   "tokens": 1046
+  },
+  {
+   "doc": 2201,
+   "source": "smoltalk2/systemchats",
+   "kind": "chat",
+   "tokens": 1794
+  },
+  {
+   "doc": 4761,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 237
+  },
+  {
+   "doc": 3971,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 429
+  },
+  {
+   "doc": 2223,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 852
+  },
+  {
+   "doc": 3219,
+   "source": "wikimedia",
+   "kind": "text",
+   "tokens": 548
+  },
+  {
+   "doc": 4158,
+   "source": "arxiv",
+   "kind": "text",
+   "tokens": 3466
+  },
+  {
+   "doc": 4521,
+   "source": "hermes-fc",
+   "kind": "chat",
+   "tokens": 1002
+  },
+  {
+   "doc": 572,
+   "source": "fineweb2-hq/cmn_Hani",
+   "kind": "text",
+   "tokens": 372
+  },
+  {
+   "doc": 3111,
+   "source": "fineweb2-hq/hun_Latn",
+   "kind": "text",
+   "tokens": 731
+  },
+  {
+   "doc": 2210,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 752
+  },
+  {
+   "doc": 2682,
+   "source": "smoltalk2/everyday",
+   "kind": "chat",
+   "tokens": 1527
+  },
+  {
+   "doc": 1179,
+   "source": "fineweb2-hq/ita_Latn",
+   "kind": "text",
+   "tokens": 162
+  },
+  {
+   "doc": 1350,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 7704
+  },
+  {
+   "doc": 3301,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 453
+  },
+  {
+   "doc": 1378,
+   "source": "the-stack-smol-xl",
+   "kind": "text",
+   "tokens": 1809
+  },
+  {
+   "doc": 231,
+   "source": "smoltalk2/systemchats",
+   "kind": "chat",
+   "tokens": 1172
+  },
+  {
+   "doc": 2716,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 408
+  },
+  {
+   "doc": 2676,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 398
+  },
+  {
+   "doc": 3107,
+   "source": "wildchat",
+   "kind": "chat",
+   "tokens": 737
+  },
+  {
+   "doc": 618,
+   "source": "wildchat",
+   "kind": "chat",
+   "tokens": 817
+  },
+  {
+   "doc": 3018,
+   "source": "hermes-fc",
+   "kind": "chat",
+   "tokens": 1077
+  },
+  {
+   "doc": 2584,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 952
+  },
+  {
+   "doc": 3505,
+   "source": "fineweb2-hq/nld_Latn",
+   "kind": "text",
+   "tokens": 465
+  },
+  {
+   "doc": 3284,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 444
+  },
+  {
+   "doc": 766,
+   "source": "libretexts",
+   "kind": "text",
+   "tokens": 758
+  },
+  {
+   "doc": 4134,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 697
+  },
+  {
+   "doc": 4184,
+   "source": "fineweb2-hq/rus_Cyrl",
+   "kind": "text",
+   "tokens": 223
+  },
+  {
+   "doc": 1604,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 973
+  },
+  {
+   "doc": 3408,
+   "source": "the-stack-smol-xl",
+   "kind": "text",
+   "tokens": 419
+  },
+  {
+   "doc": 1127,
+   "source": "when2call",
+   "kind": "chat",
+   "tokens": 1041
+  },
+  {
+   "doc": 554,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 227
+  },
+  {
+   "doc": 2089,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 163
+  },
+  {
+   "doc": 938,
+   "source": "when2call",
+   "kind": "chat",
+   "tokens": 522
+  },
+  {
+   "doc": 2192,
+   "source": "hermes-fc",
+   "kind": "chat",
+   "tokens": 1900
+  },
+  {
+   "doc": 4449,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 170
+  },
+  {
+   "doc": 1292,
+   "source": "fineweb2-hq/jpn_Jpan",
+   "kind": "text",
+   "tokens": 348
+  },
+  {
+   "doc": 207,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 528
+  },
+  {
+   "doc": 4503,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 591
+  },
+  {
+   "doc": 2054,
+   "source": "finemath-4plus",
+   "kind": "text",
+   "tokens": 849
+  },
+  {
+   "doc": 1914,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 263
+  },
+  {
+   "doc": 4108,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 207
+  },
+  {
+   "doc": 2780,
+   "source": "nemotron-swe",
+   "kind": "chat",
+   "tokens": 36753
+  },
+  {
+   "doc": 2963,
+   "source": "smoltalk2/systemchats",
+   "kind": "chat",
+   "tokens": 487
+  },
+  {
+   "doc": 2117,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 390
+  },
+  {
+   "doc": 2105,
+   "source": "hermes-fc",
+   "kind": "chat",
+   "tokens": 2154
+  },
+  {
+   "doc": 2306,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 749
+  },
+  {
+   "doc": 4783,
+   "source": "wildchat",
+   "kind": "chat",
+   "tokens": 3589
+  },
+  {
+   "doc": 3380,
+   "source": "fineweb2-hq/arb_Arab",
+   "kind": "text",
+   "tokens": 1169
+  },
+  {
+   "doc": 4570,
+   "source": "the-stack-smol-xl",
+   "kind": "text",
+   "tokens": 5697
+  },
+  {
+   "doc": 184,
+   "source": "smoltalk2/everyday",
+   "kind": "chat",
+   "tokens": 1539
+  },
+  {
+   "doc": 1640,
+   "source": "fineweb2-hq/deu_Latn",
+   "kind": "text",
+   "tokens": 1098
+  },
+  {
+   "doc": 3778,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 7098
+  },
+  {
+   "doc": 96,
+   "source": "fineweb2-hq/deu_Latn",
+   "kind": "text",
+   "tokens": 958
+  },
+  {
+   "doc": 1454,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 2036
+  },
+  {
+   "doc": 198,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 854
+  },
+  {
+   "doc": 3339,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 1550
+  },
+  {
+   "doc": 35,
+   "source": "wikimedia",
+   "kind": "text",
+   "tokens": 8192
+  },
+  {
+   "doc": 1582,
+   "source": "pg19",
+   "kind": "text",
+   "tokens": 4523
+  },
+  {
+   "doc": 622,
+   "source": "fineweb2-hq/fra_Latn",
+   "kind": "text",
+   "tokens": 185
+  },
+  {
+   "doc": 1441,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 1857
+  },
+  {
+   "doc": 1991,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 900
+  },
+  {
+   "doc": 2568,
+   "source": "fineweb2-hq/jpn_Jpan",
+   "kind": "text",
+   "tokens": 548
+  },
+  {
+   "doc": 1921,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 623
+  },
+  {
+   "doc": 3276,
+   "source": "wildchat",
+   "kind": "chat",
+   "tokens": 1140
+  },
+  {
+   "doc": 536,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 255
+  },
+  {
+   "doc": 1602,
+   "source": "fineweb2-hq/ind_Latn",
+   "kind": "text",
+   "tokens": 499
+  },
+  {
+   "doc": 1278,
+   "source": "pubmed",
+   "kind": "text",
+   "tokens": 7473
+  },
+  {
+   "doc": 1036,
+   "source": "wikimedia",
+   "kind": "text",
+   "tokens": 4187
+  },
+  {
+   "doc": 2538,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 1467
+  },
+  {
+   "doc": 1172,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 907
+  },
+  {
+   "doc": 3701,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 1791
+  },
+  {
+   "doc": 3502,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 1138
+  },
+  {
+   "doc": 4435,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 3274
+  },
+  {
+   "doc": 2850,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 1375
+  },
+  {
+   "doc": 967,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 868
+  },
+  {
+   "doc": 1619,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 2261
+  },
+  {
+   "doc": 1570,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 639
+  },
+  {
+   "doc": 4403,
+   "source": "smoltalk2/systemchats",
+   "kind": "chat",
+   "tokens": 1071
+  },
+  {
+   "doc": 1296,
+   "source": "pubmed",
+   "kind": "text",
+   "tokens": 9593
+  },
+  {
+   "doc": 2526,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 1738
+  },
+  {
+   "doc": 2527,
+   "source": "fineweb2-hq/por_Latn",
+   "kind": "text",
+   "tokens": 165
+  },
+  {
+   "doc": 1260,
+   "source": "wildchat",
+   "kind": "chat",
+   "tokens": 456
+  },
+  {
+   "doc": 34,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 302
+  },
+  {
+   "doc": 1481,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 314
+  },
+  {
+   "doc": 79,
+   "source": "wildchat",
+   "kind": "chat",
+   "tokens": 812
+  },
+  {
+   "doc": 3528,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 346
+  },
+  {
+   "doc": 2920,
+   "source": "when2call",
+   "kind": "chat",
+   "tokens": 361
+  },
+  {
+   "doc": 1770,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 239
+  },
+  {
+   "doc": 4078,
+   "source": "smoltalk2/everyday",
+   "kind": "chat",
+   "tokens": 2136
+  },
+  {
+   "doc": 3556,
+   "source": "fineweb2-hq/fra_Latn",
+   "kind": "text",
+   "tokens": 317
+  },
+  {
+   "doc": 2581,
+   "source": "finemath-4plus",
+   "kind": "text",
+   "tokens": 2877
+  },
+  {
+   "doc": 14,
+   "source": "wikimedia",
+   "kind": "text",
+   "tokens": 395
+  },
+  {
+   "doc": 85,
+   "source": "finemath-4plus",
+   "kind": "text",
+   "tokens": 173
+  },
+  {
+   "doc": 1204,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 886
+  },
+  {
+   "doc": 1010,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 689
+  },
+  {
+   "doc": 1011,
+   "source": "wikipedia/hi",
+   "kind": "text",
+   "tokens": 8192
+  },
+  {
+   "doc": 3071,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 549
+  },
+  {
+   "doc": 1824,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 139
+  },
+  {
+   "doc": 3044,
+   "source": "finemath-4plus",
+   "kind": "text",
+   "tokens": 1157
+  },
+  {
+   "doc": 2204,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 711
+  },
+  {
+   "doc": 4646,
+   "source": "arxiv",
+   "kind": "text",
+   "tokens": 8446
+  },
+  {
+   "doc": 2296,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 188
+  },
+  {
+   "doc": 2202,
+   "source": "wikimedia",
+   "kind": "text",
+   "tokens": 2539
+  },
+  {
+   "doc": 643,
+   "source": "wikimedia",
+   "kind": "text",
+   "tokens": 681
+  },
+  {
+   "doc": 3251,
+   "source": "doab",
+   "kind": "text",
+   "tokens": 839
+  },
+  {
+   "doc": 3541,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 442
+  },
+  {
+   "doc": 527,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 403
+  },
+  {
+   "doc": 3737,
+   "source": "the-stack-smol-xl",
+   "kind": "text",
+   "tokens": 320
+  },
+  {
+   "doc": 2010,
+   "source": "fineweb2-hq/ind_Latn",
+   "kind": "text",
+   "tokens": 291
+  },
+  {
+   "doc": 3443,
+   "source": "openthoughts3",
+   "kind": "chat",
+   "tokens": 16577
+  },
+  {
+   "doc": 1596,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 558
+  },
+  {
+   "doc": 1598,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 1600
+  },
+  {
+   "doc": 3848,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 375
+  },
+  {
+   "doc": 1828,
+   "source": "fineweb2-hq/arb_Arab",
+   "kind": "text",
+   "tokens": 273
+  },
+  {
+   "doc": 1865,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 845
+  },
+  {
+   "doc": 2985,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 249
+  },
+  {
+   "doc": 211,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 225
+  },
+  {
+   "doc": 2040,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 875
+  },
+  {
+   "doc": 4319,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 482
+  },
+  {
+   "doc": 1249,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 221
+  },
+  {
+   "doc": 442,
+   "source": "openthoughts3",
+   "kind": "chat",
+   "tokens": 16400
+  },
+  {
+   "doc": 2525,
+   "source": "fineweb2-hq/rus_Cyrl",
+   "kind": "text",
+   "tokens": 170
+  },
+  {
+   "doc": 4008,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 543
+  },
+  {
+   "doc": 4071,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 364
+  },
+  {
+   "doc": 1112,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 358
+  },
+  {
+   "doc": 1323,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 2284
+  },
+  {
+   "doc": 1690,
+   "source": "fineweb2-hq/pol_Latn",
+   "kind": "text",
+   "tokens": 7182
+  },
+  {
+   "doc": 3428,
+   "source": "wildchat",
+   "kind": "chat",
+   "tokens": 1260
+  },
+  {
+   "doc": 168,
+   "source": "wildchat",
+   "kind": "chat",
+   "tokens": 1521
+  },
+  {
+   "doc": 3943,
+   "source": "glaive-fc-v2",
+   "kind": "chat",
+   "tokens": 584
+  },
+  {
+   "doc": 2892,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 453
+  },
+  {
+   "doc": 2565,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 8192
+  },
+  {
+   "doc": 2125,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 767
+  },
+  {
+   "doc": 2485,
+   "source": "pubmed",
+   "kind": "text",
+   "tokens": 12288
+  },
+  {
+   "doc": 4573,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 233
+  },
+  {
+   "doc": 1692,
+   "source": "the-stack-smol-xl",
+   "kind": "text",
+   "tokens": 132
+  },
+  {
+   "doc": 1444,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 159
+  },
+  {
+   "doc": 3625,
+   "source": "hermes-fc",
+   "kind": "chat",
+   "tokens": 1976
+  },
+  {
+   "doc": 2276,
+   "source": "smoltalk2/multi-turn-reasoning",
+   "kind": "chat",
+   "tokens": 1969
+  },
+  {
+   "doc": 396,
+   "source": "fineweb2-hq/rus_Cyrl",
+   "kind": "text",
+   "tokens": 323
+  },
+  {
+   "doc": 3136,
+   "source": "finemath-4plus",
+   "kind": "text",
+   "tokens": 1159
+  },
+  {
+   "doc": 4729,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 566
+  },
+  {
+   "doc": 4740,
+   "source": "finemath-4plus",
+   "kind": "text",
+   "tokens": 6248
+  },
+  {
+   "doc": 3121,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 349
+  },
+  {
+   "doc": 140,
+   "source": "gutenberg",
+   "kind": "text",
+   "tokens": 5570
+  },
+  {
+   "doc": 1628,
+   "source": "wikipedia/he",
+   "kind": "text",
+   "tokens": 970
+  },
+  {
+   "doc": 410,
+   "source": "the-stack-smol-xl",
+   "kind": "text",
+   "tokens": 12288
+  },
+  {
+   "doc": 4142,
+   "source": "fineweb2-hq/hun_Latn",
+   "kind": "text",
+   "tokens": 2874
+  },
+  {
+   "doc": 1685,
+   "source": "stackexchange",
+   "kind": "text",
+   "tokens": 668
+  },
+  {
+   "doc": 1232,
+   "source": "fineweb-edu",
+   "kind": "text",
+   "tokens": 742
+  },
+  {
+   "doc": 1355,
+   "source": "smoltalk2/systemchats",
+   "kind": "chat",
+   "tokens": 1590
+  },
+  {
+   "doc": 2366,
+   "source": "the-stack-smol-xl",
+   "kind": "text",
+   "tokens": 3556
+  },
+  {
+   "doc": 2078,
+   "source": "fineweb2-hq/ces_Latn",
+   "kind": "text",
+   "tokens": 8192
+  },
+  {
+   "doc": 1785,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 216
+  },
+  {
+   "doc": 3355,
+   "source": "caselaw",
+   "kind": "text",
+   "tokens": 2260
+  },
+  {
+   "doc": 4738,
+   "source": "wikipedia/bn",
+   "kind": "text",
+   "tokens": 1778
+  },
+  {
+   "doc": 850,
+   "source": "pg19",
+   "kind": "text",
+   "tokens": 4878
+  },
+  {
+   "doc": 4640,
+   "source": "wikimedia",
+   "kind": "text",
+   "tokens": 4023
+  },
+  {
+   "doc": 1876,
+   "source": "doab",
+   "kind": "text",
+   "tokens": 977
+  },
+  {
+   "doc": 3790,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 286
+  },
+  {
+   "doc": 984,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 1005
+  },
+  {
+   "doc": 3696,
+   "source": "finemath-4plus",
+   "kind": "text",
+   "tokens": 307
+  },
+  {
+   "doc": 1357,
+   "source": "when2call",
+   "kind": "chat",
+   "tokens": 393
+  },
+  {
+   "doc": 4243,
+   "source": "wikimedia",
+   "kind": "text",
+   "tokens": 466
+  },
+  {
+   "doc": 4590,
+   "source": "stackv2-edu",
+   "kind": "text",
+   "tokens": 401
+  }
+ ]
+}

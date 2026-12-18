@@ -1,0 +1,2 @@
+W409-E-swj	@mem=35 @needs=/hero/q27/w409/lv/swj/trunk/.done $PY /data/q27/w343/code/experiments/343-ftr-long-context/run343.py read w409-swjrows --size 2.50 --level /hero/q27/w409/lv/swj/trunk --sets f2cxA,f2xcA --card $CARD && test -s /data/q27/w343/reads/w409-swjrows/eval-f2cxA.json -a -s /data/q27/w343/reads/w409-swjrows/eval-f2xcA.json
+W409-ANA	@cpu @mem=4 @needs=/data/q27/w323/queue/W409-E-swj.done $PY /hero/q27/w409/anakl409.py /hero/q27/w409/ana-swjrows && test -s /hero/q27/w409/ana-swjrows.md
