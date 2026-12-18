@@ -1,0 +1,9 @@
+identical tensors 1216 differing {'suh|gate_up': 128, 'svh|gate_up': 128, 'trellis|gate_up': 128}
+differing outside gate/up: []
+sample ['model.language_model.layers.0.mlp.gate_proj.suh', 'model.language_model.layers.0.mlp.gate_proj.svh', 'model.language_model.layers.0.mlp.gate_proj.trellis', 'model.language_model.layers.0.mlp.up_proj.suh']
+identical tensors 1216 differing {'suh|gate_up': 128, 'svh|gate_up': 128, 'trellis|gate_up': 128}
+differing outside gate/up: []
+sample ['model.language_model.layers.0.mlp.gate_proj.suh', 'model.language_model.layers.0.mlp.gate_proj.svh', 'model.language_model.layers.0.mlp.gate_proj.trellis', 'model.language_model.layers.0.mlp.up_proj.suh']
+identical tensors 1472 differing {'svh|gate_up': 128}
+differing outside gate/up: []
+sample ['model.language_model.layers.0.mlp.gate_proj.svh', 'model.language_model.layers.0.mlp.up_proj.svh', 'model.language_model.layers.1.mlp.gate_proj.svh', 'model.language_model.layers.1.mlp.up_proj.svh']

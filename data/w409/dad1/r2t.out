@@ -1,0 +1,5 @@
+read 80/336
+read 160/336
+read 240/336
+read 320/336
+WROTE 336 trunk weights -> /data/w409/lv/swj/trunk

@@ -1,0 +1,18 @@
+| pair (B / A) | set | docs | HL [90 % CI] | ratio of means | better / worse | KL A -> B (abs change) | guard |
+|---|---|---|---|---|---|---|---|
+| NEW_vs_OFF (swj on radiance rows, same recipe) | f2cxA | 149 | 0.9348 [0.9233, 0.9459] | 0.9358 | 122 / 27 | 0.05755 -> 0.05385 (-0.00370) | FIRED [(188, 1.52, 0.0461), (236, 2.14, 0.0588)] |
+| NEW_vs_OFF (swj on radiance rows, same recipe) | f2xcA | 150 | 0.9300 [0.9208, 0.9406] | 0.9259 | 125 / 25 | 0.03785 -> 0.03504 (-0.00280) | no |
+| NEW_vs_shipped2.50 | f2cxA | 149 | 1.0071 [0.9830, 1.0289] | 0.9761 | 69 / 80 | 0.05517 -> 0.05385 (-0.00132) | FIRED [(188, 3.15, 0.0924), (204, 3.75, 0.0951), (236, 6.81, 0.0942), (238, 3.09, 0.0502)] |
+| NEW_vs_shipped2.50 | f2xcA | 150 | 1.0101 [0.9925, 1.0264] | 0.9976 | 70 / 80 | 0.03513 -> 0.03504 (-0.00009) | FIRED [(197, 1.53, 0.0414), (258, 1.61, 0.0195)] |
+| OFF_vs_shipped2.50 (the gap, reference) | f2cxA | 149 | 1.0648 [1.0393, 1.0909] | 1.0431 | 50 / 99 | 0.05517 -> 0.05755 (+0.00238) | FIRED [(50, 2.05, 0.0787), (173, 1.52, 0.0547), (188, 2.08, 0.0463), (190, 4.43, 0.0435), (204, 3.55, 0.0881), (221, 2.05, 0.0426), (236, 3.18, 0.0354), (238, 2.09, 0.0261)] |
+| OFF_vs_shipped2.50 (the gap, reference) | f2xcA | 150 | 1.0896 [1.0682, 1.1115] | 1.0774 | 36 / 114 | 0.03513 -> 0.03785 (+0.00272) | FIRED [(151, 1.59, 0.0597), (197, 1.6, 0.0473), (223, 1.53, 0.026), (237, 1.75, 0.0242), (281, 1.77, 0.0469), (282, 1.68, 0.0258)] |
+| NEW_vs_KTQswj (tool path + swj on rxq rows, reference) | f2cxA | 149 | 1.0176 [0.9902, 1.0457] | 0.9839 | 71 / 78 | 0.05474 -> 0.05385 (-0.00088) | FIRED [(175, 1.86, 0.0525), (188, 2.96, 0.0897), (204, 2.91, 0.0851), (236, 6.11, 0.0924), (238, 4.4, 0.0573), (241, 4.45, 0.0289)] |
+| NEW_vs_KTQswj (tool path + swj on rxq rows, reference) | f2xcA | 150 | 1.0011 [0.9817, 1.0206] | 1.0008 | 76 / 74 | 0.03501 -> 0.03504 (+0.00003) | FIRED [(151, 1.88, 0.0678), (159, 2.1, 0.0762), (197, 1.79, 0.0531), (258, 1.75, 0.022), (281, 1.52, 0.0286), (290, 2.09, 0.1389)] |
+| NEW_vs_NSWJ (swj effect: same plugin / recipe, gate_up re-encoded without swj) | f2cxA | 149 | 0.9376 [0.9294, 0.9446] | 0.9318 | 133 / 16 | 0.05779 -> 0.05385 (-0.00394) | FIRED [(236, 1.61, 0.042)] |
+| NEW_vs_NSWJ (swj effect: same plugin / recipe, gate_up re-encoded without swj) | f2xcA | 150 | 0.9358 [0.9294, 0.9427] | 0.9277 | 132 / 18 | 0.03777 -> 0.03504 (-0.00273) | no |
+| NSWJ_vs_OFF (control: re-encode of the gate_up, no swj) | f2cxA | 149 | 1.0028 [0.9950, 1.0113] | 1.0042 | 68 / 81 | 0.05755 -> 0.05779 (+0.00024) | FIRED [(188, 1.5, 0.0449)] |
+| NSWJ_vs_OFF (control: re-encode of the gate_up, no swj) | f2xcA | 150 | 0.9968 [0.9898, 1.0037] | 0.9980 | 78 / 72 | 0.03785 -> 0.03777 (-0.00007) | no |
+| NSWJ_vs_shipped2.50 | f2cxA | 149 | 1.0777 [1.0484, 1.1055] | 1.0475 | 48 / 101 | 0.05517 -> 0.05779 (+0.00262) | FIRED [(50, 1.71, 0.0532), (175, 1.53, 0.0589), (188, 3.12, 0.0912), (204, 4.07, 0.106), (236, 4.22, 0.0522), (238, 2.53, 0.0366)] |
+| NSWJ_vs_shipped2.50 | f2xcA | 150 | 1.0844 [1.0649, 1.1029] | 1.0753 | 41 / 109 | 0.03513 -> 0.03777 (+0.00264) | FIRED [(197, 1.5, 0.0395), (281, 1.52, 0.0313), (282, 1.6, 0.0227)] |
+
+**NEW_vs_OFF (swj on radiance rows, same recipe): pass-but-guard**; **NEW_vs_shipped2.50: inconclusive**; **OFF_vs_shipped2.50 (the gap, reference): negative**; **NEW_vs_KTQswj (tool path + swj on rxq rows, reference): inconclusive**; **NEW_vs_NSWJ (swj effect: same plugin / recipe, gate_up re-encoded without swj): pass-but-guard**; **NSWJ_vs_OFF (control: re-encode of the gate_up, no swj): null**; **NSWJ_vs_shipped2.50: negative**. Expectation (lead): NEW / OFF ~ 0.92-0.94, NEW / shipped ~ 1; control: NSWJ / OFF ~ 1. Labels are anakl's rule (negative = CI above 1 on either set).

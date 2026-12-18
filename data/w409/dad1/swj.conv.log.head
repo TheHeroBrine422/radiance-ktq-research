@@ -1,0 +1,40 @@
+I source   /data/w382a/q27/ckpt (1199 tensors)
+I arch     qwen35, quant ktq
+I device: AQL backend, 1 device(s) [0:gfx1201]
+I recipe   336 rule(s)
+radiance: qwen35_ktq: note: kernel options: 0.000 bpw over 0 surveyed weight(s); int8_verify off (default; on to 5.10 bpw)
+I plan     1134 weight(s): 336 quantised by the recipe, 798 kept as the checkpoint holds them
+I vocab    /data/w382a/q27/ckpt/tokenizer.json
+rad-convert: progress 1/64 large weights complete, 0 resumed, 30s
+rad-convert: progress 3/64 large weights complete, 0 resumed, 60s
+rad-convert: progress 5/64 large weights complete, 0 resumed, 90s
+rad-convert: progress 6/64 large weights complete, 0 resumed, 120s
+rad-convert: progress 8/64 large weights complete, 0 resumed, 150s
+rad-convert: progress 9/64 large weights complete, 0 resumed, 180s
+rad-convert: progress 11/64 large weights complete, 0 resumed, 210s
+rad-convert: progress 13/64 large weights complete, 0 resumed, 240s
+rad-convert: progress 15/64 large weights complete, 0 resumed, 270s
+rad-convert: progress 17/64 large weights complete, 0 resumed, 300s
+rad-convert: progress 19/64 large weights complete, 0 resumed, 330s
+rad-convert: progress 21/64 large weights complete, 0 resumed, 360s
+rad-convert: progress 22/64 large weights complete, 0 resumed, 390s
+rad-convert: progress 24/64 large weights complete, 0 resumed, 420s
+rad-convert: progress 25/64 large weights complete, 0 resumed, 450s
+rad-convert: progress 27/64 large weights complete, 0 resumed, 480s
+rad-convert: progress 29/64 large weights complete, 0 resumed, 510s
+rad-convert: progress 30/64 large weights complete, 0 resumed, 540s
+rad-convert: progress 32/64 large weights complete, 0 resumed, 570s
+rad-convert: progress 33/64 large weights complete, 0 resumed, 600s
+rad-convert: progress 35/64 large weights complete, 0 resumed, 630s
+rad-convert: progress 37/64 large weights complete, 0 resumed, 660s
+rad-convert: progress 39/64 large weights complete, 0 resumed, 690s
+rad-convert: progress 41/64 large weights complete, 0 resumed, 720s
+rad-convert: progress 44/64 large weights complete, 0 resumed, 750s
+rad-convert: progress 46/64 large weights complete, 0 resumed, 780s
+rad-convert: progress 48/64 large weights complete, 0 resumed, 810s
+rad-convert: progress 51/64 large weights complete, 0 resumed, 840s
+rad-convert: progress 53/64 large weights complete, 0 resumed, 870s
+rad-convert: progress 55/64 large weights complete, 0 resumed, 900s
+rad-convert: progress 57/64 large weights complete, 0 resumed, 930s
+rad-convert: progress 59/64 large weights complete, 0 resumed, 960s
+rad-convert: progress 60/64 large weights complete, 0 resumed, 990s

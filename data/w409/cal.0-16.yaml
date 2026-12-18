@@ -1,0 +1,14 @@
+memory:
+  host-headroom-mib: 4096
+models:
+  q:
+    model: /data/q27/models/qwen38-27b-bf16
+    tp: 2
+    kv-cache-dtype: bf16
+    max-model-len: 49152
+    max-num-seqs: 1
+    max-num-batched-tokens: 2048
+    num-speculative-tokens: 0
+    calib-corpus: /hero/q27/w409/corpus/corpus.jsonl
+    calib-dir: /hero/q27/w409/out/cal
+    calib-layers: "0:16"
