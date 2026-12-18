@@ -1,17 +1,28 @@
-# Paper draft: KTQ (Knapsack Trellis Quant) for Qwen3.8-27B (DRAFT — LLM-assisted, updated 2026-12-13)
+# Paper draft: KTQ (Knapsack Trellis Quant) for Qwen3.8-27B (DRAFT — LLM-assisted, updated 2026-12-18)
 
-**Status: still a draft, written with LLM agents, not peer reviewed.** Refreshed 2026-12-13 (w372), 2026-12-10 (w329) and 2026-12-07 (w311, the first refresh after the KTQ
+**Status: still a draft, written with LLM agents, not peer reviewed.** Refreshed 2026-12-18 (w405), 2026-12-13 (w372), 2026-12-10 (w329) and 2026-12-07 (w311, the first refresh after the KTQ
 rename; from the 2026-12-04 version, w276). `docs/` (INDEX.md, the monthly logs in `docs/experiments/log/`, the design docs) stays the
 source of truth; every quantitative claim in the `.tex` carries a LaTeX comment `% #NNN` with its INDEX number (or a LOG / data-file
 pointer). The paper is the readable entry point for new people: refresh it every few days (AGENTS.md "Docs and logging").
 
-- `ktq-paper.tex` — the draft; `ktq-paper.pdf` — its last build (27 pages). Renamed from `exl3-v2v3.*` on 2026-12-07.
+- `ktq-paper.tex` — the draft; `ktq-paper.pdf` — its last build (33 pages; the PDF is not tracked in git since 697fb78f: rebuild with `createpaper.sh`). Renamed from `exl3-v2v3.*` on 2026-12-07.
 - `figs.py` — figures from the repo's data files (`fig/pdf`, `fig/png`) and the KTQ-V1 leaderboard table fragment
   (`fig/tab_ktq1.tex`, from `tools/search/lb/results-2026-12-06.json`); `fig/pipeline.tex` is the hand-written TikZ pipeline figure.
 - `createpaper.sh` — builds figures + PDF (two `pdflatex` passes; needs `pdflatex` with the `tikz` package, `python3` with
   `numpy` and `matplotlib`; the appendix map page also needs `rsvg-convert` and `python3` with `PIL`, see `svgmap2pdf.py`). Run `./createpaper.sh` from anywhere; the log is `build.log`.
 - `AUDIT-2026-12-04.md` — claim-by-claim audit of the 11-07 draft (refers to the old file name), the basis of the 12-04 rewrite.
-- `history/` — earlier drafts (11-05 … 11-07, the 12-04 text and PDF as `exl3-v2v3-2026-12-04.*`, the 12-10 text, PDF and `figs.py` as `ktq-paper-2026-12-10.*`), a review (w15) and change notes. `fig/pipeline.tex.2026-12-10` = the previous TikZ pipeline figure.
+- `history/` — earlier drafts (11-05 … 11-07, the 12-04 text and PDF as `exl3-v2v3-2026-12-04.*`, the 12-10 text, PDF and `figs.py` as `ktq-paper-2026-12-10.*`, the 12-13 text and PDF as `ktq-paper-2026-12-13.*`), a review (w15) and change notes. `fig/pipeline.tex.2026-12-10` / `.2026-12-13` = the previous TikZ pipeline figures.
+
+## What changed on 2026-12-18 (w405; INDEX #394)
+Everything since w372 (INDEX rows #350–#389 results, LOG 12-13 → 12-18, `docs/design/v4.md`). Sources are INDEX / LOG only; numbers that exist only in a LOG entry with a different `#` than the INDEX row are cited by the INDEX row. **Interim, proxy-only and unconfirmed results are labelled in the text.**
+- **Abstract, pipeline figure (`fig/pipeline.tex`, status of 12-18) and steps 1–3, 5–7:** H_out factorial read (#298 P1b), `ktquant vjp` (#384), ktquant as the encoder, psp / `psp=fast`, swj and the calibration-rows tap, Qronos retry (negative), designed-read price model (passes), RCO (parked), FTR relabelling, int8 vision tower / int8 records, per-tensor int8 serving.
+- **Methodology:** 8k-capped label for the current FTR grid (the 17 December memory measurement), the "each training row once per model" rule (user 12-15) and the relabelling of V1.1-start FTR / heal screens (#359, #364, #366).
+- **V1.1 section:** the fresh-row scales-only continuation (S-fresh, positive but unconfirmed).
+- **Kernel passes:** new paragraph on int8 records (#365), the int8 vision op (#362) and the ktquant tile-kernel speed (#371); keptn release tags up to `ktq-2.10.1-r0.6.14`.
+- **KTQ-V2 section:** joint-FTR sp8 on V1.1 (#359) and the 2M-row scope; new paragraph on low-rank / fresh-row FTR and the 8k-capped rank × tensor-count grid (#364, #366, #380, partial: T4-r32 unread); psp in ktquant + corridor `psp=fast` (#372, #379, #381; the 27B KL read is inconclusive); ktquant as the encoder (#370, #371, #372); swj needs real activations and the rad-convert gap (#385, #376); allocation price model passes (#354), RCO (#375, null, parked), top-of-menu int8 (#360, #365), vision (#361, #362), head side branch (#388, launched), Qronos retry negative (#358), agent-driven encoder research (#374, #378, #382, #389; proxy only), HEPH phases 1–2 (#369; weight-error metric only); open directions and planned items rewritten.
+- **Negative-results table:** split into three float tables; new rows (Qronos retry, RCO, freed tensors under low rank, trained tensors not cheaper, joint sp8 on V1.1, int7, Gaussian swj, `psp=fast` KL, plain HEPH, first agent test).
+- **Appendix:** pass-rule rows (#359 not met; S-fresh / R16-L2-fresh), compute rows (fresh FTR arms, ktquant encode, RCO), data rows (vision golden, V1.1-start training rows). The appendix map page is still the 12-13 render of the Mermaid map and says so.
+- Not folded in (no tracker result yet): #368 fresh training set, #380's T4-r32 read and W391-SUM, #383 H_out dose, #386 knapsack-as-ktquant-stage design, #388 KL reads, #389 agent turns, #369 phase 3, #381's later K ≥ 5 decision beyond what is stated, the INDEX row for the 12-16 mix-spread analysis (it has no `#`).
 
 ## Checked 2026-12-13 (w373; INDEX #363 part 2)
 Independent accuracy / completeness pass over the 12-13 text: date and count fixes, the row-threshold description reconciled with keptn's `nt.c`, the appendix map made vector; findings and open flags are in the worker report (`rad-local/workers/out/w373.md`). The joint-FTR table was re-run from w357's per-document files and reproduces; it stays labelled preliminary until `W357-FINAL` / `W357-BENCH` have run.
