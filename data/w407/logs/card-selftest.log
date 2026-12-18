@@ -1,0 +1,7 @@
+{"check":"codebook mad vs exl3i oracle","states":65536,"diff":0}
+{"check":"tile permutation, rate masks, f16","diff":0}
+{"check":"host search -> pack -> ktqi_decode_tile","tiles":8,"diff":0}
+{"check":"scale clamp","diff":0}
+{"check":"block order (#117): built-in order, validity, reader rules","diff":0}
+{"check":"C9: writer family alphas","diff":0}
+rc=0

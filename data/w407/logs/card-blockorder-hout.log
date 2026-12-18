@@ -1,0 +1,4 @@
+{"check":"block order identity == off, bit for bit","n":256,"k":5120,"K":2.5,"hout":true,"tile_cd":0,"pass":true}
+{"check":"block order changes the codes, repeat is the same bytes","pass":true,"repeat":true}
+{"check":"permuted record decodes to the reported proxy","proxy_reported":1.392845e-03,"proxy_record":1.392896e-03,"proxy_plain":1.363576e-03,"pass":true}
+rc=0

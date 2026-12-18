@@ -1,0 +1,17 @@
+same base-a new-a
+same new-a new-b
+same base-a base-b
+same base-b new-b
+same base-off new-off
+"K":2.5,	"proxy_record":1.961740e-02
+"K":2.5,	"K":2,
+"proxy_record":3.909617e-02	"K":2,
+"K":2.5,	"proxy_record":1.961740e-02
+"K":2.5,	"K":2.5,
+"proxy_record":1.987908e-02	"K":2.5,
+"K":2.5,	"proxy_record":1.961740e-02
+"K":2.5,	"K":2,
+"proxy_record":3.909617e-02	"K":2,
+"K":2.5,	"proxy_record":1.961740e-02
+"K":2.5,	"K":2.5,
+"proxy_record":1.987908e-02	"K":2.5,

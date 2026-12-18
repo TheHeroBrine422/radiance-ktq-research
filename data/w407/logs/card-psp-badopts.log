@@ -1,0 +1,2 @@
+quantize: psp: psp_mode 0..3, psp_members 1..512, psp_rounds >= 1
+rc=2

@@ -1,0 +1,15 @@
+off: identical 12 different 0
+psp: identical 12 different 0
+differs: bc/base-fast.k1.5.record.u32
+differs: bc/base-fast.k1.5.suh.f16
+differs: bc/base-fast.k1.5.svh.f16
+differs: bc/base-fast.k2.5.record.u32
+differs: bc/base-fast.k2.5.suh.f16
+differs: bc/base-fast.k2.5.svh.f16
+differs: bc/base-fast.k2.record.u32
+differs: bc/base-fast.k2.suh.f16
+differs: bc/base-fast.k2.svh.f16
+differs: bc/base-fast.k5.5.record.u32
+differs: bc/base-fast.k5.5.suh.f16
+differs: bc/base-fast.k5.5.svh.f16
+fast: identical 0 different 12

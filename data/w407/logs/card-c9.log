@@ -1,0 +1,4 @@
+{"check":"C9 gains on the card == host f64 reference","alpha":-1,"n":256,"k":640,"max_rel_diff":4.441e-16,"clipped":4,"c_min":0.707107,"c_max":0.999438,"pass":true}
+{"check":"C9 gains on the card == host f64 reference","alpha":3,"n":256,"k":640,"max_rel_diff":1.443e-15,"clipped":4,"c_min":1.001688,"c_max":2.828427,"pass":true}
+{"check":"c9_refit: codes and suh untouched, svh = f16(f32(svh) f32(c))","svh_changed":256,"e_mean":1.6822e-03,"pass":true}
+rc=0

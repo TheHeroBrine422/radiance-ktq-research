@@ -1,0 +1,2 @@
+new(run1) vs base: 126 weights, identical proxy_err 7, geo 1.000037, min 0.998729, max 1.001454
+new(run1) vs new2: 126 weights, identical proxy_err 126, geo 1.000000, min 1.000000, max 1.000000

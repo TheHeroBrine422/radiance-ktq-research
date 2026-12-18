@@ -1,0 +1,4 @@
+=== Building libktquant.so (ARCH=gfx1201, ROCM=/opt/rocm, SDK=/data/w366/sdk290/include/radiance) ===
+-rwxr-xr-x+ 1 root root 4.1M Dec 18 05:11 /data/w407/plugin/libktquant.so
+BUILT /data/w407/plugin/libktquant.so
+rc=0
