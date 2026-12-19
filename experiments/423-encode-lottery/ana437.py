@@ -33,14 +33,17 @@ def pair(A, B, boot=4000):
     for k in range(boot):
         s = rng.integers(0, len(ids), len(ids)); bs[k] = b[s].sum() / a[s].sum()
     lr = np.log(b / a)
-    return {"docs": len(ids), "rows": int(n.sum()), "kl_a": float(a.sum() / n.sum()), "kl_b": float(b.sum() / n.sum()), "ratio": float(b.sum() / a.sum()),
+    x = int(np.argmax(np.abs(b - a)))                                    # the document with the largest absolute KL change (the pooled ratio without it)
+    keep = np.arange(len(ids)) != x
+    return {"ratio_drop1": float(b[keep].sum() / a[keep].sum()), "drop1_doc": int(ids[x]), "lr_sd_robust": float(1.4826 * np.median(np.abs(lr - np.median(lr)))),
+            "docs": len(ids), "rows": int(n.sum()), "kl_a": float(a.sum() / n.sum()), "kl_b": float(b.sum() / n.sum()), "ratio": float(b.sum() / a.sum()),
             "ci90": [float(np.quantile(bs, 0.05)), float(np.quantile(bs, 0.95))], "mlr": float(lr.mean()), "mlr_se": float(lr.std(ddof=1) / np.sqrt(len(lr))),
             "lr_sd": float(lr.std(ddof=1)), "hl": float(np.exp(hl(lr))), "better": int((lr < 0).sum()), "worse": int((lr > 0).sum()), "_lr": lr, "_ids": ids}
 
 
 def fmt(p):
     return (f"{p['ratio']:.4f} [{p['ci90'][0]:.4f}, {p['ci90'][1]:.4f}] | HL {p['hl']:.4f} | mean ln {100 * p['mlr']:+.2f} ± {100 * p['mlr_se']:.2f} % | "
-            f"sd ln {100 * p['lr_sd']:.1f} % | {p['better']} / {p['worse']}")
+            f"sd ln {100 * p['lr_sd']:.1f} % (robust {100 * p['lr_sd_robust']:.1f} %) | {p['better']} / {p['worse']} | without doc {p['drop1_doc']} {p['ratio_drop1']:.4f}")
 
 
 def main():
@@ -64,17 +67,19 @@ def main():
             if "s0" not in R or not any(b in R for b in bl): continue
             md.append(f"\n### block swaps: s0 with layers 8b..8b+7 from {src} (delta = pooled KL change vs s0, % of s0's KL)\n")
             k0 = sum(v[0] for v in R["s0"].values()); tot = 0.0; ids = sorted(R["s0"]); half = {i: (k % 2) for k, i in enumerate(ids)}
-            d_h = [[], []]
+            d_h = [[], []]; mlr_sum = 0.0; drop_sum = 0.0
             for b, nm in enumerate(bl):
                 if nm not in R: md.append(f"- b{b}: (not read)"); continue
                 p = pair(R["s0"], R[nm]); d = sum(v[0] for v in R[nm].values()) - k0; tot += d
                 hs = [sum(R[nm][i][0] - R["s0"][i][0] for i in ids if half[i] == h) / sum(R["s0"][i][0] for i in ids if half[i] == h) for h in (0, 1)]
-                d_h[0].append(hs[0]); d_h[1].append(hs[1])
+                d_h[0].append(hs[0]); d_h[1].append(hs[1]); mlr_sum += p["mlr"]; drop_sum += p["ratio_drop1"] - 1
                 md.append(f"- b{b} (L{8 * b}-{8 * b + 7}): delta {100 * d / k0:+.2f} % | halves {100 * hs[0]:+.2f} / {100 * hs[1]:+.2f} % | {fmt(p)}")
                 js[f"{st}:{nm}/s0"] = {k: v for k, v in p.items() if not k.startswith("_")}
             if src in R:
                 dw = sum(v[0] for v in R[src].values()) - k0
-                md.append(f"- sum of block deltas {100 * tot / k0:+.2f} % vs whole {src} - s0 {100 * dw / k0:+.2f} % (additivity)")
+                pw = pair(R["s0"], R[src])
+                md.append(f"- sum of block deltas {100 * tot / k0:+.2f} % vs whole {src} - s0 {100 * dw / k0:+.2f} % (additivity, pooled); mean ln: sum {100 * mlr_sum:+.2f} % vs whole "
+                          f"{100 * pw['mlr']:+.2f} %; pooled without each swap's top doc: sum {100 * drop_sum:+.2f} %")
             if len(d_h[0]) >= 3:
                 md.append(f"- split-half agreement of the block deltas (Pearson over blocks): {np.corrcoef(d_h[0], d_h[1])[0, 1]:.2f}")
         others = [n for n in R if n not in whole + ["shipped"] and not n.startswith("s0b")]
