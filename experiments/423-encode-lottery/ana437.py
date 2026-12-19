@@ -8,7 +8,7 @@ CI (paired: one resample of documents for both, 4,000 resamples, seed 0); mean a
 rows > 0), its SE (sd / sqrt n) and HL (Hodges-Lehmann: median of the Walsh averages); better / worse document counts.
 Tables: whole-model seeds vs each other (lottery size), the same-seed repeat, block swaps (s0 with layers of block b from s1 / s2: delta vs s0, the sum of
 the eight deltas vs the whole s1 - s0 delta = additivity, the split-half agreement of the block deltas), and every other read vs s0."""
-import argparse, itertools, json, os
+import argparse, itertools, json, os, re
 import numpy as np
 
 
@@ -82,7 +82,7 @@ def main():
                           f"{100 * pw['mlr']:+.2f} %; pooled without each swap's top doc: sum {100 * drop_sum:+.2f} %")
             if len(d_h[0]) >= 3:
                 md.append(f"- split-half agreement of the block deltas (Pearson over blocks): {np.corrcoef(d_h[0], d_h[1])[0, 1]:.2f}")
-        others = [n for n in R if n not in whole + ["shipped"] and not n.startswith("s0b")]
+        others = [n for n in R if n not in whole + ["shipped"] and not re.fullmatch(r"s0b\d(s1|s2)", n)]
         if others and "s0" in R:
             md.append("\n### other reads vs s0\n")
             for n in others:

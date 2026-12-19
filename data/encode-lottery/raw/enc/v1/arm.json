@@ -1,0 +1,10 @@
+{
+ "seed": 0,
+ "seed_u": null,
+ "seed_v": 1,
+ "tool": "/data/q27/w437/build/tool/exl3v3_tool",
+ "psp": "off",
+ "alloc": "map214 2.50",
+ "hout": "/data/q27/w210/hout/bn1920",
+ "hess": "/data/q27/challenge/hessians/calib"
+}

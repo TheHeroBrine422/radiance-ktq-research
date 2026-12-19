@@ -1,0 +1,51 @@
+{
+"part": "s0b3mixs1",
+"base": "s0",
+"src": "s1",
+"layers": "24-31",
+"group": "mix",
+"moved": {
+"q-L24": [
+"model.language_model.layers.24.linear_attn.in_proj_qkv",
+"model.language_model.layers.24.linear_attn.in_proj_z",
+"model.language_model.layers.24.linear_attn.out_proj"
+],
+"q-L25": [
+"model.language_model.layers.25.linear_attn.in_proj_qkv",
+"model.language_model.layers.25.linear_attn.in_proj_z",
+"model.language_model.layers.25.linear_attn.out_proj"
+],
+"q-L26": [
+"model.language_model.layers.26.linear_attn.in_proj_qkv",
+"model.language_model.layers.26.linear_attn.in_proj_z",
+"model.language_model.layers.26.linear_attn.out_proj"
+],
+"q-L27": [
+"model.language_model.layers.27.self_attn.k_proj",
+"model.language_model.layers.27.self_attn.o_proj",
+"model.language_model.layers.27.self_attn.q_proj",
+"model.language_model.layers.27.self_attn.v_proj"
+],
+"q-L28": [
+"model.language_model.layers.28.linear_attn.in_proj_qkv",
+"model.language_model.layers.28.linear_attn.in_proj_z",
+"model.language_model.layers.28.linear_attn.out_proj"
+],
+"q-L29": [
+"model.language_model.layers.29.linear_attn.in_proj_qkv",
+"model.language_model.layers.29.linear_attn.in_proj_z",
+"model.language_model.layers.29.linear_attn.out_proj"
+],
+"q-L30": [
+"model.language_model.layers.30.linear_attn.in_proj_qkv",
+"model.language_model.layers.30.linear_attn.in_proj_z",
+"model.language_model.layers.30.linear_attn.out_proj"
+],
+"q-L31": [
+"model.language_model.layers.31.self_attn.k_proj",
+"model.language_model.layers.31.self_attn.o_proj",
+"model.language_model.layers.31.self_attn.q_proj",
+"model.language_model.layers.31.self_attn.v_proj"
+]
+}
+}
