@@ -97,3 +97,25 @@
 12-19 23:56:24 [card0] start MX-s0b3mixs1: /data/q27/venv/bin/python /data/q27/w437/code/level437.py part s0b3mixs1 s0 s1 24-31 mix
 12-19 23:56:26 [card0] done MX-s0b3mixs1 2s
 12-19 23:56:26 [card0] start R-s0b3mixs1: /data/q27/venv/bin/python /data/q27/w437/code/read437.py s0b3mixs1 /data/q27/w437/lv/mix/s0b3mixs1 --sets fit437 --card 0
+12-20 00:00:13 [card0] done R-s0b3mixs1 226s
+12-20 00:00:13 [card0] start MX-s0L00-03s1: /data/q27/venv/bin/python /data/q27/w437/code/level437.py mix s0L00-03s1 s0 0-3:s1
+12-20 00:00:13 [card0] done MX-s0L00-03s1 0s
+12-20 00:00:13 [card0] start R-s0L00-03s1: /data/q27/venv/bin/python /data/q27/w437/code/read437.py s0L00-03s1 /data/q27/w437/lv/mix/s0L00-03s1 --sets fit437 --card 0
+12-20 00:03:56 [card0] done R-s0L00-03s1 223s
+12-20 00:03:56 [card0] start MX-s0L04-07s1: /data/q27/venv/bin/python /data/q27/w437/code/level437.py mix s0L04-07s1 s0 4-7:s1
+12-20 00:03:56 [card0] done MX-s0L04-07s1 0s
+12-20 00:03:56 [card0] start R-s0L04-07s1: /data/q27/venv/bin/python /data/q27/w437/code/read437.py s0L04-07s1 /data/q27/w437/lv/mix/s0L04-07s1 --sets fit437 --card 0
+12-20 00:07:38 [card0] done R-s0L04-07s1 222s
+12-20 00:07:38 [card0] start MX-s0L24-27s1: /data/q27/venv/bin/python /data/q27/w437/code/level437.py mix s0L24-27s1 s0 24-27:s1
+12-20 00:07:38 [card0] done MX-s0L24-27s1 0s
+12-20 00:07:38 [card0] start R-s0L24-27s1: /data/q27/venv/bin/python /data/q27/w437/code/read437.py s0L24-27s1 /data/q27/w437/lv/mix/s0L24-27s1 --sets fit437 --card 0
+12-20 00:11:20 [card0] done R-s0L24-27s1 222s
+12-20 00:11:20 [card0] start MX-s0L28-31s1: /data/q27/venv/bin/python /data/q27/w437/code/level437.py mix s0L28-31s1 s0 28-31:s1
+12-20 00:11:20 [card0] done MX-s0L28-31s1 0s
+12-20 00:11:20 [card0] start R-s0L28-31s1: /data/q27/venv/bin/python /data/q27/w437/code/read437.py s0L28-31s1 /data/q27/w437/lv/mix/s0L28-31s1 --sets fit437 --card 0
+12-20 00:15:02 [card0] done R-s0L28-31s1 222s
+12-20 00:15:02 [card0] start MX-s0L32-35s1: /data/q27/venv/bin/python /data/q27/w437/code/level437.py mix s0L32-35s1 s0 32-35:s1
+12-20 00:15:02 [card0] done MX-s0L32-35s1 0s
+12-20 00:15:02 [card0] start R-s0L32-35s1: /data/q27/venv/bin/python /data/q27/w437/code/read437.py s0L32-35s1 /data/q27/w437/lv/mix/s0L32-35s1 --sets fit437 --card 0
+12-20 00:19:02 [card0] done R-s0L32-35s1 240s
+12-20 00:19:02 [card0] start E-s0r-L00: /data/q27/venv/bin/python /data/q27/w437/code/encode437.py s0r --seed 0 --layers 0-7 --card 0

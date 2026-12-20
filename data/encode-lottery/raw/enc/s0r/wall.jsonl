@@ -1,0 +1,3 @@
+{"key": "model.language_model.layers.0.linear_attn.in_proj_qkv", "fam": "ssm_qkv", "K": 4.25, "wall": 8.63}
+{"key": "model.language_model.layers.0.linear_attn.in_proj_z", "fam": "ssm_z", "K": 4.25, "wall": 6.88}
+{"key": "model.language_model.layers.0.linear_attn.out_proj", "fam": "ssm_out", "K": 2.625, "wall": 7.05}
