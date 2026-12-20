@@ -1,0 +1,34 @@
+E-u1-L00	-	/data/q27/venv/bin/python /data/q27/w437/code/encode437.py u1 --seed 0 --seed-u 1 --layers 0-7 --card $CARD
+E-u1-L24	-	/data/q27/venv/bin/python /data/q27/w437/code/encode437.py u1 --seed 0 --seed-u 1 --layers 24-31 --card $CARD
+LV-u1	@cpu,@needs=E-u1-L00+E-u1-L24+LV-s0	/data/q27/venv/bin/python /data/q27/w437/code/level437.py arm u1 --base s0
+MX-s0b0u1	@cpu,@needs=LV-u1	/data/q27/venv/bin/python /data/q27/w437/code/level437.py mix s0b0u1 s0 0-7:u1
+R-s0b0u1	@needs=MX-s0b0u1	/data/q27/venv/bin/python /data/q27/w437/code/read437.py s0b0u1 /data/q27/w437/lv/mix/s0b0u1 --sets fit437 --card $CARD
+MX-s0b3u1	@cpu,@needs=LV-u1	/data/q27/venv/bin/python /data/q27/w437/code/level437.py mix s0b3u1 s0 24-31:u1
+R-s0b3u1	@needs=MX-s0b3u1	/data/q27/venv/bin/python /data/q27/w437/code/read437.py s0b3u1 /data/q27/w437/lv/mix/s0b3u1 --sets fit437 --card $CARD
+E-v1-L00	-	/data/q27/venv/bin/python /data/q27/w437/code/encode437.py v1 --seed 0 --seed-v 1 --layers 0-7 --card $CARD
+E-v1-L24	-	/data/q27/venv/bin/python /data/q27/w437/code/encode437.py v1 --seed 0 --seed-v 1 --layers 24-31 --card $CARD
+LV-v1	@cpu,@needs=E-v1-L00+E-v1-L24+LV-s0	/data/q27/venv/bin/python /data/q27/w437/code/level437.py arm v1 --base s0
+MX-s0b0v1	@cpu,@needs=LV-v1	/data/q27/venv/bin/python /data/q27/w437/code/level437.py mix s0b0v1 s0 0-7:v1
+R-s0b0v1	@needs=MX-s0b0v1	/data/q27/venv/bin/python /data/q27/w437/code/read437.py s0b0v1 /data/q27/w437/lv/mix/s0b0v1 --sets fit437 --card $CARD
+MX-s0b3v1	@cpu,@needs=LV-v1	/data/q27/venv/bin/python /data/q27/w437/code/level437.py mix s0b3v1 s0 24-31:v1
+R-s0b3v1	@needs=MX-s0b3v1	/data/q27/venv/bin/python /data/q27/w437/code/read437.py s0b3v1 /data/q27/w437/lv/mix/s0b3v1 --sets fit437 --card $CARD
+MX-s0b0mlps1	@cpu,@needs=LV-s0+LV-s1	/data/q27/venv/bin/python /data/q27/w437/code/level437.py part s0b0mlps1 s0 s1 0-7 mlp
+R-s0b0mlps1	@needs=MX-s0b0mlps1	/data/q27/venv/bin/python /data/q27/w437/code/read437.py s0b0mlps1 /data/q27/w437/lv/mix/s0b0mlps1 --sets fit437 --card $CARD
+MX-s0b0mixs1	@cpu,@needs=LV-s0+LV-s1	/data/q27/venv/bin/python /data/q27/w437/code/level437.py part s0b0mixs1 s0 s1 0-7 mix
+R-s0b0mixs1	@needs=MX-s0b0mixs1	/data/q27/venv/bin/python /data/q27/w437/code/read437.py s0b0mixs1 /data/q27/w437/lv/mix/s0b0mixs1 --sets fit437 --card $CARD
+MX-s0b3mlps1	@cpu,@needs=LV-s0+LV-s1	/data/q27/venv/bin/python /data/q27/w437/code/level437.py part s0b3mlps1 s0 s1 24-31 mlp
+R-s0b3mlps1	@needs=MX-s0b3mlps1	/data/q27/venv/bin/python /data/q27/w437/code/read437.py s0b3mlps1 /data/q27/w437/lv/mix/s0b3mlps1 --sets fit437 --card $CARD
+MX-s0b3mixs1	@cpu,@needs=LV-s0+LV-s1	/data/q27/venv/bin/python /data/q27/w437/code/level437.py part s0b3mixs1 s0 s1 24-31 mix
+R-s0b3mixs1	@needs=MX-s0b3mixs1	/data/q27/venv/bin/python /data/q27/w437/code/read437.py s0b3mixs1 /data/q27/w437/lv/mix/s0b3mixs1 --sets fit437 --card $CARD
+MX-s0L00-03s1	@cpu,@needs=LV-s0+LV-s1	/data/q27/venv/bin/python /data/q27/w437/code/level437.py mix s0L00-03s1 s0 0-3:s1
+R-s0L00-03s1	@needs=MX-s0L00-03s1	/data/q27/venv/bin/python /data/q27/w437/code/read437.py s0L00-03s1 /data/q27/w437/lv/mix/s0L00-03s1 --sets fit437 --card $CARD
+MX-s0L04-07s1	@cpu,@needs=LV-s0+LV-s1	/data/q27/venv/bin/python /data/q27/w437/code/level437.py mix s0L04-07s1 s0 4-7:s1
+R-s0L04-07s1	@needs=MX-s0L04-07s1	/data/q27/venv/bin/python /data/q27/w437/code/read437.py s0L04-07s1 /data/q27/w437/lv/mix/s0L04-07s1 --sets fit437 --card $CARD
+MX-s0L24-27s1	@cpu,@needs=LV-s0+LV-s1	/data/q27/venv/bin/python /data/q27/w437/code/level437.py mix s0L24-27s1 s0 24-27:s1
+R-s0L24-27s1	@needs=MX-s0L24-27s1	/data/q27/venv/bin/python /data/q27/w437/code/read437.py s0L24-27s1 /data/q27/w437/lv/mix/s0L24-27s1 --sets fit437 --card $CARD
+MX-s0L28-31s1	@cpu,@needs=LV-s0+LV-s1	/data/q27/venv/bin/python /data/q27/w437/code/level437.py mix s0L28-31s1 s0 28-31:s1
+R-s0L28-31s1	@needs=MX-s0L28-31s1	/data/q27/venv/bin/python /data/q27/w437/code/read437.py s0L28-31s1 /data/q27/w437/lv/mix/s0L28-31s1 --sets fit437 --card $CARD
+MX-s0L32-35s1	@cpu,@needs=LV-s0+LV-s1	/data/q27/venv/bin/python /data/q27/w437/code/level437.py mix s0L32-35s1 s0 32-35:s1
+R-s0L32-35s1	@needs=MX-s0L32-35s1	/data/q27/venv/bin/python /data/q27/w437/code/read437.py s0L32-35s1 /data/q27/w437/lv/mix/s0L32-35s1 --sets fit437 --card $CARD
+MX-s0L36-39s1	@cpu,@needs=LV-s0+LV-s1	/data/q27/venv/bin/python /data/q27/w437/code/level437.py mix s0L36-39s1 s0 36-39:s1
+R-s0L36-39s1	@needs=MX-s0L36-39s1	/data/q27/venv/bin/python /data/q27/w437/code/read437.py s0L36-39s1 /data/q27/w437/lv/mix/s0L36-39s1 --sets fit437 --card $CARD

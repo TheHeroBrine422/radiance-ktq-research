@@ -1,0 +1,49 @@
+{
+"part": "s0b0mlps1",
+"base": "s0",
+"src": "s1",
+"layers": "0-7",
+"group": "mlp",
+"moved": {
+"q-L00": [
+"model.language_model.layers.0.mlp.down_proj",
+"model.language_model.layers.0.mlp.gate_proj",
+"model.language_model.layers.0.mlp.up_proj"
+],
+"q-L01": [
+"model.language_model.layers.1.mlp.down_proj",
+"model.language_model.layers.1.mlp.gate_proj",
+"model.language_model.layers.1.mlp.up_proj"
+],
+"q-L02": [
+"model.language_model.layers.2.mlp.down_proj",
+"model.language_model.layers.2.mlp.gate_proj",
+"model.language_model.layers.2.mlp.up_proj"
+],
+"q-L03": [
+"model.language_model.layers.3.mlp.down_proj",
+"model.language_model.layers.3.mlp.gate_proj",
+"model.language_model.layers.3.mlp.up_proj"
+],
+"q-L04": [
+"model.language_model.layers.4.mlp.down_proj",
+"model.language_model.layers.4.mlp.gate_proj",
+"model.language_model.layers.4.mlp.up_proj"
+],
+"q-L05": [
+"model.language_model.layers.5.mlp.down_proj",
+"model.language_model.layers.5.mlp.gate_proj",
+"model.language_model.layers.5.mlp.up_proj"
+],
+"q-L06": [
+"model.language_model.layers.6.mlp.down_proj",
+"model.language_model.layers.6.mlp.gate_proj",
+"model.language_model.layers.6.mlp.up_proj"
+],
+"q-L07": [
+"model.language_model.layers.7.mlp.down_proj",
+"model.language_model.layers.7.mlp.gate_proj",
+"model.language_model.layers.7.mlp.up_proj"
+]
+}
+}
