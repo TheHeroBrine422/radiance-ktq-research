@@ -554,7 +554,7 @@ Next free number: **459**.
 | 446 | w460 seed replicates of the 2B encoder cluster + swj exponent β (dose, 27B check) | encoder / evaluation | none | running | 12-22 | 12-22 | interim: gate β 0.5 −1.17 % KL on 27B (klF, 130 docs) and −1.76 % on 2B; up β 0.5 −0.59 % on 27B (not final, not adopted) | — |
 | 447 | w461 KL model v2 on all 2B data (pilot) | evaluation | n/a | done 12-22 | 12-22 | 12-22 | no universal model: big changes E_in + E_out; loop ranking layer-local (CV Spearman 0.82, 12 points); swj sign wrong for the baseline | — |
 | 448 | w462 Fable review of the KL-model / evaluation setup | evaluation | n/a | done 12-22 | 12-22 | 12-22 | per-tensor score is a guard, not an objective (predicted −1.3 %, observed +0.2 %); route frozen-codes changes to direct KL | — |
-| 449 | w463 nemochonk-nano profiling (main vs + PR #449 / #450) | runtime / speed | P+D | running | 12-22 | 12-22 | — | [experiments/449-nemochonk-profile](../../experiments/449-nemochonk-profile/) |
+| 449 | w463 nemochonk-nano profiling (main vs + PR #449 / #450) | runtime / speed | P+D | done 12-22 | 12-22 | 12-22 | — | [experiments/449-nemochonk-profile](../../experiments/449-nemochonk-profile/) |
 | 450 | w464 post-encode KL loop on the 2B (frozen-codes refits scored by KL) | autoresearch / healing | none | running | 12-22 | 12-22 | — | — |
 | 451 | w465 HEPH vs KTQ on nemochonk's MXFP4 experts (7-layer test) | format / quantizer | D (if adopted) | running | 12-22 | 12-22 | — | — |
 | 452 | w466 tracker cleanup (INDEX, TODO, v4 status, paper notes) | docs | n/a | done 12-22 | 12-22 | 12-22 | rows #387, #400–#453 added; TODO rewritten; status blocks | — |
@@ -565,3 +565,4 @@ Next free number: **459**.
 | 457 | w471 inventory of every free value in the pipeline and what needs tuning per model | quantizer / docs | n/a | done 12-22 | 12-22 | 12-22 | 76 values: 36 fixed, 8 derive, 13 tune, 19 need a transfer test; allocation is the largest risk; three encoder defaults differ from what we adopted | — |
 | 458 | w472 what transfers to MoE (Qwen4-35B-A3B) and QAT MoE (nemochonk-nano-95B) | quantizer / evaluation | n/a | planned | 12-22 | 12-22 | — | — |
 | 459 | w473 finished-code settings (scale refit, swj gate, C9 strengths) on Qwen4-35B-A3B at uniform K 2.5 and K 4 | quantizer / MoE | neither | planned | 12-22 | — | — | — |
+| 460 | w474 nemochonk-nano-95B decode step: kernel tuning of the expert path (MXFP4 + KTQ experts), keptn's container unchanged | kernels | decode | planned | 12-22 | — | — | — |
