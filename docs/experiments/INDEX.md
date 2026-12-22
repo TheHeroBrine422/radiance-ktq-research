@@ -15,7 +15,7 @@ negligible (embedding lookup) · `P` = prefill compute (`gemm_us`, scored by the
 but the user cares and may test it) · `P+D` = both (`?` = expected, not yet timed) · `speed` = the experiment is
 itself a speed measurement · `n/a` = no model change (eval, data, tooling).
 
-Next free number: **454**.
+Next free number: **459**.
 
 | # | title | area | runtime | status | started | updated | result | folder |
 |---|---|---|---|---|---|---|---|---|
@@ -548,7 +548,7 @@ Next free number: **454**.
 | 440 | w454 does MLP-block output error explain swj's KL gain (pilot) | evaluation | n/a | **positive, unconfirmed** | 12-21 | 12-21 | post-SwiGLU systematic error −34 % with swj, random +1 %; needs a large KL weight | — |
 | 441 | w455 nemochonk engine crash root cause (ktqi draft replay) | runtime / kernels | none | done 12-21 (PR draft, not pushed) | 12-21 | 12-21 | stale `ew_pitch` generation in ktqi_moe; fix + 4 host tests on wip/w455-moe-replay; GPU checks not run | — |
 | 442 | w456 Fable synthesis for the 2B E_act loop | autoresearch / evaluation | n/a | done 12-21 | 12-21 | 12-21 | E_act saturated; no pooled squared error explains swj; proposes frozen-codes KL (#443) | — |
-| 443 | w457 frozen-codes KL reads for swj-only changes | evaluation | n/a | **pass** (tool works) | 12-21 | 12-21 | 4.5 card-min per read, floor ±0.03 %; every swj modification tried is KL-worse (+0.3 … +3.5 %) | — |
+| 443 | w457 frozen-codes KL reads for swj-only changes | evaluation | n/a | **pass** (tool works) | 12-21 | 12-21 | 4.5 card-min per read, floor ±0.03 %; swj changes that weaken it are KL-worse (+0.3 … +3.5 %); up-scale gain exponent 0.5 (e0028) is better (−0.33 %, confirmed in #446) | — |
 | 444 | w458 systematic / random split of per-tensor error (pilot) | evaluation | n/a | **null** | 12-21 | 12-21 | no better than plain E; swj raises raw gate/up bias 69× while KL falls | — |
 | 445 | w459 layer-local error from a stored bf16 residual stream | evaluation | n/a | **positive as a general KL feature; null for ranking single loop reads** | 12-21 | 12-22 | 43 points CV R² 0.88 vs E_out 0.54; predicts the swj gain's sign; M2: lottery does not sit in the systematic part (inconclusive) | — |
 | 446 | w460 seed replicates of the 2B encoder cluster + swj exponent β (dose, 27B check) | encoder / evaluation | none | running | 12-22 | 12-22 | interim: gate β 0.5 −1.17 % KL on 27B (klF, 130 docs) and −1.76 % on 2B; up β 0.5 −0.59 % on 27B (not final, not adopted) | — |
@@ -559,3 +559,8 @@ Next free number: **454**.
 | 451 | w465 HEPH vs KTQ on nemochonk's MXFP4 experts (7-layer test) | format / quantizer | D (if adopted) | running | 12-22 | 12-22 | — | — |
 | 452 | w466 tracker cleanup (INDEX, TODO, v4 status, paper notes) | docs | n/a | done 12-22 | 12-22 | 12-22 | rows #387, #400–#453 added; TODO rewritten; status blocks | — |
 | 453 | w467a–e claims audit of adopted results (encoder, allocation, healing, evaluation, speed) | evaluation / docs | n/a | running | 12-22 | 12-22 | — | — |
+| 454 | w468 finish `ktquant vjp` (backward-pass tool) as a PR; scope a real `qad` command | tooling | none | running | 12-22 | 12-22 | — | — |
+| 455 | w469 `ktquant kl` (KL reads: radiance and vjp backends), `tune`, `price` on the shared reader | tooling / allocation | none | running | 12-22 | 12-22 | — | — |
+| 456 | w470 radiance manifest loading + KLD progress ported to 2.12.0, upstream PR text | tooling | none | running | 12-22 | 12-22 | — | — |
+| 457 | w471 inventory of every free value in the pipeline and what needs tuning per model | quantizer / docs | n/a | running | 12-22 | 12-22 | — | — |
+| 458 | w472 what transfers to MoE (Qwen4-35B-A3B) and QAT MoE (nemochonk-nano-95B) | quantizer / evaluation | n/a | planned | 12-22 | 12-22 | — | — |
