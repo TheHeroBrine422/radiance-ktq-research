@@ -30,9 +30,10 @@ L += ["| bf16 against itself | mean KL, scored | " + " | ".join(TY) + " |", "|--
 for a in ("aa", "aa1024"):
     p = f"{RD}/../{a}.json.rows"
     if os.path.exists(p): x = F[a] = rd(p); L.append(f"| {a} | " + " | ".join("{:.5f} [{:.5f}, {:.5f}]".format(*ci(lambda u: x[u].sum() / cnt[u].sum(), s)) for s in [ev] + [typ == t for t in TY]) + " |")
-fl = F.get("aa1024", np.zeros(nd))
+fl = F.get("aa1024", np.zeros(nd)); KL = {}
 for K in ("2.5", "4"):
     R = {os.path.basename(p)[len(f"K{K}-"):-len(".json.rows")]: rd(p) for p in sorted(glob.glob(f"{DD}/K{K}-*.json.rows"))}; ref = R.get("on-0-0_0_0")
+    KL[K] = {a: float(x.sum() / cnt.sum()) for a, x in R.items()}
     if ref is None: continue
     L += [f"\n### K {K}: change of KL vs `on-0-0_0_0` (refit on, today's swj, no C9), %", "", "| arm | mean KL | all | even docs | odd docs | " + " | ".join(TY) + " | above the floor |", "|---|---|---|---|---|" + "---|" * (len(TY) + 1)]
     for a, x in R.items():
@@ -40,3 +41,4 @@ for K in ("2.5", "4"):
         L.append(f"| {a} | {x.sum() / cnt.sum():.5f} | " + (" | ".join(["ref"] * 8) + " |" if a == "on-0-0_0_0" else f"{c(ev)} | {pt(half == 0)} | {pt(half == 1)} | " + " | ".join(c(typ == t) for t in TY) + f" | {100 * ((x - fl).sum() / (ref - fl).sum() - 1):+.2f} |"))
 s = "\n".join(L); print(s)
 if len(sys.argv) > 4: open(sys.argv[4], "w").write("# 459: Qwen4-35B-A3B, post-encode settings\n\n" + s + "\n")
+json.dump(KL, open(f"{DD}/pooled.json", "w"), indent=1)
