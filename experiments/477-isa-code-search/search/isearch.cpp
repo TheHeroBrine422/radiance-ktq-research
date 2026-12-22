@@ -37,9 +37,11 @@ struct Enum3 { vector<Step> A, B, C; vector<u8> b1, c1; u64 N; std::vector<int> 
   bool get(u64 i, Prog &p) const { const size_t c = i % C.size(), b = i / C.size() % B.size(), a = i / C.size() / B.size(); if (!b1[b] && !c1[c]) return false; p = Prog(); p.n = 3; p.s[0] = A[a]; p.s[1] = B[b]; p.s[2] = C[c]; p.term = D4; return true; } };
 struct S0 { long tot = 0, pass = 0, ev = 0; };
 static void mutx(Prog &p, u64 &g) { mutate(p, g); if (rng32(g) % 24 == 0) { if (p.term == D4) p.term = D4S; else if (p.term == D4S) p.term = D4; else if (p.term == D8) p.term = D8S; else if (p.term == D8S) p.term = D8; } if (rng32(g) % 16 == 0 && p.term != D4 && p.term != D4S) p.ts ^= 1; }
+#include "v2.h"
 int main(int ac, char **av) {
   auto arg = [&](const char *k, const char *d) { size_t n = strlen(k); for (int i = 2; i < ac; i++) if (!strncmp(av[i], k, n) && av[i][n] == '=') return string(av[i] + n + 1); return string(d); };
   LB = atoi(arg("L", "16").c_str()); const u32 NS = 1u << LB; const string mode = av[1]; const int NT = atoi(arg("np", "1").c_str());
+  if (mode[0] == 'v') { std::map<string, string> A; for (int i = 2; i < ac; i++) { const char *e = strchr(av[i], '='); if (e) A[string(av[i], e - av[i])] = e + 1; } return v2main(mode, A); }
   if (mode == "count" || mode == "enum") { const string lv = arg("level", "2"); vector<Prog> P = structs(lv, arg("term", "")); if (mode == "count") { printf("level %s: %zu structures\n", lv.c_str(), P.size()); return 0; }
     int si = 0, sn = 1; sscanf(arg("shard", "0/1").c_str(), "%d/%d", &si, &sn); const int nd = atoi(arg("nd", "24").c_str()), nh = atoi(arg("nh", "60").c_str()); const float th = (float)atof(arg("th", "0.004").c_str()); const u64 seed = atol(arg("seed", "1").c_str());
     std::mt19937_64 sh(77); std::shuffle(P.begin(), P.end(), sh); vector<Prog> Q; for (size_t i = si; i < P.size(); i += sn) Q.push_back(P[i]); P.clear(); const string out = arg("out", "s0.txt"); FILE *f = fopen((out + ".part").c_str(), "w"); std::mutex mu; std::atomic<size_t> nx{0}; S0 tot; vector<std::thread> T; const size_t lim = atol(arg("lim", "999999999").c_str()); if (Q.size() > lim) Q.resize(lim);
