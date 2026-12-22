@@ -14,5 +14,5 @@ Q[rng.permutation(65536)].astype(np.float32).tofile("r/bound/rand.f32")
 for k in (2,3,4): strat(k).astype(np.float32).tofile(f"r/bound/strat{k}.f32")
 P
 cp gf2.f32 r/bound/
-for K in 2 3 4 2.5 1.5 5; do for s in gf2 strat rand; do i=$s; [ $s = strat ] && { i=strat$K; [ -f r/bound/$i.f32 ] || continue; }; [ $s = rand ] && [ $K = 2.5 -o $K = 1.5 -o $K = 5 ] && continue
-o=r/bound/$s-K$K; [ -s $o.f32 ] || ./lloyd $K r/bound/$i.f32 $o.f32 10 16384 $1 4096 20 > $o.log; done; done; echo BOUND
+for K in ${KS:-2 3 4 2.5 1.5 5}; do for s in gf2 strat rand; do i=$s; [ $s = strat ] && { i=strat$K; [ -f r/bound/$i.f32 ] || continue; }; [ $s = rand ] && [ $K = 2.5 -o $K = 1.5 -o $K = 5 ] && continue
+o=r/bound/$s-K$K; [ -s $o.f32 ] || ./lloyd $K r/bound/$i.f32 $o.f32 ${IT:-10} 16384 $1 4096 20 > $o.log; done; done; echo BOUND

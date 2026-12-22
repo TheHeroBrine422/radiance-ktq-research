@@ -10,7 +10,7 @@ for i, (n, p) in enumerate(lines): t = f"stk/{OUT}_{i}.f32"; subprocess.run(["./
 def job(a):
     arm, K, i = a
     if arm == "mad16": r = sh(f"./lb_mad enc=exact L=16 K={K} seed={SEED} nt={W} first={i * W} rel=0.98,1,1.02"); return a, {x["rel"]: x["D"] for x in r}
-    c = "./lb_mad" if arm == "mad" else f"./lb_99 tab={codes[arm][0]}"; r = sh(f"{c} enc=chain R=128 D=128 K={K} seed={SEED} rel=0.98,1,1.02 M={M} first={i * W} nt=1 L={L} dd={DD} stream={ST}"); return a, {x["rel"]: x["D"] for x in r}
+    c = "./lb_mad" if arm == "mad" else f"./lb_99 tab={codes[arm][0]}"; r = sh(f"{c} enc=chain R=128 D=128 K={K} seed={SEED} rel=0.94,0.96,0.98,1,1.02 M={M} first={i * W} nt=1 L={L} dd={DD} stream={ST}"); return a, {x["rel"]: x["D"] for x in r}
 R = NT // W
 with ThreadPoolExecutor(NP) as ex, open(f"stk/{OUT}.txt", "a") as fo:
     for K in KS.split(","):

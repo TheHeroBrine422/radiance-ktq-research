@@ -1,0 +1,18 @@
+K 4 mad 3.89681 (4096 test tiles)
+iter 0 gain +0.03285 se 0.00074
+  rms change 0.0063, unused states 0
+iter 1 gain +0.03307 se 0.00075
+  rms change 0.0063, unused states 0
+iter 2 gain +0.03329 se 0.00075
+  rms change 0.0063, unused states 0
+iter 3 gain +0.03352 se 0.00075
+  rms change 0.0063, unused states 0
+iter 4 gain +0.03342 se 0.00076
+  rms change 0.0063, unused states 0
+iter 5 gain +0.03344 se 0.00076
+  rms change 0.0063, unused states 0
+iter 6 gain +0.03350 se 0.00076
+  rms change 0.0064, unused states 0
+iter 7 gain +0.03354 se 0.00076
+  rms change 0.0063, unused states 0
+iter 8 gain +0.03343 se 0.00076
