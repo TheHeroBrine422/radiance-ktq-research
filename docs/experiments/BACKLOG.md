@@ -7,7 +7,7 @@ Entry = title · source (file:line of the old BACKLOG unless said; date) · what
 sweep's proposals (`rad-local/workers/out/w251.md` §1A); they are not in v4.md yet (the lead decides).
 
 ## Format & codebooks
-- **Block scales for the high-rate trellis (12-22):** mad above ~K 6.5 is limited by its int8 grid, not by the trellis (`data/int8-plateau-1222/`). One scale per (row, 128 inputs), as in IQ8R, may lift K 7–7.5 to int8's quality at ~0.5 bpw less. Check first by simulation, then on the 19 tensors of #360. Matters only for weights that need > K 6. Prior evidence (IQR-V4 report, section 2.2): block scales on its trellis are kept only on attn_output / ssm_out from 5 bits up (KL -1 to -6 % at 4-6 bits for 0.010 bpw); on every other projection they buy 5 % of the excess KL for 0.125 bpw where a width step buys 16 %. So test those two families at K >= 5 first. KTQ's suh may already capture part of it.
+- **Block scales for the trellis at K >= 7 only (12-22, low priority):** mad above ~K 6.5 is limited by its int8 grid, not by the trellis (`data/int8-plateau-1222/`), and a scale per (row, 128 inputs) is what lets int8 do better. At K 5-6 this was already negative on attn_output / ssm_out / down_proj (#95, #110: x1.12-1.29 the error at equal bits, scales refit after the trellis). Open only at K 7-7.5, with the scales chosen before the search: check by simulation first; int8 at 8.125 bpw already covers most of the need.
 - **Other rotations / outlier channels** [V4 cand. N1] · ROADMAP:167, old BACKLOG:40 (SpinQuant-type learned rotations, Atom-style outlier
   channels at A8); ParoQuant's rotation instead of the 128-point Hadamard. Screen on a few tensors with the K_eff / Hessian-proxy tools
   first. Status: open. Related tested: #47, #41, #103, #106.
