@@ -25,3 +25,17 @@ mad's values are integers within -122 .. 121 with a standard deviation of 37 ste
 
 int8 (round to nearest): a scale per 256 / 128 / 64 / 32 inputs (8.0625 / 8.125 / 8.25 / 8.5 bpw) 7.171 / 7.275 / 7.398 / 7.548 eff. bits; per (row, 128 inputs) x per (128 outputs, input) (8.25 bpw) 7.313.
 Reading, at equal size against a mix of K 7 and int8 tensors (errors averaged, the right way to mix): 7.125 bpw 0.926x the error (+0.06 bit), 7.625 bpw 0.966x; against K 6.125 at 6.125 bpw 1.135x (worse); K 8 + block scales loses to int8 at the same size. K 5-6 agrees with the negative real-tensor tests (#95, #110).
+
+## Finer codebook for f16 math (`python3 fine.py 30`, ~10 s on 30 cores)
+
+Same trellis and hash constants; each of the 4 hash bytes keeps 6 (today), 7 or 8 bits before the sum. The sums no longer fit int8, so this needs bf16 / f16 activations. One scale, eff. bits (8 blocks of 2,048 weights, scale picked on 8 others; noise ~0.02):
+
+| K | 6-bit bytes (today) | 7-bit | 8-bit |
+|---|---|---|---|
+| 6 | 5.883 | 5.888 | 5.885 |
+| 6.5 | 6.368 | 6.376 | 6.373 |
+| 7 | 6.692 | 6.853 | 6.868 |
+| 7.5 | 6.744 | 7.311 | 7.332 |
+| 8 | 6.747 | 7.635 | 7.789 |
+
+IQ8R's layout reads 7.275 at 8.125 bpw: K 7.5 with 8-bit bytes matches it at 7.5 bpw, K 8 has 0.49x its error. Simulation only: no real tensors, no KL, no kernel.
