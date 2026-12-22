@@ -23,7 +23,9 @@ for K in KS:
     for f in sorted(glob.glob(f"r/{CL}_*.txt") + glob.glob(f"r/{CL}.txt") + (glob.glob("r/L1d8.txt") if CL == "L1" else [])):
         for l in open(f):
             if l[0] in pk: c = l.rstrip("\n").split("\t"); rows += [c] if not SLOW.search(c[2]) else []
-    rows = run("s1climb", [f"{c[2]}\t{c[3]}" for c in best(rows, 1, 2, 60000)], P + "0", f"K={K}", "nh=400"); A = best(rows, 1, 2, NA); a = run("climb", [f"{c[2]}\t{c[3]}" for c in A], P + "A", f"K={K}", "it=250", "rs=1", "nx=6"); print(K, CL, "pool", len(rows), "structures climbed", len(A), "best score", min(float(x[0]) for x in a), flush=True)
+    rows = run("s1climb", [f"{c[2]}\t{c[3]}" for c in best(rows, 1, 2, 60000)], P + "0", f"K={K}", "nh=400"); A = best(rows, 1, 2, NA)
+    if CL.endswith("s"): A += [[c[0], c[1], c[2] + "~ab", ",".join(c[3].split("/")[0].split(",")[:7] + ["1"]) + "/" + c[3].split("/", 1)[1]] for c in A[:NA // 2]]   # the same with the partner state's byte (one v_perm for four weights)
+    a = run("climb", [f"{c[2]}\t{c[3]}" for c in A], P + "A", f"K={K}", "it=250", "rs=1", "nx=6"); print(K, CL, "pool", len(rows), "structures climbed", len(A), "best score", min(float(x[0]) for x in a), flush=True)
     b = run("climb", [f"{c[2]}\t{c[3]}" for c in best(a, 0, 2, NB)], P + "B", f"K={K}", "it=1500", "rs=3", "nx=10", "top=2")
     pick = lambda rows, n, per: [f"{c[0]}\t{c[2]}\t{c[3]}" for c in best(rows, 0, 2, n, per)]
     c1 = run("keff", pick(a + b, 600, 3), P + "C1", f"K={K}", "nt=256", "own=1"); ex = lambda r, n, per: [f"{x[3]}\t{x[4]}\t{x[5]}" for x in best(r, 0, 4, n, per, True)]

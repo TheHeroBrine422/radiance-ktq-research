@@ -51,33 +51,34 @@ def pairs():
 def seqs():
     """whole decode + dot loops for a run of 4 weights: stream words in v1..v4, activations v5..v8 (bytes or f16 pairs), constants v9..v12 / literals, accumulators v13, v14"""
     def S(name, f, nw=4):
-        L = []   # two runs interleaved, so that a result is used at least 5 instructions later wherever a run has 4 weights in flight
-        for c in range(0, 16, 2):
-            a, b = f(16 + (c % 6) * 10, c), f(16 + ((c + 1) % 6) * 10, c + 1); g = [1] + [4] * 9; i = 0
-            while i < len(a): k = 1 if i == 0 else 4; L += a[i:i+k] + b[i:i+k]; i += k
-        return f"S:{name}", 16 * nw, L
+        L = []   # six runs interleaved stage by stage (a run's list is split at the '|' marks), so that every result is used at least 6 instructions later
+        for g in range(0, 18, 6):
+            R = [f(16 + (c % 6) * 10, c) for c in range(g, g + 6)]; st = [[[]] for _ in R]
+            for q, r in zip(st, R):
+                for l in r: q.append([]) if l == '|' else q[-1].append(l)
+            for k in range(max(len(q) for q in st)):
+                for q in st: L += q[k] if k < len(q) else []
+        return f"S:{name}", 18 * nw, L
     sh = lambda i: (3 - i) * 2
     A = 0xD0474B; AC = [0]
     def D4(h, i): a = acc(i); return f"v_dot4_i32_iu8 v{a}, v{h}, v{5+i}, v{a} neg_lo:[0,1,0]"
     def D2(h, i): a = acc(i); return f"v_dot2_f32_f16 v{a}, v{h}, v{5+i}, v{a}"
     def acc2(i): AC[0] = (AC[0] + 2) % 16; return 80 + (AC[0] & 14) + (1 - (i & 1))
     def acc(i): AC[0] = (AC[0] + 1) % 16; return 80 + AC[0]   # 16 accumulators (rows), so the dot products never wait for each other
-    mad = lambda b, c: [f"v_alignbit_b32 v{b+8}, v1, v2, {2 + c % 8}"] + [f"v_bfe_u32 v{b+i}, v{b+8}, {sh(i)}, 16" for i in range(4)] + [f"v_mad_u32_u24 v{b+i}, v{b+i}, v9, v10" for i in range(4)] + [f"v_and_b32 v{b+i}, 0x3f3f3f3f, v{b+i}" for i in range(4)] + [f"{D4(b+i, i)}" for i in range(4)]
-    yield S('mad', mad)
-    yield S('mad-nomask', lambda b, c: [l for l in mad(b, c) if 'v_and' not in l])
-    pkb = lambda m: lambda b, c: [f"v_alignbit_b32 v{b+8}, v1, v2, {2 + c % 8}"] + [f"v_lshrrev_b32 v{b+i}, {sh(i)}, v{b+8}" for i in range(3)] + [f"v_mov_b32 v{b+3}, v{b+8}"][:0] + [f"v_perm_b32 v{b+4}, v{b}, v{b+1}, 0x01050004", f"v_perm_b32 v{b+5}, v{b+2}, v{b+8}, 0x01050004"] + [f"v_pk_mad_u16 v{b+i}, v{b+i if i < 3 else b+8}, v9, v{b+4+i//2} op_sel:[0,0,{i&1}] op_sel_hi:[0,1,{i&1}]" for i in range(4)] + ([f"v_and_b32 v{b+i}, 0xfcfcfcfc, v{b+i}" for i in range(4)] if m else []) + [f"{D4(b+i, i)}" for i in range(4)]
-    yield S('pkb', pkb(1)); yield S('pkb-nomask', pkb(0))
-    # one 16-bit field pair a weight read as two f16: pk_mad, then and || dot2acc
+    al = lambda b, c: [f"v_alignbit_b32 v{b+8}, v1, v2, {2 + c % 8}", '|']; dots = lambda b: ['|'] + [D4(b + i, i) for i in range(4)]; r4 = range(4)
+    mad = lambda m: lambda b, c: al(b, c) + [f"v_bfe_u32 v{b+i}, v{b+8}, {sh(i)}, 16" for i in r4] + ['|'] + [f"v_mad_u32_u24 v{b+i}, v{b+i}, v9, v10" for i in r4] + (['|'] + [f"v_and_b32 v{b+i}, 0x3f3f3f3f, v{b+i}" for i in r4] if m else []) + dots(b)
+    yield S('mad', mad(1)); yield S('mad, no mask', mad(0))
+    pkb = lambda m: lambda b, c: al(b, c) + [f"v_lshrrev_b32 v{b+i}, {sh(i)}, v{b+8}" for i in range(3)] + ['|', f"v_perm_b32 v{b+4}, v{b}, v{b+1}, 0x01050004", f"v_perm_b32 v{b+5}, v{b+2}, v{b+8}, 0x01050004", '|'] + [f"v_pk_mad_u16 v{b+i}, v{b+i if i < 3 else b+8}, v9, v{b+4+i//2} op_sel:[0,0,{i&1}] op_sel_hi:[0,1,{i&1}]" for i in r4] + (['|'] + [f"v_and_b32 v{b+i}, 0xfcfcfcfc, v{b+i}" for i in r4] if m else []) + dots(b)
+    yield S('pkb, masked', pkb(1)); yield S('pkb, no mask', pkb(0))
+    # n8: dot8 reads the packed word in place. K 2 / 4: states at offsets 0, 4 (word) and 2, 6 (word >> 2); K 3: a shift for each of three states
+    n8 = lambda k3, op: lambda b, c: al(b, c) + ([f"v_lshrrev_b32 v{b+i}, {sh(i)}, v{b+8}" for i in range(3)] if k3 else [f"v_lshrrev_b32 v{b+4}, 2, v{b+8}"]) + ['|'] + [f"v_dot8_i32_iu4 v{b+i}, v{(b + i if i < 3 else b + 8) if k3 else (b + 8 if i & 1 else b + 4)}, v{9 + (i & 1)}, v11 neg_lo:[1,1,0]" for i in r4] + ['|'] + [{'mad': f"v_mad_u32_u24 v{b+i}, v{b+i}, v9, v10", 'pk': f"v_pk_mul_lo_u16 v{b+i}, v{b+i}, v9", 'lo': f"v_mul_lo_u16 v{b+i}.l, v{b+i}.l, v9.l"}[op] for i in r4] + dots(b)
+    for k3 in (0, 1):
+        for op in ('mad', 'pk', 'lo'): yield S(f"n8 {op}, K {'3' if k3 else '2 / 4'}", n8(k3, op))
     if W == 32:
         def f16(b, c):
-            b = 16 + (c % 5) * 12; h = lambda j: b + (j + 1) % 4; m = [b + 7, b + 4, b + 5, b + 6]
-            L = [f"v_alignbit_b32 v{b+8}, v1, v2, {2 + c % 8}"] + [f"v_lshrrev_b32 v{h(i)}, {sh(i)}, v{b+8}" for i in range(3)] + [f"v_pk_mad_u16 v{h(i)}, v{h(i) if i < 3 else b+8}, v9, v10 op_sel_hi:[0,1,1]" for i in range(4)]
-            L += [f"v_and_b32 v{m[0]}, 0x8fff8fff, v{h(0)}"] + [f"v_dual_dot2acc_f32_f16 v{acc2(i)}, v{m[i]}, v{5+i} :: v_dual_and_b32 v{m[i+1]}, 0x8fff8fff, v{h(i+1)}" for i in range(3)] + [D2(m[3], 3)]
-            return L
-        yield S('f16x2-dual', f16)
-        def f16s(b, c):
-            L = f16(b, c); b = 16 + (c % 5) * 12; h = lambda j: b + (j + 1) % 4; return L[:8] + [f"v_and_b32 v{b+4+i}, 0x8fff8fff, v{h(i)}" for i in range(4)] + [D2(b+4+i, i) for i in range(4)]
-        yield S('f16x2-single', f16s)
+            b = 16 + (c % 6) * 10; L = [l for l in mad(0)(b, c)[:-5]]; L = [l.replace('v_mad_u32_u24', 'v_pk_mad_u16').replace(', v9, v10', ', v9, v10 op_sel_hi:[0,1,1]') if 'mad_u32' in l else l.replace('v_bfe_u32', 'v_lshrrev_b32').replace(f", v{b+8}, {sh(i)}, 16", f", {sh(i)}, v{b+8}") if 'bfe' in l else l for i, l in zip([0, 0] + [0, 1, 2, 3] + [0] * 9, L)]
+            return L + ['|'] + [f"v_and_b32 v{b+i}, 0x8fff8fff, v{b+i}" for i in r4] + ['|'] + [D2(b + i, i) for i in r4]
+        yield S('f16 pair: pk_mad, and, dot2', f16)
 def mixes():
     """does a slow instruction leave its issue slots to others? cost of the whole group"""
     ad = lambda n, u: [f"v_add3_u32 v{40 + (u * n + j) % 24}, v1, v2, v3" for j in range(n)]

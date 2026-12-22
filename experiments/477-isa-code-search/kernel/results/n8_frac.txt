@@ -1,0 +1,12 @@
+ktqi_gemm_nt_i8_kernel                       K-  n  80 VALU x1.042 [1.000,1.075] dVGPR mean -0.8 max +0 (base max 250) dScratch max 0 dOcc min 0 code x1.012
+ktqi_gemm_nt_kernel                          K-  n 224 VALU x0.955 [0.909,1.000] dVGPR mean +0.0 max +9 (base max 235) dScratch max 0 dOcc min 0 code x0.995
+ktqi_mad_gemv_kernel                         K-  n  64 VALU x0.962 [0.899,1.000] dVGPR mean +0.3 max +8 (base max 256) dScratch max 0 dOcc min 0 code x0.992
+ktqi_mad_gemv_kernel                         K1  n  16 VALU x0.960 [0.942,0.979] dVGPR mean -0.3 max +2 (base max 162) dScratch max 0 dOcc min 0 code x0.992
+ktqi_mad_gemv_kernel                         K2  n  16 VALU x0.881 [0.826,0.936] dVGPR mean +0.6 max +12 (base max 163) dScratch max 0 dOcc min -1 code x0.974
+ktqi_mad_gemv_kernel                         K3  n  16 VALU x0.961 [0.944,0.979] dVGPR mean +0.4 max +6 (base max 180) dScratch max 0 dOcc min 0 code x0.992
+ktqi_mad_gemv_kernel                         K4  n  16 VALU x0.841 [0.768,0.915] dVGPR mean +1.2 max +6 (base max 180) dScratch max 0 dOcc min 0 code x0.964
+ktqi_mad_gemv_kernel                         K5  n  16 VALU x0.960 [0.942,0.979] dVGPR mean -0.1 max +3 (base max 180) dScratch max 0 dOcc min 0 code x0.991
+ktqi_mad_gemv_kernel                         K6  n  16 VALU x0.891 [0.844,0.941] dVGPR mean +3.4 max +50 (base max 161) dScratch max 0 dOcc min -2 code x0.975
+ktqi_mad_gemv_kernel                         K7  n  16 VALU x0.928 [0.899,0.960] dVGPR mean +0.7 max +5 (base max 191) dScratch max 0 dOcc min 0 code x0.985
+ktqi_mad_gemv_kernel                         K8  n  16 VALU x0.841 [0.768,0.915] dVGPR mean +0.6 max +6 (base max 204) dScratch max 0 dOcc min 0 code x0.973
+ktqi_wdec_kernel                             K-  n   4 VALU x0.967 [0.955,1.000] dVGPR mean +0.0 max +0 (base max 21) dScratch max 0 dOcc min 0 code x0.987

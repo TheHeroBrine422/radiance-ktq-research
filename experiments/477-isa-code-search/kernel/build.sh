@@ -1,0 +1,4 @@
+#!/bin/bash
+# build.sh NAME "FLAGS" ...: box2, compile only (no card): ktqi's dense mad unit (int and frac) from /data/w490/m with each flag set, compared with the first
+cd /data/w490; I="-Im/plugins/ktqi -Im/common/ktqimport/common -Im/common/ktqimport/include -Im/common/ktq_arch"; mkdir -p asm cmp; B=
+while [ $# -ge 2 ]; do n=$1; f=$2; shift 2; [ -z "$B" ] && B=$n; for t in int frac; do [ -s asm/${n}_$t.s ] || nice -n 10 /opt/rocm/llvm/bin/clang++ -x hip --offload-arch=gfx1201 --cuda-device-only -S -O3 -DNDEBUG -g0 -std=c++17 -falign-functions=4096 $I -I/data/w253/sdk/include/radiance -I/data/w253/sdk/include --rocm-path=/opt/rocm $f m/plugins/ktqi/ktqi_nt_mad_$t.hip -o asm/${n}_$t.s > asm/${n}_$t.log 2>&1 & done; wait; for t in int frac; do [ $n = $B ] || python3 cmp.py ${B}_$t ${n}_$t > cmp/${n}_$t.txt 2>&1; done; echo "$n built"; done; echo done
