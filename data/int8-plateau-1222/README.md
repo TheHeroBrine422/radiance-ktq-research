@@ -39,3 +39,5 @@ Same trellis and hash constants; each of the 4 hash bytes keeps 6 (today), 7 or 
 | 8 | 6.747 | 7.635 | 7.789 |
 
 IQ8R's layout reads 7.275 at 8.125 bpw: K 7.5 with 8-bit bytes matches it at 7.5 bpw, K 8 has 0.49x its error. Simulation only: no real tensors, no KL, no kernel.
+
+Correction (same day): the 8-bit-byte variant is EXL3's existing `mul1` codebook with other constants, and the simulation agrees with the old real-tensor reads: error ratio 6-bit / 8-bit 1.28 / 2.26 / 4.24 at K 7 / 7.5 / 8 here, 1.27 / 2.33 / ~4.5 for the int8 grid against mul1 (#94, E3).
