@@ -567,3 +567,4 @@ Next free number: **459**.
 | 459 | w473 finished-code settings (scale refit, swj gate, C9 strengths) on Qwen4-35B-A3B at uniform K 2.5 and K 4 | quantizer / MoE | neither | planned | 12-22 | — | — | — |
 | 460 | w474 nemochonk-nano-95B prefill + decode: kernel tuning (all-reduce, MXFP4 + KTQ experts), keptn's container unchanged | kernels | P+D | planned | 12-22 | — | — | — |
 | 461 | w475 FWSP tools with an LLM planner on Qwen3.5-0.8B K2.5: Opus 5.6 high (one / two rounds) vs Fable 5.2 high vs fixed recipe vs gain regression | healing / autoresearch | none (in-format) | planned | 12-22 | — | — | — |
+| 462 | w464 post-encode tool library + recipes (stackable, per-model table), Bayesian / beam search over them | healing / autoresearch | none (in-format) | running | 12-22 | — | — | — |
