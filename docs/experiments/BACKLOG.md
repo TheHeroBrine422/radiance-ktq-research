@@ -7,6 +7,7 @@ Entry = title · source (file:line of the old BACKLOG unless said; date) · what
 sweep's proposals (`rad-local/workers/out/w251.md` §1A); they are not in v4.md yet (the lead decides).
 
 ## Format & codebooks
+- **Block scales for the high-rate trellis (12-22):** mad above ~K 6.5 is limited by its int8 grid, not by the trellis (`data/int8-plateau-1222/`). One scale per (row, 128 inputs), as in IQ8R, may lift K 7–7.5 to int8's quality at ~0.5 bpw less. Check first by simulation, then on the 19 tensors of #360. Matters only for weights that need > K 6.
 - **Other rotations / outlier channels** [V4 cand. N1] · ROADMAP:167, old BACKLOG:40 (SpinQuant-type learned rotations, Atom-style outlier
   channels at A8); ParoQuant's rotation instead of the 128-point Hadamard. Screen on a few tensors with the K_eff / Hessian-proxy tools
   first. Status: open. Related tested: #47, #41, #103, #106.
