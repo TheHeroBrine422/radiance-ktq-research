@@ -28,7 +28,9 @@ def run(u, tiles, n, name):
     subprocess.run([f"{W}/fold4", "-c", "t2", "-kS", str(kS), "-L", str(L), "-hv", str(hv), "-ctr", str(ctr), "-u", str(u), "-i", f"{T}/{tiles}", "-N", str(n), "-o", o, "-j", J, "-beam", str(beam)], check=True, stderr=subprocess.DEVNULL)
     r = sorted((json.loads(l) for l in open(o)), key=lambda j: j["t"]); assert len(r) == n and all(j["ok"] for j in r); return np.array([j["D"] / 256 for j in r]), sum(j["sec"] for j in r) / n
 u0 = 1 / sd; us = [u0 * f for f in (0.94, 1.0, 1.06, 1.12, 1.18)]; d = [run(u, "w260_search512.bin", 32, "s")[0].mean() for u in us]
-i = int(np.argmin(d)); 
+while int(np.argmin(d)) == len(us) - 1 and us[-1] < 2 * u0: us.append(us[-1] * 1.06); d.append(run(us[-1], "w260_search512.bin", 32, "s")[0].mean())
+while int(np.argmin(d)) == 0 and us[0] > u0 / 2: us.insert(0, us[0] / 1.06); d.insert(0, run(us[0], "w260_search512.bin", 32, "s")[0].mean())
+i = int(np.argmin(d))
 if 0 < i < len(us) - 1: a, b, _ = np.polyfit(np.log(us[i - 1:i + 2]), np.log(d[i - 1:i + 2]), 2); u = float(np.exp(-b / 2 / a))
 else: u = us[i]
 D, sec = run(u, "w260_final2048.bin", NF, "f"); np.save(f"{W}/res/{tag}.npy", D)
