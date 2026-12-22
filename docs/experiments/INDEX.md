@@ -558,9 +558,10 @@ Next free number: **459**.
 | 450 | w464 post-encode KL loop on the 2B (frozen-codes refits scored by KL) | autoresearch / healing | none | running | 12-22 | 12-22 | — | — |
 | 451 | w465 HEPH vs KTQ on nemochonk's MXFP4 experts (7-layer test) | format / quantizer | D (if adopted) | running | 12-22 | 12-22 | — | — |
 | 452 | w466 tracker cleanup (INDEX, TODO, v4 status, paper notes) | docs | n/a | done 12-22 | 12-22 | 12-22 | rows #387, #400–#453 added; TODO rewritten; status blocks | — |
-| 453 | w467a–e claims audit of adopted results (encoder, allocation, healing, evaluation, speed) | evaluation / docs | n/a | running | 12-22 | 12-22 | — | — |
+| 453 | w467a–e claims audit of adopted results (encoder, allocation, healing, evaluation, speed) | evaluation / docs | n/a | done 12-22 | 12-22 | 12-22 | — | — |
 | 454 | w468 finish `ktquant vjp` (backward-pass tool) as a PR; scope a real `qad` command | tooling | none | running | 12-22 | 12-22 | — | — |
 | 455 | w469 `ktquant kl` (KL reads: radiance and vjp backends), `tune`, `price` on the shared reader | tooling / allocation | none | running | 12-22 | 12-22 | — | — |
 | 456 | w470 radiance manifest loading + KLD progress ported to 2.12.0, upstream PR text | tooling | none | running | 12-22 | 12-22 | — | — |
 | 457 | w471 inventory of every free value in the pipeline and what needs tuning per model | quantizer / docs | n/a | done 12-22 | 12-22 | 12-22 | 76 values: 36 fixed, 8 derive, 13 tune, 19 need a transfer test; allocation is the largest risk; three encoder defaults differ from what we adopted | — |
 | 458 | w472 what transfers to MoE (Qwen4-35B-A3B) and QAT MoE (nemochonk-nano-95B) | quantizer / evaluation | n/a | planned | 12-22 | 12-22 | — | — |
+| 459 | w473 finished-code settings (scale refit, swj gate, C9 strengths) on Qwen4-35B-A3B at uniform K 2.5 and K 4 | quantizer / MoE | neither | planned | 12-22 | — | — | — |
