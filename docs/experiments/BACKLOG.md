@@ -39,21 +39,7 @@ sweep's proposals (`rad-local/workers/out/w251.md` §1A); they are not in v4.md 
   (later tiles feed back into earlier choices); (c) **joint code ↔ scale alternation** (re-encode under refit / swj scales, refit again);
   (d) stochastic / annealed path search; (e) stack / Fano decoding as a cheaper large-L search. Screen (a)–(c) on ~10 tensors by proxy error
   per encode-second next to L20 / L24 beam, then KL on the winners.
-- **Low-rank-parameterised FTR (user 12-14: interested, later)** · train each freed tensor's update directly as ΔW = A·B (rank 1–16) jointly
-  with all scales, instead of a full ΔW; fewer degrees of freedom → less gradient noise (B_noise ≫ batch) and less over-fitting / long-chat harm per row.
-  Evidence so far is only **post-hoc SVD truncation** of a full, weights-only (scales-frozen) update (#327 E2, out44: rank-16 kept ~95 % of the
-  F2-CX gain with LC 1.17 vs 1.50; rank-1 60 %, LC 1.00) — training in low rank is untested. Decide after the w374 loop's curve vs FIN25.
-  Scale-out (user 12-14): at rank 16 the update is ~0.1–0.4M values a tensor, so **16 tensors per round (or all 400: ~40–100M values, still
-  ≈ one full freed tensor)** fits the same noise budget. Open: does a rank-r delta survive the trellis re-encode (fold W + A·B, requant) or is it
-  snapped away below the step (check retention per tensor as in #295); else keep A·B as a runtime side-car (decode cost + format change).
-  Prior art: QA-LoRA, LoftQ, PEQA / EfficientQAT (low-rank / scale-only QAT).
-  **Mode (user 12-14): fold** (re-encode W + A·B; no side-car) → all-400-at-once is out (nothing quantized left to compensate for).
-  **First test: set-size sweep** — tensors freed per round N = 4 / 8 / 16 / 32 (rank 16, spread over depth, joint with scales, equal rows),
-  read after re-encode: gain per round, requant retention (trained → re-encoded), LC-A; expect gain to rise with N until the freed set's own
-  re-encode error dominates. Prior hint (full rank, one seed, unverified): sp4 0.9546 beat sp8 0.9742 (#327 E5) — confounded: sp8 had 2× the trainable values on the same rows, so it may simply be under-trained (user 12-14).
-  The sweep separates the two: low rank keeps values per tensor small, and each N gets a second arm at **equal rows per tensor** (rows ∝ N);
-  if the larger N catches up at equal rows per tensor, it was under-training, not re-encode error.
-- **Low-rank error capture (I10)** · old TODO 11-01 ("fraction of tr(dW H dW^T) in the top 16 / 32 / 64 directions, ~10 tensors"). Status: open, low;
+- **Low-rank error capture (I10)** · old TODO 11-01 ("fraction of tr(dW H dW^T) in the top 16 / 32 / 64 directions, ~10 tensors"). Status: open, low (measured for the lm_head only, #388: 3 / 5 / 12 % at rank 16 / 64 / 256);
   IQR2 reports the low-rank shortcut as 1.2–1.5× params for 1 %.
 - **Deferred V3.5 list, never tested:** hidden-state error profile (I9), layer-cache evals (I12), SwiGLU epilogue fusion (I13), sequential
   (quantized-prefix) Hessians beyond the writers (F9; cf. v4 B8). Source: old TODO "Deferred (V3.5 or later)", ROADMAP:196-197. Status: open, low.
@@ -105,7 +91,6 @@ sweep's proposals (`rad-local/workers/out/w251.md` §1A); they are not in v4.md 
   **27B tested: #105, #165-D0**), B7 (permutation; #117 adopted, #106 dropped).
 
 ## Allocation & search
-- **RCO as the allocation gradient step (user 12-16; a competitor uses it)** — #17's blocker (no 27B backward) is gone; local option set (K ± ⅛…½), real-KL objective, exact byte budget, then local search; also MoE per-expert (B17). `docs/research/rco.md` addendum 12-16.
 - **Uncertainty-targeted probes** · old BACKLOG:757-760 (user 11-15). Bootstrap the consensus / curve model → per-tensor K band; ± probes at
   fixed size where the band is wide. Status: open, low (V4 search).
 - **QAD-aware search (V3.2 question)** · old BACKLOG:493-496. Re-price sensitivities after healing; weight QAD lr by M1 sensitivity. Inputs from the
@@ -144,7 +129,7 @@ sweep's proposals (`rad-local/workers/out/w251.md` §1A); they are not in v4.md 
 
 - **ktquant harness sweep mode (user 12-17, after the autoresearch prototype):** a budgeted no-LLM grid over ktquant's existing options (LDLQ damping, tile CD sweeps, drift, scale_sample, block-order variants, psp members / rounds) through the autoresearch GPU harness (fit + held-out + second seed), overnight; gives agents a tuned root.
 
-- **FWSP-style closed-form corrections (arXiv 2611.34612, 12-18):** (a) ridge residual top-r SVD in the H-metric as a cheap initializer / replacement for the trained low-rank FTR corrections (compare with T4-r16); (b) per-output bias correction at 27B (#240: 0.974 on the 0.8B; format change → Draft only). Head version → #388. (c) **drafter top-1 alignment to the quant it serves**: closed-form ridge on the MTP drafter's input projection / final norm / head so its top-1 matches the quantized model's top-1 (DS4.1-F DSpark first; read: acceptance length).
+- **FWSP-style closed-form corrections (arXiv 2611.34612, 12-18):** (a) ridge residual top-r SVD in the H-metric as a cheap initializer / replacement for the trained low-rank FTR corrections (compare with T4-r16); (b) per-output bias correction at 27B (#240: 0.974 on the 0.8B; format change → Draft only). Head version tested (#388: real, small). (c) → TODO.md *Later* (drafter per quant level). **drafter top-1 alignment to the quant it serves**: closed-form ridge on the MTP drafter's input projection / final norm / head so its top-1 matches the quantized model's top-1 (DS4.1-F DSpark first; read: acceptance length).
 
 ## MoE
 - **MoE allocation ideas (user 12-16, parked)** for B17 / DS4.1-F: (1) **≤ P distinct expert rates per layer** (= "pools" + expert→pool assignment; matches ktqi's rate cohorts): exact in the DP via per-layer enumeration of rate sets (9-rate menu, P 4 → 255 sets) + a restricted knapsack per set; RCO as two-level logits (rate set, expert→pool); test P = 1 / 2 / 4 at equal bytes vs the routing floor. Shared experts are their own (trunk-like) units. (2) **Drop an expert** (RCO's pruning mode, 0-byte option) — only with router masking (logit −∞, top-k picks the next expert), not a near-zero K (K0.125 would still be routed and hurt); runtime change in the MoE plugins, parked (user: runtime concerns). (3) **Host-placed cold experts** as a third menu choice; with (4) **decode time as RCO's second budget** (latency table per shape × rate × format at M 4–16), see v4.md allocation follow-up.
@@ -237,6 +222,9 @@ Candidates for v4 §1 "one combined set of kernels" [V4 cand. N8]; status open f
 - Proxy negatives to reconsider at 27B · old BACKLOG:419-432 · stale / done (#88, #33-22, #78-03).
 - Mining-review leftovers (11-05) · old BACKLOG:270-277 · stale (consumed; kernel ideas in `design/kernel-opts.md`).
 - Learned A8 clip ratios · old BACKLOG:811 · downgraded: #26.
+- Low-rank-parameterised FTR (user 12-14), incl. the set-size sweep · tested #366 (rank 16) / #380 (rank 8–32, 4–32 tensors): low rank removes most long-chat harm, no typical-document gain over scales-only at 2M rows; all 8k-capped, so not a verdict on long-context FTR (TODO.md).
+- RCO as the allocation gradient step (user 12-16) · tested #375, parked by the user 12-17 (no improvement on uniform K3 at T 30).
+- Chained / longer tail-biting runs (#102) · tested #349: 0.9977 decode error on 19 / 19 tensors, KL not read (est. ≲ −0.2 %); the KL read is bundled into the next KTQ-V2 re-encode (v4.md).
 
 ## Speculative decoding (user 12-07)
 - **Acceptance length as a standard read** for every quant candidate (c1–c8 is the typical use, with the drafter on); v4.md §1, B20.
@@ -245,10 +233,6 @@ Candidates for v4 §1 "one combined set of kernels" [V4 cand. N8]; status open f
 - **Acceptance is corpus-dependent** (code ≫ prose / chat): every acceptance read reports per category on a fixed labelled public mix.
 - **Spec decode at high concurrency** (user 12-07): is the drafter net positive or negative at c16 (and c8)? If negative, ship drafter-less
   or lighter-drafter variants / runtime-flag guidance for heavily concurrent users. First data: w310's ON / OFF factor (#299).
-
-## Re-opened 12-13 (user: gains under a magnitude bar still count)
-- **Chained / longer tail-biting runs** (#102: one wrap per 4 tiles, median 0.996 on the proxy at K2 / 2.5, 0.998 at K3; tail-biting itself costs 4–6 % vs a free start, #57). IQR-V4 uses 512–1024-row runs. Cheapest real test: encode chained-TB tensors, dequantise to bf16, read KL in the python path vs the same tensors with today's 256-weight runs (no kernel needed). If the KL gain holds, it becomes a KTQ-V2 format / kernel item (a decode that starts mid-run).
-  → **Tested #349 (12-13): tensor-level positive, replicated** (0.9977 of plain tail-biting decode error, 19 / 19 tensors; no KL read; whole-model est. ≲ −0.2 %); the KL read is bundled into the next KTQ-V2 re-encode (see v4.md; a format question stays open).
 
 ## Closed 12-13 — codebook research (user)
 - Decode-code search (hash programs, V = 2 / V = 4, LDS tables, per-K / per-tensor tables, GF2-style indexes): nothing beats mad at equal decode cost in keptn's serving path (#343, #347, #355, #356 partial, #357). Longer state length L (decode-free, encode-time cost) remains a possible format / encoder item only if the user reopens it.
