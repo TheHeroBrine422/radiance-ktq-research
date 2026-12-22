@@ -565,4 +565,4 @@ Next free number: **459**.
 | 457 | w471 inventory of every free value in the pipeline and what needs tuning per model | quantizer / docs | n/a | done 12-22 | 12-22 | 12-22 | 76 values: 36 fixed, 8 derive, 13 tune, 19 need a transfer test; allocation is the largest risk; three encoder defaults differ from what we adopted | — |
 | 458 | w472 what transfers to MoE (Qwen4-35B-A3B) and QAT MoE (nemochonk-nano-95B) | quantizer / evaluation | n/a | planned | 12-22 | 12-22 | — | — |
 | 459 | w473 finished-code settings (scale refit, swj gate, C9 strengths) on Qwen4-35B-A3B at uniform K 2.5 and K 4 | quantizer / MoE | neither | planned | 12-22 | — | — | — |
-| 460 | w474 nemochonk-nano-95B decode step: kernel tuning of the expert path (MXFP4 + KTQ experts), keptn's container unchanged | kernels | decode | planned | 12-22 | — | — | — |
+| 460 | w474 nemochonk-nano-95B prefill + decode: kernel tuning (all-reduce, MXFP4 + KTQ experts), keptn's container unchanged | kernels | P+D | planned | 12-22 | — | — | — |
