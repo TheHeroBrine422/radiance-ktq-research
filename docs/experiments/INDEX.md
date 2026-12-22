@@ -569,4 +569,4 @@ Next free number: **459**.
 | 461 | w475 FWSP tools with an LLM planner on Qwen3.5-0.8B K2.5: Opus 5.6 high (one / two rounds) vs Fable 5.2 high vs fixed recipe vs gain regression | healing / autoresearch | none (in-format) | planned | 12-22 | — | — | — |
 | 462 | w464 post-encode tool library + recipes (stackable, per-model table), Bayesian / beam search over them | healing / autoresearch | none (in-format) | running | 12-22 | — | — | — |
 | 463 | w476 codebook for fp16-decoded tensors at K 5-10 (mul1 is the bar, runtime cost first) + LM head encoding and post-encode repair on the 27B | weight codes / head | D (P for non-head tensors) | running | 12-22 | — | — | — |
-| 464 | w477 ktq-autoresearch distributed: job queue on one GPU host, pulling workers on any number of machines, agents stay on the coordination VM | tooling / autoresearch | none | running | 12-22 | — | — | — |
+| 464 | w477 ktq-autoresearch distributed: job queue on one GPU host, pulling workers on any number of machines, agents stay on the coordination VM | tooling / autoresearch | none | **works 12-22, one real job type tested** | 12-22 | — | — | — |
