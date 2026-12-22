@@ -1,0 +1,370 @@
+From 66abfa63fb3d95e1df24cf6216760f8444e4d5b2 Mon Sep 17 00:00:00 2001
+From: Hero <caleb@calebgj.io>
+Date: Tue, 22 Dec 2026 20:34:01 +0000
+Subject: [PATCH 1/3] research(ktqi): n8 hash (dot8 of the state's nibbles)
+ behind KTQI_PKB=3
+
+---
+ plugins/ktqi/ktqi_pkb.hip.h  | 27 ++++++++++++++++++++++++---
+ plugins/ktqi/ktqi_rate.hip.h | 19 ++++++++++++++++---
+ 2 files changed, 40 insertions(+), 6 deletions(-)
+
+diff --git a/plugins/ktqi/ktqi_pkb.hip.h b/plugins/ktqi/ktqi_pkb.hip.h
+index 2765345..4c9175e 100644
+--- a/plugins/ktqi/ktqi_pkb.hip.h
++++ b/plugins/ktqi/ktqi_pkb.hip.h
+@@ -7,6 +7,9 @@
+ //            sees 24 - k bits, the newer (i 1, 3) 16 + k, k = the bits read at the newer. 5: b | (bits 16 .. 23) << 8, a 24-bit window
+ //       TYPE 0: b    1: b | b << 8    2: b | (u & 255) << 8 (= bswap16(u))    3: b sign-extended
+ // KTQI_PKB 0: mad, unchanged. 1: mask-free, S4 = bytesum(h) in 0 .. 1020. 2: masked, S4 = bytesum(h & 0xFCFCFCFC) in 0 .. 1008.
++// KTQI_PKB 3 (w490, "n8"): no pkb hash. t = dot8 of the state's nibbles with 4-bit weights C (nibble 0 = the newest four bits), h = t A + B, mask-free as 1.
++//   v_dot8 reads the nibbles where they lie in the packed word (weights C << offset, 0 outside the window), so a state at a multiple of 4 bits needs no
++//   extraction, and a window up to 32 bits costs nothing. KTQI_N8_SU / _SC: the state's nibbles / the weights are signed.
+ // The value is (S4 - KTQI_RBIAS) K_INV, K_INV = fp16 0x1EEE (a quarter of mad's step): exact in the GEMV's integer sums and in fp16(1024 + S4).
+ // The int8 kernels take q8 on mad's grid (step 4 K_INV): 2: q8 = S4 / 4 - 126, exact. 1: q8 = floor((S4 + 3) / 4) - 128, a rounding.
+ // Not covered: rates below 1 (their salted states keep mad's hash, with the wrong scale here), the embedding row decode, the rerank kernel.
+@@ -17,11 +20,22 @@
+ #if KTQI_PKB == 0
+ #define KTQI_RBIAS 126          // the byte-sum GEMV's bias a unit of x
+ #else
++#if KTQI_PKB == 3
++#ifndef KTQI_N8_C
++#define KTQI_N8_C 0x0000A887u
++#define KTQI_N8_A 0xFFC7E5u
++#define KTQI_N8_B 0x2208EF92u
++#define KTQI_N8_SU false
++#define KTQI_N8_SC false
++#endif
++#define KTQI_PKB_A 0u
++#define KTQI_PKB_TYPE 0
++#endif
+ #ifndef KTQI_PKB_A
+ #define KTQI_PKB_A (KTQI_PKB == 1 ? 0xCD521F53u : 0x39548C16u)
+ #define KTQI_PKB_TYPE (KTQI_PKB == 1 ? 2 : 1)
+ #endif
+-#define KTQI_RBIAS (KTQI_PKB == 1 ? 510 : 504)
++#define KTQI_RBIAS (KTQI_PKB == 2 ? 504 : 510)
+ typedef unsigned short ktqi_us2 __attribute__((ext_vector_type(2)));
+ // The addends of two states: a's in the low half, b's in the high half.
+ static __device__ __forceinline__ unsigned ktqi_pkb_S(unsigned a, unsigned b) {
+@@ -49,9 +63,16 @@ static __device__ __forceinline__ void ktqi_pkb_hash4(const unsigned (&u)[4], un
+ // rotated in between 0 and 2 and the word goes down by 2: 4 sads and 3 ops (mad: 4 and 2). Masked: the fields' low bits are 0, one xor3 with the sign
+ // flips. Mask-free: a select drops the low bits and the carries; 512 in the accumulators is the sign flip (bit 9 -> bit 7).
+ static __device__ __forceinline__ unsigned ktqi_pkb_pack8(unsigned h0, unsigned h1, unsigned h2, unsigned h3) {
+-  constexpr unsigned init = KTQI_PKB == 1 ? 0x02030203u : 0x00080008u;   // 4 x 128 + 3 | 4 x 2
++  constexpr unsigned init = KTQI_PKB != 2 ? 0x02030203u : 0x00080008u;   // 4 x 128 + 3 | 4 x 2
+   const unsigned e02 = sad_hi(h2, sad_lo(h0, init)), e13 = sad_hi(h3, sad_lo(h1, init)), r13 = __builtin_amdgcn_alignbyte(e13, e13, 3);
+-  const unsigned x = KTQI_PKB == 1 ? (e02 & 0x03FC03FCu) | (r13 & 0xFC03FC03u) : e02 ^ r13 ^ 0x02020202u;
++  const unsigned x = KTQI_PKB != 2 ? (e02 & 0x03FC03FCu) | (r13 & 0xFC03FC03u) : e02 ^ r13 ^ 0x02020202u;
+   return __builtin_amdgcn_alignbit(x, x, 2);
+ }
++#if KTQI_PKB == 3
++// The hash of the state that ends `off` bits above bit 0 of word w (off a multiple of 4, off + window <= 32).
++static __device__ __forceinline__ unsigned ktqi_n8_hash(unsigned w, int off) {
++  const int t = __builtin_amdgcn_sudot8(KTQI_N8_SU, (int)w, KTQI_N8_SC, (int)(KTQI_N8_C << off), 0, false);
++  return ((unsigned)t & 0xFFFFFFu) * KTQI_N8_A + KTQI_N8_B;   // v_mad_u32_u24 (the multiply reads 24 bits itself)
++}
++#endif
+ #endif
+diff --git a/plugins/ktqi/ktqi_rate.hip.h b/plugins/ktqi/ktqi_rate.hip.h
+index 6a47fc2..3c83e19 100644
+--- a/plugins/ktqi/ktqi_rate.hip.h
++++ b/plugins/ktqi/ktqi_rate.hip.h
+@@ -113,7 +113,17 @@ static __device__ __forceinline__ void ktqi_hash4(const unsigned (&st)[4], unsig
+ template <int BITS, int NW, int CB = KTQI_DEV_CB_MAD>
+ static __device__ __forceinline__ void ktqi_hash_run(const unsigned (&w)[NW], unsigned s, unsigned (&h)[4]) {
+   const unsigned lo = __builtin_amdgcn_alignbit(w[NW - 2], w[NW - 1], s);   // the 32 stream bits ending at e3
+-#if KTQI_PKB
++#if KTQI_PKB == 3
++  unsigned hi = 0;
++  if constexpr (3 * BITS + KTQI_LONG > 32) hi = NW == 3 ? __builtin_amdgcn_alignbit(w[0], w[1], s) : (w[0] >> s);
++#pragma unroll
++  for (int i = 0; i < 4; i++) {   // states at the same offset mod 4 share one shifted word
++    const int off = (3 - i) * BITS, r = off & 3;
++    if (off + KTQI_LONG > 32) { h[i] = ktqi_n8_hash(__builtin_amdgcn_alignbit(hi, lo, off), 0); continue; }
++    h[i] = ktqi_n8_hash(r ? lo >> r : lo, off - r);
++  }
++  return;
++#elif KTQI_PKB
+   unsigned hi = 0, u[4];
+   if constexpr (3 * BITS + 24 > 32) hi = NW == 3 ? __builtin_amdgcn_alignbit(w[0], w[1], s) : (w[0] >> s);
+ #pragma unroll
+@@ -334,7 +344,7 @@ struct RateFrac {
+ #pragma unroll
+       for (int i = 0; i < 3; i++) {   // off[i]'s largest value over the mode's rates and lanes (tests/w487_fit.py)
+         constexpr int top[3][3] = {{12, 8, 4}, {16, 11, 6}, {24, 16, 8}};
+-#if KTQI_PKB
++#if KTQI_PKB && KTQI_PKB != 3
+         const int need = ktqi_pkb_need(i);
+ #else
+         const int need = KTQI_LONG;
+@@ -342,7 +352,10 @@ struct RateFrac {
+         u[i] = top[MODE == 2 ? 2 : JOIN_ ? 0 : 1][i] + need <= 32 ? lo >> off[r][i] : __builtin_amdgcn_alignbit(hi, lo, off[r][i]);
+       }
+       u[3] = lo;
+-#if KTQI_PKB
++#if KTQI_PKB == 3
++#pragma unroll
++      for (int i = 0; i < 4; i++) h[i] = ktqi_n8_hash(u[i], 0);
++#elif KTQI_PKB
+       ktqi_pkb_hash4(u, h);
+ #else
+       ktqi_hash4<CB>(u, h);
+-- 
+2.56.1
+
+
+From 117b4e206b6c1078a77d78c945f09a472661c1d1 Mon Sep 17 00:00:00 2001
+From: Hero <caleb@calebgj.io>
+Date: Tue, 22 Dec 2026 21:35:48 +0000
+Subject: [PATCH 2/3] test(ktqi): n8 in the reference decoder of w487's bench
+
+---
+ plugins/ktqi/tests/w487_api.h       | 2 +-
+ plugins/ktqi/tests/w487_ref.h       | 6 +++++-
+ plugins/ktqi/tests/w487_variant.hip | 4 ++++
+ 3 files changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/plugins/ktqi/tests/w487_api.h b/plugins/ktqi/tests/w487_api.h
+index da45817..6cf6a53 100644
+--- a/plugins/ktqi/tests/w487_api.h
++++ b/plugins/ktqi/tests/w487_api.h
+@@ -4,7 +4,7 @@
+ #pragma once
+ #include <stdint.h>
+ enum { W487_GEMV = 0, W487_NT, W487_I8, W487_WDEC8, W487_PREFILL, W487_NPATH };
+-typedef struct W487Meta { int pkb, type, lng, ring, rbias; uint32_t A; } W487Meta;
++typedef struct W487Meta { int pkb, type, lng, ring, rbias; uint32_t A; uint32_t C, B; int su, sc; } W487Meta;   /* C, B, su, sc: n8's (pkb 3) */
+ typedef struct W487Launch {
+   int path, oracle, N, K, m, T, stacked, ring_q, ring_n, ksn;
+   const uint32_t* codes;            /* k-major; the oracle's: 128 words a tile */
+diff --git a/plugins/ktqi/tests/w487_ref.h b/plugins/ktqi/tests/w487_ref.h
+index cd62d20..4e08b64 100644
+--- a/plugins/ktqi/tests/w487_ref.h
++++ b/plugins/ktqi/tests/w487_ref.h
+@@ -24,6 +24,10 @@ struct Ref487 {
+   int bit(int ks, int c, int b) const { const uint32_t* t = rec + ((size_t)ks * ntn + c) * (m / 2); return (int)(t[b >> 5] >> (31 - (b & 31)) & 1u); }
+   int sum(uint32_t u, int k1, int odd) const {
+     if (!v.pkb) { const uint32_t h = (uint32_t)(((uint64_t)u * 0xD0474Bu + 0x2545F491u) & 0x3F3F3F3Fu); return (int)((h & 255) + (h >> 8 & 255) + (h >> 16 & 255) + (h >> 24)); }
++    if (v.pkb == 3) {   /* n8: the dot of the window's nibbles with 4-bit weights, then t A + B */
++      int t = 0; for (int j = 0; j < 8; j++) { int a = u >> 4 * j & 15, c = v.C >> 4 * j & 15; if (v.su && a > 7) a -= 16; if (v.sc && c > 7) c -= 16; t += a * c; }
++      const uint32_t h = ((uint32_t)t & 0xFFFFFFu) * v.A + v.B; return (int)((h & 255) + (h >> 8 & 255) + (h >> 16 & 255) + (h >> 24));
++    }
+     const uint32_t b = u >> 8 & 255; uint32_t s = b;
+     if (v.type == 1) s |= b << 8; else if (v.type == 2) s |= (u & 255) << 8; else if (v.type == 3) s |= (b >> 7) * 0xFF00u;
+     else if (v.type == 4) s |= (u >> (odd ? 8 + k1 : 16 - k1) & 255) << 8; else if (v.type == 5) s |= (u >> 16 & 255) << 8;
+@@ -32,7 +36,7 @@ struct Ref487 {
+     return (int)((h & 255) + (h >> 8 & 255) + (h >> 16 & 255) + (h >> 24));
+   }
+   void tile(int ks, int c, int out[256]) const {
+-    const int R = 16 * m, L = v.pkb ? 24 : v.lng; int pk, pc; prev(ks, c, &pk, &pc);
++    const int R = 16 * m, L = v.pkb && v.pkb != 3 ? 24 : v.lng; int pk, pc; prev(ks, c, &pk, &pc);
+     for (int p = 0, e = 0; p < 256; p++) {
+       e += d(p, m); uint32_t u = 0;
+       for (int b = e - L; b < e; b++) u = u << 1 | (uint32_t)(b >= 0 ? bit(ks, c, b) : bit(pk, pc, R + b));
+diff --git a/plugins/ktqi/tests/w487_variant.hip b/plugins/ktqi/tests/w487_variant.hip
+index 0b50447..078165a 100644
+--- a/plugins/ktqi/tests/w487_variant.hip
++++ b/plugins/ktqi/tests/w487_variant.hip
+@@ -90,6 +90,10 @@ extern "C" __attribute__((visibility("default"))) void w487_meta(W487Meta* o) {
+   o->A = KTQI_PKB_A; o->type = KTQI_PKB_TYPE;
+ #else
+   o->A = 0; o->type = 0;
++#endif
++  o->C = o->B = 0; o->su = o->sc = 0;
++#if KTQI_PKB == 3
++  o->A = KTQI_N8_A; o->C = KTQI_N8_C; o->B = KTQI_N8_B; o->su = KTQI_N8_SU; o->sc = KTQI_N8_SC;
+ #endif
+ }
+ extern "C" __attribute__((visibility("default"))) int w487_launch(const W487Launch* a, void* st) {
+-- 
+2.56.1
+
+
+From eab30eb0ee65fa3cf4a03d3a1ff0f74dd690f844 Mon Sep 17 00:00:00 2001
+From: Hero <caleb@calebgj.io>
+Date: Tue, 22 Dec 2026 23:31:02 +0000
+Subject: [PATCH 3/3] research(ktqi): V = 2, one 20-bit state and two hashes
+ for two weights (KTQI_PKB 4: of the state; 5: of its nibble dot), with its
+ reference
+
+---
+ plugins/ktqi/ktqi_pkb.hip.h         | 23 +++++++++++++++++++++--
+ plugins/ktqi/ktqi_rate.hip.h        | 18 +++++++++++++++---
+ plugins/ktqi/tests/w487_api.h       |  2 +-
+ plugins/ktqi/tests/w487_ref.h       |  9 +++++----
+ plugins/ktqi/tests/w487_variant.hip |  7 +++++--
+ 5 files changed, 47 insertions(+), 12 deletions(-)
+
+diff --git a/plugins/ktqi/ktqi_pkb.hip.h b/plugins/ktqi/ktqi_pkb.hip.h
+index 4c9175e..e5055c8 100644
+--- a/plugins/ktqi/ktqi_pkb.hip.h
++++ b/plugins/ktqi/ktqi_pkb.hip.h
+@@ -10,6 +10,8 @@
+ // KTQI_PKB 3 (w490, "n8"): no pkb hash. t = dot8 of the state's nibbles with 4-bit weights C (nibble 0 = the newest four bits), h = t A + B, mask-free as 1.
+ //   v_dot8 reads the nibbles where they lie in the packed word (weights C << offset, 0 outside the window), so a state at a multiple of 4 bits needs no
+ //   extraction, and a window up to 32 bits costs nothing. KTQI_N8_SU / _SC: the state's nibbles / the weights are signed.
++// KTQI_PKB 4, 5 (w490, "V = 2"): one state of KTQI_LONG bits for two weights, 2 K new bits a state (positions 2 i and 2 i + 1 share the state that ends at 2 i + 1). Two
++//   hashes of it: h_j = t A_j + B_j (v_mad_u32_u24), j = 0, 1, mask-free; t = the state itself (4), or n8's dot8 of its nibbles (5). Constants here are placeholders.
+ // The value is (S4 - KTQI_RBIAS) K_INV, K_INV = fp16 0x1EEE (a quarter of mad's step): exact in the GEMV's integer sums and in fp16(1024 + S4).
+ // The int8 kernels take q8 on mad's grid (step 4 K_INV): 2: q8 = S4 / 4 - 126, exact. 1: q8 = floor((S4 + 3) / 4) - 128, a rounding.
+ // Not covered: rates below 1 (their salted states keep mad's hash, with the wrong scale here), the embedding row decode, the rerank kernel.
+@@ -20,7 +22,7 @@
+ #if KTQI_PKB == 0
+ #define KTQI_RBIAS 126          // the byte-sum GEMV's bias a unit of x
+ #else
+-#if KTQI_PKB == 3
++#if KTQI_PKB >= 3
+ #ifndef KTQI_N8_C
+ #define KTQI_N8_C 0x0000A887u
+ #define KTQI_N8_A 0xFFC7E5u
+@@ -28,6 +30,10 @@
+ #define KTQI_N8_SU false
+ #define KTQI_N8_SC false
+ #endif
++#ifndef KTQI_V2_A1
++#define KTQI_V2_A1 0xD0474Bu
++#define KTQI_V2_B1 0x2545F491u
++#endif
+ #define KTQI_PKB_A 0u
+ #define KTQI_PKB_TYPE 0
+ #endif
+@@ -68,11 +74,24 @@ static __device__ __forceinline__ unsigned ktqi_pkb_pack8(unsigned h0, unsigned
+   const unsigned x = KTQI_PKB != 2 ? (e02 & 0x03FC03FCu) | (r13 & 0xFC03FC03u) : e02 ^ r13 ^ 0x02020202u;
+   return __builtin_amdgcn_alignbit(x, x, 2);
+ }
+-#if KTQI_PKB == 3
++#if KTQI_PKB >= 3
+ // The hash of the state that ends `off` bits above bit 0 of word w (off a multiple of 4, off + window <= 32).
+ static __device__ __forceinline__ unsigned ktqi_n8_hash(unsigned w, int off) {
+   const int t = __builtin_amdgcn_sudot8(KTQI_N8_SU, (int)w, KTQI_N8_SC, (int)(KTQI_N8_C << off), 0, false);
+   return ((unsigned)t & 0xFFFFFFu) * KTQI_N8_A + KTQI_N8_B;   // v_mad_u32_u24 (the multiply reads 24 bits itself)
+ }
++#if KTQI_PKB >= 4
++// The two hashes of the state that ends `off` bits above bit 0 of w (off + window <= 32; DYN: off is a lane's run-time value).
++template <bool DYN = false>
++static __device__ __forceinline__ void ktqi_v2_hash(unsigned w, int off, unsigned& h0, unsigned& h1) {
++#if KTQI_PKB == 5
++  const int r = DYN ? 0 : off & 3; if (DYN) w >>= off; else if (r) w >>= r;
++  const unsigned t = (unsigned)__builtin_amdgcn_sudot8(KTQI_N8_SU, (int)w, KTQI_N8_SC, (int)(KTQI_N8_C << (DYN ? 0 : off - r)), 0, false) & 0xFFFFFFu;
++#else
++  const unsigned t = __builtin_amdgcn_ubfe(w, off, KTQI_LONG) & 0xFFFFFFu;
++#endif
++  h0 = t * KTQI_N8_A + KTQI_N8_B; h1 = t * KTQI_V2_A1 + KTQI_V2_B1;
++}
++#endif
+ #endif
+ #endif
+diff --git a/plugins/ktqi/ktqi_rate.hip.h b/plugins/ktqi/ktqi_rate.hip.h
+index 3c83e19..6be58cd 100644
+--- a/plugins/ktqi/ktqi_rate.hip.h
++++ b/plugins/ktqi/ktqi_rate.hip.h
+@@ -113,7 +113,12 @@ static __device__ __forceinline__ void ktqi_hash4(const unsigned (&st)[4], unsig
+ template <int BITS, int NW, int CB = KTQI_DEV_CB_MAD>
+ static __device__ __forceinline__ void ktqi_hash_run(const unsigned (&w)[NW], unsigned s, unsigned (&h)[4]) {
+   const unsigned lo = __builtin_amdgcn_alignbit(w[NW - 2], w[NW - 1], s);   // the 32 stream bits ending at e3
+-#if KTQI_PKB == 3
++#if KTQI_PKB >= 4
++  if constexpr (2 * BITS + KTQI_LONG <= 32) ktqi_v2_hash(lo, 2 * BITS, h[0], h[1]);   // both states of a run in one word
++  else ktqi_v2_hash(__builtin_amdgcn_alignbit(NW == 3 ? __builtin_amdgcn_alignbit(w[0], w[1], s) : w[0] >> s, lo, 2 * BITS), 0, h[0], h[1]);
++  ktqi_v2_hash(lo, 0, h[2], h[3]);
++  return;
++#elif KTQI_PKB == 3
+   unsigned hi = 0;
+   if constexpr (3 * BITS + KTQI_LONG > 32) hi = NW == 3 ? __builtin_amdgcn_alignbit(w[0], w[1], s) : (w[0] >> s);
+ #pragma unroll
+@@ -338,13 +343,20 @@ struct RateFrac {
+   __device__ __forceinline__ void hashes(const unsigned (&w)[NW], int r, unsigned (&h)[4]) const {
+     if constexpr (CB == KTQI_DEV_CB_MAD && MODE != 1) {
+       const unsigned lo = __builtin_amdgcn_alignbit(w[NW - 2], w[NW - 1], shift[r]);
++#if KTQI_PKB >= 4
++      if constexpr (MODE == 0) {   // the pair's bits are off[r][1] <= 11: the word holds both states
++        ktqi_v2_hash<true>(lo, (int)off[r][1], h[0], h[1]);
++        ktqi_v2_hash(lo, 0, h[2], h[3]);
++        return;
++      }
++#endif
+ #if KTQI_PKB || KTQI_LONG > 16
+       unsigned u[4];
+       const unsigned hi = NW == 3 ? __builtin_amdgcn_alignbit(w[0], w[1], shift[r]) : w[0] >> shift[r];
+ #pragma unroll
+       for (int i = 0; i < 3; i++) {   // off[i]'s largest value over the mode's rates and lanes (tests/w487_fit.py)
+         constexpr int top[3][3] = {{12, 8, 4}, {16, 11, 6}, {24, 16, 8}};
+-#if KTQI_PKB && KTQI_PKB != 3
++#if KTQI_PKB && KTQI_PKB < 3
+         const int need = ktqi_pkb_need(i);
+ #else
+         const int need = KTQI_LONG;
+@@ -352,7 +364,7 @@ struct RateFrac {
+         u[i] = top[MODE == 2 ? 2 : JOIN_ ? 0 : 1][i] + need <= 32 ? lo >> off[r][i] : __builtin_amdgcn_alignbit(hi, lo, off[r][i]);
+       }
+       u[3] = lo;
+-#if KTQI_PKB == 3
++#if KTQI_PKB >= 3
+ #pragma unroll
+       for (int i = 0; i < 4; i++) h[i] = ktqi_n8_hash(u[i], 0);
+ #elif KTQI_PKB
+diff --git a/plugins/ktqi/tests/w487_api.h b/plugins/ktqi/tests/w487_api.h
+index 6cf6a53..b6f8635 100644
+--- a/plugins/ktqi/tests/w487_api.h
++++ b/plugins/ktqi/tests/w487_api.h
+@@ -4,7 +4,7 @@
+ #pragma once
+ #include <stdint.h>
+ enum { W487_GEMV = 0, W487_NT, W487_I8, W487_WDEC8, W487_PREFILL, W487_NPATH };
+-typedef struct W487Meta { int pkb, type, lng, ring, rbias; uint32_t A; uint32_t C, B; int su, sc; } W487Meta;   /* C, B, su, sc: n8's (pkb 3) */
++typedef struct W487Meta { int pkb, type, lng, ring, rbias; uint32_t A; uint32_t C, B; int su, sc; uint32_t A1, B1; } W487Meta;   /* C, B, su, sc: n8's (pkb 3, 5); A1, B1: the second hash (pkb 4, 5) */
+ typedef struct W487Launch {
+   int path, oracle, N, K, m, T, stacked, ring_q, ring_n, ksn;
+   const uint32_t* codes;            /* k-major; the oracle's: 128 words a tile */
+diff --git a/plugins/ktqi/tests/w487_ref.h b/plugins/ktqi/tests/w487_ref.h
+index 4e08b64..3b6f9fd 100644
+--- a/plugins/ktqi/tests/w487_ref.h
++++ b/plugins/ktqi/tests/w487_ref.h
+@@ -24,9 +24,9 @@ struct Ref487 {
+   int bit(int ks, int c, int b) const { const uint32_t* t = rec + ((size_t)ks * ntn + c) * (m / 2); return (int)(t[b >> 5] >> (31 - (b & 31)) & 1u); }
+   int sum(uint32_t u, int k1, int odd) const {
+     if (!v.pkb) { const uint32_t h = (uint32_t)(((uint64_t)u * 0xD0474Bu + 0x2545F491u) & 0x3F3F3F3Fu); return (int)((h & 255) + (h >> 8 & 255) + (h >> 16 & 255) + (h >> 24)); }
+-    if (v.pkb == 3) {   /* n8: the dot of the window's nibbles with 4-bit weights, then t A + B */
++    if (v.pkb >= 3) {   /* n8: the dot of the window's nibbles with 4-bit weights, then t A + B */
+       int t = 0; for (int j = 0; j < 8; j++) { int a = u >> 4 * j & 15, c = v.C >> 4 * j & 15; if (v.su && a > 7) a -= 16; if (v.sc && c > 7) c -= 16; t += a * c; }
+-      const uint32_t h = ((uint32_t)t & 0xFFFFFFu) * v.A + v.B; return (int)((h & 255) + (h >> 8 & 255) + (h >> 16 & 255) + (h >> 24));
++      const uint32_t x = (v.pkb == 4 ? u : (uint32_t)t) & 0xFFFFFFu, h = v.pkb >= 4 && odd ? x * v.A1 + v.B1 : x * v.A + v.B;   /* V = 2: the odd position takes the second hash */ return (int)((h & 255) + (h >> 8 & 255) + (h >> 16 & 255) + (h >> 24));
+     }
+     const uint32_t b = u >> 8 & 255; uint32_t s = b;
+     if (v.type == 1) s |= b << 8; else if (v.type == 2) s |= (u & 255) << 8; else if (v.type == 3) s |= (b >> 7) * 0xFF00u;
+@@ -36,10 +36,11 @@ struct Ref487 {
+     return (int)((h & 255) + (h >> 8 & 255) + (h >> 16 & 255) + (h >> 24));
+   }
+   void tile(int ks, int c, int out[256]) const {
+-    const int R = 16 * m, L = v.pkb && v.pkb != 3 ? 24 : v.lng; int pk, pc; prev(ks, c, &pk, &pc);
++    const int R = 16 * m, L = v.pkb && v.pkb < 3 ? 24 : v.lng; int pk, pc; prev(ks, c, &pk, &pc);
+     for (int p = 0, e = 0; p < 256; p++) {
+       e += d(p, m); uint32_t u = 0;
+-      for (int b = e - L; b < e; b++) u = u << 1 | (uint32_t)(b >= 0 ? bit(ks, c, b) : bit(pk, pc, R + b));
++      const int eu = v.pkb >= 4 && !(p & 1) ? e + d(p + 1, m) : e;   /* V = 2: positions 2 i and 2 i + 1 read the state that ends at 2 i + 1 */
++      for (int b = eu - L; b < eu; b++) u = u << 1 | (uint32_t)(b >= 0 ? bit(ks, c, b) : bit(pk, pc, R + b));
+       out[p] = sum(u, d(p | 1, m), p & 1);
+     }
+   }
+diff --git a/plugins/ktqi/tests/w487_variant.hip b/plugins/ktqi/tests/w487_variant.hip
+index 078165a..aea2e9a 100644
+--- a/plugins/ktqi/tests/w487_variant.hip
++++ b/plugins/ktqi/tests/w487_variant.hip
+@@ -91,8 +91,11 @@ extern "C" __attribute__((visibility("default"))) void w487_meta(W487Meta* o) {
+ #else
+   o->A = 0; o->type = 0;
+ #endif
+-  o->C = o->B = 0; o->su = o->sc = 0;
+-#if KTQI_PKB == 3
++  o->C = o->B = o->A1 = o->B1 = 0; o->su = o->sc = 0;
++#if KTQI_PKB >= 4
++  o->A1 = KTQI_V2_A1; o->B1 = KTQI_V2_B1;
++#endif
++#if KTQI_PKB >= 3
+   o->A = KTQI_N8_A; o->C = KTQI_N8_C; o->B = KTQI_N8_B; o->su = KTQI_N8_SU; o->sc = KTQI_N8_SC;
+ #endif
+ }
+-- 
+2.56.1
+
