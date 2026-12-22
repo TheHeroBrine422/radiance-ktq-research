@@ -41,3 +41,19 @@ Same trellis and hash constants; each of the 4 hash bytes keeps 6 (today), 7 or 
 IQ8R's layout reads 7.275 at 8.125 bpw: K 7.5 with 8-bit bytes matches it at 7.5 bpw, K 8 has 0.49x its error. Simulation only: no real tensors, no KL, no kernel.
 
 Correction (same day): the 8-bit-byte variant is EXL3's existing `mul1` codebook with other constants, and the simulation agrees with the old real-tensor reads: error ratio 6-bit / 8-bit 1.28 / 2.26 / 4.24 at K 7 / 7.5 / 8 here, 1.27 / 2.33 / ~4.5 for the int8 grid against mul1 (#94, E3).
+
+## K 5-10 with f16 math (`python3 f16range.py 32`, ~1 min on 32 cores)
+
+Effective bits, i.i.d. Gaussian; 36 tiles read (6 for the 2^20-state column, so +-0.05 there).
+
+| K | mad | mul1 | three 10-bit fields | ideal values, L16 | ideal values, L20 |
+|---|---|---|---|---|---|
+| 5 | 4.92 | 4.93 | 4.89 | 4.95 | |
+| 6 | 5.88 | 5.89 | 5.86 | 5.88 | 6.03 |
+| 7 | 6.70 | 6.86 | 6.84 | 6.88 | 7.01 |
+| 8 | 6.74 | 7.83 | 7.80 | 7.89 | 7.97 |
+| 8.5 | 6.74 | 8.31 | 8.28 | 8.38 | |
+| 9 | 6.74 | 8.63 | 8.73 | 8.89 | 8.98 |
+| 10 | 6.74 | 8.66 | 9.53 | 9.86 | 9.98 |
+
+Rounding a value to bf16 alone limits it to 9.24 effective bits, to f16 12.24. mul1 has its own plateau at ~8.7 (its values are 1,021 levels).
