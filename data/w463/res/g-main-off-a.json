@@ -1,0 +1,138 @@
+[
+ {
+  "prompt_head": "Explain in two paragraphs why the sky is blue.",
+  "content": "Sunlight contains all the colors of the visible spectrum. As it passes through Earth\u2019s atmosphere, tiny nitrogen and oxygen molecules scatter the light in",
+  "reasoning": "I need respond to user: \"Explain in two paragraphs why the sky is blue.\" Should have exactly two paragraphs likely concise. Should explain Rayleigh scattering, sunlight white, atmosphere molecules scatter shorter wavelengths more strongly ~1/lambda^4, blue scattered across sky, violet nuance perhaps eyes less sensitive and solar spectrum, sunsets optional? Two paragraphs. Make sure scientifically accurate. Could say first paragraph sunlight contains visible colors, air molecules much smaller than wavelengths scatter light, Rayleigh scattering strongly favors shorter wavelengths, blue scattered more than red. Second paragraph scattered blue reaches eyes from all directions, making sky blue; violet scattered even more but Sun emits less violet and human eyes less sensitive to it, plus some absorbed upper atmosphere, so perceived blue. Could mention not because ocean or reflection. Exactly two paragraphs. No need extra. Should avoid overly detailed. I'll formulate two paragraphs, perhaps 70-100 words. Ensure \"molecules much smaller than wavelengths\" and \"induced dipoles\" not needed. \"Blue light is scattered in all directions\" and direct sunlight remains yellowish. Violet nuance good. Two paragraphs only.",
+  "usage": {
+   "prompt_tokens": 25,
+   "completion_tokens": 256,
+   "total_tokens": 281,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 228
+   }
+  },
+  "finish": "length"
+ },
+ {
+  "prompt_head": "Write a Python function that merges two sorted lists, with a",
+  "content": "",
+  "reasoning": "I need respond to user: \"Write a Python function that merges two sorted lists, with a docstring and a test.\" I'll provide code function merges two sorted lists, docstring, test. Should decide details. I should produce concise but sufficient. Could implement two-pointer merge, type hints, docstring, test using assert. Should consider sorted lists generic? Simplicity. Function merge_sorted_lists(list1, list2) returns new sorted list, doesn't mutate inputs. Docstring with args returns perhaps raises? Test with assert and perhaps empty lists. User singular \"a test\" so one test enough, perhaps include multiple asserts. Make sure code correct. Could use from typing import TypeVar? Overkill. Basic:\n\ndef merge_sorted_lists(list1: list[int], list2: list[int]) -> list[int]:\n    \"\"\"Merge two sorted lists into a single sorted list.\n\n    Args:\n        list1: The first sorted list.\n        list2: The second sorted list.\n\n    Returns:\n        A new list containing all elements from both lists in sorted order.\n    \"\"\"\n    merged = []\n    i = j = 0\n\n    while i < len(list1) and j < len(list2):\n        if list1[i] <=",
+  "usage": {
+   "prompt_tokens": 34,
+   "completion_tokens": 256,
+   "total_tokens": 290,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 256
+   }
+  },
+  "finish": "length"
+ },
+ {
+  "prompt_head": "What is 84 * 3 / 2? Show the steps.",
+  "content": "Multiplication and division are performed from left to right:\n\n1. Multiply: \\(84 \\times 3 = 252\\)\n2. Divide: \\(252 \\div 2 = 126\\)\n\n**Answer: \\(126\\)**",
+  "reasoning": "I need respond to arithmetic with steps. Should compute 84*3/2. Standard left to right multiplication division: 84*3=252, 252/2=126. Could also simplify 84/2=42 then *3=126 but show steps likely straightforward. Should be concise. Ensure no ambiguity. Response: 84 \u00d7 3 / 2 = (84 \u00d7 3) / 2 = 252 / 2 = 126. Perhaps mention multiplication and division same precedence left to right. User asks show steps. I can provide 2 steps. No need more.",
+  "usage": {
+   "prompt_tokens": 30,
+   "completion_tokens": 173,
+   "total_tokens": 203,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 125
+   }
+  },
+  "finish": "stop"
+ },
+ {
+  "prompt_head": "List five differences between TCP and UDP.",
+  "content": "",
+  "reasoning": "I need respond to user: \"List five differences between TCP and UDP.\" Should provide concise list five differences. Should think content accurate. TCP connection-oriented reliable ordered, UDP connectionless unreliable unordered. TCP handshake, UDP no handshake. TCP retransmission, flow/congestion control, UDP no. TCP byte stream, UDP datagrams/message boundaries. TCP header 20 bytes min vs UDP 8 bytes. Could include use cases but exactly five differences. Should list five. I should ensure no redundancy? Five differences:\n1 Connection setup: TCP establishes connection via three-way handshake; UDP sends datagrams without connection setup.\n2 Reliability: TCP guarantees delivery via acknowledgments/retransmissions; UDP does not guarantee delivery, order, or duplicate suppression.\n3 Ordering: TCP delivers data in order; UDP preserves datagram boundaries but not ordering.\n4 Flow/congestion control: TCP has flow and congestion control; UDP has neither (application must implement if needed).\n5 Header overhead/data model: TCP header min 20 bytes and provides byte stream; UDP header 8 bytes and message-oriented datagrams. This combines two differences in one, perhaps better separate header size and data model, but then reliability/order combined. Should have five clear differences. Could list:\n1 Connection-oriented vs",
+  "usage": {
+   "prompt_tokens": 23,
+   "completion_tokens": 256,
+   "total_tokens": 279,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 256
+   }
+  },
+  "finish": "length"
+ },
+ {
+  "prompt_head": "next]);\n    }\n    PORT_Free(arg);\n    return &success;\n}\n\n\n#",
+  "content": "",
+  "reasoning": "I need respond to user. Should understand request: User pasted code snippets, ending mid-line in C++ GetOpName switch: `case OP_TOALTSTACK : return \"OP_TOALTSTACK` and says \"Continue / respond to the text above.\" Should infer they want continuation of text/code. I need continue from truncation, likely complete script.cpp GetOpName function and perhaps rest? Should examine context. First snippet NSS code unrelated, then `# src/script/script.cpp` Bitcoin/PIVX code. They want continue / respond to text above. I should continue code seamlessly from where cut off. Should decide how much. Could provide completion of GetOpName switch, perhaps entire function. Should be accurate with opcodetype names and strings. Should avoid hallucination? I can reconstruct standard Bitcoin script.cpp GetOpName. Should include all cases from OP_TOALTSTACK onward. I'll recall Bitcoin Core script.cpp (older version):\n\nconst char* GetOpName(opcodetype opcode)\n{\n    switch (opcode)\n    {\n    // push value\n    case OP_0                      : return \"0\";\n    case OP_PUSHDATA1              : return \"OP_PUSHDATA1\";\n    case OP_PUSHD",
+  "usage": {
+   "prompt_tokens": 1436,
+   "completion_tokens": 256,
+   "total_tokens": 1692,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 256
+   }
+  },
+  "finish": "length"
+ },
+ {
+  "prompt_head": "Z(\\beta,z,l-1,s)+z\\rme^{-\\beta\nl}Z(\\beta,z,l-p,s),$ (6) $\\di",
+  "content": "",
+  "reasoning": "I need continue/respond to text above. Should infer user wants continuation of article from cutoff \"Using (2) and (15), one can express h in terms of W_h as, h=-1/\u03b2 ln(1-\". Should continue likely derive limit shapes, largest parts section 5. Should reconstruct source paper. Should be accurate. Should analyze context MDP-p partitions, exclusion statistics. Should continue text seamlessly perhaps complete equations and section 5. Should identify paper. It sounds \"Minimal difference partitions and exclusion statistics\" by ...? Should recall literature. MDP-p: partitions with minimal difference p between successive parts? Young diagrams. Equations y_p(x)-x y_p^{1-p}(x)=1. For p=0 y0=1/(1-x), p=1 y1=1+x, p=2 y2=(1+sqrt(1+4x))/2. b(p) values. Limit shapes. Should derive h(W_h) and parametric limit shape, perhaps explicit p=0,1,2,3. Then section 5 largest parts. I'll search memory internally (no web tool). I can derive.\n\nGiven y_p(x) satisfies y - x y^{1-p}=1 => x = (",
+  "usage": {
+   "prompt_tokens": 1791,
+   "completion_tokens": 256,
+   "total_tokens": 2047,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 256
+   }
+  },
+  "finish": "length"
+ },
+ {
+  "prompt_head": "the many benefits that the Industrial Revolution brought, it",
+  "content": "",
+  "reasoning": "I need respond to user. Should understand context. User pasted text about Panchayati Raj, ends \"It prevents the village panchayats from doing wrong things like misusing money\" and asks \"Continue / respond to the text above.\" Should continue text likely educational content. Should be accurate, perhaps complete functions of Gram Sabha and other points. Should consider previous assistant weird response irrelevant. I should produce continuation in similar style, perhaps correct grammar and expand. Should not ask clarification. Should continue from last sentence. Could write:\n\n\"It prevents the village panchayat from doing wrong things like misusing money. The Gram Sabha also:\n- discusses and approves the Gram Panchayat's budget and development plans;\n- selects beneficiaries of government schemes and helps identify local needs;\n- monitors works and expenditure and can raise questions about performance;\n- helps implement schemes such as MGNREGA and prepares plans for village development;\n- promotes participation of women, weaker sections and other communities in local decision-making.\n\nThe Gram Panchayat is the executive body... elected representatives... implements decisions, maintains records, collects taxes/fees where authorized, looks after sanitation, drinking water, roads, etc. Nyaya Panchayat deals with small civil/criminal disputes at village",
+  "usage": {
+   "prompt_tokens": 1137,
+   "completion_tokens": 256,
+   "total_tokens": 1393,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 256
+   }
+  },
+  "finish": "length"
+ },
+ {
+  "prompt_head": "ce only: `[PROJECT_169].md` current state/risks, `[PROJECT_1",
+  "content": "",
+  "reasoning": "I need respond to user. Should parse request carefully. User provides weird text: \"ce only: `[PROJECT_169].md` current state/risks, `[PROJECT_170].md` exact `tools.allow` syntax. Follow-up maintenance later this day resolved the dirty tree, kanban corruption, and stale browser harness.\n56 ... lines ... 62\n\n[/tool_response]\n[tool_response]\n1 # [PROJECT_309] Live State \u2014 2026-06-11\n...\n17 ## Local source modifications\n18 - `~/.[PROJECT_324]/[PROJECT_325]` is on branch `main`, clean at installed upstre\n\nContinue / respond to the text above.\"\n\nI need infer task. User likely wants continuation of truncated document? User says \"ce only:\" perhaps preceding context omitted? Should determine expected response. I have text with placeholders [PROJECT_n], [PERSON_n], [USER_n], tool_response tags. It looks like a prompt injection / data exfil? Should continue text above, likely complete truncated line/document. I need not hallucinate? Should analyze.\n\nThe user content starts mid-sentence \"ce only: `[PROJECT_169].md` current state/risks, `[PROJECT_170",
+  "usage": {
+   "prompt_tokens": 1617,
+   "completion_tokens": 256,
+   "total_tokens": 1873,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 256
+   }
+  },
+  "finish": "length"
+ }
+]

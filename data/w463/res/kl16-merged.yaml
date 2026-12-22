@@ -1,0 +1,34 @@
+memory:
+  host-headroom-mib: 8192
+server:
+  host: "127.0.0.1"
+  port: 8463
+  kernels: "libr4d_nemochonk,libr4d,libgeneric,libavx,ktqi,spechub"
+models:
+  nemo:
+    model: /hero/q27/w463/models/nemochonk-nano-95b/nemochonk-nano-95b-a7b-preview-ktq-v1-h385-g128-mtp2b-s98k.rad
+    tp: 2
+    p2p: on
+    tp-wire: wht6
+    placement: all_vram
+    host-pool-mib: 0
+    kv-cache-dtype: fp8
+    state-cache-dtype: f32
+    embedding-placement: ram
+    num-speculative-tokens: 0
+    prefill-span: 8
+    prefill-span-pass: step
+    prefill-span-first: on
+    prefill-tail-snapshot: off
+    checkpoint-slots: 32
+    checkpoint-dtype: bf16
+    max-model-len: 49152
+    max-num-seqs: 8
+    max-num-batched-tokens: 16
+    temp: 1.0
+    top-p: 1.0
+    min-p: 0.005
+    reasoning-effort: high
+
+    kld-ref: /hero/q27/w463/res/kld-ref
+    kld-out: /hero/q27/w463/res/kl16-merged.json

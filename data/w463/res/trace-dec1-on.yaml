@@ -1,0 +1,44 @@
+memory:
+  host-headroom-mib: 8192
+server:
+  host: "127.0.0.1"
+  port: 8463
+  kernels: "libr4d_nemochonk,libr4d,libgeneric,libavx,ktqi,spechub"
+models:
+  nemo:
+    model: /hero/q27/w463/models/nemochonk-nano-95b/nemochonk-nano-95b-a7b-preview-ktq-v1-h385-g128-mtp2b-s98k.rad
+    tp: 2
+    p2p: on
+    tp-wire: wht6
+    placement: all_vram
+    host-pool-mib: 0
+    kv-cache-dtype: fp8
+    state-cache-dtype: f32
+    embedding-placement: ram
+    vision-tower-placement: ram
+    draft-expert-placement: auto
+    num-speculative-tokens: 3
+    draft-coupling: on
+    draft-verify: traversal
+    draft-depth: adaptive
+    draft-depth-max: 4
+    draft-depth-min: 1
+    draft-depth-stop: 0.30
+    draft-depth-load: on
+    draft-suffix: on
+    draft-suffix-max: 5
+    draft-hybrid: off
+    prefill-span: 8
+    prefill-span-pass: step
+    prefill-span-first: on
+    prefill-tail-snapshot: off
+    checkpoint-slots: 32
+    checkpoint-dtype: bf16
+    max-model-len: 49152
+    max-num-seqs: 8
+    max-num-batched-tokens: 4096
+    temp: 1.0
+    top-p: 1.0
+    min-p: 0.005
+    reasoning-effort: high
+

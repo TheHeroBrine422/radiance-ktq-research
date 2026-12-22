@@ -1,0 +1,70 @@
+
+== dec1-off (dec:1): 254 steps, step 6.88 ms traced, GPU busy 6.52, gap 0.37
+       3.04 ms  44.2% of step  dense trunk GEMM
+       0.70 ms  10.1% of step  MXFP4 experts
+       0.66 ms   9.6% of step  LM head
+       0.61 ms   8.9% of step  all-reduce fused with residual / norm
+       0.53 ms   7.6% of step  KTQ experts
+       0.33 ms   4.7% of step  GDP (recurrent mixer)
+       0.30 ms   4.3% of step  sparse attention (DSA/SDSA/MQA) + KV
+       0.21 ms   3.0% of step  router / top-k / gather
+       0.09 ms   1.2% of step  other (copies, step bookkeeping, embed)
+       0.03 ms   0.4% of step  draft head shortlist / sampling
+       0.03 ms   0.4% of step  norm / quantize
+       0.37 ms   5.3% of step  gap (host, launches, copies)
+
+== dec1-on (dec:1): 89 steps, step 10.88 ms traced, GPU busy 10.18, gap 0.70
+       3.24 ms  29.8% of step  dense trunk GEMM
+       2.36 ms  21.7% of step  MXFP4 experts
+       1.23 ms  11.3% of step  KTQ experts
+       0.86 ms   7.9% of step  all-reduce fused with residual / norm
+       0.69 ms   6.3% of step  LM head
+       0.61 ms   5.6% of step  GDP (recurrent mixer)
+       0.43 ms   3.9% of step  sparse attention (DSA/SDSA/MQA) + KV
+       0.29 ms   2.7% of step  router / top-k / gather
+       0.26 ms   2.4% of step  draft head shortlist / sampling
+       0.17 ms   1.5% of step  other (copies, step bookkeeping, embed)
+       0.05 ms   0.4% of step  norm / quantize
+       0.70 ms   6.4% of step  gap (host, launches, copies)
+
+== dec8-off (dec:8): 213 steps, step 13.25 ms traced, GPU busy 12.90, gap 0.35
+       4.48 ms  33.8% of step  MXFP4 experts
+       3.00 ms  22.6% of step  dense trunk GEMM
+       2.18 ms  16.4% of step  KTQ experts
+       0.77 ms   5.8% of step  all-reduce fused with residual / norm
+       0.70 ms   5.3% of step  LM head
+       0.60 ms   4.5% of step  GDP (recurrent mixer)
+       0.54 ms   4.1% of step  router / top-k / gather
+       0.49 ms   3.7% of step  sparse attention (DSA/SDSA/MQA) + KV
+       0.09 ms   0.7% of step  other (copies, step bookkeeping, embed)
+       0.03 ms   0.2% of step  draft head shortlist / sampling
+       0.03 ms   0.2% of step  norm / quantize
+       0.35 ms   2.6% of step  gap (host, launches, copies)
+
+== dec8-on (dec:8): 59 steps, step 23.11 ms traced, GPU busy 21.65, gap 1.46
+       8.46 ms  36.6% of step  MXFP4 experts
+       4.40 ms  19.0% of step  KTQ experts
+       3.29 ms  14.2% of step  dense trunk GEMM
+       1.64 ms   7.1% of step  all-reduce fused with residual / norm
+       1.10 ms   4.8% of step  GDP (recurrent mixer)
+       0.79 ms   3.4% of step  LM head
+       0.74 ms   3.2% of step  sparse attention (DSA/SDSA/MQA) + KV
+       0.59 ms   2.5% of step  router / top-k / gather
+       0.27 ms   1.2% of step  draft head shortlist / sampling
+       0.21 ms   0.9% of step  norm / quantize
+       0.16 ms   0.7% of step  other (copies, step bookkeeping, embed)
+       1.46 ms   6.3% of step  gap (host, launches, copies)
+
+== pf8k (pf:8192): 1 steps, step 678.84 ms traced, GPU busy 668.88, gap 9.97
+     246.21 ms  36.3% of step  all-reduce fused with residual / norm
+     134.50 ms  19.8% of step  dense trunk GEMM
+      89.59 ms  13.2% of step  KTQ experts
+      77.27 ms  11.4% of step  MXFP4 experts
+      74.05 ms  10.9% of step  GDP (recurrent mixer)
+      27.34 ms   4.0% of step  sparse attention (DSA/SDSA/MQA) + KV
+       9.92 ms   1.5% of step  other (copies, step bookkeeping, embed)
+       4.20 ms   0.6% of step  norm / quantize
+       3.62 ms   0.5% of step  router / top-k / gather
+       1.43 ms   0.2% of step  LM head
+       0.74 ms   0.1% of step  draft head shortlist / sampling
+       9.97 ms   1.5% of step  gap (host, launches, copies)

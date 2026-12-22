@@ -1,0 +1,5 @@
+dec1-off: all-reduce-fused kernels 0.590 ms/step = 0.074 waiting for the peer + 0.516 with both ranks ready
+dec1-on: all-reduce-fused kernels 0.786 ms/step = 0.115 waiting for the peer + 0.671 with both ranks ready
+dec8-off: all-reduce-fused kernels 0.750 ms/step = 0.097 waiting for the peer + 0.654 with both ranks ready
+dec8-on: all-reduce-fused kernels 1.574 ms/step = 0.230 waiting for the peer + 1.345 with both ranks ready
+pf8k: all-reduce-fused kernels 246.019 ms/step = 10.496 waiting for the peer + 235.523 with both ranks ready

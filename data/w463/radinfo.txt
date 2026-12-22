@@ -1,0 +1,1491 @@
+models/nemochonk-nano-95b/nemochonk-nano-95b-a7b-preview-ktq-v1-h385-g128-mtp2b-s98k.rad
+  format        RAD2, 50.93 GiB, little-endian
+  architecture  mistrallarge5
+  model         mistrallarge5
+  source quant  ktq
+  recipe        50 line(s) -- --recipe prints it
+  created by    rad-convert Dec 19 2026 from arch/ckpt
+
+  section          offset        bytes    count
+  strings            248     4.48 MiB        -
+  metadata       4697880     2.93 KiB      125
+  directory      4700880     3.99 MiB    30746
+  planes         8882336     1.30 MiB    85392
+  encodings     10248608     7.77 KiB       14
+  vocab         10256560     6.31 MiB        -
+  profile       16875208          0 B        0
+  data          18874368    50.92 GiB    30746
+
+metadata (125)
+  n_layers                                      72
+  n_embd                                        3072
+  n_head                                        16
+  n_head_kv                                     1
+  head_dim                                      256
+  n_ff                                          12288
+  n_vocab                                       262144
+  n_ctx_train                                   1048576
+  n_expert                                      512
+  n_expert_used                                 10
+  n_expert_shared                               1
+  rms_eps                                       1e-05
+  rope_theta                                    10000
+  dim                                           3072
+  n_layers                                      72
+  head_dim                                      256
+  hidden_dim                                    12288
+  n_heads                                       16
+  n_kv_heads                                    1
+  rope_theta                                    10000
+  norm_eps                                      1.0000000000000001e-05
+  vocab_size                                    262144
+  tied_embeddings                               0
+  max_position_embeddings                       1048576
+  nope                                          nope
+  ssmax_scaling                                 0
+  lerope                                        0
+  dsa.topk                                      2048
+  dsa.n_heads                                   4
+  dsa.head_dim                                  128
+  dsa.rope_head_dim                             0
+  dsa.match_nope                                1
+  dsa.ssmax_scaling                             0
+  dsa.norm_eps                                  9.9999999999999995e-07
+  dsa.sharing                                   off,off,off,off,off,full,off,off,off,off,off,off,full,off,off,off,off,off,off,off,off,full,off,off,off,off,off,off,off,o...
+  dsa.fp8_indexer                               1
+  dsa.fp8_kv_cache                              1
+  moe.expert_parallel                           1
+  moe.expert_model_parallel                     1
+  moe.route_every_n                             1
+  moe.first_k_dense_replace                     0
+  moe.num_experts                               512
+  moe.num_experts_per_tok                       10
+  moe.num_expert_groups                         1
+  moe.num_expert_groups_per_tok                 1
+  moe.routed_scale                              3.1600000000000001
+  moe.expert_hidden_dim                         4096
+  moe.num_shared_experts                        1
+  moe.expert_latent_dim                         768
+  moe.expert_latent_rms_norm                    1
+  moe.shortcut_moe_pos1                         1
+  moe.experts_fake_quant                        mxfp4
+  moe.renorm_strategy                           NORMALIZED_SIGMOID
+  moe.use_load_balancing_bias                   1
+  moe.router_bias_space                         score
+  vision_encoder.image_token_id                 10
+  vision_encoder.image_break_token_id           12
+  vision_encoder.image_end_token_id             13
+  vision_encoder.intermediate_size              6144
+  vision_encoder.num_hidden_layers              30
+  vision_encoder.num_attention_heads            16
+  vision_encoder.mm_projector_id                patch_merge
+  vision_encoder.spatial_merge_size             2
+  vision_encoder.hidden_size                    2048
+  vision_encoder.num_channels                   3
+  vision_encoder.image_size                     1540
+  vision_encoder.max_image_size                 1540
+  vision_encoder.patch_size                     14
+  vision_encoder.rope_theta                     10000
+  vision_encoder.add_pre_mm_projector_layer_norm  1
+  vision_encoder.adapter_bias                   0
+  vision_encoder.projector_gelu_tanh_approximate  1
+  mtp.n_layers                                  1
+  mtp.depth                                     3
+  mtp.target_activation_layers                  -1
+  mtp.norm_strategy                             megatron
+  mtp.is_moe                                    1
+  mtp.nope                                      nope
+  mtp.shortcut_moe                              1
+  mtp.dsa.topk                                  2048
+  mtp.dsa.n_heads                               4
+  mtp.dsa.head_dim                              128
+  mtp.dsa.rope_head_dim                         0
+  mtp.dsa.match_nope                            1
+  mtp.dsa.ssmax_scaling                         0
+  mtp.dsa.norm_eps                              9.9999999999999995e-07
+  mtp.dsa.fp8_indexer                           1
+  mtp.dsa.fp8_kv_cache                          0
+  hybrid_layer_pattern                          M-M-M*EMEMEM*EMEMEMEM*EMEMEMEM*EMEMEMEM*EMEMEMEM*EMEMEMEM*EMEMEM*EMEM-M-
+  layer_naming_convention                       megatron
+  ffn_type                                      squared_relu
+  squared_relu_tanh_clamp_scale                 16
+  unemb_logits_in_fp32                          1
+  gdp.n_qk_heads                                24
+  gdp.n_v_heads                                 24
+  gdp.qk_head_dim                               128
+  gdp.v_head_dim                                64
+  gdp.conv_kernel_size                          4
+  gdp.output_gate                               mamba2
+  gdp.decay.activation                          softplus
+  gdp.num_householder                           3
+  residual.wide_residual.num_residuals          3
+  residual.wide_residual.wide_embedding         0
+  residual.wide_residual.write_init_scale       0.01
+  residual.wide_residual.retention.init         0.999
+  residual.wide_residual.retention.max_forget   0.10000000000000001
+  quantization.qscheme_act                      BLOCK
+  quantization.qformat_weight                   fp8_e4m3
+  quantization.qdynamic_act                     1
+  quantization.qscheme_weight                   BLOCK
+  quantization.use_ue8m0_for_qscales            1
+  quantization.block_size_out                   1
+  quantization.block_size_in                    32
+  quantization.quantize_kv_a                    0
+  quantization.qformat_act                      fp8_e4m3
+  quantization.quantize_attn_projections        1
+  quantization.quantize_indexer_q_projection    1
+  converted.PackMxfp4RoutedExperts              1
+  mistral.params_json                           1
+  model_type                                    mistrallarge5
+  vision_config.patch_size                      14
+  vision_config.image_size                      1540
+  quantization_config.quant_method              ktq
+  radiance.encoder                              vision
+  radiance.rtn-without-calib                    0
+
+weight directory (30746 entries, grouped by layer and movement unit)
+
+  model                 10 tensor(s)       2.32 GiB   unit: one tensor
+
+  layer 0               11 tensor(s)      59.52 MiB   unit: one tensor
+
+  layer 1                6 tensor(s)      72.32 MiB   unit: one tensor
+
+  layer 2               11 tensor(s)      59.52 MiB   unit: one tensor
+
+  layer 3                6 tensor(s)      72.32 MiB   unit: one tensor
+
+  layer 4               11 tensor(s)      59.52 MiB   unit: one tensor
+
+  layer 5               25 tensor(s)      59.58 MiB   unit: one tensor
+
+  layer 5              512 expert(s) x 2 slot(s)    1.59 GiB   unit: one expert
+      addressing  base 2916335616 + id * 3342336  (payload 3.19 MiB, 0 B of it padding)
+      slot 0  +0          blk.5.ffn_up_exps.0.weight               fp4_e2m1*e8m0[1x32]            4096x768           1.59 MiB
+      slot 1  +1671168    blk.5.ffn_down_exps.0.weight             fp4_e2m1*e8m0[1x32]            768x4096           1.59 MiB
+
+  layer 7               24 tensor(s)      91.18 MiB   unit: one tensor
+
+  layer 7              512 expert(s) x 2 slot(s)    1.59 GiB   unit: one expert
+      addressing  base 4723277824 + id * 3342336  (payload 3.19 MiB, 0 B of it padding)
+      slot 0  +0          blk.7.ffn_up_exps.0.weight               fp4_e2m1*e8m0[1x32]            4096x768           1.59 MiB
+      slot 1  +1671168    blk.7.ffn_down_exps.0.weight             fp4_e2m1*e8m0[1x32]            768x4096           1.59 MiB
+
+  layer 9               24 tensor(s)      91.18 MiB   unit: one tensor
+
+  layer 9              512 expert(s) x 2 slot(s)    1.59 GiB   unit: one expert
+      addressing  base 6530220032 + id * 3342336  (payload 3.19 MiB, 0 B of it padding)
+      slot 0  +0          blk.9.ffn_up_exps.0.weight               fp4_e2m1*e8m0[1x32]            4096x768           1.59 MiB
+      slot 1  +1671168    blk.9.ffn_down_exps.0.weight             fp4_e2m1*e8m0[1x32]            768x4096           1.59 MiB
+
+  layer 11              11 tensor(s)      59.52 MiB   unit: one tensor
+
+  layer 12              25 tensor(s)      59.58 MiB   unit: one tensor
+
+  layer 12             512 expert(s) x 2 slot(s)    1.59 GiB   unit: one expert
+      addressing  base 8366460928 + id * 3342336  (payload 3.19 MiB, 0 B of it padding)
+      slot 0  +0          blk.12.ffn_up_exps.0.weight              fp4_e2m1*e8m0[1x32]            4096x768           1.59 MiB
+      slot 1  +1671168    blk.12.ffn_down_exps.0.weight            fp4_e2m1*e8m0[1x32]            768x4096           1.59 MiB
+
+  layer 14              24 tensor(s)      91.18 MiB   unit: one tensor
+
+  layer 14             512 expert(s) x 2 slot(s)    1.59 GiB   unit: one expert
+      addressing  base 10173403136 + id * 3342336  (payload 3.19 MiB, 0 B of it padding)
+      slot 0  +0          blk.14.ffn_up_exps.0.weight              fp4_e2m1*e8m0[1x32]            4096x768           1.59 MiB
+      slot 1  +1671168    blk.14.ffn_down_exps.0.weight            fp4_e2m1*e8m0[1x32]            768x4096           1.59 MiB
+
+  layer 16              24 tensor(s)      91.18 MiB   unit: one tensor
+
+  layer 16             512 expert(s) x 2 slot(s)    1.59 GiB   unit: one expert
+      addressing  base 11980345344 + id * 3342336  (payload 3.19 MiB, 0 B of it padding)
+      slot 0  +0          blk.16.ffn_up_exps.0.weight              fp4_e2m1*e8m0[1x32]            4096x768           1.59 MiB
+      slot 1  +1671168    blk.16.ffn_down_exps.0.weight            fp4_e2m1*e8m0[1x32]            768x4096           1.59 MiB
+
+  layer 18              24 tensor(s)      91.18 MiB   unit: one tensor
+
+  layer 18             512 expert(s) x 2 slot(s)    1.59 GiB   unit: one expert
+      addressing  base 13787287552 + id * 3342336  (payload 3.19 MiB, 0 B of it padding)
+      slot 0  +0          blk.18.ffn_up_exps.0.weight              fp4_e2m1*e8m0[1x32]            4096x768           1.59 MiB
+      slot 1  +1671168    blk.18.ffn_down_exps.0.weight            fp4_e2m1*e8m0[1x32]            768x4096           1.59 MiB
+
+  layer 20              11 tensor(s)      59.52 MiB   unit: one tensor
+
+  layer 21              25 tensor(s)      59.58 MiB   unit: one tensor
+
+  layer 21             512 expert(s) x 2 slot(s)    1.59 GiB   unit: one expert
+      addressing  base 15623528448 + id * 3342336  (payload 3.19 MiB, 0 B of it padding)
+      slot 0  +0          blk.21.ffn_up_exps.0.weight              fp4_e2m1*e8m0[1x32]            4096x768           1.59 MiB
+      slot 1  +1671168    blk.21.ffn_down_exps.0.weight            fp4_e2m1*e8m0[1x32]            768x4096           1.59 MiB
+
+  layer 23              24 tensor(s)      91.18 MiB   unit: one tensor
+
+  layer 23             512 expert(s) x 2 slot(s)    1.59 GiB   unit: one expert
+      addressing  base 17430470656 + id * 3342336  (payload 3.19 MiB, 0 B of it padding)
+      slot 0  +0          blk.23.ffn_up_exps.0.weight              fp4_e2m1*e8m0[1x32]            4096x768           1.59 MiB
+      slot 1  +1671168    blk.23.ffn_down_exps.0.weight            fp4_e2m1*e8m0[1x32]            768x4096           1.59 MiB
+
+  layer 25              24 tensor(s)      91.18 MiB   unit: one tensor
+
+  layer 25             512 expert(s) x 2 slot(s)    1.59 GiB   unit: one expert
+      addressing  base 19237412864 + id * 3342336  (payload 3.19 MiB, 0 B of it padding)
+      slot 0  +0          blk.25.ffn_up_exps.0.weight              fp4_e2m1*e8m0[1x32]            4096x768           1.59 MiB
+      slot 1  +1671168    blk.25.ffn_down_exps.0.weight            fp4_e2m1*e8m0[1x32]            768x4096           1.59 MiB
+
+  layer 27              24 tensor(s)      91.18 MiB   unit: one tensor
+
+  layer 27             512 expert(s) x 2 slot(s)    1.59 GiB   unit: one expert
+      addressing  base 21044355072 + id * 3342336  (payload 3.19 MiB, 0 B of it padding)
+      slot 0  +0          blk.27.ffn_up_exps.0.weight              fp4_e2m1*e8m0[1x32]            4096x768           1.59 MiB
+      slot 1  +1671168    blk.27.ffn_down_exps.0.weight            fp4_e2m1*e8m0[1x32]            768x4096           1.59 MiB
+
+  layer 29              11 tensor(s)      59.52 MiB   unit: one tensor
+
+  layer 30              25 tensor(s)      59.58 MiB   unit: one tensor
+
+  layer 30             512 expert(s) x 2 slot(s)    1.59 GiB   unit: one expert
+      addressing  base 22880595968 + id * 3342336  (payload 3.19 MiB, 0 B of it padding)
+      slot 0  +0          blk.30.ffn_up_exps.0.weight              fp4_e2m1*e8m0[1x32]            4096x768           1.59 MiB
+      slot 1  +1671168    blk.30.ffn_down_exps.0.weight            fp4_e2m1*e8m0[1x32]            768x4096           1.59 MiB
+
+  layer 32              24 tensor(s)      91.18 MiB   unit: one tensor
+
+  layer 32             512 expert(s) x 2 slot(s)    1.59 GiB   unit: one expert
+      addressing  base 24687538176 + id * 3342336  (payload 3.19 MiB, 0 B of it padding)
+      slot 0  +0          blk.32.ffn_up_exps.0.weight              fp4_e2m1*e8m0[1x32]            4096x768           1.59 MiB
+      slot 1  +1671168    blk.32.ffn_down_exps.0.weight            fp4_e2m1*e8m0[1x32]            768x4096           1.59 MiB
+
+  layer 34              24 tensor(s)      91.18 MiB   unit: one tensor
+
+  layer 34             512 expert(s) x 2 slot(s)    1.59 GiB   unit: one expert
+      addressing  base 26494480384 + id * 3342336  (payload 3.19 MiB, 0 B of it padding)
+      slot 0  +0          blk.34.ffn_up_exps.0.weight              fp4_e2m1*e8m0[1x32]            4096x768           1.59 MiB
+      slot 1  +1671168    blk.34.ffn_down_exps.0.weight            fp4_e2m1*e8m0[1x32]            768x4096           1.59 MiB
+
+  layer 36              24 tensor(s)      91.18 MiB   unit: one tensor
+
+  layer 36             512 expert(s) x 2 slot(s)    1.37 GiB   unit: one expert
+      addressing  base 28301422592 + id * 2879488  (payload 2.74 MiB, 1.75 KiB of it padding)
+      slot 0  +0          blk.36.ffn_up_exps.0.weight              ktqi:codes=u1[1x768],record=u32{256x1440},suh=f16[*x1],svh=f16[1x*]/mad/h128/k3.75 4096x768           1.42 MiB
+      slot 1  +1490944    blk.36.ffn_down_exps.0.weight            ktqi:codes=u1[1x4096],record=u32{48x7168},suh=f16[*x1],svh=f16[1x*]/mad/h128/k3.5 768x4096           1.32 MiB
+
+  layer 38              11 tensor(s)      59.52 MiB   unit: one tensor
+
+  layer 39              25 tensor(s)      59.58 MiB   unit: one tensor
+
+  layer 39             512 expert(s) x 2 slot(s)    1.33 GiB   unit: one expert
+      addressing  base 29900685312 + id * 2781184  (payload 2.65 MiB, 1.75 KiB of it padding)
+      slot 0  +0          blk.39.ffn_up_exps.0.weight              ktqi:codes=u1[1x768],record=u32{256x1344},suh=f16[*x1],svh=f16[1x*]/mad/h128/k3.5 4096x768           1.33 MiB
+      slot 1  +1392640    blk.39.ffn_down_exps.0.weight            ktqi:codes=u1[1x4096],record=u32{48x7168},suh=f16[*x1],svh=f16[1x*]/mad/h128/k3.5 768x4096           1.32 MiB
+
+  layer 41              24 tensor(s)      91.18 MiB   unit: one tensor
+
+  layer 41             512 expert(s) x 2 slot(s)    1.23 GiB   unit: one expert
+      addressing  base 31420317696 + id * 2584576  (payload 2.46 MiB, 1.75 KiB of it padding)
+      slot 0  +0          blk.41.ffn_up_exps.0.weight              ktqi:codes=u1[1x768],record=u32{256x1344},suh=f16[*x1],svh=f16[1x*]/mad/h128/k3.5 4096x768           1.33 MiB
+      slot 1  +1392640    blk.41.ffn_down_exps.0.weight            ktqi:codes=u1[1x4096],record=u32{48x6144},suh=f16[*x1],svh=f16[1x*]/mad/h128/k3 768x4096           1.14 MiB
+
+  layer 43              24 tensor(s)      91.18 MiB   unit: one tensor
+
+  layer 43             512 expert(s) x 2 slot(s)    1.23 GiB   unit: one expert
+      addressing  base 32839286784 + id * 2584576  (payload 2.46 MiB, 1.75 KiB of it padding)
+      slot 0  +0          blk.43.ffn_up_exps.0.weight              ktqi:codes=u1[1x768],record=u32{256x1344},suh=f16[*x1],svh=f16[1x*]/mad/h128/k3.5 4096x768           1.33 MiB
+      slot 1  +1392640    blk.43.ffn_down_exps.0.weight            ktqi:codes=u1[1x4096],record=u32{48x6144},suh=f16[*x1],svh=f16[1x*]/mad/h128/k3 768x4096           1.14 MiB
+
+  layer 45              24 tensor(s)      91.18 MiB   unit: one tensor
+
+  layer 45             512 expert(s) x 2 slot(s)    1.23 GiB   unit: one expert
+      addressing  base 34258255872 + id * 2584576  (payload 2.46 MiB, 1.75 KiB of it padding)
+      slot 0  +0          blk.45.ffn_up_exps.0.weight              ktqi:codes=u1[1x768],record=u32{256x1344},suh=f16[*x1],svh=f16[1x*]/mad/h128/k3.5 4096x768           1.33 MiB
+      slot 1  +1392640    blk.45.ffn_down_exps.0.weight            ktqi:codes=u1[1x4096],record=u32{48x6144},suh=f16[*x1],svh=f16[1x*]/mad/h128/k3 768x4096           1.14 MiB
+
+  layer 47              11 tensor(s)      59.52 MiB   unit: one tensor
+
+  layer 48              25 tensor(s)      59.58 MiB   unit: one tensor
+
+  layer 48             512 expert(s) x 2 slot(s)    1.59 GiB   unit: one expert
+      addressing  base 35706523648 + id * 3342336  (payload 3.19 MiB, 0 B of it padding)
+      slot 0  +0          blk.48.ffn_up_exps.0.weight              fp4_e2m1*e8m0[1x32]            4096x768           1.59 MiB
+      slot 1  +1671168    blk.48.ffn_down_exps.0.weight            fp4_e2m1*e8m0[1x32]            768x4096           1.59 MiB
+
+  layer 50              24 tensor(s)      91.18 MiB   unit: one tensor
+
+  layer 50             512 expert(s) x 2 slot(s)    1.28 GiB   unit: one expert
+      addressing  base 37513465856 + id * 2682880  (payload 2.56 MiB, 1.75 KiB of it padding)
+      slot 0  +0          blk.50.ffn_up_exps.0.weight              ktqi:codes=u1[1x768],record=u32{256x1440},suh=f16[*x1],svh=f16[1x*]/mad/h128/k3.75 4096x768           1.42 MiB
+      slot 1  +1490944    blk.50.ffn_down_exps.0.weight            ktqi:codes=u1[1x4096],record=u32{48x6144},suh=f16[*x1],svh=f16[1x*]/mad/h128/k3 768x4096           1.14 MiB
+
+  layer 52              24 tensor(s)      91.18 MiB   unit: one tensor
+
+  layer 52             512 expert(s) x 2 slot(s)    1.33 GiB   unit: one expert
+      addressing  base 38982766592 + id * 2781184  (payload 2.65 MiB, 1.75 KiB of it padding)
+      slot 0  +0          blk.52.ffn_up_exps.0.weight              ktqi:codes=u1[1x768],record=u32{256x1344},suh=f16[*x1],svh=f16[1x*]/mad/h128/k3.5 4096x768           1.33 MiB
+      slot 1  +1392640    blk.52.ffn_down_exps.0.weight            ktqi:codes=u1[1x4096],record=u32{48x7168},suh=f16[*x1],svh=f16[1x*]/mad/h128/k3.5 768x4096           1.32 MiB
+
+  layer 54              24 tensor(s)      91.18 MiB   unit: one tensor
+
+  layer 54             512 expert(s) x 2 slot(s)    1.28 GiB   unit: one expert
+      addressing  base 40502398976 + id * 2682880  (payload 2.56 MiB, 1.75 KiB of it padding)
+      slot 0  +0          blk.54.ffn_up_exps.0.weight              ktqi:codes=u1[1x768],record=u32{256x1440},suh=f16[*x1],svh=f16[1x*]/mad/h128/k3.75 4096x768           1.42 MiB
+      slot 1  +1490944    blk.54.ffn_down_exps.0.weight            ktqi:codes=u1[1x4096],record=u32{48x6144},suh=f16[*x1],svh=f16[1x*]/mad/h128/k3 768x4096           1.14 MiB
+
+  layer 56              11 tensor(s)      59.52 MiB   unit: one tensor
+
+  layer 57              25 tensor(s)      59.58 MiB   unit: one tensor
+
+  layer 57             512 expert(s) x 2 slot(s)    1.59 GiB   unit: one expert
+      addressing  base 42000998400 + id * 3342336  (payload 3.19 MiB, 0 B of it padding)
+      slot 0  +0          blk.57.ffn_up_exps.0.weight              fp4_e2m1*e8m0[1x32]            4096x768           1.59 MiB
+      slot 1  +1671168    blk.57.ffn_down_exps.0.weight            fp4_e2m1*e8m0[1x32]            768x4096           1.59 MiB
+
+  layer 59              24 tensor(s)      91.18 MiB   unit: one tensor
+
+  layer 59             512 expert(s) x 2 slot(s)    1.28 GiB   unit: one expert
+      addressing  base 43807940608 + id * 2682880  (payload 2.56 MiB, 1.75 KiB of it padding)
+      slot 0  +0          blk.59.ffn_up_exps.0.weight              ktqi:codes=u1[1x768],record=u32{256x1440},suh=f16[*x1],svh=f16[1x*]/mad/h128/k3.75 4096x768           1.42 MiB
+      slot 1  +1490944    blk.59.ffn_down_exps.0.weight            ktqi:codes=u1[1x4096],record=u32{48x6144},suh=f16[*x1],svh=f16[1x*]/mad/h128/k3 768x4096           1.14 MiB
+
+  layer 61              24 tensor(s)      91.18 MiB   unit: one tensor
+
+  layer 61             512 expert(s) x 2 slot(s)    1.23 GiB   unit: one expert
+      addressing  base 45277241344 + id * 2584576  (payload 2.46 MiB, 1.75 KiB of it padding)
+      slot 0  +0          blk.61.ffn_up_exps.0.weight              ktqi:codes=u1[1x768],record=u32{256x1344},suh=f16[*x1],svh=f16[1x*]/mad/h128/k3.5 4096x768           1.33 MiB
+      slot 1  +1392640    blk.61.ffn_down_exps.0.weight            ktqi:codes=u1[1x4096],record=u32{48x6144},suh=f16[*x1],svh=f16[1x*]/mad/h128/k3 768x4096           1.14 MiB
+
+  layer 63              11 tensor(s)      59.52 MiB   unit: one tensor
+
+  layer 64              25 tensor(s)      59.58 MiB   unit: one tensor
+
+  layer 64             512 expert(s) x 2 slot(s)    1.14 GiB   unit: one expert
+      addressing  base 46725509120 + id * 2387968  (payload 2.28 MiB, 1.75 KiB of it padding)
+      slot 0  +0          blk.64.ffn_up_exps.0.weight              ktqi:codes=u1[1x768],record=u32{256x1152},suh=f16[*x1],svh=f16[1x*]/mad/h128/k3 4096x768           1.14 MiB
+      slot 1  +1196032    blk.64.ffn_down_exps.0.weight            ktqi:codes=u1[1x4096],record=u32{48x6144},suh=f16[*x1],svh=f16[1x*]/mad/h128/k3 768x4096           1.14 MiB
+
+  layer 66              24 tensor(s)      91.18 MiB   unit: one tensor
+
+  layer 66             512 expert(s) x 2 slot(s)    1.14 GiB   unit: one expert
+      addressing  base 48043814912 + id * 2387968  (payload 2.28 MiB, 1.75 KiB of it padding)
+      slot 0  +0          blk.66.ffn_up_exps.0.weight              ktqi:codes=u1[1x768],record=u32{256x1344},suh=f16[*x1],svh=f16[1x*]/mad/h128/k3.5 4096x768           1.33 MiB
+      slot 1  +1392640    blk.66.ffn_down_exps.0.weight            ktqi:codes=u1[1x4096],record=u32{48x5120},suh=f16[*x1],svh=f16[1x*]/mad/h128/k2.5 768x4096         970.25 KiB
+
+  layer 68              11 tensor(s)      59.52 MiB   unit: one tensor
+
+  layer 69               6 tensor(s)      72.32 MiB   unit: one tensor
+
+  layer 70              11 tensor(s)      59.52 MiB   unit: one tensor
+
+  layer 71               6 tensor(s)      72.32 MiB   unit: one tensor
+
+  layer 72              24 tensor(s)     156.80 MiB   unit: one tensor
+
+  layer 72             512 expert(s) x 2 slot(s)    1.59 GiB   unit: one expert
+      addressing  base 49707462656 + id * 3342336  (payload 3.19 MiB, 0 B of it padding)
+      slot 0  +0          mtp.blk.72.ffn_up_exps.0.weight          fp4_e2m1*e8m0[1x32]            4096x768           1.59 MiB
+      slot 1  +1671168    mtp.blk.72.ffn_down_exps.0.weight        fp4_e2m1*e8m0[1x32]            768x4096           1.59 MiB
+
+  layer 73               6 tensor(s)     104.01 MiB   unit: one tensor
+
+  layer 74               6 tensor(s)     104.01 MiB   unit: one tensor
+
+  layer 75               6 tensor(s)     104.01 MiB   unit: one tensor
+
+  layer 76               6 tensor(s)     104.01 MiB   unit: one tensor
+
+  layer 77               6 tensor(s)     104.01 MiB   unit: one tensor
+
+  layer 78               6 tensor(s)     104.01 MiB   unit: one tensor
+
+  layer 79               6 tensor(s)     104.01 MiB   unit: one tensor
+
+  layer 80               6 tensor(s)     104.01 MiB   unit: one tensor
+
+  layer 81               6 tensor(s)     104.01 MiB   unit: one tensor
+
+  layer 82               6 tensor(s)     104.01 MiB   unit: one tensor
+
+  layer 83               6 tensor(s)     104.01 MiB   unit: one tensor
+
+  layer 84               6 tensor(s)     104.01 MiB   unit: one tensor
+
+  layer 85               6 tensor(s)     104.01 MiB   unit: one tensor
+
+  layer 86               6 tensor(s)     104.01 MiB   unit: one tensor
+
+  layer 87               6 tensor(s)     104.01 MiB   unit: one tensor
+
+  layer 88               6 tensor(s)     104.01 MiB   unit: one tensor
+
+  layer 89               6 tensor(s)     104.01 MiB   unit: one tensor
+
+  layer 90               6 tensor(s)     104.01 MiB   unit: one tensor
+
+  layer 91               6 tensor(s)     104.01 MiB   unit: one tensor
+
+  layer 92               6 tensor(s)     104.01 MiB   unit: one tensor
+
+  layer 93               6 tensor(s)     104.01 MiB   unit: one tensor
+
+  layer 94               6 tensor(s)     104.01 MiB   unit: one tensor
+
+  layer 95               6 tensor(s)     104.01 MiB   unit: one tensor
+
+  layer 96               6 tensor(s)     104.01 MiB   unit: one tensor
+
+  layer 97               6 tensor(s)     104.01 MiB   unit: one tensor
+
+  layer 98               6 tensor(s)     104.01 MiB   unit: one tensor
+
+  layer 99               6 tensor(s)     104.01 MiB   unit: one tensor
+
+  layer 100              6 tensor(s)     104.01 MiB   unit: one tensor
+
+  layer 101              6 tensor(s)     104.01 MiB   unit: one tensor
+
+  layer 102              6 tensor(s)     104.01 MiB   unit: one tensor
+
+  pool totals
+      planes              50.89 GiB
+      alignment pad       27.32 MiB   (4096 B per entry, 256 B per plane; the movement unit
+                                      never straddles a page needlessly)
+      data blob           50.92 GiB
+
+  by encoding
+      fp4_e2m1*e8m0[1x32]                        17408      27.09 GiB    53.2%
+      bf16                                         802       4.72 GiB     9.3%
+      ktqi:codes=u1[1x768],record=u32{256x1344},suh=f16[*x1],svh=f16[1x*]/mad/h128/k3.5    3584       4.64 GiB     9.1%
+      ktqi:codes=u1[1x4096],record=u32{48x6144},suh=f16[*x1],svh=f16[1x*]/mad/h128/k3    4096       4.54 GiB     8.9%
+      i8*u8[1x256]*bf16[1x*]/fwht128               155       2.98 GiB     5.9%
+      ktqi:codes=u1[1x768],record=u32{256x1440},suh=f16[*x1],svh=f16[1x*]/mad/h128/k3.75    2048       2.84 GiB     5.6%
+      ktqi:codes=u1[1x4096],record=u32{48x7168},suh=f16[*x1],svh=f16[1x*]/mad/h128/k3.5    1536       1.98 GiB     3.9%
+      i8*bf16[1x128]                                 1     780.00 MiB     1.5%
+      ktqi:codes=u1[1x768],record=u32{256x1152},suh=f16[*x1],svh=f16[1x*]/mad/h128/k3     512     582.75 MiB     1.1%
+      ktqi:codes=u1[1x4096],record=u32{48x5120},suh=f16[*x1],svh=f16[1x*]/mad/h128/k2.5     512     485.12 MiB     0.9%
+      i8*bf16[1x128]/fwht128                        61     212.52 MiB     0.4%
+      u2*f16[1x128]-u8[1x128]                        1      78.75 MiB     0.2%
+      i32                                            1     384.00 KiB     0.0%
+      f32                                           29      58.00 KiB     0.0%
+
+  by what made it
+      checkpoint                                 18240      31.82 GiB    62.5%
+      ktqi codebook=mad,src=/arch/builds/h385-iq8r/src   12283      15.04 GiB    29.5%
+      rtn block2=1x*,clamp=sym,codes=i8,group=256,rule=search,scale=u8,scale2=bf16,transform=fwht128     155       2.98 GiB     5.9%
+      rtn clamp=sym,codes=i8,group=128,rule=search,scale=bf16       1     780.00 MiB     1.5%
+      rtn clamp=sym,codes=i8,group=128,rule=search,scale=bf16,transform=fwht128      61     212.52 MiB     0.4%
+      gptq calib=/arch/mtp_fwsp/calib_std,cd=2,codes=u2,damp=0.01,dyn=1,group=128,rule=search,scale=f16,zero=u8       1      78.75 MiB     0.2%
+      ktqi codebook=mad,src=/arch/r6_g128_cleanfix/src_5exp       5       6.72 MiB     0.0%
+
+vocab
+  kind          bpe
+  tokens        262144
+  merges        532391
+  specials      bos=1 eos=2 eot=2 pad=11 unk=0 sep=-1  add_bos=1 add_eos=0
+  chat template 8625 bytes
+  chain (3 steps, in order)
+       0  ?                    flags=0x0  arg0="[^\r\n\p{L}\p{N}]?[\p{Lu}\p{Lt}\p{Lm}\p{Lo}\p{M}]*[\p{Ll}\p{..."
+       1  pre.ByteLevel        flags=0x0
+       2  dec.ByteLevel        flags=0x0
+  token types   normal=261144 unknown=0 control=1000 user=0 byte=0
+  control/user  (the tokens a turn can end on; eos/eot marked)
+      0        control  "<unk>"
+      1        control  "<s>"
+      2        control  "</s>" <- eos
+      3        control  "[INST]"
+      4        control  "[/INST]"
+      5        control  "[AVAILABLE_TOOLS]"
+      6        control  "[/AVAILABLE_TOOLS]"
+      7        control  "[TOOL_RESULTS]"
+      8        control  "[/TOOL_RESULTS]"
+      9        control  "[TOOL_CALLS]"
+      10       control  "[IMG]"
+      11       control  "<pad>"
+      12       control  "[IMG_BREAK]"
+      13       control  "[IMG_END]"
+      14       control  "[PREFIX]"
+      15       control  "[MIDDLE]"
+      16       control  "[SUFFIX]"
+      17       control  "[SYSTEM_PROMPT]"
+      18       control  "[/SYSTEM_PROMPT]"
+      19       control  "[TOOL_CONTENT]"
+      20       control  "<SPECIAL_20>"
+      21       control  "<SPECIAL_21>"
+      22       control  "<SPECIAL_22>"
+      23       control  "<SPECIAL_23>"
+      24       control  "[AUDIO]"
+      25       control  "[BEGIN_AUDIO]"
+      26       control  "<SPECIAL_26>"
+      27       control  "<SPECIAL_27>"
+      28       control  "<SPECIAL_28>"
+      29       control  "<SPECIAL_29>"
+      30       control  "<SPECIAL_30>"
+      31       control  "<SPECIAL_31>"
+      32       control  "[ARGS]"
+      33       control  "[CALL_ID]"
+      34       control  "[THINK]"
+      35       control  "[/THINK]"
+      36       control  "[MODEL_SETTINGS]"
+      37       control  "[/MODEL_SETTINGS]"
+      38       control  "<SPECIAL_38>"
+      39       control  "<SPECIAL_39>"
+      40       control  "<SPECIAL_40>"
+      41       control  "<SPECIAL_41>"
+      42       control  "<SPECIAL_42>"
+      43       control  "<SPECIAL_43>"
+      44       control  "<SPECIAL_44>"
+      45       control  "<SPECIAL_45>"
+      46       control  "<SPECIAL_46>"
+      47       control  "<SPECIAL_47>"
+      48       control  "<SPECIAL_48>"
+      49       control  "<SPECIAL_49>"
+      50       control  "<SPECIAL_50>"
+      51       control  "<SPECIAL_51>"
+      52       control  "<SPECIAL_52>"
+      53       control  "<SPECIAL_53>"
+      54       control  "<SPECIAL_54>"
+      55       control  "<SPECIAL_55>"
+      56       control  "<SPECIAL_56>"
+      57       control  "<SPECIAL_57>"
+      58       control  "<SPECIAL_58>"
+      59       control  "<SPECIAL_59>"
+      60       control  "<SPECIAL_60>"
+      61       control  "<SPECIAL_61>"
+      62       control  "<SPECIAL_62>"
+      63       control  "<SPECIAL_63>"
+      64       control  "<SPECIAL_64>"
+      65       control  "<SPECIAL_65>"
+      66       control  "<SPECIAL_66>"
+      67       control  "<SPECIAL_67>"
+      68       control  "<SPECIAL_68>"
+      69       control  "<SPECIAL_69>"
+      70       control  "<SPECIAL_70>"
+      71       control  "<SPECIAL_71>"
+      72       control  "<SPECIAL_72>"
+      73       control  "<SPECIAL_73>"
+      74       control  "<SPECIAL_74>"
+      75       control  "<SPECIAL_75>"
+      76       control  "<SPECIAL_76>"
+      77       control  "<SPECIAL_77>"
+      78       control  "<SPECIAL_78>"
+      79       control  "<SPECIAL_79>"
+      80       control  "<SPECIAL_80>"
+      81       control  "<SPECIAL_81>"
+      82       control  "<SPECIAL_82>"
+      83       control  "<SPECIAL_83>"
+      84       control  "<SPECIAL_84>"
+      85       control  "<SPECIAL_85>"
+      86       control  "<SPECIAL_86>"
+      87       control  "<SPECIAL_87>"
+      88       control  "<SPECIAL_88>"
+      89       control  "<SPECIAL_89>"
+      90       control  "<SPECIAL_90>"
+      91       control  "<SPECIAL_91>"
+      92       control  "<SPECIAL_92>"
+      93       control  "<SPECIAL_93>"
+      94       control  "<SPECIAL_94>"
+      95       control  "<SPECIAL_95>"
+      96       control  "<SPECIAL_96>"
+      97       control  "<SPECIAL_97>"
+      98       control  "<SPECIAL_98>"
+      99       control  "<SPECIAL_99>"
+      100      control  "<SPECIAL_100>"
+      101      control  "<SPECIAL_101>"
+      102      control  "<SPECIAL_102>"
+      103      control  "<SPECIAL_103>"
+      104      control  "<SPECIAL_104>"
+      105      control  "<SPECIAL_105>"
+      106      control  "<SPECIAL_106>"
+      107      control  "<SPECIAL_107>"
+      108      control  "<SPECIAL_108>"
+      109      control  "<SPECIAL_109>"
+      110      control  "<SPECIAL_110>"
+      111      control  "<SPECIAL_111>"
+      112      control  "<SPECIAL_112>"
+      113      control  "<SPECIAL_113>"
+      114      control  "<SPECIAL_114>"
+      115      control  "<SPECIAL_115>"
+      116      control  "<SPECIAL_116>"
+      117      control  "<SPECIAL_117>"
+      118      control  "<SPECIAL_118>"
+      119      control  "<SPECIAL_119>"
+      120      control  "<SPECIAL_120>"
+      121      control  "<SPECIAL_121>"
+      122      control  "<SPECIAL_122>"
+      123      control  "<SPECIAL_123>"
+      124      control  "<SPECIAL_124>"
+      125      control  "<SPECIAL_125>"
+      126      control  "<SPECIAL_126>"
+      127      control  "<SPECIAL_127>"
+      128      control  "<SPECIAL_128>"
+      129      control  "<SPECIAL_129>"
+      130      control  "<SPECIAL_130>"
+      131      control  "<SPECIAL_131>"
+      132      control  "<SPECIAL_132>"
+      133      control  "<SPECIAL_133>"
+      134      control  "<SPECIAL_134>"
+      135      control  "<SPECIAL_135>"
+      136      control  "<SPECIAL_136>"
+      137      control  "<SPECIAL_137>"
+      138      control  "<SPECIAL_138>"
+      139      control  "<SPECIAL_139>"
+      140      control  "<SPECIAL_140>"
+      141      control  "<SPECIAL_141>"
+      142      control  "<SPECIAL_142>"
+      143      control  "<SPECIAL_143>"
+      144      control  "<SPECIAL_144>"
+      145      control  "<SPECIAL_145>"
+      146      control  "<SPECIAL_146>"
+      147      control  "<SPECIAL_147>"
+      148      control  "<SPECIAL_148>"
+      149      control  "<SPECIAL_149>"
+      150      control  "<SPECIAL_150>"
+      151      control  "<SPECIAL_151>"
+      152      control  "<SPECIAL_152>"
+      153      control  "<SPECIAL_153>"
+      154      control  "<SPECIAL_154>"
+      155      control  "<SPECIAL_155>"
+      156      control  "<SPECIAL_156>"
+      157      control  "<SPECIAL_157>"
+      158      control  "<SPECIAL_158>"
+      159      control  "<SPECIAL_159>"
+      160      control  "<SPECIAL_160>"
+      161      control  "<SPECIAL_161>"
+      162      control  "<SPECIAL_162>"
+      163      control  "<SPECIAL_163>"
+      164      control  "<SPECIAL_164>"
+      165      control  "<SPECIAL_165>"
+      166      control  "<SPECIAL_166>"
+      167      control  "<SPECIAL_167>"
+      168      control  "<SPECIAL_168>"
+      169      control  "<SPECIAL_169>"
+      170      control  "<SPECIAL_170>"
+      171      control  "<SPECIAL_171>"
+      172      control  "<SPECIAL_172>"
+      173      control  "<SPECIAL_173>"
+      174      control  "<SPECIAL_174>"
+      175      control  "<SPECIAL_175>"
+      176      control  "<SPECIAL_176>"
+      177      control  "<SPECIAL_177>"
+      178      control  "<SPECIAL_178>"
+      179      control  "<SPECIAL_179>"
+      180      control  "<SPECIAL_180>"
+      181      control  "<SPECIAL_181>"
+      182      control  "<SPECIAL_182>"
+      183      control  "<SPECIAL_183>"
+      184      control  "<SPECIAL_184>"
+      185      control  "<SPECIAL_185>"
+      186      control  "<SPECIAL_186>"
+      187      control  "<SPECIAL_187>"
+      188      control  "<SPECIAL_188>"
+      189      control  "<SPECIAL_189>"
+      190      control  "<SPECIAL_190>"
+      191      control  "<SPECIAL_191>"
+      192      control  "<SPECIAL_192>"
+      193      control  "<SPECIAL_193>"
+      194      control  "<SPECIAL_194>"
+      195      control  "<SPECIAL_195>"
+      196      control  "<SPECIAL_196>"
+      197      control  "<SPECIAL_197>"
+      198      control  "<SPECIAL_198>"
+      199      control  "<SPECIAL_199>"
+      200      control  "<SPECIAL_200>"
+      201      control  "<SPECIAL_201>"
+      202      control  "<SPECIAL_202>"
+      203      control  "<SPECIAL_203>"
+      204      control  "<SPECIAL_204>"
+      205      control  "<SPECIAL_205>"
+      206      control  "<SPECIAL_206>"
+      207      control  "<SPECIAL_207>"
+      208      control  "<SPECIAL_208>"
+      209      control  "<SPECIAL_209>"
+      210      control  "<SPECIAL_210>"
+      211      control  "<SPECIAL_211>"
+      212      control  "<SPECIAL_212>"
+      213      control  "<SPECIAL_213>"
+      214      control  "<SPECIAL_214>"
+      215      control  "<SPECIAL_215>"
+      216      control  "<SPECIAL_216>"
+      217      control  "<SPECIAL_217>"
+      218      control  "<SPECIAL_218>"
+      219      control  "<SPECIAL_219>"
+      220      control  "<SPECIAL_220>"
+      221      control  "<SPECIAL_221>"
+      222      control  "<SPECIAL_222>"
+      223      control  "<SPECIAL_223>"
+      224      control  "<SPECIAL_224>"
+      225      control  "<SPECIAL_225>"
+      226      control  "<SPECIAL_226>"
+      227      control  "<SPECIAL_227>"
+      228      control  "<SPECIAL_228>"
+      229      control  "<SPECIAL_229>"
+      230      control  "<SPECIAL_230>"
+      231      control  "<SPECIAL_231>"
+      232      control  "<SPECIAL_232>"
+      233      control  "<SPECIAL_233>"
+      234      control  "<SPECIAL_234>"
+      235      control  "<SPECIAL_235>"
+      236      control  "<SPECIAL_236>"
+      237      control  "<SPECIAL_237>"
+      238      control  "<SPECIAL_238>"
+      239      control  "<SPECIAL_239>"
+      240      control  "<SPECIAL_240>"
+      241      control  "<SPECIAL_241>"
+      242      control  "<SPECIAL_242>"
+      243      control  "<SPECIAL_243>"
+      244      control  "<SPECIAL_244>"
+      245      control  "<SPECIAL_245>"
+      246      control  "<SPECIAL_246>"
+      247      control  "<SPECIAL_247>"
+      248      control  "<SPECIAL_248>"
+      249      control  "<SPECIAL_249>"
+      250      control  "<SPECIAL_250>"
+      251      control  "<SPECIAL_251>"
+      252      control  "<SPECIAL_252>"
+      253      control  "<SPECIAL_253>"
+      254      control  "<SPECIAL_254>"
+      255      control  "<SPECIAL_255>"
+      256      control  "<SPECIAL_256>"
+      257      control  "<SPECIAL_257>"
+      258      control  "<SPECIAL_258>"
+      259      control  "<SPECIAL_259>"
+      260      control  "<SPECIAL_260>"
+      261      control  "<SPECIAL_261>"
+      262      control  "<SPECIAL_262>"
+      263      control  "<SPECIAL_263>"
+      264      control  "<SPECIAL_264>"
+      265      control  "<SPECIAL_265>"
+      266      control  "<SPECIAL_266>"
+      267      control  "<SPECIAL_267>"
+      268      control  "<SPECIAL_268>"
+      269      control  "<SPECIAL_269>"
+      270      control  "<SPECIAL_270>"
+      271      control  "<SPECIAL_271>"
+      272      control  "<SPECIAL_272>"
+      273      control  "<SPECIAL_273>"
+      274      control  "<SPECIAL_274>"
+      275      control  "<SPECIAL_275>"
+      276      control  "<SPECIAL_276>"
+      277      control  "<SPECIAL_277>"
+      278      control  "<SPECIAL_278>"
+      279      control  "<SPECIAL_279>"
+      280      control  "<SPECIAL_280>"
+      281      control  "<SPECIAL_281>"
+      282      control  "<SPECIAL_282>"
+      283      control  "<SPECIAL_283>"
+      284      control  "<SPECIAL_284>"
+      285      control  "<SPECIAL_285>"
+      286      control  "<SPECIAL_286>"
+      287      control  "<SPECIAL_287>"
+      288      control  "<SPECIAL_288>"
+      289      control  "<SPECIAL_289>"
+      290      control  "<SPECIAL_290>"
+      291      control  "<SPECIAL_291>"
+      292      control  "<SPECIAL_292>"
+      293      control  "<SPECIAL_293>"
+      294      control  "<SPECIAL_294>"
+      295      control  "<SPECIAL_295>"
+      296      control  "<SPECIAL_296>"
+      297      control  "<SPECIAL_297>"
+      298      control  "<SPECIAL_298>"
+      299      control  "<SPECIAL_299>"
+      300      control  "<SPECIAL_300>"
+      301      control  "<SPECIAL_301>"
+      302      control  "<SPECIAL_302>"
+      303      control  "<SPECIAL_303>"
+      304      control  "<SPECIAL_304>"
+      305      control  "<SPECIAL_305>"
+      306      control  "<SPECIAL_306>"
+      307      control  "<SPECIAL_307>"
+      308      control  "<SPECIAL_308>"
+      309      control  "<SPECIAL_309>"
+      310      control  "<SPECIAL_310>"
+      311      control  "<SPECIAL_311>"
+      312      control  "<SPECIAL_312>"
+      313      control  "<SPECIAL_313>"
+      314      control  "<SPECIAL_314>"
+      315      control  "<SPECIAL_315>"
+      316      control  "<SPECIAL_316>"
+      317      control  "<SPECIAL_317>"
+      318      control  "<SPECIAL_318>"
+      319      control  "<SPECIAL_319>"
+      320      control  "<SPECIAL_320>"
+      321      control  "<SPECIAL_321>"
+      322      control  "<SPECIAL_322>"
+      323      control  "<SPECIAL_323>"
+      324      control  "<SPECIAL_324>"
+      325      control  "<SPECIAL_325>"
+      326      control  "<SPECIAL_326>"
+      327      control  "<SPECIAL_327>"
+      328      control  "<SPECIAL_328>"
+      329      control  "<SPECIAL_329>"
+      330      control  "<SPECIAL_330>"
+      331      control  "<SPECIAL_331>"
+      332      control  "<SPECIAL_332>"
+      333      control  "<SPECIAL_333>"
+      334      control  "<SPECIAL_334>"
+      335      control  "<SPECIAL_335>"
+      336      control  "<SPECIAL_336>"
+      337      control  "<SPECIAL_337>"
+      338      control  "<SPECIAL_338>"
+      339      control  "<SPECIAL_339>"
+      340      control  "<SPECIAL_340>"
+      341      control  "<SPECIAL_341>"
+      342      control  "<SPECIAL_342>"
+      343      control  "<SPECIAL_343>"
+      344      control  "<SPECIAL_344>"
+      345      control  "<SPECIAL_345>"
+      346      control  "<SPECIAL_346>"
+      347      control  "<SPECIAL_347>"
+      348      control  "<SPECIAL_348>"
+      349      control  "<SPECIAL_349>"
+      350      control  "<SPECIAL_350>"
+      351      control  "<SPECIAL_351>"
+      352      control  "<SPECIAL_352>"
+      353      control  "<SPECIAL_353>"
+      354      control  "<SPECIAL_354>"
+      355      control  "<SPECIAL_355>"
+      356      control  "<SPECIAL_356>"
+      357      control  "<SPECIAL_357>"
+      358      control  "<SPECIAL_358>"
+      359      control  "<SPECIAL_359>"
+      360      control  "<SPECIAL_360>"
+      361      control  "<SPECIAL_361>"
+      362      control  "<SPECIAL_362>"
+      363      control  "<SPECIAL_363>"
+      364      control  "<SPECIAL_364>"
+      365      control  "<SPECIAL_365>"
+      366      control  "<SPECIAL_366>"
+      367      control  "<SPECIAL_367>"
+      368      control  "<SPECIAL_368>"
+      369      control  "<SPECIAL_369>"
+      370      control  "<SPECIAL_370>"
+      371      control  "<SPECIAL_371>"
+      372      control  "<SPECIAL_372>"
+      373      control  "<SPECIAL_373>"
+      374      control  "<SPECIAL_374>"
+      375      control  "<SPECIAL_375>"
+      376      control  "<SPECIAL_376>"
+      377      control  "<SPECIAL_377>"
+      378      control  "<SPECIAL_378>"
+      379      control  "<SPECIAL_379>"
+      380      control  "<SPECIAL_380>"
+      381      control  "<SPECIAL_381>"
+      382      control  "<SPECIAL_382>"
+      383      control  "<SPECIAL_383>"
+      384      control  "<SPECIAL_384>"
+      385      control  "<SPECIAL_385>"
+      386      control  "<SPECIAL_386>"
+      387      control  "<SPECIAL_387>"
+      388      control  "<SPECIAL_388>"
+      389      control  "<SPECIAL_389>"
+      390      control  "<SPECIAL_390>"
+      391      control  "<SPECIAL_391>"
+      392      control  "<SPECIAL_392>"
+      393      control  "<SPECIAL_393>"
+      394      control  "<SPECIAL_394>"
+      395      control  "<SPECIAL_395>"
+      396      control  "<SPECIAL_396>"
+      397      control  "<SPECIAL_397>"
+      398      control  "<SPECIAL_398>"
+      399      control  "<SPECIAL_399>"
+      400      control  "<SPECIAL_400>"
+      401      control  "<SPECIAL_401>"
+      402      control  "<SPECIAL_402>"
+      403      control  "<SPECIAL_403>"
+      404      control  "<SPECIAL_404>"
+      405      control  "<SPECIAL_405>"
+      406      control  "<SPECIAL_406>"
+      407      control  "<SPECIAL_407>"
+      408      control  "<SPECIAL_408>"
+      409      control  "<SPECIAL_409>"
+      410      control  "<SPECIAL_410>"
+      411      control  "<SPECIAL_411>"
+      412      control  "<SPECIAL_412>"
+      413      control  "<SPECIAL_413>"
+      414      control  "<SPECIAL_414>"
+      415      control  "<SPECIAL_415>"
+      416      control  "<SPECIAL_416>"
+      417      control  "<SPECIAL_417>"
+      418      control  "<SPECIAL_418>"
+      419      control  "<SPECIAL_419>"
+      420      control  "<SPECIAL_420>"
+      421      control  "<SPECIAL_421>"
+      422      control  "<SPECIAL_422>"
+      423      control  "<SPECIAL_423>"
+      424      control  "<SPECIAL_424>"
+      425      control  "<SPECIAL_425>"
+      426      control  "<SPECIAL_426>"
+      427      control  "<SPECIAL_427>"
+      428      control  "<SPECIAL_428>"
+      429      control  "<SPECIAL_429>"
+      430      control  "<SPECIAL_430>"
+      431      control  "<SPECIAL_431>"
+      432      control  "<SPECIAL_432>"
+      433      control  "<SPECIAL_433>"
+      434      control  "<SPECIAL_434>"
+      435      control  "<SPECIAL_435>"
+      436      control  "<SPECIAL_436>"
+      437      control  "<SPECIAL_437>"
+      438      control  "<SPECIAL_438>"
+      439      control  "<SPECIAL_439>"
+      440      control  "<SPECIAL_440>"
+      441      control  "<SPECIAL_441>"
+      442      control  "<SPECIAL_442>"
+      443      control  "<SPECIAL_443>"
+      444      control  "<SPECIAL_444>"
+      445      control  "<SPECIAL_445>"
+      446      control  "<SPECIAL_446>"
+      447      control  "<SPECIAL_447>"
+      448      control  "<SPECIAL_448>"
+      449      control  "<SPECIAL_449>"
+      450      control  "<SPECIAL_450>"
+      451      control  "<SPECIAL_451>"
+      452      control  "<SPECIAL_452>"
+      453      control  "<SPECIAL_453>"
+      454      control  "<SPECIAL_454>"
+      455      control  "<SPECIAL_455>"
+      456      control  "<SPECIAL_456>"
+      457      control  "<SPECIAL_457>"
+      458      control  "<SPECIAL_458>"
+      459      control  "<SPECIAL_459>"
+      460      control  "<SPECIAL_460>"
+      461      control  "<SPECIAL_461>"
+      462      control  "<SPECIAL_462>"
+      463      control  "<SPECIAL_463>"
+      464      control  "<SPECIAL_464>"
+      465      control  "<SPECIAL_465>"
+      466      control  "<SPECIAL_466>"
+      467      control  "<SPECIAL_467>"
+      468      control  "<SPECIAL_468>"
+      469      control  "<SPECIAL_469>"
+      470      control  "<SPECIAL_470>"
+      471      control  "<SPECIAL_471>"
+      472      control  "<SPECIAL_472>"
+      473      control  "<SPECIAL_473>"
+      474      control  "<SPECIAL_474>"
+      475      control  "<SPECIAL_475>"
+      476      control  "<SPECIAL_476>"
+      477      control  "<SPECIAL_477>"
+      478      control  "<SPECIAL_478>"
+      479      control  "<SPECIAL_479>"
+      480      control  "<SPECIAL_480>"
+      481      control  "<SPECIAL_481>"
+      482      control  "<SPECIAL_482>"
+      483      control  "<SPECIAL_483>"
+      484      control  "<SPECIAL_484>"
+      485      control  "<SPECIAL_485>"
+      486      control  "<SPECIAL_486>"
+      487      control  "<SPECIAL_487>"
+      488      control  "<SPECIAL_488>"
+      489      control  "<SPECIAL_489>"
+      490      control  "<SPECIAL_490>"
+      491      control  "<SPECIAL_491>"
+      492      control  "<SPECIAL_492>"
+      493      control  "<SPECIAL_493>"
+      494      control  "<SPECIAL_494>"
+      495      control  "<SPECIAL_495>"
+      496      control  "<SPECIAL_496>"
+      497      control  "<SPECIAL_497>"
+      498      control  "<SPECIAL_498>"
+      499      control  "<SPECIAL_499>"
+      500      control  "<SPECIAL_500>"
+      501      control  "<SPECIAL_501>"
+      502      control  "<SPECIAL_502>"
+      503      control  "<SPECIAL_503>"
+      504      control  "<SPECIAL_504>"
+      505      control  "<SPECIAL_505>"
+      506      control  "<SPECIAL_506>"
+      507      control  "<SPECIAL_507>"
+      508      control  "<SPECIAL_508>"
+      509      control  "<SPECIAL_509>"
+      510      control  "<SPECIAL_510>"
+      511      control  "<SPECIAL_511>"
+      512      control  "<SPECIAL_512>"
+      513      control  "<SPECIAL_513>"
+      514      control  "<SPECIAL_514>"
+      515      control  "<SPECIAL_515>"
+      516      control  "<SPECIAL_516>"
+      517      control  "<SPECIAL_517>"
+      518      control  "<SPECIAL_518>"
+      519      control  "<SPECIAL_519>"
+      520      control  "<SPECIAL_520>"
+      521      control  "<SPECIAL_521>"
+      522      control  "<SPECIAL_522>"
+      523      control  "<SPECIAL_523>"
+      524      control  "<SPECIAL_524>"
+      525      control  "<SPECIAL_525>"
+      526      control  "<SPECIAL_526>"
+      527      control  "<SPECIAL_527>"
+      528      control  "<SPECIAL_528>"
+      529      control  "<SPECIAL_529>"
+      530      control  "<SPECIAL_530>"
+      531      control  "<SPECIAL_531>"
+      532      control  "<SPECIAL_532>"
+      533      control  "<SPECIAL_533>"
+      534      control  "<SPECIAL_534>"
+      535      control  "<SPECIAL_535>"
+      536      control  "<SPECIAL_536>"
+      537      control  "<SPECIAL_537>"
+      538      control  "<SPECIAL_538>"
+      539      control  "<SPECIAL_539>"
+      540      control  "<SPECIAL_540>"
+      541      control  "<SPECIAL_541>"
+      542      control  "<SPECIAL_542>"
+      543      control  "<SPECIAL_543>"
+      544      control  "<SPECIAL_544>"
+      545      control  "<SPECIAL_545>"
+      546      control  "<SPECIAL_546>"
+      547      control  "<SPECIAL_547>"
+      548      control  "<SPECIAL_548>"
+      549      control  "<SPECIAL_549>"
+      550      control  "<SPECIAL_550>"
+      551      control  "<SPECIAL_551>"
+      552      control  "<SPECIAL_552>"
+      553      control  "<SPECIAL_553>"
+      554      control  "<SPECIAL_554>"
+      555      control  "<SPECIAL_555>"
+      556      control  "<SPECIAL_556>"
+      557      control  "<SPECIAL_557>"
+      558      control  "<SPECIAL_558>"
+      559      control  "<SPECIAL_559>"
+      560      control  "<SPECIAL_560>"
+      561      control  "<SPECIAL_561>"
+      562      control  "<SPECIAL_562>"
+      563      control  "<SPECIAL_563>"
+      564      control  "<SPECIAL_564>"
+      565      control  "<SPECIAL_565>"
+      566      control  "<SPECIAL_566>"
+      567      control  "<SPECIAL_567>"
+      568      control  "<SPECIAL_568>"
+      569      control  "<SPECIAL_569>"
+      570      control  "<SPECIAL_570>"
+      571      control  "<SPECIAL_571>"
+      572      control  "<SPECIAL_572>"
+      573      control  "<SPECIAL_573>"
+      574      control  "<SPECIAL_574>"
+      575      control  "<SPECIAL_575>"
+      576      control  "<SPECIAL_576>"
+      577      control  "<SPECIAL_577>"
+      578      control  "<SPECIAL_578>"
+      579      control  "<SPECIAL_579>"
+      580      control  "<SPECIAL_580>"
+      581      control  "<SPECIAL_581>"
+      582      control  "<SPECIAL_582>"
+      583      control  "<SPECIAL_583>"
+      584      control  "<SPECIAL_584>"
+      585      control  "<SPECIAL_585>"
+      586      control  "<SPECIAL_586>"
+      587      control  "<SPECIAL_587>"
+      588      control  "<SPECIAL_588>"
+      589      control  "<SPECIAL_589>"
+      590      control  "<SPECIAL_590>"
+      591      control  "<SPECIAL_591>"
+      592      control  "<SPECIAL_592>"
+      593      control  "<SPECIAL_593>"
+      594      control  "<SPECIAL_594>"
+      595      control  "<SPECIAL_595>"
+      596      control  "<SPECIAL_596>"
+      597      control  "<SPECIAL_597>"
+      598      control  "<SPECIAL_598>"
+      599      control  "<SPECIAL_599>"
+      600      control  "<SPECIAL_600>"
+      601      control  "<SPECIAL_601>"
+      602      control  "<SPECIAL_602>"
+      603      control  "<SPECIAL_603>"
+      604      control  "<SPECIAL_604>"
+      605      control  "<SPECIAL_605>"
+      606      control  "<SPECIAL_606>"
+      607      control  "<SPECIAL_607>"
+      608      control  "<SPECIAL_608>"
+      609      control  "<SPECIAL_609>"
+      610      control  "<SPECIAL_610>"
+      611      control  "<SPECIAL_611>"
+      612      control  "<SPECIAL_612>"
+      613      control  "<SPECIAL_613>"
+      614      control  "<SPECIAL_614>"
+      615      control  "<SPECIAL_615>"
+      616      control  "<SPECIAL_616>"
+      617      control  "<SPECIAL_617>"
+      618      control  "<SPECIAL_618>"
+      619      control  "<SPECIAL_619>"
+      620      control  "<SPECIAL_620>"
+      621      control  "<SPECIAL_621>"
+      622      control  "<SPECIAL_622>"
+      623      control  "<SPECIAL_623>"
+      624      control  "<SPECIAL_624>"
+      625      control  "<SPECIAL_625>"
+      626      control  "<SPECIAL_626>"
+      627      control  "<SPECIAL_627>"
+      628      control  "<SPECIAL_628>"
+      629      control  "<SPECIAL_629>"
+      630      control  "<SPECIAL_630>"
+      631      control  "<SPECIAL_631>"
+      632      control  "<SPECIAL_632>"
+      633      control  "<SPECIAL_633>"
+      634      control  "<SPECIAL_634>"
+      635      control  "<SPECIAL_635>"
+      636      control  "<SPECIAL_636>"
+      637      control  "<SPECIAL_637>"
+      638      control  "<SPECIAL_638>"
+      639      control  "<SPECIAL_639>"
+      640      control  "<SPECIAL_640>"
+      641      control  "<SPECIAL_641>"
+      642      control  "<SPECIAL_642>"
+      643      control  "<SPECIAL_643>"
+      644      control  "<SPECIAL_644>"
+      645      control  "<SPECIAL_645>"
+      646      control  "<SPECIAL_646>"
+      647      control  "<SPECIAL_647>"
+      648      control  "<SPECIAL_648>"
+      649      control  "<SPECIAL_649>"
+      650      control  "<SPECIAL_650>"
+      651      control  "<SPECIAL_651>"
+      652      control  "<SPECIAL_652>"
+      653      control  "<SPECIAL_653>"
+      654      control  "<SPECIAL_654>"
+      655      control  "<SPECIAL_655>"
+      656      control  "<SPECIAL_656>"
+      657      control  "<SPECIAL_657>"
+      658      control  "<SPECIAL_658>"
+      659      control  "<SPECIAL_659>"
+      660      control  "<SPECIAL_660>"
+      661      control  "<SPECIAL_661>"
+      662      control  "<SPECIAL_662>"
+      663      control  "<SPECIAL_663>"
+      664      control  "<SPECIAL_664>"
+      665      control  "<SPECIAL_665>"
+      666      control  "<SPECIAL_666>"
+      667      control  "<SPECIAL_667>"
+      668      control  "<SPECIAL_668>"
+      669      control  "<SPECIAL_669>"
+      670      control  "<SPECIAL_670>"
+      671      control  "<SPECIAL_671>"
+      672      control  "<SPECIAL_672>"
+      673      control  "<SPECIAL_673>"
+      674      control  "<SPECIAL_674>"
+      675      control  "<SPECIAL_675>"
+      676      control  "<SPECIAL_676>"
+      677      control  "<SPECIAL_677>"
+      678      control  "<SPECIAL_678>"
+      679      control  "<SPECIAL_679>"
+      680      control  "<SPECIAL_680>"
+      681      control  "<SPECIAL_681>"
+      682      control  "<SPECIAL_682>"
+      683      control  "<SPECIAL_683>"
+      684      control  "<SPECIAL_684>"
+      685      control  "<SPECIAL_685>"
+      686      control  "<SPECIAL_686>"
+      687      control  "<SPECIAL_687>"
+      688      control  "<SPECIAL_688>"
+      689      control  "<SPECIAL_689>"
+      690      control  "<SPECIAL_690>"
+      691      control  "<SPECIAL_691>"
+      692      control  "<SPECIAL_692>"
+      693      control  "<SPECIAL_693>"
+      694      control  "<SPECIAL_694>"
+      695      control  "<SPECIAL_695>"
+      696      control  "<SPECIAL_696>"
+      697      control  "<SPECIAL_697>"
+      698      control  "<SPECIAL_698>"
+      699      control  "<SPECIAL_699>"
+      700      control  "<SPECIAL_700>"
+      701      control  "<SPECIAL_701>"
+      702      control  "<SPECIAL_702>"
+      703      control  "<SPECIAL_703>"
+      704      control  "<SPECIAL_704>"
+      705      control  "<SPECIAL_705>"
+      706      control  "<SPECIAL_706>"
+      707      control  "<SPECIAL_707>"
+      708      control  "<SPECIAL_708>"
+      709      control  "<SPECIAL_709>"
+      710      control  "<SPECIAL_710>"
+      711      control  "<SPECIAL_711>"
+      712      control  "<SPECIAL_712>"
+      713      control  "<SPECIAL_713>"
+      714      control  "<SPECIAL_714>"
+      715      control  "<SPECIAL_715>"
+      716      control  "<SPECIAL_716>"
+      717      control  "<SPECIAL_717>"
+      718      control  "<SPECIAL_718>"
+      719      control  "<SPECIAL_719>"
+      720      control  "<SPECIAL_720>"
+      721      control  "<SPECIAL_721>"
+      722      control  "<SPECIAL_722>"
+      723      control  "<SPECIAL_723>"
+      724      control  "<SPECIAL_724>"
+      725      control  "<SPECIAL_725>"
+      726      control  "<SPECIAL_726>"
+      727      control  "<SPECIAL_727>"
+      728      control  "<SPECIAL_728>"
+      729      control  "<SPECIAL_729>"
+      730      control  "<SPECIAL_730>"
+      731      control  "<SPECIAL_731>"
+      732      control  "<SPECIAL_732>"
+      733      control  "<SPECIAL_733>"
+      734      control  "<SPECIAL_734>"
+      735      control  "<SPECIAL_735>"
+      736      control  "<SPECIAL_736>"
+      737      control  "<SPECIAL_737>"
+      738      control  "<SPECIAL_738>"
+      739      control  "<SPECIAL_739>"
+      740      control  "<SPECIAL_740>"
+      741      control  "<SPECIAL_741>"
+      742      control  "<SPECIAL_742>"
+      743      control  "<SPECIAL_743>"
+      744      control  "<SPECIAL_744>"
+      745      control  "<SPECIAL_745>"
+      746      control  "<SPECIAL_746>"
+      747      control  "<SPECIAL_747>"
+      748      control  "<SPECIAL_748>"
+      749      control  "<SPECIAL_749>"
+      750      control  "<SPECIAL_750>"
+      751      control  "<SPECIAL_751>"
+      752      control  "<SPECIAL_752>"
+      753      control  "<SPECIAL_753>"
+      754      control  "<SPECIAL_754>"
+      755      control  "<SPECIAL_755>"
+      756      control  "<SPECIAL_756>"
+      757      control  "<SPECIAL_757>"
+      758      control  "<SPECIAL_758>"
+      759      control  "<SPECIAL_759>"
+      760      control  "<SPECIAL_760>"
+      761      control  "<SPECIAL_761>"
+      762      control  "<SPECIAL_762>"
+      763      control  "<SPECIAL_763>"
+      764      control  "<SPECIAL_764>"
+      765      control  "<SPECIAL_765>"
+      766      control  "<SPECIAL_766>"
+      767      control  "<SPECIAL_767>"
+      768      control  "<SPECIAL_768>"
+      769      control  "<SPECIAL_769>"
+      770      control  "<SPECIAL_770>"
+      771      control  "<SPECIAL_771>"
+      772      control  "<SPECIAL_772>"
+      773      control  "<SPECIAL_773>"
+      774      control  "<SPECIAL_774>"
+      775      control  "<SPECIAL_775>"
+      776      control  "<SPECIAL_776>"
+      777      control  "<SPECIAL_777>"
+      778      control  "<SPECIAL_778>"
+      779      control  "<SPECIAL_779>"
+      780      control  "<SPECIAL_780>"
+      781      control  "<SPECIAL_781>"
+      782      control  "<SPECIAL_782>"
+      783      control  "<SPECIAL_783>"
+      784      control  "<SPECIAL_784>"
+      785      control  "<SPECIAL_785>"
+      786      control  "<SPECIAL_786>"
+      787      control  "<SPECIAL_787>"
+      788      control  "<SPECIAL_788>"
+      789      control  "<SPECIAL_789>"
+      790      control  "<SPECIAL_790>"
+      791      control  "<SPECIAL_791>"
+      792      control  "<SPECIAL_792>"
+      793      control  "<SPECIAL_793>"
+      794      control  "<SPECIAL_794>"
+      795      control  "<SPECIAL_795>"
+      796      control  "<SPECIAL_796>"
+      797      control  "<SPECIAL_797>"
+      798      control  "<SPECIAL_798>"
+      799      control  "<SPECIAL_799>"
+      800      control  "<SPECIAL_800>"
+      801      control  "<SPECIAL_801>"
+      802      control  "<SPECIAL_802>"
+      803      control  "<SPECIAL_803>"
+      804      control  "<SPECIAL_804>"
+      805      control  "<SPECIAL_805>"
+      806      control  "<SPECIAL_806>"
+      807      control  "<SPECIAL_807>"
+      808      control  "<SPECIAL_808>"
+      809      control  "<SPECIAL_809>"
+      810      control  "<SPECIAL_810>"
+      811      control  "<SPECIAL_811>"
+      812      control  "<SPECIAL_812>"
+      813      control  "<SPECIAL_813>"
+      814      control  "<SPECIAL_814>"
+      815      control  "<SPECIAL_815>"
+      816      control  "<SPECIAL_816>"
+      817      control  "<SPECIAL_817>"
+      818      control  "<SPECIAL_818>"
+      819      control  "<SPECIAL_819>"
+      820      control  "<SPECIAL_820>"
+      821      control  "<SPECIAL_821>"
+      822      control  "<SPECIAL_822>"
+      823      control  "<SPECIAL_823>"
+      824      control  "<SPECIAL_824>"
+      825      control  "<SPECIAL_825>"
+      826      control  "<SPECIAL_826>"
+      827      control  "<SPECIAL_827>"
+      828      control  "<SPECIAL_828>"
+      829      control  "<SPECIAL_829>"
+      830      control  "<SPECIAL_830>"
+      831      control  "<SPECIAL_831>"
+      832      control  "<SPECIAL_832>"
+      833      control  "<SPECIAL_833>"
+      834      control  "<SPECIAL_834>"
+      835      control  "<SPECIAL_835>"
+      836      control  "<SPECIAL_836>"
+      837      control  "<SPECIAL_837>"
+      838      control  "<SPECIAL_838>"
+      839      control  "<SPECIAL_839>"
+      840      control  "<SPECIAL_840>"
+      841      control  "<SPECIAL_841>"
+      842      control  "<SPECIAL_842>"
+      843      control  "<SPECIAL_843>"
+      844      control  "<SPECIAL_844>"
+      845      control  "<SPECIAL_845>"
+      846      control  "<SPECIAL_846>"
+      847      control  "<SPECIAL_847>"
+      848      control  "<SPECIAL_848>"
+      849      control  "<SPECIAL_849>"
+      850      control  "<SPECIAL_850>"
+      851      control  "<SPECIAL_851>"
+      852      control  "<SPECIAL_852>"
+      853      control  "<SPECIAL_853>"
+      854      control  "<SPECIAL_854>"
+      855      control  "<SPECIAL_855>"
+      856      control  "<SPECIAL_856>"
+      857      control  "<SPECIAL_857>"
+      858      control  "<SPECIAL_858>"
+      859      control  "<SPECIAL_859>"
+      860      control  "<SPECIAL_860>"
+      861      control  "<SPECIAL_861>"
+      862      control  "<SPECIAL_862>"
+      863      control  "<SPECIAL_863>"
+      864      control  "<SPECIAL_864>"
+      865      control  "<SPECIAL_865>"
+      866      control  "<SPECIAL_866>"
+      867      control  "<SPECIAL_867>"
+      868      control  "<SPECIAL_868>"
+      869      control  "<SPECIAL_869>"
+      870      control  "<SPECIAL_870>"
+      871      control  "<SPECIAL_871>"
+      872      control  "<SPECIAL_872>"
+      873      control  "<SPECIAL_873>"
+      874      control  "<SPECIAL_874>"
+      875      control  "<SPECIAL_875>"
+      876      control  "<SPECIAL_876>"
+      877      control  "<SPECIAL_877>"
+      878      control  "<SPECIAL_878>"
+      879      control  "<SPECIAL_879>"
+      880      control  "<SPECIAL_880>"
+      881      control  "<SPECIAL_881>"
+      882      control  "<SPECIAL_882>"
+      883      control  "<SPECIAL_883>"
+      884      control  "<SPECIAL_884>"
+      885      control  "<SPECIAL_885>"
+      886      control  "<SPECIAL_886>"
+      887      control  "<SPECIAL_887>"
+      888      control  "<SPECIAL_888>"
+      889      control  "<SPECIAL_889>"
+      890      control  "<SPECIAL_890>"
+      891      control  "<SPECIAL_891>"
+      892      control  "<SPECIAL_892>"
+      893      control  "<SPECIAL_893>"
+      894      control  "<SPECIAL_894>"
+      895      control  "<SPECIAL_895>"
+      896      control  "<SPECIAL_896>"
+      897      control  "<SPECIAL_897>"
+      898      control  "<SPECIAL_898>"
+      899      control  "<SPECIAL_899>"
+      900      control  "<SPECIAL_900>"
+      901      control  "<SPECIAL_901>"
+      902      control  "<SPECIAL_902>"
+      903      control  "<SPECIAL_903>"
+      904      control  "<SPECIAL_904>"
+      905      control  "<SPECIAL_905>"
+      906      control  "<SPECIAL_906>"
+      907      control  "<SPECIAL_907>"
+      908      control  "<SPECIAL_908>"
+      909      control  "<SPECIAL_909>"
+      910      control  "<SPECIAL_910>"
+      911      control  "<SPECIAL_911>"
+      912      control  "<SPECIAL_912>"
+      913      control  "<SPECIAL_913>"
+      914      control  "<SPECIAL_914>"
+      915      control  "<SPECIAL_915>"
+      916      control  "<SPECIAL_916>"
+      917      control  "<SPECIAL_917>"
+      918      control  "<SPECIAL_918>"
+      919      control  "<SPECIAL_919>"
+      920      control  "<SPECIAL_920>"
+      921      control  "<SPECIAL_921>"
+      922      control  "<SPECIAL_922>"
+      923      control  "<SPECIAL_923>"
+      924      control  "<SPECIAL_924>"
+      925      control  "<SPECIAL_925>"
+      926      control  "<SPECIAL_926>"
+      927      control  "<SPECIAL_927>"
+      928      control  "<SPECIAL_928>"
+      929      control  "<SPECIAL_929>"
+      930      control  "<SPECIAL_930>"
+      931      control  "<SPECIAL_931>"
+      932      control  "<SPECIAL_932>"
+      933      control  "<SPECIAL_933>"
+      934      control  "<SPECIAL_934>"
+      935      control  "<SPECIAL_935>"
+      936      control  "<SPECIAL_936>"
+      937      control  "<SPECIAL_937>"
+      938      control  "<SPECIAL_938>"
+      939      control  "<SPECIAL_939>"
+      940      control  "<SPECIAL_940>"
+      941      control  "<SPECIAL_941>"
+      942      control  "<SPECIAL_942>"
+      943      control  "<SPECIAL_943>"
+      944      control  "<SPECIAL_944>"
+      945      control  "<SPECIAL_945>"
+      946      control  "<SPECIAL_946>"
+      947      control  "<SPECIAL_947>"
+      948      control  "<SPECIAL_948>"
+      949      control  "<SPECIAL_949>"
+      950      control  "<SPECIAL_950>"
+      951      control  "<SPECIAL_951>"
+      952      control  "<SPECIAL_952>"
+      953      control  "<SPECIAL_953>"
+      954      control  "<SPECIAL_954>"
+      955      control  "<SPECIAL_955>"
+      956      control  "<SPECIAL_956>"
+      957      control  "<SPECIAL_957>"
+      958      control  "<SPECIAL_958>"
+      959      control  "<SPECIAL_959>"
+      960      control  "<SPECIAL_960>"
+      961      control  "<SPECIAL_961>"
+      962      control  "<SPECIAL_962>"
+      963      control  "<SPECIAL_963>"
+      964      control  "<SPECIAL_964>"
+      965      control  "<SPECIAL_965>"
+      966      control  "<SPECIAL_966>"
+      967      control  "<SPECIAL_967>"
+      968      control  "<SPECIAL_968>"
+      969      control  "<SPECIAL_969>"
+      970      control  "<SPECIAL_970>"
+      971      control  "<SPECIAL_971>"
+      972      control  "<SPECIAL_972>"
+      973      control  "<SPECIAL_973>"
+      974      control  "<SPECIAL_974>"
+      975      control  "<SPECIAL_975>"
+      976      control  "<SPECIAL_976>"
+      977      control  "<SPECIAL_977>"
+      978      control  "<SPECIAL_978>"
+      979      control  "<SPECIAL_979>"
+      980      control  "<SPECIAL_980>"
+      981      control  "<SPECIAL_981>"
+      982      control  "<SPECIAL_982>"
+      983      control  "<SPECIAL_983>"
+      984      control  "<SPECIAL_984>"
+      985      control  "<SPECIAL_985>"
+      986      control  "<SPECIAL_986>"
+      987      control  "<SPECIAL_987>"
+      988      control  "<SPECIAL_988>"
+      989      control  "<SPECIAL_989>"
+      990      control  "<SPECIAL_990>"
+      991      control  "<SPECIAL_991>"
+      992      control  "<SPECIAL_992>"
+      993      control  "<SPECIAL_993>"
+      994      control  "<SPECIAL_994>"
+      995      control  "<SPECIAL_995>"
+      996      control  "<SPECIAL_996>"
+      997      control  "<SPECIAL_997>"
+      998      control  "<SPECIAL_998>"
+      999      control  "<SPECIAL_999>"
+  first 8       "<unk>" "<s>" "</s>" "[INST]" "[/INST]" "[AVAILABLE_TOOLS..." "[/AVAILABLE_TOOL..." "[TOOL_RESULTS]"
+
+expert profile: none. The placement planner will start cold and the heat
+engine will rank from real routing within a few dispatches (spec §5.3).
