@@ -13,7 +13,7 @@ Started 12-22 from the user's list. **A list of tests, not a decision:** every f
 | **Own int8 record:** f32 per output + bf16 per 128 inputs | a new scheme | 7.27 effective bits at 8.125 bpw; ties with IQ8R (#360) | as IQ8R | not needed while IQ8R ties; draft w472 (#458) |
 | **Rate buckets for experts** (2-5 a layer) | rate per expert, sorted into buckets | keeps 0.67 / 0.85 / 0.92 / 0.95 of the free per-expert gain at K 3 with 2 / 3 / 4 / 5 buckets | grouped launches per bucket (`ktq-v2-moe-kernels.md`) | after the Qwen4-35B test (#459) |
 | **Shared or sign-only input scales for experts** | fewer side planes | +19 to +22 % prefill reported by keptn, no paired KL yet | faster | KL needed |
-| **Better trellis structure at mad's cost** | other constants or bit order | GF(2) index +0.018 to +0.034 bit at L16, too slow as shipped | the goal is none | w484 (#471) |
+| **`pkb` hash instead of mad** (#471) | a new codebook id, one constant for K 2-3, masked form for K >= 4 | +0.011 / +0.014 / +0.013 bit on real tensors at K 2 / 2.5 / 3 (error -1.5 to -1.9 %), about half of GF(2)'s gain; no KL yet | fewer instructions than mad (GEMV x0.88, int8 GEMM x0.95), compile-only; masked form 4-10 % more | stacking with the long window and 2B KL w484, timing w487 |
 
 **Order of value per unit of work, as a guess:** long window with chained tail-biting; f16 codebook + activation type for the few tensors that need > 6.5 bits; HEPH if the bf16 test keeps its lead at >= 3.5 bits; per-tensor IQ8R (little new code); expert buckets.
 **One format bump, not five:** the record should get a window length, a chain length, a codebook id and an activation type in one go, all with defaults that mean today's files.
