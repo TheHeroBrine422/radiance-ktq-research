@@ -1,0 +1,41 @@
+## Tue Dec 22 21:18:28 UTC 2026
+A quick score, CPU one thread: 21779 programs/s
+A quick score, GPU: 2.88e+06 programs/s = 132 CPU threads | check: 7180 scores in both, 0 in only one, max difference 2.5e-05, 0 above 1e-4
+B exact L16 K2 mad, CPU one thread: 181.19 tiles/s
+  batch   32:   4648 tiles/s = 26 CPU threads, max diff 0
+  batch   64:  11606 tiles/s = 64 CPU threads, max diff 0
+  batch  128:  12729 tiles/s = 70 CPU threads, max diff 0
+  batch  256:  13634 tiles/s = 75 CPU threads, max diff 0
+  batch  512:  10331 tiles/s = 57 CPU threads, max diff 0
+  batch 1024:   8366 tiles/s = 46 CPU threads, max diff 0
+B exact L16 K2 n8 finalist, CPU one thread: 180.05 tiles/s
+  batch   32:   4783 tiles/s = 27 CPU threads, max diff 0
+  batch   64:  11633 tiles/s = 65 CPU threads, max diff 0
+  batch  128:  12740 tiles/s = 71 CPU threads, max diff 0
+  batch  256:  13082 tiles/s = 73 CPU threads, max diff 0
+  batch  512:  10228 tiles/s = 57 CPU threads, max diff 0
+  batch 1024:   8365 tiles/s = 46 CPU threads, max diff 0
+B exact L16 K4 mad, CPU one thread: 118.64 tiles/s
+  batch   32:  10809 tiles/s = 91 CPU threads, max diff 0
+  batch   64:  15660 tiles/s = 132 CPU threads, max diff 0
+  batch  128:  18443 tiles/s = 155 CPU threads, max diff 0
+  batch  256:  21071 tiles/s = 178 CPU threads, max diff 0
+  batch  512:  20948 tiles/s = 177 CPU threads, max diff 0
+  batch 1024:  19690 tiles/s = 166 CPU threads, max diff 0
+B exact L20 K2 mad, CPU one thread: 10.94 tiles/s
+  batch    4:    654 tiles/s = 60 CPU threads, max diff 0
+  batch    8:    740 tiles/s = 68 CPU threads, max diff 0
+  batch   16:    799 tiles/s = 73 CPU threads, max diff 0
+  batch   32:    601 tiles/s = 55 CPU threads, max diff 0
+  batch   64:    517 tiles/s = 47 CPU threads, max diff 0
+  batch  128:    527 tiles/s = 48 CPU threads, max diff 0
+B exact L20 K3 mad, CPU one thread: 10.31 tiles/s
+  batch    4:    848 tiles/s = 82 CPU threads, max diff 0
+  batch    8:   1001 tiles/s = 97 CPU threads, max diff 0
+  batch   16:   1074 tiles/s = 104 CPU threads, max diff 0
+  batch   32:   1066 tiles/s = 103 CPU threads, max diff 0
+  batch   64:    863 tiles/s = 84 CPU threads, max diff 0
+  batch  128:    819 tiles/s = 79 CPU threads, max diff 0
+  batch  256:    815 tiles/s = 79 CPU threads, max diff 0
+BENCH DONE
+rc 0

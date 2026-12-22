@@ -1,0 +1,15 @@
+## Tue Dec 22 21:17:41 UTC 2026
+A quick score, CPU one thread: 21766 programs/s
+A quick score, GPU: 2.85e+06 programs/s = 131 CPU threads | check: 7180 scores in both, 0 in only one, max difference 2.5e-05, 0 above 1e-4
+B exact L16 K2 mad, CPU one thread: 180.90 tiles/s
+B exact L16 K2 mad, GPU: 8200 tiles/s = 45 CPU threads | check: 96 tiles, max relative difference 0; K_eff 1.9338 (1024 tiles)
+B exact L16 K2 n8 finalist, CPU one thread: 181.22 tiles/s
+B exact L16 K2 n8 finalist, GPU: 8181 tiles/s = 45 CPU threads | check: 32 tiles, max relative difference 0; K_eff 1.9494 (1024 tiles)
+B exact L16 K4 mad, CPU one thread: 117.93 tiles/s
+B exact L16 K4 mad, GPU: 21278 tiles/s = 180 CPU threads | check: 48 tiles, max relative difference 0; K_eff 3.9054 (1024 tiles)
+B exact L20 K2 mad, CPU one thread: 9.29 tiles/s
+B exact L20 K2 mad, GPU: 516 tiles/s = 56 CPU threads | check: 4 tiles, max relative difference 0; K_eff 1.9474 (128 tiles)
+B exact L20 K3 mad, CPU one thread: 10.41 tiles/s
+B exact L20 K3 mad, GPU: 804 tiles/s = 77 CPU threads | check: 4 tiles, max relative difference 0; K_eff 2.9422 (256 tiles)
+BENCH DONE
+rc 0
