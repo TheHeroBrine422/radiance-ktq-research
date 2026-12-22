@@ -560,7 +560,7 @@ Next free number: **459**.
 | 452 | w466 tracker cleanup (INDEX, TODO, v4 status, paper notes) | docs | n/a | done 12-22 | 12-22 | 12-22 | rows #387, #400–#453 added; TODO rewritten; status blocks | — |
 | 453 | w467a–e claims audit of adopted results (encoder, allocation, healing, evaluation, speed) | evaluation / docs | n/a | done 12-22 | 12-22 | 12-22 | — | — |
 | 454 | w468 finish `ktquant vjp` (backward-pass tool) as a PR; scope a real `qad` command | tooling | none | done 12-22 | 12-22 | 12-22 | — | — |
-| 455 | w469 `ktquant kl` (KL reads: radiance and vjp backends), `tune`, `price` on the shared reader | tooling / allocation | none | running | 12-22 | 12-22 | — | — |
+| 455 | w469 `ktquant kl` (KL reads: radiance and vjp backends), `tune`, `price` on the shared reader | tooling / allocation | none | done 12-22 (review pending) | 12-22 | 12-22 | — | — |
 | 456 | w470 radiance manifest loading + KLD progress ported to 2.12.0, upstream PR text | tooling | none | running | 12-22 | 12-22 | — | — |
 | 457 | w471 inventory of every free value in the pipeline and what needs tuning per model | quantizer / docs | n/a | done 12-22 | 12-22 | 12-22 | 76 values: 36 fixed, 8 derive, 13 tune, 19 need a transfer test; allocation is the largest risk; three encoder defaults differ from what we adopted | — |
 | 458 | w472 what transfers to MoE (Qwen4-35B-A3B) and QAT MoE (nemochonk-nano-95B) | quantizer / evaluation | n/a | planned | 12-22 | 12-22 | — | — |
