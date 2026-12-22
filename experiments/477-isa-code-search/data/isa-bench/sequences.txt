@@ -1,0 +1,72 @@
+32 S:mad instr/unit 4.25 alone 4.92 full 4.66
+32 S:mad-nomask instr/unit 3.25 alone 4.14 full 3.91
+32 S:pkb instr/unit 4.50 alone 6.42 full 6.15
+32 S:pkb-nomask instr/unit 3.50 alone 5.83 full 5.63
+32 S:f16x2-dual instr/unit 3.25 alone 7.88 full 7.85
+32 S:f16x2-single instr/unit 4.00 alone 5.17 full 4.91
+32 S:mix v_sin_f32+0add3 instr/unit 1.00 alone 5.06 full 4.12
+32 S:mix v_sin_f32+1add3 instr/unit 2.00 alone 5.13 full 4.13
+32 S:mix v_sin_f32+3add3 instr/unit 4.00 alone 5.25 full 4.15
+32 S:mix v_sin_f32+4add3 instr/unit 5.00 alone 6.25 full 5.13
+32 S:mix v_sin_f32+6add3 instr/unit 7.00 alone 8.25 full 7.15
+32 S:mix v_log_f32+0add3 instr/unit 1.00 alone 5.06 full 4.12
+32 S:mix v_log_f32+1add3 instr/unit 2.00 alone 5.13 full 4.13
+32 S:mix v_log_f32+3add3 instr/unit 4.00 alone 5.25 full 4.15
+32 S:mix v_log_f32+4add3 instr/unit 5.00 alone 6.25 full 5.13
+32 S:mix v_log_f32+6add3 instr/unit 7.00 alone 8.25 full 7.15
+32 S:mix v_sqrt_f32+0add3 instr/unit 1.00 alone 5.06 full 4.12
+32 S:mix v_sqrt_f32+1add3 instr/unit 2.00 alone 5.13 full 4.13
+32 S:mix v_sqrt_f32+3add3 instr/unit 4.00 alone 5.25 full 4.15
+32 S:mix v_sqrt_f32+4add3 instr/unit 5.00 alone 6.25 full 5.13
+32 S:mix v_sqrt_f32+6add3 instr/unit 7.00 alone 8.25 full 7.15
+32 S:mix v_mul_lo_u32+0add3 instr/unit 1.00 alone 5.06 full 4.12
+32 S:mix v_mul_lo_u32+1add3 instr/unit 2.00 alone 6.25 full 5.13
+32 S:mix v_mul_lo_u32+3add3 instr/unit 4.00 alone 8.25 full 7.15
+32 S:mix v_mul_lo_u32+4add3 instr/unit 5.00 alone 9.25 full 8.15
+32 S:mix v_mul_lo_u32+6add3 instr/unit 7.00 alone 11.25 full 10.14
+32 S:mix v_mul_hi_u32+0add3 instr/unit 1.00 alone 5.06 full 4.12
+32 S:mix v_mul_hi_u32+1add3 instr/unit 2.00 alone 6.25 full 5.13
+32 S:mix v_mul_hi_u32+3add3 instr/unit 4.00 alone 8.25 full 7.15
+32 S:mix v_mul_hi_u32+4add3 instr/unit 5.00 alone 9.25 full 8.15
+32 S:mix v_mul_hi_u32+6add3 instr/unit 7.00 alone 11.25 full 10.14
+32 S:mix v_qsad_pk_u16_u8+0add3 instr/unit 1.00 alone 5.06 full 4.12
+32 S:mix v_qsad_pk_u16_u8+1add3 instr/unit 2.00 alone 6.25 full 5.13
+32 S:mix v_qsad_pk_u16_u8+3add3 instr/unit 4.00 alone 8.25 full 7.15
+32 S:mix v_qsad_pk_u16_u8+4add3 instr/unit 5.00 alone 9.25 full 8.15
+32 S:mix v_qsad_pk_u16_u8+6add3 instr/unit 7.00 alone 11.25 full 10.14
+32 S:mix dot4+mad_u16 instr/unit 2.00 alone 2.63 full 2.07
+64 S:mad instr/unit 4.25 alone 9.45 full 9.38
+64 S:mad-nomask instr/unit 3.25 alone 7.56 full 7.50
+64 S:pkb instr/unit 4.50 alone 9.99 full 9.91
+64 S:pkb-nomask instr/unit 3.50 alone 8.42 full 8.39
+64 S:mix v_sin_f32+0add3 instr/unit 1.00 alone 8.82 full 8.18
+64 S:mix v_sin_f32+1add3 instr/unit 2.00 alone 9.13 full 8.26
+64 S:mix v_sin_f32+3add3 instr/unit 4.00 alone 12.19 full 11.18
+64 S:mix v_sin_f32+4add3 instr/unit 5.00 alone 14.19 full 13.09
+64 S:mix v_sin_f32+6add3 instr/unit 7.00 alone 18.19 full 16.90
+64 S:mix v_log_f32+0add3 instr/unit 1.00 alone 8.82 full 8.18
+64 S:mix v_log_f32+1add3 instr/unit 2.00 alone 9.13 full 8.26
+64 S:mix v_log_f32+3add3 instr/unit 4.00 alone 12.19 full 11.18
+64 S:mix v_log_f32+4add3 instr/unit 5.00 alone 14.19 full 13.09
+64 S:mix v_log_f32+6add3 instr/unit 7.00 alone 18.19 full 16.90
+64 S:mix v_sqrt_f32+0add3 instr/unit 1.00 alone 8.82 full 8.18
+64 S:mix v_sqrt_f32+1add3 instr/unit 2.00 alone 9.13 full 8.26
+64 S:mix v_sqrt_f32+3add3 instr/unit 4.00 alone 12.19 full 11.18
+64 S:mix v_sqrt_f32+4add3 instr/unit 5.00 alone 14.19 full 13.09
+64 S:mix v_sqrt_f32+6add3 instr/unit 7.00 alone 18.19 full 16.90
+64 S:mix v_mul_lo_u32+0add3 instr/unit 1.00 alone 8.82 full 8.18
+64 S:mix v_mul_lo_u32+1add3 instr/unit 2.00 alone 11.19 full 10.27
+64 S:mix v_mul_lo_u32+3add3 instr/unit 4.00 alone 15.19 full 14.28
+64 S:mix v_mul_lo_u32+4add3 instr/unit 5.00 alone 17.19 full 16.28
+64 S:mix v_mul_lo_u32+6add3 instr/unit 7.00 alone 21.19 full 20.28
+64 S:mix v_mul_hi_u32+0add3 instr/unit 1.00 alone 8.82 full 8.18
+64 S:mix v_mul_hi_u32+1add3 instr/unit 2.00 alone 11.19 full 10.27
+64 S:mix v_mul_hi_u32+3add3 instr/unit 4.00 alone 15.19 full 14.28
+64 S:mix v_mul_hi_u32+4add3 instr/unit 5.00 alone 17.19 full 16.28
+64 S:mix v_mul_hi_u32+6add3 instr/unit 7.00 alone 21.19 full 20.28
+64 S:mix v_qsad_pk_u16_u8+0add3 instr/unit 1.00 alone 8.82 full 8.18
+64 S:mix v_qsad_pk_u16_u8+1add3 instr/unit 2.00 alone 11.19 full 10.27
+64 S:mix v_qsad_pk_u16_u8+3add3 instr/unit 4.00 alone 15.19 full 14.28
+64 S:mix v_qsad_pk_u16_u8+4add3 instr/unit 5.00 alone 17.19 full 16.28
+64 S:mix v_qsad_pk_u16_u8+6add3 instr/unit 7.00 alone 21.19 full 20.28
+64 S:mix dot4+mad_u16 instr/unit 2.00 alone 2.63 full 2.15

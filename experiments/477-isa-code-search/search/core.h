@@ -11,6 +11,7 @@
 #include <thread>
 #include <atomic>
 using std::vector; using std::string;
+static int LB = 16;   // state bits
 // terminals: value(t) and what it costs in instructions a weight besides the ops. D4/D4S: byte dot product (each byte +-1 or 0). D8: eight nibbles, two dot products
 // (x is split in two 4-bit parts). F2 / B2: dot2 on halves read as f16 / bf16. E8 / G8: dot4 on bytes read as fp8 (e4m3) / bf8 (e5m2), two dot products.
 // I16 / F16 / B16H: one half as int16 / f16 (a multiply-add). I24: low 24 bits, signed. F32: the word as f32.
@@ -34,9 +35,9 @@ static u32 kconst(char r, u64 &g) {
 }
 static inline bool sel16(int op) { return OI[op].t == T16 || OI[op].t == TPK || op == O_FMAMIX; }
 static void randstep(Step &s, u64 &g) { const OpInfo &I = OI[s.op]; for (int i = 0; i < I.ar; i++) { s.k[i] = kconst(I.role[i], g); if (sel16(s.op)) { const u32 q = rng32(g) & 7; s.sel[i] = s.w[i] == WC ? 2 : s.w[i] == WS ? (q & 1) * 3 : q < 3 ? 0 : q < 5 ? 2 : q == 5 ? 1 : 3; } } s.dsel = rng32(g) & 1; if (s.op == O_PERM && s.w[2] == WC) s.k[2] = kconst('p', g); }
-static const u8 UP[] = {0, 0, 0, 0, 8, 16, 4, 12};
+static const u8 UP[] = {0, 0, 0, 0, 0, 0, 16, 16};   // a clean window at bit 0 or 16 costs one shift / bit-field extract; other places would cost a second instruction (stage 0 of 12-22 still allowed 4, 8, 12: s1climb repairs those)
 static bool usesU32(const Prog &p) { for (int i = 0; i < p.n; i++) for (int j = 0; j < OI[p.s[i].op].ar; j++) if (p.s[i].w[j] == WU) return true; return false; }
-static void randmisc(Prog &p, u64 &g) { p.up = UP[rng32(g) & 7]; p.rev = rng32(g) & 1; p.tw = 15; p.ts = 0; if (rng32(g) % 4 == 0) p.ts = rng32(g) & 15; if (rng32(g) % 12 == 0) p.tw = rng32(g) & 15; if (!p.tw) p.tw = 15; p.sty = rng32(g) % 5; }
+static void randmisc(Prog &p, u64 &g) { p.up = UP[rng32(g) & 7]; p.rev = rng32(g) & 1; p.tw = 15; p.ts = 0; if (rng32(g) % 4 == 0) p.ts = rng32(g) & 15; if (rng32(g) % 12 == 0) p.tw = rng32(g) & 15; if (!p.tw) p.tw = 15; p.sty = rng32(g) % (LB > 16 ? 9 : 5); }
 static void randprog(Prog &p, u64 &g) { for (int i = 0; i < p.n; i++) randstep(p.s[i], g); randmisc(p, g); }
 static u32 mutk(char r, u32 k, u64 &g) {
   const u32 q = rng32(g) % 10; auto R = [&]() { return rng32(g); };
@@ -47,21 +48,21 @@ static u32 mutk(char r, u32 k, u64 &g) {
 }
 static void mutate(Prog &p, u64 &g) {
   const u32 q = rng32(g) % 16;
-  if (q == 0) p.up = UP[rng32(g) & 7]; else if (q == 1) p.rev ^= 1; else if (q == 2 && (p.term == D4 || p.term == D4S)) { if (rng32(g) % 3) p.ts ^= 1 << (rng32(g) & 3); else { p.tw ^= 1 << (rng32(g) & 3); if (!p.tw) p.tw = 15; } } else if (q == 3) p.sty = rng32(g) % 5;
+  if (q == 0) p.up = UP[rng32(g) & 7]; else if (q == 1) p.rev ^= 1; else if (q == 2 && (p.term == D4 || p.term == D4S)) { if (rng32(g) % 3) p.ts ^= 1 << (rng32(g) & 3); else { p.tw ^= 1 << (rng32(g) & 3); if (!p.tw) p.tw = 15; } } else if (q == 3) p.sty = rng32(g) % (LB > 16 ? 9 : 5);
   else { Step &s = p.s[rng32(g) % p.n]; const OpInfo &I = OI[s.op]; int c[3], nc = 0; for (int i = 0; i < I.ar; i++) if (s.w[i] == WC && I.role[i] != 'x') c[nc++] = i;
     if (sel16(s.op) && (nc == 0 || rng32(g) % 5 == 0)) { const int i = rng32(g) % I.ar; if (s.w[i] != WC) s.sel[i] = s.w[i] == WS ? s.sel[i] ^ 3 : rng32(g) & 3; else if (I.t == T16) s.dsel ^= 1; } else if (nc) { const int i = c[rng32(g) % nc]; s.k[i] = mutk(I.role[i], s.k[i], g); } }
 }
 // ---- states and evaluation
-struct States { vector<u32> u, ur; int n = 0; void set(const vector<u32> &x) { u = x; n = (int)x.size(); ur.resize(n); for (int i = 0; i < n; i++) ur[i] = rev32(x[i]) >> 16; } };
+struct States { vector<u32> u, ur; int n = 0; void set(const vector<u32> &x) { u = x; n = (int)x.size(); ur.resize(n); for (int i = 0; i < n; i++) ur[i] = rev32(x[i]) >> (32 - LB); } };
 struct Buf { vector<u32> U, S, T[3]; vector<float> v; vector<i16> q; void init(int n) { U.resize(n); S.resize(n); for (auto &t : T) t.resize(n); v.resize(n); q.resize(n); } };
 static inline float fp8(u32 b) { const u32 e = b >> 3 & 15, m = b & 7; const float a = e ? (float)(8 + m) * exp2f((float)e - 1) : (float)m; return b & 128 ? -a : a; } static inline float bf8(u32 b) { const u32 e = b >> 2 & 31, m = b & 3; const float a = e == 31 ? NAN : e ? (float)(4 + m) * exp2f((float)e - 1) : (float)m; return b & 128 ? -a : a; }
 static float FP8T[256], BF8T[256]; static struct IniT { IniT() { for (int i = 0; i < 256; i++) FP8T[i] = fp8(i), BF8T[i] = (i >> 2 & 31) == 31 ? 1e30f : bf8(i); } } initT;
 // run a program on st; b.v = the values. kn: for sdx, the bits read by the next position (S's byte sits that much lower)
 static void values(const Prog &p, const States &st, Buf &b, int n, int sshift = 8) {
-  const u32 *src = p.rev ? st.ur.data() : st.u.data(); const int up = p.up; u32 *U = b.U.data(); for (int i = 0; i < n; i++) U[i] = src[i] << up;
-  bool us = false; for (int i = 0; i < p.n; i++) for (int j = 0; j < 3; j++) us |= p.s[i].w[j] == WS; if (us) { const int ty = p.sty, sh = p.sdx ? sshift : 8; u32 *S = b.S.data(); for (int i = 0; i < n; i++) { const u32 o = src[i] >> sh & 255, lo = src[i] & 255; const u32 s = o | (ty == 1 ? o << 8 : ty == 2 ? lo << 8 : ty == 3 ? (o >> 7) * 0xFF00 : ty == 4 ? 0xFF00 : 0); S[i] = s | s << 16; } }
+  const u32 *src = p.rev ? st.ur.data() : st.u.data(); const int up = p.up; u32 *U = b.U.data(); for (int i = 0; i < n; i++) U[i] = src[i] << (up == 16 ? 32 - LB : up);
+  bool us = false; for (int i = 0; i < p.n; i++) for (int j = 0; j < 3; j++) us |= p.s[i].w[j] == WS; if (us) { const int ty = p.sty, sh = p.sdx ? sshift : 8; u32 *S = b.S.data(); for (int i = 0; i < n; i++) { const u32 o = src[i] >> sh & 255, lo = src[i] & 255, o2 = src[i] >> 12 & 255, o3 = src[i] >> 16 & 255; const u32 s = ty == 5 ? (o | o2 << 8) : ty == 6 ? (o | o3 << 8) : ty == 7 ? (o3 | lo << 8) : ty == 8 ? (o3 | o << 8) : o | (ty == 1 ? o << 8 : ty == 2 ? lo << 8 : ty == 3 ? (o >> 7) * 0xFF00 : ty == 4 ? 0xFF00 : 0); S[i] = s | s << 16; } }
   const u32 *W[6] = {0, U, b.S.data(), b.T[0].data(), b.T[1].data(), b.T[2].data()};
-  for (int i = 0; i < p.n; i++) { const Step &s = p.s[i]; Opd o[3]; for (int j = 0; j < 3; j++) o[j] = {W[s.w[j]], s.k[j], s.sel[j]}; static const vector<u32> zero(65536 * 16, 0); exec(s.op, b.T[i].data(), o[0], o[1], o[2], s.old == WC ? zero.data() : W[s.old], s.dsel, n); }
+  for (int i = 0; i < p.n; i++) { const Step &s = p.s[i]; Opd o[3]; for (int j = 0; j < 3; j++) o[j] = {W[s.w[j]], s.k[j], s.sel[j]}; static const vector<u32> zero((size_t)1 << std::max(LB, 16), 0); exec(s.op, b.T[i].data(), o[0], o[1], o[2], s.old == WC ? zero.data() : W[s.old], s.dsel, n); }
   const u32 *t = b.T[p.n - 1].data(); float *v = b.v.data();
   switch (p.term) {
     case D4: { u32 add = 0, m = 0; for (int j = 0; j < 4; j++) { if (p.tw >> j & 1) m |= 255u << (8 * j); if (p.ts >> j & 1) add |= 255u << (8 * j); } for (int i = 0; i < n; i++) { const u32 h = (t[i] ^ add) & m; const u32 e = (h & 0x00FF00FF) + (h >> 8 & 0x00FF00FF); v[i] = (float)(int)((e & 0xFFFF) + (e >> 16)); } } break;
@@ -91,7 +92,7 @@ static double marg(const Rate1 &R, const float *h) { double t = 0; const int nx 
 // the sample: NB blocks of 16 successors (branch) and NB of 16 predecessors (merge), of random memories
 struct Samp { States st; int nb; vector<u16> pi, pj; vector<int> off; vector<int> rk; };   // pairs per block for rates k = 2, 3, 4 (1.. 5)
 struct Eval1 { Samp S; Buf b; vector<Rate1> R; vector<vector<std::pair<u8, u8>>> pr; int NB = 256; vector<u32> perm;
-  void init(const vector<double> &Ks, u64 seed, const vector<double> &cd, const vector<double> &cm) { R.resize(Ks.size()); for (size_t i = 0; i < Ks.size(); i++) rate1(R[i], Ks[i], cd[i], cm[i]); vector<u32> s; std::mt19937 g(seed); for (int i = 0; i < NB; i++) { const u32 m = g() & 0xFFF; for (u32 r = 0; r < 16; r++) s.push_back(m << 4 | r); } for (int i = 0; i < NB; i++) { const u32 m = g() & 0xFFF; for (u32 r = 0; r < 16; r++) s.push_back(r << 12 | m); } S.st.set(s); b.init((int)s.size());
+  void init(const vector<double> &Ks, u64 seed, const vector<double> &cd, const vector<double> &cm) { R.resize(Ks.size()); for (size_t i = 0; i < Ks.size(); i++) rate1(R[i], Ks[i], cd[i], cm[i]); vector<u32> s; std::mt19937 g(seed); for (int i = 0; i < NB; i++) { const u32 m = g() & ((1u << (LB - 4)) - 1); for (u32 r = 0; r < 16; r++) s.push_back(m << 4 | r); } for (int i = 0; i < NB; i++) { const u32 m = g() & ((1u << (LB - 4)) - 1); for (u32 r = 0; r < 16; r++) s.push_back(r << (LB - 4) | m); } S.st.set(s); b.init((int)s.size());
     pr.resize(Ks.size()); for (size_t i = 0; i < Ks.size(); i++) { const int k = R[i].k; vector<std::pair<u8, u8>> P, M; for (int a = 0; a < 16; a++) for (int c = a + 1; c < 16; c++) if (k >= 4 || a >> k == c >> k) P.push_back({(u8)a, (u8)c}); std::shuffle(P.begin(), P.end(), g); if (P.size() > 28) P.resize(28); pr[i] = P; } }
   // -> fills sc[r]; false = rejected by the value distribution at every rate
   bool eval(const Prog &p, float *sc, const float *cut = 0) {

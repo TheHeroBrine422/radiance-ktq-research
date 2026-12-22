@@ -4,7 +4,8 @@ A: short climb of the best NA structures; B: three longer climbs for the best NB
 F: the best 12, 4,096 tiles of seed 777 (used for nothing else)."""
 import sys, os, glob, re, subprocess
 NP, CL, KS = sys.argv[1], sys.argv[2], sys.argv[3].split(","); NA, NB, ND = [int(x) for x in (sys.argv[4:7] + ["3000", "400", "30"][len(sys.argv[4:7]):])]
-SLOW = re.compile(r"MULLO32|MULHI32|MULHII32|SINF|LOGF|EXPF|SQRTF|RCPF"); os.makedirs("r1", exist_ok=True); B = os.environ.get("ISEARCH", "./isearch")
+SLOW = re.compile(r"MULLO32|MULHI32|MULHII32")   # four issue slots each (measured); sin, log, exp, sqrt, rcp take one
+os.makedirs("r1", exist_ok=True); B = os.environ.get("ISEARCH", "./isearch")
 def run(mode, inp, out, *a):
     if not os.path.exists(out):
         with open(out + ".in", "w") as f: f.write("\n".join(inp) + "\n")
@@ -22,7 +23,7 @@ for K in KS:
     for f in sorted(glob.glob(f"r/{CL}_*.txt") + glob.glob(f"r/{CL}.txt") + (glob.glob("r/L1d8.txt") if CL == "L1" else [])):
         for l in open(f):
             if l[0] in pk: c = l.rstrip("\n").split("\t"); rows += [c] if not SLOW.search(c[2]) else []
-    A = best(rows, 1, 2, NA); a = run("climb", [f"{c[2]}\t{c[3]}" for c in A], P + "A", f"K={K}", "it=250", "rs=1", "nx=6"); print(K, CL, "pool", len(rows), "structures climbed", len(A), "best score", min(float(x[0]) for x in a), flush=True)
+    rows = run("s1climb", [f"{c[2]}\t{c[3]}" for c in best(rows, 1, 2, 60000)], P + "0", f"K={K}", "nh=400"); A = best(rows, 1, 2, NA); a = run("climb", [f"{c[2]}\t{c[3]}" for c in A], P + "A", f"K={K}", "it=250", "rs=1", "nx=6"); print(K, CL, "pool", len(rows), "structures climbed", len(A), "best score", min(float(x[0]) for x in a), flush=True)
     b = run("climb", [f"{c[2]}\t{c[3]}" for c in best(a, 0, 2, NB)], P + "B", f"K={K}", "it=1500", "rs=3", "nx=10", "top=2")
     pick = lambda rows, n, per: [f"{c[0]}\t{c[2]}\t{c[3]}" for c in best(rows, 0, 2, n, per)]
     c1 = run("keff", pick(a + b, 600, 3), P + "C1", f"K={K}", "nt=256", "own=1"); ex = lambda r, n, per: [f"{x[3]}\t{x[4]}\t{x[5]}" for x in best(r, 0, 4, n, per, True)]

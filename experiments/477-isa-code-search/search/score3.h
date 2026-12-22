@@ -2,7 +2,7 @@
 // for any value table (grid of 512 levels). Phases: 1 for integer rates, 2 when the bits a step or the table alternate.
 #pragma once
 #include "core.h"
-struct Eval3 { double K; int NP = 1; int kp[2]; Rate1 R; vector<float> X, A, C, W1_, W2_; vector<i16> q[2]; static constexpr u32 S = 65536; static constexpr int L = 16; double cd, cm;
+struct Eval3 { double K; int NP = 1; int kp[2]; Rate1 R; vector<float> X, A, C, W1_, W2_; vector<i16> q[2]; const u32 S = 1u << LB; const int L = LB; double cd, cm;
   void init(double K_, int np) { K = K_; static const double ks[] = {1, 1.5, 2, 2.5, 3, 3.5, 4, 5}, c1[] = {.013, .0145, .0145, .013, .0115, .011, .0101, .010}, c2[] = {.012, .012, .012, .010, .008, .0095, .0113, .011}; int i = 0; while (i < 7 && ks[i] < K - 1e-9) i++; cd = c1[i]; cm = c2[i]; rate1(R, K, cd, cm); const int k = (int)K; const bool fr = K != k; NP = std::max(np, fr ? 2 : 1); kp[0] = k; kp[1] = fr ? k + 1 : k; A.resize(S); C.resize(S); W1_.resize(S); W2_.resize(S); for (auto &z : q) z.resize(S); }
   void newx(u64 seed, int nx) { std::mt19937_64 g(seed); std::normal_distribution<double> N; X.resize(nx * 3); for (auto &x : X) x = (float)N(g); }
   // quantise values -> q[ph]; false if degenerate
@@ -10,7 +10,7 @@ struct Eval3 { double K; int NP = 1; int kp[2]; Rate1 R; vector<float> X, A, C, 
   bool quant(const float *v, int ph) { double s = 0; for (u32 i = 0; i < S; i++) s += v[i]; const float mu = (float)(s / S); if (!std::isfinite(mu)) return false; double s2 = 0; for (u32 i = 0; i < S; i++) { const float d = v[i] - mu; s2 += d * d; } s2 /= S; if (!(s2 > 0) || !std::isfinite(s2)) return false; const float f = (float)(QS / sqrt(s2)); i16 *z = q[ph].data(); for (u32 i = 0; i < S; i++) { const float y = std::min(std::max((v[i] - mu) * f + NQ / 2, 0.f), NQ - 1.f); z[i] = (i16)(int)(y + .5f); } return true; }
   float hh[2][NQ];
   double score(double cut, double *parts = 0) {
-    alignas(64) float h[NQ]; double m = 0; for (int p = 0; p < NP; p++) { int hc[NQ] = {0}; for (u32 i = 0; i < S; i++) hc[q[p][i]]++; for (int i = 0; i < NQ; i++) hh[p][i] = h[i] = hc[i] / 65536.f; m += marg(R, h) / NP; } if (m > cut + .06) return 9; const int nx = (int)X.size() / 3; const double b = 1 / (4 * R.D); double Dp[2] = {0}, Gp[2] = {0};
+    alignas(64) float h[NQ]; double m = 0; for (int p = 0; p < NP; p++) { int hc[NQ] = {0}; for (u32 i = 0; i < S; i++) hc[q[p][i]]++; for (int i = 0; i < NQ; i++) hh[p][i] = h[i] = hc[i] / (float)S; m += marg(R, h) / NP; } if (m > cut + .06) return 9; const int nx = (int)X.size() / 3; const double b = 1 / (4 * R.D); double Dp[2] = {0}, Gp[2] = {0};
     for (int it = 0; it < nx; it++) { const int ph = it % NP; alignas(64) float tb[3][NQ]; const i16 *Q[3];
       for (int j = 0; j < 3; j++) { const int pj = (ph + j) % NP; Q[j] = q[pj].data(); const float x = X[it * 3 + j]; float e0 = 1e9f; double z = 0; float e[NQ]; for (int i = 0; i < NQ; i++) { const float d = x - (i - NQ / 2) / QS * (float)R.sc; e[i] = d * d * (float)b; if (hh[pj][i] > 0) e0 = std::min(e0, e[i]); } for (int i = 0; i < NQ; i++) { tb[j][i] = expf(std::max(e0 - e[i], -80.f)); z += hh[pj][i] * tb[j][i]; } const float iz = (float)(1 / z); for (int i = 0; i < NQ; i++) tb[j][i] *= iz; }
       const int k0 = kp[ph], k1 = kp[(ph + 1) % NP], k2 = kp[(ph + 2) % NP], k3 = kp[(ph + 3) % NP]; float *a = A.data(), *c = C.data();
@@ -27,4 +27,4 @@ struct Eval3 { double K; int NP = 1; int kp[2]; Rate1 R; vector<float> X, A, C, 
   int tv(const Prog &p) const { return p.sdx ? 2 : 1; }
   bool load(const Prog &p, const States &st, Buf &b) { const int t = tv(p); for (int h = 0; h < NP; h++) { if (t == 1 && h) { q[1] = q[0]; continue; } values(p, st, b, S, t == 2 && h == 0 ? 8 - kp[1 % NP] : 8); if (!quant(b.v.data(), h)) return false; } return true; }
 };
-static States &allstates() { static States s = [] { vector<u32> a(65536); for (u32 i = 0; i < 65536; i++) a[i] = i; States t; t.set(a); return t; }(); return s; }
+static States &allstates() { static States s = [] { vector<u32> a((size_t)1 << LB); for (u32 i = 0; i < (1u << LB); i++) a[i] = i; States t; t.set(a); return t; }(); return s; }
