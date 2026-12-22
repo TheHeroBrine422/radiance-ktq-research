@@ -24,4 +24,4 @@ mad's values are integers within -122 .. 121 with a standard deviation of 37 ste
 | 8 | 6.733 | 7.037 | 0.656 [0.641, 0.670] | +0.304 |
 
 int8 (round to nearest): a scale per 256 / 128 / 64 / 32 inputs (8.0625 / 8.125 / 8.25 / 8.5 bpw) 7.171 / 7.275 / 7.398 / 7.548 eff. bits; per (row, 128 inputs) x per (128 outputs, input) (8.25 bpw) 7.313.
-Reading: K 7 + block scales (7.125 bpw) is 0.04 bit above the straight line between K 7 and int8; K 8 + block scales loses to int8 at the same size. K 5-6 agrees with the negative real-tensor tests (#95, #110).
+Reading, at equal size against a mix of K 7 and int8 tensors (errors averaged, the right way to mix): 7.125 bpw 0.926x the error (+0.06 bit), 7.625 bpw 0.966x; against K 6.125 at 6.125 bpw 1.135x (worse); K 8 + block scales loses to int8 at the same size. K 5-6 agrees with the negative real-tensor tests (#95, #110).
