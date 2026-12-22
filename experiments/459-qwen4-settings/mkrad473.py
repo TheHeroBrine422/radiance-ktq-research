@@ -2,7 +2,7 @@
 """mkrad473.py K -- (box2, CPU) the level's container: 40 trunk layers from level-K<k>, the head at K 4 in both levels, everything else (hyper-connections, router, indexer, PLE table, GDN a / b, embedding, vision) bf16 as in the reference; no MTP."""
 import json, os, subprocess, sys
 from safetensors import safe_open
-W = "/hero/q27/w473"; K = sys.argv[1]; D = f"{W}/enc/level-K{K}"; out = f"{W}/rad/K{K}.rad"; CK = "/hero/q27/w387/ckpt-q4"; SDK = "/hero/q27/w463/sdk2120"; HOME = "/hero/q27/w463/home-main"
+W = os.environ.get("W473", "/hero/q27/w473"); K = sys.argv[1]; D = f"{W}/enc/level-K{K}"; out = f"{W}/rad/K{K}.rad"; CK = "/hero/q27/w387/ckpt-q4"; SDK = "/hero/q27/w463/sdk2120"; HOME = "/hero/q27/w463/home-main"
 if os.path.exists(out + ".done"): sys.exit("have " + out)
 if not os.path.lexists(D + "/head.safetensors"): os.symlink(f"{W}/enc/level-K4/head.safetensors", D + "/head.safetensors")
 wm = {}

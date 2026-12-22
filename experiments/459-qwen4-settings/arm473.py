@@ -7,7 +7,7 @@ import numpy as np
 from safetensors import safe_open
 sys.path.insert(0, "/hero/q27/w473/code/ktqkl")
 from rad import Rad
-W = "/hero/q27/w473"; K, ARM = sys.argv[1:3]; path = f"{W}/rad/K{K}.rad"; p = ARM.split("-j"); seed = int(p[1]) if len(p) > 1 else None
+W = os.environ.get("W473", "/hero/q27/w473"); K, ARM = sys.argv[1:3]; path = f"{W}/rad/K{K}.rad"; p = ARM.split("-j"); seed = int(p[1]) if len(p) > 1 else None
 i = p[0].index("-"); refit = p[0][:i]; rest = p[0][i + 1:]; j = rest.index("-"); sw = rest[:j]; al = rest[j + 1:].split("_"); assert refit in ("on", "off") and len(al) == 3
 beta = None if sw == "none" else float(sw); R = Rad(path); fd = os.open(path, os.O_RDWR); rng = np.random.default_rng(seed); chk = path + ".codes-ok"; changed = collections.Counter(); total = collections.Counter(); H = {}
 FAM = {"attn_qg": ["self_attn.q_proj"], "attn_k": ["self_attn.k_proj"], "attn_v": ["self_attn.v_proj"], "attn_output": ["self_attn.o_proj"], "ssm_qkv": ["linear_attn.in_proj_qkv"], "ssm_z": ["linear_attn.in_proj_z"], "ssm_out": ["linear_attn.out_proj"]}
