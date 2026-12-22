@@ -7,6 +7,12 @@ to see where improvement chances are; the candidate details live in `v4.md` §5 
 **Updated 12-10 (w337):** folds in INDEX #295–#321 and LOG 12-07 → 12-10. The consolidated plan (quality stack, the FTR recipe, the MoE side, B-list changes) is
 [`v4.md`](v4.md) §0; this page keeps the per-step map. Labels are the INDEX labels, nothing stronger.
 
+**Status 12-22 (w466):** adopted / dropped / open since 12-10 are listed in [`v4.md`](v4.md) §0 (status block). The diagrams and per-step notes below are older. Changes to read into them:
+- *Encode:* keptn's `ktquant` is the KTQ-V2 encoder path; int8 (stock records) is the top level above K7; `psp=fast` is in review (PR #12); swj needs real activation rows, which radiance's calibration tap can now write.
+- *Allocation:* f2s and gradient prices are negative as allocators (#313, #342); RCO is parked (#375); the price model (#354) and a `ktquant price` stage (#393) are built but not used.
+- *Healing:* V1.1-style scale QAD stays the baseline; FTR has no measured gain over it at 2M rows / 8k cap (#380), long context untested; Qronos negative (#358).
+- *Evaluation:* per-tensor proxy error is a guard only (#448); frozen-codes KL (#443) and layer-local error (#445) are the new tools.
+
 **Status labels:**
 - **measured** = an INDEX entry with a CI.
 - **unconfirmed** = positive but not yet confirmed (one slice / seed).
