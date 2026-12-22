@@ -35,12 +35,14 @@ int main(int c, char** v) {
   printf("%s / %s / %s\n%-8s %6s %6s %5s  %-7s %10s\n", nar->name, til->name, q->name, "shape", "N", "K", "M", "mode", "us_med");
   for (auto& s : S) { if (!only.empty() && only.find("," + s.n + ",") == std::string::npos) continue; if (only.empty() && s.n == "head") continue;
     const int64_t N = s.N, K = s.K; RadEncoding e = rad_enc_affine(RAD_I8, RAD_BF16, 1, G); rad_enc_copy_str(e.transform, "fwht128");
+    std::vector<uint8_t> u8((size_t)N * (K / G), 255); std::vector<uint16_t> s2((size_t)N, 0x3800);   // IQ8R: u8 a (row, 256) under a bf16 a row
+    if (G == 256) { rad_enc_clear(&e); rad_enc_copy_str(e.scheme, "affine"); rad_enc_copy_str(e.transform, "fwht128"); rad_enc_add_plane(&e, "codes", RAD_I8, 1, 1); rad_enc_add_plane(&e, "scale", RAD_U8, 1, G); rad_enc_add_plane(&e, "scale.1", RAD_BF16, 1, 0); }
     std::vector<int8_t> w((size_t)N * K); for (size_t i = 0; i + 4 <= w.size(); i += 4) { uint32_t x = rnd(); memcpy(&w[i], &x, 4); } for (auto& x : w) if (x == -128) x = 0;
     std::vector<uint16_t> ws((size_t)N * (K / G), 0x3800);
     RadParam wp[5] = {RAD_INT("M", 1), RAD_INT("N", N), RAD_INT("K", K), RAD_INT("group", G), RAD_STR("dtype", "i8a8h")};
     void* dv[2]; RadLayout L[2]; std::vector<void*> cold;
-    for (int o = 0; o < 2; o++) { RadTensor p = o ? T2(ws.data(), RAD_BF16, N, K / G) : T2(w.data(), RAD_I8, N, K); int sel = o; int rc = til->layout(wp, 5, 2 + o, &e, &sel, &p, 1, &L[o]);
-      if (rc) { fprintf(stderr, "layout opd %d rc %d\n", 2 + o, rc); return 2; } std::vector<char> b(L[o].bytes); if (til->relayout) { rc = til->relayout(wp, 5, 2 + o, &e, &sel, &p, 1, b.data(), L[o].bytes); if (rc) { fprintf(stderr, "relayout rc %d\n", rc); return 2; } }
+    for (int o = 0; o < 2; o++) { const int np = o && G == 256 ? 2 : 1; RadTensor p[2] = {!o ? T2(w.data(), RAD_I8, N, K) : np == 2 ? T2(u8.data(), RAD_U8, N, K / G) : T2(ws.data(), RAD_BF16, N, K / G), T2(s2.data(), RAD_BF16, N, 1)}; int sel[2] = {o, 2}; int rc = til->layout(wp, 5, 2 + o, &e, sel, p, np, &L[o]);
+      if (rc) { fprintf(stderr, "layout opd %d rc %d\n", 2 + o, rc); return 2; } std::vector<char> b(L[o].bytes); if (til->relayout) { rc = til->relayout(wp, 5, 2 + o, &e, sel, p, np, b.data(), L[o].bytes); if (rc) { fprintf(stderr, "relayout rc %d\n", rc); return 2; } }
       H(hipMalloc(&dv[o], b.size())); H(hipMemcpy(dv[o], b.data(), b.size(), hipMemcpyHostToDevice));
       if (!o) { cold.push_back(dv[0]); for (size_t t = b.size(); t < (256u << 20); t += b.size()) { void* x; H(hipMalloc(&x, b.size())); H(hipMemcpy(x, dv[0], b.size(), hipMemcpyDeviceToDevice)); cold.push_back(x); } } }
     const int Mx = *std::max_element(Ms.begin(), Ms.end()); void *x, *aq, *as, *y; H(hipMalloc(&x, (size_t)Mx * K * 2)); H(hipMalloc(&aq, (size_t)Mx * K)); H(hipMalloc(&as, (size_t)Mx * (K / G) * 4)); H(hipMalloc(&y, (size_t)Mx * N * 2));

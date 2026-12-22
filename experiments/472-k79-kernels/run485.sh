@@ -5,7 +5,7 @@ W=/hero/q27/w485; R=$W/res; mkdir -p $R; L=/data/q27/locks; G=/data/q27/queue/sl
 export PATH=/opt/rocm-10.1/bin:/usr/local/bin:/usr/bin:/bin LD_LIBRARY_PATH=/opt/rocm-10.1/lib:/data/q27/ffmpeg-libs; ulimit -n 65536
 if [ ! -d $W/home ]; then cp -rs /hero/q27/w463/home-main $W/home.p; for f in kernels/ktqi.so architectures/qwen35_ktq.so; do rm $W/home.p/$f; done; cp $W/b1/radiance_home/kernels/ktqi.so $W/home.p/kernels/; cp $W/bq/radiance_home/architectures/qwen35_ktq.so $W/home.p/architectures/; mv $W/home.p $W/home; fi
 rad() { case $1 in base|main) echo $B;; *) echo $W/mix/$1.rad;; esac; }; home() { [ $1 = main ] && echo /hero/q27/w463/home-main || echo $W/home; }
-cardrun() { while :; do for c in 2 3; do exec 8>$L/card$c.lock; if flock -n 8; then CARD=$c; [ $(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo) -ge 30 ] && { s=$(date +%s); "$@"; echo "$* card $c rc $? hold $(( $(date +%s)-s )) s $(date -u +%T)" >> $R/holds.txt; exec 8>&-; return; }; fi; exec 8>&-; done; sleep 5; done; }
+cardrun() { while :; do for c in 3 2; do exec 8>$L/card$c.lock; if flock -w 1200 8; then CARD=$c; [ $(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo) -ge 30 ] && { s=$(date +%s); "$@"; echo "$* card $c rc $? hold $(( $(date +%s)-s )) s $(date -u +%T)" >> $R/holds.txt; exec 8>&-; return; }; fi; exec 8>&-; done; sleep 5; done; }
 read1() { o=$R/kl-$1; cat > $o.yaml <<Y
 memory:
   host-headroom-mib: 8192
