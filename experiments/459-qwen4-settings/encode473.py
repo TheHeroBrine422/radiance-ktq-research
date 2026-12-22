@@ -111,7 +111,8 @@ def layer(L):
         plain(o, f"{pre}.linear_attn.out_proj", f"blk.{L}.ssm_out.input")
     clock("trunk", t00); t0 = time.time()
     X = torch.from_numpy(np.fromfile(f"{CAP}/raw/blk_{L}.x.bin", np.int16)).view(torch.bfloat16).reshape(-1, E).to(dev); N = len(X); t = torch.arange(N, device=dev); ho = (t >> 13) % 8 == 7; R = load(f"{pre}.mlp.gate.weight").float().to(dev)
-    ids = torch.cat([(X[i:i + 65536].float() @ R.T).topk(TOP, 1).indices for i in range(0, N, 65536)]); fit = torch.nonzero(~ho).flatten(); rng = torch.Generator(device=dev).manual_seed(473 + L)
+    # radiance's router: bf16 logits, ties to the lower expert index
+    ids = torch.cat([(X[i:i + 65536].float() @ R.T).bfloat16().float().sort(dim=1, descending=True, stable=True).indices[:, :TOP] for i in range(0, N, 65536)]); fit = torch.nonzero(~ho).flatten(); rng = torch.Generator(device=dev).manual_seed(473 + L)
     Hp = torch.zeros((E, E), dtype=torch.float64, device=dev)
     for i in range(0, len(fit), 1 << 16): x = X[fit[i:i + (1 << 16)]].float(); Hp += (x.T @ x).double()
     Hp = ((Hp + Hp.T) / 2 / len(fit))[None]; order = torch.argsort(ids.flatten() * (1 << 24) + t.repeat_interleave(TOP)); own = order // TOP; c = torch.bincount(ids.flatten(), minlength=256).tolist(); of = np.concatenate([[0], np.cumsum(c)])
@@ -125,8 +126,8 @@ def layer(L):
     Hown = torch.stack([own_h(GU[e, :F], GU[e, F:], rows[e]) for e in range(256)]); nr = torch.tensor([len(r) for r in rows], dtype=torch.float64, device=dev); Hpool = Hown.sum(0) / nr.sum(); pr = (512 / (512 + nr)).clamp_min(.05)[:, None, None]
     Hdn = pr * Hpool + (1 - pr) * Hown / nr.clamp_min(1)[:, None, None]; clock("stats", t0)
     json.dump({"layer": L, "tokens": N, "fit_tokens": len(fit), "rows_all": c, "rows_fit": [len(r) for r in rows]}, open(f"{OUT}/rows-{L:02d}.json", "w"))
-    if TEST:      # my recomputed routing and activations against radiance's own per-expert Grams
-        for e in range(NE):
+    if TEST or L % 8 == 3:      # my recomputed routing and activations against radiance's own per-expert Grams
+        for e in range(min(NE, 6)):
             for rk in range(4):
                 p = f"{CAP}/gram/gram.r{rk}.blk.{L}.ffn_down_exps.{e}.bin"
                 if os.path.exists(p): b = open(p, "rb").read(32); G = torch.from_numpy(np.fromfile(p, np.float32, offset=32).reshape(F, F)).double().to(dev); break
