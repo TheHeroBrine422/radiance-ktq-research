@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """gen.py ISA.json CLANG OUTDIR WAVE(32|64): one assembly kernel per instruction form, kept if the assembler takes it. OUT: k<W>.s, k<W>.json (names in order).
 Forms: <NAME>:ind (sources never written), :dep (first source = the last result), :lit (a 32-bit literal as one source, independent), :sb (sources in one VGPR bank);
-P:<X>+<Y> dual-issue pairs (wave32), S:<name> handwritten sequences (cost reported a weight)."""
+P:<X>+<Y> dual-issue pairs (wave32), S:<name> (only these with a fifth argument) handwritten sequences (cost reported a weight)."""
 import sys, json, re, subprocess, os, tempfile
 isa = json.load(open(sys.argv[1])); CL = sys.argv[2]; OUT = sys.argv[3]; W = int(sys.argv[4]); os.makedirs(OUT, exist_ok=True); U = 128
 SKIP = re.compile(r'V_(NOP|PIPEFLUSH|READ|WRITELANE|MOVREL|SWAPREL|PERMLANE|INTERP|DIV_|S_|CMPX|DUAL)|SWMMAC')
@@ -51,28 +51,45 @@ def pairs():
 def seqs():
     """whole decode + dot loops for a run of 4 weights: stream words in v1..v4, activations v5..v8 (bytes or f16 pairs), constants v9..v12 / literals, accumulators v13, v14"""
     def S(name, f, nw=4):
-        L = []
-        for c in range(16): L += f(16 + (c % 6) * 10, c)
+        L = []   # two runs interleaved, so that a result is used at least 5 instructions later wherever a run has 4 weights in flight
+        for c in range(0, 16, 2):
+            a, b = f(16 + (c % 6) * 10, c), f(16 + ((c + 1) % 6) * 10, c + 1); g = [1] + [4] * 9; i = 0
+            while i < len(a): k = 1 if i == 0 else 4; L += a[i:i+k] + b[i:i+k]; i += k
         return f"S:{name}", 16 * nw, L
     sh = lambda i: (3 - i) * 2
-    A = 0xD0474B
-    acc = lambda i: 13 + (i & 1)
-    mad = lambda b, c: [f"v_alignbit_b32 v{b+8}, v1, v2, {2 + c % 8}"] + [f"v_bfe_u32 v{b+i}, v{b+8}, {sh(i)}, 16" for i in range(4)] + [f"v_mad_u32_u24 v{b+i}, v{b+i}, v9, v10" for i in range(4)] + [f"v_and_b32 v{b+i}, 0x3f3f3f3f, v{b+i}" for i in range(4)] + [f"v_dot4_i32_iu8 v{acc(i)}, v{b+i}, v{5+i}, v{acc(i)} neg_lo:[0,1,0]" for i in range(4)]
+    A = 0xD0474B; AC = [0]
+    def D4(h, i): a = acc(i); return f"v_dot4_i32_iu8 v{a}, v{h}, v{5+i}, v{a} neg_lo:[0,1,0]"
+    def D2(h, i): a = acc(i); return f"v_dot2_f32_f16 v{a}, v{h}, v{5+i}, v{a}"
+    def acc2(i): AC[0] = (AC[0] + 2) % 16; return 80 + (AC[0] & 14) + (1 - (i & 1))
+    def acc(i): AC[0] = (AC[0] + 1) % 16; return 80 + AC[0]   # 16 accumulators (rows), so the dot products never wait for each other
+    mad = lambda b, c: [f"v_alignbit_b32 v{b+8}, v1, v2, {2 + c % 8}"] + [f"v_bfe_u32 v{b+i}, v{b+8}, {sh(i)}, 16" for i in range(4)] + [f"v_mad_u32_u24 v{b+i}, v{b+i}, v9, v10" for i in range(4)] + [f"v_and_b32 v{b+i}, 0x3f3f3f3f, v{b+i}" for i in range(4)] + [f"{D4(b+i, i)}" for i in range(4)]
     yield S('mad', mad)
     yield S('mad-nomask', lambda b, c: [l for l in mad(b, c) if 'v_and' not in l])
-    pkb = lambda m: lambda b, c: [f"v_alignbit_b32 v{b+8}, v1, v2, {2 + c % 8}"] + [f"v_lshrrev_b32 v{b+i}, {sh(i)}, v{b+8}" for i in range(3)] + [f"v_mov_b32 v{b+3}, v{b+8}"][:0] + [f"v_perm_b32 v{b+4}, v{b}, v{b+1}, 0x01050004", f"v_perm_b32 v{b+5}, v{b+2}, v{b+8}, 0x01050004"] + [f"v_pk_mad_u16 v{b+i}, v{b+i if i < 3 else b+8}, v9, v{b+4+i//2} op_sel:[0,0,{i&1}] op_sel_hi:[0,1,{i&1}]" for i in range(4)] + ([f"v_and_b32 v{b+i}, 0xfcfcfcfc, v{b+i}" for i in range(4)] if m else []) + [f"v_dot4_i32_iu8 v{acc(i)}, v{b+i}, v{5+i}, v{acc(i)} neg_lo:[0,1,0]" for i in range(4)]
+    pkb = lambda m: lambda b, c: [f"v_alignbit_b32 v{b+8}, v1, v2, {2 + c % 8}"] + [f"v_lshrrev_b32 v{b+i}, {sh(i)}, v{b+8}" for i in range(3)] + [f"v_mov_b32 v{b+3}, v{b+8}"][:0] + [f"v_perm_b32 v{b+4}, v{b}, v{b+1}, 0x01050004", f"v_perm_b32 v{b+5}, v{b+2}, v{b+8}, 0x01050004"] + [f"v_pk_mad_u16 v{b+i}, v{b+i if i < 3 else b+8}, v9, v{b+4+i//2} op_sel:[0,0,{i&1}] op_sel_hi:[0,1,{i&1}]" for i in range(4)] + ([f"v_and_b32 v{b+i}, 0xfcfcfcfc, v{b+i}" for i in range(4)] if m else []) + [f"{D4(b+i, i)}" for i in range(4)]
     yield S('pkb', pkb(1)); yield S('pkb-nomask', pkb(0))
     # one 16-bit field pair a weight read as two f16: pk_mad, then and || dot2acc
     if W == 32:
         def f16(b, c):
-            b = 16 + (c % 6) * 12; h = lambda j: b + (j + 1) % 4; m = [b + 7, b + 4, b + 5, b + 6]
+            b = 16 + (c % 5) * 12; h = lambda j: b + (j + 1) % 4; m = [b + 7, b + 4, b + 5, b + 6]
             L = [f"v_alignbit_b32 v{b+8}, v1, v2, {2 + c % 8}"] + [f"v_lshrrev_b32 v{h(i)}, {sh(i)}, v{b+8}" for i in range(3)] + [f"v_pk_mad_u16 v{h(i)}, v{h(i) if i < 3 else b+8}, v9, v10 op_sel_hi:[0,1,1]" for i in range(4)]
-            L += [f"v_and_b32 v{m[0]}, 0x8fff8fff, v{h(0)}"] + [f"v_dual_dot2acc_f32_f16 v{acc(i)}, v{m[i]}, v{5+i} :: v_dual_and_b32 v{m[i+1]}, 0x8fff8fff, v{h(i+1)}" for i in range(3)] + [f"v_dot2_f32_f16 v{acc(3)}, v{m[3]}, v8, v{acc(3)}"]
+            L += [f"v_and_b32 v{m[0]}, 0x8fff8fff, v{h(0)}"] + [f"v_dual_dot2acc_f32_f16 v{acc2(i)}, v{m[i]}, v{5+i} :: v_dual_and_b32 v{m[i+1]}, 0x8fff8fff, v{h(i+1)}" for i in range(3)] + [D2(m[3], 3)]
             return L
         yield S('f16x2-dual', f16)
         def f16s(b, c):
-            L = f16(b, c); b = 16 + (c % 6) * 12; h = lambda j: b + (j + 1) % 4; return L[:8] + [f"v_and_b32 v{b+4+i}, 0x8fff8fff, v{h(i)}" for i in range(4)] + [f"v_dot2_f32_f16 v{acc(i)}, v{b+4+i}, v{5+i}, v{acc(i)}" for i in range(4)]
+            L = f16(b, c); b = 16 + (c % 5) * 12; h = lambda j: b + (j + 1) % 4; return L[:8] + [f"v_and_b32 v{b+4+i}, 0x8fff8fff, v{h(i)}" for i in range(4)] + [D2(b+4+i, i) for i in range(4)]
         yield S('f16x2-single', f16s)
+def mixes():
+    """does a slow instruction leave its issue slots to others? cost of the whole group"""
+    ad = lambda n, u: [f"v_add3_u32 v{40 + (u * n + j) % 24}, v1, v2, v3" for j in range(n)]
+    for x, t in (('v_sin_f32', 'v1'), ('v_log_f32', 'v1'), ('v_sqrt_f32', 'v1'), ('v_mul_lo_u32', 'v1, v2'), ('v_mul_hi_u32', 'v1, v2'), ('v_qsad_pk_u16_u8', None)):
+        for n in (0, 1, 3, 4, 6):
+            L = []
+            for u in range(16): L += [f"{x} v{16 + u}, {t}" if t else f"v_qsad_pk_u16_u8 v[{16 + 2 * (u % 8)}:{17 + 2 * (u % 8)}], v[4:5], v1, v[6:7]"] + ad(n, u)
+            yield f"S:mix {x}+{n}add3", 16, L
+    for w in (0,):
+        L = []
+        for u in range(32): L += [f"v_dot4_i32_iu8 v{16 + u % 16}, v1, v2, v3", f"v_mad_u16 v{40 + u % 16}.l, v1.l, v2.l, v3.l"]
+        yield "S:mix dot4+mad_u16", 32, L
 HEAD = '.text\n' if W == 32 else '.text\n'
 def kern(i, lines):
     b32 = W == 32; cnt = 7   # v0 = local id; out[wave * 4 ..] = start, end, hw id, wave id
@@ -84,6 +101,7 @@ k{i}:
   v_and_b32_e32 v0, 0x3ff, v0
   s_load_b32 s4, s[0:1], 0x8
   s_load_b64 s[2:3], s[0:1], 0x0
+  s_wait_kmcnt 0
   s_getreg_b32 s8, hwreg(HW_REG_WAVE_HW_ID1)
 {ini}  s_mov_b32 s20, 0x5a5a1234
   s_mov_b32 s21, 0x5a5a1234
@@ -143,11 +161,11 @@ def bad(lines):
     p = f"{OUT}/try{W}.s"; open(p, 'w').write('\n'.join(lines) + '\n'); r = subprocess.run(CC + ['-c', p, '-o', '/dev/null', '-ferror-limit=0'], capture_output=True, text=True)
     return {int(m.group(1)): m.group(2) for m in re.finditer(r'try\d+\.s:(\d+):\d+: error: (.*)', r.stderr)}
 C = []
-for t in isa:
+for t in (isa if len(sys.argv) < 6 else []):
     if SKIP.match(t['n']) or 'SWMMAC' in t['n'] or (t['n'].startswith('V_CMP') and not re.match(r'V_CMP_(LT|EQ)_(U32|I32|U16|F32)$', t['n'])): continue
     C += list(forms(t))
-if W == 32: C += list(pairs())
-C += list(seqs())
+if W == 32 and len(sys.argv) < 6: C += list(pairs())
+C += list(seqs()) + list(mixes())
 ln, own = [], []
 for i, (n, d, L) in enumerate(C):
     for l in dict.fromkeys(L): ln.append(l); own.append(i)
