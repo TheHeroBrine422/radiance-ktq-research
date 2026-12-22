@@ -556,7 +556,7 @@ Next free number: **459**.
 | 448 | w462 Fable review of the KL-model / evaluation setup | evaluation | n/a | done 12-22 | 12-22 | 12-22 | per-tensor score is a guard, not an objective (predicted −1.3 %, observed +0.2 %); route frozen-codes changes to direct KL | — |
 | 449 | w463 nemochonk-nano profiling (main vs + PR #449 / #450) | runtime / speed | P+D | done 12-22 | 12-22 | 12-22 | — | [experiments/449-nemochonk-profile](../../experiments/449-nemochonk-profile/) |
 | 450 | w464 post-encode KL loop on the 2B (frozen-codes refits scored by KL) | autoresearch / healing | none | running | 12-22 | 12-22 | — | — |
-| 451 | w465 HEPH vs KTQ on nemochonk's MXFP4 experts (7-layer test) | format / quantizer | D (if adopted) | running | 12-22 | 12-22 | — | — |
+| 451 | w465 HEPH vs KTQ on nemochonk's MXFP4 experts (7-layer test) | format / quantizer | D (if adopted) | running | 12-22 | 12-22 | — **Weights only (bf16 activations, native reference): K 3 1.006 [0.993, 1.024], K 3.5 0.909 [0.889, 0.926]; crossover 3.13 bpw against 3.24 served.** | — |
 | 452 | w466 tracker cleanup (INDEX, TODO, v4 status, paper notes) | docs | n/a | done 12-22 | 12-22 | 12-22 | rows #387, #400–#453 added; TODO rewritten; status blocks | — |
 | 453 | w467a–e claims audit of adopted results (encoder, allocation, healing, evaluation, speed) | evaluation / docs | n/a | done 12-22 | 12-22 | 12-22 | — | — |
 | 454 | w468 finish `ktquant vjp` (backward-pass tool) as a PR; scope a real `qad` command | tooling | none | done 12-22 | 12-22 | 12-22 | — | — |
