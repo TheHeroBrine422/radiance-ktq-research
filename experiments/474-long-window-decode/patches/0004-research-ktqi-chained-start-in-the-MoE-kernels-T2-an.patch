@@ -1,0 +1,198 @@
+From ae5d6180236dce6d6a484a5f3e6bd5972f02da5c Mon Sep 17 00:00:00 2001
+From: Hero <caleb@calebgj.io>
+Date: Tue, 22 Dec 2026 19:57:48 +0000
+Subject: [PATCH 4/5] research(ktqi): chained start in the MoE kernels, T2 and
+ the reference decoder
+
+---
+ common/ktqimport/common/ktqi_decode.c | 17 +++++++++++++++++
+ common/ktqimport/common/ktqi_decode.h | 10 ++++++++++
+ plugins/ktqi/ktqi_moe.hip.h           | 21 +++++++++++++++++++++
+ plugins/ktqi/ktqi_nt.hip.h            |  5 +++++
+ plugins/ktqi/moe_ref.c                |  3 +++
+ plugins/ktqi/nt.c                     |  9 +++++++++
+ 6 files changed, 65 insertions(+)
+
+diff --git a/common/ktqimport/common/ktqi_decode.c b/common/ktqimport/common/ktqi_decode.c
+index 67118ec..fdabfac 100644
+--- a/common/ktqimport/common/ktqi_decode.c
++++ b/common/ktqimport/common/ktqi_decode.c
+@@ -133,6 +133,19 @@ int ktqi_decode_tile(const uint32_t* words, int m, int cb, uint16_t values[256],
+     return 0;
+ }
+ 
++#if defined(KTQI_RING) && KTQI_RING
++/* The 16-row tile before tile tn of the view in its ring (each half of a stacked weight is a matrix). */
++static int64_t ring_prev(const KtqiView* v, int64_t tn) {
++    const int64_t mr = v->suh1 ? v->rows / 2 : v->rows, m0 = v->suh1 && tn >= mr / 16 ? mr / 16 : 0, q = ktqi_ring_part((int)mr), n = KTQI_RING_N;
++    const int64_t g = (tn - m0) / 8, h = q > 0 ? g % q : 0;
++    int64_t nr, len, big, first = 0, l;
++    if (q <= 0) return tn;
++    nr = (q + n - 1) / n; len = q / nr; big = q % nr;
++    for (l = len + (big > 0); first + l <= h; l = len + (--big > 0)) first += l;
++    return m0 + (g - h + first + (h - first + l - 1) % l) * 8 + (tn - m0) % 8;
++}
++#endif
++
+ int ktqi_decode_what_rows(const KtqiView* v, int64_t row0, int64_t n, float* out) {
+     uint16_t val[256];
+     int p;
+@@ -145,7 +158,11 @@ int ktqi_decode_what_rows(const KtqiView* v, int64_t row0, int64_t n, float* out
+     rw = (v->cols / 16) * (v->m / 2);
+     for (tn = row0 / 16; tn * 16 < row0 + n; ++tn)
+         for (tk = 0; tk < v->cols / 16; ++tk) {
++#if defined(KTQI_RING) && KTQI_RING
++            ktqi_decode_tile_window(v->record + tn * rw + tk * (v->m / 2), v->record + ring_prev(v, tn) * rw + tk * (v->m / 2), v->m, v->cb, KTQI_LONG, val, 0);
++#else
+             ktqi_decode_tile(v->record + tn * rw + tk * (v->m / 2), v->m, v->cb, val, 0);
++#endif
+             for (p = 0; p < 256; ++p) {   /* position p decodes W_hat[k = 16 tk + r][n = 16 tn + c] */
+                 const int64_t i = tn * 16 + g_pos_tc[p];
+                 if (i < row0 || i >= row0 + n) continue;
+diff --git a/common/ktqimport/common/ktqi_decode.h b/common/ktqimport/common/ktqi_decode.h
+index c2e2098..5ae91ea 100644
+--- a/common/ktqimport/common/ktqi_decode.h
++++ b/common/ktqimport/common/ktqi_decode.h
+@@ -86,6 +86,16 @@ int ktqi_decode_tile(const uint32_t* words, int m, int cb, uint16_t values[256],
+  * tail-biting ring (prev = words: today's rule). Research (w487), no released format uses it. */
+ int ktqi_decode_tile_window(const uint32_t* words, const uint32_t* prev, int m, int cb, int window, uint16_t values[256], uint32_t* states);
+ 
++/* Chained tail-biting along the output rows (research, w487: KTQI_RING 1; ktquant-w483 long_run): a matrix of `rows` output rows is cut into four equal parts
++ * (one when its 128-row blocks do not divide by 4), a part into the fewest near-equal rings of at most KTQI_RING_N blocks, the longer first. */
++#ifndef KTQI_RING_N
++#define KTQI_RING_N 8
++#endif
++#if defined(__HIPCC__)
++__host__ __device__
++#endif
++static inline int ktqi_ring_part(int rows) { return (rows >> 7) & 3 ? rows >> 7 : rows >> 9; }
++
+ /* One weight, or a 16-row-aligned row slice of one, as the planes hold it. */
+ typedef struct KtqiView {
+     int64_t         rows, cols;   /* n, k */
+diff --git a/plugins/ktqi/ktqi_moe.hip.h b/plugins/ktqi/ktqi_moe.hip.h
+index 6131d9f..bf915d9 100644
+--- a/plugins/ktqi/ktqi_moe.hip.h
++++ b/plugins/ktqi/ktqi_moe.hip.h
+@@ -1266,9 +1266,16 @@ static __device__ __forceinline__ void moe_pass(const Ktqr4dGemm& p, const Plane
+   const int kps = KS ? (kb1 - kb0) * 8 : ksteps;
+   const int vl = col_local * NPW;
+   const int mat = vl / 8;
++#if KTQI_RING == 1   // the ring of this matrix's output rows (ktqi_ring.hip.h); the plan's word offsets take it
++  R plan(lane, m);
++  const int nt0 = mat * (width / 16) + cb * 8 + vl % 8 - ktqi_ring_start(plan, cb * 8, ktqi_ring_part(width), KTQI_RING_N, m);
++#else
+   const int nt0 = mat * (width / 16) + cb * 8 + vl % 8;
++#endif
+ 
++#if KTQI_RING != 1
+   const R plan(lane, m);
++#endif
+   const unsigned* wexp = w.codes;
+   const size_t kbytes = (size_t)ntiles * WORDS * 4;
+ 
+@@ -1669,12 +1676,19 @@ static __device__ __forceinline__ void moe_dot_pass(const Ktqr4dGemm& p, const P
+   }
+   const int nkb_s = kb1 - kb0, kps = nkb_s * 8;
+   const int vl = wave * NPW, mat = vl / 8, w_mat = wave & 3;
++#if KTQI_RING == 1   // the ring of this matrix's output rows (ktqi_ring.hip.h); the plan's word offsets take it
++  R plan(lane, m);
++  const int nt0 = mat * (width / 16) + cb * 8 + vl % 8 - ktqi_ring_start(plan, cb * 8, ktqi_ring_part(width), KTQI_RING_N, m);
++#else
+   const int nt0 = mat * (width / 16) + cb * 8 + vl % 8;
++#endif
+ 
+   const size_t RB = (size_t)KTQI_MAD_ROW_BYTES(K);
+   const unsigned char* const reg = (const unsigned char*)ktqi_uniform_ptr(p.xr) + (size_t)mat * RB;
+ 
++#if KTQI_RING != 1
+   const R plan(lane, m);
++#endif
+   const __amdgpu_buffer_rsrc_t wrs =
+       __builtin_amdgcn_make_buffer_rsrc((void*)ktqi_uniform_ptr(w.codes), (short)0, 0x7fffffff, 0x31004000);
+   [[maybe_unused]] const __amdgpu_buffer_rsrc_t xrs =
+@@ -2114,7 +2128,12 @@ static __device__ __forceinline__ void moe_i8_pass(const Ktqr4dGemm& p, const Pl
+   const int vl = w_loc * NPW, mat = vl / 8;
+   const int w_mat = (NPW == 1 || CBG == 2 || (SSUH && MATS == 2)) ? wave : (wave & 3);
+   const int tid_mat = w_mat * WAVE32 + lane;
++#if KTQI_RING == 1   // the ring of this matrix's output rows (ktqi_ring.hip.h); the plan's word offsets take it
++  R plan(lane, m);
++  const int nt0 = mat * (width / 16) + cb_load * 8 + vl % 8 - ktqi_ring_start(plan, cb_load * 8, ktqi_ring_part(width), KTQI_RING_N, m);
++#else
+   const int nt0 = mat * (width / 16) + cb_load * 8 + vl % 8;
++#endif
+ 
+   const size_t RB = (size_t)(moe_mode == KTQI_MOE_MODE_I8 ? KTQI_A8_ROW_BYTES(K) : KTQI_MAD_ROW_BYTES(K));
+   const unsigned char* const reg = (const unsigned char*)ktqi_uniform_ptr(p.xr) + (SSUH ? (size_t)0 : (size_t)mat * RB);
+@@ -2126,7 +2145,9 @@ static __device__ __forceinline__ void moe_i8_pass(const Ktqr4dGemm& p, const Pl
+   uint8_t* const s_a = (uint8_t*)lds + (SSUH ? (size_t)0 : (size_t)mat * (RBLK * P));
+   float* const s_as = (float*)((uint8_t*)lds + (size_t)ACT_MATS * (RBLK * P)) + (SSUH ? (size_t)0 : (size_t)mat * RBLK);
+ 
++#if KTQI_RING != 1
+   const R plan(lane, m);
++#endif
+   const __amdgpu_buffer_rsrc_t wrs =
+       __builtin_amdgcn_make_buffer_rsrc((void*)ktqi_uniform_ptr(w.codes), (short)0, 0x7fffffff, 0x31004000);
+   const unsigned bso = (unsigned)((size_t)nt0 * WORDS * 4), kbytes = (unsigned)ntiles * WORDS * 4, jbytes = WORDS * 4;
+diff --git a/plugins/ktqi/ktqi_nt.hip.h b/plugins/ktqi/ktqi_nt.hip.h
+index 4e74776..b10d805 100644
+--- a/plugins/ktqi/ktqi_nt.hip.h
++++ b/plugins/ktqi/ktqi_nt.hip.h
+@@ -1160,8 +1160,13 @@ __global__ void __launch_bounds__(256) ktqi_wdec_kernel(KtqiGemm q) {
+   const size_t tile = (size_t)blockIdx.x * 8 + threadIdx.x / WAVE32;
+   if (tile >= (size_t)ntc * (w.cols / 16)) return;
+   const size_t ks = tile / ntc, nt = tile % ntc;
++#if KTQI_RING == 1
++  R plan(lane, q.m);
++  const gu8 tb = (gu8)(const unsigned char*)w.codes + (ks * ntiles + n0 / 16 + nt - ktqi_ring_start(plan, n0 / 16 + (int)nt, q.ring_q, q.ring_n, q.m)) * WORDS * 4;
++#else
+   const R plan(lane, q.m);
+   const gu8 tb = (gu8)(const unsigned char*)w.codes + (ks * ntiles + n0 / 16 + nt) * WORDS * 4;
++#endif
+   unsigned wd[2][NW];
+   if constexpr (R::K4) {
+     const unsigned m_ = *(gu32)(tb + 4u * (unsigned)plan.woff[0][0]);
+diff --git a/plugins/ktqi/moe_ref.c b/plugins/ktqi/moe_ref.c
+index c71b13c..a893f23 100644
+--- a/plugins/ktqi/moe_ref.c
++++ b/plugins/ktqi/moe_ref.c
+@@ -173,6 +173,9 @@ int ktqi_moe_ref_launch(const RadArgs* a, int op) {
+         v.suh = (const uint16_t*)entry(tab[c][KTQI_MP_SUH], j);
+         v.svh = (const uint16_t*)entry(tab[c][KTQI_MP_SVH], j);
+         const uint16_t* suh1 = gate_up ? (const uint16_t*)entry(tab[c][KTQI_MP_SUH1], j) : 0;
++#if defined(KTQI_RING) && KTQI_RING
++        v.suh1 = suh1;   /* the rings are a matrix's */
++#endif
+         const uint16_t* dn = tok_in && g.h_rot ? (const uint16_t*)entry(tab[c][KTQI_MP_DN_SUH], j) : 0;
+         if (ktqi_decode_what_rows(&v, 0, N, what) != 0) { rc = RAD_E_INVAL; break; }   /* the codebook hook */
+         for (int64_t i = off[e]; i < off[e + 1]; ++i) {
+diff --git a/plugins/ktqi/nt.c b/plugins/ktqi/nt.c
+index 3c699cb..cffddff 100644
+--- a/plugins/ktqi/nt.c
++++ b/plugins/ktqi/nt.c
+@@ -277,6 +277,11 @@ static int fill(const RadArgs* a, KtqiGemm* q, int* cb) {
+     q->cb = g.cb;
+     q->r16 = tr->dtype == KTQI_DT_TILES_R16;
+     q->chain = rad_param_geti(a->p, a->n_p, "chain", 0) != 0;
++#if defined(KTQI_RING) && KTQI_RING
++    if (row0 || q->cnt) return RAD_E_UNSUPPORTED;   /* a row span: its first block's place in the ring is not passed */
++    q->ring_q = ktqi_ring_part((int)(ts1 ? g.N / 2 : g.N));
++    q->ring_n = KTQI_RING_N;
++#endif
+     *cb = g.cb;
+     return RAD_OK;
+ }
+@@ -326,6 +331,10 @@ static int a8_launch(const RadArgs* a, RadStream s) {
+     q.m = g.m;
+     q.group = (int32_t)group;
+     q.mats = pl.mats;
++#if defined(KTQI_RING) && KTQI_RING
++    q.ring_q = ktqi_ring_part((int)(ts1 ? g.N / 2 : g.N));
++    q.ring_n = KTQI_RING_N;
++#endif
+     q.x_bf16 = x->dtype == RAD_BF16;
+     q.y_dt = y->dtype == RAD_F32 ? 1 : y->dtype == RAD_F16 ? 2 : 0;
+     q.cb = g.cb;
+-- 
+2.56.1
+

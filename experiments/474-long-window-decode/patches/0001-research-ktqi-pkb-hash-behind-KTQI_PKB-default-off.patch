@@ -1,0 +1,273 @@
+From 135f3edb0b4f292dda86fc8a17fcb11ffc4e3d78 Mon Sep 17 00:00:00 2001
+From: Hero <caleb@calebgj.io>
+Date: Tue, 22 Dec 2026 18:40:51 +0000
+Subject: [PATCH 1/5] research(ktqi): pkb hash behind KTQI_PKB (default off)
+
+---
+ plugins/ktqi/ktqi_a8_prep.hip    |  2 +-
+ plugins/ktqi/ktqi_mad.hip.h      |  2 +-
+ plugins/ktqi/ktqi_moe.hip.h      |  6 ++--
+ plugins/ktqi/ktqi_pkb.hip.h      | 53 ++++++++++++++++++++++++++++++++
+ plugins/ktqi/ktqi_rate.hip.h     | 50 ++++++++++++++++++++++++++++--
+ plugins/ktqi/ktqr4d_common.hip.h |  4 ++-
+ 6 files changed, 108 insertions(+), 9 deletions(-)
+ create mode 100644 plugins/ktqi/ktqi_pkb.hip.h
+
+diff --git a/plugins/ktqi/ktqi_a8_prep.hip b/plugins/ktqi/ktqi_a8_prep.hip
+index 4c3ffd7..6912e99 100644
+--- a/plugins/ktqi/ktqi_a8_prep.hip
++++ b/plugins/ktqi/ktqi_a8_prep.hip
+@@ -149,7 +149,7 @@ static __device__ __forceinline__ void aq_plane(const KtqiAqArgs& a, v2u x, int
+     const int s4 = ktqi_mad_half_sum_i32(
+         __builtin_amdgcn_sudot4(true, (int)q4, true, 0x01010101, 0, false));
+     if (lane == 0) ((float*)(pb + (size_t)4 * a.K))[kb] = sc;
+-    if (lane < 2) ((int*)(pb + (size_t)4 * a.K + 4 * nkb))[2 * kb + lane] = 126 * s4;
++    if (lane < 2) ((int*)(pb + (size_t)4 * a.K + 4 * nkb))[2 * kb + lane] = KTQI_RBIAS * s4;
+   } else {
+     *((unsigned*)(o + (size_t)i * a.K + (size_t)kb * 128) + lane) = q4;
+     if (lane == 0) so[i * nkb + kb] = sc;
+diff --git a/plugins/ktqi/ktqi_mad.hip.h b/plugins/ktqi/ktqi_mad.hip.h
+index dc9eaed..239f07f 100644
+--- a/plugins/ktqi/ktqi_mad.hip.h
++++ b/plugins/ktqi/ktqi_mad.hip.h
+@@ -284,7 +284,7 @@ static __device__ __forceinline__ void ktqi_mad_rows_body(const KtqiGemm& q) {
+   const int s4 = ktqi_mad_half_sum_i32(
+       __builtin_amdgcn_sudot4(true, (int)q4, true, 0x01010101, 0, false));
+   if (lane == 0) ((float*)(rb + (size_t)4 * K))[kb] = sc;
+-  if (lane < 2) ((int*)(rb + (size_t)4 * K + 4 * nkb))[2 * kb + lane] = 126 * s4;
++  if (lane < 2) ((int*)(rb + (size_t)4 * K + 4 * nkb))[2 * kb + lane] = KTQI_RBIAS * s4;
+ }
+ 
+ template <class CH = R4dUnchained>
+diff --git a/plugins/ktqi/ktqi_moe.hip.h b/plugins/ktqi/ktqi_moe.hip.h
+index f5ff0c6..6131d9f 100644
+--- a/plugins/ktqi/ktqi_moe.hip.h
++++ b/plugins/ktqi/ktqi_moe.hip.h
+@@ -909,7 +909,7 @@ static __device__ __forceinline__ void ktqi_moe_prep_unit(const KtqiMoe& q, int
+         const int s4 = ktqi_mad_half_sum_i32(
+             __builtin_amdgcn_sudot4(true, (int)q4, true, 0x01010101, 0, false));
+         if (lane == 0) ((float*)(rb + (size_t)4 * K))[kb] = sc;
+-        if (lane < 2) ((int*)(rb + (size_t)4 * K + (size_t)4 * nkb))[2 * kb + lane] = 126 * s4;
++        if (lane < 2) ((int*)(rb + (size_t)4 * K + (size_t)4 * nkb))[2 * kb + lane] = KTQI_RBIAS * s4;
+       } else {
+         *(unsigned*)(rb + (size_t)(kb * 128 + 4 * lane)) = q4;
+         if (lane == 0) ((float*)(rb + (size_t)K))[kb] = sc;
+@@ -1764,7 +1764,7 @@ static __device__ __forceinline__ void moe_dot_pass(const Ktqr4dGemm& p, const P
+             const int s4 = ktqi_mad_half_sum_i32(
+                 __builtin_amdgcn_sudot4(true, (int)q4, true, 0x01010101, 0, false));
+             if (lane == 0) sa_st[0] = sc;
+-            if (lane < 2) bs_st[lane] = 126 * s4;
++            if (lane < 2) bs_st[lane] = KTQI_RBIAS * s4;
+           } else {
+             q_st[dst_col] = 0u;
+             if (lane == 0) sa_st[0] = 0.0f;
+@@ -1881,7 +1881,7 @@ static __device__ __forceinline__ void moe_dot_pass(const Ktqr4dGemm& p, const P
+           const int s4 = ktqi_mad_half_sum_i32(
+               __builtin_amdgcn_sudot4(true, (int)q4, true, 0x01010101, 0, false));
+           if (lane == 0) sa_st[w_mat] = sc;
+-          if (lane < 2) bs_st[2 * w_mat + lane] = 126 * s4;
++          if (lane < 2) bs_st[2 * w_mat + lane] = KTQI_RBIAS * s4;
+         } else {
+           q_st[w_mat * 32 + dst_col] = 0u;
+           if (lane == 0) sa_st[w_mat] = 0.0f;
+diff --git a/plugins/ktqi/ktqi_pkb.hip.h b/plugins/ktqi/ktqi_pkb.hip.h
+new file mode 100644
+index 0000000..7070b78
+--- /dev/null
++++ b/plugins/ktqi/ktqi_pkb.hip.h
+@@ -0,0 +1,53 @@
++/* SPDX-License-Identifier: Apache-2.0
++ * SPDX-FileCopyrightText: Copyright 2026 Hero422 */
++// ktqi_pkb.hip.h -- research (w484, not a released codebook): the "pkb" hash in place of mad's, chosen at compile time for the whole translation unit.
++//   h = (u A.lo + S mod 2^16) | (u A.hi + S mod 2^16) << 16      one v_pk_mad_u16; u = the 16-bit state, its upper half ignored
++//   S = 16 bits made from the state's older byte b = u >> 8      one v_perm_b32 for two states
++//       TYPE 0: b    1: b | b << 8    2: b | (u & 255) << 8 (= bswap16(u))    3: b sign-extended
++// KTQI_PKB 0: mad, unchanged. 1: mask-free, S4 = bytesum(h) in 0 .. 1020. 2: masked, S4 = bytesum(h & 0xFCFCFCFC) in 0 .. 1008.
++// The value is (S4 - KTQI_RBIAS) K_INV, K_INV = fp16 0x1EEE (a quarter of mad's step): exact in the GEMV's integer sums and in fp16(1024 + S4).
++// The int8 kernels take q8 on mad's grid (step 4 K_INV): 2: q8 = S4 / 4 - 126, exact. 1: q8 = floor((S4 + 3) / 4) - 128, a rounding.
++// Not covered: rates below 1 (their salted states keep mad's hash, with the wrong scale here), the embedding row decode, the rerank kernel.
++#pragma once
++#ifndef KTQI_PKB
++#define KTQI_PKB 0
++#endif
++#if KTQI_PKB == 0
++#define KTQI_RBIAS 126          // the byte-sum GEMV's bias a unit of x
++#else
++#ifndef KTQI_PKB_A
++#define KTQI_PKB_A (KTQI_PKB == 1 ? 0xCD521F53u : 0x39548C16u)
++#define KTQI_PKB_TYPE (KTQI_PKB == 1 ? 2 : 1)
++#endif
++#define KTQI_RBIAS (KTQI_PKB == 1 ? 510 : 504)
++typedef unsigned short ktqi_us2 __attribute__((ext_vector_type(2)));
++// The addends of two states: a's in the low half, b's in the high half.
++static __device__ __forceinline__ unsigned ktqi_pkb_S(unsigned a, unsigned b) {
++  constexpr unsigned sel = KTQI_PKB_TYPE == 0 ? 0x0C050C01u : KTQI_PKB_TYPE == 1 ? 0x05050101u : KTQI_PKB_TYPE == 2 ? 0x04050001u : 0x0A050801u;
++  return __builtin_amdgcn_perm(b, a, sel);
++}
++template <int H>   // the state's addend is half H of S
++static __device__ __forceinline__ unsigned ktqi_pkb_hash(unsigned u, unsigned S) {
++  const unsigned short ul = (unsigned short)u;
++  const ktqi_us2 s = __builtin_bit_cast(ktqi_us2, S);
++  const unsigned h = __builtin_bit_cast(unsigned, (ktqi_us2){ul, ul} * __builtin_bit_cast(ktqi_us2, (unsigned)KTQI_PKB_A) + (H ? s.yy : s.xx));
++  return KTQI_PKB == 2 ? h & 0xFCFCFCFCu : h;
++}
++// Four states (upper halves ignored) -> their hashes.
++static __device__ __forceinline__ void ktqi_pkb_hash4(const unsigned (&u)[4], unsigned (&h)[4]) {
++  const unsigned S01 = ktqi_pkb_S(u[0], u[1]), S23 = ktqi_pkb_S(u[2], u[3]);
++  h[0] = ktqi_pkb_hash<0>(u[0], S01);
++  h[1] = ktqi_pkb_hash<1>(u[1], S01);
++  h[2] = ktqi_pkb_hash<0>(u[2], S23);
++  h[3] = ktqi_pkb_hash<1>(u[3], S23);
++}
++// Elements 0 .. 3's int8 indices from their hashes. e02 / e13: 10-bit fields at bits 0 and 16; the bytes wanted are bits 2 .. 9 and 18 .. 25, so 1 and 3 are
++// rotated in between 0 and 2 and the word goes down by 2: 4 sads and 3 ops (mad: 4 and 2). Masked: the fields' low bits are 0, one xor3 with the sign
++// flips. Mask-free: a select drops the low bits and the carries; 512 in the accumulators is the sign flip (bit 9 -> bit 7).
++static __device__ __forceinline__ unsigned ktqi_pkb_pack8(unsigned h0, unsigned h1, unsigned h2, unsigned h3) {
++  constexpr unsigned init = KTQI_PKB == 1 ? 0x02030203u : 0x00080008u;   // 4 x 128 + 3 | 4 x 2
++  const unsigned e02 = sad_hi(h2, sad_lo(h0, init)), e13 = sad_hi(h3, sad_lo(h1, init)), r13 = __builtin_amdgcn_alignbyte(e13, e13, 3);
++  const unsigned x = KTQI_PKB == 1 ? (e02 & 0x03FC03FCu) | (r13 & 0xFC03FC03u) : e02 ^ r13 ^ 0x02020202u;
++  return __builtin_amdgcn_alignbit(x, x, 2);
++}
++#endif
+diff --git a/plugins/ktqi/ktqi_rate.hip.h b/plugins/ktqi/ktqi_rate.hip.h
+index db7d6aa..9bd86d3 100644
+--- a/plugins/ktqi/ktqi_rate.hip.h
++++ b/plugins/ktqi/ktqi_rate.hip.h
+@@ -46,7 +46,11 @@ static __device__ __forceinline__ unsigned ktqi_mad_hash(unsigned s) {
+ static __constant__ ktqi_pt::Tab ktqi_plan_tab = ktqi_pt::build();
+ 
+ // mad's grid step: its values are q 4 K_INV for the int8 index q (common/ktqi_decode.h).
++#if KTQI_PKB
++#define KTQI_I8_STEP 0x1EEEu   /* fp16 K_INV: pkb's sums are 4 q */
++#else
+ #define KTQI_I8_STEP 0x26EEu   /* fp16 4 K_INV */
++#endif
+ 
+ // mad's fp16 pair from two hashes (h0 low): fp16(q 4 K_INV), q = S - 126 exact in fp16 (fp16(1024 + S) - 1150), one
+ // rounding of q times the step: the oracle's bits (q 4 K_INV is exact in f32; a zero is +0 both ways).
+@@ -54,8 +58,8 @@ template <int CB>
+ static __device__ __forceinline__ unsigned ktqi_fin16(unsigned h0, unsigned h1) {
+   static_assert(CB == KTQI_DEV_CB_MAD, "the dense kernels serve mad");
+   const unsigned a = sad_hi(h1, sad_lo(h0, 0x64006400u));   // fp16(1024 + S)
+-  const _Float16 ws = __builtin_bit_cast(_Float16, (unsigned short)0x26EE);   // 4 K_INV
+-  const v2h q = __builtin_bit_cast(v2h, a) - (v2h){(_Float16)1150.0f, (_Float16)1150.0f};
++  const _Float16 ws = __builtin_bit_cast(_Float16, (unsigned short)KTQI_I8_STEP);   // 4 K_INV
++  const v2h q = __builtin_bit_cast(v2h, a) - (v2h){(_Float16)(1024 + KTQI_RBIAS), (_Float16)(1024 + KTQI_RBIAS)};
+   return __builtin_bit_cast(unsigned, q * (v2h){ws, ws});
+ }
+ 
+@@ -65,7 +69,7 @@ template <int CB>
+ static __device__ __forceinline__ unsigned ktqi_fin16q(unsigned h0, unsigned h1) {
+   static_assert(CB == KTQI_DEV_CB_MAD, "DQ is mad's");
+   const unsigned a = sad_hi(h1, sad_lo(h0, 0x64006400u));   // fp16(1024 + S)
+-  return __builtin_bit_cast(unsigned, __builtin_bit_cast(v2h, a) - (v2h){(_Float16)1150.0f, (_Float16)1150.0f});
++  return __builtin_bit_cast(unsigned, __builtin_bit_cast(v2h, a) - (v2h){(_Float16)(1024 + KTQI_RBIAS), (_Float16)(1024 + KTQI_RBIAS)});
+ }
+ template <int CB, bool Q>
+ static __device__ __forceinline__ unsigned ktqi_fin16x(unsigned h0, unsigned h1) {
+@@ -98,6 +102,17 @@ static __device__ __forceinline__ void ktqi_hash4(const unsigned (&st)[4], unsig
+ template <int BITS, int NW, int CB = KTQI_DEV_CB_MAD>
+ static __device__ __forceinline__ void ktqi_hash_run(const unsigned (&w)[NW], unsigned s, unsigned (&h)[4]) {
+   const unsigned lo = __builtin_amdgcn_alignbit(w[NW - 2], w[NW - 1], s);   // the 32 stream bits ending at e3
++#if KTQI_PKB
++  unsigned hi = 0, u[4];
++  if constexpr (3 * BITS + 16 > 32) hi = NW == 3 ? __builtin_amdgcn_alignbit(w[0], w[1], s) : (w[0] >> s);
++#pragma unroll
++  for (int i = 0; i < 4; i++) {
++    const int off = (3 - i) * BITS;
++    u[i] = off + 16 <= 32 ? lo >> off : __builtin_amdgcn_alignbit(hi, lo, off);
++  }
++  ktqi_pkb_hash4(u, h);
++  return;
++#endif
+   unsigned mid = 0;
+   if constexpr (3 * BITS + 16 > 32) {
+     const unsigned hi = NW == 3 ? __builtin_amdgcn_alignbit(w[0], w[1], s) : (w[0] >> s);
+@@ -179,6 +194,13 @@ struct RateInt {
+     return __builtin_bit_cast(v8h, xu);
+   }
+   __device__ __forceinline__ void decode8(const unsigned (&w)[2][NW], unsigned (&d)[2]) const {
++#if KTQI_PKB
++    unsigned a[4], b[4];
++    hash_run(w, 0, a);
++    hash_run(w, 1, b);
++    d[0] = ktqi_pkb_pack8(a[0], a[1], b[0], b[1]);
++    d[1] = ktqi_pkb_pack8(a[2], a[3], b[2], b[3]);
++#else
+     unsigned p[4];
+ #pragma unroll
+     for (int r = 0; r < 2; r++) {
+@@ -189,6 +211,7 @@ struct RateInt {
+     }
+     d[0] = ktqi_pack8(p[0], p[1]);
+     d[1] = ktqi_pack8(p[2], p[3]);
++#endif
+   }
+   // mad: the eight masked hashes in element order (the byte-sum GEMV)
+   __device__ __forceinline__ void madh(const unsigned (&w)[2][NW], unsigned (&h)[8]) const {
+@@ -282,6 +305,19 @@ struct RateFrac {
+   __device__ __forceinline__ void hashes(const unsigned (&w)[NW], int r, unsigned (&h)[4]) const {
+     if constexpr (CB == KTQI_DEV_CB_MAD && MODE != 1) {
+       const unsigned lo = __builtin_amdgcn_alignbit(w[NW - 2], w[NW - 1], shift[r]);
++#if KTQI_PKB
++      unsigned u[4];
++      if constexpr (MODE == 2) {   // off[1], off[2] <= 16, as below
++        u[0] = __builtin_amdgcn_alignbit(__builtin_amdgcn_alignbit(w[0], w[1], shift[r]), lo, off[r][0]);
++      } else {
++        u[0] = lo >> off[r][0];
++      }
++      u[1] = lo >> off[r][1];
++      u[2] = lo >> off[r][2];
++      u[3] = lo;
++      ktqi_pkb_hash4(u, h);
++      return;
++#endif
+       unsigned st[4];
+       if constexpr (MODE == 2) {
+         // For m=86..126, off[1] <= 16 and off[2] <= 16 across all 32 lanes (host-checked in ktqi_plan_tab_test.cpp),
+@@ -345,6 +381,13 @@ struct RateFrac {
+     return __builtin_bit_cast(v8h, xu);
+   }
+   __device__ __forceinline__ void decode8(const unsigned (&w)[2][NW], unsigned (&d)[2]) const {
++#if KTQI_PKB
++    unsigned a[4], b[4];
++    hashes_run(w, 0, a);
++    hashes_run(w, 1, b);
++    d[0] = ktqi_pkb_pack8(a[0], a[1], b[0], b[1]);
++    d[1] = ktqi_pkb_pack8(a[2], a[3], b[2], b[3]);
++#else
+     unsigned p[4];
+ #pragma unroll
+     for (int r = 0; r < 2; r++) {
+@@ -355,5 +398,6 @@ struct RateFrac {
+     }
+     d[0] = ktqi_pack8(p[0], p[1]);
+     d[1] = ktqi_pack8(p[2], p[3]);
++#endif
+   }
+ };
+diff --git a/plugins/ktqi/ktqr4d_common.hip.h b/plugins/ktqi/ktqr4d_common.hip.h
+index 92429c7..1070891 100644
+--- a/plugins/ktqi/ktqr4d_common.hip.h
++++ b/plugins/ktqi/ktqr4d_common.hip.h
+@@ -234,6 +234,8 @@ static __device__ __forceinline__ unsigned sad_hi(unsigned x, unsigned acc) {  /
+   return __builtin_amdgcn_sad_hi_u8(x, 0u, acc);
+ }
+ 
++#include "ktqi_pkb.hip.h"  // research: the pkb hash (KTQI_PKB, default off)
++
+ template <int BITS>
+ struct Plan {
+   static constexpr int WORDS = 8 * BITS;       // u32 per tile
+@@ -851,7 +853,7 @@ static __device__ __forceinline__ void epilogue_block(const G& p, const Planes&
+                * p.h_rot == 3 skips this reduction and store on pure I8 prefill. */
+               const int s4 = ktqi_mad_half_sum_i32(
+                   __builtin_amdgcn_sudot4(true, (int)q4, true, 0x01010101, 0, false));
+-              if (lane < 2) ((int*)(rb + (size_t)h_w + (size_t)4 * ncb_h))[2 * cb + lane] = 126 * s4;
++              if (lane < 2) ((int*)(rb + (size_t)h_w + (size_t)4 * ncb_h))[2 * cb + lane] = KTQI_RBIAS * s4;
+             }
+           } else {
+             *(unsigned*)(rb + (size_t)(cb * 128 + 4 * lane)) = 0u;
+-- 
+2.56.1
+

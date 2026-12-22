@@ -1,0 +1,820 @@
+From 8cef6bf7d2e0b657f66b1bb0dc7491a2269124c5 Mon Sep 17 00:00:00 2001
+From: Hero <caleb@calebgj.io>
+Date: Tue, 22 Dec 2026 19:48:52 +0000
+Subject: [PATCH 2/5] research(ktqi): long window (KTQI_LONG), chained
+ tail-biting (KTQI_RING), pkb pair form, bench
+
+---
+ plugins/ktqi/ktqi_a8_dev.h          |   3 +
+ plugins/ktqi/ktqi_a8_prep.hip       |   8 +-
+ plugins/ktqi/ktqi_dev.h             |   3 +
+ plugins/ktqi/ktqi_mad.hip.h         |  16 ++-
+ plugins/ktqi/ktqi_nt.hip.h          |  28 +++--
+ plugins/ktqi/ktqi_pkb.hip.h         |   6 +-
+ plugins/ktqi/ktqi_rate.hip.h        |  52 +++++++--
+ plugins/ktqi/ktqi_ring.hip.h        |  52 +++++++++
+ plugins/ktqi/tests/w487_api.h       |  18 +++
+ plugins/ktqi/tests/w487_bench.cpp   | 165 ++++++++++++++++++++++++++++
+ plugins/ktqi/tests/w487_fit.py      |  19 ++++
+ plugins/ktqi/tests/w487_ref.h       |  51 +++++++++
+ plugins/ktqi/tests/w487_variant.hip | 107 ++++++++++++++++++
+ 13 files changed, 504 insertions(+), 24 deletions(-)
+ create mode 100644 plugins/ktqi/ktqi_ring.hip.h
+ create mode 100644 plugins/ktqi/tests/w487_api.h
+ create mode 100644 plugins/ktqi/tests/w487_bench.cpp
+ create mode 100644 plugins/ktqi/tests/w487_fit.py
+ create mode 100644 plugins/ktqi/tests/w487_ref.h
+ create mode 100644 plugins/ktqi/tests/w487_variant.hip
+
+diff --git a/plugins/ktqi/ktqi_a8_dev.h b/plugins/ktqi/ktqi_a8_dev.h
+index ab5550c..b4f6315 100644
+--- a/plugins/ktqi/ktqi_a8_dev.h
++++ b/plugins/ktqi/ktqi_a8_dev.h
+@@ -39,6 +39,9 @@ typedef struct KtqiA8Args {
+      * (ktqi_abi.h version 3): the producer's packed rows, aq / sa at this weight's first plane. a_ld set: a multiple
+      * of 16 -- the tile reads the rows 16 bytes at a time (stage8_load); other pitches are refused. */
+     int64_t      a_ld, a_ms, sa_ld, sa_ms;
++#if defined(KTQI_RING) && KTQI_RING
++    int32_t      ring_q, ring_n;   /* ktqi_ring.hip.h */
++#endif
+ } KtqiA8Args;
+ 
+ /* ktqi_actq (AQ): x [M, K] for up to six consumers' input scales s[i] -> out, packed per row as [planes][K] int8 then
+diff --git a/plugins/ktqi/ktqi_a8_prep.hip b/plugins/ktqi/ktqi_a8_prep.hip
+index 6912e99..7640f8b 100644
+--- a/plugins/ktqi/ktqi_a8_prep.hip
++++ b/plugins/ktqi/ktqi_a8_prep.hip
+@@ -634,12 +634,18 @@ extern "C" int ktqi_aq_actq(const KtqiAqArgs* a, void* stream) {
+ // stored whole: a wave writes its 1 KiB supertile contiguously.
+ // One wave's (16-row tile rt of the chunk, 64-k supertile ks): wdec8's unit, also the fused GEMM's (below).
+ template <class R>
+-static __device__ __forceinline__ void wdec8_super(const KtqiA8Args& a, const R& plan, int rt, int ks, int lane) {
++static __device__ __forceinline__ void wdec8_super(const KtqiA8Args& a, const R& plan0, int rt, int ks, int lane) {
+   constexpr int NW = R::NW;
+   const int WORDS = R::words(a.m);
+   const int ntiles = a.N / 16, ksuper = a.K / 64;
+   const gu8 codes = (gu8)(const unsigned char*)a.codes;
++#if KTQI_RING == 1
++  R plan = plan0;
++  const size_t tn = (size_t)a.c0 / 16 + rt - ktqi_ring_start(plan, a.c0 / 16 + rt, a.ring_q, a.ring_n, a.m);
++#else
++  const R& plan = plan0;
+   const size_t tn = (size_t)a.c0 / 16 + rt;
++#endif
+   unsigned o[8];
+ #pragma unroll
+   for (int t = 0; t < 4; t++) {
+diff --git a/plugins/ktqi/ktqi_dev.h b/plugins/ktqi/ktqi_dev.h
+index ce3ecb2..bd5f36e 100644
+--- a/plugins/ktqi/ktqi_dev.h
++++ b/plugins/ktqi/ktqi_dev.h
+@@ -53,6 +53,9 @@ typedef struct KtqiGemm {
+     int32_t     cnt;
+     int32_t     xr_ext;   /* 1: g.xr already holds pre-rotated f16 plane(s) from ktqi_nt_prep (skip internal prep/GSCR) */
+     const void* kctr_key; /* optional base output key for sequential row-sliced launches (0: use g.y) */
++#if defined(KTQI_RING) && KTQI_RING
++    int32_t     ring_q, ring_n;   /* ktqi_ring.hip.h */
++#endif
+ } KtqiGemm;
+ 
+ /* Single-read multi-suh f16 input rotation (ktqi_nt_prep): reads x [M, K] (bf16/f16) once per (row, 128-K block)
+diff --git a/plugins/ktqi/ktqi_mad.hip.h b/plugins/ktqi/ktqi_mad.hip.h
+index 239f07f..8d92665 100644
+--- a/plugins/ktqi/ktqi_mad.hip.h
++++ b/plugins/ktqi/ktqi_mad.hip.h
+@@ -77,11 +77,16 @@ static __device__ __forceinline__ void ktqi_mad_gemv_body(const KtqiGemm& q, flo
+   const size_t xld = (size_t)q.xq_ld;
+ 
+   // ---- the weight's plan and its first load stages (they do not wait for the rows)
++#if KTQI_RING == 1
++  R plan(lane, q.m);
++  const int nt0 = cb * 8 + wave * NPW - ktqi_ring_start(plan, cb * 8, q.ring_q, q.ring_n, q.m);
++#else
+   const R plan(lane, q.m);
+   const int nt0 = cb * 8 + wave * NPW;
++#endif
+   const size_t tile0 = (size_t)kb0 * 8 * ntiles + nt0;
+   const __amdgpu_buffer_rsrc_t wrs =
+-      __builtin_amdgcn_make_buffer_rsrc((void*)ktqi_uniform_ptr(w.codes), (short)0, 0x7fffffff, 0x31004000);
++      __builtin_amdgcn_make_buffer_rsrc((void*)ktqi_uniform_ptr(w.codes KTQI_RING_BASE(ntiles * WORDS)), (short)0, 0x7fffffff, 0x31004000);
+   const __amdgpu_buffer_rsrc_t xrs =
+       __builtin_amdgcn_make_buffer_rsrc((void*)ktqi_uniform_ptr(reg), (short)0, 0x7fffffff, 0x31004000);
+   const unsigned bso = (unsigned)(tile0 * WORDS * 4), kbytes = (unsigned)ntiles * WORDS * 4, jbytes = WORDS * 4;
+@@ -90,14 +95,15 @@ static __device__ __forceinline__ void ktqi_mad_gemv_body(const KtqiGemm& q, flo
+   [[maybe_unused]] const unsigned bwp = 4u * (unsigned)plan.woff[1][NW - 1];
+   constexpr int kAux = KTQR4D_NT ? 1 : 0;
+   const int kps = (kb1 - kb0) * 8;
++  KTQI_RING_LANE(plan)
+   auto loadw = [&](int ks, unsigned (&W)[NPW][2][NW]) {
+     const unsigned so = bso + (unsigned)ks * kbytes;
+ #pragma unroll
+     for (int j = 0; j < NPW; j++) {
+       if constexpr (R::K4) {
+-        const unsigned m_ = __builtin_amdgcn_raw_buffer_load_b32(wrs, bwm + j * jbytes, so, kAux);
+-        const unsigned z_ = __builtin_amdgcn_raw_buffer_load_b32(wrs, bw0 + j * jbytes, so, kAux);
+-        const unsigned q_ = __builtin_amdgcn_raw_buffer_load_b32(wrs, bwp + j * jbytes, so, kAux);
++        const unsigned m_ = __builtin_amdgcn_raw_buffer_load_b32(wrs, bwm + j * jbytes KTQI_RING_AT(0, 0, ks, nt0 + j), so, kAux);
++        const unsigned z_ = __builtin_amdgcn_raw_buffer_load_b32(wrs, bw0 + j * jbytes KTQI_RING_AT(0, 1, ks, nt0 + j), so, kAux);
++        const unsigned q_ = __builtin_amdgcn_raw_buffer_load_b32(wrs, bwp + j * jbytes KTQI_RING_AT(1, NW - 1, ks, nt0 + j), so, kAux);
+         W[j][0][0] = m_; W[j][0][1] = z_; W[j][1][0] = z_; W[j][1][1] = q_;
+       } else {
+ #pragma unroll
+@@ -110,7 +116,7 @@ static __device__ __forceinline__ void ktqi_mad_gemv_body(const KtqiGemm& q, flo
+             if constexpr (R::JOIN3) {  // run 0's third word is one of run 1's: five loads, not six
+               if (r == 0 && x == 2) { W[j][0][2] = 0u; continue; }
+             }
+-            W[j][r][x] = __builtin_amdgcn_raw_buffer_load_b32(wrs, 4u * (unsigned)plan.woff[r][x] + j * jbytes, so, kAux);
++            W[j][r][x] = __builtin_amdgcn_raw_buffer_load_b32(wrs, 4u * (unsigned)plan.woff[r][x] + j * jbytes KTQI_RING_AT(r, x, ks, nt0 + j), so, kAux);
+           }
+       }
+     }
+diff --git a/plugins/ktqi/ktqi_nt.hip.h b/plugins/ktqi/ktqi_nt.hip.h
+index 7faf877..4e74776 100644
+--- a/plugins/ktqi/ktqi_nt.hip.h
++++ b/plugins/ktqi/ktqi_nt.hip.h
+@@ -160,7 +160,7 @@ static __host__ __device__ constexpr int ktqi_nt_i8_lds_bytes(int mt, int npw, b
+ template <class R, int NPW, int MT, bool PREP, int RG, bool KS = false, bool DOT = false, bool PL = false>
+ static __device__ __forceinline__ void nt_pass(const Ktqr4dDenseGemm& p, const Planes& w, int cb, int rc, int r1, float* lds,
+                                                int m, int ksn = 1, float* kpart = nullptr,
+-                                               unsigned* kctr = nullptr, int r16 = 0, int cnt = 0) {
++                                               unsigned* kctr = nullptr, int r16 = 0, int cnt = 0 KTQI_RING_PARAMS) {
+   constexpr int NW = R::NW;
+   const int WORDS = R::words(m);
+   constexpr int PF = MT == 1 ? KTQI_DEC_PF : KTQR4D_NT_PF;
+@@ -179,7 +179,11 @@ static __device__ __forceinline__ void nt_pass(const Ktqr4dDenseGemm& p, const P
+   const int ntiles = cnt > 0 ? cnt : width / 16, ksteps = w.cols / 16;   // cnt: a row span's record stride
+   // The seam (above): this workgroup's half of the region, and its scale vector.
+   const int mat_a = (w.suh1 != w.suh && cb * 128 >= width / 2) ? 1 : 0;
++#if KTQI_RING == 1
++  R plan(lane, m);
++#else
+   const R plan(lane, m);
++#endif
+ 
+   // The record: one [N, K] matrix (no mat offset -- the stacked form's `mat * ksteps * ntiles * WORDS`
+   // is 0 here).
+@@ -195,7 +199,11 @@ static __device__ __forceinline__ void nt_pass(const Ktqr4dDenseGemm& p, const P
+   const size_t kps = KS ? (size_t)(kb1 - kb0) * 8 : ksteps / SK;
+   const size_t ks0 = KS ? (size_t)kb0 * 8 : (size_t)ksplit * kps;
+   const int vl = col_local * NPW;
++#if KTQI_RING == 1
++  const int nt0 = cb * 8 + vl % 8 - ktqi_ring_start(plan, cb * 8, ring_q, ring_n, m);
++#else
+   const int nt0 = cb * 8 + vl % 8;
++#endif
+   const size_t tile0 = ks0 * ntiles + nt0;
+ #pragma unroll
+   for (int j = 0; j < NPW; j++) wt[j] = (gu8)(const unsigned char*)(wexp + (tile0 + j) * WORDS);
+@@ -264,7 +272,7 @@ static __device__ __forceinline__ void nt_pass(const Ktqr4dDenseGemm& p, const P
+ 
+   // The K loop: the buffer form with KTQR4D_NT_PF stages; K = 4 takes three words a run, every other K four.
+   [[maybe_unused]] const __amdgpu_buffer_rsrc_t wrs =
+-      __builtin_amdgcn_make_buffer_rsrc((void*)ktqi_uniform_ptr(wexp), (short)0, 0x7fffffff, 0x31004000);
++      __builtin_amdgcn_make_buffer_rsrc((void*)ktqi_uniform_ptr(wexp KTQI_RING_BASE(ntiles * WORDS)), (short)0, 0x7fffffff, 0x31004000);
+   [[maybe_unused]] const __amdgpu_buffer_rsrc_t ars =
+       __builtin_amdgcn_make_buffer_rsrc((void*)ktqi_uniform_ptr((const void*)abase), (short)0, 0x7fffffff, 0x31004000);
+   [[maybe_unused]] const unsigned bso = (unsigned)(tile0 * WORDS * 4);
+@@ -274,6 +282,7 @@ static __device__ __forceinline__ void nt_pass(const Ktqr4dDenseGemm& p, const P
+   constexpr bool kBuf = KTQR4D_BUF && (NW == 2 || KTQI_NW3_BUF) && (R::K4 || KTQR4D_NT_KX_BUF);
+   constexpr int kAux = KTQR4D_NT && !PL ? 1 : 0;   // PL: plain weight loads (ktqi_plain_loads)
+ 
++  KTQI_RING_LANE(plan)
+ #define NT_LOAD(ks, W_, A_)                                                        \
+   do {                                                                               \
+     if constexpr (kBuf) {                                                            \
+@@ -281,9 +290,9 @@ static __device__ __forceinline__ void nt_pass(const Ktqr4dDenseGemm& p, const P
+       _Pragma("unroll") for (int j = 0; j < NPW; j++) {                                \
+         if constexpr (R::K4) {                                                       \
+           unsigned m_, z_, q_;                                                       \
+-          m_ = __builtin_amdgcn_raw_buffer_load_b32(wrs, bwm + j * WORDS * 4, so_, kAux); \
+-          z_ = __builtin_amdgcn_raw_buffer_load_b32(wrs, bw0 + j * WORDS * 4, so_, kAux); \
+-          q_ = __builtin_amdgcn_raw_buffer_load_b32(wrs, bwp + j * WORDS * 4, so_, kAux); \
++          m_ = __builtin_amdgcn_raw_buffer_load_b32(wrs, bwm + j * WORDS * 4 KTQI_RING_AT(0, 0, ks, nt0 + j), so_, kAux); \
++          z_ = __builtin_amdgcn_raw_buffer_load_b32(wrs, bw0 + j * WORDS * 4 KTQI_RING_AT(0, 1, ks, nt0 + j), so_, kAux); \
++          q_ = __builtin_amdgcn_raw_buffer_load_b32(wrs, bwp + j * WORDS * 4 KTQI_RING_AT(1, NW - 1, ks, nt0 + j), so_, kAux); \
+           W_[j][0][0] = m_; W_[j][0][1] = z_; W_[j][1][0] = z_; W_[j][1][1] = q_;   \
+         } else {                                                                     \
+           _Pragma("unroll") for (int r = 0; r < 2; r++)                               \
+@@ -294,7 +303,7 @@ static __device__ __forceinline__ void nt_pass(const Ktqr4dDenseGemm& p, const P
+             if constexpr (R::JOIN3) {                                                \
+               if (r == 0 && x == 2) { W_[j][0][2] = 0u; continue; }                  \
+             }                                                                        \
+-            W_[j][r][x] = __builtin_amdgcn_raw_buffer_load_b32(wrs, 4u * (unsigned)plan.woff[r][x] + j * WORDS * 4, so_, kAux); \
++            W_[j][r][x] = __builtin_amdgcn_raw_buffer_load_b32(wrs, 4u * (unsigned)plan.woff[r][x] + j * WORDS * 4 KTQI_RING_AT(r, x, ks, nt0 + j), so_, kAux); \
+           }                                                                          \
+         }                                                                            \
+       }                                                                              \
+@@ -551,7 +560,7 @@ ktqi_gemm_nt_kernel(KtqiGemm q) {
+     const Planes w = planes_of(p, 0);   // the one weight
+     nt_pass<R, NPW, MT, PREP, RG, KS, DOT, PL>(p, w, (int)cb, (int)rc,
+                                       min((int)rc + KTQ_BLOCK * MT * RG, (int)p.T), lds, q.m, q.ksn,
+-                                      q.part, q.kctr, q.r16, q.cnt);
++                                      q.part, q.kctr, q.r16, q.cnt KTQI_RING_ARGS(q));
+   }
+   if constexpr (CH::on) r4d_chain_done();
+ }
+@@ -615,8 +624,13 @@ static __device__ __forceinline__ void nt_pass_i8(const KtqiGemm& q, const Plane
+   const unsigned char* const xb8 = q.i8x + (size_t)mat_a * q.i8_mx;
+   const unsigned xstride = (unsigned)q.i8_ld, soff = (unsigned)(q.i8_so + mat_a * (q.i8_ms - q.i8_mx));
+ 
++#if KTQI_RING == 1
++  R plan(lane, m);
++  const int nt0 = cb * 8 + wave * NPW - ktqi_ring_start(plan, cb * 8, q.ring_q, q.ring_n, m);
++#else
+   const R plan(lane, m);
+   const int nt0 = cb * 8 + wave * NPW;
++#endif
+   const __amdgpu_buffer_rsrc_t wrs =
+       __builtin_amdgcn_make_buffer_rsrc((void*)ktqi_uniform_ptr(w.codes), (short)0, 0x7fffffff, 0x31004000);
+   const __amdgpu_buffer_rsrc_t xrs =
+diff --git a/plugins/ktqi/ktqi_pkb.hip.h b/plugins/ktqi/ktqi_pkb.hip.h
+index 7070b78..2765345 100644
+--- a/plugins/ktqi/ktqi_pkb.hip.h
++++ b/plugins/ktqi/ktqi_pkb.hip.h
+@@ -3,6 +3,8 @@
+ // ktqi_pkb.hip.h -- research (w484, not a released codebook): the "pkb" hash in place of mad's, chosen at compile time for the whole translation unit.
+ //   h = (u A.lo + S mod 2^16) | (u A.hi + S mod 2^16) << 16      one v_pk_mad_u16; u = the 16-bit state, its upper half ignored
+ //   S = 16 bits made from the state's older byte b = u >> 8      one v_perm_b32 for two states
++//       TYPE 4 (w487: a longer window): two states of a run share one v_perm, S = b | b' << 8, b' = the other state's byte: the older state of a pair (i 0, 2)
++//            sees 24 - k bits, the newer (i 1, 3) 16 + k, k = the bits read at the newer. 5: b | (bits 16 .. 23) << 8, a 24-bit window
+ //       TYPE 0: b    1: b | b << 8    2: b | (u & 255) << 8 (= bswap16(u))    3: b sign-extended
+ // KTQI_PKB 0: mad, unchanged. 1: mask-free, S4 = bytesum(h) in 0 .. 1020. 2: masked, S4 = bytesum(h & 0xFCFCFCFC) in 0 .. 1008.
+ // The value is (S4 - KTQI_RBIAS) K_INV, K_INV = fp16 0x1EEE (a quarter of mad's step): exact in the GEMV's integer sums and in fp16(1024 + S4).
+@@ -23,7 +25,7 @@
+ typedef unsigned short ktqi_us2 __attribute__((ext_vector_type(2)));
+ // The addends of two states: a's in the low half, b's in the high half.
+ static __device__ __forceinline__ unsigned ktqi_pkb_S(unsigned a, unsigned b) {
+-  constexpr unsigned sel = KTQI_PKB_TYPE == 0 ? 0x0C050C01u : KTQI_PKB_TYPE == 1 ? 0x05050101u : KTQI_PKB_TYPE == 2 ? 0x04050001u : 0x0A050801u;
++  constexpr unsigned sel = KTQI_PKB_TYPE == 4 ? 0x01050601u : KTQI_PKB_TYPE == 5 ? 0x06050201u : KTQI_PKB_TYPE == 0 ? 0x0C050C01u : KTQI_PKB_TYPE == 1 ? 0x05050101u : KTQI_PKB_TYPE == 2 ? 0x04050001u : 0x0A050801u;
+   return __builtin_amdgcn_perm(b, a, sel);
+ }
+ template <int H>   // the state's addend is half H of S
+@@ -33,6 +35,8 @@ static __device__ __forceinline__ unsigned ktqi_pkb_hash(unsigned u, unsigned S)
+   const unsigned h = __builtin_bit_cast(unsigned, (ktqi_us2){ul, ul} * __builtin_bit_cast(ktqi_us2, (unsigned)KTQI_PKB_A) + (H ? s.yy : s.xx));
+   return KTQI_PKB == 2 ? h & 0xFCFCFCFCu : h;
+ }
++// Bits of state i (of a run's four) the hash reads: how far its word must be valid.
++static __device__ __forceinline__ constexpr int ktqi_pkb_need(int i) { return KTQI_PKB_TYPE == 5 || (KTQI_PKB_TYPE == 4 && (i & 1)) ? 24 : 16; }
+ // Four states (upper halves ignored) -> their hashes.
+ static __device__ __forceinline__ void ktqi_pkb_hash4(const unsigned (&u)[4], unsigned (&h)[4]) {
+   const unsigned S01 = ktqi_pkb_S(u[0], u[1]), S23 = ktqi_pkb_S(u[2], u[3]);
+diff --git a/plugins/ktqi/ktqi_rate.hip.h b/plugins/ktqi/ktqi_rate.hip.h
+index 9bd86d3..6a47fc2 100644
+--- a/plugins/ktqi/ktqi_rate.hip.h
++++ b/plugins/ktqi/ktqi_rate.hip.h
+@@ -35,11 +35,22 @@
+ // mad, the one codebook (common/ktqi_decode.h).
+ enum { KTQI_DEV_CB_MAD = 0 };
+ 
++// KTQI_LONG (research, w487; not a released format): the window's bits, 16 .. 24. Same words and shifts; a state whose window leaves the 32 bits
++// ending at its run's e3 is read from the 64. The rates it fits: tests/w487_fit.py. Not covered: rates below 1, the embedding row decode, the rerank.
++// KTQI_RING (research, w487): where a tile's first windows start (ktqi_ring.hip.h). 0: its own last bits (today).
++#ifndef KTQI_LONG
++#define KTQI_LONG 16
++#endif
++#ifndef KTQI_RING
++#define KTQI_RING 0
++#endif
++static_assert(KTQI_LONG >= 16 && KTQI_LONG <= 24, "mad's u24 multiply takes 24 bits of state");
++
+ // mad (ktqi_decode.h): one 16-bit state's masked hash, ((s A + B) mod 2^32) & 0x3F3F3F3F, A = 0xD0474B < 2^24. Plain C:
+ // every caller's s is a ubfe / mask of 16 bits, so LLVM proves s A fits the u24 multiply and selects v_mad_u32_u24 itself,
+ // and, unlike an asm statement, models its latency (s_delay_alu; an asm form ran the GEMV about 15% slower).
+ static __device__ __forceinline__ unsigned ktqi_mad_hash(unsigned s) {
+-  return ((s & 0xFFFFu) * KTQI_MAD_A + KTQI_MAD_B) & 0x3F3F3F3Fu;
++  return ((s & ((1u << KTQI_LONG) - 1u)) * KTQI_MAD_A + KTQI_MAD_B) & 0x3F3F3F3Fu;
+ }
+ 
+ // RateFrac's lane plans, built by the compiler (ktqi_plan_tab.h; one copy a translation unit).
+@@ -104,14 +115,24 @@ static __device__ __forceinline__ void ktqi_hash_run(const unsigned (&w)[NW], un
+   const unsigned lo = __builtin_amdgcn_alignbit(w[NW - 2], w[NW - 1], s);   // the 32 stream bits ending at e3
+ #if KTQI_PKB
+   unsigned hi = 0, u[4];
+-  if constexpr (3 * BITS + 16 > 32) hi = NW == 3 ? __builtin_amdgcn_alignbit(w[0], w[1], s) : (w[0] >> s);
++  if constexpr (3 * BITS + 24 > 32) hi = NW == 3 ? __builtin_amdgcn_alignbit(w[0], w[1], s) : (w[0] >> s);
+ #pragma unroll
+   for (int i = 0; i < 4; i++) {
+     const int off = (3 - i) * BITS;
+-    u[i] = off + 16 <= 32 ? lo >> off : __builtin_amdgcn_alignbit(hi, lo, off);
++    u[i] = off + ktqi_pkb_need(i) <= 32 ? lo >> off : __builtin_amdgcn_alignbit(hi, lo, off);
+   }
+   ktqi_pkb_hash4(u, h);
+   return;
++#elif KTQI_LONG > 16
++  unsigned hi = 0, u[4];
++  if constexpr (3 * BITS + KTQI_LONG > 32) hi = NW == 3 ? __builtin_amdgcn_alignbit(w[0], w[1], s) : (w[0] >> s);
++#pragma unroll
++  for (int i = 0; i < 4; i++) {   // the hash cuts the state to KTQI_LONG bits (at 24 the multiply itself does)
++    const int off = (3 - i) * BITS;
++    u[i] = off + KTQI_LONG <= 32 ? lo >> off : __builtin_amdgcn_alignbit(hi, lo, off);
++  }
++  ktqi_hash4<CB>(u, h);
++  return;
+ #endif
+   unsigned mid = 0;
+   if constexpr (3 * BITS + 16 > 32) {
+@@ -138,6 +159,7 @@ static __device__ __forceinline__ void ktqi_madh_put(const unsigned (&hr)[4], in
+ template <int BITS, int CB>
+ struct RateInt {
+   static constexpr int CBV = CB;
++  static constexpr bool RING = true;
+   static constexpr int NW = Plan<BITS>::NW;
+   // Both K=4 and K=5 satisfy woff[0][1] == woff[1][0] for all 32 lanes (3 distinct b32 loads per tile).
+   static constexpr bool K4 = (BITS == 4 || BITS == 5);
+@@ -235,6 +257,7 @@ struct RateFrac {
+   static_assert(!JOIN_ || MODE == 0 || MODE == 2,
+                 "JOIN: MODE 0 (KA 1..3, 3 loads) or MODE 2 (m=86..126, 5 loads)");
+   static constexpr int CBV = CB;
++  static constexpr bool RING = true;
+   static constexpr int NW = MODE == 2 ? 3 : 2;
+   static constexpr bool K4 = false;
+   static constexpr bool JOIN = (MODE == 0 && JOIN_);
+@@ -305,17 +328,25 @@ struct RateFrac {
+   __device__ __forceinline__ void hashes(const unsigned (&w)[NW], int r, unsigned (&h)[4]) const {
+     if constexpr (CB == KTQI_DEV_CB_MAD && MODE != 1) {
+       const unsigned lo = __builtin_amdgcn_alignbit(w[NW - 2], w[NW - 1], shift[r]);
+-#if KTQI_PKB
++#if KTQI_PKB || KTQI_LONG > 16
+       unsigned u[4];
+-      if constexpr (MODE == 2) {   // off[1], off[2] <= 16, as below
+-        u[0] = __builtin_amdgcn_alignbit(__builtin_amdgcn_alignbit(w[0], w[1], shift[r]), lo, off[r][0]);
+-      } else {
+-        u[0] = lo >> off[r][0];
++      const unsigned hi = NW == 3 ? __builtin_amdgcn_alignbit(w[0], w[1], shift[r]) : w[0] >> shift[r];
++#pragma unroll
++      for (int i = 0; i < 3; i++) {   // off[i]'s largest value over the mode's rates and lanes (tests/w487_fit.py)
++        constexpr int top[3][3] = {{12, 8, 4}, {16, 11, 6}, {24, 16, 8}};
++#if KTQI_PKB
++        const int need = ktqi_pkb_need(i);
++#else
++        const int need = KTQI_LONG;
++#endif
++        u[i] = top[MODE == 2 ? 2 : JOIN_ ? 0 : 1][i] + need <= 32 ? lo >> off[r][i] : __builtin_amdgcn_alignbit(hi, lo, off[r][i]);
+       }
+-      u[1] = lo >> off[r][1];
+-      u[2] = lo >> off[r][2];
+       u[3] = lo;
++#if KTQI_PKB
+       ktqi_pkb_hash4(u, h);
++#else
++      ktqi_hash4<CB>(u, h);
++#endif
+       return;
+ #endif
+       unsigned st[4];
+@@ -401,3 +432,4 @@ struct RateFrac {
+ #endif
+   }
+ };
++#include "ktqi_ring.hip.h"
+diff --git a/plugins/ktqi/ktqi_ring.hip.h b/plugins/ktqi/ktqi_ring.hip.h
+new file mode 100644
+index 0000000..0818b90
+--- /dev/null
++++ b/plugins/ktqi/ktqi_ring.hip.h
+@@ -0,0 +1,52 @@
++/* SPDX-License-Identifier: Apache-2.0
++ * SPDX-FileCopyrightText: Copyright 2026 Hero422 */
++// ktqi_ring.hip.h -- research (w487, not a released format): chained tail-biting. A tile's windows that reach before its own bit 0 read the last bits of
++// the tile before it in a ring of several tiles, instead of its own last bits. Record, word order and every other window are unchanged.
++//   KTQI_RING 1  the ring runs along the OUTPUT rows (w483's layout, ktquant long_run / long_prev_tile): tile c (16 output rows) continues from tile c - 8 of
++//                the same k step. A ring is at most ring_n blocks of 128 output rows, inside a part of ring_q blocks (ring_q 0: every tile its own ring).
++//                The previous tile is a constant distance away for a whole workgroup, so the lane's word offsets take it once, before the K loop.
++//   KTQI_RING 2  the ring runs along the anti-diagonal of a 128 x 128 block (w361's order): (ks, c) continues from (ks - 1, c + 1). The distance changes
++//                with the k step, so the loads of a wrapped word pay for it in the loop. The byte-sum GEMV and nt_pass's decode form only.
++#pragma once
++#if KTQI_RING == 1
++// The part's ring of block g: [h - first, + len), the longer runs first. Returns the 16-row tiles to take off the launch's tile base, and moves plan's word offsets:
++// every word up by those tiles, a wrapped word (before the tile's bit 0) to the previous tile's.
++template <class R>
++static __device__ __forceinline__ int ktqi_ring_start(R& plan, int c, int ring_q, int ring_n, int m) {
++  if constexpr (!R::RING) return 0;
++  if (ring_q <= 0) return 0;
++  const unsigned q = (unsigned)ring_q, n = (unsigned)ring_n, h = ((unsigned)c >> 3) % q, nr = (q + n - 1) / n, len = q / nr, big = q % nr;
++  const unsigned hb = big * (len + 1), L = h < hb ? len + 1 : len, at = (h < hb ? h : h - hb) % L;
++  const int back = at ? 8 : 0, fwd = at ? 0 : 8 * (int)(L - 1), W = R::words(m);
++#pragma unroll
++  for (int r = 0; r < 2; r++) {
++    const int de = plan.woff[r][R::NW - 1];
++#pragma unroll
++    for (int x = 0; x < R::NW; x++) plan.woff[r][x] += (plan.woff[r][x] > de ? fwd : back) * W;
++  }
++  return back;
++}
++#elif KTQI_RING == 2
++// The previous tile's distance in tiles from (ks, c), a k step of nt tiles.
++static __device__ __forceinline__ int ktqi_ring_diag(int ks, int c, int nt) {
++  const int k8 = ks & 7, c8 = c & 7, t = c8 < 7 - k8 ? c8 : 7 - k8;
++  return k8 == 0 || c8 == 7 ? t * (nt - 1) : -(nt - 1);
++}
++#endif
++// The kernels' hooks. BASE: the record's address a k step early (RING 2: the distances below are then never negative). LANE / AT: RING 2's per-load distance.
++#if KTQI_RING
++#define KTQI_RING_PARAMS , int ring_q = 0, int ring_n = 1
++#define KTQI_RING_ARGS(q) , q.ring_q, q.ring_n
++#else
++#define KTQI_RING_PARAMS
++#define KTQI_RING_ARGS(q)
++#endif
++#if KTQI_RING == 2
++#define KTQI_RING_BASE(W) - (size_t)(R::RING ? (W) : 0)
++#define KTQI_RING_LANE(p) const bool ring_w_[2] = {p.woff[0][0] > p.woff[0][NW - 1], p.woff[1][0] > p.woff[1][NW - 1]};
++#define KTQI_RING_AT(r, x, ks, c) + (R::RING ? (unsigned)(((x) < NW - 1 && ring_w_[r] ? ktqi_ring_diag((int)(ks), (c), ntiles) : 0) + ntiles) * (unsigned)WORDS * 4u : 0u)
++#else
++#define KTQI_RING_BASE(W)
++#define KTQI_RING_LANE(p)
++#define KTQI_RING_AT(r, x, ks, c)
++#endif
+diff --git a/plugins/ktqi/tests/w487_api.h b/plugins/ktqi/tests/w487_api.h
+new file mode 100644
+index 0000000..da45817
+--- /dev/null
++++ b/plugins/ktqi/tests/w487_api.h
+@@ -0,0 +1,18 @@
++/* SPDX-License-Identifier: Apache-2.0
++ * SPDX-FileCopyrightText: Copyright 2026 Hero422 */
++/* w487_api.h -- research bench: what a variant library (w487_variant.hip, one build of the real ktqi kernels a set of -D flags) gives the driver. */
++#pragma once
++#include <stdint.h>
++enum { W487_GEMV = 0, W487_NT, W487_I8, W487_WDEC8, W487_PREFILL, W487_NPATH };
++typedef struct W487Meta { int pkb, type, lng, ring, rbias; uint32_t A; } W487Meta;
++typedef struct W487Launch {
++  int path, oracle, N, K, m, T, stacked, ring_q, ring_n, ksn;
++  const uint32_t* codes;            /* k-major; the oracle's: 128 words a tile */
++  const void *suh, *suh1, *svh, *x; /* x: bf16 [T][K] */
++  void *y, *scratch;                /* y bf16 [T][N]; scratch: the rotated rows, then the K split's sums */
++  const uint8_t* xq; int64_t xq_ld; /* GEMV rows (form xb) */
++  const uint8_t* i8x;               /* int8 rows [T][mats] of KTQI_A8_ROW_BYTES(K) */
++  int8_t* wq;                       /* the int8 plane */
++} W487Launch;
++typedef int (*w487_launch_fn)(const W487Launch*, void* stream);
++typedef void (*w487_meta_fn)(W487Meta*);
+diff --git a/plugins/ktqi/tests/w487_bench.cpp b/plugins/ktqi/tests/w487_bench.cpp
+new file mode 100644
+index 0000000..452c019
+--- /dev/null
++++ b/plugins/ktqi/tests/w487_bench.cpp
+@@ -0,0 +1,165 @@
++// SPDX-License-Identifier: Apache-2.0
++// SPDX-FileCopyrightText: Copyright 2026 Hero422
++// w487_bench.cpp -- research bench: variants of ktqi's kernels (w487_variant.hip, one library each), checked against w487_ref.h and timed against each other.
++//   w487_bench check|time  --v name=lib.so[:ring_n] ...  [--K 2,2.5,..] [--paths gemv,nt,i8,wdec8,prefill] [--T ..] [--shapes ..] [--reps n] [--passes n] [--out f.jsonl]
++// check: every path on a stacked and a plain small weight of random words, the kernel's output bytes against the same kernel reading the reference's values.
++//   W487_NEG=1 (negative control): the reference decodes with today's window and start instead of the variant's.
++// time: variants interleaved launch by launch in rotating order, each launch on another copy of the weight (copies past 256 MB: no cache hit from the launch
++// before); per pass the median of --reps launches. The first variant is the baseline. Launches are the serving ones: nt.c's K split, producer rows for GEMV / int8.
++#include <hip/hip_runtime.h>
++#include <dlfcn.h>
++#include <algorithm>
++#include <cmath>
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <string>
++#include "w487_ref.h"
++#define HC(x) do { hipError_t e_ = (x); if (e_ != hipSuccess) { std::fprintf(stderr, "%s: %s (line %d)\n", #x, hipGetErrorString(e_), __LINE__); std::exit(2); } } while (0)
++static const char* PATH[W487_NPATH] = {"gemv", "nt", "i8", "wdec8", "prefill"};
++struct Var { std::string name; w487_launch_fn go; W487Meta m; int n; };
++static uint64_t RNG = 0x9E3779B97F4A7C15ull;
++static uint32_t rnd() { RNG ^= RNG << 13; RNG ^= RNG >> 7; RNG ^= RNG << 17; return (uint32_t)(RNG >> 16); }
++static std::vector<std::string> split(const std::string& v, char c = ',') {
++  std::vector<std::string> o; size_t p = 0;
++  while (p <= v.size()) { size_t q = v.find(c, p); if (q == std::string::npos) q = v.size(); if (q > p) o.push_back(v.substr(p, q - p)); p = q + 1; }
++  return o;
++}
++static void* up(const void* h, size_t n) { void* p; HC(hipMalloc(&p, n)); HC(hipMemcpy(p, h, n, hipMemcpyHostToDevice)); return p; }
++static void* f16vec(int n) {
++  std::vector<uint16_t> v((size_t)n);
++  for (auto& q : v) { _Float16 h = (_Float16)((rnd() & 1 ? -1.f : 1.f) * (0.5f + (rnd() & 1023) / 1024.f)); std::memcpy(&q, &h, 2); }
++  return up(v.data(), v.size() * 2);
++}
++// nt.c ks_slices, its defaults
++static int ks_slices(int64_t T, int64_t N, int64_t K) {
++  if (T > 128 || T < 1) return 1;
++  const int64_t nkb = K / 128, cb = N / 128, wg = T > 16 ? 320 : 512, cbs = cb * (T > 16 ? (T + 63) / 64 : 1);
++  int64_t s = (wg + cbs - 1) / cbs;
++  if (T <= 16 && s > 1 && cbs * s >= 505 && cbs * (s - 1) >= 384) --s;
++  const int64_t mb = cbs <= 2 ? 2 : T > 16 ? 5 : cb >= 16 ? 6 : 4;
++  s = std::min<int64_t>(std::min(s, nkb / mb), 32);
++  while (s > 1) { const uint64_t w = (uint64_t)(cbs * s * 4) % 2048; if (w != 0 && w <= 2016) break; --s; }
++  return s < 2 ? 1 : (int)s;
++}
++static int64_t xb_bytes(int64_t K) { return (4 * K + 12 * (K / 128) + 255) / 256 * 256; }
++static int64_t a8_bytes(int64_t K) { return (K + 4 * (K / 128) + 255) / 256 * 256; }
++struct Rows { int T, N, K, mats; void *x, *y, *scr, *i8x, *suh, *suh1, *svh; std::vector<int8_t> x8; void* xq[1024]; int8_t* wq; };
++static void rows_make(Rows& r, int Td, int Tp, int N, int K, bool stacked) {   // Td: decode rows, Tp: prefill rows
++  r.N = N; r.K = K; r.mats = stacked ? 2 : 1; r.T = Td; std::memset(r.xq, 0, sizeof r.xq);
++  std::vector<uint16_t> hx((size_t)Td * K);
++  for (auto& v : hx) { float f = ((int)(rnd() & 0xFFFF) - 32768) / 16384.0f; uint32_t u; std::memcpy(&u, &f, 4); v = (uint16_t)(u >> 16); }
++  r.x = up(hx.data(), hx.size() * 2);
++  const int Tm = std::max(Td, Tp);
++  HC(hipMalloc(&r.y, (size_t)Tm * N * 2)); HC(hipMalloc(&r.scr, (size_t)Td * 4 * K + 256 + (size_t)32 * Td * N * 4));
++  const int64_t rb = a8_bytes(K); std::vector<uint8_t> h((size_t)Tm * r.mats * rb);
++  for (int64_t t = 0; t < (int64_t)Tm * r.mats; t++) {
++    uint8_t* p = h.data() + t * rb;
++    for (int k = 0; k < K; k++) p[k] = (uint8_t)((int)(rnd() % 255) - 127);
++    for (int b = 0; b < K / 128; b++) ((float*)(p + K))[b] = 1e-3f * (1 + (rnd() & 255) / 256.0f);
++  }
++  r.i8x = up(h.data(), h.size()); r.x8.assign((int8_t*)h.data(), (int8_t*)h.data() + (size_t)std::min(Tm, 8) * r.mats * rb);
++  r.suh = f16vec(K); r.suh1 = stacked ? f16vec(K) : nullptr; r.svh = f16vec(N); HC(hipMalloc((void**)&r.wq, (size_t)N * K));
++}
++static void rows_free(Rows& r) {
++  for (void* p : {r.x, r.y, r.scr, r.i8x, r.suh, r.suh1, r.svh, (void*)r.wq}) if (p) HC(hipFree(p));
++  for (void*& p : r.xq) if (p) { HC(hipFree(p)); p = nullptr; }
++}
++// The GEMV's producer rows (ktqi_mad.hip.h's layout) at a variant's bias a unit of x, 8 rows; one buffer a bias
++static const uint8_t* rows_xb(Rows& r, int bias) {
++  if (!r.xq[bias]) {
++    const int K = r.K, nkb = K / 128, Tn = (int)(r.x8.size() / (r.mats * a8_bytes(K))); const int64_t RB = xb_bytes(K); std::vector<uint8_t> h((size_t)Tn * r.mats * RB);
++    for (int t = 0; t < Tn * r.mats; t++) {
++      const int8_t* x = r.x8.data() + t * a8_bytes(K); uint8_t* rb = h.data() + t * RB; int32_t* bs = (int32_t*)(rb + 4 * (size_t)K + 4 * nkb);
++      for (int k = 0; k < K; k++) { ((uint32_t*)rb)[k] = (uint32_t)(uint8_t)x[k] * 0x01010101u; bs[2 * (k / 128) + (k >> 2 & 1)] += bias * x[k]; }
++      std::memcpy(rb + 4 * (size_t)K, x + K, 4 * (size_t)nkb);
++    }
++    r.xq[bias] = up(h.data(), h.size());
++  }
++  return (const uint8_t*)r.xq[bias];
++}
++static int launch(const Var& v, int path, bool oracle, const uint32_t* codes, Rows& r, int m, int T, int ring_q, hipStream_t st) {
++  W487Launch a; std::memset(&a, 0, sizeof a);
++  a.path = path; a.oracle = oracle; a.N = r.N; a.K = r.K; a.m = m; a.T = T; a.stacked = r.mats == 2; a.ring_q = v.m.ring == 1 ? ring_q : 0; a.ring_n = v.n;
++  a.ksn = path <= W487_I8 ? ks_slices(T, r.N, r.K) : 1; a.codes = codes; a.suh = r.suh; a.suh1 = r.suh1; a.svh = r.svh; a.x = r.x; a.y = r.y; a.scratch = r.scr;
++  a.xq = path == W487_GEMV ? rows_xb(r, v.m.rbias) : nullptr; a.xq_ld = r.mats * xb_bytes(r.K); a.i8x = (const uint8_t*)r.i8x; a.wq = r.wq;
++  return v.go(&a, st);
++}
++static int check(const std::vector<Var>& vs, const std::vector<double>& Ks, const std::vector<int>& paths) {
++  int fails = 0, runs = 0; const bool neg = std::getenv("W487_NEG") != nullptr;
++  for (int stacked = 0; stacked < 2; stacked++) for (double Kb : Ks) {
++    const int m = (int)std::lround(Kb * 16), N = stacked ? 2560 : 1152, K = 1024, q = stacked ? 5 : 9; const size_t nw = (size_t)(N / 16) * (K / 16) * (m / 2);
++    std::vector<uint32_t> h(nw); for (auto& w : h) w = rnd();
++    uint32_t* dc = (uint32_t*)up(h.data(), nw * 4); Rows r; rows_make(r, 128, 200, N, K, stacked);
++    for (const Var& v : vs) {
++      Ref487 ref{v.m, m, N / 16, K / 16, q, v.n, h.data()}; if (neg) { ref.v.ring = 0; ref.v.lng = 16; }
++      std::vector<uint32_t> o; ref.oracle(o); uint32_t* dor = (uint32_t*)up(o.data(), o.size() * 4);
++      for (int path : paths) {
++        if (v.m.ring == 2 && path != W487_GEMV && path != W487_NT) continue;
++        static const std::vector<int> Ts[W487_NPATH] = {{1, 2, 4, 8}, {1, 4, 8, 16}, {24, 32, 64, 128}, {0}, {200}};
++        for (int T : Ts[path]) {
++          const size_t nb = path == W487_WDEC8 ? (size_t)N * K : (size_t)T * N * 2; void* out = path == W487_WDEC8 ? (void*)r.wq : r.y; std::vector<uint8_t> a(nb), b(nb); int rc[2];
++          for (int k = 0; k < 2; k++) {
++            HC(hipMemset(out, 0, nb)); rc[k] = launch(v, path, k, k ? dor : dc, r, m, T, q, nullptr); HC(hipDeviceSynchronize()); HC(hipMemcpy((k ? b : a).data(), out, nb, hipMemcpyDeviceToHost));
++          }
++          size_t nd = 0, nz = 0; for (size_t i = 0; i < nb; i++) { nd += a[i] != b[i]; nz += b[i] != 0; }
++          const bool ok = !rc[0] && !rc[1] && !nd && nz > nb / 4; fails += !ok; runs++;
++          if (!ok || neg) std::printf("%-9s K%-4g %-7s %s T %3d: rc %d / %d, %zu of %zu bytes differ (%zu nonzero) %s\n", v.name.c_str(), Kb, PATH[path], stacked ? "stacked" : "plain", T, rc[0], rc[1], nd, nb, nz, ok ? "ok" : "FAIL");
++        }
++      }
++      HC(hipFree(dor));
++    }
++    rows_free(r); HC(hipFree(dc));
++  }
++  std::printf("checks: %d runs, %d failed: %s\n", runs, fails, fails ? "FAIL" : "PASS"); return fails != 0;
++}
++struct Shape { const char* name; int N, K; bool stacked; };
++static const Shape SHAPES[] = {{"gate_up", 34816, 5120, true}, {"down", 5120, 17408, false}, {"qkv", 8192, 5120, false}, {"gdn_qkv", 10240, 5120, false}, {"gdn_z", 6144, 5120, false},
++  {"attn_qg", 12288, 5120, false}, {"attn_k", 1024, 5120, false}, {"attn_o", 5120, 6144, false}, {"moe1536", 1536, 2048, false}};
++int main(int argc, char** argv) {
++  std::vector<Var> vs; std::string K_s = "2,2.5,3,4", paths_s = "gemv,nt,i8,wdec8,prefill", T_s = "1,4,8,32,512,2048", sh_s = "gate_up,down,qkv", out_s = "w487.jsonl"; int reps = 60, passes = 3;
++  const bool chk = argc > 1 && !std::strcmp(argv[1], "check");
++  for (int i = 2; i + 1 < argc; i += 2) {
++    const std::string k = argv[i], v = argv[i + 1];
++    if (k == "--v") {
++      const size_t e = v.find('='), c = v.find(':'); Var x; x.name = v.substr(0, e); const std::string lib = v.substr(e + 1, c == std::string::npos ? c : c - e - 1);
++      void* h = dlopen(lib.c_str(), RTLD_NOW | RTLD_LOCAL); if (!h) { std::fprintf(stderr, "%s\n", dlerror()); return 2; }
++      x.go = (w487_launch_fn)dlsym(h, "w487_launch"); ((w487_meta_fn)dlsym(h, "w487_meta"))(&x.m); x.n = c == std::string::npos ? 1 : std::atoi(v.c_str() + c + 1);
++      std::printf("variant %-9s pkb %d A %08x type %d window %d ring %d n %d bias %d\n", x.name.c_str(), x.m.pkb, x.m.A, x.m.type, x.m.lng, x.m.ring, x.n, x.m.rbias); vs.push_back(x);
++    } else if (k == "--K") K_s = v; else if (k == "--paths") paths_s = v; else if (k == "--T") T_s = v; else if (k == "--shapes") sh_s = v; else if (k == "--reps") reps = std::atoi(v.c_str());
++    else if (k == "--passes") passes = std::atoi(v.c_str()); else if (k == "--out") out_s = v; else { std::fprintf(stderr, "unknown %s\n", k.c_str()); return 2; }
++  }
++  hipDeviceProp_t pr; HC(hipGetDeviceProperties(&pr, 0)); std::printf("device 0: %s (%s)\n", pr.name, pr.gcnArchName); if (std::strncmp(pr.gcnArchName, "gfx1201", 7)) return 2;
++  std::vector<double> Ks; std::vector<int> paths, Ts;
++  for (auto& s : split(K_s)) Ks.push_back(std::atof(s.c_str())); for (auto& s : split(T_s)) Ts.push_back(std::atoi(s.c_str()));
++  for (auto& s : split(paths_s)) for (int p = 0; p < W487_NPATH; p++) if (s == PATH[p]) paths.push_back(p);
++  if (chk) return check(vs, Ks, paths);
++  FILE* out = std::fopen(out_s.c_str(), "a"); hipStream_t st; HC(hipStreamCreate(&st)); const int nv = (int)vs.size();
++  std::vector<hipEvent_t> ev((size_t)2 * reps * nv); for (auto& e : ev) HC(hipEventCreate(&e));
++  int Tp = 0; for (int T : Ts) Tp = std::max(Tp, T);
++  for (auto& sn : split(sh_s)) for (double Kb : Ks) {
++    const Shape* sh = nullptr; for (auto& s : SHAPES) if (sn == s.name) sh = &s; if (!sh) return 2;
++    const int m = (int)std::lround(Kb * 16); const size_t nw = (size_t)(sh->N / 16) * (sh->K / 16) * (m / 2), copies = (256u << 20) / (nw * 4) + 1;
++    const int G = sh->N / 128 / (sh->stacked ? 2 : 1), ring_q = G % 4 ? G : G / 4;
++    std::vector<uint32_t> h(nw); for (auto& w : h) w = rnd(); uint32_t* dc; HC(hipMalloc(&dc, nw * 4 * copies)); for (size_t c = 0; c < copies; c++) HC(hipMemcpy(dc + c * nw, h.data(), nw * 4, hipMemcpyHostToDevice));
++    Rows r; rows_make(r, 128, Tp, sh->N, sh->K, sh->stacked);
++    for (int path : paths) for (int T : path == W487_WDEC8 ? std::vector<int>{0} : Ts) {
++      if ((path == W487_GEMV && T > 8) || (path == W487_NT && T > 16) || (path == W487_I8 && (T < 17 || T > 128)) || (path == W487_PREFILL && T < 129)) continue;
++      if (path == W487_PREFILL && sh->K > 8192 && T <= 512) continue;   // the plugin runs two passes there
++      size_t li = 0; int rc = 0;
++      auto one = [&](int i) { rc |= launch(vs[i], path, false, dc + (li++ % copies) * nw, r, m, T, ring_q, st); };
++      for (int i = 0; i < 12; i++) for (int j = 0; j < nv; j++) one(j);
++      for (int pass = 0; pass < passes; pass++) {
++        const int n = path == W487_PREFILL ? std::max(8, reps / 4) : reps; std::vector<std::vector<float>> t((size_t)nv);
++        for (int i = 0; i < n; i++) for (int j = 0; j < nv; j++) { const int e = 2 * (i * nv + j); HC(hipEventRecord(ev[e], st)); one((j + i + pass) % nv); HC(hipEventRecord(ev[e + 1], st)); }
++        HC(hipStreamSynchronize(st)); if (rc) { std::fprintf(stderr, "launch failed: %s K%g T %d rc %d\n", PATH[path], Kb, T, rc); return 1; }
++        for (int i = 0; i < n; i++) for (int j = 0; j < nv; j++) { const int e = 2 * (i * nv + j); float ms; HC(hipEventElapsedTime(&ms, ev[e], ev[e + 1])); t[(j + i + pass) % nv].push_back(ms * 1000.f); }
++        for (int j = 0; j < nv; j++) { std::sort(t[j].begin(), t[j].end());
++          std::fprintf(out, "{\"v\":\"%s\",\"path\":\"%s\",\"shape\":\"%s\",\"K\":%g,\"T\":%d,\"pass\":%d,\"us\":%.3f,\"min\":%.3f,\"GBps\":%.1f}\n", vs[j].name.c_str(), PATH[path], sh->name, Kb, T, pass, t[j][n / 2], t[j][0], nw * 4e-3 / t[j][n / 2]); }
++        std::fflush(out);
++      }
++    }
++    rows_free(r); HC(hipFree(dc));
++  }
++  std::fclose(out); std::printf("timing done\n"); return 0;
++}
+diff --git a/plugins/ktqi/tests/w487_fit.py b/plugins/ktqi/tests/w487_fit.py
+new file mode 100644
+index 0000000..a8986d7
+--- /dev/null
++++ b/plugins/ktqi/tests/w487_fit.py
+@@ -0,0 +1,19 @@
++#!/usr/bin/env python3
++# w487: the longest window each rate's kernels read with today's words (ktqi_plan.h: two words a run below K5.375, three at K5.375 .. 7.875 except K6), and the
++# largest off[i] of each RateFrac mode (the `top` table in ktqi_rate.hip.h). A run's oldest state ends off[0] bits before e3; 32 NW - shift bits end at e3.
++def plan(m):
++    ka, n = m // 16, m % 16; d = [ka + ((i + 1) * n // 16 - i * n // 16) for i in range(16)]; S = [0]
++    for q in range(256): S.append(S[-1] + d[q % 16])
++    nw = 3 if (86 <= m and m % 16) or m == 112 else 2; L = 99; off = [0, 0, 0]
++    for lane in range(32):
++        base = 32 * (lane & 7) + 4 * ((lane & 15) >> 3) + 16 * (lane >> 4)
++        for r in range(2):
++            q = base + 8 * r; e3 = S[q + 4]; sh = 32 * ((e3 - 1) // 32 + 1) - e3
++            o = [e3 - S[q + i + 1] for i in range(3)]; off = [max(a, b) for a, b in zip(off, o)]; L = min(L, 32 * nw - sh - o[0])
++    return nw, L, off
++top = {}
++for m in range(16, 129, 2):
++    nw, L, off = plan(m); mode = None if m % 16 == 0 else 0 if m < 64 else 1 if m < 86 else 2
++    if mode is not None: top[mode] = [max(a, b) for a, b in zip(top.get(mode, [0, 0, 0]), off)]
++    print(f"K {m / 16:<6g} words a run {nw}  longest window {L}{'' if L >= 24 else '   < 24'}")
++print("largest off by mode:", top); assert all(a <= b for k, t in {0: (12, 8, 4), 1: (16, 11, 6), 2: (24, 16, 8)}.items() for a, b in zip(top[k], t))
+diff --git a/plugins/ktqi/tests/w487_ref.h b/plugins/ktqi/tests/w487_ref.h
+new file mode 100644
+index 0000000..cd62d20
+--- /dev/null
++++ b/plugins/ktqi/tests/w487_ref.h
+@@ -0,0 +1,51 @@
++/* SPDX-License-Identifier: Apache-2.0
++ * SPDX-FileCopyrightText: Copyright 2026 Hero422 */
++/* w487_ref.h -- the reference decoder in plain C++, bit by bit from the definition: window length, chained start, mad and pkb byte sums. */
++#pragma once
++#include <stdint.h>
++#include <vector>
++#include "w487_api.h"
++struct Ref487 {
++  W487Meta v; int m, ntn, ntk, ring_q, ring_n;   /* ntn: 16-row output tiles, ntk: k steps; the record k-major: tile (ks, c) at (ks ntn + c) m / 2 */
++  const uint32_t* rec;
++  static int d(int p, int m) { const int n = m % 16, i = p & 15; return m / 16 + ((i + 1) * n / 16 - i * n / 16); }
++  /* the tile before (ks, c) in its ring */
++  void prev(int ks, int c, int* pk, int* pc) const {
++    *pk = ks; *pc = c;
++    if (v.ring == 1 && ring_q > 0) {   /* ktquant-w483 long_run / long_prev_tile */
++      const int g = c / 8, h = g % ring_q, nr = (ring_q + ring_n - 1) / ring_n, len = ring_q / nr, big = ring_q % nr;
++      const int i = h < big * (len + 1) ? h / (len + 1) : big + (h - big * (len + 1)) / len, first = g - h + i * len + (i < big ? i : big), n = len + (i < big);
++      *pc = (first + (g - first + n - 1) % n) * 8 + c % 8;
++    } else if (v.ring == 2) {   /* the anti-diagonal of a 128 x 128 block, a closed ring */
++      if (ks % 8 && c % 8 != 7) { *pk = ks - 1; *pc = c + 1; }
++      else while (*pk % 8 != 7 && *pc % 8) { ++*pk; --*pc; }
++    }
++  }
++  int bit(int ks, int c, int b) const { const uint32_t* t = rec + ((size_t)ks * ntn + c) * (m / 2); return (int)(t[b >> 5] >> (31 - (b & 31)) & 1u); }
++  int sum(uint32_t u, int k1, int odd) const {
++    if (!v.pkb) { const uint32_t h = (uint32_t)(((uint64_t)u * 0xD0474Bu + 0x2545F491u) & 0x3F3F3F3Fu); return (int)((h & 255) + (h >> 8 & 255) + (h >> 16 & 255) + (h >> 24)); }
++    const uint32_t b = u >> 8 & 255; uint32_t s = b;
++    if (v.type == 1) s |= b << 8; else if (v.type == 2) s |= (u & 255) << 8; else if (v.type == 3) s |= (b >> 7) * 0xFF00u;
++    else if (v.type == 4) s |= (u >> (odd ? 8 + k1 : 16 - k1) & 255) << 8; else if (v.type == 5) s |= (u >> 16 & 255) << 8;
++    const uint32_t w = u & 0xFFFF; uint32_t h = ((w * (v.A & 0xFFFF) + s) & 0xFFFF) | (((w * (v.A >> 16) + s) & 0xFFFF) << 16);
++    if (v.pkb == 2) h &= 0xFCFCFCFCu;
++    return (int)((h & 255) + (h >> 8 & 255) + (h >> 16 & 255) + (h >> 24));
++  }
++  void tile(int ks, int c, int out[256]) const {
++    const int R = 16 * m, L = v.pkb ? 24 : v.lng; int pk, pc; prev(ks, c, &pk, &pc);
++    for (int p = 0, e = 0; p < 256; p++) {
++      e += d(p, m); uint32_t u = 0;
++      for (int b = e - L; b < e; b++) u = u << 1 | (uint32_t)(b >= 0 ? bit(ks, c, b) : bit(pk, pc, R + b));
++      out[p] = sum(u, d(p | 1, m), p & 1);
++    }
++  }
++  /* RateRef487's words */
++  void oracle(std::vector<uint32_t>& o) const {
++    o.assign((size_t)ntn * ntk * 128, 0);
++    for (int ks = 0; ks < ntk; ks++) for (int c = 0; c < ntn; c++) {
++      int s[256]; tile(ks, c, s); uint32_t* w = o.data() + ((size_t)ks * ntn + c) * 128;
++      for (int l = 0; l < 32; l++) for (int r = 0; r < 2; r++) for (int i = 0; i < 4; i++)
++        w[4 * l + 2 * r + i / 2] |= (uint32_t)s[32 * (l & 7) + 4 * ((l & 15) >> 3) + 16 * (l >> 4) + 8 * r + i] << 16 * (i & 1);
++    }
++  }
++};
+diff --git a/plugins/ktqi/tests/w487_variant.hip b/plugins/ktqi/tests/w487_variant.hip
+new file mode 100644
+index 0000000..0b50447
+--- /dev/null
++++ b/plugins/ktqi/tests/w487_variant.hip
+@@ -0,0 +1,107 @@
++// SPDX-License-Identifier: Apache-2.0
++// SPDX-FileCopyrightText: Copyright 2026 Hero422
++// w487_variant.hip -- research bench: ktqi's own kernels and launch code (GEMV, nt_pass, nt_pass_i8, wdec8, the fused A8 GEMM) at one set of flags
++// (KTQI_PKB*, KTQI_LONG, KTQI_RING), as a shared library for w487_bench.cpp. K 2 / 2.5 / 3 / 3.5 / 4 / 4.5 / 5.
++#define KTQI_NT_SHARED_IMPL 1
++#include "ktqi_mad.hip.h"
++#include "ktqi_a8_prep.hip"
++#include "w487_api.h"
++
++// The check's oracle: the reference's byte sums S4, two a word, element e = 2 r + i (i < 2) or 4 + 2 r + i - 2 at lane word 2 r + i / 2. The same kernels and sums.
++struct RateRef487 {
++  static constexpr int CBV = KTQI_DEV_CB_MAD, NW = 2;
++  static constexpr bool RING = false, K4 = false, JOIN = false, JOIN3 = false, FRAC = false, SUB1 = false;
++  static __device__ __forceinline__ constexpr int words(int) { return 128; }
++  int woff[2][NW];
++  unsigned shift[2];
++  __device__ __forceinline__ RateRef487(int lane, int) {
++#pragma unroll
++    for (int r = 0; r < 2; r++) { woff[r][0] = 4 * lane + 2 * r; woff[r][1] = 4 * lane + 2 * r + 1; shift[r] = 0; }
++  }
++  static __device__ __forceinline__ int s4(const unsigned (&w)[2][NW], int e) {
++    const int r = (e >> 1) & 1, i = (e & 1) + 2 * (e >> 2);
++    return (int)((w[r][i >> 1] >> (16 * (i & 1))) & 0xFFFFu);
++  }
++  template <bool Q = false>
++  __device__ __forceinline__ v8h decode(const unsigned (&w)[2][NW]) const {
++    v8h o;
++    const _Float16 ws = __builtin_bit_cast(_Float16, (unsigned short)KTQI_I8_STEP);
++#pragma unroll
++    for (int e = 0; e < 8; e++) { const _Float16 q = (_Float16)(float)(s4(w, e) - KTQI_RBIAS); o[e] = Q ? q : q * ws; }
++    return o;
++  }
++  __device__ __forceinline__ void decode8(const unsigned (&w)[2][NW], unsigned (&d)[2]) const {
++    d[0] = d[1] = 0;
++#pragma unroll
++    for (int e = 0; e < 8; e++) {
++      const int s = s4(w, e), q = KTQI_PKB == 0 ? s - 126 : KTQI_PKB == 2 ? s / 4 - 126 : ((s + 3) >> 2) - 128;
++      d[e >> 2] |= ((unsigned)q & 255u) << (8 * (e & 3));
++    }
++  }
++  __device__ __forceinline__ void madh(const unsigned (&w)[2][NW], unsigned (&h)[8]) const {
++#pragma unroll
++    for (int e = 0; e < 8; e++) {   // four bytes that sum to s
++      const unsigned s = (unsigned)s4(w, e), a = s >> 2, b = s & 3;
++      h[e] = a * 0x01010101u + (b > 0 ? 1u : 0u) + (b > 1 ? 1u << 8 : 0u) + (b > 2 ? 1u << 16 : 0u);
++    }
++  }
++};
++
++template <class R>
++static int go(const W487Launch* a, void* st) {
++  if (a->path == W487_WDEC8 || a->path == W487_PREFILL) {
++    KtqiA8Args q;
++    std::memset(&q, 0, sizeof q);
++    q.codes = a->codes; q.N = a->N; q.K = a->K; q.m = a->m; q.nc = a->N; q.wq = a->wq; q.cb = KTQI_CB_MAD;
++#if KTQI_RING
++    q.ring_q = a->ring_q; q.ring_n = a->ring_n;
++#endif
++    if (a->path == W487_WDEC8) return wdec8_go<R>(&q, st);
++    const int64_t rb = KTQI_A8_ROW_BYTES(a->K);
++    q.aq = (int8_t*)a->i8x; q.sa = (float*)(a->i8x + a->K); q.svh = a->svh; q.y = a->y; q.y_pitch = a->N; q.M = a->T; q.mats = a->stacked ? 2 : 1;
++    q.a_ld = q.mats * rb; q.a_ms = rb; q.sa_ld = q.a_ld / 4; q.sa_ms = rb / 4; q.group = 128;
++    unsigned* const ctl = ktqi_a8d_ctl_for(st, q.y);
++    return ctl ? gemmd_go<R>(&q, ctl, st) : RAD_E_DEVICE;
++  }
++  KtqiGemm q;
++  std::memset(&q, 0, sizeof q);
++  Ktqr4dDenseGemm* d = &q.g;
++  d->cls[0].codes = a->codes; d->cls[0].suh = a->suh; d->cls[0].suh1 = a->suh1; d->cls[0].svh = a->svh;
++  d->cls[0].codes_s0 = 1; d->cls[0].suh_s0 = 1; d->cls[0].suh1_s0 = a->suh1 ? 1 : 0; d->cls[0].svh_s0 = 1;
++  d->cls[0].rows = a->N; d->cls[0].cols = a->K;
++  d->x = a->x; d->y = a->y; d->xr = a->scratch; d->xr_pitch = 2 * a->K; d->x_pitch = a->K; d->y_pitch = a->N;
++  d->T = a->T; d->n_tok = a->T; d->n_expert = 1; d->top_k = 1; d->n_class = 1; d->y_cols = a->N; d->x_bf16 = 1; d->sk = 1; d->chunk = 16; d->nslot = 1;
++  q.m = a->m; q.cb = KTQI_CB_MAD; q.ksn = 1;
++#if KTQI_RING
++  q.ring_q = a->ring_q; q.ring_n = a->ring_n;
++#endif
++  if (a->ksn > 1) { q.ksn = a->ksn; q.part = (float*)((char*)a->scratch + ((int64_t)a->T * 4 * a->K + 255) / 256 * 256); }
++  if (a->path == W487_GEMV) { q.xq = a->xq; q.xq_ld = a->xq_ld; return ktqi_mad_launch_t<R>(&q, KTQI_MAD_NPW, st); }
++  if (a->path == W487_I8) {
++    const int64_t rb = KTQI_A8_ROW_BYTES(a->K);
++    q.i8 = 1; q.i8x = a->i8x; q.i8_ld = (a->stacked ? 2 : 1) * rb; q.i8_mx = rb; q.i8_so = a->K; q.i8_ms = rb;
++  }
++  return ktqi_launch_t<R>(&q, 2, st);
++}
++
++extern "C" __attribute__((visibility("default"))) void w487_meta(W487Meta* o) {
++  o->pkb = KTQI_PKB; o->lng = KTQI_LONG; o->ring = KTQI_RING; o->rbias = KTQI_RBIAS;
++#if KTQI_PKB
++  o->A = KTQI_PKB_A; o->type = KTQI_PKB_TYPE;
++#else
++  o->A = 0; o->type = 0;
++#endif
++}
++extern "C" __attribute__((visibility("default"))) int w487_launch(const W487Launch* a, void* st) {
++  constexpr int CB = KTQI_DEV_CB_MAD;
++  if (a->oracle) return go<RateRef487>(a, st);
++  switch (a->m) {
++    case 32: return go<RateInt<2, CB>>(a, st);
++    case 48: return go<RateInt<3, CB>>(a, st);
++    case 64: return go<RateInt<4, CB>>(a, st);
++    case 80: return go<RateInt<5, CB>>(a, st);
++    case 40: case 56: return go<RateFrac<CB, 0, true>>(a, st);
++    case 72: return go<RateFrac<CB, 0, false>>(a, st);
++  }
++  return RAD_E_DTYPE;
++}
+-- 
+2.56.1
+
