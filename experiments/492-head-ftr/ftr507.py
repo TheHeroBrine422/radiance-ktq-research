@@ -111,7 +111,7 @@ def eval_heads(Ws, rs, bs=2048):
             j = slice(i, min(N, i + bs)); x, xt = rs.rows(j.start, j.stop, dev); zt = mm(xt, wt.T); m = zt.amax(1).double(); m2 = torch.maximum(mt[j], m); sc = (mt[j] - m2).exp()
             e = (zt - m2.float()[:, None]).exp_(); Zt[j] = Zt[j] * sc + e.sum(1, dtype=torch.float64)
             for k, w in enumerate(wc):
-                zs = mm(x, w.T); Dd[k][j] = Dd[k][j] * sc + (e * (zt - zs)).sum(1, dtype=torch.float64)
+                zs = mm(x.to(w.dtype), w.T); Dd[k][j] = Dd[k][j] * sc + (e * (zt - zs)).sum(1, dtype=torch.float64)
                 q = zs.amax(1).double(); q2 = torch.maximum(ms[k][j], q); Zs[k][j] = Zs[k][j] * (ms[k][j] - q2).exp() + (zs - q2.float()[:, None]).exp_().sum(1, dtype=torch.float64); ms[k][j] = q2
             mt[j] = m2
         del wc
