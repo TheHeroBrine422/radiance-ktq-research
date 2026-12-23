@@ -16,7 +16,7 @@ dev = T.dev; CH = T.CH; out = {}; t0 = time.time()
 Wr = L.wref(); J = L.Ref("judge", Wr); XJ = L.states("s250", "judge")
 Ws = T.head("shipped").half()
 K = L.score(J, XJ, [(Wr, {"bf16": (None, None)}), (Ws.to(dev), {"shipped": (None, None)})]); del J
-js = load("w476:judge:250"); mine = {"bf16": T.eval_set(Wr, js), "shipped": T.eval_set(Ws.to(dev), js)}
+js = load("w476:judge:250@old"); js.T = None; mine = {"bf16": T.eval_set(Wr, js), "shipped": T.eval_set(Ws.to(dev), js)}
 stored = {"bf16": 0.0417811, "shipped": 0.0438387}
 for n in ("bf16", "shipped"):
     e, m = float(K[n].astype(np.float64).mean()), float(mine[n].astype(np.float64).mean())
@@ -25,12 +25,12 @@ for n in ("bf16", "shipped"):
 del Ws, mine, K; torch.cuda.empty_cache()
 
 # 1.2
-fit = load("w476:fit:250:/hero/q27/w507/allow-w476fit.json"); ix = np.random.default_rng(1).choice(len(fit), 64, replace=False); x, tid, tlp, pt = fit.batch(np.sort(ix), dev)
+fit = load("w476:fit:250:/hero/q27/w507/allow-w476fit.json@old"); ix = np.random.default_rng(1).choice(len(fit), 64, replace=False); x, tid, tlp, pt = fit.batch(np.sort(ix), dev)[:4]
 W0 = Wr; g0 = torch.Generator(device=dev).manual_seed(3)
 W = torch.empty(V, D, device=dev)
 for a in range(0, V, CH): W[a:a + CH] = (W0[a:a + CH].float() + 2e-3 * torch.randn(CH, D, device=dev, generator=g0) * W0[a:a + CH].float().std()).to(torch.bfloat16).float()
 alpha = 3e-4
-kl, g = T.kl_grad(x, W, tid, tlp, pt, True); x64 = x.double()
+kl, g = T.kl_grad_top(x, W, tid, tlp, pt, True); x64 = x.double()
 def kl64(z):
     zt = z.gather(1, tid); lse = torch.logsumexp(z, -1); zz = z.scatter(1, tid, float("-inf")); lst = torch.logsumexp(zz, -1)
     lqh = zt - lse[:, None]; lqt = lst - lse; p = tlp.double().exp(); ptc = pt.double().clamp_min(0); S = p.sum(1) + ptc

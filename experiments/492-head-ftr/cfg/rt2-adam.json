@@ -1,0 +1,1 @@
+{"train": "w476:fit:250:/hero/q27/w507/allow-w476fit.json", "curve": "w476:judge:250", "opt": "adam", "sched": "range", "lr_lo": 1e-06, "lr_hi": 0.0003, "warm_rows": 0, "rows": 194560, "eval_rows": 15000}
