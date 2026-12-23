@@ -1,0 +1,10008 @@
+{
+ "rule": "select507.py LEDGER.jsonl REGISTRY506.json OUT.json (box2, CPU, a few minutes) -- w507's documents: training shards, curve set, final-judge reserve.\nSources (brief): tset2 without its two tool kinds (the 27B's own answers; \"chat\" below) and the calib qad pool's text / code / math / multilingual / qa\ndocuments (not chat, reasoning, tools, agentic).  Whole documents.  Excluded: w476's bad set; calib documents with a judge / check / final / audit use\ndated 2026-12-15 or later; tset2 documents whose source document has such a use or is in one of w506's packs; near-copies of any excluded document\n(>= 10 % of the candidate's 8-token shingles -- for tset2 of its prompt part -- shared with an excluded document's tokens: calib late documents, w480's\njudge goldens dj and J; shingles in > 10 documents = templates, ignored).  Candidates that are near-copies of each other form one group, and a group\ngoes to one split.  Splits by group, seeded: final reserve (tset2 40 documents incl. 15 long chats, calib 100), curve (tset2 35 documents of <= 4,000\nrows, calib 70), train = the rest, in a seeded order that keeps chat <= half of the rows of every prefix (shard 0 = the first ~0.3M rows).",
+ "dropped": {
+  "tset2: source has a late judge/check/final use": 1,
+  "calib: late judge/check/final use": 584,
+  "calib: w476 bad": 951
+ },
+ "near_copies_dropped": {
+  "t2:56": 0.115,
+  "t2:106": 0.139,
+  "t2:142": 0.169,
+  "t2:187": 1.0,
+  "t2:205": 0.607,
+  "t2:250": 0.127,
+  "t2:255": 0.12,
+  "t2:285": 0.316,
+  "t2:312": 1.0,
+  "t2:379": 0.565,
+  "t2:430": 1.0,
+  "t2:506": 0.133,
+  "t2:517": 0.139,
+  "t2:545": 0.136,
+  "t2:552": 0.413,
+  "t2:572": 0.266,
+  "t2:628": 0.125,
+  "t2:646": 0.159,
+  "t2:652": 0.212,
+  "t2:662": 0.191,
+  "t2:705": 1.0,
+  "t2:819": 0.112,
+  "t2:824": 0.119,
+  "t2:880": 0.585,
+  "t2:884": 0.176,
+  "t2:901": 0.444,
+  "t2:913": 0.133,
+  "t2:932": 0.14,
+  "t2:936": 0.143,
+  "t2:945": 0.347,
+  "t2:1003": 0.485,
+  "t2:1009": 0.241,
+  "t2:1016": 0.447,
+  "t2:1029": 0.235,
+  "t2:1046": 0.119,
+  "c:906": 0.188,
+  "c:943": 0.236,
+  "c:1460": 0.631,
+  "c:1480": 0.329,
+  "c:1578": 0.162,
+  "c:1869": 0.801,
+  "c:3166": 0.121,
+  "c:4112": 0.107,
+  "c:4259": 0.121,
+  "c:4782": 0.213
+ },
+ "candidates": 1457,
+ "groups": 1341,
+ "final": [
+  {
+   "key": "t2:432",
+   "gold": "tset2",
+   "doc": 432,
+   "kind": "xc-reasoning",
+   "rows": 2771
+  },
+  {
+   "key": "t2:15",
+   "gold": "tset2",
+   "doc": 15,
+   "kind": "xc-reasoning",
+   "rows": 32768
+  },
+  {
+   "key": "c:2552",
+   "gold": "calib",
+   "doc": 2552,
+   "kind": "math",
+   "rows": 3480
+  },
+  {
+   "key": "t2:116",
+   "gold": "tset2",
+   "doc": 116,
+   "kind": "xg-multilingual-chat",
+   "rows": 1767
+  },
+  {
+   "key": "t2:353",
+   "gold": "tset2",
+   "doc": 353,
+   "kind": "xc-chat",
+   "rows": 2978
+  },
+  {
+   "key": "t2:27",
+   "gold": "tset2",
+   "doc": 27,
+   "kind": "xg-long-chat",
+   "rows": 6690
+  },
+  {
+   "key": "c:481",
+   "gold": "calib",
+   "doc": 481,
+   "kind": "web",
+   "rows": 262
+  },
+  {
+   "key": "c:924",
+   "gold": "calib",
+   "doc": 924,
+   "kind": "web",
+   "rows": 859
+  },
+  {
+   "key": "c:586",
+   "gold": "calib",
+   "doc": 586,
+   "kind": "web",
+   "rows": 606
+  },
+  {
+   "key": "c:1890",
+   "gold": "calib",
+   "doc": 1890,
+   "kind": "web",
+   "rows": 499
+  },
+  {
+   "key": "t2:271",
+   "gold": "tset2",
+   "doc": 271,
+   "kind": "xg-long-chat",
+   "rows": 2334
+  },
+  {
+   "key": "t2:611",
+   "gold": "tset2",
+   "doc": 611,
+   "kind": "xg-long-chat",
+   "rows": 924
+  },
+  {
+   "key": "c:4314",
+   "gold": "calib",
+   "doc": 4314,
+   "kind": "math",
+   "rows": 1183
+  },
+  {
+   "key": "c:3332",
+   "gold": "calib",
+   "doc": 3332,
+   "kind": "code",
+   "rows": 650
+  },
+  {
+   "key": "t2:336",
+   "gold": "tset2",
+   "doc": 336,
+   "kind": "xg-multilingual-chat",
+   "rows": 1174
+  },
+  {
+   "key": "t2:104",
+   "gold": "tset2",
+   "doc": 104,
+   "kind": "xg-long-chat",
+   "rows": 957
+  },
+  {
+   "key": "c:3713",
+   "gold": "calib",
+   "doc": 3713,
+   "kind": "web",
+   "rows": 2143
+  },
+  {
+   "key": "t2:821",
+   "gold": "tset2",
+   "doc": 821,
+   "kind": "xg-multilingual-chat",
+   "rows": 569
+  },
+  {
+   "key": "c:4648",
+   "gold": "calib",
+   "doc": 4648,
+   "kind": "books",
+   "rows": 817
+  },
+  {
+   "key": "c:3559",
+   "gold": "calib",
+   "doc": 3559,
+   "kind": "code",
+   "rows": 232
+  },
+  {
+   "key": "t2:3",
+   "gold": "tset2",
+   "doc": 3,
+   "kind": "xg-long-chat",
+   "rows": 9744
+  },
+  {
+   "key": "c:3513",
+   "gold": "calib",
+   "doc": 3513,
+   "kind": "code",
+   "rows": 1011
+  },
+  {
+   "key": "t2:525",
+   "gold": "tset2",
+   "doc": 525,
+   "kind": "xc-reasoning",
+   "rows": 403
+  },
+  {
+   "key": "c:4438",
+   "gold": "calib",
+   "doc": 4438,
+   "kind": "code",
+   "rows": 6506
+  },
+  {
+   "key": "t2:532",
+   "gold": "tset2",
+   "doc": 532,
+   "kind": "xc-reasoning",
+   "rows": 652
+  },
+  {
+   "key": "t2:419",
+   "gold": "tset2",
+   "doc": 419,
+   "kind": "xc-reasoning",
+   "rows": 2951
+  },
+  {
+   "key": "t2:213",
+   "gold": "tset2",
+   "doc": 213,
+   "kind": "xg-multilingual-chat",
+   "rows": 358
+  },
+  {
+   "key": "c:2660",
+   "gold": "calib",
+   "doc": 2660,
+   "kind": "code",
+   "rows": 258
+  },
+  {
+   "key": "c:3449",
+   "gold": "calib",
+   "doc": 3449,
+   "kind": "web",
+   "rows": 1446
+  },
+  {
+   "key": "t2:708",
+   "gold": "tset2",
+   "doc": 708,
+   "kind": "xg-multilingual-chat",
+   "rows": 227
+  },
+  {
+   "key": "c:1391",
+   "gold": "calib",
+   "doc": 1391,
+   "kind": "code",
+   "rows": 198
+  },
+  {
+   "key": "t2:287",
+   "gold": "tset2",
+   "doc": 287,
+   "kind": "xc-chat",
+   "rows": 1303
+  },
+  {
+   "key": "c:4633",
+   "gold": "calib",
+   "doc": 4633,
+   "kind": "qa",
+   "rows": 2406
+  },
+  {
+   "key": "t2:782",
+   "gold": "tset2",
+   "doc": 782,
+   "kind": "xc-chat",
+   "rows": 1347
+  },
+  {
+   "key": "t2:44",
+   "gold": "tset2",
+   "doc": 44,
+   "kind": "xg-long-chat",
+   "rows": 2574
+  },
+  {
+   "key": "c:3688",
+   "gold": "calib",
+   "doc": 3688,
+   "kind": "books",
+   "rows": 6279
+  },
+  {
+   "key": "t2:802",
+   "gold": "tset2",
+   "doc": 802,
+   "kind": "xg-long-chat",
+   "rows": 671
+  },
+  {
+   "key": "t2:226",
+   "gold": "tset2",
+   "doc": 226,
+   "kind": "xg-multilingual-chat",
+   "rows": 1641
+  },
+  {
+   "key": "c:4069",
+   "gold": "calib",
+   "doc": 4069,
+   "kind": "web",
+   "rows": 1013
+  },
+  {
+   "key": "t2:176",
+   "gold": "tset2",
+   "doc": 176,
+   "kind": "xg-multilingual-chat",
+   "rows": 124
+  },
+  {
+   "key": "c:704",
+   "gold": "calib",
+   "doc": 704,
+   "kind": "web",
+   "rows": 1351
+  },
+  {
+   "key": "t2:448",
+   "gold": "tset2",
+   "doc": 448,
+   "kind": "xg-multilingual-chat",
+   "rows": 748
+  },
+  {
+   "key": "t2:1005",
+   "gold": "tset2",
+   "doc": 1005,
+   "kind": "xc-reasoning",
+   "rows": 103
+  },
+  {
+   "key": "c:2242",
+   "gold": "calib",
+   "doc": 2242,
+   "kind": "encyclopedic",
+   "rows": 357
+  },
+  {
+   "key": "c:3785",
+   "gold": "calib",
+   "doc": 3785,
+   "kind": "multilingual",
+   "rows": 426
+  },
+  {
+   "key": "t2:671",
+   "gold": "tset2",
+   "doc": 671,
+   "kind": "xg-multilingual-chat",
+   "rows": 2403
+  },
+  {
+   "key": "t2:604",
+   "gold": "tset2",
+   "doc": 604,
+   "kind": "xg-long-chat",
+   "rows": 779
+  },
+  {
+   "key": "c:2396",
+   "gold": "calib",
+   "doc": 2396,
+   "kind": "code",
+   "rows": 371
+  },
+  {
+   "key": "t2:251",
+   "gold": "tset2",
+   "doc": 251,
+   "kind": "xg-long-chat",
+   "rows": 1690
+  },
+  {
+   "key": "t2:526",
+   "gold": "tset2",
+   "doc": 526,
+   "kind": "xg-multilingual-chat",
+   "rows": 1584
+  },
+  {
+   "key": "c:2715",
+   "gold": "calib",
+   "doc": 2715,
+   "kind": "code",
+   "rows": 127
+  },
+  {
+   "key": "t2:815",
+   "gold": "tset2",
+   "doc": 815,
+   "kind": "xg-long-chat",
+   "rows": 532
+  },
+  {
+   "key": "t2:546",
+   "gold": "tset2",
+   "doc": 546,
+   "kind": "xg-multilingual-chat",
+   "rows": 383
+  },
+  {
+   "key": "t2:896",
+   "gold": "tset2",
+   "doc": 896,
+   "kind": "xg-long-chat",
+   "rows": 2689
+  },
+  {
+   "key": "c:1258",
+   "gold": "calib",
+   "doc": 1258,
+   "kind": "web",
+   "rows": 166
+  },
+  {
+   "key": "t2:408",
+   "gold": "tset2",
+   "doc": 408,
+   "kind": "xg-multilingual-chat",
+   "rows": 315
+  },
+  {
+   "key": "c:1225",
+   "gold": "calib",
+   "doc": 1225,
+   "kind": "code",
+   "rows": 335
+  },
+  {
+   "key": "t2:616",
+   "gold": "tset2",
+   "doc": 616,
+   "kind": "xg-multilingual-chat",
+   "rows": 1025
+  },
+  {
+   "key": "c:2066",
+   "gold": "calib",
+   "doc": 2066,
+   "kind": "qa",
+   "rows": 691
+  },
+  {
+   "key": "t2:65",
+   "gold": "tset2",
+   "doc": 65,
+   "kind": "xc-reasoning",
+   "rows": 9288
+  },
+  {
+   "key": "c:3909",
+   "gold": "calib",
+   "doc": 3909,
+   "kind": "encyclopedic",
+   "rows": 2773
+  },
+  {
+   "key": "t2:583",
+   "gold": "tset2",
+   "doc": 583,
+   "kind": "xc-chat",
+   "rows": 2482
+  },
+  {
+   "key": "c:1473",
+   "gold": "calib",
+   "doc": 1473,
+   "kind": "web",
+   "rows": 734
+  },
+  {
+   "key": "c:4338",
+   "gold": "calib",
+   "doc": 4338,
+   "kind": "encyclopedic",
+   "rows": 570
+  },
+  {
+   "key": "c:3155",
+   "gold": "calib",
+   "doc": 3155,
+   "kind": "multilingual",
+   "rows": 342
+  },
+  {
+   "key": "t2:900",
+   "gold": "tset2",
+   "doc": 900,
+   "kind": "xc-reasoning",
+   "rows": 175
+  },
+  {
+   "key": "c:260",
+   "gold": "calib",
+   "doc": 260,
+   "kind": "books",
+   "rows": 1984
+  },
+  {
+   "key": "c:3733",
+   "gold": "calib",
+   "doc": 3733,
+   "kind": "code",
+   "rows": 227
+  },
+  {
+   "key": "c:3179",
+   "gold": "calib",
+   "doc": 3179,
+   "kind": "code",
+   "rows": 786
+  },
+  {
+   "key": "c:743",
+   "gold": "calib",
+   "doc": 743,
+   "kind": "code",
+   "rows": 282
+  },
+  {
+   "key": "c:4705",
+   "gold": "calib",
+   "doc": 4705,
+   "kind": "web",
+   "rows": 190
+  },
+  {
+   "key": "c:3612",
+   "gold": "calib",
+   "doc": 3612,
+   "kind": "web",
+   "rows": 526
+  },
+  {
+   "key": "t2:10",
+   "gold": "tset2",
+   "doc": 10,
+   "kind": "xg-long-chat",
+   "rows": 12551
+  },
+  {
+   "key": "c:3570",
+   "gold": "calib",
+   "doc": 3570,
+   "kind": "multilingual",
+   "rows": 601
+  },
+  {
+   "key": "c:2310",
+   "gold": "calib",
+   "doc": 2310,
+   "kind": "encyclopedic",
+   "rows": 287
+  },
+  {
+   "key": "c:4160",
+   "gold": "calib",
+   "doc": 4160,
+   "kind": "code",
+   "rows": 519
+  },
+  {
+   "key": "c:2114",
+   "gold": "calib",
+   "doc": 2114,
+   "kind": "web",
+   "rows": 531
+  },
+  {
+   "key": "c:860",
+   "gold": "calib",
+   "doc": 860,
+   "kind": "multilingual",
+   "rows": 2458
+  },
+  {
+   "key": "c:1142",
+   "gold": "calib",
+   "doc": 1142,
+   "kind": "multilingual",
+   "rows": 351
+  },
+  {
+   "key": "c:3691",
+   "gold": "calib",
+   "doc": 3691,
+   "kind": "code",
+   "rows": 251
+  },
+  {
+   "key": "t2:389",
+   "gold": "tset2",
+   "doc": 389,
+   "kind": "xg-long-chat",
+   "rows": 1057
+  },
+  {
+   "key": "t2:36",
+   "gold": "tset2",
+   "doc": 36,
+   "kind": "xg-long-chat",
+   "rows": 17719
+  },
+  {
+   "key": "c:1500",
+   "gold": "calib",
+   "doc": 1500,
+   "kind": "web",
+   "rows": 257
+  },
+  {
+   "key": "c:1795",
+   "gold": "calib",
+   "doc": 1795,
+   "kind": "code",
+   "rows": 2462
+  },
+  {
+   "key": "c:1910",
+   "gold": "calib",
+   "doc": 1910,
+   "kind": "books",
+   "rows": 8191
+  },
+  {
+   "key": "c:978",
+   "gold": "calib",
+   "doc": 978,
+   "kind": "qa",
+   "rows": 680
+  },
+  {
+   "key": "c:2160",
+   "gold": "calib",
+   "doc": 2160,
+   "kind": "code",
+   "rows": 341
+  },
+  {
+   "key": "c:658",
+   "gold": "calib",
+   "doc": 658,
+   "kind": "web",
+   "rows": 362
+  },
+  {
+   "key": "c:4125",
+   "gold": "calib",
+   "doc": 4125,
+   "kind": "web",
+   "rows": 1240
+  },
+  {
+   "key": "c:1763",
+   "gold": "calib",
+   "doc": 1763,
+   "kind": "multilingual",
+   "rows": 307
+  },
+  {
+   "key": "c:3946",
+   "gold": "calib",
+   "doc": 3946,
+   "kind": "qa",
+   "rows": 382
+  },
+  {
+   "key": "t2:968",
+   "gold": "tset2",
+   "doc": 968,
+   "kind": "xg-long-chat",
+   "rows": 837
+  },
+  {
+   "key": "c:1088",
+   "gold": "calib",
+   "doc": 1088,
+   "kind": "math",
+   "rows": 1015
+  },
+  {
+   "key": "c:2275",
+   "gold": "calib",
+   "doc": 2275,
+   "kind": "books",
+   "rows": 849
+  },
+  {
+   "key": "c:1560",
+   "gold": "calib",
+   "doc": 1560,
+   "kind": "code",
+   "rows": 10650
+  },
+  {
+   "key": "c:1139",
+   "gold": "calib",
+   "doc": 1139,
+   "kind": "web",
+   "rows": 250
+  },
+  {
+   "key": "c:955",
+   "gold": "calib",
+   "doc": 955,
+   "kind": "web",
+   "rows": 5310
+  },
+  {
+   "key": "c:366",
+   "gold": "calib",
+   "doc": 366,
+   "kind": "math",
+   "rows": 4241
+  },
+  {
+   "key": "c:1039",
+   "gold": "calib",
+   "doc": 1039,
+   "kind": "math",
+   "rows": 436
+  },
+  {
+   "key": "c:4248",
+   "gold": "calib",
+   "doc": 4248,
+   "kind": "qa",
+   "rows": 425
+  },
+  {
+   "key": "c:4263",
+   "gold": "calib",
+   "doc": 4263,
+   "kind": "web",
+   "rows": 3355
+  },
+  {
+   "key": "c:4539",
+   "gold": "calib",
+   "doc": 4539,
+   "kind": "web",
+   "rows": 1569
+  },
+  {
+   "key": "c:3834",
+   "gold": "calib",
+   "doc": 3834,
+   "kind": "code",
+   "rows": 1120
+  },
+  {
+   "key": "c:2140",
+   "gold": "calib",
+   "doc": 2140,
+   "kind": "code",
+   "rows": 384
+  },
+  {
+   "key": "c:176",
+   "gold": "calib",
+   "doc": 176,
+   "kind": "math",
+   "rows": 658
+  },
+  {
+   "key": "c:82",
+   "gold": "calib",
+   "doc": 82,
+   "kind": "multilingual",
+   "rows": 3065
+  },
+  {
+   "key": "c:1521",
+   "gold": "calib",
+   "doc": 1521,
+   "kind": "web",
+   "rows": 1801
+  },
+  {
+   "key": "c:2271",
+   "gold": "calib",
+   "doc": 2271,
+   "kind": "qa",
+   "rows": 3883
+  },
+  {
+   "key": "c:543",
+   "gold": "calib",
+   "doc": 543,
+   "kind": "web",
+   "rows": 1592
+  },
+  {
+   "key": "c:3653",
+   "gold": "calib",
+   "doc": 3653,
+   "kind": "encyclopedic",
+   "rows": 181
+  },
+  {
+   "key": "c:1089",
+   "gold": "calib",
+   "doc": 1089,
+   "kind": "web",
+   "rows": 2526
+  },
+  {
+   "key": "c:2257",
+   "gold": "calib",
+   "doc": 2257,
+   "kind": "qa",
+   "rows": 1273
+  },
+  {
+   "key": "c:4641",
+   "gold": "calib",
+   "doc": 4641,
+   "kind": "web",
+   "rows": 414
+  },
+  {
+   "key": "c:2908",
+   "gold": "calib",
+   "doc": 2908,
+   "kind": "qa",
+   "rows": 178
+  },
+  {
+   "key": "c:1463",
+   "gold": "calib",
+   "doc": 1463,
+   "kind": "code",
+   "rows": 366
+  },
+  {
+   "key": "c:510",
+   "gold": "calib",
+   "doc": 510,
+   "kind": "code",
+   "rows": 229
+  },
+  {
+   "key": "c:1006",
+   "gold": "calib",
+   "doc": 1006,
+   "kind": "web",
+   "rows": 132
+  },
+  {
+   "key": "c:1780",
+   "gold": "calib",
+   "doc": 1780,
+   "kind": "web",
+   "rows": 586
+  },
+  {
+   "key": "c:4235",
+   "gold": "calib",
+   "doc": 4235,
+   "kind": "math",
+   "rows": 3335
+  },
+  {
+   "key": "c:1816",
+   "gold": "calib",
+   "doc": 1816,
+   "kind": "code",
+   "rows": 335
+  },
+  {
+   "key": "c:3792",
+   "gold": "calib",
+   "doc": 3792,
+   "kind": "multilingual",
+   "rows": 159
+  },
+  {
+   "key": "c:3334",
+   "gold": "calib",
+   "doc": 3334,
+   "kind": "encyclopedic",
+   "rows": 1464
+  },
+  {
+   "key": "c:1183",
+   "gold": "calib",
+   "doc": 1183,
+   "kind": "code",
+   "rows": 173
+  },
+  {
+   "key": "c:1702",
+   "gold": "calib",
+   "doc": 1702,
+   "kind": "multilingual",
+   "rows": 1671
+  },
+  {
+   "key": "c:3936",
+   "gold": "calib",
+   "doc": 3936,
+   "kind": "multilingual",
+   "rows": 1714
+  },
+  {
+   "key": "c:2874",
+   "gold": "calib",
+   "doc": 2874,
+   "kind": "web",
+   "rows": 209
+  },
+  {
+   "key": "c:1967",
+   "gold": "calib",
+   "doc": 1967,
+   "kind": "qa",
+   "rows": 629
+  },
+  {
+   "key": "c:3206",
+   "gold": "calib",
+   "doc": 3206,
+   "kind": "multilingual",
+   "rows": 243
+  },
+  {
+   "key": "c:404",
+   "gold": "calib",
+   "doc": 404,
+   "kind": "web",
+   "rows": 1042
+  },
+  {
+   "key": "c:3187",
+   "gold": "calib",
+   "doc": 3187,
+   "kind": "web",
+   "rows": 318
+  },
+  {
+   "key": "c:4316",
+   "gold": "calib",
+   "doc": 4316,
+   "kind": "books",
+   "rows": 1281
+  },
+  {
+   "key": "c:490",
+   "gold": "calib",
+   "doc": 490,
+   "kind": "code",
+   "rows": 604
+  },
+  {
+   "key": "c:1984",
+   "gold": "calib",
+   "doc": 1984,
+   "kind": "code",
+   "rows": 4687
+  },
+  {
+   "key": "c:1201",
+   "gold": "calib",
+   "doc": 1201,
+   "kind": "qa",
+   "rows": 783
+  },
+  {
+   "key": "c:936",
+   "gold": "calib",
+   "doc": 936,
+   "kind": "web",
+   "rows": 628
+  },
+  {
+   "key": "c:3417",
+   "gold": "calib",
+   "doc": 3417,
+   "kind": "multilingual",
+   "rows": 642
+  },
+  {
+   "key": "c:64",
+   "gold": "calib",
+   "doc": 64,
+   "kind": "code",
+   "rows": 358
+  },
+  {
+   "key": "c:3020",
+   "gold": "calib",
+   "doc": 3020,
+   "kind": "code",
+   "rows": 180
+  },
+  {
+   "key": "c:713",
+   "gold": "calib",
+   "doc": 713,
+   "kind": "math",
+   "rows": 3332
+  },
+  {
+   "key": "c:776",
+   "gold": "calib",
+   "doc": 776,
+   "kind": "encyclopedic",
+   "rows": 410
+  }
+ ],
+ "curve": [
+  {
+   "key": "t2:346",
+   "gold": "tset2",
+   "doc": 346,
+   "kind": "xc-chat",
+   "rows": 934
+  },
+  {
+   "key": "t2:955",
+   "gold": "tset2",
+   "doc": 955,
+   "kind": "xg-multilingual-chat",
+   "rows": 742
+  },
+  {
+   "key": "t2:180",
+   "gold": "tset2",
+   "doc": 180,
+   "kind": "xc-chat",
+   "rows": 279
+  },
+  {
+   "key": "t2:653",
+   "gold": "tset2",
+   "doc": 653,
+   "kind": "xg-multilingual-chat",
+   "rows": 1336
+  },
+  {
+   "key": "t2:1043",
+   "gold": "tset2",
+   "doc": 1043,
+   "kind": "xg-multilingual-chat",
+   "rows": 40
+  },
+  {
+   "key": "t2:363",
+   "gold": "tset2",
+   "doc": 363,
+   "kind": "xg-multilingual-chat",
+   "rows": 1155
+  },
+  {
+   "key": "t2:382",
+   "gold": "tset2",
+   "doc": 382,
+   "kind": "xg-multilingual-chat",
+   "rows": 177
+  },
+  {
+   "key": "t2:1000",
+   "gold": "tset2",
+   "doc": 1000,
+   "kind": "xg-multilingual-chat",
+   "rows": 449
+  },
+  {
+   "key": "t2:471",
+   "gold": "tset2",
+   "doc": 471,
+   "kind": "xc-reasoning",
+   "rows": 2661
+  },
+  {
+   "key": "t2:385",
+   "gold": "tset2",
+   "doc": 385,
+   "kind": "xc-chat",
+   "rows": 365
+  },
+  {
+   "key": "t2:427",
+   "gold": "tset2",
+   "doc": 427,
+   "kind": "xg-multilingual-chat",
+   "rows": 1213
+  },
+  {
+   "key": "t2:314",
+   "gold": "tset2",
+   "doc": 314,
+   "kind": "xc-reasoning",
+   "rows": 1030
+  },
+  {
+   "key": "t2:1027",
+   "gold": "tset2",
+   "doc": 1027,
+   "kind": "xg-long-chat",
+   "rows": 827
+  },
+  {
+   "key": "t2:1019",
+   "gold": "tset2",
+   "doc": 1019,
+   "kind": "xg-multilingual-chat",
+   "rows": 1730
+  },
+  {
+   "key": "t2:598",
+   "gold": "tset2",
+   "doc": 598,
+   "kind": "xg-long-chat",
+   "rows": 1756
+  },
+  {
+   "key": "t2:635",
+   "gold": "tset2",
+   "doc": 635,
+   "kind": "xg-multilingual-chat",
+   "rows": 387
+  },
+  {
+   "key": "t2:586",
+   "gold": "tset2",
+   "doc": 586,
+   "kind": "xg-long-chat",
+   "rows": 1979
+  },
+  {
+   "key": "t2:776",
+   "gold": "tset2",
+   "doc": 776,
+   "kind": "xc-chat",
+   "rows": 993
+  },
+  {
+   "key": "t2:726",
+   "gold": "tset2",
+   "doc": 726,
+   "kind": "xc-reasoning",
+   "rows": 1081
+  },
+  {
+   "key": "t2:760",
+   "gold": "tset2",
+   "doc": 760,
+   "kind": "xg-multilingual-chat",
+   "rows": 1268
+  },
+  {
+   "key": "t2:201",
+   "gold": "tset2",
+   "doc": 201,
+   "kind": "xg-multilingual-chat",
+   "rows": 1505
+  },
+  {
+   "key": "t2:491",
+   "gold": "tset2",
+   "doc": 491,
+   "kind": "xc-reasoning",
+   "rows": 1619
+  },
+  {
+   "key": "t2:907",
+   "gold": "tset2",
+   "doc": 907,
+   "kind": "xg-multilingual-chat",
+   "rows": 1138
+  },
+  {
+   "key": "t2:398",
+   "gold": "tset2",
+   "doc": 398,
+   "kind": "xc-chat",
+   "rows": 208
+  },
+  {
+   "key": "t2:124",
+   "gold": "tset2",
+   "doc": 124,
+   "kind": "xg-multilingual-chat",
+   "rows": 323
+  },
+  {
+   "key": "t2:102",
+   "gold": "tset2",
+   "doc": 102,
+   "kind": "xg-multilingual-chat",
+   "rows": 623
+  },
+  {
+   "key": "t2:178",
+   "gold": "tset2",
+   "doc": 178,
+   "kind": "xg-long-chat",
+   "rows": 524
+  },
+  {
+   "key": "t2:961",
+   "gold": "tset2",
+   "doc": 961,
+   "kind": "xg-multilingual-chat",
+   "rows": 170
+  },
+  {
+   "key": "t2:609",
+   "gold": "tset2",
+   "doc": 609,
+   "kind": "xg-multilingual-chat",
+   "rows": 1287
+  },
+  {
+   "key": "t2:591",
+   "gold": "tset2",
+   "doc": 591,
+   "kind": "xg-multilingual-chat",
+   "rows": 130
+  },
+  {
+   "key": "t2:693",
+   "gold": "tset2",
+   "doc": 693,
+   "kind": "xc-reasoning",
+   "rows": 323
+  },
+  {
+   "key": "t2:1011",
+   "gold": "tset2",
+   "doc": 1011,
+   "kind": "xc-reasoning",
+   "rows": 1217
+  },
+  {
+   "key": "t2:561",
+   "gold": "tset2",
+   "doc": 561,
+   "kind": "xg-multilingual-chat",
+   "rows": 850
+  },
+  {
+   "key": "t2:574",
+   "gold": "tset2",
+   "doc": 574,
+   "kind": "xg-multilingual-chat",
+   "rows": 1038
+  },
+  {
+   "key": "t2:322",
+   "gold": "tset2",
+   "doc": 322,
+   "kind": "xg-multilingual-chat",
+   "rows": 2683
+  },
+  {
+   "key": "c:1792",
+   "gold": "calib",
+   "doc": 1792,
+   "kind": "code",
+   "rows": 423
+  },
+  {
+   "key": "c:3413",
+   "gold": "calib",
+   "doc": 3413,
+   "kind": "math",
+   "rows": 515
+  },
+  {
+   "key": "c:3296",
+   "gold": "calib",
+   "doc": 3296,
+   "kind": "web",
+   "rows": 2318
+  },
+  {
+   "key": "c:3059",
+   "gold": "calib",
+   "doc": 3059,
+   "kind": "math",
+   "rows": 976
+  },
+  {
+   "key": "c:4432",
+   "gold": "calib",
+   "doc": 4432,
+   "kind": "web",
+   "rows": 544
+  },
+  {
+   "key": "c:3432",
+   "gold": "calib",
+   "doc": 3432,
+   "kind": "books",
+   "rows": 5163
+  },
+  {
+   "key": "c:1322",
+   "gold": "calib",
+   "doc": 1322,
+   "kind": "code",
+   "rows": 1268
+  },
+  {
+   "key": "c:2804",
+   "gold": "calib",
+   "doc": 2804,
+   "kind": "math",
+   "rows": 455
+  },
+  {
+   "key": "c:3464",
+   "gold": "calib",
+   "doc": 3464,
+   "kind": "multilingual",
+   "rows": 356
+  },
+  {
+   "key": "c:614",
+   "gold": "calib",
+   "doc": 614,
+   "kind": "web",
+   "rows": 611
+  },
+  {
+   "key": "c:2022",
+   "gold": "calib",
+   "doc": 2022,
+   "kind": "code",
+   "rows": 1870
+  },
+  {
+   "key": "c:998",
+   "gold": "calib",
+   "doc": 998,
+   "kind": "code",
+   "rows": 174
+  },
+  {
+   "key": "c:1790",
+   "gold": "calib",
+   "doc": 1790,
+   "kind": "qa",
+   "rows": 640
+  },
+  {
+   "key": "c:2587",
+   "gold": "calib",
+   "doc": 2587,
+   "kind": "code",
+   "rows": 725
+  },
+  {
+   "key": "c:422",
+   "gold": "calib",
+   "doc": 422,
+   "kind": "qa",
+   "rows": 628
+  },
+  {
+   "key": "c:1098",
+   "gold": "calib",
+   "doc": 1098,
+   "kind": "web",
+   "rows": 193
+  },
+  {
+   "key": "c:2896",
+   "gold": "calib",
+   "doc": 2896,
+   "kind": "math",
+   "rows": 3428
+  },
+  {
+   "key": "c:456",
+   "gold": "calib",
+   "doc": 456,
+   "kind": "code",
+   "rows": 1544
+  },
+  {
+   "key": "c:4612",
+   "gold": "calib",
+   "doc": 4612,
+   "kind": "math",
+   "rows": 701
+  },
+  {
+   "key": "c:4318",
+   "gold": "calib",
+   "doc": 4318,
+   "kind": "web",
+   "rows": 2868
+  },
+  {
+   "key": "c:2513",
+   "gold": "calib",
+   "doc": 2513,
+   "kind": "multilingual",
+   "rows": 4110
+  },
+  {
+   "key": "c:2777",
+   "gold": "calib",
+   "doc": 2777,
+   "kind": "code",
+   "rows": 526
+  },
+  {
+   "key": "c:4290",
+   "gold": "calib",
+   "doc": 4290,
+   "kind": "code",
+   "rows": 619
+  },
+  {
+   "key": "c:2079",
+   "gold": "calib",
+   "doc": 2079,
+   "kind": "web",
+   "rows": 5017
+  },
+  {
+   "key": "c:4131",
+   "gold": "calib",
+   "doc": 4131,
+   "kind": "web",
+   "rows": 522
+  },
+  {
+   "key": "c:1246",
+   "gold": "calib",
+   "doc": 1246,
+   "kind": "multilingual",
+   "rows": 158
+  },
+  {
+   "key": "c:261",
+   "gold": "calib",
+   "doc": 261,
+   "kind": "web",
+   "rows": 674
+  },
+  {
+   "key": "c:2113",
+   "gold": "calib",
+   "doc": 2113,
+   "kind": "code",
+   "rows": 254
+  },
+  {
+   "key": "c:2415",
+   "gold": "calib",
+   "doc": 2415,
+   "kind": "web",
+   "rows": 244
+  },
+  {
+   "key": "c:2744",
+   "gold": "calib",
+   "doc": 2744,
+   "kind": "encyclopedic",
+   "rows": 1119
+  },
+  {
+   "key": "c:1170",
+   "gold": "calib",
+   "doc": 1170,
+   "kind": "multilingual",
+   "rows": 259
+  },
+  {
+   "key": "c:1946",
+   "gold": "calib",
+   "doc": 1946,
+   "kind": "web",
+   "rows": 484
+  },
+  {
+   "key": "c:1646",
+   "gold": "calib",
+   "doc": 1646,
+   "kind": "encyclopedic",
+   "rows": 2856
+  },
+  {
+   "key": "c:2803",
+   "gold": "calib",
+   "doc": 2803,
+   "kind": "code",
+   "rows": 250
+  },
+  {
+   "key": "c:3368",
+   "gold": "calib",
+   "doc": 3368,
+   "kind": "multilingual",
+   "rows": 274
+  },
+  {
+   "key": "c:4440",
+   "gold": "calib",
+   "doc": 4440,
+   "kind": "qa",
+   "rows": 497
+  },
+  {
+   "key": "c:684",
+   "gold": "calib",
+   "doc": 684,
+   "kind": "math",
+   "rows": 1596
+  },
+  {
+   "key": "c:2740",
+   "gold": "calib",
+   "doc": 2740,
+   "kind": "encyclopedic",
+   "rows": 1208
+  },
+  {
+   "key": "c:3581",
+   "gold": "calib",
+   "doc": 3581,
+   "kind": "code",
+   "rows": 499
+  },
+  {
+   "key": "c:1448",
+   "gold": "calib",
+   "doc": 1448,
+   "kind": "code",
+   "rows": 161
+  },
+  {
+   "key": "c:1648",
+   "gold": "calib",
+   "doc": 1648,
+   "kind": "encyclopedic",
+   "rows": 2328
+  },
+  {
+   "key": "c:2148",
+   "gold": "calib",
+   "doc": 2148,
+   "kind": "math",
+   "rows": 630
+  },
+  {
+   "key": "c:4180",
+   "gold": "calib",
+   "doc": 4180,
+   "kind": "math",
+   "rows": 733
+  },
+  {
+   "key": "c:2857",
+   "gold": "calib",
+   "doc": 2857,
+   "kind": "multilingual",
+   "rows": 3191
+  },
+  {
+   "key": "c:3748",
+   "gold": "calib",
+   "doc": 3748,
+   "kind": "encyclopedic",
+   "rows": 294
+  },
+  {
+   "key": "c:725",
+   "gold": "calib",
+   "doc": 725,
+   "kind": "books",
+   "rows": 1576
+  },
+  {
+   "key": "c:700",
+   "gold": "calib",
+   "doc": 700,
+   "kind": "web",
+   "rows": 343
+  },
+  {
+   "key": "c:1369",
+   "gold": "calib",
+   "doc": 1369,
+   "kind": "web",
+   "rows": 2217
+  },
+  {
+   "key": "c:1436",
+   "gold": "calib",
+   "doc": 1436,
+   "kind": "books",
+   "rows": 769
+  },
+  {
+   "key": "c:894",
+   "gold": "calib",
+   "doc": 894,
+   "kind": "code",
+   "rows": 437
+  },
+  {
+   "key": "c:4712",
+   "gold": "calib",
+   "doc": 4712,
+   "kind": "legal",
+   "rows": 1742
+  },
+  {
+   "key": "c:555",
+   "gold": "calib",
+   "doc": 555,
+   "kind": "encyclopedic",
+   "rows": 830
+  },
+  {
+   "key": "c:2312",
+   "gold": "calib",
+   "doc": 2312,
+   "kind": "code",
+   "rows": 3108
+  },
+  {
+   "key": "c:1934",
+   "gold": "calib",
+   "doc": 1934,
+   "kind": "web",
+   "rows": 254
+  },
+  {
+   "key": "c:2013",
+   "gold": "calib",
+   "doc": 2013,
+   "kind": "web",
+   "rows": 7128
+  },
+  {
+   "key": "c:4024",
+   "gold": "calib",
+   "doc": 4024,
+   "kind": "multilingual",
+   "rows": 277
+  },
+  {
+   "key": "c:504",
+   "gold": "calib",
+   "doc": 504,
+   "kind": "code",
+   "rows": 303
+  },
+  {
+   "key": "c:837",
+   "gold": "calib",
+   "doc": 837,
+   "kind": "multilingual",
+   "rows": 376
+  },
+  {
+   "key": "c:1067",
+   "gold": "calib",
+   "doc": 1067,
+   "kind": "code",
+   "rows": 136
+  },
+  {
+   "key": "c:2636",
+   "gold": "calib",
+   "doc": 2636,
+   "kind": "math",
+   "rows": 194
+  },
+  {
+   "key": "c:1370",
+   "gold": "calib",
+   "doc": 1370,
+   "kind": "code",
+   "rows": 698
+  },
+  {
+   "key": "c:2672",
+   "gold": "calib",
+   "doc": 2672,
+   "kind": "multilingual",
+   "rows": 425
+  },
+  {
+   "key": "c:3493",
+   "gold": "calib",
+   "doc": 3493,
+   "kind": "code",
+   "rows": 738
+  },
+  {
+   "key": "c:3135",
+   "gold": "calib",
+   "doc": 3135,
+   "kind": "code",
+   "rows": 921
+  },
+  {
+   "key": "c:4558",
+   "gold": "calib",
+   "doc": 4558,
+   "kind": "multilingual",
+   "rows": 326
+  },
+  {
+   "key": "c:4695",
+   "gold": "calib",
+   "doc": 4695,
+   "kind": "code",
+   "rows": 575
+  },
+  {
+   "key": "c:97",
+   "gold": "calib",
+   "doc": 97,
+   "kind": "books",
+   "rows": 2828
+  },
+  {
+   "key": "c:4636",
+   "gold": "calib",
+   "doc": 4636,
+   "kind": "qa",
+   "rows": 345
+  },
+  {
+   "key": "c:4129",
+   "gold": "calib",
+   "doc": 4129,
+   "kind": "web",
+   "rows": 764
+  },
+  {
+   "key": "c:2832",
+   "gold": "calib",
+   "doc": 2832,
+   "kind": "math",
+   "rows": 629
+  }
+ ],
+ "train": [
+  {
+   "key": "c:3146",
+   "gold": "calib",
+   "doc": 3146,
+   "kind": "web",
+   "rows": 787
+  },
+  {
+   "key": "c:2880",
+   "gold": "calib",
+   "doc": 2880,
+   "kind": "web",
+   "rows": 1160
+  },
+  {
+   "key": "c:4601",
+   "gold": "calib",
+   "doc": 4601,
+   "kind": "code",
+   "rows": 325
+  },
+  {
+   "key": "c:2295",
+   "gold": "calib",
+   "doc": 2295,
+   "kind": "web",
+   "rows": 810
+  },
+  {
+   "key": "c:671",
+   "gold": "calib",
+   "doc": 671,
+   "kind": "web",
+   "rows": 4890
+  },
+  {
+   "key": "c:2441",
+   "gold": "calib",
+   "doc": 2441,
+   "kind": "multilingual",
+   "rows": 260
+  },
+  {
+   "key": "c:3980",
+   "gold": "calib",
+   "doc": 3980,
+   "kind": "code",
+   "rows": 673
+  },
+  {
+   "key": "c:3914",
+   "gold": "calib",
+   "doc": 3914,
+   "kind": "multilingual",
+   "rows": 191
+  },
+  {
+   "key": "c:786",
+   "gold": "calib",
+   "doc": 786,
+   "kind": "multilingual",
+   "rows": 504
+  },
+  {
+   "key": "c:2081",
+   "gold": "calib",
+   "doc": 2081,
+   "kind": "web",
+   "rows": 130
+  },
+  {
+   "key": "c:2532",
+   "gold": "calib",
+   "doc": 2532,
+   "kind": "code",
+   "rows": 1634
+  },
+  {
+   "key": "c:4727",
+   "gold": "calib",
+   "doc": 4727,
+   "kind": "multilingual",
+   "rows": 1347
+  },
+  {
+   "key": "c:2642",
+   "gold": "calib",
+   "doc": 2642,
+   "kind": "web",
+   "rows": 902
+  },
+  {
+   "key": "c:3195",
+   "gold": "calib",
+   "doc": 3195,
+   "kind": "web",
+   "rows": 1547
+  },
+  {
+   "key": "c:4292",
+   "gold": "calib",
+   "doc": 4292,
+   "kind": "multilingual",
+   "rows": 812
+  },
+  {
+   "key": "c:3571",
+   "gold": "calib",
+   "doc": 3571,
+   "kind": "math",
+   "rows": 3390
+  },
+  {
+   "key": "c:999",
+   "gold": "calib",
+   "doc": 999,
+   "kind": "multilingual",
+   "rows": 702
+  },
+  {
+   "key": "c:3048",
+   "gold": "calib",
+   "doc": 3048,
+   "kind": "code",
+   "rows": 695
+  },
+  {
+   "key": "c:4153",
+   "gold": "calib",
+   "doc": 4153,
+   "kind": "web",
+   "rows": 716
+  },
+  {
+   "key": "c:2024",
+   "gold": "calib",
+   "doc": 2024,
+   "kind": "web",
+   "rows": 179
+  },
+  {
+   "key": "c:274",
+   "gold": "calib",
+   "doc": 274,
+   "kind": "multilingual",
+   "rows": 446
+  },
+  {
+   "key": "c:3274",
+   "gold": "calib",
+   "doc": 3274,
+   "kind": "code",
+   "rows": 820
+  },
+  {
+   "key": "c:2188",
+   "gold": "calib",
+   "doc": 2188,
+   "kind": "web",
+   "rows": 1835
+  },
+  {
+   "key": "t2:94",
+   "gold": "tset2",
+   "doc": 94,
+   "kind": "xc-chat",
+   "rows": 8110
+  },
+  {
+   "key": "t2:293",
+   "gold": "tset2",
+   "doc": 293,
+   "kind": "xc-chat",
+   "rows": 1620
+  },
+  {
+   "key": "t2:306",
+   "gold": "tset2",
+   "doc": 306,
+   "kind": "xc-chat",
+   "rows": 1218
+  },
+  {
+   "key": "t2:373",
+   "gold": "tset2",
+   "doc": 373,
+   "kind": "xc-chat",
+   "rows": 2439
+  },
+  {
+   "key": "t2:523",
+   "gold": "tset2",
+   "doc": 523,
+   "kind": "xc-chat",
+   "rows": 2914
+  },
+  {
+   "key": "t2:606",
+   "gold": "tset2",
+   "doc": 606,
+   "kind": "xc-chat",
+   "rows": 4462
+  },
+  {
+   "key": "t2:613",
+   "gold": "tset2",
+   "doc": 613,
+   "kind": "xc-chat",
+   "rows": 822
+  },
+  {
+   "key": "t2:638",
+   "gold": "tset2",
+   "doc": 638,
+   "kind": "xc-chat",
+   "rows": 420
+  },
+  {
+   "key": "t2:668",
+   "gold": "tset2",
+   "doc": 668,
+   "kind": "xc-chat",
+   "rows": 2537
+  },
+  {
+   "key": "t2:788",
+   "gold": "tset2",
+   "doc": 788,
+   "kind": "xc-chat",
+   "rows": 691
+  },
+  {
+   "key": "t2:836",
+   "gold": "tset2",
+   "doc": 836,
+   "kind": "xc-chat",
+   "rows": 926
+  },
+  {
+   "key": "t2:868",
+   "gold": "tset2",
+   "doc": 868,
+   "kind": "xc-chat",
+   "rows": 2608
+  },
+  {
+   "key": "c:3798",
+   "gold": "calib",
+   "doc": 3798,
+   "kind": "code",
+   "rows": 174
+  },
+  {
+   "key": "c:1679",
+   "gold": "calib",
+   "doc": 1679,
+   "kind": "code",
+   "rows": 569
+  },
+  {
+   "key": "c:1791",
+   "gold": "calib",
+   "doc": 1791,
+   "kind": "encyclopedic",
+   "rows": 228
+  },
+  {
+   "key": "c:3402",
+   "gold": "calib",
+   "doc": 3402,
+   "kind": "multilingual",
+   "rows": 133
+  },
+  {
+   "key": "c:2394",
+   "gold": "calib",
+   "doc": 2394,
+   "kind": "web",
+   "rows": 805
+  },
+  {
+   "key": "c:1907",
+   "gold": "calib",
+   "doc": 1907,
+   "kind": "qa",
+   "rows": 607
+  },
+  {
+   "key": "c:771",
+   "gold": "calib",
+   "doc": 771,
+   "kind": "code",
+   "rows": 526
+  },
+  {
+   "key": "c:334",
+   "gold": "calib",
+   "doc": 334,
+   "kind": "multilingual",
+   "rows": 1321
+  },
+  {
+   "key": "t2:856",
+   "gold": "tset2",
+   "doc": 856,
+   "kind": "xc-chat",
+   "rows": 4360
+  },
+  {
+   "key": "c:2830",
+   "gold": "calib",
+   "doc": 2830,
+   "kind": "books",
+   "rows": 5372
+  },
+  {
+   "key": "t2:291",
+   "gold": "tset2",
+   "doc": 291,
+   "kind": "xg-long-chat",
+   "rows": 2164
+  },
+  {
+   "key": "t2:871",
+   "gold": "tset2",
+   "doc": 871,
+   "kind": "xg-multilingual-chat",
+   "rows": 2105
+  },
+  {
+   "key": "c:675",
+   "gold": "calib",
+   "doc": 675,
+   "kind": "math",
+   "rows": 1491
+  },
+  {
+   "key": "c:2818",
+   "gold": "calib",
+   "doc": 2818,
+   "kind": "encyclopedic",
+   "rows": 1066
+  },
+  {
+   "key": "c:1572",
+   "gold": "calib",
+   "doc": 1572,
+   "kind": "code",
+   "rows": 1329
+  },
+  {
+   "key": "c:3655",
+   "gold": "calib",
+   "doc": 3655,
+   "kind": "code",
+   "rows": 381
+  },
+  {
+   "key": "c:4634",
+   "gold": "calib",
+   "doc": 4634,
+   "kind": "multilingual",
+   "rows": 2015
+  },
+  {
+   "key": "c:1908",
+   "gold": "calib",
+   "doc": 1908,
+   "kind": "math",
+   "rows": 575
+  },
+  {
+   "key": "c:530",
+   "gold": "calib",
+   "doc": 530,
+   "kind": "code",
+   "rows": 478
+  },
+  {
+   "key": "c:3025",
+   "gold": "calib",
+   "doc": 3025,
+   "kind": "web",
+   "rows": 423
+  },
+  {
+   "key": "c:842",
+   "gold": "calib",
+   "doc": 842,
+   "kind": "multilingual",
+   "rows": 1420
+  },
+  {
+   "key": "t2:73",
+   "gold": "tset2",
+   "doc": 73,
+   "kind": "xc-chat",
+   "rows": 8091
+  },
+  {
+   "key": "t2:340",
+   "gold": "tset2",
+   "doc": 340,
+   "kind": "xc-chat",
+   "rows": 2655
+  },
+  {
+   "key": "c:2511",
+   "gold": "calib",
+   "doc": 2511,
+   "kind": "books",
+   "rows": 7192
+  },
+  {
+   "key": "t2:127",
+   "gold": "tset2",
+   "doc": 127,
+   "kind": "xc-chat",
+   "rows": 1130
+  },
+  {
+   "key": "t2:888",
+   "gold": "tset2",
+   "doc": 888,
+   "kind": "xg-multilingual-chat",
+   "rows": 339
+  },
+  {
+   "key": "t2:289",
+   "gold": "tset2",
+   "doc": 289,
+   "kind": "xg-multilingual-chat",
+   "rows": 979
+  },
+  {
+   "key": "t2:948",
+   "gold": "tset2",
+   "doc": 948,
+   "kind": "xg-multilingual-chat",
+   "rows": 1054
+  },
+  {
+   "key": "t2:922",
+   "gold": "tset2",
+   "doc": 922,
+   "kind": "xg-multilingual-chat",
+   "rows": 974
+  },
+  {
+   "key": "t2:140",
+   "gold": "tset2",
+   "doc": 140,
+   "kind": "xc-chat",
+   "rows": 362
+  },
+  {
+   "key": "c:294",
+   "gold": "calib",
+   "doc": 294,
+   "kind": "code",
+   "rows": 1186
+  },
+  {
+   "key": "c:4702",
+   "gold": "calib",
+   "doc": 4702,
+   "kind": "code",
+   "rows": 1719
+  },
+  {
+   "key": "c:4321",
+   "gold": "calib",
+   "doc": 4321,
+   "kind": "web",
+   "rows": 535
+  },
+  {
+   "key": "t2:957",
+   "gold": "tset2",
+   "doc": 957,
+   "kind": "xg-long-chat",
+   "rows": 5852
+  },
+  {
+   "key": "c:4608",
+   "gold": "calib",
+   "doc": 4608,
+   "kind": "code",
+   "rows": 326
+  },
+  {
+   "key": "c:2781",
+   "gold": "calib",
+   "doc": 2781,
+   "kind": "encyclopedic",
+   "rows": 698
+  },
+  {
+   "key": "c:4685",
+   "gold": "calib",
+   "doc": 4685,
+   "kind": "multilingual",
+   "rows": 496
+  },
+  {
+   "key": "c:4594",
+   "gold": "calib",
+   "doc": 4594,
+   "kind": "encyclopedic",
+   "rows": 386
+  },
+  {
+   "key": "c:2303",
+   "gold": "calib",
+   "doc": 2303,
+   "kind": "multilingual",
+   "rows": 827
+  },
+  {
+   "key": "c:2773",
+   "gold": "calib",
+   "doc": 2773,
+   "kind": "code",
+   "rows": 1083
+  },
+  {
+   "key": "c:3365",
+   "gold": "calib",
+   "doc": 3365,
+   "kind": "qa",
+   "rows": 203
+  },
+  {
+   "key": "c:3970",
+   "gold": "calib",
+   "doc": 3970,
+   "kind": "web",
+   "rows": 559
+  },
+  {
+   "key": "c:4171",
+   "gold": "calib",
+   "doc": 4171,
+   "kind": "web",
+   "rows": 290
+  },
+  {
+   "key": "c:4397",
+   "gold": "calib",
+   "doc": 4397,
+   "kind": "web",
+   "rows": 2986
+  },
+  {
+   "key": "c:2708",
+   "gold": "calib",
+   "doc": 2708,
+   "kind": "multilingual",
+   "rows": 248
+  },
+  {
+   "key": "c:1542",
+   "gold": "calib",
+   "doc": 1542,
+   "kind": "code",
+   "rows": 1165
+  },
+  {
+   "key": "c:3978",
+   "gold": "calib",
+   "doc": 3978,
+   "kind": "math",
+   "rows": 514
+  },
+  {
+   "key": "c:3548",
+   "gold": "calib",
+   "doc": 3548,
+   "kind": "web",
+   "rows": 285
+  },
+  {
+   "key": "c:2900",
+   "gold": "calib",
+   "doc": 2900,
+   "kind": "encyclopedic",
+   "rows": 4452
+  },
+  {
+   "key": "t2:84",
+   "gold": "tset2",
+   "doc": 84,
+   "kind": "xg-multilingual-chat",
+   "rows": 12141
+  },
+  {
+   "key": "t2:593",
+   "gold": "tset2",
+   "doc": 593,
+   "kind": "xc-chat",
+   "rows": 344
+  },
+  {
+   "key": "t2:743",
+   "gold": "tset2",
+   "doc": 743,
+   "kind": "xc-chat",
+   "rows": 1116
+  },
+  {
+   "key": "c:3357",
+   "gold": "calib",
+   "doc": 3357,
+   "kind": "web",
+   "rows": 644
+  },
+  {
+   "key": "c:2853",
+   "gold": "calib",
+   "doc": 2853,
+   "kind": "math",
+   "rows": 1364
+  },
+  {
+   "key": "c:4780",
+   "gold": "calib",
+   "doc": 4780,
+   "kind": "long",
+   "rows": 657
+  },
+  {
+   "key": "c:4068",
+   "gold": "calib",
+   "doc": 4068,
+   "kind": "web",
+   "rows": 232
+  },
+  {
+   "key": "c:2043",
+   "gold": "calib",
+   "doc": 2043,
+   "kind": "encyclopedic",
+   "rows": 3073
+  },
+  {
+   "key": "c:3453",
+   "gold": "calib",
+   "doc": 3453,
+   "kind": "code",
+   "rows": 292
+  },
+  {
+   "key": "c:2789",
+   "gold": "calib",
+   "doc": 2789,
+   "kind": "code",
+   "rows": 342
+  },
+  {
+   "key": "c:4364",
+   "gold": "calib",
+   "doc": 4364,
+   "kind": "web",
+   "rows": 729
+  },
+  {
+   "key": "c:3384",
+   "gold": "calib",
+   "doc": 3384,
+   "kind": "multilingual",
+   "rows": 328
+  },
+  {
+   "key": "c:4347",
+   "gold": "calib",
+   "doc": 4347,
+   "kind": "math",
+   "rows": 502
+  },
+  {
+   "key": "c:969",
+   "gold": "calib",
+   "doc": 969,
+   "kind": "web",
+   "rows": 1207
+  },
+  {
+   "key": "c:4552",
+   "gold": "calib",
+   "doc": 4552,
+   "kind": "encyclopedic",
+   "rows": 1518
+  },
+  {
+   "key": "c:2649",
+   "gold": "calib",
+   "doc": 2649,
+   "kind": "code",
+   "rows": 329
+  },
+  {
+   "key": "c:956",
+   "gold": "calib",
+   "doc": 956,
+   "kind": "web",
+   "rows": 7558
+  },
+  {
+   "key": "t2:76",
+   "gold": "tset2",
+   "doc": 76,
+   "kind": "xc-reasoning",
+   "rows": 14566
+  },
+  {
+   "key": "t2:316",
+   "gold": "tset2",
+   "doc": 316,
+   "kind": "xg-multilingual-chat",
+   "rows": 118
+  },
+  {
+   "key": "t2:520",
+   "gold": "tset2",
+   "doc": 520,
+   "kind": "xg-multilingual-chat",
+   "rows": 662
+  },
+  {
+   "key": "t2:619",
+   "gold": "tset2",
+   "doc": 619,
+   "kind": "xc-chat",
+   "rows": 1860
+  },
+  {
+   "key": "t2:208",
+   "gold": "tset2",
+   "doc": 208,
+   "kind": "xg-multilingual-chat",
+   "rows": 906
+  },
+  {
+   "key": "t2:493",
+   "gold": "tset2",
+   "doc": 493,
+   "kind": "xg-multilingual-chat",
+   "rows": 1804
+  },
+  {
+   "key": "c:1193",
+   "gold": "calib",
+   "doc": 1193,
+   "kind": "code",
+   "rows": 965
+  },
+  {
+   "key": "c:4006",
+   "gold": "calib",
+   "doc": 4006,
+   "kind": "web",
+   "rows": 982
+  },
+  {
+   "key": "c:1871",
+   "gold": "calib",
+   "doc": 1871,
+   "kind": "qa",
+   "rows": 263
+  },
+  {
+   "key": "c:1826",
+   "gold": "calib",
+   "doc": 1826,
+   "kind": "code",
+   "rows": 307
+  },
+  {
+   "key": "c:4217",
+   "gold": "calib",
+   "doc": 4217,
+   "kind": "web",
+   "rows": 561
+  },
+  {
+   "key": "c:1018",
+   "gold": "calib",
+   "doc": 1018,
+   "kind": "web",
+   "rows": 462
+  },
+  {
+   "key": "c:2206",
+   "gold": "calib",
+   "doc": 2206,
+   "kind": "multilingual",
+   "rows": 739
+  },
+  {
+   "key": "c:1188",
+   "gold": "calib",
+   "doc": 1188,
+   "kind": "books",
+   "rows": 4150
+  },
+  {
+   "key": "t2:103",
+   "gold": "tset2",
+   "doc": 103,
+   "kind": "xg-multilingual-chat",
+   "rows": 4895
+  },
+  {
+   "key": "t2:1020",
+   "gold": "tset2",
+   "doc": 1020,
+   "kind": "xg-multilingual-chat",
+   "rows": 136
+  },
+  {
+   "key": "t2:533",
+   "gold": "tset2",
+   "doc": 533,
+   "kind": "xg-multilingual-chat",
+   "rows": 114
+  },
+  {
+   "key": "t2:974",
+   "gold": "tset2",
+   "doc": 974,
+   "kind": "xg-long-chat",
+   "rows": 2942
+  },
+  {
+   "key": "t2:1039",
+   "gold": "tset2",
+   "doc": 1039,
+   "kind": "xc-chat",
+   "rows": 531
+  },
+  {
+   "key": "c:799",
+   "gold": "calib",
+   "doc": 799,
+   "kind": "qa",
+   "rows": 540
+  },
+  {
+   "key": "c:2231",
+   "gold": "calib",
+   "doc": 2231,
+   "kind": "web",
+   "rows": 543
+  },
+  {
+   "key": "c:995",
+   "gold": "calib",
+   "doc": 995,
+   "kind": "code",
+   "rows": 199
+  },
+  {
+   "key": "c:2273",
+   "gold": "calib",
+   "doc": 2273,
+   "kind": "code",
+   "rows": 1095
+  },
+  {
+   "key": "t2:456",
+   "gold": "tset2",
+   "doc": 456,
+   "kind": "xg-long-chat",
+   "rows": 1538
+  },
+  {
+   "key": "c:4713",
+   "gold": "calib",
+   "doc": 4713,
+   "kind": "web",
+   "rows": 234
+  },
+  {
+   "key": "c:1538",
+   "gold": "calib",
+   "doc": 1538,
+   "kind": "web",
+   "rows": 1054
+  },
+  {
+   "key": "t2:349",
+   "gold": "tset2",
+   "doc": 349,
+   "kind": "xg-multilingual-chat",
+   "rows": 1712
+  },
+  {
+   "key": "c:4279",
+   "gold": "calib",
+   "doc": 4279,
+   "kind": "math",
+   "rows": 4334
+  },
+  {
+   "key": "t2:504",
+   "gold": "tset2",
+   "doc": 504,
+   "kind": "xg-long-chat",
+   "rows": 3700
+  },
+  {
+   "key": "c:1661",
+   "gold": "calib",
+   "doc": 1661,
+   "kind": "encyclopedic",
+   "rows": 610
+  },
+  {
+   "key": "c:2922",
+   "gold": "calib",
+   "doc": 2922,
+   "kind": "multilingual",
+   "rows": 311
+  },
+  {
+   "key": "c:1940",
+   "gold": "calib",
+   "doc": 1940,
+   "kind": "web",
+   "rows": 194
+  },
+  {
+   "key": "c:3292",
+   "gold": "calib",
+   "doc": 3292,
+   "kind": "math",
+   "rows": 4167
+  },
+  {
+   "key": "t2:246",
+   "gold": "tset2",
+   "doc": 246,
+   "kind": "xg-long-chat",
+   "rows": 1355
+  },
+  {
+   "key": "t2:834",
+   "gold": "tset2",
+   "doc": 834,
+   "kind": "xg-long-chat",
+   "rows": 897
+  },
+  {
+   "key": "t2:766",
+   "gold": "tset2",
+   "doc": 766,
+   "kind": "xg-multilingual-chat",
+   "rows": 410
+  },
+  {
+   "key": "t2:527",
+   "gold": "tset2",
+   "doc": 527,
+   "kind": "xg-multilingual-chat",
+   "rows": 980
+  },
+  {
+   "key": "t2:817",
+   "gold": "tset2",
+   "doc": 817,
+   "kind": "xc-chat",
+   "rows": 1499
+  },
+  {
+   "key": "t2:238",
+   "gold": "tset2",
+   "doc": 238,
+   "kind": "xg-multilingual-chat",
+   "rows": 489
+  },
+  {
+   "key": "c:4581",
+   "gold": "calib",
+   "doc": 4581,
+   "kind": "code",
+   "rows": 324
+  },
+  {
+   "key": "c:1656",
+   "gold": "calib",
+   "doc": 1656,
+   "kind": "code",
+   "rows": 208
+  },
+  {
+   "key": "c:2927",
+   "gold": "calib",
+   "doc": 2927,
+   "kind": "web",
+   "rows": 1396
+  },
+  {
+   "key": "c:4703",
+   "gold": "calib",
+   "doc": 4703,
+   "kind": "math",
+   "rows": 453
+  },
+  {
+   "key": "c:3105",
+   "gold": "calib",
+   "doc": 3105,
+   "kind": "code",
+   "rows": 258
+  },
+  {
+   "key": "c:1727",
+   "gold": "calib",
+   "doc": 1727,
+   "kind": "books",
+   "rows": 782
+  },
+  {
+   "key": "t2:14",
+   "gold": "tset2",
+   "doc": 14,
+   "kind": "xg-long-chat",
+   "rows": 3888
+  },
+  {
+   "key": "c:3919",
+   "gold": "calib",
+   "doc": 3919,
+   "kind": "code",
+   "rows": 1218
+  },
+  {
+   "key": "c:1672",
+   "gold": "calib",
+   "doc": 1672,
+   "kind": "code",
+   "rows": 938
+  },
+  {
+   "key": "c:4550",
+   "gold": "calib",
+   "doc": 4550,
+   "kind": "math",
+   "rows": 796
+  },
+  {
+   "key": "c:3211",
+   "gold": "calib",
+   "doc": 3211,
+   "kind": "web",
+   "rows": 237
+  },
+  {
+   "key": "c:1854",
+   "gold": "calib",
+   "doc": 1854,
+   "kind": "code",
+   "rows": 1187
+  },
+  {
+   "key": "c:940",
+   "gold": "calib",
+   "doc": 940,
+   "kind": "science",
+   "rows": 7553
+  },
+  {
+   "key": "t2:55",
+   "gold": "tset2",
+   "doc": 55,
+   "kind": "xg-long-chat",
+   "rows": 8000
+  },
+  {
+   "key": "t2:925",
+   "gold": "tset2",
+   "doc": 925,
+   "kind": "xc-chat",
+   "rows": 971
+  },
+  {
+   "key": "t2:728",
+   "gold": "tset2",
+   "doc": 728,
+   "kind": "xg-multilingual-chat",
+   "rows": 714
+  },
+  {
+   "key": "t2:1022",
+   "gold": "tset2",
+   "doc": 1022,
+   "kind": "xc-chat",
+   "rows": 1448
+  },
+  {
+   "key": "t2:810",
+   "gold": "tset2",
+   "doc": 810,
+   "kind": "xc-chat",
+   "rows": 523
+  },
+  {
+   "key": "c:2272",
+   "gold": "calib",
+   "doc": 2272,
+   "kind": "web",
+   "rows": 206
+  },
+  {
+   "key": "c:4391",
+   "gold": "calib",
+   "doc": 4391,
+   "kind": "qa",
+   "rows": 556
+  },
+  {
+   "key": "c:3388",
+   "gold": "calib",
+   "doc": 3388,
+   "kind": "encyclopedic",
+   "rows": 1872
+  },
+  {
+   "key": "t2:979",
+   "gold": "tset2",
+   "doc": 979,
+   "kind": "xg-multilingual-chat",
+   "rows": 1656
+  },
+  {
+   "key": "t2:321",
+   "gold": "tset2",
+   "doc": 321,
+   "kind": "xc-reasoning",
+   "rows": 154
+  },
+  {
+   "key": "t2:980",
+   "gold": "tset2",
+   "doc": 980,
+   "kind": "xg-multilingual-chat",
+   "rows": 645
+  },
+  {
+   "key": "t2:478",
+   "gold": "tset2",
+   "doc": 478,
+   "kind": "xc-reasoning",
+   "rows": 75
+  },
+  {
+   "key": "c:1093",
+   "gold": "calib",
+   "doc": 1093,
+   "kind": "science",
+   "rows": 8171
+  },
+  {
+   "key": "t2:7",
+   "gold": "tset2",
+   "doc": 7,
+   "kind": "xc-reasoning",
+   "rows": 6450
+  },
+  {
+   "key": "t2:447",
+   "gold": "tset2",
+   "doc": 447,
+   "kind": "xg-multilingual-chat",
+   "rows": 1000
+  },
+  {
+   "key": "c:2944",
+   "gold": "calib",
+   "doc": 2944,
+   "kind": "code",
+   "rows": 1000
+  },
+  {
+   "key": "c:1722",
+   "gold": "calib",
+   "doc": 1722,
+   "kind": "web",
+   "rows": 581
+  },
+  {
+   "key": "c:729",
+   "gold": "calib",
+   "doc": 729,
+   "kind": "math",
+   "rows": 4211
+  },
+  {
+   "key": "c:3133",
+   "gold": "calib",
+   "doc": 3133,
+   "kind": "web",
+   "rows": 1508
+  },
+  {
+   "key": "t2:449",
+   "gold": "tset2",
+   "doc": 449,
+   "kind": "xg-long-chat",
+   "rows": 2076
+  },
+  {
+   "key": "t2:847",
+   "gold": "tset2",
+   "doc": 847,
+   "kind": "xg-long-chat",
+   "rows": 4009
+  },
+  {
+   "key": "t2:1001",
+   "gold": "tset2",
+   "doc": 1001,
+   "kind": "xg-long-chat",
+   "rows": 2045
+  },
+  {
+   "key": "c:3598",
+   "gold": "calib",
+   "doc": 3598,
+   "kind": "qa",
+   "rows": 515
+  },
+  {
+   "key": "c:2848",
+   "gold": "calib",
+   "doc": 2848,
+   "kind": "code",
+   "rows": 210
+  },
+  {
+   "key": "c:3257",
+   "gold": "calib",
+   "doc": 3257,
+   "kind": "encyclopedic",
+   "rows": 470
+  },
+  {
+   "key": "t2:487",
+   "gold": "tset2",
+   "doc": 487,
+   "kind": "xg-long-chat",
+   "rows": 1672
+  },
+  {
+   "key": "c:3113",
+   "gold": "calib",
+   "doc": 3113,
+   "kind": "code",
+   "rows": 1421
+  },
+  {
+   "key": "c:3084",
+   "gold": "calib",
+   "doc": 3084,
+   "kind": "qa",
+   "rows": 236
+  },
+  {
+   "key": "c:1973",
+   "gold": "calib",
+   "doc": 1973,
+   "kind": "math",
+   "rows": 2155
+  },
+  {
+   "key": "c:2720",
+   "gold": "calib",
+   "doc": 2720,
+   "kind": "math",
+   "rows": 922
+  },
+  {
+   "key": "c:3677",
+   "gold": "calib",
+   "doc": 3677,
+   "kind": "code",
+   "rows": 724
+  },
+  {
+   "key": "t2:190",
+   "gold": "tset2",
+   "doc": 190,
+   "kind": "xg-multilingual-chat",
+   "rows": 4853
+  },
+  {
+   "key": "c:1955",
+   "gold": "calib",
+   "doc": 1955,
+   "kind": "multilingual",
+   "rows": 862
+  },
+  {
+   "key": "t2:503",
+   "gold": "tset2",
+   "doc": 503,
+   "kind": "xg-multilingual-chat",
+   "rows": 1315
+  },
+  {
+   "key": "c:4375",
+   "gold": "calib",
+   "doc": 4375,
+   "kind": "books",
+   "rows": 1426
+  },
+  {
+   "key": "t2:156",
+   "gold": "tset2",
+   "doc": 156,
+   "kind": "xc-reasoning",
+   "rows": 959
+  },
+  {
+   "key": "c:2058",
+   "gold": "calib",
+   "doc": 2058,
+   "kind": "math",
+   "rows": 7133
+  },
+  {
+   "key": "t2:122",
+   "gold": "tset2",
+   "doc": 122,
+   "kind": "xc-reasoning",
+   "rows": 847
+  },
+  {
+   "key": "t2:96",
+   "gold": "tset2",
+   "doc": 96,
+   "kind": "xg-multilingual-chat",
+   "rows": 547
+  },
+  {
+   "key": "t2:735",
+   "gold": "tset2",
+   "doc": 735,
+   "kind": "xg-long-chat",
+   "rows": 672
+  },
+  {
+   "key": "t2:474",
+   "gold": "tset2",
+   "doc": 474,
+   "kind": "xg-long-chat",
+   "rows": 615
+  },
+  {
+   "key": "t2:771",
+   "gold": "tset2",
+   "doc": 771,
+   "kind": "xc-reasoning",
+   "rows": 4185
+  },
+  {
+   "key": "c:1071",
+   "gold": "calib",
+   "doc": 1071,
+   "kind": "multilingual",
+   "rows": 215
+  },
+  {
+   "key": "c:3640",
+   "gold": "calib",
+   "doc": 3640,
+   "kind": "math",
+   "rows": 171
+  },
+  {
+   "key": "c:772",
+   "gold": "calib",
+   "doc": 772,
+   "kind": "multilingual",
+   "rows": 1290
+  },
+  {
+   "key": "c:2894",
+   "gold": "calib",
+   "doc": 2894,
+   "kind": "web",
+   "rows": 1605
+  },
+  {
+   "key": "t2:724",
+   "gold": "tset2",
+   "doc": 724,
+   "kind": "xc-chat",
+   "rows": 1130
+  },
+  {
+   "key": "t2:873",
+   "gold": "tset2",
+   "doc": 873,
+   "kind": "xc-chat",
+   "rows": 1602
+  },
+  {
+   "key": "t2:964",
+   "gold": "tset2",
+   "doc": 964,
+   "kind": "xc-chat",
+   "rows": 414
+  },
+  {
+   "key": "t2:276",
+   "gold": "tset2",
+   "doc": 276,
+   "kind": "xg-multilingual-chat",
+   "rows": 105
+  },
+  {
+   "key": "t2:184",
+   "gold": "tset2",
+   "doc": 184,
+   "kind": "xg-multilingual-chat",
+   "rows": 532
+  },
+  {
+   "key": "c:662",
+   "gold": "calib",
+   "doc": 662,
+   "kind": "web",
+   "rows": 728
+  },
+  {
+   "key": "c:2931",
+   "gold": "calib",
+   "doc": 2931,
+   "kind": "web",
+   "rows": 1244
+  },
+  {
+   "key": "t2:949",
+   "gold": "tset2",
+   "doc": 949,
+   "kind": "xg-multilingual-chat",
+   "rows": 1282
+  },
+  {
+   "key": "c:3961",
+   "gold": "calib",
+   "doc": 3961,
+   "kind": "multilingual",
+   "rows": 421
+  },
+  {
+   "key": "c:73",
+   "gold": "calib",
+   "doc": 73,
+   "kind": "web",
+   "rows": 553
+  },
+  {
+   "key": "c:3859",
+   "gold": "calib",
+   "doc": 3859,
+   "kind": "multilingual",
+   "rows": 995
+  },
+  {
+   "key": "c:4093",
+   "gold": "calib",
+   "doc": 4093,
+   "kind": "code",
+   "rows": 378
+  },
+  {
+   "key": "c:4754",
+   "gold": "calib",
+   "doc": 4754,
+   "kind": "encyclopedic",
+   "rows": 567
+  },
+  {
+   "key": "c:2298",
+   "gold": "calib",
+   "doc": 2298,
+   "kind": "code",
+   "rows": 805
+  },
+  {
+   "key": "c:4343",
+   "gold": "calib",
+   "doc": 4343,
+   "kind": "encyclopedic",
+   "rows": 2618
+  },
+  {
+   "key": "c:2769",
+   "gold": "calib",
+   "doc": 2769,
+   "kind": "science",
+   "rows": 7045
+  },
+  {
+   "key": "c:4757",
+   "gold": "calib",
+   "doc": 4757,
+   "kind": "code",
+   "rows": 391
+  },
+  {
+   "key": "c:2689",
+   "gold": "calib",
+   "doc": 2689,
+   "kind": "web",
+   "rows": 1234
+  },
+  {
+   "key": "c:746",
+   "gold": "calib",
+   "doc": 746,
+   "kind": "multilingual",
+   "rows": 364
+  },
+  {
+   "key": "c:669",
+   "gold": "calib",
+   "doc": 669,
+   "kind": "multilingual",
+   "rows": 811
+  },
+  {
+   "key": "c:3659",
+   "gold": "calib",
+   "doc": 3659,
+   "kind": "multilingual",
+   "rows": 226
+  },
+  {
+   "key": "c:3359",
+   "gold": "calib",
+   "doc": 3359,
+   "kind": "code",
+   "rows": 328
+  },
+  {
+   "key": "c:2387",
+   "gold": "calib",
+   "doc": 2387,
+   "kind": "qa",
+   "rows": 348
+  },
+  {
+   "key": "c:4470",
+   "gold": "calib",
+   "doc": 4470,
+   "kind": "web",
+   "rows": 789
+  },
+  {
+   "key": "t2:57",
+   "gold": "tset2",
+   "doc": 57,
+   "kind": "xc-reasoning",
+   "rows": 18996
+  },
+  {
+   "key": "c:4023",
+   "gold": "calib",
+   "doc": 4023,
+   "kind": "math",
+   "rows": 283
+  },
+  {
+   "key": "t2:461",
+   "gold": "tset2",
+   "doc": 461,
+   "kind": "xg-multilingual-chat",
+   "rows": 92
+  },
+  {
+   "key": "c:3807",
+   "gold": "calib",
+   "doc": 3807,
+   "kind": "multilingual",
+   "rows": 1061
+  },
+  {
+   "key": "t2:540",
+   "gold": "tset2",
+   "doc": 540,
+   "kind": "xg-multilingual-chat",
+   "rows": 289
+  },
+  {
+   "key": "c:2173",
+   "gold": "calib",
+   "doc": 2173,
+   "kind": "web",
+   "rows": 686
+  },
+  {
+   "key": "c:717",
+   "gold": "calib",
+   "doc": 717,
+   "kind": "web",
+   "rows": 1130
+  },
+  {
+   "key": "c:2936",
+   "gold": "calib",
+   "doc": 2936,
+   "kind": "web",
+   "rows": 276
+  },
+  {
+   "key": "c:950",
+   "gold": "calib",
+   "doc": 950,
+   "kind": "code",
+   "rows": 175
+  },
+  {
+   "key": "c:1625",
+   "gold": "calib",
+   "doc": 1625,
+   "kind": "books",
+   "rows": 1867
+  },
+  {
+   "key": "c:4294",
+   "gold": "calib",
+   "doc": 4294,
+   "kind": "web",
+   "rows": 548
+  },
+  {
+   "key": "c:3616",
+   "gold": "calib",
+   "doc": 3616,
+   "kind": "multilingual",
+   "rows": 2935
+  },
+  {
+   "key": "c:3592",
+   "gold": "calib",
+   "doc": 3592,
+   "kind": "code",
+   "rows": 3195
+  },
+  {
+   "key": "c:1494",
+   "gold": "calib",
+   "doc": 1494,
+   "kind": "code",
+   "rows": 663
+  },
+  {
+   "key": "c:2952",
+   "gold": "calib",
+   "doc": 2952,
+   "kind": "web",
+   "rows": 815
+  },
+  {
+   "key": "c:469",
+   "gold": "calib",
+   "doc": 469,
+   "kind": "books",
+   "rows": 1014
+  },
+  {
+   "key": "c:1915",
+   "gold": "calib",
+   "doc": 1915,
+   "kind": "books",
+   "rows": 1157
+  },
+  {
+   "key": "c:2331",
+   "gold": "calib",
+   "doc": 2331,
+   "kind": "math",
+   "rows": 8191
+  },
+  {
+   "key": "c:4299",
+   "gold": "calib",
+   "doc": 4299,
+   "kind": "web",
+   "rows": 392
+  },
+  {
+   "key": "c:3318",
+   "gold": "calib",
+   "doc": 3318,
+   "kind": "code",
+   "rows": 712
+  },
+  {
+   "key": "c:2420",
+   "gold": "calib",
+   "doc": 2420,
+   "kind": "books",
+   "rows": 1679
+  },
+  {
+   "key": "c:2176",
+   "gold": "calib",
+   "doc": 2176,
+   "kind": "qa",
+   "rows": 955
+  },
+  {
+   "key": "c:3228",
+   "gold": "calib",
+   "doc": 3228,
+   "kind": "web",
+   "rows": 1196
+  },
+  {
+   "key": "c:2198",
+   "gold": "calib",
+   "doc": 2198,
+   "kind": "code",
+   "rows": 272
+  },
+  {
+   "key": "c:2869",
+   "gold": "calib",
+   "doc": 2869,
+   "kind": "web",
+   "rows": 294
+  },
+  {
+   "key": "c:4015",
+   "gold": "calib",
+   "doc": 4015,
+   "kind": "books",
+   "rows": 8191
+  },
+  {
+   "key": "t2:47",
+   "gold": "tset2",
+   "doc": 47,
+   "kind": "xc-reasoning",
+   "rows": 32768
+  },
+  {
+   "key": "t2:627",
+   "gold": "tset2",
+   "doc": 627,
+   "kind": "xc-reasoning",
+   "rows": 45
+  },
+  {
+   "key": "t2:812",
+   "gold": "tset2",
+   "doc": 812,
+   "kind": "xc-reasoning",
+   "rows": 4412
+  },
+  {
+   "key": "c:3506",
+   "gold": "calib",
+   "doc": 3506,
+   "kind": "code",
+   "rows": 4394
+  },
+  {
+   "key": "t2:1006",
+   "gold": "tset2",
+   "doc": 1006,
+   "kind": "xg-multilingual-chat",
+   "rows": 2563
+  },
+  {
+   "key": "t2:791",
+   "gold": "tset2",
+   "doc": 791,
+   "kind": "xg-multilingual-chat",
+   "rows": 407
+  },
+  {
+   "key": "t2:876",
+   "gold": "tset2",
+   "doc": 876,
+   "kind": "xg-multilingual-chat",
+   "rows": 947
+  },
+  {
+   "key": "c:2825",
+   "gold": "calib",
+   "doc": 2825,
+   "kind": "web",
+   "rows": 686
+  },
+  {
+   "key": "c:2360",
+   "gold": "calib",
+   "doc": 2360,
+   "kind": "code",
+   "rows": 2089
+  },
+  {
+   "key": "c:4507",
+   "gold": "calib",
+   "doc": 4507,
+   "kind": "web",
+   "rows": 232
+  },
+  {
+   "key": "t2:1035",
+   "gold": "tset2",
+   "doc": 1035,
+   "kind": "xg-multilingual-chat",
+   "rows": 3489
+  },
+  {
+   "key": "c:2313",
+   "gold": "calib",
+   "doc": 2313,
+   "kind": "multilingual",
+   "rows": 147
+  },
+  {
+   "key": "c:1135",
+   "gold": "calib",
+   "doc": 1135,
+   "kind": "web",
+   "rows": 626
+  },
+  {
+   "key": "c:2588",
+   "gold": "calib",
+   "doc": 2588,
+   "kind": "web",
+   "rows": 502
+  },
+  {
+   "key": "c:2613",
+   "gold": "calib",
+   "doc": 2613,
+   "kind": "code",
+   "rows": 509
+  },
+  {
+   "key": "c:3275",
+   "gold": "calib",
+   "doc": 3275,
+   "kind": "web",
+   "rows": 376
+  },
+  {
+   "key": "t2:405",
+   "gold": "tset2",
+   "doc": 405,
+   "kind": "xc-chat",
+   "rows": 2201
+  },
+  {
+   "key": "c:2465",
+   "gold": "calib",
+   "doc": 2465,
+   "kind": "multilingual",
+   "rows": 2583
+  },
+  {
+   "key": "t2:97",
+   "gold": "tset2",
+   "doc": 97,
+   "kind": "xg-long-chat",
+   "rows": 2045
+  },
+  {
+   "key": "c:1077",
+   "gold": "calib",
+   "doc": 1077,
+   "kind": "web",
+   "rows": 343
+  },
+  {
+   "key": "c:1909",
+   "gold": "calib",
+   "doc": 1909,
+   "kind": "code",
+   "rows": 896
+  },
+  {
+   "key": "c:3788",
+   "gold": "calib",
+   "doc": 3788,
+   "kind": "multilingual",
+   "rows": 425
+  },
+  {
+   "key": "c:303",
+   "gold": "calib",
+   "doc": 303,
+   "kind": "multilingual",
+   "rows": 308
+  },
+  {
+   "key": "c:1778",
+   "gold": "calib",
+   "doc": 1778,
+   "kind": "code",
+   "rows": 130
+  },
+  {
+   "key": "c:706",
+   "gold": "calib",
+   "doc": 706,
+   "kind": "multilingual",
+   "rows": 6415
+  },
+  {
+   "key": "c:1784",
+   "gold": "calib",
+   "doc": 1784,
+   "kind": "web",
+   "rows": 378
+  },
+  {
+   "key": "c:423",
+   "gold": "calib",
+   "doc": 423,
+   "kind": "qa",
+   "rows": 903
+  },
+  {
+   "key": "c:3235",
+   "gold": "calib",
+   "doc": 3235,
+   "kind": "multilingual",
+   "rows": 2099
+  },
+  {
+   "key": "c:1257",
+   "gold": "calib",
+   "doc": 1257,
+   "kind": "math",
+   "rows": 950
+  },
+  {
+   "key": "c:2102",
+   "gold": "calib",
+   "doc": 2102,
+   "kind": "multilingual",
+   "rows": 319
+  },
+  {
+   "key": "c:3140",
+   "gold": "calib",
+   "doc": 3140,
+   "kind": "books",
+   "rows": 1048
+  },
+  {
+   "key": "t2:74",
+   "gold": "tset2",
+   "doc": 74,
+   "kind": "xc-reasoning",
+   "rows": 14584
+  },
+  {
+   "key": "c:91",
+   "gold": "calib",
+   "doc": 91,
+   "kind": "multilingual",
+   "rows": 479
+  },
+  {
+   "key": "c:1517",
+   "gold": "calib",
+   "doc": 1517,
+   "kind": "code",
+   "rows": 306
+  },
+  {
+   "key": "c:4454",
+   "gold": "calib",
+   "doc": 4454,
+   "kind": "code",
+   "rows": 840
+  },
+  {
+   "key": "c:2340",
+   "gold": "calib",
+   "doc": 2340,
+   "kind": "books",
+   "rows": 2684
+  },
+  {
+   "key": "t2:786",
+   "gold": "tset2",
+   "doc": 786,
+   "kind": "xg-long-chat",
+   "rows": 1086
+  },
+  {
+   "key": "t2:809",
+   "gold": "tset2",
+   "doc": 809,
+   "kind": "xg-long-chat",
+   "rows": 902
+  },
+  {
+   "key": "c:2354",
+   "gold": "calib",
+   "doc": 2354,
+   "kind": "web",
+   "rows": 890
+  },
+  {
+   "key": "c:3241",
+   "gold": "calib",
+   "doc": 3241,
+   "kind": "multilingual",
+   "rows": 311
+  },
+  {
+   "key": "c:2232",
+   "gold": "calib",
+   "doc": 2232,
+   "kind": "encyclopedic",
+   "rows": 201
+  },
+  {
+   "key": "c:3082",
+   "gold": "calib",
+   "doc": 3082,
+   "kind": "web",
+   "rows": 823
+  },
+  {
+   "key": "c:4778",
+   "gold": "calib",
+   "doc": 4778,
+   "kind": "multilingual",
+   "rows": 1071
+  },
+  {
+   "key": "c:4271",
+   "gold": "calib",
+   "doc": 4271,
+   "kind": "qa",
+   "rows": 620
+  },
+  {
+   "key": "c:1091",
+   "gold": "calib",
+   "doc": 1091,
+   "kind": "books",
+   "rows": 772
+  },
+  {
+   "key": "c:2462",
+   "gold": "calib",
+   "doc": 2462,
+   "kind": "code",
+   "rows": 2761
+  },
+  {
+   "key": "c:1420",
+   "gold": "calib",
+   "doc": 1420,
+   "kind": "books",
+   "rows": 7614
+  },
+  {
+   "key": "c:3041",
+   "gold": "calib",
+   "doc": 3041,
+   "kind": "encyclopedic",
+   "rows": 1875
+  },
+  {
+   "key": "c:911",
+   "gold": "calib",
+   "doc": 911,
+   "kind": "web",
+   "rows": 922
+  },
+  {
+   "key": "c:617",
+   "gold": "calib",
+   "doc": 617,
+   "kind": "encyclopedic",
+   "rows": 520
+  },
+  {
+   "key": "c:3590",
+   "gold": "calib",
+   "doc": 3590,
+   "kind": "multilingual",
+   "rows": 400
+  },
+  {
+   "key": "c:2385",
+   "gold": "calib",
+   "doc": 2385,
+   "kind": "code",
+   "rows": 167
+  },
+  {
+   "key": "c:3436",
+   "gold": "calib",
+   "doc": 3436,
+   "kind": "code",
+   "rows": 836
+  },
+  {
+   "key": "c:3131",
+   "gold": "calib",
+   "doc": 3131,
+   "kind": "code",
+   "rows": 187
+  },
+  {
+   "key": "c:2779",
+   "gold": "calib",
+   "doc": 2779,
+   "kind": "math",
+   "rows": 928
+  },
+  {
+   "key": "c:2868",
+   "gold": "calib",
+   "doc": 2868,
+   "kind": "code",
+   "rows": 1172
+  },
+  {
+   "key": "t2:81",
+   "gold": "tset2",
+   "doc": 81,
+   "kind": "xc-reasoning",
+   "rows": 23808
+  },
+  {
+   "key": "c:922",
+   "gold": "calib",
+   "doc": 922,
+   "kind": "web",
+   "rows": 2367
+  },
+  {
+   "key": "t2:439",
+   "gold": "tset2",
+   "doc": 439,
+   "kind": "xc-reasoning",
+   "rows": 1515
+  },
+  {
+   "key": "t2:319",
+   "gold": "tset2",
+   "doc": 319,
+   "kind": "xc-chat",
+   "rows": 1124
+  },
+  {
+   "key": "c:4148",
+   "gold": "calib",
+   "doc": 4148,
+   "kind": "multilingual",
+   "rows": 594
+  },
+  {
+   "key": "c:2308",
+   "gold": "calib",
+   "doc": 2308,
+   "kind": "multilingual",
+   "rows": 586
+  },
+  {
+   "key": "t2:215",
+   "gold": "tset2",
+   "doc": 215,
+   "kind": "xg-long-chat",
+   "rows": 1363
+  },
+  {
+   "key": "t2:388",
+   "gold": "tset2",
+   "doc": 388,
+   "kind": "xg-multilingual-chat",
+   "rows": 258
+  },
+  {
+   "key": "c:2136",
+   "gold": "calib",
+   "doc": 2136,
+   "kind": "multilingual",
+   "rows": 1604
+  },
+  {
+   "key": "t2:750",
+   "gold": "tset2",
+   "doc": 750,
+   "kind": "xc-chat",
+   "rows": 221
+  },
+  {
+   "key": "c:1446",
+   "gold": "calib",
+   "doc": 1446,
+   "kind": "math",
+   "rows": 175
+  },
+  {
+   "key": "c:2299",
+   "gold": "calib",
+   "doc": 2299,
+   "kind": "web",
+   "rows": 292
+  },
+  {
+   "key": "c:1526",
+   "gold": "calib",
+   "doc": 1526,
+   "kind": "code",
+   "rows": 1319
+  },
+  {
+   "key": "c:1143",
+   "gold": "calib",
+   "doc": 1143,
+   "kind": "multilingual",
+   "rows": 366
+  },
+  {
+   "key": "c:4250",
+   "gold": "calib",
+   "doc": 4250,
+   "kind": "multilingual",
+   "rows": 996
+  },
+  {
+   "key": "c:2790",
+   "gold": "calib",
+   "doc": 2790,
+   "kind": "code",
+   "rows": 192
+  },
+  {
+   "key": "c:896",
+   "gold": "calib",
+   "doc": 896,
+   "kind": "code",
+   "rows": 774
+  },
+  {
+   "key": "c:707",
+   "gold": "calib",
+   "doc": 707,
+   "kind": "code",
+   "rows": 367
+  },
+  {
+   "key": "c:793",
+   "gold": "calib",
+   "doc": 793,
+   "kind": "multilingual",
+   "rows": 456
+  },
+  {
+   "key": "c:1439",
+   "gold": "calib",
+   "doc": 1439,
+   "kind": "math",
+   "rows": 1036
+  },
+  {
+   "key": "t2:95",
+   "gold": "tset2",
+   "doc": 95,
+   "kind": "xc-reasoning",
+   "rows": 6594
+  },
+  {
+   "key": "t2:202",
+   "gold": "tset2",
+   "doc": 202,
+   "kind": "xg-multilingual-chat",
+   "rows": 283
+  },
+  {
+   "key": "c:3023",
+   "gold": "calib",
+   "doc": 3023,
+   "kind": "code",
+   "rows": 1084
+  },
+  {
+   "key": "c:2816",
+   "gold": "calib",
+   "doc": 2816,
+   "kind": "code",
+   "rows": 669
+  },
+  {
+   "key": "c:1449",
+   "gold": "calib",
+   "doc": 1449,
+   "kind": "math",
+   "rows": 303
+  },
+  {
+   "key": "c:2442",
+   "gold": "calib",
+   "doc": 2442,
+   "kind": "multilingual",
+   "rows": 1510
+  },
+  {
+   "key": "t2:737",
+   "gold": "tset2",
+   "doc": 737,
+   "kind": "xc-chat",
+   "rows": 2701
+  },
+  {
+   "key": "t2:1018",
+   "gold": "tset2",
+   "doc": 1018,
+   "kind": "xc-reasoning",
+   "rows": 575
+  },
+  {
+   "key": "t2:564",
+   "gold": "tset2",
+   "doc": 564,
+   "kind": "xc-chat",
+   "rows": 399
+  },
+  {
+   "key": "c:3546",
+   "gold": "calib",
+   "doc": 3546,
+   "kind": "qa",
+   "rows": 875
+  },
+  {
+   "key": "c:1576",
+   "gold": "calib",
+   "doc": 1576,
+   "kind": "books",
+   "rows": 1186
+  },
+  {
+   "key": "t2:387",
+   "gold": "tset2",
+   "doc": 387,
+   "kind": "xg-multilingual-chat",
+   "rows": 1402
+  },
+  {
+   "key": "c:2846",
+   "gold": "calib",
+   "doc": 2846,
+   "kind": "math",
+   "rows": 612
+  },
+  {
+   "key": "c:389",
+   "gold": "calib",
+   "doc": 389,
+   "kind": "web",
+   "rows": 201
+  },
+  {
+   "key": "c:4178",
+   "gold": "calib",
+   "doc": 4178,
+   "kind": "qa",
+   "rows": 237
+  },
+  {
+   "key": "c:4686",
+   "gold": "calib",
+   "doc": 4686,
+   "kind": "multilingual",
+   "rows": 3543
+  },
+  {
+   "key": "c:1029",
+   "gold": "calib",
+   "doc": 1029,
+   "kind": "web",
+   "rows": 2652
+  },
+  {
+   "key": "t2:21",
+   "gold": "tset2",
+   "doc": 21,
+   "kind": "xc-reasoning",
+   "rows": 7108
+  },
+  {
+   "key": "c:4430",
+   "gold": "calib",
+   "doc": 4430,
+   "kind": "books",
+   "rows": 8017
+  },
+  {
+   "key": "c:768",
+   "gold": "calib",
+   "doc": 768,
+   "kind": "qa",
+   "rows": 1019
+  },
+  {
+   "key": "c:944",
+   "gold": "calib",
+   "doc": 944,
+   "kind": "multilingual",
+   "rows": 694
+  },
+  {
+   "key": "c:1466",
+   "gold": "calib",
+   "doc": 1466,
+   "kind": "web",
+   "rows": 143
+  },
+  {
+   "key": "c:4270",
+   "gold": "calib",
+   "doc": 4270,
+   "kind": "code",
+   "rows": 1120
+  },
+  {
+   "key": "c:1008",
+   "gold": "calib",
+   "doc": 1008,
+   "kind": "qa",
+   "rows": 726
+  },
+  {
+   "key": "c:1324",
+   "gold": "calib",
+   "doc": 1324,
+   "kind": "encyclopedic",
+   "rows": 1194
+  },
+  {
+   "key": "c:3337",
+   "gold": "calib",
+   "doc": 3337,
+   "kind": "code",
+   "rows": 837
+  },
+  {
+   "key": "t2:18",
+   "gold": "tset2",
+   "doc": 18,
+   "kind": "xc-reasoning",
+   "rows": 14230
+  },
+  {
+   "key": "t2:160",
+   "gold": "tset2",
+   "doc": 160,
+   "kind": "xc-chat",
+   "rows": 489
+  },
+  {
+   "key": "c:2990",
+   "gold": "calib",
+   "doc": 2990,
+   "kind": "web",
+   "rows": 254
+  },
+  {
+   "key": "c:2979",
+   "gold": "calib",
+   "doc": 2979,
+   "kind": "science",
+   "rows": 766
+  },
+  {
+   "key": "t2:355",
+   "gold": "tset2",
+   "doc": 355,
+   "kind": "xc-reasoning",
+   "rows": 980
+  },
+  {
+   "key": "c:220",
+   "gold": "calib",
+   "doc": 220,
+   "kind": "multilingual",
+   "rows": 946
+  },
+  {
+   "key": "t2:843",
+   "gold": "tset2",
+   "doc": 843,
+   "kind": "xc-chat",
+   "rows": 800
+  },
+  {
+   "key": "t2:315",
+   "gold": "tset2",
+   "doc": 315,
+   "kind": "xg-multilingual-chat",
+   "rows": 449
+  },
+  {
+   "key": "c:3137",
+   "gold": "calib",
+   "doc": 3137,
+   "kind": "multilingual",
+   "rows": 349
+  },
+  {
+   "key": "c:59",
+   "gold": "calib",
+   "doc": 59,
+   "kind": "code",
+   "rows": 624
+  },
+  {
+   "key": "t2:665",
+   "gold": "tset2",
+   "doc": 665,
+   "kind": "xg-multilingual-chat",
+   "rows": 423
+  },
+  {
+   "key": "c:642",
+   "gold": "calib",
+   "doc": 642,
+   "kind": "multilingual",
+   "rows": 650
+  },
+  {
+   "key": "c:3268",
+   "gold": "calib",
+   "doc": 3268,
+   "kind": "code",
+   "rows": 385
+  },
+  {
+   "key": "c:3129",
+   "gold": "calib",
+   "doc": 3129,
+   "kind": "web",
+   "rows": 1032
+  },
+  {
+   "key": "c:2703",
+   "gold": "calib",
+   "doc": 2703,
+   "kind": "code",
+   "rows": 322
+  },
+  {
+   "key": "c:3396",
+   "gold": "calib",
+   "doc": 3396,
+   "kind": "code",
+   "rows": 323
+  },
+  {
+   "key": "c:2156",
+   "gold": "calib",
+   "doc": 2156,
+   "kind": "qa",
+   "rows": 669
+  },
+  {
+   "key": "c:1209",
+   "gold": "calib",
+   "doc": 1209,
+   "kind": "web",
+   "rows": 288
+  },
+  {
+   "key": "c:472",
+   "gold": "calib",
+   "doc": 472,
+   "kind": "qa",
+   "rows": 342
+  },
+  {
+   "key": "c:4733",
+   "gold": "calib",
+   "doc": 4733,
+   "kind": "multilingual",
+   "rows": 1315
+  },
+  {
+   "key": "c:2088",
+   "gold": "calib",
+   "doc": 2088,
+   "kind": "math",
+   "rows": 1368
+  },
+  {
+   "key": "c:1617",
+   "gold": "calib",
+   "doc": 1617,
+   "kind": "code",
+   "rows": 1081
+  },
+  {
+   "key": "c:3293",
+   "gold": "calib",
+   "doc": 3293,
+   "kind": "code",
+   "rows": 524
+  },
+  {
+   "key": "c:1637",
+   "gold": "calib",
+   "doc": 1637,
+   "kind": "code",
+   "rows": 391
+  },
+  {
+   "key": "c:2026",
+   "gold": "calib",
+   "doc": 2026,
+   "kind": "qa",
+   "rows": 2593
+  },
+  {
+   "key": "c:2063",
+   "gold": "calib",
+   "doc": 2063,
+   "kind": "multilingual",
+   "rows": 692
+  },
+  {
+   "key": "c:627",
+   "gold": "calib",
+   "doc": 627,
+   "kind": "web",
+   "rows": 238
+  },
+  {
+   "key": "c:1302",
+   "gold": "calib",
+   "doc": 1302,
+   "kind": "multilingual",
+   "rows": 463
+  },
+  {
+   "key": "c:4264",
+   "gold": "calib",
+   "doc": 4264,
+   "kind": "books",
+   "rows": 1744
+  },
+  {
+   "key": "c:4011",
+   "gold": "calib",
+   "doc": 4011,
+   "kind": "encyclopedic",
+   "rows": 205
+  },
+  {
+   "key": "c:3249",
+   "gold": "calib",
+   "doc": 3249,
+   "kind": "code",
+   "rows": 577
+  },
+  {
+   "key": "c:1592",
+   "gold": "calib",
+   "doc": 1592,
+   "kind": "web",
+   "rows": 531
+  },
+  {
+   "key": "c:1154",
+   "gold": "calib",
+   "doc": 1154,
+   "kind": "qa",
+   "rows": 1313
+  },
+  {
+   "key": "c:3875",
+   "gold": "calib",
+   "doc": 3875,
+   "kind": "legal",
+   "rows": 895
+  },
+  {
+   "key": "c:2109",
+   "gold": "calib",
+   "doc": 2109,
+   "kind": "math",
+   "rows": 511
+  },
+  {
+   "key": "c:1607",
+   "gold": "calib",
+   "doc": 1607,
+   "kind": "web",
+   "rows": 1174
+  },
+  {
+   "key": "c:3390",
+   "gold": "calib",
+   "doc": 3390,
+   "kind": "encyclopedic",
+   "rows": 8191
+  },
+  {
+   "key": "t2:60",
+   "gold": "tset2",
+   "doc": 60,
+   "kind": "xc-reasoning",
+   "rows": 22578
+  },
+  {
+   "key": "t2:647",
+   "gold": "tset2",
+   "doc": 647,
+   "kind": "xg-multilingual-chat",
+   "rows": 490
+  },
+  {
+   "key": "t2:135",
+   "gold": "tset2",
+   "doc": 135,
+   "kind": "xc-reasoning",
+   "rows": 1218
+  },
+  {
+   "key": "c:2230",
+   "gold": "calib",
+   "doc": 2230,
+   "kind": "multilingual",
+   "rows": 1591
+  },
+  {
+   "key": "t2:175",
+   "gold": "tset2",
+   "doc": 175,
+   "kind": "xc-reasoning",
+   "rows": 5419
+  },
+  {
+   "key": "c:1108",
+   "gold": "calib",
+   "doc": 1108,
+   "kind": "code",
+   "rows": 646
+  },
+  {
+   "key": "c:4239",
+   "gold": "calib",
+   "doc": 4239,
+   "kind": "qa",
+   "rows": 537
+  },
+  {
+   "key": "c:2647",
+   "gold": "calib",
+   "doc": 2647,
+   "kind": "multilingual",
+   "rows": 4549
+  },
+  {
+   "key": "t2:368",
+   "gold": "tset2",
+   "doc": 368,
+   "kind": "xc-reasoning",
+   "rows": 4792
+  },
+  {
+   "key": "c:2991",
+   "gold": "calib",
+   "doc": 2991,
+   "kind": "web",
+   "rows": 619
+  },
+  {
+   "key": "t2:476",
+   "gold": "tset2",
+   "doc": 476,
+   "kind": "xc-chat",
+   "rows": 1482
+  },
+  {
+   "key": "c:302",
+   "gold": "calib",
+   "doc": 302,
+   "kind": "web",
+   "rows": 220
+  },
+  {
+   "key": "c:562",
+   "gold": "calib",
+   "doc": 562,
+   "kind": "code",
+   "rows": 206
+  },
+  {
+   "key": "c:3756",
+   "gold": "calib",
+   "doc": 3756,
+   "kind": "multilingual",
+   "rows": 907
+  },
+  {
+   "key": "c:2187",
+   "gold": "calib",
+   "doc": 2187,
+   "kind": "code",
+   "rows": 1118
+  },
+  {
+   "key": "c:2878",
+   "gold": "calib",
+   "doc": 2878,
+   "kind": "code",
+   "rows": 758
+  },
+  {
+   "key": "c:4260",
+   "gold": "calib",
+   "doc": 4260,
+   "kind": "web",
+   "rows": 496
+  },
+  {
+   "key": "c:2809",
+   "gold": "calib",
+   "doc": 2809,
+   "kind": "web",
+   "rows": 242
+  },
+  {
+   "key": "c:2586",
+   "gold": "calib",
+   "doc": 2586,
+   "kind": "code",
+   "rows": 223
+  },
+  {
+   "key": "c:4724",
+   "gold": "calib",
+   "doc": 4724,
+   "kind": "qa",
+   "rows": 329
+  },
+  {
+   "key": "c:254",
+   "gold": "calib",
+   "doc": 254,
+   "kind": "code",
+   "rows": 1040
+  },
+  {
+   "key": "c:4109",
+   "gold": "calib",
+   "doc": 4109,
+   "kind": "web",
+   "rows": 351
+  },
+  {
+   "key": "c:2337",
+   "gold": "calib",
+   "doc": 2337,
+   "kind": "code",
+   "rows": 133
+  },
+  {
+   "key": "c:1990",
+   "gold": "calib",
+   "doc": 1990,
+   "kind": "math",
+   "rows": 620
+  },
+  {
+   "key": "c:1182",
+   "gold": "calib",
+   "doc": 1182,
+   "kind": "web",
+   "rows": 1781
+  },
+  {
+   "key": "c:3890",
+   "gold": "calib",
+   "doc": 3890,
+   "kind": "qa",
+   "rows": 203
+  },
+  {
+   "key": "c:3711",
+   "gold": "calib",
+   "doc": 3711,
+   "kind": "web",
+   "rows": 803
+  },
+  {
+   "key": "c:1833",
+   "gold": "calib",
+   "doc": 1833,
+   "kind": "math",
+   "rows": 1978
+  },
+  {
+   "key": "c:3715",
+   "gold": "calib",
+   "doc": 3715,
+   "kind": "code",
+   "rows": 1046
+  },
+  {
+   "key": "c:597",
+   "gold": "calib",
+   "doc": 597,
+   "kind": "qa",
+   "rows": 637
+  },
+  {
+   "key": "c:3686",
+   "gold": "calib",
+   "doc": 3686,
+   "kind": "code",
+   "rows": 252
+  },
+  {
+   "key": "c:1901",
+   "gold": "calib",
+   "doc": 1901,
+   "kind": "books",
+   "rows": 1950
+  },
+  {
+   "key": "c:2747",
+   "gold": "calib",
+   "doc": 2747,
+   "kind": "legal",
+   "rows": 1123
+  },
+  {
+   "key": "c:2884",
+   "gold": "calib",
+   "doc": 2884,
+   "kind": "qa",
+   "rows": 343
+  },
+  {
+   "key": "c:4382",
+   "gold": "calib",
+   "doc": 4382,
+   "kind": "web",
+   "rows": 169
+  },
+  {
+   "key": "c:381",
+   "gold": "calib",
+   "doc": 381,
+   "kind": "qa",
+   "rows": 1006
+  },
+  {
+   "key": "c:2743",
+   "gold": "calib",
+   "doc": 2743,
+   "kind": "qa",
+   "rows": 3578
+  },
+  {
+   "key": "c:3986",
+   "gold": "calib",
+   "doc": 3986,
+   "kind": "web",
+   "rows": 682
+  },
+  {
+   "key": "c:2421",
+   "gold": "calib",
+   "doc": 2421,
+   "kind": "web",
+   "rows": 237
+  },
+  {
+   "key": "c:3391",
+   "gold": "calib",
+   "doc": 3391,
+   "kind": "science",
+   "rows": 7299
+  },
+  {
+   "key": "c:2831",
+   "gold": "calib",
+   "doc": 2831,
+   "kind": "code",
+   "rows": 214
+  },
+  {
+   "key": "c:421",
+   "gold": "calib",
+   "doc": 421,
+   "kind": "code",
+   "rows": 1539
+  },
+  {
+   "key": "c:2348",
+   "gold": "calib",
+   "doc": 2348,
+   "kind": "math",
+   "rows": 1719
+  },
+  {
+   "key": "t2:5",
+   "gold": "tset2",
+   "doc": 5,
+   "kind": "xc-reasoning",
+   "rows": 32768
+  },
+  {
+   "key": "c:4352",
+   "gold": "calib",
+   "doc": 4352,
+   "kind": "multilingual",
+   "rows": 328
+  },
+  {
+   "key": "c:378",
+   "gold": "calib",
+   "doc": 378,
+   "kind": "web",
+   "rows": 508
+  },
+  {
+   "key": "c:4556",
+   "gold": "calib",
+   "doc": 4556,
+   "kind": "qa",
+   "rows": 512
+  },
+  {
+   "key": "t2:211",
+   "gold": "tset2",
+   "doc": 211,
+   "kind": "xc-chat",
+   "rows": 2134
+  },
+  {
+   "key": "c:4101",
+   "gold": "calib",
+   "doc": 4101,
+   "kind": "multilingual",
+   "rows": 949
+  },
+  {
+   "key": "c:3814",
+   "gold": "calib",
+   "doc": 3814,
+   "kind": "multilingual",
+   "rows": 1233
+  },
+  {
+   "key": "t2:209",
+   "gold": "tset2",
+   "doc": 209,
+   "kind": "xg-multilingual-chat",
+   "rows": 1695
+  },
+  {
+   "key": "c:3837",
+   "gold": "calib",
+   "doc": 3837,
+   "kind": "multilingual",
+   "rows": 643
+  },
+  {
+   "key": "c:3248",
+   "gold": "calib",
+   "doc": 3248,
+   "kind": "web",
+   "rows": 345
+  },
+  {
+   "key": "c:3660",
+   "gold": "calib",
+   "doc": 3660,
+   "kind": "code",
+   "rows": 274
+  },
+  {
+   "key": "c:600",
+   "gold": "calib",
+   "doc": 600,
+   "kind": "code",
+   "rows": 264
+  },
+  {
+   "key": "c:4167",
+   "gold": "calib",
+   "doc": 4167,
+   "kind": "code",
+   "rows": 656
+  },
+  {
+   "key": "c:2733",
+   "gold": "calib",
+   "doc": 2733,
+   "kind": "code",
+   "rows": 135
+  },
+  {
+   "key": "c:1630",
+   "gold": "calib",
+   "doc": 1630,
+   "kind": "qa",
+   "rows": 593
+  },
+  {
+   "key": "c:1935",
+   "gold": "calib",
+   "doc": 1935,
+   "kind": "code",
+   "rows": 511
+  },
+  {
+   "key": "c:2826",
+   "gold": "calib",
+   "doc": 2826,
+   "kind": "web",
+   "rows": 323
+  },
+  {
+   "key": "c:1653",
+   "gold": "calib",
+   "doc": 1653,
+   "kind": "code",
+   "rows": 822
+  },
+  {
+   "key": "c:3224",
+   "gold": "calib",
+   "doc": 3224,
+   "kind": "web",
+   "rows": 507
+  },
+  {
+   "key": "c:3459",
+   "gold": "calib",
+   "doc": 3459,
+   "kind": "code",
+   "rows": 594
+  },
+  {
+   "key": "c:4728",
+   "gold": "calib",
+   "doc": 4728,
+   "kind": "web",
+   "rows": 1068
+  },
+  {
+   "key": "c:2251",
+   "gold": "calib",
+   "doc": 2251,
+   "kind": "web",
+   "rows": 658
+  },
+  {
+   "key": "c:646",
+   "gold": "calib",
+   "doc": 646,
+   "kind": "code",
+   "rows": 2047
+  },
+  {
+   "key": "c:2132",
+   "gold": "calib",
+   "doc": 2132,
+   "kind": "multilingual",
+   "rows": 255
+  },
+  {
+   "key": "c:2669",
+   "gold": "calib",
+   "doc": 2669,
+   "kind": "code",
+   "rows": 214
+  },
+  {
+   "key": "c:1658",
+   "gold": "calib",
+   "doc": 1658,
+   "kind": "web",
+   "rows": 159
+  },
+  {
+   "key": "c:107",
+   "gold": "calib",
+   "doc": 107,
+   "kind": "code",
+   "rows": 467
+  },
+  {
+   "key": "c:2553",
+   "gold": "calib",
+   "doc": 2553,
+   "kind": "qa",
+   "rows": 1373
+  },
+  {
+   "key": "c:4586",
+   "gold": "calib",
+   "doc": 4586,
+   "kind": "code",
+   "rows": 360
+  },
+  {
+   "key": "c:4346",
+   "gold": "calib",
+   "doc": 4346,
+   "kind": "encyclopedic",
+   "rows": 222
+  },
+  {
+   "key": "c:4056",
+   "gold": "calib",
+   "doc": 4056,
+   "kind": "encyclopedic",
+   "rows": 672
+  },
+  {
+   "key": "c:4258",
+   "gold": "calib",
+   "doc": 4258,
+   "kind": "code",
+   "rows": 703
+  },
+  {
+   "key": "c:670",
+   "gold": "calib",
+   "doc": 670,
+   "kind": "code",
+   "rows": 601
+  },
+  {
+   "key": "c:4194",
+   "gold": "calib",
+   "doc": 4194,
+   "kind": "web",
+   "rows": 789
+  },
+  {
+   "key": "c:3923",
+   "gold": "calib",
+   "doc": 3923,
+   "kind": "code",
+   "rows": 350
+  },
+  {
+   "key": "c:30",
+   "gold": "calib",
+   "doc": 30,
+   "kind": "multilingual",
+   "rows": 447
+  },
+  {
+   "key": "c:246",
+   "gold": "calib",
+   "doc": 246,
+   "kind": "code",
+   "rows": 329
+  },
+  {
+   "key": "c:1352",
+   "gold": "calib",
+   "doc": 1352,
+   "kind": "encyclopedic",
+   "rows": 308
+  },
+  {
+   "key": "c:4485",
+   "gold": "calib",
+   "doc": 4485,
+   "kind": "qa",
+   "rows": 352
+  },
+  {
+   "key": "c:3466",
+   "gold": "calib",
+   "doc": 3466,
+   "kind": "multilingual",
+   "rows": 521
+  },
+  {
+   "key": "c:763",
+   "gold": "calib",
+   "doc": 763,
+   "kind": "encyclopedic",
+   "rows": 1010
+  },
+  {
+   "key": "c:2240",
+   "gold": "calib",
+   "doc": 2240,
+   "kind": "multilingual",
+   "rows": 205
+  },
+  {
+   "key": "c:4241",
+   "gold": "calib",
+   "doc": 4241,
+   "kind": "web",
+   "rows": 311
+  },
+  {
+   "key": "c:1810",
+   "gold": "calib",
+   "doc": 1810,
+   "kind": "multilingual",
+   "rows": 629
+  },
+  {
+   "key": "c:798",
+   "gold": "calib",
+   "doc": 798,
+   "kind": "multilingual",
+   "rows": 1819
+  },
+  {
+   "key": "c:2995",
+   "gold": "calib",
+   "doc": 2995,
+   "kind": "multilingual",
+   "rows": 147
+  },
+  {
+   "key": "c:2775",
+   "gold": "calib",
+   "doc": 2775,
+   "kind": "web",
+   "rows": 356
+  },
+  {
+   "key": "c:1274",
+   "gold": "calib",
+   "doc": 1274,
+   "kind": "web",
+   "rows": 657
+  },
+  {
+   "key": "c:2934",
+   "gold": "calib",
+   "doc": 2934,
+   "kind": "multilingual",
+   "rows": 807
+  },
+  {
+   "key": "c:1585",
+   "gold": "calib",
+   "doc": 1585,
+   "kind": "code",
+   "rows": 951
+  },
+  {
+   "key": "c:4234",
+   "gold": "calib",
+   "doc": 4234,
+   "kind": "multilingual",
+   "rows": 991
+  },
+  {
+   "key": "c:2424",
+   "gold": "calib",
+   "doc": 2424,
+   "kind": "web",
+   "rows": 218
+  },
+  {
+   "key": "c:4335",
+   "gold": "calib",
+   "doc": 4335,
+   "kind": "code",
+   "rows": 397
+  },
+  {
+   "key": "c:215",
+   "gold": "calib",
+   "doc": 215,
+   "kind": "code",
+   "rows": 585
+  },
+  {
+   "key": "c:4692",
+   "gold": "calib",
+   "doc": 4692,
+   "kind": "code",
+   "rows": 441
+  },
+  {
+   "key": "c:3015",
+   "gold": "calib",
+   "doc": 3015,
+   "kind": "legal",
+   "rows": 1485
+  },
+  {
+   "key": "c:3042",
+   "gold": "calib",
+   "doc": 3042,
+   "kind": "web",
+   "rows": 1083
+  },
+  {
+   "key": "c:2130",
+   "gold": "calib",
+   "doc": 2130,
+   "kind": "web",
+   "rows": 865
+  },
+  {
+   "key": "c:1523",
+   "gold": "calib",
+   "doc": 1523,
+   "kind": "encyclopedic",
+   "rows": 209
+  },
+  {
+   "key": "c:4203",
+   "gold": "calib",
+   "doc": 4203,
+   "kind": "code",
+   "rows": 389
+  },
+  {
+   "key": "c:4770",
+   "gold": "calib",
+   "doc": 4770,
+   "kind": "multilingual",
+   "rows": 1623
+  },
+  {
+   "key": "t2:88",
+   "gold": "tset2",
+   "doc": 88,
+   "kind": "xc-reasoning",
+   "rows": 32768
+  },
+  {
+   "key": "c:4034",
+   "gold": "calib",
+   "doc": 4034,
+   "kind": "math",
+   "rows": 599
+  },
+  {
+   "key": "t2:29",
+   "gold": "tset2",
+   "doc": 29,
+   "kind": "xg-long-chat",
+   "rows": 908
+  },
+  {
+   "key": "c:541",
+   "gold": "calib",
+   "doc": 541,
+   "kind": "code",
+   "rows": 811
+  },
+  {
+   "key": "c:2039",
+   "gold": "calib",
+   "doc": 2039,
+   "kind": "code",
+   "rows": 417
+  },
+  {
+   "key": "c:2772",
+   "gold": "calib",
+   "doc": 2772,
+   "kind": "multilingual",
+   "rows": 5871
+  },
+  {
+   "key": "c:2191",
+   "gold": "calib",
+   "doc": 2191,
+   "kind": "qa",
+   "rows": 451
+  },
+  {
+   "key": "c:1522",
+   "gold": "calib",
+   "doc": 1522,
+   "kind": "web",
+   "rows": 528
+  },
+  {
+   "key": "c:979",
+   "gold": "calib",
+   "doc": 979,
+   "kind": "code",
+   "rows": 716
+  },
+  {
+   "key": "c:3177",
+   "gold": "calib",
+   "doc": 3177,
+   "kind": "web",
+   "rows": 393
+  },
+  {
+   "key": "c:2100",
+   "gold": "calib",
+   "doc": 2100,
+   "kind": "code",
+   "rows": 774
+  },
+  {
+   "key": "c:4033",
+   "gold": "calib",
+   "doc": 4033,
+   "kind": "math",
+   "rows": 731
+  },
+  {
+   "key": "c:2317",
+   "gold": "calib",
+   "doc": 2317,
+   "kind": "books",
+   "rows": 998
+  },
+  {
+   "key": "c:1525",
+   "gold": "calib",
+   "doc": 1525,
+   "kind": "web",
+   "rows": 136
+  },
+  {
+   "key": "t2:91",
+   "gold": "tset2",
+   "doc": 91,
+   "kind": "xg-long-chat",
+   "rows": 11913
+  },
+  {
+   "key": "c:1796",
+   "gold": "calib",
+   "doc": 1796,
+   "kind": "code",
+   "rows": 161
+  },
+  {
+   "key": "c:1464",
+   "gold": "calib",
+   "doc": 1464,
+   "kind": "multilingual",
+   "rows": 508
+  },
+  {
+   "key": "c:902",
+   "gold": "calib",
+   "doc": 902,
+   "kind": "qa",
+   "rows": 661
+  },
+  {
+   "key": "t2:328",
+   "gold": "tset2",
+   "doc": 328,
+   "kind": "xc-reasoning",
+   "rows": 1053
+  },
+  {
+   "key": "t2:711",
+   "gold": "tset2",
+   "doc": 711,
+   "kind": "xc-chat",
+   "rows": 141
+  },
+  {
+   "key": "c:834",
+   "gold": "calib",
+   "doc": 834,
+   "kind": "math",
+   "rows": 1006
+  },
+  {
+   "key": "c:1253",
+   "gold": "calib",
+   "doc": 1253,
+   "kind": "math",
+   "rows": 1127
+  },
+  {
+   "key": "c:2965",
+   "gold": "calib",
+   "doc": 2965,
+   "kind": "web",
+   "rows": 1604
+  },
+  {
+   "key": "c:2234",
+   "gold": "calib",
+   "doc": 2234,
+   "kind": "qa",
+   "rows": 609
+  },
+  {
+   "key": "c:4769",
+   "gold": "calib",
+   "doc": 4769,
+   "kind": "multilingual",
+   "rows": 646
+  },
+  {
+   "key": "t2:403",
+   "gold": "tset2",
+   "doc": 403,
+   "kind": "xg-long-chat",
+   "rows": 4581
+  },
+  {
+   "key": "c:1650",
+   "gold": "calib",
+   "doc": 1650,
+   "kind": "web",
+   "rows": 1009
+  },
+  {
+   "key": "t2:297",
+   "gold": "tset2",
+   "doc": 297,
+   "kind": "xg-multilingual-chat",
+   "rows": 918
+  },
+  {
+   "key": "t2:972",
+   "gold": "tset2",
+   "doc": 972,
+   "kind": "xg-multilingual-chat",
+   "rows": 196
+  },
+  {
+   "key": "c:3894",
+   "gold": "calib",
+   "doc": 3894,
+   "kind": "code",
+   "rows": 292
+  },
+  {
+   "key": "c:815",
+   "gold": "calib",
+   "doc": 815,
+   "kind": "web",
+   "rows": 620
+  },
+  {
+   "key": "c:900",
+   "gold": "calib",
+   "doc": 900,
+   "kind": "code",
+   "rows": 362
+  },
+  {
+   "key": "c:3272",
+   "gold": "calib",
+   "doc": 3272,
+   "kind": "code",
+   "rows": 6105
+  },
+  {
+   "key": "c:2332",
+   "gold": "calib",
+   "doc": 2332,
+   "kind": "web",
+   "rows": 1127
+  },
+  {
+   "key": "c:3124",
+   "gold": "calib",
+   "doc": 3124,
+   "kind": "multilingual",
+   "rows": 329
+  },
+  {
+   "key": "c:705",
+   "gold": "calib",
+   "doc": 705,
+   "kind": "web",
+   "rows": 1377
+  },
+  {
+   "key": "c:1243",
+   "gold": "calib",
+   "doc": 1243,
+   "kind": "code",
+   "rows": 893
+  },
+  {
+   "key": "c:3868",
+   "gold": "calib",
+   "doc": 3868,
+   "kind": "code",
+   "rows": 471
+  },
+  {
+   "key": "c:471",
+   "gold": "calib",
+   "doc": 471,
+   "kind": "web",
+   "rows": 776
+  },
+  {
+   "key": "t2:2",
+   "gold": "tset2",
+   "doc": 2,
+   "kind": "xc-reasoning",
+   "rows": 12430
+  },
+  {
+   "key": "c:3254",
+   "gold": "calib",
+   "doc": 3254,
+   "kind": "long",
+   "rows": 1749
+  },
+  {
+   "key": "t2:689",
+   "gold": "tset2",
+   "doc": 689,
+   "kind": "xg-long-chat",
+   "rows": 1545
+  },
+  {
+   "key": "c:4226",
+   "gold": "calib",
+   "doc": 4226,
+   "kind": "multilingual",
+   "rows": 348
+  },
+  {
+   "key": "c:3410",
+   "gold": "calib",
+   "doc": 3410,
+   "kind": "code",
+   "rows": 640
+  },
+  {
+   "key": "c:496",
+   "gold": "calib",
+   "doc": 496,
+   "kind": "code",
+   "rows": 1470
+  },
+  {
+   "key": "c:2690",
+   "gold": "calib",
+   "doc": 2690,
+   "kind": "qa",
+   "rows": 219
+  },
+  {
+   "key": "c:2622",
+   "gold": "calib",
+   "doc": 2622,
+   "kind": "qa",
+   "rows": 1392
+  },
+  {
+   "key": "c:2241",
+   "gold": "calib",
+   "doc": 2241,
+   "kind": "web",
+   "rows": 186
+  },
+  {
+   "key": "c:2400",
+   "gold": "calib",
+   "doc": 2400,
+   "kind": "web",
+   "rows": 365
+  },
+  {
+   "key": "c:3347",
+   "gold": "calib",
+   "doc": 3347,
+   "kind": "multilingual",
+   "rows": 458
+  },
+  {
+   "key": "c:2367",
+   "gold": "calib",
+   "doc": 2367,
+   "kind": "math",
+   "rows": 273
+  },
+  {
+   "key": "c:2011",
+   "gold": "calib",
+   "doc": 2011,
+   "kind": "math",
+   "rows": 2939
+  },
+  {
+   "key": "t2:772",
+   "gold": "tset2",
+   "doc": 772,
+   "kind": "xg-multilingual-chat",
+   "rows": 3321
+  },
+  {
+   "key": "t2:894",
+   "gold": "tset2",
+   "doc": 894,
+   "kind": "xg-multilingual-chat",
+   "rows": 5133
+  },
+  {
+   "key": "c:3164",
+   "gold": "calib",
+   "doc": 3164,
+   "kind": "code",
+   "rows": 4421
+  },
+  {
+   "key": "t2:1014",
+   "gold": "tset2",
+   "doc": 1014,
+   "kind": "xg-long-chat",
+   "rows": 1003
+  },
+  {
+   "key": "t2:727",
+   "gold": "tset2",
+   "doc": 727,
+   "kind": "xg-multilingual-chat",
+   "rows": 458
+  },
+  {
+   "key": "t2:636",
+   "gold": "tset2",
+   "doc": 636,
+   "kind": "xg-long-chat",
+   "rows": 2425
+  },
+  {
+   "key": "c:1399",
+   "gold": "calib",
+   "doc": 1399,
+   "kind": "multilingual",
+   "rows": 551
+  },
+  {
+   "key": "c:3261",
+   "gold": "calib",
+   "doc": 3261,
+   "kind": "qa",
+   "rows": 1270
+  },
+  {
+   "key": "c:3000",
+   "gold": "calib",
+   "doc": 3000,
+   "kind": "multilingual",
+   "rows": 1082
+  },
+  {
+   "key": "c:2164",
+   "gold": "calib",
+   "doc": 2164,
+   "kind": "multilingual",
+   "rows": 249
+  },
+  {
+   "key": "c:2351",
+   "gold": "calib",
+   "doc": 2351,
+   "kind": "multilingual",
+   "rows": 1266
+  },
+  {
+   "key": "c:4161",
+   "gold": "calib",
+   "doc": 4161,
+   "kind": "web",
+   "rows": 816
+  },
+  {
+   "key": "c:121",
+   "gold": "calib",
+   "doc": 121,
+   "kind": "web",
+   "rows": 1261
+  },
+  {
+   "key": "c:4048",
+   "gold": "calib",
+   "doc": 4048,
+   "kind": "qa",
+   "rows": 600
+  },
+  {
+   "key": "c:3891",
+   "gold": "calib",
+   "doc": 3891,
+   "kind": "web",
+   "rows": 1733
+  },
+  {
+   "key": "c:18",
+   "gold": "calib",
+   "doc": 18,
+   "kind": "code",
+   "rows": 145
+  },
+  {
+   "key": "c:3647",
+   "gold": "calib",
+   "doc": 3647,
+   "kind": "multilingual",
+   "rows": 2357
+  },
+  {
+   "key": "c:3319",
+   "gold": "calib",
+   "doc": 3319,
+   "kind": "qa",
+   "rows": 926
+  },
+  {
+   "key": "c:1950",
+   "gold": "calib",
+   "doc": 1950,
+   "kind": "math",
+   "rows": 1473
+  },
+  {
+   "key": "c:2008",
+   "gold": "calib",
+   "doc": 2008,
+   "kind": "code",
+   "rows": 583
+  },
+  {
+   "key": "c:2950",
+   "gold": "calib",
+   "doc": 2950,
+   "kind": "qa",
+   "rows": 624
+  },
+  {
+   "key": "c:1066",
+   "gold": "calib",
+   "doc": 1066,
+   "kind": "math",
+   "rows": 547
+  },
+  {
+   "key": "c:3747",
+   "gold": "calib",
+   "doc": 3747,
+   "kind": "qa",
+   "rows": 215
+  },
+  {
+   "key": "c:4113",
+   "gold": "calib",
+   "doc": 4113,
+   "kind": "qa",
+   "rows": 1043
+  },
+  {
+   "key": "c:2948",
+   "gold": "calib",
+   "doc": 2948,
+   "kind": "code",
+   "rows": 382
+  },
+  {
+   "key": "c:2605",
+   "gold": "calib",
+   "doc": 2605,
+   "kind": "multilingual",
+   "rows": 5338
+  },
+  {
+   "key": "c:2502",
+   "gold": "calib",
+   "doc": 2502,
+   "kind": "multilingual",
+   "rows": 310
+  },
+  {
+   "key": "c:945",
+   "gold": "calib",
+   "doc": 945,
+   "kind": "multilingual",
+   "rows": 770
+  },
+  {
+   "key": "c:1440",
+   "gold": "calib",
+   "doc": 1440,
+   "kind": "code",
+   "rows": 160
+  },
+  {
+   "key": "c:4618",
+   "gold": "calib",
+   "doc": 4618,
+   "kind": "legal",
+   "rows": 3112
+  },
+  {
+   "key": "c:4122",
+   "gold": "calib",
+   "doc": 4122,
+   "kind": "code",
+   "rows": 402
+  },
+  {
+   "key": "c:3615",
+   "gold": "calib",
+   "doc": 3615,
+   "kind": "multilingual",
+   "rows": 754
+  },
+  {
+   "key": "c:2949",
+   "gold": "calib",
+   "doc": 2949,
+   "kind": "multilingual",
+   "rows": 292
+  },
+  {
+   "key": "c:2966",
+   "gold": "calib",
+   "doc": 2966,
+   "kind": "encyclopedic",
+   "rows": 356
+  },
+  {
+   "key": "c:1028",
+   "gold": "calib",
+   "doc": 1028,
+   "kind": "web",
+   "rows": 317
+  },
+  {
+   "key": "c:1136",
+   "gold": "calib",
+   "doc": 1136,
+   "kind": "multilingual",
+   "rows": 318
+  },
+  {
+   "key": "c:3090",
+   "gold": "calib",
+   "doc": 3090,
+   "kind": "encyclopedic",
+   "rows": 745
+  },
+  {
+   "key": "c:4476",
+   "gold": "calib",
+   "doc": 4476,
+   "kind": "code",
+   "rows": 400
+  },
+  {
+   "key": "c:3738",
+   "gold": "calib",
+   "doc": 3738,
+   "kind": "multilingual",
+   "rows": 502
+  },
+  {
+   "key": "c:1156",
+   "gold": "calib",
+   "doc": 1156,
+   "kind": "qa",
+   "rows": 908
+  },
+  {
+   "key": "t2:54",
+   "gold": "tset2",
+   "doc": 54,
+   "kind": "xc-reasoning",
+   "rows": 32768
+  },
+  {
+   "key": "c:1803",
+   "gold": "calib",
+   "doc": 1803,
+   "kind": "multilingual",
+   "rows": 1504
+  },
+  {
+   "key": "c:3534",
+   "gold": "calib",
+   "doc": 3534,
+   "kind": "web",
+   "rows": 1784
+  },
+  {
+   "key": "t2:780",
+   "gold": "tset2",
+   "doc": 780,
+   "kind": "xg-long-chat",
+   "rows": 2060
+  },
+  {
+   "key": "c:2488",
+   "gold": "calib",
+   "doc": 2488,
+   "kind": "math",
+   "rows": 1653
+  },
+  {
+   "key": "c:3866",
+   "gold": "calib",
+   "doc": 3866,
+   "kind": "math",
+   "rows": 978
+  },
+  {
+   "key": "c:1408",
+   "gold": "calib",
+   "doc": 1408,
+   "kind": "web",
+   "rows": 255
+  },
+  {
+   "key": "c:3469",
+   "gold": "calib",
+   "doc": 3469,
+   "kind": "web",
+   "rows": 307
+  },
+  {
+   "key": "c:1606",
+   "gold": "calib",
+   "doc": 1606,
+   "kind": "qa",
+   "rows": 691
+  },
+  {
+   "key": "c:1208",
+   "gold": "calib",
+   "doc": 1208,
+   "kind": "books",
+   "rows": 4047
+  },
+  {
+   "key": "c:3632",
+   "gold": "calib",
+   "doc": 3632,
+   "kind": "books",
+   "rows": 4772
+  },
+  {
+   "key": "c:4107",
+   "gold": "calib",
+   "doc": 4107,
+   "kind": "multilingual",
+   "rows": 662
+  },
+  {
+   "key": "c:4468",
+   "gold": "calib",
+   "doc": 4468,
+   "kind": "multilingual",
+   "rows": 339
+  },
+  {
+   "key": "c:4221",
+   "gold": "calib",
+   "doc": 4221,
+   "kind": "web",
+   "rows": 1000
+  },
+  {
+   "key": "c:1438",
+   "gold": "calib",
+   "doc": 1438,
+   "kind": "multilingual",
+   "rows": 130
+  },
+  {
+   "key": "c:1752",
+   "gold": "calib",
+   "doc": 1752,
+   "kind": "web",
+   "rows": 250
+  },
+  {
+   "key": "c:636",
+   "gold": "calib",
+   "doc": 636,
+   "kind": "multilingual",
+   "rows": 324
+  },
+  {
+   "key": "c:3420",
+   "gold": "calib",
+   "doc": 3420,
+   "kind": "web",
+   "rows": 2630
+  },
+  {
+   "key": "c:1062",
+   "gold": "calib",
+   "doc": 1062,
+   "kind": "code",
+   "rows": 427
+  },
+  {
+   "key": "c:2917",
+   "gold": "calib",
+   "doc": 2917,
+   "kind": "qa",
+   "rows": 1485
+  },
+  {
+   "key": "c:4116",
+   "gold": "calib",
+   "doc": 4116,
+   "kind": "web",
+   "rows": 680
+  },
+  {
+   "key": "c:2627",
+   "gold": "calib",
+   "doc": 2627,
+   "kind": "code",
+   "rows": 449
+  },
+  {
+   "key": "c:3281",
+   "gold": "calib",
+   "doc": 3281,
+   "kind": "code",
+   "rows": 180
+  },
+  {
+   "key": "c:3002",
+   "gold": "calib",
+   "doc": 3002,
+   "kind": "code",
+   "rows": 391
+  },
+  {
+   "key": "c:1949",
+   "gold": "calib",
+   "doc": 1949,
+   "kind": "code",
+   "rows": 1547
+  },
+  {
+   "key": "c:1747",
+   "gold": "calib",
+   "doc": 1747,
+   "kind": "code",
+   "rows": 519
+  },
+  {
+   "key": "c:3422",
+   "gold": "calib",
+   "doc": 3422,
+   "kind": "web",
+   "rows": 1834
+  },
+  {
+   "key": "c:1668",
+   "gold": "calib",
+   "doc": 1668,
+   "kind": "qa",
+   "rows": 455
+  },
+  {
+   "key": "c:2480",
+   "gold": "calib",
+   "doc": 2480,
+   "kind": "multilingual",
+   "rows": 1072
+  },
+  {
+   "key": "t2:30",
+   "gold": "tset2",
+   "doc": 30,
+   "kind": "xc-reasoning",
+   "rows": 27735
+  },
+  {
+   "key": "c:3152",
+   "gold": "calib",
+   "doc": 3152,
+   "kind": "web",
+   "rows": 779
+  },
+  {
+   "key": "c:3990",
+   "gold": "calib",
+   "doc": 3990,
+   "kind": "multilingual",
+   "rows": 2066
+  },
+  {
+   "key": "t2:762",
+   "gold": "tset2",
+   "doc": 762,
+   "kind": "xg-long-chat",
+   "rows": 2220
+  },
+  {
+   "key": "c:245",
+   "gold": "calib",
+   "doc": 245,
+   "kind": "books",
+   "rows": 905
+  },
+  {
+   "key": "c:4466",
+   "gold": "calib",
+   "doc": 4466,
+   "kind": "code",
+   "rows": 1577
+  },
+  {
+   "key": "c:3626",
+   "gold": "calib",
+   "doc": 3626,
+   "kind": "qa",
+   "rows": 195
+  },
+  {
+   "key": "c:2091",
+   "gold": "calib",
+   "doc": 2091,
+   "kind": "qa",
+   "rows": 480
+  },
+  {
+   "key": "c:1254",
+   "gold": "calib",
+   "doc": 1254,
+   "kind": "multilingual",
+   "rows": 138
+  },
+  {
+   "key": "c:2528",
+   "gold": "calib",
+   "doc": 2528,
+   "kind": "web",
+   "rows": 195
+  },
+  {
+   "key": "c:2045",
+   "gold": "calib",
+   "doc": 2045,
+   "kind": "math",
+   "rows": 522
+  },
+  {
+   "key": "c:3075",
+   "gold": "calib",
+   "doc": 3075,
+   "kind": "multilingual",
+   "rows": 1325
+  },
+  {
+   "key": "c:1402",
+   "gold": "calib",
+   "doc": 1402,
+   "kind": "code",
+   "rows": 405
+  },
+  {
+   "key": "c:1380",
+   "gold": "calib",
+   "doc": 1380,
+   "kind": "web",
+   "rows": 2995
+  },
+  {
+   "key": "t2:8",
+   "gold": "tset2",
+   "doc": 8,
+   "kind": "xc-reasoning",
+   "rows": 7206
+  },
+  {
+   "key": "t2:484",
+   "gold": "tset2",
+   "doc": 484,
+   "kind": "xc-reasoning",
+   "rows": 707
+  },
+  {
+   "key": "t2:244",
+   "gold": "tset2",
+   "doc": 244,
+   "kind": "xg-multilingual-chat",
+   "rows": 252
+  },
+  {
+   "key": "c:903",
+   "gold": "calib",
+   "doc": 903,
+   "kind": "web",
+   "rows": 2334
+  },
+  {
+   "key": "c:2504",
+   "gold": "calib",
+   "doc": 2504,
+   "kind": "encyclopedic",
+   "rows": 1056
+  },
+  {
+   "key": "c:2836",
+   "gold": "calib",
+   "doc": 2836,
+   "kind": "science",
+   "rows": 4994
+  },
+  {
+   "key": "c:1633",
+   "gold": "calib",
+   "doc": 1633,
+   "kind": "encyclopedic",
+   "rows": 271
+  },
+  {
+   "key": "c:4215",
+   "gold": "calib",
+   "doc": 4215,
+   "kind": "math",
+   "rows": 1743
+  },
+  {
+   "key": "c:606",
+   "gold": "calib",
+   "doc": 606,
+   "kind": "code",
+   "rows": 278
+  },
+  {
+   "key": "c:2056",
+   "gold": "calib",
+   "doc": 2056,
+   "kind": "code",
+   "rows": 324
+  },
+  {
+   "key": "c:4195",
+   "gold": "calib",
+   "doc": 4195,
+   "kind": "web",
+   "rows": 345
+  },
+  {
+   "key": "c:840",
+   "gold": "calib",
+   "doc": 840,
+   "kind": "web",
+   "rows": 1366
+  },
+  {
+   "key": "c:4460",
+   "gold": "calib",
+   "doc": 4460,
+   "kind": "web",
+   "rows": 372
+  },
+  {
+   "key": "c:494",
+   "gold": "calib",
+   "doc": 494,
+   "kind": "web",
+   "rows": 558
+  },
+  {
+   "key": "c:3921",
+   "gold": "calib",
+   "doc": 3921,
+   "kind": "code",
+   "rows": 661
+  },
+  {
+   "key": "c:4401",
+   "gold": "calib",
+   "doc": 4401,
+   "kind": "web",
+   "rows": 947
+  },
+  {
+   "key": "c:980",
+   "gold": "calib",
+   "doc": 980,
+   "kind": "web",
+   "rows": 460
+  },
+  {
+   "key": "c:537",
+   "gold": "calib",
+   "doc": 537,
+   "kind": "web",
+   "rows": 299
+  },
+  {
+   "key": "c:2284",
+   "gold": "calib",
+   "doc": 2284,
+   "kind": "math",
+   "rows": 2245
+  },
+  {
+   "key": "c:796",
+   "gold": "calib",
+   "doc": 796,
+   "kind": "code",
+   "rows": 327
+  },
+  {
+   "key": "c:613",
+   "gold": "calib",
+   "doc": 613,
+   "kind": "encyclopedic",
+   "rows": 765
+  },
+  {
+   "key": "c:2218",
+   "gold": "calib",
+   "doc": 2218,
+   "kind": "math",
+   "rows": 667
+  },
+  {
+   "key": "c:174",
+   "gold": "calib",
+   "doc": 174,
+   "kind": "web",
+   "rows": 875
+  },
+  {
+   "key": "c:1086",
+   "gold": "calib",
+   "doc": 1086,
+   "kind": "math",
+   "rows": 760
+  },
+  {
+   "key": "c:2886",
+   "gold": "calib",
+   "doc": 2886,
+   "kind": "web",
+   "rows": 160
+  },
+  {
+   "key": "c:1873",
+   "gold": "calib",
+   "doc": 1873,
+   "kind": "code",
+   "rows": 203
+  },
+  {
+   "key": "c:890",
+   "gold": "calib",
+   "doc": 890,
+   "kind": "encyclopedic",
+   "rows": 277
+  },
+  {
+   "key": "c:3508",
+   "gold": "calib",
+   "doc": 3508,
+   "kind": "multilingual",
+   "rows": 263
+  },
+  {
+   "key": "c:3550",
+   "gold": "calib",
+   "doc": 3550,
+   "kind": "code",
+   "rows": 483
+  },
+  {
+   "key": "c:3676",
+   "gold": "calib",
+   "doc": 3676,
+   "kind": "code",
+   "rows": 295
+  },
+  {
+   "key": "c:2654",
+   "gold": "calib",
+   "doc": 2654,
+   "kind": "code",
+   "rows": 789
+  },
+  {
+   "key": "c:1238",
+   "gold": "calib",
+   "doc": 1238,
+   "kind": "code",
+   "rows": 1126
+  },
+  {
+   "key": "c:3771",
+   "gold": "calib",
+   "doc": 3771,
+   "kind": "web",
+   "rows": 1573
+  },
+  {
+   "key": "t2:49",
+   "gold": "tset2",
+   "doc": 49,
+   "kind": "xg-long-chat",
+   "rows": 27121
+  },
+  {
+   "key": "t2:720",
+   "gold": "tset2",
+   "doc": 720,
+   "kind": "xg-multilingual-chat",
+   "rows": 499
+  },
+  {
+   "key": "t2:686",
+   "gold": "tset2",
+   "doc": 686,
+   "kind": "xc-reasoning",
+   "rows": 465
+  },
+  {
+   "key": "t2:256",
+   "gold": "tset2",
+   "doc": 256,
+   "kind": "xg-multilingual-chat",
+   "rows": 488
+  },
+  {
+   "key": "c:3126",
+   "gold": "calib",
+   "doc": 3126,
+   "kind": "multilingual",
+   "rows": 1220
+  },
+  {
+   "key": "c:3036",
+   "gold": "calib",
+   "doc": 3036,
+   "kind": "qa",
+   "rows": 580
+  },
+  {
+   "key": "t2:241",
+   "gold": "tset2",
+   "doc": 241,
+   "kind": "xc-chat",
+   "rows": 1711
+  },
+  {
+   "key": "c:1228",
+   "gold": "calib",
+   "doc": 1228,
+   "kind": "web",
+   "rows": 762
+  },
+  {
+   "key": "t2:714",
+   "gold": "tset2",
+   "doc": 714,
+   "kind": "xg-multilingual-chat",
+   "rows": 203
+  },
+  {
+   "key": "t2:454",
+   "gold": "tset2",
+   "doc": 454,
+   "kind": "xg-multilingual-chat",
+   "rows": 288
+  },
+  {
+   "key": "c:4173",
+   "gold": "calib",
+   "doc": 4173,
+   "kind": "web",
+   "rows": 365
+  },
+  {
+   "key": "t2:994",
+   "gold": "tset2",
+   "doc": 994,
+   "kind": "xg-long-chat",
+   "rows": 629
+  },
+  {
+   "key": "c:4115",
+   "gold": "calib",
+   "doc": 4115,
+   "kind": "code",
+   "rows": 1335
+  },
+  {
+   "key": "t2:588",
+   "gold": "tset2",
+   "doc": 588,
+   "kind": "xc-chat",
+   "rows": 526
+  },
+  {
+   "key": "c:3674",
+   "gold": "calib",
+   "doc": 3674,
+   "kind": "code",
+   "rows": 815
+  },
+  {
+   "key": "t2:864",
+   "gold": "tset2",
+   "doc": 864,
+   "kind": "xc-reasoning",
+   "rows": 1296
+  },
+  {
+   "key": "t2:195",
+   "gold": "tset2",
+   "doc": 195,
+   "kind": "xc-reasoning",
+   "rows": 79
+  },
+  {
+   "key": "c:4760",
+   "gold": "calib",
+   "doc": 4760,
+   "kind": "multilingual",
+   "rows": 259
+  },
+  {
+   "key": "c:3997",
+   "gold": "calib",
+   "doc": 3997,
+   "kind": "encyclopedic",
+   "rows": 370
+  },
+  {
+   "key": "c:1288",
+   "gold": "calib",
+   "doc": 1288,
+   "kind": "code",
+   "rows": 512
+  },
+  {
+   "key": "c:3780",
+   "gold": "calib",
+   "doc": 3780,
+   "kind": "code",
+   "rows": 378
+  },
+  {
+   "key": "c:457",
+   "gold": "calib",
+   "doc": 457,
+   "kind": "multilingual",
+   "rows": 736
+  },
+  {
+   "key": "c:2560",
+   "gold": "calib",
+   "doc": 2560,
+   "kind": "web",
+   "rows": 514
+  },
+  {
+   "key": "t2:597",
+   "gold": "tset2",
+   "doc": 597,
+   "kind": "xg-multilingual-chat",
+   "rows": 3089
+  },
+  {
+   "key": "t2:622",
+   "gold": "tset2",
+   "doc": 622,
+   "kind": "xg-multilingual-chat",
+   "rows": 295
+  },
+  {
+   "key": "t2:739",
+   "gold": "tset2",
+   "doc": 739,
+   "kind": "xc-reasoning",
+   "rows": 1652
+  },
+  {
+   "key": "t2:753",
+   "gold": "tset2",
+   "doc": 753,
+   "kind": "xg-multilingual-chat",
+   "rows": 2693
+  },
+  {
+   "key": "t2:952",
+   "gold": "tset2",
+   "doc": 952,
+   "kind": "xc-chat",
+   "rows": 2217
+  },
+  {
+   "key": "t2:603",
+   "gold": "tset2",
+   "doc": 603,
+   "kind": "xg-multilingual-chat",
+   "rows": 1068
+  },
+  {
+   "key": "t2:130",
+   "gold": "tset2",
+   "doc": 130,
+   "kind": "xg-multilingual-chat",
+   "rows": 1050
+  },
+  {
+   "key": "t2:145",
+   "gold": "tset2",
+   "doc": 145,
+   "kind": "xg-long-chat",
+   "rows": 3528
+  },
+  {
+   "key": "t2:731",
+   "gold": "tset2",
+   "doc": 731,
+   "kind": "xc-chat",
+   "rows": 2035
+  },
+  {
+   "key": "t2:796",
+   "gold": "tset2",
+   "doc": 796,
+   "kind": "xg-multilingual-chat",
+   "rows": 772
+  },
+  {
+   "key": "t2:886",
+   "gold": "tset2",
+   "doc": 886,
+   "kind": "xc-chat",
+   "rows": 1511
+  },
+  {
+   "key": "t2:500",
+   "gold": "tset2",
+   "doc": 500,
+   "kind": "xg-long-chat",
+   "rows": 1064
+  },
+  {
+   "key": "t2:199",
+   "gold": "tset2",
+   "doc": 199,
+   "kind": "xc-chat",
+   "rows": 6293
+  },
+  {
+   "key": "t2:317",
+   "gold": "tset2",
+   "doc": 317,
+   "kind": "xg-long-chat",
+   "rows": 650
+  },
+  {
+   "key": "t2:301",
+   "gold": "tset2",
+   "doc": 301,
+   "kind": "xc-reasoning",
+   "rows": 229
+  },
+  {
+   "key": "t2:223",
+   "gold": "tset2",
+   "doc": 223,
+   "kind": "xc-chat",
+   "rows": 1614
+  },
+  {
+   "key": "t2:733",
+   "gold": "tset2",
+   "doc": 733,
+   "kind": "xg-multilingual-chat",
+   "rows": 286
+  },
+  {
+   "key": "t2:348",
+   "gold": "tset2",
+   "doc": 348,
+   "kind": "xc-reasoning",
+   "rows": 43
+  },
+  {
+   "key": "t2:940",
+   "gold": "tset2",
+   "doc": 940,
+   "kind": "xc-reasoning",
+   "rows": 100
+  },
+  {
+   "key": "t2:295",
+   "gold": "tset2",
+   "doc": 295,
+   "kind": "xc-reasoning",
+   "rows": 1456
+  },
+  {
+   "key": "t2:237",
+   "gold": "tset2",
+   "doc": 237,
+   "kind": "xc-reasoning",
+   "rows": 1784
+  },
+  {
+   "key": "t2:891",
+   "gold": "tset2",
+   "doc": 891,
+   "kind": "xc-chat",
+   "rows": 1042
+  },
+  {
+   "key": "t2:20",
+   "gold": "tset2",
+   "doc": 20,
+   "kind": "xg-multilingual-chat",
+   "rows": 10288
+  },
+  {
+   "key": "t2:851",
+   "gold": "tset2",
+   "doc": 851,
+   "kind": "xc-reasoning",
+   "rows": 187
+  },
+  {
+   "key": "t2:774",
+   "gold": "tset2",
+   "doc": 774,
+   "kind": "xg-long-chat",
+   "rows": 1744
+  },
+  {
+   "key": "t2:1024",
+   "gold": "tset2",
+   "doc": 1024,
+   "kind": "xc-reasoning",
+   "rows": 1328
+  },
+  {
+   "key": "t2:23",
+   "gold": "tset2",
+   "doc": 23,
+   "kind": "xc-reasoning",
+   "rows": 14128
+  },
+  {
+   "key": "t2:681",
+   "gold": "tset2",
+   "doc": 681,
+   "kind": "xg-multilingual-chat",
+   "rows": 1175
+  },
+  {
+   "key": "t2:555",
+   "gold": "tset2",
+   "doc": 555,
+   "kind": "xg-long-chat",
+   "rows": 2356
+  },
+  {
+   "key": "t2:630",
+   "gold": "tset2",
+   "doc": 630,
+   "kind": "xg-long-chat",
+   "rows": 2916
+  },
+  {
+   "key": "t2:435",
+   "gold": "tset2",
+   "doc": 435,
+   "kind": "xg-long-chat",
+   "rows": 438
+  },
+  {
+   "key": "t2:0",
+   "gold": "tset2",
+   "doc": 0,
+   "kind": "xg-long-chat",
+   "rows": 7348
+  },
+  {
+   "key": "t2:519",
+   "gold": "tset2",
+   "doc": 519,
+   "kind": "xg-multilingual-chat",
+   "rows": 1596
+  },
+  {
+   "key": "t2:480",
+   "gold": "tset2",
+   "doc": 480,
+   "kind": "xg-multilingual-chat",
+   "rows": 1419
+  },
+  {
+   "key": "t2:494",
+   "gold": "tset2",
+   "doc": 494,
+   "kind": "xg-long-chat",
+   "rows": 5729
+  },
+  {
+   "key": "t2:78",
+   "gold": "tset2",
+   "doc": 78,
+   "kind": "xc-reasoning",
+   "rows": 11694
+  },
+  {
+   "key": "t2:498",
+   "gold": "tset2",
+   "doc": 498,
+   "kind": "xg-multilingual-chat",
+   "rows": 882
+  },
+  {
+   "key": "t2:935",
+   "gold": "tset2",
+   "doc": 935,
+   "kind": "xg-multilingual-chat",
+   "rows": 531
+  },
+  {
+   "key": "t2:344",
+   "gold": "tset2",
+   "doc": 344,
+   "kind": "xg-long-chat",
+   "rows": 986
+  },
+  {
+   "key": "t2:875",
+   "gold": "tset2",
+   "doc": 875,
+   "kind": "xc-reasoning",
+   "rows": 457
+  },
+  {
+   "key": "t2:278",
+   "gold": "tset2",
+   "doc": 278,
+   "kind": "xg-long-chat",
+   "rows": 851
+  },
+  {
+   "key": "t2:696",
+   "gold": "tset2",
+   "doc": 696,
+   "kind": "xg-long-chat",
+   "rows": 656
+  },
+  {
+   "key": "t2:713",
+   "gold": "tset2",
+   "doc": 713,
+   "kind": "xg-multilingual-chat",
+   "rows": 2153
+  },
+  {
+   "key": "t2:395",
+   "gold": "tset2",
+   "doc": 395,
+   "kind": "xg-multilingual-chat",
+   "rows": 353
+  },
+  {
+   "key": "t2:748",
+   "gold": "tset2",
+   "doc": 748,
+   "kind": "xg-long-chat",
+   "rows": 1331
+  },
+  {
+   "key": "t2:541",
+   "gold": "tset2",
+   "doc": 541,
+   "kind": "xg-long-chat",
+   "rows": 1698
+  },
+  {
+   "key": "t2:133",
+   "gold": "tset2",
+   "doc": 133,
+   "kind": "xc-chat",
+   "rows": 264
+  },
+  {
+   "key": "t2:976",
+   "gold": "tset2",
+   "doc": 976,
+   "kind": "xc-chat",
+   "rows": 321
+  },
+  {
+   "key": "t2:177",
+   "gold": "tset2",
+   "doc": 177,
+   "kind": "xg-multilingual-chat",
+   "rows": 340
+  },
+  {
+   "key": "t2:125",
+   "gold": "tset2",
+   "doc": 125,
+   "kind": "xg-long-chat",
+   "rows": 824
+  },
+  {
+   "key": "t2:996",
+   "gold": "tset2",
+   "doc": 996,
+   "kind": "xc-chat",
+   "rows": 607
+  },
+  {
+   "key": "t2:827",
+   "gold": "tset2",
+   "doc": 827,
+   "kind": "xg-multilingual-chat",
+   "rows": 2632
+  },
+  {
+   "key": "t2:329",
+   "gold": "tset2",
+   "doc": 329,
+   "kind": "xg-multilingual-chat",
+   "rows": 212
+  },
+  {
+   "key": "t2:559",
+   "gold": "tset2",
+   "doc": 559,
+   "kind": "xc-reasoning",
+   "rows": 1320
+  },
+  {
+   "key": "t2:108",
+   "gold": "tset2",
+   "doc": 108,
+   "kind": "xc-reasoning",
+   "rows": 470
+  },
+  {
+   "key": "t2:185",
+   "gold": "tset2",
+   "doc": 185,
+   "kind": "xg-long-chat",
+   "rows": 3676
+  },
+  {
+   "key": "t2:707",
+   "gold": "tset2",
+   "doc": 707,
+   "kind": "xc-reasoning",
+   "rows": 2797
+  },
+  {
+   "key": "t2:191",
+   "gold": "tset2",
+   "doc": 191,
+   "kind": "xg-multilingual-chat",
+   "rows": 518
+  },
+  {
+   "key": "t2:453",
+   "gold": "tset2",
+   "doc": 453,
+   "kind": "xc-reasoning",
+   "rows": 1360
+  },
+  {
+   "key": "t2:893",
+   "gold": "tset2",
+   "doc": 893,
+   "kind": "xc-reasoning",
+   "rows": 4895
+  },
+  {
+   "key": "t2:550",
+   "gold": "tset2",
+   "doc": 550,
+   "kind": "xc-chat",
+   "rows": 197
+  },
+  {
+   "key": "t2:235",
+   "gold": "tset2",
+   "doc": 235,
+   "kind": "xc-chat",
+   "rows": 961
+  },
+  {
+   "key": "t2:163",
+   "gold": "tset2",
+   "doc": 163,
+   "kind": "xg-multilingual-chat",
+   "rows": 1251
+  },
+  {
+   "key": "t2:364",
+   "gold": "tset2",
+   "doc": 364,
+   "kind": "xg-multilingual-chat",
+   "rows": 488
+  },
+  {
+   "key": "t2:197",
+   "gold": "tset2",
+   "doc": 197,
+   "kind": "xg-long-chat",
+   "rows": 1322
+  },
+  {
+   "key": "t2:600",
+   "gold": "tset2",
+   "doc": 600,
+   "kind": "xc-chat",
+   "rows": 493
+  },
+  {
+   "key": "t2:401",
+   "gold": "tset2",
+   "doc": 401,
+   "kind": "xg-multilingual-chat",
+   "rows": 108
+  },
+  {
+   "key": "t2:32",
+   "gold": "tset2",
+   "doc": 32,
+   "kind": "xc-reasoning",
+   "rows": 7254
+  },
+  {
+   "key": "t2:986",
+   "gold": "tset2",
+   "doc": 986,
+   "kind": "xg-multilingual-chat",
+   "rows": 1599
+  },
+  {
+   "key": "t2:46",
+   "gold": "tset2",
+   "doc": 46,
+   "kind": "xg-long-chat",
+   "rows": 24175
+  },
+  {
+   "key": "t2:62",
+   "gold": "tset2",
+   "doc": 62,
+   "kind": "xg-long-chat",
+   "rows": 32769
+  },
+  {
+   "key": "t2:268",
+   "gold": "tset2",
+   "doc": 268,
+   "kind": "xc-reasoning",
+   "rows": 519
+  },
+  {
+   "key": "t2:75",
+   "gold": "tset2",
+   "doc": 75,
+   "kind": "xc-reasoning",
+   "rows": 32441
+  },
+  {
+   "key": "t2:42",
+   "gold": "tset2",
+   "doc": 42,
+   "kind": "xg-multilingual-chat",
+   "rows": 11109
+  },
+  {
+   "key": "t2:1044",
+   "gold": "tset2",
+   "doc": 1044,
+   "kind": "xg-long-chat",
+   "rows": 1229
+  },
+  {
+   "key": "t2:38",
+   "gold": "tset2",
+   "doc": 38,
+   "kind": "xc-reasoning",
+   "rows": 9778
+  },
+  {
+   "key": "t2:441",
+   "gold": "tset2",
+   "doc": 441,
+   "kind": "xg-multilingual-chat",
+   "rows": 65
+  },
+  {
+   "key": "t2:615",
+   "gold": "tset2",
+   "doc": 615,
+   "kind": "xc-reasoning",
+   "rows": 400
+  },
+  {
+   "key": "t2:967",
+   "gold": "tset2",
+   "doc": 967,
+   "kind": "xg-multilingual-chat",
+   "rows": 1436
+  },
+  {
+   "key": "t2:568",
+   "gold": "tset2",
+   "doc": 568,
+   "kind": "xg-long-chat",
+   "rows": 791
+  },
+  {
+   "key": "t2:262",
+   "gold": "tset2",
+   "doc": 262,
+   "kind": "xc-reasoning",
+   "rows": 2686
+  },
+  {
+   "key": "t2:513",
+   "gold": "tset2",
+   "doc": 513,
+   "kind": "xc-reasoning",
+   "rows": 1030
+  },
+  {
+   "key": "t2:634",
+   "gold": "tset2",
+   "doc": 634,
+   "kind": "xg-multilingual-chat",
+   "rows": 1986
+  },
+  {
+   "key": "t2:79",
+   "gold": "tset2",
+   "doc": 79,
+   "kind": "xg-long-chat",
+   "rows": 1637
+  },
+  {
+   "key": "t2:82",
+   "gold": "tset2",
+   "doc": 82,
+   "kind": "xg-long-chat",
+   "rows": 5286
+  },
+  {
+   "key": "t2:455",
+   "gold": "tset2",
+   "doc": 455,
+   "kind": "xg-multilingual-chat",
+   "rows": 93
+  },
+  {
+   "key": "t2:985",
+   "gold": "tset2",
+   "doc": 985,
+   "kind": "xc-reasoning",
+   "rows": 235
+  },
+  {
+   "key": "t2:467",
+   "gold": "tset2",
+   "doc": 467,
+   "kind": "xg-multilingual-chat",
+   "rows": 1009
+  },
+  {
+   "key": "t2:688",
+   "gold": "tset2",
+   "doc": 688,
+   "kind": "xg-multilingual-chat",
+   "rows": 2001
+  },
+  {
+   "key": "t2:700",
+   "gold": "tset2",
+   "doc": 700,
+   "kind": "xc-reasoning",
+   "rows": 140
+  },
+  {
+   "key": "t2:166",
+   "gold": "tset2",
+   "doc": 166,
+   "kind": "xc-chat",
+   "rows": 44
+  },
+  {
+   "key": "t2:424",
+   "gold": "tset2",
+   "doc": 424,
+   "kind": "xc-chat",
+   "rows": 47
+  },
+  {
+   "key": "t2:1007",
+   "gold": "tset2",
+   "doc": 1007,
+   "kind": "xg-multilingual-chat",
+   "rows": 1156
+  },
+  {
+   "key": "t2:839",
+   "gold": "tset2",
+   "doc": 839,
+   "kind": "xg-multilingual-chat",
+   "rows": 735
+  },
+  {
+   "key": "t2:422",
+   "gold": "tset2",
+   "doc": 422,
+   "kind": "xg-long-chat",
+   "rows": 231
+  },
+  {
+   "key": "t2:369",
+   "gold": "tset2",
+   "doc": 369,
+   "kind": "xg-multilingual-chat",
+   "rows": 982
+  },
+  {
+   "key": "t2:41",
+   "gold": "tset2",
+   "doc": 41,
+   "kind": "xc-reasoning",
+   "rows": 15832
+  },
+  {
+   "key": "t2:147",
+   "gold": "tset2",
+   "doc": 147,
+   "kind": "xc-chat",
+   "rows": 1100
+  },
+  {
+   "key": "t2:595",
+   "gold": "tset2",
+   "doc": 595,
+   "kind": "xc-reasoning",
+   "rows": 1227
+  },
+  {
+   "key": "t2:721",
+   "gold": "tset2",
+   "doc": 721,
+   "kind": "xg-multilingual-chat",
+   "rows": 291
+  },
+  {
+   "key": "t2:258",
+   "gold": "tset2",
+   "doc": 258,
+   "kind": "xg-long-chat",
+   "rows": 388
+  },
+  {
+   "key": "t2:752",
+   "gold": "tset2",
+   "doc": 752,
+   "kind": "xc-reasoning",
+   "rows": 116
+  },
+  {
+   "key": "t2:63",
+   "gold": "tset2",
+   "doc": 63,
+   "kind": "xc-reasoning",
+   "rows": 8641
+  },
+  {
+   "key": "t2:701",
+   "gold": "tset2",
+   "doc": 701,
+   "kind": "xg-multilingual-chat",
+   "rows": 1050
+  },
+  {
+   "key": "t2:48",
+   "gold": "tset2",
+   "doc": 48,
+   "kind": "xc-reasoning",
+   "rows": 21570
+  },
+  {
+   "key": "t2:570",
+   "gold": "tset2",
+   "doc": 570,
+   "kind": "xc-chat",
+   "rows": 576
+  },
+  {
+   "key": "t2:908",
+   "gold": "tset2",
+   "doc": 908,
+   "kind": "xg-multilingual-chat",
+   "rows": 1740
+  },
+  {
+   "key": "t2:722",
+   "gold": "tset2",
+   "doc": 722,
+   "kind": "xg-long-chat",
+   "rows": 777
+  },
+  {
+   "key": "t2:644",
+   "gold": "tset2",
+   "doc": 644,
+   "kind": "xc-chat",
+   "rows": 1676
+  },
+  {
+   "key": "t2:400",
+   "gold": "tset2",
+   "doc": 400,
+   "kind": "xc-reasoning",
+   "rows": 6391
+  },
+  {
+   "key": "t2:19",
+   "gold": "tset2",
+   "doc": 19,
+   "kind": "xg-long-chat",
+   "rows": 14166
+  },
+  {
+   "key": "t2:629",
+   "gold": "tset2",
+   "doc": 629,
+   "kind": "xg-multilingual-chat",
+   "rows": 530
+  },
+  {
+   "key": "t2:171",
+   "gold": "tset2",
+   "doc": 171,
+   "kind": "xg-long-chat",
+   "rows": 3190
+  },
+  {
+   "key": "t2:1036",
+   "gold": "tset2",
+   "doc": 1036,
+   "kind": "xg-multilingual-chat",
+   "rows": 603
+  },
+  {
+   "key": "t2:68",
+   "gold": "tset2",
+   "doc": 68,
+   "kind": "xg-long-chat",
+   "rows": 5170
+  },
+  {
+   "key": "t2:89",
+   "gold": "tset2",
+   "doc": 89,
+   "kind": "xg-multilingual-chat",
+   "rows": 12158
+  },
+  {
+   "key": "t2:420",
+   "gold": "tset2",
+   "doc": 420,
+   "kind": "xg-multilingual-chat",
+   "rows": 1865
+  },
+  {
+   "key": "t2:486",
+   "gold": "tset2",
+   "doc": 486,
+   "kind": "xg-multilingual-chat",
+   "rows": 780
+  },
+  {
+   "key": "t2:567",
+   "gold": "tset2",
+   "doc": 567,
+   "kind": "xg-multilingual-chat",
+   "rows": 1314
+  },
+  {
+   "key": "t2:993",
+   "gold": "tset2",
+   "doc": 993,
+   "kind": "xg-multilingual-chat",
+   "rows": 859
+  },
+  {
+   "key": "t2:393",
+   "gold": "tset2",
+   "doc": 393,
+   "kind": "xc-reasoning",
+   "rows": 1996
+  },
+  {
+   "key": "t2:243",
+   "gold": "tset2",
+   "doc": 243,
+   "kind": "xc-reasoning",
+   "rows": 237
+  },
+  {
+   "key": "t2:263",
+   "gold": "tset2",
+   "doc": 263,
+   "kind": "xg-multilingual-chat",
+   "rows": 591
+  },
+  {
+   "key": "t2:852",
+   "gold": "tset2",
+   "doc": 852,
+   "kind": "xg-multilingual-chat",
+   "rows": 2494
+  },
+  {
+   "key": "t2:602",
+   "gold": "tset2",
+   "doc": 602,
+   "kind": "xc-reasoning",
+   "rows": 493
+  },
+  {
+   "key": "t2:702",
+   "gold": "tset2",
+   "doc": 702,
+   "kind": "xg-multilingual-chat",
+   "rows": 737
+  },
+  {
+   "key": "t2:999",
+   "gold": "tset2",
+   "doc": 999,
+   "kind": "xg-multilingual-chat",
+   "rows": 1977
+  },
+  {
+   "key": "t2:264",
+   "gold": "tset2",
+   "doc": 264,
+   "kind": "xg-multilingual-chat",
+   "rows": 1267
+  },
+  {
+   "key": "t2:299",
+   "gold": "tset2",
+   "doc": 299,
+   "kind": "xc-chat",
+   "rows": 3720
+  },
+  {
+   "key": "t2:164",
+   "gold": "tset2",
+   "doc": 164,
+   "kind": "xg-long-chat",
+   "rows": 1476
+  },
+  {
+   "key": "t2:973",
+   "gold": "tset2",
+   "doc": 973,
+   "kind": "xg-multilingual-chat",
+   "rows": 659
+  },
+  {
+   "key": "t2:656",
+   "gold": "tset2",
+   "doc": 656,
+   "kind": "xc-chat",
+   "rows": 4397
+  },
+  {
+   "key": "t2:137",
+   "gold": "tset2",
+   "doc": 137,
+   "kind": "xg-multilingual-chat",
+   "rows": 500
+  },
+  {
+   "key": "t2:878",
+   "gold": "tset2",
+   "doc": 878,
+   "kind": "xg-long-chat",
+   "rows": 2443
+  },
+  {
+   "key": "t2:930",
+   "gold": "tset2",
+   "doc": 930,
+   "kind": "xg-long-chat",
+   "rows": 1491
+  },
+  {
+   "key": "t2:290",
+   "gold": "tset2",
+   "doc": 290,
+   "kind": "xg-multilingual-chat",
+   "rows": 587
+  },
+  {
+   "key": "t2:870",
+   "gold": "tset2",
+   "doc": 870,
+   "kind": "xg-multilingual-chat",
+   "rows": 633
+  },
+  {
+   "key": "t2:335",
+   "gold": "tset2",
+   "doc": 335,
+   "kind": "xc-reasoning",
+   "rows": 1030
+  },
+  {
+   "key": "t2:308",
+   "gold": "tset2",
+   "doc": 308,
+   "kind": "xc-reasoning",
+   "rows": 959
+  },
+  {
+   "key": "t2:928",
+   "gold": "tset2",
+   "doc": 928,
+   "kind": "xg-multilingual-chat",
+   "rows": 146
+  },
+  {
+   "key": "t2:941",
+   "gold": "tset2",
+   "doc": 941,
+   "kind": "xg-multilingual-chat",
+   "rows": 603
+  },
+  {
+   "key": "t2:391",
+   "gold": "tset2",
+   "doc": 391,
+   "kind": "xc-chat",
+   "rows": 422
+  },
+  {
+   "key": "t2:521",
+   "gold": "tset2",
+   "doc": 521,
+   "kind": "xg-long-chat",
+   "rows": 1594
+  },
+  {
+   "key": "t2:1013",
+   "gold": "tset2",
+   "doc": 1013,
+   "kind": "xg-multilingual-chat",
+   "rows": 580
+  },
+  {
+   "key": "t2:927",
+   "gold": "tset2",
+   "doc": 927,
+   "kind": "xc-reasoning",
+   "rows": 449
+  },
+  {
+   "key": "t2:248",
+   "gold": "tset2",
+   "doc": 248,
+   "kind": "xc-chat",
+   "rows": 3809
+  },
+  {
+   "key": "t2:846",
+   "gold": "tset2",
+   "doc": 846,
+   "kind": "xg-multilingual-chat",
+   "rows": 445
+  },
+  {
+   "key": "t2:43",
+   "gold": "tset2",
+   "doc": 43,
+   "kind": "xc-reasoning",
+   "rows": 6935
+  },
+  {
+   "key": "t2:129",
+   "gold": "tset2",
+   "doc": 129,
+   "kind": "xc-reasoning",
+   "rows": 1462
+  },
+  {
+   "key": "t2:376",
+   "gold": "tset2",
+   "doc": 376,
+   "kind": "xg-multilingual-chat",
+   "rows": 837
+  },
+  {
+   "key": "t2:482",
+   "gold": "tset2",
+   "doc": 482,
+   "kind": "xc-chat",
+   "rows": 1738
+  },
+  {
+   "key": "t2:473",
+   "gold": "tset2",
+   "doc": 473,
+   "kind": "xg-multilingual-chat",
+   "rows": 1135
+  },
+  {
+   "key": "t2:829",
+   "gold": "tset2",
+   "doc": 829,
+   "kind": "xg-long-chat",
+   "rows": 1647
+  },
+  {
+   "key": "t2:120",
+   "gold": "tset2",
+   "doc": 120,
+   "kind": "xc-chat",
+   "rows": 1368
+  },
+  {
+   "key": "t2:330",
+   "gold": "tset2",
+   "doc": 330,
+   "kind": "xg-multilingual-chat",
+   "rows": 672
+  },
+  {
+   "key": "t2:58",
+   "gold": "tset2",
+   "doc": 58,
+   "kind": "xg-long-chat",
+   "rows": 8257
+  },
+  {
+   "key": "t2:444",
+   "gold": "tset2",
+   "doc": 444,
+   "kind": "xc-chat",
+   "rows": 1869
+  },
+  {
+   "key": "t2:331",
+   "gold": "tset2",
+   "doc": 331,
+   "kind": "xg-long-chat",
+   "rows": 2106
+  },
+  {
+   "key": "t2:158",
+   "gold": "tset2",
+   "doc": 158,
+   "kind": "xg-multilingual-chat",
+   "rows": 121
+  },
+  {
+   "key": "t2:543",
+   "gold": "tset2",
+   "doc": 543,
+   "kind": "xc-chat",
+   "rows": 4073
+  },
+  {
+   "key": "t2:625",
+   "gold": "tset2",
+   "doc": 625,
+   "kind": "xc-chat",
+   "rows": 276
+  },
+  {
+   "key": "t2:578",
+   "gold": "tset2",
+   "doc": 578,
+   "kind": "xc-reasoning",
+   "rows": 228
+  },
+  {
+   "key": "t2:428",
+   "gold": "tset2",
+   "doc": 428,
+   "kind": "xg-long-chat",
+   "rows": 1698
+  },
+  {
+   "key": "t2:357",
+   "gold": "tset2",
+   "doc": 357,
+   "kind": "xg-multilingual-chat",
+   "rows": 1481
+  },
+  {
+   "key": "t2:442",
+   "gold": "tset2",
+   "doc": 442,
+   "kind": "xg-long-chat",
+   "rows": 3670
+  },
+  {
+   "key": "t2:144",
+   "gold": "tset2",
+   "doc": 144,
+   "kind": "xg-multilingual-chat",
+   "rows": 122
+  },
+  {
+   "key": "t2:1032",
+   "gold": "tset2",
+   "doc": 1032,
+   "kind": "xg-multilingual-chat",
+   "rows": 1199
+  },
+  {
+   "key": "t2:608",
+   "gold": "tset2",
+   "doc": 608,
+   "kind": "xc-reasoning",
+   "rows": 931
+  },
+  {
+   "key": "t2:13",
+   "gold": "tset2",
+   "doc": 13,
+   "kind": "xg-multilingual-chat",
+   "rows": 32767
+  },
+  {
+   "key": "t2:338",
+   "gold": "tset2",
+   "doc": 338,
+   "kind": "xg-long-chat",
+   "rows": 1742
+  },
+  {
+   "key": "t2:93",
+   "gold": "tset2",
+   "doc": 93,
+   "kind": "xg-long-chat",
+   "rows": 6805
+  },
+  {
+   "key": "t2:196",
+   "gold": "tset2",
+   "doc": 196,
+   "kind": "xg-multilingual-chat",
+   "rows": 498
+  },
+  {
+   "key": "t2:640",
+   "gold": "tset2",
+   "doc": 640,
+   "kind": "xc-reasoning",
+   "rows": 791
+  },
+  {
+   "key": "t2:169",
+   "gold": "tset2",
+   "doc": 169,
+   "kind": "xg-multilingual-chat",
+   "rows": 3921
+  },
+  {
+   "key": "t2:280",
+   "gold": "tset2",
+   "doc": 280,
+   "kind": "xc-chat",
+   "rows": 315
+  },
+  {
+   "key": "t2:947",
+   "gold": "tset2",
+   "doc": 947,
+   "kind": "xc-reasoning",
+   "rows": 3756
+  },
+  {
+   "key": "t2:915",
+   "gold": "tset2",
+   "doc": 915,
+   "kind": "xg-multilingual-chat",
+   "rows": 840
+  },
+  {
+   "key": "t2:557",
+   "gold": "tset2",
+   "doc": 557,
+   "kind": "xc-chat",
+   "rows": 34
+  },
+  {
+   "key": "t2:642",
+   "gold": "tset2",
+   "doc": 642,
+   "kind": "xg-multilingual-chat",
+   "rows": 1244
+  },
+  {
+   "key": "t2:110",
+   "gold": "tset2",
+   "doc": 110,
+   "kind": "xg-multilingual-chat",
+   "rows": 452
+  },
+  {
+   "key": "t2:414",
+   "gold": "tset2",
+   "doc": 414,
+   "kind": "xg-multilingual-chat",
+   "rows": 706
+  },
+  {
+   "key": "t2:623",
+   "gold": "tset2",
+   "doc": 623,
+   "kind": "xg-long-chat",
+   "rows": 260
+  },
+  {
+   "key": "t2:465",
+   "gold": "tset2",
+   "doc": 465,
+   "kind": "xc-reasoning",
+   "rows": 637
+  },
+  {
+   "key": "t2:64",
+   "gold": "tset2",
+   "doc": 64,
+   "kind": "xg-long-chat",
+   "rows": 21393
+  },
+  {
+   "key": "t2:784",
+   "gold": "tset2",
+   "doc": 784,
+   "kind": "xc-reasoning",
+   "rows": 958
+  },
+  {
+   "key": "t2:40",
+   "gold": "tset2",
+   "doc": 40,
+   "kind": "xg-long-chat",
+   "rows": 1522
+  },
+  {
+   "key": "t2:960",
+   "gold": "tset2",
+   "doc": 960,
+   "kind": "xc-reasoning",
+   "rows": 560
+  },
+  {
+   "key": "t2:151",
+   "gold": "tset2",
+   "doc": 151,
+   "kind": "xg-multilingual-chat",
+   "rows": 252
+  },
+  {
+   "key": "t2:853",
+   "gold": "tset2",
+   "doc": 853,
+   "kind": "xg-multilingual-chat",
+   "rows": 1852
+  },
+  {
+   "key": "t2:966",
+   "gold": "tset2",
+   "doc": 966,
+   "kind": "xg-multilingual-chat",
+   "rows": 730
+  },
+  {
+   "key": "t2:779",
+   "gold": "tset2",
+   "doc": 779,
+   "kind": "xg-multilingual-chat",
+   "rows": 959
+  },
+  {
+   "key": "t2:950",
+   "gold": "tset2",
+   "doc": 950,
+   "kind": "xg-long-chat",
+   "rows": 1070
+  },
+  {
+   "key": "t2:118",
+   "gold": "tset2",
+   "doc": 118,
+   "kind": "xg-long-chat",
+   "rows": 6021
+  },
+  {
+   "key": "t2:51",
+   "gold": "tset2",
+   "doc": 51,
+   "kind": "xg-multilingual-chat",
+   "rows": 21841
+  },
+  {
+   "key": "t2:193",
+   "gold": "tset2",
+   "doc": 193,
+   "kind": "xc-chat",
+   "rows": 268
+  },
+  {
+   "key": "t2:858",
+   "gold": "tset2",
+   "doc": 858,
+   "kind": "xg-multilingual-chat",
+   "rows": 641
+  },
+  {
+   "key": "t2:581",
+   "gold": "tset2",
+   "doc": 581,
+   "kind": "xg-long-chat",
+   "rows": 966
+  },
+  {
+   "key": "t2:923",
+   "gold": "tset2",
+   "doc": 923,
+   "kind": "xg-long-chat",
+   "rows": 363
+  },
+  {
+   "key": "t2:469",
+   "gold": "tset2",
+   "doc": 469,
+   "kind": "xc-chat",
+   "rows": 1978
+  },
+  {
+   "key": "t2:548",
+   "gold": "tset2",
+   "doc": 548,
+   "kind": "xg-long-chat",
+   "rows": 3064
+  },
+  {
+   "key": "t2:717",
+   "gold": "tset2",
+   "doc": 717,
+   "kind": "xc-chat",
+   "rows": 765
+  },
+  {
+   "key": "t2:991",
+   "gold": "tset2",
+   "doc": 991,
+   "kind": "xc-reasoning",
+   "rows": 935
+  },
+  {
+   "key": "t2:225",
+   "gold": "tset2",
+   "doc": 225,
+   "kind": "xc-reasoning",
+   "rows": 1828
+  },
+  {
+   "key": "t2:617",
+   "gold": "tset2",
+   "doc": 617,
+   "kind": "xg-multilingual-chat",
+   "rows": 152
+  },
+  {
+   "key": "t2:741",
+   "gold": "tset2",
+   "doc": 741,
+   "kind": "xg-multilingual-chat",
+   "rows": 1040
+  },
+  {
+   "key": "t2:1037",
+   "gold": "tset2",
+   "doc": 1037,
+   "kind": "xg-long-chat",
+   "rows": 1395
+  },
+  {
+   "key": "t2:632",
+   "gold": "tset2",
+   "doc": 632,
+   "kind": "xc-chat",
+   "rows": 5533
+  },
+  {
+   "key": "t2:99",
+   "gold": "tset2",
+   "doc": 99,
+   "kind": "xc-chat",
+   "rows": 509
+  },
+  {
+   "key": "t2:183",
+   "gold": "tset2",
+   "doc": 183,
+   "kind": "xg-multilingual-chat",
+   "rows": 1542
+  },
+  {
+   "key": "t2:207",
+   "gold": "tset2",
+   "doc": 207,
+   "kind": "xc-reasoning",
+   "rows": 833
+  },
+  {
+   "key": "t2:203",
+   "gold": "tset2",
+   "doc": 203,
+   "kind": "xg-long-chat",
+   "rows": 369
+  },
+  {
+   "key": "t2:273",
+   "gold": "tset2",
+   "doc": 273,
+   "kind": "xc-chat",
+   "rows": 692
+  },
+  {
+   "key": "t2:22",
+   "gold": "tset2",
+   "doc": 22,
+   "kind": "xc-reasoning",
+   "rows": 18584
+  },
+  {
+   "key": "t2:882",
+   "gold": "tset2",
+   "doc": 882,
+   "kind": "xc-reasoning",
+   "rows": 737
+  },
+  {
+   "key": "t2:560",
+   "gold": "tset2",
+   "doc": 560,
+   "kind": "xg-multilingual-chat",
+   "rows": 974
+  },
+  {
+   "key": "t2:154",
+   "gold": "tset2",
+   "doc": 154,
+   "kind": "xc-chat",
+   "rows": 1448
+  },
+  {
+   "key": "t2:152",
+   "gold": "tset2",
+   "doc": 152,
+   "kind": "xg-long-chat",
+   "rows": 971
+  },
+  {
+   "key": "t2:761",
+   "gold": "tset2",
+   "doc": 761,
+   "kind": "xg-multilingual-chat",
+   "rows": 284
+  },
+  {
+   "key": "t2:6",
+   "gold": "tset2",
+   "doc": 6,
+   "kind": "xg-long-chat",
+   "rows": 23310
+  },
+  {
+   "key": "t2:413",
+   "gold": "tset2",
+   "doc": 413,
+   "kind": "xc-reasoning",
+   "rows": 1731
+  },
+  {
+   "key": "t2:109",
+   "gold": "tset2",
+   "doc": 109,
+   "kind": "xg-multilingual-chat",
+   "rows": 1202
+  },
+  {
+   "key": "t2:260",
+   "gold": "tset2",
+   "doc": 260,
+   "kind": "xc-chat",
+   "rows": 611
+  },
+  {
+   "key": "t2:370",
+   "gold": "tset2",
+   "doc": 370,
+   "kind": "xg-multilingual-chat",
+   "rows": 693
+  },
+  {
+   "key": "t2:806",
+   "gold": "tset2",
+   "doc": 806,
+   "kind": "xc-reasoning",
+   "rows": 601
+  },
+  {
+   "key": "t2:402",
+   "gold": "tset2",
+   "doc": 402,
+   "kind": "xg-multilingual-chat",
+   "rows": 1502
+  },
+  {
+   "key": "t2:694",
+   "gold": "tset2",
+   "doc": 694,
+   "kind": "xg-multilingual-chat",
+   "rows": 1290
+  },
+  {
+   "key": "t2:877",
+   "gold": "tset2",
+   "doc": 877,
+   "kind": "xg-multilingual-chat",
+   "rows": 908
+  },
+  {
+   "key": "t2:168",
+   "gold": "tset2",
+   "doc": 168,
+   "kind": "xc-reasoning",
+   "rows": 68
+  },
+  {
+   "key": "t2:92",
+   "gold": "tset2",
+   "doc": 92,
+   "kind": "xc-reasoning",
+   "rows": 7332
+  },
+  {
+   "key": "t2:360",
+   "gold": "tset2",
+   "doc": 360,
+   "kind": "xc-chat",
+   "rows": 647
+  },
+  {
+   "key": "t2:883",
+   "gold": "tset2",
+   "doc": 883,
+   "kind": "xg-multilingual-chat",
+   "rows": 400
+  },
+  {
+   "key": "t2:394",
+   "gold": "tset2",
+   "doc": 394,
+   "kind": "xg-multilingual-chat",
+   "rows": 95
+  },
+  {
+   "key": "t2:80",
+   "gold": "tset2",
+   "doc": 80,
+   "kind": "xg-long-chat",
+   "rows": 9725
+  },
+  {
+   "key": "t2:703",
+   "gold": "tset2",
+   "doc": 703,
+   "kind": "xg-long-chat",
+   "rows": 3224
+  },
+  {
+   "key": "t2:585",
+   "gold": "tset2",
+   "doc": 585,
+   "kind": "xg-multilingual-chat",
+   "rows": 511
+  },
+  {
+   "key": "t2:916",
+   "gold": "tset2",
+   "doc": 916,
+   "kind": "xg-long-chat",
+   "rows": 93
+  },
+  {
+   "key": "t2:778",
+   "gold": "tset2",
+   "doc": 778,
+   "kind": "xg-multilingual-chat",
+   "rows": 2705
+  },
+  {
+   "key": "t2:304",
+   "gold": "tset2",
+   "doc": 304,
+   "kind": "xg-long-chat",
+   "rows": 900
+  },
+  {
+   "key": "t2:136",
+   "gold": "tset2",
+   "doc": 136,
+   "kind": "xg-multilingual-chat",
+   "rows": 824
+  },
+  {
+   "key": "t2:284",
+   "gold": "tset2",
+   "doc": 284,
+   "kind": "xg-multilingual-chat",
+   "rows": 104
+  },
+  {
+   "key": "t2:687",
+   "gold": "tset2",
+   "doc": 687,
+   "kind": "xg-multilingual-chat",
+   "rows": 268
+  },
+  {
+   "key": "t2:71",
+   "gold": "tset2",
+   "doc": 71,
+   "kind": "xg-multilingual-chat",
+   "rows": 7762
+  },
+  {
+   "key": "t2:691",
+   "gold": "tset2",
+   "doc": 691,
+   "kind": "xc-chat",
+   "rows": 1336
+  },
+  {
+   "key": "t2:39",
+   "gold": "tset2",
+   "doc": 39,
+   "kind": "xc-reasoning",
+   "rows": 9163
+  },
+  {
+   "key": "t2:828",
+   "gold": "tset2",
+   "doc": 828,
+   "kind": "xg-multilingual-chat",
+   "rows": 792
+  },
+  {
+   "key": "t2:814",
+   "gold": "tset2",
+   "doc": 814,
+   "kind": "xg-multilingual-chat",
+   "rows": 1520
+  },
+  {
+   "key": "t2:970",
+   "gold": "tset2",
+   "doc": 970,
+   "kind": "xc-chat",
+   "rows": 926
+  },
+  {
+   "key": "t2:641",
+   "gold": "tset2",
+   "doc": 641,
+   "kind": "xg-multilingual-chat",
+   "rows": 1044
+  },
+  {
+   "key": "t2:157",
+   "gold": "tset2",
+   "doc": 157,
+   "kind": "xg-multilingual-chat",
+   "rows": 535
+  },
+  {
+   "key": "t2:954",
+   "gold": "tset2",
+   "doc": 954,
+   "kind": "xc-reasoning",
+   "rows": 1303
+  },
+  {
+   "key": "t2:219",
+   "gold": "tset2",
+   "doc": 219,
+   "kind": "xg-multilingual-chat",
+   "rows": 825
+  },
+  {
+   "key": "t2:610",
+   "gold": "tset2",
+   "doc": 610,
+   "kind": "xg-multilingual-chat",
+   "rows": 397
+  },
+  {
+   "key": "t2:764",
+   "gold": "tset2",
+   "doc": 764,
+   "kind": "xc-chat",
+   "rows": 120
+  },
+  {
+   "key": "t2:90",
+   "gold": "tset2",
+   "doc": 90,
+   "kind": "xg-long-chat",
+   "rows": 8417
+  },
+  {
+   "key": "t2:69",
+   "gold": "tset2",
+   "doc": 69,
+   "kind": "xc-reasoning",
+   "rows": 11832
+  },
+  {
+   "key": "t2:1042",
+   "gold": "tset2",
+   "doc": 1042,
+   "kind": "xg-multilingual-chat",
+   "rows": 2753
+  },
+  {
+   "key": "t2:326",
+   "gold": "tset2",
+   "doc": 326,
+   "kind": "xc-chat",
+   "rows": 124
+  },
+  {
+   "key": "t2:257",
+   "gold": "tset2",
+   "doc": 257,
+   "kind": "xg-multilingual-chat",
+   "rows": 647
+  },
+  {
+   "key": "t2:52",
+   "gold": "tset2",
+   "doc": 52,
+   "kind": "xg-long-chat",
+   "rows": 280
+  },
+  {
+   "key": "t2:111",
+   "gold": "tset2",
+   "doc": 111,
+   "kind": "xg-long-chat",
+   "rows": 1767
+  },
+  {
+   "key": "t2:499",
+   "gold": "tset2",
+   "doc": 499,
+   "kind": "xg-multilingual-chat",
+   "rows": 2406
+  },
+  {
+   "key": "t2:650",
+   "gold": "tset2",
+   "doc": 650,
+   "kind": "xc-chat",
+   "rows": 848
+  },
+  {
+   "key": "t2:547",
+   "gold": "tset2",
+   "doc": 547,
+   "kind": "xg-multilingual-chat",
+   "rows": 960
+  },
+  {
+   "key": "t2:228",
+   "gold": "tset2",
+   "doc": 228,
+   "kind": "xg-long-chat",
+   "rows": 539
+  },
+  {
+   "key": "t2:409",
+   "gold": "tset2",
+   "doc": 409,
+   "kind": "xg-long-chat",
+   "rows": 437
+  },
+  {
+   "key": "t2:666",
+   "gold": "tset2",
+   "doc": 666,
+   "kind": "xg-long-chat",
+   "rows": 499
+  },
+  {
+   "key": "t2:854",
+   "gold": "tset2",
+   "doc": 854,
+   "kind": "xg-long-chat",
+   "rows": 698
+  },
+  {
+   "key": "t2:296",
+   "gold": "tset2",
+   "doc": 296,
+   "kind": "xg-multilingual-chat",
+   "rows": 527
+  },
+  {
+   "key": "t2:214",
+   "gold": "tset2",
+   "doc": 214,
+   "kind": "xg-multilingual-chat",
+   "rows": 1038
+  },
+  {
+   "key": "t2:534",
+   "gold": "tset2",
+   "doc": 534,
+   "kind": "xg-multilingual-chat",
+   "rows": 3748
+  },
+  {
+   "key": "t2:233",
+   "gold": "tset2",
+   "doc": 233,
+   "kind": "xg-multilingual-chat",
+   "rows": 415
+  },
+  {
+   "key": "t2:245",
+   "gold": "tset2",
+   "doc": 245,
+   "kind": "xg-multilingual-chat",
+   "rows": 954
+  },
+  {
+   "key": "t2:309",
+   "gold": "tset2",
+   "doc": 309,
+   "kind": "xg-multilingual-chat",
+   "rows": 900
+  },
+  {
+   "key": "t2:460",
+   "gold": "tset2",
+   "doc": 460,
+   "kind": "xg-multilingual-chat",
+   "rows": 319
+  },
+  {
+   "key": "t2:695",
+   "gold": "tset2",
+   "doc": 695,
+   "kind": "xg-multilingual-chat",
+   "rows": 1059
+  },
+  {
+   "key": "t2:740",
+   "gold": "tset2",
+   "doc": 740,
+   "kind": "xg-multilingual-chat",
+   "rows": 1167
+  },
+  {
+   "key": "t2:747",
+   "gold": "tset2",
+   "doc": 747,
+   "kind": "xg-multilingual-chat",
+   "rows": 1447
+  },
+  {
+   "key": "t2:807",
+   "gold": "tset2",
+   "doc": 807,
+   "kind": "xg-multilingual-chat",
+   "rows": 665
+  },
+  {
+   "key": "t2:895",
+   "gold": "tset2",
+   "doc": 895,
+   "kind": "xg-multilingual-chat",
+   "rows": 975
+  },
+  {
+   "key": "t2:992",
+   "gold": "tset2",
+   "doc": 992,
+   "kind": "xg-multilingual-chat",
+   "rows": 1462
+  },
+  {
+   "key": "t2:189",
+   "gold": "tset2",
+   "doc": 189,
+   "kind": "xc-reasoning",
+   "rows": 1883
+  },
+  {
+   "key": "t2:12",
+   "gold": "tset2",
+   "doc": 12,
+   "kind": "xc-reasoning",
+   "rows": 21898
+  },
+  {
+   "key": "t2:677",
+   "gold": "tset2",
+   "doc": 677,
+   "kind": "xg-multilingual-chat",
+   "rows": 480
+  },
+  {
+   "key": "t2:232",
+   "gold": "tset2",
+   "doc": 232,
+   "kind": "xg-multilingual-chat",
+   "rows": 424
+  },
+  {
+   "key": "t2:659",
+   "gold": "tset2",
+   "doc": 659,
+   "kind": "xg-multilingual-chat",
+   "rows": 185
+  },
+  {
+   "key": "t2:59",
+   "gold": "tset2",
+   "doc": 59,
+   "kind": "xg-multilingual-chat",
+   "rows": 16110
+  },
+  {
+   "key": "t2:658",
+   "gold": "tset2",
+   "doc": 658,
+   "kind": "xc-reasoning",
+   "rows": 1593
+  },
+  {
+   "key": "t2:621",
+   "gold": "tset2",
+   "doc": 621,
+   "kind": "xg-multilingual-chat",
+   "rows": 508
+  },
+  {
+   "key": "t2:4",
+   "gold": "tset2",
+   "doc": 4,
+   "kind": "xg-multilingual-chat",
+   "rows": 10771
+  },
+  {
+   "key": "t2:496",
+   "gold": "tset2",
+   "doc": 496,
+   "kind": "xc-chat",
+   "rows": 1623
+  },
+  {
+   "key": "t2:33",
+   "gold": "tset2",
+   "doc": 33,
+   "kind": "xg-multilingual-chat",
+   "rows": 9519
+  },
+  {
+   "key": "t2:143",
+   "gold": "tset2",
+   "doc": 143,
+   "kind": "xg-multilingual-chat",
+   "rows": 1544
+  },
+  {
+   "key": "t2:227",
+   "gold": "tset2",
+   "doc": 227,
+   "kind": "xg-multilingual-chat",
+   "rows": 1079
+  },
+  {
+   "key": "t2:239",
+   "gold": "tset2",
+   "doc": 239,
+   "kind": "xg-multilingual-chat",
+   "rows": 844
+  },
+  {
+   "key": "t2:283",
+   "gold": "tset2",
+   "doc": 283,
+   "kind": "xg-multilingual-chat",
+   "rows": 1051
+  },
+  {
+   "key": "t2:303",
+   "gold": "tset2",
+   "doc": 303,
+   "kind": "xg-multilingual-chat",
+   "rows": 1046
+  },
+  {
+   "key": "t2:323",
+   "gold": "tset2",
+   "doc": 323,
+   "kind": "xg-multilingual-chat",
+   "rows": 782
+  },
+  {
+   "key": "t2:434",
+   "gold": "tset2",
+   "doc": 434,
+   "kind": "xg-multilingual-chat",
+   "rows": 743
+  },
+  {
+   "key": "t2:472",
+   "gold": "tset2",
+   "doc": 472,
+   "kind": "xg-multilingual-chat",
+   "rows": 923
+  },
+  {
+   "key": "t2:573",
+   "gold": "tset2",
+   "doc": 573,
+   "kind": "xg-multilingual-chat",
+   "rows": 966
+  },
+  {
+   "key": "t2:670",
+   "gold": "tset2",
+   "doc": 670,
+   "kind": "xg-multilingual-chat",
+   "rows": 630
+  },
+  {
+   "key": "t2:1031",
+   "gold": "tset2",
+   "doc": 1031,
+   "kind": "xg-multilingual-chat",
+   "rows": 1143
+  },
+  {
+   "key": "t2:282",
+   "gold": "tset2",
+   "doc": 282,
+   "kind": "xc-reasoning",
+   "rows": 324
+  },
+  {
+   "key": "t2:889",
+   "gold": "tset2",
+   "doc": 889,
+   "kind": "xg-multilingual-chat",
+   "rows": 99
+  },
+  {
+   "key": "t2:566",
+   "gold": "tset2",
+   "doc": 566,
+   "kind": "xg-multilingual-chat",
+   "rows": 343
+  },
+  {
+   "key": "t2:310",
+   "gold": "tset2",
+   "doc": 310,
+   "kind": "xg-multilingual-chat",
+   "rows": 892
+  },
+  {
+   "key": "t2:580",
+   "gold": "tset2",
+   "doc": 580,
+   "kind": "xg-multilingual-chat",
+   "rows": 2434
+  },
+  {
+   "key": "t2:793",
+   "gold": "tset2",
+   "doc": 793,
+   "kind": "xc-chat",
+   "rows": 4185
+  },
+  {
+   "key": "t2:983",
+   "gold": "tset2",
+   "doc": 983,
+   "kind": "xc-chat",
+   "rows": 4177
+  },
+  {
+   "key": "t2:17",
+   "gold": "tset2",
+   "doc": 17,
+   "kind": "xg-long-chat",
+   "rows": 1234
+  },
+  {
+   "key": "t2:50",
+   "gold": "tset2",
+   "doc": 50,
+   "kind": "xg-long-chat",
+   "rows": 123
+  },
+  {
+   "key": "t2:26",
+   "gold": "tset2",
+   "doc": 26,
+   "kind": "xc-chat",
+   "rows": 6700
+  },
+  {
+   "key": "t2:411",
+   "gold": "tset2",
+   "doc": 411,
+   "kind": "xc-chat",
+   "rows": 73
+  },
+  {
+   "key": "t2:860",
+   "gold": "tset2",
+   "doc": 860,
+   "kind": "xg-long-chat",
+   "rows": 2542
+  },
+  {
+   "key": "t2:845",
+   "gold": "tset2",
+   "doc": 845,
+   "kind": "xg-multilingual-chat",
+   "rows": 1599
+  },
+  {
+   "key": "t2:514",
+   "gold": "tset2",
+   "doc": 514,
+   "kind": "xg-multilingual-chat",
+   "rows": 715
+  },
+  {
+   "key": "t2:773",
+   "gold": "tset2",
+   "doc": 773,
+   "kind": "xg-multilingual-chat",
+   "rows": 1590
+  },
+  {
+   "key": "t2:921",
+   "gold": "tset2",
+   "doc": 921,
+   "kind": "xg-multilingual-chat",
+   "rows": 1165
+  },
+  {
+   "key": "t2:539",
+   "gold": "tset2",
+   "doc": 539,
+   "kind": "xg-multilingual-chat",
+   "rows": 1447
+  },
+  {
+   "key": "t2:715",
+   "gold": "tset2",
+   "doc": 715,
+   "kind": "xg-long-chat",
+   "rows": 1909
+  },
+  {
+   "key": "t2:833",
+   "gold": "tset2",
+   "doc": 833,
+   "kind": "xg-multilingual-chat",
+   "rows": 338
+  },
+  {
+   "key": "t2:838",
+   "gold": "tset2",
+   "doc": 838,
+   "kind": "xc-reasoning",
+   "rows": 819
+  },
+  {
+   "key": "t2:795",
+   "gold": "tset2",
+   "doc": 795,
+   "kind": "xg-multilingual-chat",
+   "rows": 2826
+  },
+  {
+   "key": "t2:800",
+   "gold": "tset2",
+   "doc": 800,
+   "kind": "xc-reasoning",
+   "rows": 23
+  },
+  {
+   "key": "t2:446",
+   "gold": "tset2",
+   "doc": 446,
+   "kind": "xc-reasoning",
+   "rows": 4096
+  },
+  {
+   "key": "t2:862",
+   "gold": "tset2",
+   "doc": 862,
+   "kind": "xc-chat",
+   "rows": 637
+  },
+  {
+   "key": "t2:16",
+   "gold": "tset2",
+   "doc": 16,
+   "kind": "xg-long-chat",
+   "rows": 9686
+  },
+  {
+   "key": "t2:302",
+   "gold": "tset2",
+   "doc": 302,
+   "kind": "xg-multilingual-chat",
+   "rows": 1217
+  },
+  {
+   "key": "t2:579",
+   "gold": "tset2",
+   "doc": 579,
+   "kind": "xg-multilingual-chat",
+   "rows": 2437
+  },
+  {
+   "key": "t2:511",
+   "gold": "tset2",
+   "doc": 511,
+   "kind": "xc-chat",
+   "rows": 820
+  },
+  {
+   "key": "t2:117",
+   "gold": "tset2",
+   "doc": 117,
+   "kind": "xg-multilingual-chat",
+   "rows": 1074
+  },
+  {
+   "key": "t2:421",
+   "gold": "tset2",
+   "doc": 421,
+   "kind": "xg-multilingual-chat",
+   "rows": 1026
+  },
+  {
+   "key": "t2:221",
+   "gold": "tset2",
+   "doc": 221,
+   "kind": "xg-long-chat",
+   "rows": 1137
+  },
+  {
+   "key": "t2:87",
+   "gold": "tset2",
+   "doc": 87,
+   "kind": "xc-reasoning",
+   "rows": 7775
+  },
+  {
+   "key": "t2:343",
+   "gold": "tset2",
+   "doc": 343,
+   "kind": "xg-multilingual-chat",
+   "rows": 1333
+  },
+  {
+   "key": "t2:719",
+   "gold": "tset2",
+   "doc": 719,
+   "kind": "xc-reasoning",
+   "rows": 516
+  },
+  {
+   "key": "t2:451",
+   "gold": "tset2",
+   "doc": 451,
+   "kind": "xc-chat",
+   "rows": 743
+  },
+  {
+   "key": "t2:978",
+   "gold": "tset2",
+   "doc": 978,
+   "kind": "xc-reasoning",
+   "rows": 305
+  },
+  {
+   "key": "t2:530",
+   "gold": "tset2",
+   "doc": 530,
+   "kind": "xc-chat",
+   "rows": 2837
+  },
+  {
+   "key": "t2:798",
+   "gold": "tset2",
+   "doc": 798,
+   "kind": "xc-chat",
+   "rows": 568
+  },
+  {
+   "key": "t2:911",
+   "gold": "tset2",
+   "doc": 911,
+   "kind": "xc-chat",
+   "rows": 301
+  },
+  {
+   "key": "t2:682",
+   "gold": "tset2",
+   "doc": 682,
+   "kind": "xg-multilingual-chat",
+   "rows": 2910
+  },
+  {
+   "key": "t2:684",
+   "gold": "tset2",
+   "doc": 684,
+   "kind": "xc-chat",
+   "rows": 189
+  },
+  {
+   "key": "t2:324",
+   "gold": "tset2",
+   "doc": 324,
+   "kind": "xg-long-chat",
+   "rows": 1322
+  },
+  {
+   "key": "t2:463",
+   "gold": "tset2",
+   "doc": 463,
+   "kind": "xc-chat",
+   "rows": 645
+  },
+  {
+   "key": "t2:407",
+   "gold": "tset2",
+   "doc": 407,
+   "kind": "xg-multilingual-chat",
+   "rows": 1097
+  },
+  {
+   "key": "t2:11",
+   "gold": "tset2",
+   "doc": 11,
+   "kind": "xg-long-chat",
+   "rows": 2961
+  },
+  {
+   "key": "t2:754",
+   "gold": "tset2",
+   "doc": 754,
+   "kind": "xg-multilingual-chat",
+   "rows": 1720
+  },
+  {
+   "key": "t2:415",
+   "gold": "tset2",
+   "doc": 415,
+   "kind": "xg-multilingual-chat",
+   "rows": 456
+  },
+  {
+   "key": "t2:485",
+   "gold": "tset2",
+   "doc": 485,
+   "kind": "xg-multilingual-chat",
+   "rows": 1157
+  },
+  {
+   "key": "t2:906",
+   "gold": "tset2",
+   "doc": 906,
+   "kind": "xc-reasoning",
+   "rows": 1816
+  },
+  {
+   "key": "t2:162",
+   "gold": "tset2",
+   "doc": 162,
+   "kind": "xg-multilingual-chat",
+   "rows": 221
+  },
+  {
+   "key": "t2:515",
+   "gold": "tset2",
+   "doc": 515,
+   "kind": "xg-multilingual-chat",
+   "rows": 1930
+  },
+  {
+   "key": "t2:170",
+   "gold": "tset2",
+   "doc": 170,
+   "kind": "xg-multilingual-chat",
+   "rows": 874
+  },
+  {
+   "key": "t2:1025",
+   "gold": "tset2",
+   "doc": 1025,
+   "kind": "xg-multilingual-chat",
+   "rows": 1278
+  },
+  {
+   "key": "t2:987",
+   "gold": "tset2",
+   "doc": 987,
+   "kind": "xg-long-chat",
+   "rows": 2197
+  },
+  {
+   "key": "t2:138",
+   "gold": "tset2",
+   "doc": 138,
+   "kind": "xg-long-chat",
+   "rows": 2636
+  },
+  {
+   "key": "t2:785",
+   "gold": "tset2",
+   "doc": 785,
+   "kind": "xg-multilingual-chat",
+   "rows": 1934
+  },
+  {
+   "key": "t2:508",
+   "gold": "tset2",
+   "doc": 508,
+   "kind": "xc-reasoning",
+   "rows": 4042
+  },
+  {
+   "key": "t2:433",
+   "gold": "tset2",
+   "doc": 433,
+   "kind": "xg-multilingual-chat",
+   "rows": 208
+  },
+  {
+   "key": "t2:220",
+   "gold": "tset2",
+   "doc": 220,
+   "kind": "xg-multilingual-chat",
+   "rows": 82
+  },
+  {
+   "key": "t2:342",
+   "gold": "tset2",
+   "doc": 342,
+   "kind": "xg-multilingual-chat",
+   "rows": 222
+  },
+  {
+   "key": "t2:230",
+   "gold": "tset2",
+   "doc": 230,
+   "kind": "xc-chat",
+   "rows": 397
+  },
+  {
+   "key": "t2:77",
+   "gold": "tset2",
+   "doc": 77,
+   "kind": "xg-long-chat",
+   "rows": 12874
+  },
+  {
+   "key": "t2:859",
+   "gold": "tset2",
+   "doc": 859,
+   "kind": "xg-multilingual-chat",
+   "rows": 249
+  },
+  {
+   "key": "t2:956",
+   "gold": "tset2",
+   "doc": 956,
+   "kind": "xg-multilingual-chat",
+   "rows": 1627
+  },
+  {
+   "key": "t2:757",
+   "gold": "tset2",
+   "doc": 757,
+   "kind": "xc-chat",
+   "rows": 3916
+  },
+  {
+   "key": "t2:989",
+   "gold": "tset2",
+   "doc": 989,
+   "kind": "xc-chat",
+   "rows": 433
+  },
+  {
+   "key": "t2:66",
+   "gold": "tset2",
+   "doc": 66,
+   "kind": "xg-multilingual-chat",
+   "rows": 24324
+  },
+  {
+   "key": "t2:822",
+   "gold": "tset2",
+   "doc": 822,
+   "kind": "xg-long-chat",
+   "rows": 825
+  },
+  {
+   "key": "t2:672",
+   "gold": "tset2",
+   "doc": 672,
+   "kind": "xg-long-chat",
+   "rows": 1273
+  },
+  {
+   "key": "t2:1",
+   "gold": "tset2",
+   "doc": 1,
+   "kind": "xg-long-chat",
+   "rows": 6577
+  },
+  {
+   "key": "t2:767",
+   "gold": "tset2",
+   "doc": 767,
+   "kind": "xg-multilingual-chat",
+   "rows": 1318
+  },
+  {
+   "key": "t2:832",
+   "gold": "tset2",
+   "doc": 832,
+   "kind": "xg-multilingual-chat",
+   "rows": 41
+  },
+  {
+   "key": "t2:914",
+   "gold": "tset2",
+   "doc": 914,
+   "kind": "xg-multilingual-chat",
+   "rows": 159
+  },
+  {
+   "key": "t2:501",
+   "gold": "tset2",
+   "doc": 501,
+   "kind": "xc-chat",
+   "rows": 365
+  },
+  {
+   "key": "t2:962",
+   "gold": "tset2",
+   "doc": 962,
+   "kind": "xg-long-chat",
+   "rows": 1614
+  },
+  {
+   "key": "t2:173",
+   "gold": "tset2",
+   "doc": 173,
+   "kind": "xc-chat",
+   "rows": 2378
+  },
+  {
+   "key": "t2:1041",
+   "gold": "tset2",
+   "doc": 1041,
+   "kind": "xc-reasoning",
+   "rows": 2010
+  },
+  {
+   "key": "t2:371",
+   "gold": "tset2",
+   "doc": 371,
+   "kind": "xg-long-chat",
+   "rows": 856
+  },
+  {
+   "key": "t2:362",
+   "gold": "tset2",
+   "doc": 362,
+   "kind": "xc-reasoning",
+   "rows": 3337
+  },
+  {
+   "key": "t2:489",
+   "gold": "tset2",
+   "doc": 489,
+   "kind": "xc-chat",
+   "rows": 866
+  },
+  {
+   "key": "t2:660",
+   "gold": "tset2",
+   "doc": 660,
+   "kind": "xg-multilingual-chat",
+   "rows": 523
+  },
+  {
+   "key": "t2:553",
+   "gold": "tset2",
+   "doc": 553,
+   "kind": "xg-multilingual-chat",
+   "rows": 355
+  },
+  {
+   "key": "t2:537",
+   "gold": "tset2",
+   "doc": 537,
+   "kind": "xc-chat",
+   "rows": 638
+  },
+  {
+   "key": "t2:217",
+   "gold": "tset2",
+   "doc": 217,
+   "kind": "xc-chat",
+   "rows": 1685
+  },
+  {
+   "key": "t2:182",
+   "gold": "tset2",
+   "doc": 182,
+   "kind": "xc-reasoning",
+   "rows": 224
+  },
+  {
+   "key": "t2:275",
+   "gold": "tset2",
+   "doc": 275,
+   "kind": "xc-reasoning",
+   "rows": 185
+  },
+  {
+   "key": "t2:865",
+   "gold": "tset2",
+   "doc": 865,
+   "kind": "xg-multilingual-chat",
+   "rows": 612
+  },
+  {
+   "key": "t2:25",
+   "gold": "tset2",
+   "doc": 25,
+   "kind": "xg-multilingual-chat",
+   "rows": 9301
+  },
+  {
+   "key": "t2:820",
+   "gold": "tset2",
+   "doc": 820,
+   "kind": "xg-multilingual-chat",
+   "rows": 446
+  },
+  {
+   "key": "t2:648",
+   "gold": "tset2",
+   "doc": 648,
+   "kind": "xg-multilingual-chat",
+   "rows": 1060
+  },
+  {
+   "key": "t2:277",
+   "gold": "tset2",
+   "doc": 277,
+   "kind": "xg-multilingual-chat",
+   "rows": 1868
+  },
+  {
+   "key": "t2:45",
+   "gold": "tset2",
+   "doc": 45,
+   "kind": "xg-multilingual-chat",
+   "rows": 7803
+  },
+  {
+   "key": "t2:149",
+   "gold": "tset2",
+   "doc": 149,
+   "kind": "xc-reasoning",
+   "rows": 651
+  },
+  {
+   "key": "t2:269",
+   "gold": "tset2",
+   "doc": 269,
+   "kind": "xg-multilingual-chat",
+   "rows": 135
+  },
+  {
+   "key": "t2:866",
+   "gold": "tset2",
+   "doc": 866,
+   "kind": "xg-multilingual-chat",
+   "rows": 140
+  },
+  {
+   "key": "t2:266",
+   "gold": "tset2",
+   "doc": 266,
+   "kind": "xc-chat",
+   "rows": 192
+  },
+  {
+   "key": "t2:674",
+   "gold": "tset2",
+   "doc": 674,
+   "kind": "xc-chat",
+   "rows": 489
+  },
+  {
+   "key": "t2:849",
+   "gold": "tset2",
+   "doc": 849,
+   "kind": "xc-chat",
+   "rows": 634
+  },
+  {
+   "key": "t2:920",
+   "gold": "tset2",
+   "doc": 920,
+   "kind": "xc-reasoning",
+   "rows": 3262
+  },
+  {
+   "key": "t2:270",
+   "gold": "tset2",
+   "doc": 270,
+   "kind": "xg-multilingual-chat",
+   "rows": 1106
+  },
+  {
+   "key": "t2:746",
+   "gold": "tset2",
+   "doc": 746,
+   "kind": "xg-multilingual-chat",
+   "rows": 1148
+  },
+  {
+   "key": "t2:840",
+   "gold": "tset2",
+   "doc": 840,
+   "kind": "xg-multilingual-chat",
+   "rows": 72
+  },
+  {
+   "key": "t2:37",
+   "gold": "tset2",
+   "doc": 37,
+   "kind": "xc-reasoning",
+   "rows": 32768
+  },
+  {
+   "key": "t2:366",
+   "gold": "tset2",
+   "doc": 366,
+   "kind": "xc-chat",
+   "rows": 1295
+  },
+  {
+   "key": "t2:417",
+   "gold": "tset2",
+   "doc": 417,
+   "kind": "xc-chat",
+   "rows": 4817
+  },
+  {
+   "key": "t2:85",
+   "gold": "tset2",
+   "doc": 85,
+   "kind": "xc-chat",
+   "rows": 5956
+  },
+  {
+   "key": "t2:804",
+   "gold": "tset2",
+   "doc": 804,
+   "kind": "xc-chat",
+   "rows": 203
+  },
+  {
+   "key": "t2:351",
+   "gold": "tset2",
+   "doc": 351,
+   "kind": "xg-long-chat",
+   "rows": 2237
+  },
+  {
+   "key": "t2:813",
+   "gold": "tset2",
+   "doc": 813,
+   "kind": "xg-multilingual-chat",
+   "rows": 1652
+  },
+  {
+   "key": "t2:53",
+   "gold": "tset2",
+   "doc": 53,
+   "kind": "xc-reasoning",
+   "rows": 6654
+  },
+  {
+   "key": "t2:28",
+   "gold": "tset2",
+   "doc": 28,
+   "kind": "xg-long-chat",
+   "rows": 19295
+  },
+  {
+   "key": "t2:942",
+   "gold": "tset2",
+   "doc": 942,
+   "kind": "xg-multilingual-chat",
+   "rows": 201
+  },
+  {
+   "key": "t2:1026",
+   "gold": "tset2",
+   "doc": 1026,
+   "kind": "xg-multilingual-chat",
+   "rows": 1149
+  },
+  {
+   "key": "t2:998",
+   "gold": "tset2",
+   "doc": 998,
+   "kind": "xc-reasoning",
+   "rows": 3121
+  },
+  {
+   "key": "t2:934",
+   "gold": "tset2",
+   "doc": 934,
+   "kind": "xc-reasoning",
+   "rows": 671
+  },
+  {
+   "key": "t2:426",
+   "gold": "tset2",
+   "doc": 426,
+   "kind": "xc-reasoning",
+   "rows": 55
+  },
+  {
+   "key": "t2:729",
+   "gold": "tset2",
+   "doc": 729,
+   "kind": "xg-long-chat",
+   "rows": 1052
+  },
+  {
+   "key": "t2:755",
+   "gold": "tset2",
+   "doc": 755,
+   "kind": "xg-long-chat",
+   "rows": 2287
+  },
+  {
+   "key": "t2:358",
+   "gold": "tset2",
+   "doc": 358,
+   "kind": "xg-long-chat",
+   "rows": 1133
+  },
+  {
+   "key": "t2:528",
+   "gold": "tset2",
+   "doc": 528,
+   "kind": "xg-long-chat",
+   "rows": 138
+  },
+  {
+   "key": "t2:562",
+   "gold": "tset2",
+   "doc": 562,
+   "kind": "xg-long-chat",
+   "rows": 1005
+  },
+  {
+   "key": "t2:981",
+   "gold": "tset2",
+   "doc": 981,
+   "kind": "xg-long-chat",
+   "rows": 261
+  },
+  {
+   "key": "t2:745",
+   "gold": "tset2",
+   "doc": 745,
+   "kind": "xc-reasoning",
+   "rows": 5627
+  },
+  {
+   "key": "t2:131",
+   "gold": "tset2",
+   "doc": 131,
+   "kind": "xg-multilingual-chat",
+   "rows": 1784
+  },
+  {
+   "key": "t2:253",
+   "gold": "tset2",
+   "doc": 253,
+   "kind": "xc-chat",
+   "rows": 914
+  },
+  {
+   "key": "t2:590",
+   "gold": "tset2",
+   "doc": 590,
+   "kind": "xg-multilingual-chat",
+   "rows": 976
+  },
+  {
+   "key": "t2:596",
+   "gold": "tset2",
+   "doc": 596,
+   "kind": "xg-multilingual-chat",
+   "rows": 1409
+  },
+  {
+   "key": "t2:943",
+   "gold": "tset2",
+   "doc": 943,
+   "kind": "xg-long-chat",
+   "rows": 736
+  },
+  {
+   "key": "t2:909",
+   "gold": "tset2",
+   "doc": 909,
+   "kind": "xg-long-chat",
+   "rows": 1920
+  },
+  {
+   "key": "t2:698",
+   "gold": "tset2",
+   "doc": 698,
+   "kind": "xc-chat",
+   "rows": 952
+  },
+  {
+   "key": "t2:381",
+   "gold": "tset2",
+   "doc": 381,
+   "kind": "xg-multilingual-chat",
+   "rows": 72
+  },
+  {
+   "key": "t2:479",
+   "gold": "tset2",
+   "doc": 479,
+   "kind": "xg-multilingual-chat",
+   "rows": 2263
+  },
+  {
+   "key": "t2:576",
+   "gold": "tset2",
+   "doc": 576,
+   "kind": "xc-chat",
+   "rows": 576
+  },
+  {
+   "key": "t2:929",
+   "gold": "tset2",
+   "doc": 929,
+   "kind": "xg-multilingual-chat",
+   "rows": 310
+  },
+  {
+   "key": "t2:1012",
+   "gold": "tset2",
+   "doc": 1012,
+   "kind": "xg-multilingual-chat",
+   "rows": 126
+  },
+  {
+   "key": "t2:123",
+   "gold": "tset2",
+   "doc": 123,
+   "kind": "xg-multilingual-chat",
+   "rows": 302
+  },
+  {
+   "key": "t2:101",
+   "gold": "tset2",
+   "doc": 101,
+   "kind": "xc-reasoning",
+   "rows": 667
+  },
+  {
+   "key": "t2:67",
+   "gold": "tset2",
+   "doc": 67,
+   "kind": "xc-reasoning",
+   "rows": 24476
+  },
+  {
+   "key": "t2:459",
+   "gold": "tset2",
+   "doc": 459,
+   "kind": "xc-reasoning",
+   "rows": 2279
+  },
+  {
+   "key": "t2:113",
+   "gold": "tset2",
+   "doc": 113,
+   "kind": "xc-chat",
+   "rows": 2193
+  },
+  {
+   "key": "t2:898",
+   "gold": "tset2",
+   "doc": 898,
+   "kind": "xc-chat",
+   "rows": 1974
+  },
+  {
+   "key": "t2:918",
+   "gold": "tset2",
+   "doc": 918,
+   "kind": "xc-chat",
+   "rows": 3441
+  },
+  {
+   "key": "t2:440",
+   "gold": "tset2",
+   "doc": 440,
+   "kind": "xg-multilingual-chat",
+   "rows": 617
+  },
+  {
+   "key": "t2:808",
+   "gold": "tset2",
+   "doc": 808,
+   "kind": "xg-multilingual-chat",
+   "rows": 1062
+  },
+  {
+   "key": "t2:904",
+   "gold": "tset2",
+   "doc": 904,
+   "kind": "xc-chat",
+   "rows": 3083
+  },
+  {
+   "key": "t2:654",
+   "gold": "tset2",
+   "doc": 654,
+   "kind": "xg-long-chat",
+   "rows": 1006
+  },
+  {
+   "key": "t2:678",
+   "gold": "tset2",
+   "doc": 678,
+   "kind": "xg-multilingual-chat",
+   "rows": 993
+  },
+  {
+   "key": "t2:734",
+   "gold": "tset2",
+   "doc": 734,
+   "kind": "xg-multilingual-chat",
+   "rows": 2202
+  },
+  {
+   "key": "t2:115",
+   "gold": "tset2",
+   "doc": 115,
+   "kind": "xc-reasoning",
+   "rows": 155
+  },
+  {
+   "key": "t2:535",
+   "gold": "tset2",
+   "doc": 535,
+   "kind": "xg-long-chat",
+   "rows": 1278
+  },
+  {
+   "key": "t2:34",
+   "gold": "tset2",
+   "doc": 34,
+   "kind": "xg-multilingual-chat",
+   "rows": 5783
+  },
+  {
+   "key": "t2:83",
+   "gold": "tset2",
+   "doc": 83,
+   "kind": "xg-multilingual-chat",
+   "rows": 15238
+  },
+  {
+   "key": "t2:356",
+   "gold": "tset2",
+   "doc": 356,
+   "kind": "xg-multilingual-chat",
+   "rows": 83
+  },
+  {
+   "key": "t2:9",
+   "gold": "tset2",
+   "doc": 9,
+   "kind": "xc-reasoning",
+   "rows": 8136
+  },
+  {
+   "key": "t2:664",
+   "gold": "tset2",
+   "doc": 664,
+   "kind": "xg-multilingual-chat",
+   "rows": 3229
+  },
+  {
+   "key": "t2:337",
+   "gold": "tset2",
+   "doc": 337,
+   "kind": "xg-multilingual-chat",
+   "rows": 250
+  },
+  {
+   "key": "t2:61",
+   "gold": "tset2",
+   "doc": 61,
+   "kind": "xc-reasoning",
+   "rows": 2973
+  },
+  {
+   "key": "t2:841",
+   "gold": "tset2",
+   "doc": 841,
+   "kind": "xg-long-chat",
+   "rows": 412
+  },
+  {
+   "key": "t2:938",
+   "gold": "tset2",
+   "doc": 938,
+   "kind": "xc-chat",
+   "rows": 990
+  },
+  {
+   "key": "t2:801",
+   "gold": "tset2",
+   "doc": 801,
+   "kind": "xg-multilingual-chat",
+   "rows": 490
+  },
+  {
+   "key": "t2:790",
+   "gold": "tset2",
+   "doc": 790,
+   "kind": "xg-multilingual-chat",
+   "rows": 1112
+  },
+  {
+   "key": "t2:554",
+   "gold": "tset2",
+   "doc": 554,
+   "kind": "xg-multilingual-chat",
+   "rows": 1836
+  },
+  {
+   "key": "t2:86",
+   "gold": "tset2",
+   "doc": 86,
+   "kind": "xg-multilingual-chat",
+   "rows": 24790
+  },
+  {
+   "key": "t2:350",
+   "gold": "tset2",
+   "doc": 350,
+   "kind": "xg-multilingual-chat",
+   "rows": 4524
+  },
+  {
+   "key": "t2:150",
+   "gold": "tset2",
+   "doc": 150,
+   "kind": "xg-multilingual-chat",
+   "rows": 1110
+  },
+  {
+   "key": "t2:383",
+   "gold": "tset2",
+   "doc": 383,
+   "kind": "xg-long-chat",
+   "rows": 3773
+  },
+  {
+   "key": "t2:377",
+   "gold": "tset2",
+   "doc": 377,
+   "kind": "xg-long-chat",
+   "rows": 1889
+  },
+  {
+   "key": "t2:676",
+   "gold": "tset2",
+   "doc": 676,
+   "kind": "xc-reasoning",
+   "rows": 4175
+  },
+  {
+   "key": "t2:826",
+   "gold": "tset2",
+   "doc": 826,
+   "kind": "xc-reasoning",
+   "rows": 239
+  },
+  {
+   "key": "t2:396",
+   "gold": "tset2",
+   "doc": 396,
+   "kind": "xg-long-chat",
+   "rows": 1019
+  },
+  {
+   "key": "t2:375",
+   "gold": "tset2",
+   "doc": 375,
+   "kind": "xc-reasoning",
+   "rows": 288
+  },
+  {
+   "key": "t2:902",
+   "gold": "tset2",
+   "doc": 902,
+   "kind": "xg-long-chat",
+   "rows": 1205
+  },
+  {
+   "key": "t2:437",
+   "gold": "tset2",
+   "doc": 437,
+   "kind": "xc-chat",
+   "rows": 405
+  },
+  {
+   "key": "t2:466",
+   "gold": "tset2",
+   "doc": 466,
+   "kind": "xg-multilingual-chat",
+   "rows": 967
+  },
+  {
+   "key": "t2:35",
+   "gold": "tset2",
+   "doc": 35,
+   "kind": "xg-long-chat",
+   "rows": 3021
+  },
+  {
+   "key": "t2:509",
+   "gold": "tset2",
+   "doc": 509,
+   "kind": "xg-multilingual-chat",
+   "rows": 839
+  },
+  {
+   "key": "t2:24",
+   "gold": "tset2",
+   "doc": 24,
+   "kind": "xg-long-chat",
+   "rows": 24532
+  },
+  {
+   "key": "t2:769",
+   "gold": "tset2",
+   "doc": 769,
+   "kind": "xc-chat",
+   "rows": 1348
+  },
+  {
+   "key": "t2:492",
+   "gold": "tset2",
+   "doc": 492,
+   "kind": "xg-multilingual-chat",
+   "rows": 2591
+  },
+  {
+   "key": "t2:333",
+   "gold": "tset2",
+   "doc": 333,
+   "kind": "xc-chat",
+   "rows": 2119
+  },
+  {
+   "key": "t2:709",
+   "gold": "tset2",
+   "doc": 709,
+   "kind": "xg-long-chat",
+   "rows": 396
+  },
+  {
+   "key": "t2:70",
+   "gold": "tset2",
+   "doc": 70,
+   "kind": "xg-long-chat",
+   "rows": 5707
+  }
+ ],
+ "final_rows": {
+  "tset2": 131287,
+  "calib": 131991
+ },
+ "final_kinds": {
+  "xc-reasoning": 8,
+  "math": 8,
+  "xg-multilingual-chat": 13,
+  "xc-chat": 4,
+  "xg-long-chat": 15,
+  "web": 30,
+  "code": 27,
+  "books": 6,
+  "qa": 10,
+  "encyclopedic": 7,
+  "multilingual": 12
+ },
+ "curve_rows": {
+  "tset2": 34040,
+  "calib": 81842
+ },
+ "curve_kinds": {
+  "xc-chat": 5,
+  "xg-multilingual-chat": 20,
+  "xc-reasoning": 6,
+  "xg-long-chat": 4,
+  "code": 20,
+  "math": 10,
+  "web": 15,
+  "books": 4,
+  "multilingual": 10,
+  "qa": 4,
+  "encyclopedic": 6,
+  "legal": 1
+ },
+ "train_rows": {
+  "tset2": 1868939,
+  "calib": 573282
+ },
+ "train_kinds": {
+  "web": 133,
+  "code": 141,
+  "multilingual": 101,
+  "math": 43,
+  "xc-chat": 121,
+  "encyclopedic": 30,
+  "qa": 48,
+  "books": 22,
+  "xg-long-chat": 129,
+  "xg-multilingual-chat": 262,
+  "long": 2,
+  "xc-reasoning": 125,
+  "science": 6,
+  "legal": 4
+ },
+ "train_prefix_chat_share": {
+  "0.3M": 0.499,
+  "1.0M": 0.502,
+  "2.0M": 0.713,
+  "3.0M": 0.765
+ }
+}
