@@ -12,7 +12,7 @@ trap '[ -n "$sp" ] && kill $sp 2>/dev/null' EXIT INT TERM
 rad() { case $1 in base|base0) echo $B;; *) echo $W/mix/$1.rad;; esac; }; home() { [ $1 = base0 ] && echo $W/home0 || echo $W/home; }
 stop() { kill $sp 2>/dev/null; for i in $(seq 30); do kill -0 $sp 2>/dev/null || break; sleep 1; done; kill -9 $sp 2>/dev/null; wait $sp 2>/dev/null; sp=""; }
 bench() { # bench ARM TAG PF DEC BATCH RUNS GEN
-  local o=$R/b-$2 port=$((8475 + CARD)) ok=0; [ -f $o.done ] && return 0; rm -f $o.jsonl
+  local o=$R/b-$2 port=$((8530 + CARD)) ok=0; [ -f $o.done ] && return 0; rm -f $o.jsonl
   printf 'memory:\n  host-headroom-mib: 8192\nserver:\n  host: 127.0.0.1\n  port: %s\nmodels:\n  q:\n    model: %s\n    tp: 1\n    kv-cache-dtype: bf16\n    max-model-len: 24576\n    max-num-seqs: 8\n    max-num-batched-tokens: 2048\n    embedding-placement: ram\n    num-speculative-tokens: 0\n' $port $(readlink -f $(rad $1)) > $o.yaml
   RADIANCE_HOME=$(home $1) $SDK/bin/radiance --config $o.yaml > $o.serve.log 2>&1 & sp=$!
   for i in $(seq 150); do kill -0 $sp 2>/dev/null || break; curl -sf http://127.0.0.1:$port/health > /dev/null 2>&1 && { ok=1; break; }; sleep 1; done
