@@ -1,0 +1,42 @@
+w460 T4 (klF+kl460T) | probe_mix / snap | general (114 docs, rows -0.0%, base KL -0.0%) | old pooled 0.964 [0.933, 0.990] HL 0.988 [0.975, 1.004] | new pooled 0.964 [0.931, 0.992] HL 0.988 [0.973, 1.003]
+w460 T4 (klF+kl460T) | probe_mix / snap | tools (100 docs, rows -5.9%, base KL -10.8%) | old pooled 1.078 [1.003, 1.162] HL 1.029 [0.959, 1.107] | new pooled 1.104 [1.029, 1.188] HL 1.056 [0.997, 1.121]
+w460 T4 (klF+kl460T) | probe_mix / snap | agentic (4 docs, rows -2.1%, base KL -2.3%) | old pooled 0.960 [0.930, 0.988] HL 0.954 [0.927, 1.004] | new pooled 0.960 [0.930, 0.996] HL 0.946 [0.915, 0.982] | CHANGES: HL
+w460 T4 (klF+kl460T) | probe_mix / snap | all (218 docs, rows -1.0%, base KL -0.8%) | old pooled 0.971 [0.941, 0.995] HL 0.994 [0.974, 1.019] | new pooled 0.971 [0.942, 0.997] HL 1.004 [0.982, 1.027]
+w460 T4 (klF+kl460T) | uniform / snap | general (114 docs, rows -0.0%, base KL -0.0%) | old pooled 1.136 [1.106, 1.166] HL 1.150 [1.122, 1.178] | new pooled 1.135 [1.106, 1.169] HL 1.149 [1.123, 1.179]
+w460 T4 (klF+kl460T) | uniform / snap | tools (100 docs, rows -5.9%, base KL -10.8%) | old pooled 1.144 [1.072, 1.219] HL 1.139 [1.076, 1.195] | new pooled 1.148 [1.082, 1.217] HL 1.122 [1.062, 1.182]
+w460 T4 (klF+kl460T) | uniform / snap | agentic (4 docs, rows -2.1%, base KL -2.3%) | old pooled 1.086 [1.029, 1.138] HL 1.099 [1.041, 1.139] | new pooled 1.091 [1.029, 1.144] HL 1.102 [0.995, 1.146] | CHANGES: HL
+w460 T4 (klF+kl460T) | uniform / snap | all (218 docs, rows -1.0%, base KL -0.8%) | old pooled 1.134 [1.108, 1.161] HL 1.144 [1.119, 1.170] | new pooled 1.134 [1.107, 1.165] HL 1.137 [1.111, 1.161]
+w460 T4 (klF+kl460T) | snap / uniform | general (114 docs, rows -0.0%, base KL -0.1%) | old pooled 0.880 [0.856, 0.902] HL 0.869 [0.848, 0.891] | new pooled 0.881 [0.858, 0.904] HL 0.870 [0.848, 0.891]
+w460 T4 (klF+kl460T) | snap / uniform | tools (100 docs, rows -5.9%, base KL -10.5%) | old pooled 0.874 [0.818, 0.931] HL 0.878 [0.834, 0.936] | new pooled 0.871 [0.818, 0.924] HL 0.892 [0.847, 0.943]
+w460 T4 (klF+kl460T) | snap / uniform | agentic (4 docs, rows -2.1%, base KL -1.9%) | old pooled 0.921 [0.879, 0.972] HL 0.910 [0.878, 0.961] | new pooled 0.917 [0.874, 0.972] HL 0.907 [0.872, 0.960]
+w460 T4 (klF+kl460T) | snap / uniform | all (218 docs, rows -1.0%, base KL -0.7%) | old pooled 0.882 [0.859, 0.903] HL 0.874 [0.852, 0.897] | new pooled 0.882 [0.861, 0.903] HL 0.879 [0.855, 0.900]
+w460 T4 (klF+kl460T) | probe_mix / uniform | general (114 docs, rows -0.0%, base KL -0.1%) | old pooled 0.849 [0.821, 0.871] HL 0.862 [0.844, 0.879] | new pooled 0.849 [0.824, 0.871] HL 0.862 [0.844, 0.880]
+w460 T4 (klF+kl460T) | probe_mix / uniform | tools (100 docs, rows -5.9%, base KL -10.5%) | old pooled 0.943 [0.900, 0.986] HL 0.922 [0.885, 0.971] | new pooled 0.961 [0.922, 1.005] HL 0.938 [0.892, 0.980] | CHANGES: pooled
+w460 T4 (klF+kl460T) | probe_mix / uniform | agentic (4 docs, rows -2.1%, base KL -1.9%) | old pooled 0.884 [0.844, 0.908] HL 0.872 [0.844, 0.910] | new pooled 0.881 [0.838, 0.905] HL 0.871 [0.832, 0.940]
+w460 T4 (klF+kl460T) | probe_mix / uniform | all (218 docs, rows -1.0%, base KL -0.7%) | old pooled 0.856 [0.832, 0.876] HL 0.881 [0.864, 0.899] | new pooled 0.856 [0.832, 0.876] HL 0.884 [0.866, 0.901]
+w464 27B recipes | r13g05 / root | general (976 docs, rows -0.0%, base KL -0.1%) | old pooled 0.977 [0.972, 0.982] HL 0.975 [0.974, 0.977] | new pooled 0.977 [0.972, 0.982] HL 0.975 [0.973, 0.977]
+w464 27B recipes | r13g05 / root | tools (575 docs, rows -3.9%, base KL -6.2%) | old pooled 0.970 [0.952, 0.993] HL 1.010 [1.000, 1.019] | new pooled 0.964 [0.946, 0.986] HL 1.007 [0.998, 1.014] | CHANGES: HL
+w464 27B recipes | r13g05 / root | all (1551 docs, rows -0.3%, base KL -0.3%) | old pooled 0.977 [0.972, 0.982] HL 0.982 [0.980, 0.984] | new pooled 0.977 [0.971, 0.982] HL 0.982 [0.980, 0.984]
+w464 27B recipes | root-swj-g050 / root | general (51 docs, rows -0.1%, base KL -0.1%) | old pooled 0.989 [0.985, 0.995] HL 0.988 [0.984, 0.992] | new pooled 0.989 [0.985, 0.995] HL 0.988 [0.984, 0.992]
+w464 27B recipes | root-swj-g050 / root | tools (310 docs, rows -4.1%, base KL -6.1%) | old pooled 0.983 [0.949, 1.019] HL 1.000 [0.990, 1.009] | new pooled 0.982 [0.948, 1.018] HL 0.996 [0.988, 1.005]
+w464 27B recipes | root-swj-g050 / root | all (361 docs, rows -2.1%, base KL -2.7%) | old pooled 0.987 [0.970, 1.002] HL 0.997 [0.990, 1.004] | new pooled 0.986 [0.969, 1.001] HL 0.994 [0.988, 1.001]
+w464 27B recipes | root-s1 / root | general (976 docs, rows -0.0%, base KL -0.1%) | old pooled 0.998 [0.963, 1.033] HL 0.994 [0.989, 0.999] | new pooled 0.998 [0.966, 1.031] HL 0.994 [0.988, 1.000] | CHANGES: HL
+w464 27B recipes | root-s1 / root | tools (575 docs, rows -3.9%, base KL -6.2%) | old pooled 0.902 [0.757, 1.073] HL 1.097 [1.055, 1.136] | new pooled 0.902 [0.760, 1.078] HL 1.101 [1.068, 1.138]
+w464 27B recipes | root-s1 / root | all (1551 docs, rows -0.3%, base KL -0.3%) | old pooled 0.995 [0.964, 1.029] HL 1.011 [1.002, 1.020] | new pooled 0.995 [0.963, 1.028] HL 1.012 [1.004, 1.020]
+w464 27B recipes | root-s2 / root | general (976 docs, rows -0.0%, base KL -0.1%) | old pooled 0.980 [0.943, 1.016] HL 0.996 [0.989, 1.002] | new pooled 0.980 [0.940, 1.016] HL 0.996 [0.990, 1.002]
+w464 27B recipes | root-s2 / root | tools (575 docs, rows -3.9%, base KL -6.2%) | old pooled 0.941 [0.850, 1.061] HL 1.049 [1.018, 1.086] | new pooled 0.931 [0.826, 1.050] HL 1.043 [1.013, 1.072]
+w464 27B recipes | root-s2 / root | all (1551 docs, rows -0.3%, base KL -0.3%) | old pooled 0.979 [0.938, 1.013] HL 1.006 [0.998, 1.014] | new pooled 0.979 [0.938, 1.014] HL 1.005 [0.998, 1.014]
+w464 27B recipes | r13g00 / root | general (51 docs, rows -0.1%, base KL -0.1%) | old pooled 0.992 [0.984, 1.000] HL 0.990 [0.982, 0.998] | new pooled 0.993 [0.985, 1.001] HL 0.990 [0.981, 0.998] | CHANGES: pooled
+w464 27B recipes | r13g00 / root | tools (310 docs, rows -4.1%, base KL -6.1%) | old pooled 0.989 [0.966, 1.017] HL 1.019 [1.007, 1.030] | new pooled 0.984 [0.959, 1.011] HL 1.017 [1.004, 1.028]
+w464 27B recipes | r13g00 / root | all (361 docs, rows -2.1%, base KL -2.7%) | old pooled 0.991 [0.980, 1.002] HL 1.013 [1.004, 1.022] | new pooled 0.989 [0.978, 1.000] HL 1.012 [1.003, 1.020]
+w464 27B seed 1 | s1-r13g05 / root-s1 | general (976 docs, rows -0.0%, base KL -0.0%) | old pooled 0.982 [0.977, 0.989] HL 0.975 [0.973, 0.977] | new pooled 0.982 [0.976, 0.989] HL 0.975 [0.973, 0.977]
+w464 27B seed 1 | s1-r13g05 / root-s1 | tools (575 docs, rows -3.9%, base KL -6.2%) | old pooled 0.992 [0.980, 1.004] HL 0.985 [0.978, 0.994] | new pooled 0.984 [0.973, 0.995] HL 0.981 [0.973, 0.990] | CHANGES: pooled
+w464 27B seed 1 | s1-r13g05 / root-s1 | all (1551 docs, rows -0.3%, base KL -0.2%) | old pooled 0.983 [0.977, 0.989] HL 0.977 [0.975, 0.979] | new pooled 0.982 [0.977, 0.988] HL 0.976 [0.974, 0.978]
+w500 27B loop | r13g05 / root | general (431 docs, rows -0.0%, base KL -0.0%) | old pooled 0.984 [0.971, 1.003] HL 0.973 [0.971, 0.976] | new pooled 0.984 [0.971, 1.002] HL 0.973 [0.970, 0.976]
+w500 27B loop | r13g05 / root | tools (480 docs, rows -4.0%, base KL -0.9%) | old pooled 1.010 [1.001, 1.018] HL 1.004 [0.996, 1.012] | new pooled 1.009 [1.001, 1.016] HL 1.003 [0.996, 1.011]
+w500 27B loop | r13g05 / root | agentic (48 docs, rows -1.3%, base KL -0.0%) | old pooled 0.973 [0.965, 0.982] HL 0.985 [0.972, 0.997] | new pooled 0.973 [0.965, 0.983] HL 0.985 [0.971, 0.998]
+w500 27B loop | r13g05 / root | all (959 docs, rows -0.7%, base KL -0.1%) | old pooled 0.985 [0.973, 1.001] HL 0.985 [0.981, 0.989] | new pooled 0.985 [0.973, 1.001] HL 0.985 [0.982, 0.988]
+w500 27B loop | w460stack / root | general (431 docs, rows -0.0%, base KL -0.0%) | old pooled 1.001 [0.971, 1.047] HL 0.970 [0.968, 0.973] | new pooled 1.001 [0.970, 1.049] HL 0.970 [0.968, 0.973]
+w500 27B loop | w460stack / root | tools (480 docs, rows -4.0%, base KL -0.9%) | old pooled 1.003 [0.994, 1.013] HL 1.001 [0.992, 1.009] | new pooled 1.002 [0.992, 1.011] HL 1.000 [0.993, 1.009]
+w500 27B loop | w460stack / root | agentic (48 docs, rows -1.3%, base KL -0.0%) | old pooled 0.985 [0.976, 0.997] HL 1.009 [0.998, 1.021] | new pooled 0.985 [0.976, 0.997] HL 1.009 [0.998, 1.021]
+w500 27B loop | w460stack / root | all (959 docs, rows -0.7%, base KL -0.1%) | old pooled 1.000 [0.973, 1.042] HL 0.983 [0.980, 0.987] | new pooled 1.000 [0.973, 1.042] HL 0.983 [0.980, 0.987]

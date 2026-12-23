@@ -1,0 +1,62 @@
+
+## own-tools (model-written): 99 documents (99 bootstrap units), 22453 scored tokens
+class | tokens | share of uniform KL | KL a token uniform / snap / probe_mix | probe_mix/snap | uniform/snap | top-1 differs from bf16 u / s / p
+first | 99 | 1% [1%, 2%] | 0.0769 / 0.0934 / 0.1380 | 1.477 [1.015, 2.019] | 0.824 [0.549, 1.248] | 4 / 7 / 7
+think | 12435 | 61% [54%, 69%] | 0.0383 / 0.0347 / 0.0358 | 1.033 [0.996, 1.072] | 1.106 [1.048, 1.163] | 759 / 724 / 738
+markup | 2024 | 0% [0%, 1%] | 0.0013 / 0.0010 / 0.0013 | 1.267 [0.732, 2.104] | 1.251 [0.734, 1.937] | 2 / 0 / 2
+name | 174 | 0% [0%, 0%] | 0.0000 / 0.0000 / 0.0000 | 0.663 [0.502, 1.156] | 0.380 [0.161, 1.504] | 0 / 0 / 0
+argname | 167 | 0% [0%, 0%] | 0.0003 / 0.0003 / 0.0007 | 2.136 [1.700, 4.868] | 0.962 [0.258, 3.404] | 0 / 0 / 0
+argval | 1031 | 1% [0%, 2%] | 0.0059 / 0.0059 / 0.0041 | 0.694 [0.232, 1.470] | 1.002 [0.433, 1.435] | 2 / 4 / 4
+text | 6424 | 36% [29%, 43%] | 0.0436 / 0.0365 / 0.0362 | 0.992 [0.937, 1.057] | 1.196 [1.147, 1.248] | 363 / 322 / 319
+end | 99 | 0% [0%, 1%] | 0.0238 / 0.0285 / 0.0305 | 1.073 [0.634, 1.595] | 0.836 [0.638, 1.098] | 1 / 4 / 4
+total probe_mix/snap: pooled 1.023 [0.989, 1.061], typical 1.051 [1.005, 1.105]; per-unit sd typical 0.476 / pooled 0.204; units for 5 %: 48-258, for 3 %: 129-703
+total uniform/snap: pooled 1.131 [1.089, 1.174], typical 1.102 [1.047, 1.159]; per-unit sd typical 0.658 / pooled 0.233; units for 5 %: 62-493, for 3 %: 168-1343
+total probe_mix/uniform: pooled 0.904 [0.874, 0.939], typical 0.960 [0.910, 1.023]; per-unit sd typical 0.466 / pooled 0.221; units for 5 %: 56-247, for 3 %: 152-672
+call/answer flips vs bf16, uniform: 3 of 99 (bf16 calls at 48; uniform calls where bf16 answers 2, answers where bf16 calls 1)
+call/answer flips vs bf16, snap: 4 of 99 (bf16 calls at 48; snap calls where bf16 answers 2, answers where bf16 calls 2)
+call/answer flips vs bf16, probe_mix: 5 of 99 (bf16 calls at 48; probe_mix calls where bf16 answers 1, answers where bf16 calls 4)
+
+## own-agent, 40 turns (model-written): 40 documents (31 bootstrap units), 4874 scored tokens
+class | tokens | share of uniform KL | KL a token uniform / snap / probe_mix | probe_mix/snap | uniform/snap | top-1 differs from bf16 u / s / p
+first | 40 | 3% [1%, 4%] | 0.0599 / 0.0413 / 0.0505 | 1.222 [1.029, 1.677] | 1.451 [1.016, 2.346] | 3 / 1 / 5
+think | 1794 | 54% [37%, 70%] | 0.0284 / 0.0261 / 0.0275 | 1.053 [0.993, 1.093] | 1.089 [1.037, 1.155] | 103 / 98 / 101
+markup | 1217 | 4% [2%, 5%] | 0.0028 / 0.0035 / 0.0023 | 0.658 [0.465, 0.956] | 0.804 [0.559, 1.163] | 3 / 4 / 5
+name | 104 | 2% [1%, 3%] | 0.0164 / 0.0083 / 0.0115 | 1.383 [0.864, 2.469] | 1.967 [1.254, 3.193] | 0 / 0 / 0
+argname | 49 | 0% [0%, 0%] | 0.0000 / 0.0000 / 0.0000 | 0.912 [0.506, 2.014] | 0.730 [0.244, 1.978] | 0 / 0 / 0
+argval | 1178 | 25% [14%, 41%] | 0.0202 / 0.0164 / 0.0201 | 1.230 [0.843, 2.159] | 1.232 [1.067, 1.547] | 26 / 34 / 26
+text | 452 | 11% [2%, 23%] | 0.0226 / 0.0205 / 0.0216 | 1.052 [0.969, 1.104] | 1.103 [1.010, 1.210] | 26 / 27 / 26
+end | 40 | 2% [0%, 3%] | 0.0363 / 0.0210 / 0.0176 | 0.835 [0.539, 1.631] | 1.726 [0.754, 2.218] | 1 / 2 / 1
+total probe_mix/snap: pooled 1.079 [0.977, 1.191], typical 1.044 [0.975, 1.150]; per-unit sd typical 0.249 / pooled 0.350; units for 5 %: 140-71, for 3 %: 381-193
+total uniform/snap: pooled 1.132 [1.083, 1.184], typical 1.138 [1.057, 1.224]; per-unit sd typical 0.249 / pooled 0.148; units for 5 %: 25-71, for 3 %: 68-192
+total probe_mix/uniform: pooled 0.953 [0.865, 1.041], typical 0.924 [0.865, 0.992]; per-unit sd typical 0.247 / pooled 0.325; units for 5 %: 121-70, for 3 %: 328-190
+call/answer flips vs bf16, uniform: 1 of 40 (bf16 calls at 25; uniform calls where bf16 answers 0, answers where bf16 calls 1)
+call/answer flips vs bf16, snap: 1 of 40 (bf16 calls at 25; snap calls where bf16 answers 1, answers where bf16 calls 0)
+call/answer flips vs bf16, probe_mix: 3 of 40 (bf16 calls at 25; probe_mix calls where bf16 answers 2, answers where bf16 calls 1)
+
+## foreign glaive + hermes (klF + kl460T): 78 documents (78 bootstrap units), 15818 scored tokens
+class | tokens | share of uniform KL | KL a token uniform / snap / probe_mix | probe_mix/snap | uniform/snap | top-1 differs from bf16 u / s / p
+first | 234 | 26% [22%, 31%] | 0.3230 / 0.2647 / 0.3167 | 1.196 [0.997, 1.452] | 1.220 [1.017, 1.444] | 34 / 37 / 34
+markup | 3791 | 4% [1%, 8%] | 0.0032 / 0.0029 / 0.0035 | 1.203 [0.531, 1.943] | 1.118 [0.701, 1.483] | 6 / 5 / 4
+name | 309 | 0% [0%, 0%] | 0.0007 / 0.0006 / 0.0014 | 2.592 [1.409, 3.656] | 1.342 [1.080, 1.976] | 1 / 1 / 1
+argname | 337 | 0% [0%, 1%] | 0.0032 / 0.0022 / 0.0028 | 1.257 [0.879, 1.850] | 1.460 [0.686, 2.156] | 0 / 0 / 0
+argval | 1376 | 2% [1%, 3%] | 0.0033 / 0.0028 / 0.0033 | 1.161 [0.909, 2.678] | 1.177 [0.735, 3.032] | 9 / 5 / 7
+text | 9537 | 63% [58%, 67%] | 0.0190 / 0.0174 / 0.0180 | 1.035 [0.986, 1.086] | 1.092 [1.046, 1.140] | 307 / 292 / 292
+end | 234 | 5% [3%, 6%] | 0.0588 / 0.0589 / 0.0571 | 0.969 [0.714, 1.326] | 0.998 [0.766, 1.319] | 11 / 11 / 13
+total probe_mix/snap: pooled 1.081 [1.014, 1.159], typical 1.051 [0.994, 1.112]; per-unit sd typical 0.429 / pooled 0.355; units for 5 %: 143-210, for 3 %: 390-571
+total uniform/snap: pooled 1.122 [1.056, 1.187], typical 1.084 [1.026, 1.145]; per-unit sd typical 0.346 / pooled 0.315; units for 5 %: 113-137, for 3 %: 308-371
+total probe_mix/uniform: pooled 0.964 [0.923, 1.011], typical 0.957 [0.912, 1.005]; per-unit sd typical 0.328 / pooled 0.245; units for 5 %: 69-123, for 3 %: 186-333
+call/answer flips vs bf16, uniform: 16 of 234 (bf16 calls at 94; uniform calls where bf16 answers 10, answers where bf16 calls 6)
+call/answer flips vs bf16, snap: 17 of 234 (bf16 calls at 94; snap calls where bf16 answers 11, answers where bf16 calls 6)
+call/answer flips vs bf16, probe_mix: 13 of 234 (bf16 calls at 94; probe_mix calls where bf16 answers 11, answers where bf16 calls 2)
+
+## when2call (klF + kl460T): 22 documents (22 bootstrap units), 532 scored tokens
+class | tokens | share of uniform KL | KL a token uniform / snap / probe_mix | probe_mix/snap | uniform/snap | top-1 differs from bf16 u / s / p
+first | 22 | 29% [17%, 41%] | 0.7188 / 0.2678 / 0.7171 | 2.677 [1.345, 4.725] | 2.684 [1.334, 4.658] | 4 / 3 / 5
+text | 488 | 53% [44%, 63%] | 0.0584 / 0.0565 / 0.0515 | 0.912 [0.748, 1.117] | 1.035 [0.919, 1.173] | 40 / 37 / 42
+end | 22 | 18% [13%, 23%] | 0.4312 / 0.3376 / 0.4566 | 1.353 [0.763, 2.319] | 1.277 [0.861, 1.977] | 10 / 8 / 10
+total probe_mix/snap: pooled 1.247 [0.969, 1.581], typical 1.115 [0.895, 1.375]; per-unit sd typical 0.574 / pooled 0.711; units for 5 %: 575-375, for 3 %: 1565-1021
+total uniform/snap: pooled 1.317 [1.059, 1.632], typical 1.324 [1.107, 1.579]; per-unit sd typical 0.511 / pooled 0.640; units for 5 %: 467-297, for 3 %: 1270-808
+total probe_mix/uniform: pooled 0.947 [0.816, 1.100], typical 0.858 [0.772, 0.974]; per-unit sd typical 0.431 / pooled 0.417; units for 5 %: 198-212, for 3 %: 538-576
+call/answer flips vs bf16, uniform: 4 of 22 (bf16 calls at 17; uniform calls where bf16 answers 4, answers where bf16 calls 0)
+call/answer flips vs bf16, snap: 3 of 22 (bf16 calls at 17; snap calls where bf16 answers 1, answers where bf16 calls 2)
+call/answer flips vs bf16, probe_mix: 4 of 22 (bf16 calls at 17; probe_mix calls where bf16 answers 3, answers where bf16 calls 1)
