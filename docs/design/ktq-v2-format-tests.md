@@ -1,6 +1,6 @@
 # KTQ-V2: things to test that need a format or kernel change
 
-- **Fixed requirement (user, 12-23): every V2 file must split over 4 cards (TP4).** Chain rings stay inside a quarter of the rows (`parts=4`).
+- **Fixed requirement (user, 12-23): every V2 file must split over 4 cards (TP4).** Chain rings stay inside a quarter of the rows (`parts=4`). Cost on whole 27B matrices: +.1 to +.4 % error; 1,024-row matrices (k / v) ~1.5 %, but they are .67 % of the weights, so no exception for them. **Idea (user, 12-23): small matrices need not be split at all.** Worth it where they stay whole anyway: MoE experts under expert parallelism can use full-length rings at no cost (not tested).
 
 Started 12-22 from the user's list. **The user plans a format change for KTQ-V2 (12-22), so needing one is not a point against an idea.** Judge each by KL, speed, live VRAM and encode time. What goes into the one new record is picked once, at the end, by the user and keptn. Gains are KL or error at equal size unless noted.
 
