@@ -1,0 +1,9 @@
+orig base MODEL=/hero/q27/w463/models/nemochonk-nano-95b/nemochonk-nano-95b-a7b-preview-ktq-v1-h385-g128-mtp2b-s98k.rad
+base-plug base PLUGHOME=/hero/q27/w509/plug/home
+dffn dffn PLUGHOME=/hero/q27/w509/plug/home
+gdp_out gdp_out 
+attn_qkv attn_qkv 
+attn_out attn_out 
+latent latent 
+floor16n-n base MODEL=/hero/q27/w465/rad/ref.rad BATCH=16
+floor16t-t all BATCH=16
