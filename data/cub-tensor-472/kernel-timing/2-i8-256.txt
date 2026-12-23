@@ -1,0 +1,55 @@
+gemm_iq8r_nt_m16 / gemm_iq8r_tiled / had_quant_act_i8g
+shape         N      K     M  mode        us_med
+gdn_qkv   10240   5120     1  g256          90.8   quant     10.2
+gdn_qkv   10240   5120     4  g256          91.0   quant      9.9
+gdn_qkv   10240   5120     8  g256          91.2   quant     10.1
+gdn_qkv   10240   5120    32  g256          93.5   quant     10.1
+gdn_qkv   10240   5120   512  g256         242.3   quant     18.5
+gdn_qkv   10240   5120  2048  g256        1024.8   quant     40.9
+gdn_z      6144   5120     1  g256          58.1   quant     10.2
+gdn_z      6144   5120     4  g256          58.2   quant     10.0
+gdn_z      6144   5120     8  g256          58.2   quant     10.0
+gdn_z      6144   5120    32  g256          60.6   quant     10.0
+gdn_z      6144   5120   512  g256         155.6   quant     18.4
+gdn_z      6144   5120  2048  g256         583.6   quant     43.0
+gdn_out    5120   6144     1  g256          58.2   quant     10.3
+gdn_out    5120   6144     4  g256          58.3   quant     10.0
+gdn_out    5120   6144     8  g256          58.4   quant     10.0
+gdn_out    5120   6144    32  g256          63.2   quant     10.0
+gdn_out    5120   6144   512  g256         159.5   quant     20.0
+gdn_out    5120   6144  2048  g256         588.7   quant     49.1
+gate_up   34816   5120     1  g256         287.5   quant     10.1
+gate_up   34816   5120     4  g256         287.9   quant      9.8
+gate_up   34816   5120     8  g256         288.0   quant      9.8
+gate_up   34816   5120    32  g256         293.5   quant      9.9
+gate_up   34816   5120   512  g256         837.0   quant     18.2
+gate_up   34816   5120  2048  g256        3518.6   quant     46.5
+down       5120  17408     1  g256         148.7   quant     14.1
+down       5120  17408     4  g256         148.4   quant     13.8
+down       5120  17408     8  g256         148.6   quant     13.6
+down       5120  17408    32  g256         159.7   quant     13.8
+down       5120  17408   512  g256         408.3   quant     38.2
+down       5120  17408  2048  g256        1728.1   quant    191.1
+attn_qg   12288   5120     1  g256         107.4   quant     10.4
+attn_qg   12288   5120     4  g256         107.4   quant     10.0
+attn_qg   12288   5120     8  g256         107.5   quant      9.9
+attn_qg   12288   5120    32  g256         109.5   quant     10.0
+attn_qg   12288   5120   512  g256         288.0   quant     18.3
+attn_qg   12288   5120  2048  g256        1209.5   quant     42.3
+attn_k     1024   5120     1  g256          17.4   quant     10.5
+attn_k     1024   5120     4  g256          17.1   quant     10.1
+attn_k     1024   5120     8  g256          17.2   quant      9.9
+attn_k     1024   5120    32  g256          17.4   quant     10.1
+attn_k     1024   5120   512  g256          45.2   quant     18.4
+attn_k     1024   5120  2048  g256         110.5   quant     43.6
+attn_o     5120   6144     1  g256          58.4   quant     10.5
+attn_o     5120   6144     4  g256          58.4   quant     10.1
+attn_o     5120   6144     8  g256          58.3   quant     10.0
+attn_o     5120   6144    32  g256          62.1   quant     10.1
+attn_o     5120   6144   512  g256         155.2   quant     20.2
+attn_o     5120   6144  2048  g256         591.8   quant     49.2
+gemm_iq8r_nt_m16 / gemm_iq8r_tiled / had_quant_act_i8g
+shape         N      K     M  mode        us_med
+head     248320   5120     1  g256        2005.1   quant     11.5
+head     248320   5120     4  g256        2019.8   quant     10.3
+head     248320   5120     8  g256        2046.9   quant      9.6

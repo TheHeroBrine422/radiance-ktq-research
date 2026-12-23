@@ -1,0 +1,49 @@
+ktqi 0.4.0 -- KTQ's dense linear (ktqi_dense) and MoE ops on gfx1201: any rate in 1/8 steps, mad, f16 WMMA, A8 two-pass prefill on mad (build nogit); device AMD Radeon AI PRO R9700 gfx1201; rate K7.5 cub, a / y bf16, 11 reps
+shape         N      K     M  mode        us_med     us_min TFLOP/s
+gate_up   34816   5120     1  f16          286.4      285.2     1.2  y 38eed01c96e3610f
+gate_up   34816   5120     4  f16          289.6      286.9     4.9  y e5cf6a807a4dbf24
+gate_up   34816   5120     8  f16          300.1      294.8     9.5  y 1fc58298668cff9d
+gate_up   34816   5120    32  f16          332.6      326.3    34.3  y 99863efe5092e608
+gate_up   34816   5120   512  f16         2361.3     2343.9    77.3  y bfe62984062fac1a
+gate_up   34816   5120  2048  f16         7240.3     7073.6   100.8  y 21df6998d2801500
+down       5120  17408     1  f16          162.8      147.5     1.1  y dcf13bf6ae6b6a34
+down       5120  17408     4  f16          153.0      152.6     4.7  y 137c4a452a03ae8d
+down       5120  17408     8  f16          156.4      156.0     9.1  y 78537565b09c5923
+down       5120  17408    32  f16          167.3      166.5    34.1  y 8bcd34abd4ae3054
+down       5120  17408   512  f16         1219.9     1215.6    74.8  y e52e009697981dcc
+down       5120  17408  2048  f16         3658.1     3572.6    99.8  y db89e8b51eba6fa5
+gdn_qkv   10240   5120     1  f16           91.3       85.5     1.1  y 84a14930a4af966e
+gdn_qkv   10240   5120     4  f16           95.4       94.6     4.4  y c128f86d2595bc8d
+gdn_qkv   10240   5120     8  f16           97.2       96.4     8.6  y d90658db6e18744e
+gdn_qkv   10240   5120    32  f16          104.7      103.1    32.0  y f5ae12770ca55075
+gdn_qkv   10240   5120   512  f16          671.8      668.1    79.9  y fe819f0c4a5e4009
+gdn_qkv   10240   5120  2048  f16         2048.1     1957.9   104.9  y 2e437c66bcafc90c
+gdn_z      6144   5120     1  f16           61.4       59.2     1.0  y 29fa9f2b7b76c429
+gdn_z      6144   5120     4  f16           63.0       62.6     4.0  y 8e2e0c99f7a94af5
+gdn_z      6144   5120     8  f16           66.4       65.7     7.6  y a57c162a6ab2263d
+gdn_z      6144   5120    32  f16           74.9       73.9    26.9  y bebb2367f526de39
+gdn_z      6144   5120   512  f16          398.9      395.6    80.8  y 7f3faa3fd7e83028
+gdn_z      6144   5120  2048  f16         1228.8     1197.3   104.9  y 1066a2c15b6b3e31
+attn_qg   12288   5120     1  f16          107.8      104.2     1.2  y 65c1b2a6d62cb53c
+attn_qg   12288   5120     4  f16          111.0      110.4     4.5  y e3460330d9f1f049
+attn_qg   12288   5120     8  f16          112.5      111.9     8.9  y b2b56bd51f319e89
+attn_qg   12288   5120    32  f16          122.0      120.6    33.0  y 1944244a80236c37
+attn_qg   12288   5120   512  f16          807.6      798.6    79.8  y f1ceafdc5f2c1d1c
+attn_qg   12288   5120  2048  f16         2473.6     2317.7   104.2  y f10dace6d01d3b67
+attn_k     1024   5120     1  f16           22.0       21.6     0.5  y 3f7cd04cc791a0ee
+attn_k     1024   5120     4  f16           22.2       21.9     1.9  y 4991ebb98fcaba8b
+attn_k     1024   5120     8  f16           23.0       22.8     3.7  y 9f2ecfee7e760a3d
+attn_k     1024   5120    32  f16           30.0       29.5    11.2  y eaf6083b96aab39f
+attn_k     1024   5120   512  f16          104.8      102.0    51.2  y 5ca463a25837b647
+attn_k     1024   5120  2048  f16          253.4      251.4    84.7  y b83f779f8b42edef
+attn_o     5120   6144     1  f16           62.0       61.8     1.0  y 7901e59fac6f13d9
+attn_o     5120   6144     4  f16           63.5       63.2     4.0  y ffb8867d5d46b1e6
+attn_o     5120   6144     8  f16           66.4       65.8     7.6  y 27424d023f753e54
+attn_o     5120   6144    32  f16           74.8       74.1    26.9  y a0568659cf8d5d3f
+attn_o     5120   6144   512  f16          407.1      402.6    79.1  y 1e4f426843867f42
+attn_o     5120   6144  2048  f16         1229.9     1209.1   104.8  y 2bbb0ea615ebe114
+ktqi 0.4.0 -- KTQ's dense linear (ktqi_dense) and MoE ops on gfx1201: any rate in 1/8 steps, mad, f16 WMMA, A8 two-pass prefill on mad (build nogit); device AMD Radeon AI PRO R9700 gfx1201; rate K7.5 cub, a / y bf16, 11 reps
+shape         N      K     M  mode        us_med     us_min TFLOP/s
+head     248320   5120     1  f16         1999.2     1975.4     1.3  y c4f05ab48fcd6335
+head     248320   5120     4  f16         2015.6     2008.1     5.0  y 19118b5d5c891bc2
+head     248320   5120     8  f16         2072.2     2067.5     9.8  y 8088dd7a82b1bdab
