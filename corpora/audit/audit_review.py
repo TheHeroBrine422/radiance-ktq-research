@@ -325,13 +325,17 @@ def main():
     ap.add_argument("--timeout", type=int, default=900)
     ap.add_argument("--limit", type=int, default=0,
                     help="smoke only: review at most N unfinished chunks; omit for the full pass")
+    ap.add_argument("--prompt-file", default="", help="use this system prompt instead of the built-in one (same card schema)")
     ap.add_argument("--stop-file", default="", help="default: OUT/STOP; checked between chunks")
     ap.add_argument("--chunk-ids", default="", help="comma-separated chunk ids to review")
     ap.add_argument("--max-transport-errors", type=int, default=3,
                     help="lead 12-01: this many CONSECUTIVE transport failures (endpoint down / refused / timeout) pause "
                          "the run instead of burning through the manifest (11-30: 726 chunks failed in seconds)")
     a = ap.parse_args()
-    a.concurrency = max(1, min(6, a.concurrency))
+    a.concurrency = max(1, min(8, a.concurrency))
+    if a.prompt_file:
+        global SYSTEM_PROMPT
+        SYSTEM_PROMPT = open(a.prompt_file, encoding="utf-8").read()
     stop_file = a.stop_file or os.path.join(a.out, "STOP")
     stop_event = threading.Event()
     signal.signal(signal.SIGTERM, lambda *_: stop_event.set())

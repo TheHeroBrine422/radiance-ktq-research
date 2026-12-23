@@ -8,7 +8,7 @@ Qwen tokenizer); calibrate against a sample with XCORP_TOKENIZER if available. O
 """
 import argparse, collections, glob, importlib.util, json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
-PISESS_PATH = os.path.join(HERE, "pisess.py")
+PISESS_PATH = os.path.join(HERE, "..", "xcorp", "pisess.py")   # moved in the 12-03 reorganization
 
 
 def texts(c):

@@ -25,7 +25,7 @@ script directory is first on sys.path).
 import argparse, collections, glob, hashlib, importlib.util, json, math, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PISESS_PATH = os.path.join(HERE, "pisess.py")
+PISESS_PATH = os.path.join(HERE, "..", "xcorp", "pisess.py")   # moved in the 12-03 reorganization
 
 
 def load_pisess():

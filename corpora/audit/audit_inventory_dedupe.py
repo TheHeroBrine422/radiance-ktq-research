@@ -7,7 +7,7 @@ No session text is printed or sent anywhere.
 """
 import argparse, collections, glob, hashlib, importlib.util, json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
-PISESS_PATH = os.path.join(HERE, "pisess.py")
+PISESS_PATH = os.path.join(HERE, "..", "xcorp", "pisess.py")   # moved in the 12-03 reorganization
 
 
 def category(root, path):
