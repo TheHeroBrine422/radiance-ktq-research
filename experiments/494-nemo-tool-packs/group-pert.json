@@ -1,0 +1,7 @@
+{"id": "w510-pert", "owner": "w510", "run": "w510", "note": "nemo-tools golden: the noise floor as w492 took it (two 0.1 % weight perturbations), then the table", "class": "normal",
+ "defaults": {"cwd": "/hero/q27/w510"},
+ "steps": [{"name": "buildA", "cmd": "bash code/pert510.sh build A", "cards": 0, "cores": 8, "ram_gb": 16, "disk_gb": 70, "minutes": 6, "limit": 30, "outputs": []},
+           {"name": "readA", "cmd": "bash code/pert510.sh read A", "cards": 2, "vram_gb": 31, "ram_gb": 20, "minutes": 6, "after": ["buildA"], "outputs": ["reads/pertA.json.rows"]},
+           {"name": "buildB", "cmd": "bash code/pert510.sh build B", "cards": 0, "cores": 8, "ram_gb": 24, "disk_gb": 85, "minutes": 15, "limit": 45, "after": ["readA"], "outputs": []},
+           {"name": "readB", "cmd": "bash code/pert510.sh read B", "cards": 2, "vram_gb": 31, "ram_gb": 20, "minutes": 6, "after": ["buildB"], "outputs": ["reads/pertB.json.rows"]},
+           {"name": "table", "cmd": "cd code && python3 floor510.py /hero/q27/w510 > ../floor-pert.md.part && mv ../floor-pert.md.part ../floor-pert.md", "cards": 0, "ram_gb": 4, "minutes": 3, "after": ["readB"], "outputs": ["floor-pert.md"]}]}

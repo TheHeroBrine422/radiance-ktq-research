@@ -1,0 +1,6 @@
+{"id": "w510-gold", "owner": "w510", "run": "w510", "note": "nemochonk-written tool turns: bf16 golden (ref.rad) + floor reads at two other chunk sizes, then the floor table", "class": "normal",
+ "defaults": {"cwd": "/hero/q27/w510", "vram_gb": 31, "ram_gb": 20, "cards": 2},
+ "steps": [{"name": "record", "cmd": "bash code/job510.sh record", "minutes": 9, "outputs": ["golden/gen.u8.model", "golden/kld.json"]},
+           {"name": "floor2048", "cmd": "bash code/job510.sh floor2048", "minutes": 9, "after": ["record"], "outputs": ["reads/floor2048.json.rows"]},
+           {"name": "floor1024", "cmd": "bash code/job510.sh floor1024", "minutes": 10, "after": ["record"], "outputs": ["reads/floor1024.json.rows"]},
+           {"name": "table", "cmd": "cd code && python3 floor510.py /hero/q27/w510 > ../floor.md.part && mv ../floor.md.part ../floor.md", "cards": 0, "vram_gb": 0, "ram_gb": 4, "minutes": 3, "after": ["floor2048", "floor1024"], "outputs": ["floor.md"]}]}
