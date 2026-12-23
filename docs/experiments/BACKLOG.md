@@ -100,6 +100,7 @@ sweep's proposals (`rad-local/workers/out/w251.md` §1A); they are not in v4.md 
 
 ## Allocation & search
 - **Eighth steps in the V2 allocation menu (user, 12-23, later):** V1's ladder has 1/8 steps up to K 5; the DW maps (#467) choose in quarter steps and compare with V1's map rounded to them. Once DW is confirmed: same measured curves, choose in eighths, judge against quarters at equal bytes. Costs only encodes of the chosen codes and one read a map. Quarter steps are the minimum (user). Evidence: snapping V1's shipped pick to quarters cost +3.2 / +0.9 / +4.3 % (#297 A1).
+- **DW as the start of a search (user, 12-23):** first version = a second probe round centred on the DW map (runs in #467, K 2.5). If that still gains: V1's search loop (propose swaps, read KL, keep) started from DW instead of uniform, in eighths, with a fixed budget (10 / 30 / 100 card-h curve), so users can choose how much time to spend.
 - **Uncertainty-targeted probes** · old BACKLOG:757-760 (user 11-15). Bootstrap the consensus / curve model → per-tensor K band; ± probes at
   fixed size where the band is wide. Status: open, low (V4 search).
 - **QAD-aware search (V3.2 question)** · old BACKLOG:493-496. Re-price sensitivities after healing; weight QAD lr by M1 sensitivity. Inputs from the
