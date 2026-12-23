@@ -1,0 +1,4 @@
+K 2: mad L16 rel 0.9990, step/rms 1.0173; code_scale: n8 2^14 1.010  mad 2^14 0.992  pkb 2^14 1.011  n8 2^16 1.028  mad 2^16 1.008  pkb 2^16 1.009
+K 2.5: mad L16 rel 1.0050, step/rms 1.0395; code_scale: n8 2^14 1.013  mad 2^14 1.004  pkb 2^14 1.015  n8 2^16 1.015  mad 2^16 1.001  pkb 2^16 1.012
+K 3: mad L16 rel 1.0064, step/rms 1.0590; code_scale: n8 2^14 1.023  mad 2^14 1.016  pkb 2^14 1.024  n8 2^16 1.022  mad 2^16 1.008  pkb 2^16 1.014
+K 4: mad L16 rel 0.9838, step/rms 1.1098; code_scale: n8 2^14 1.034  mad 2^14 1.023  pkb 2^14 1.030  n8 2^16 1.034  mad 2^16 1.025  pkb 2^16 1.028
