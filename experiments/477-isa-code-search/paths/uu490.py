@@ -56,7 +56,7 @@ def readuu(ex, K, L, lm):
         f = [f"r/p3.L{L}M{lm}-{c}@{K}@{i}" for i in range(0, n, 8)]
         if all(map(os.path.exists, f)): o.append(f"over {c} {ci([(x, json.load(open(p))['res'][0]['D'][0]) for x, p in zip(d, f)])}")
     f = [f"r/p3.L20M{lm}-uu@{K}@{i}" for i in range(0, n, 8)]
-    if L > 20: o.append("over uu L20 " + ci([(x, json.load(open(p))["res"][0]["D"][0]) for x, p in zip(d, f)]))
+    if L > 20 and all(os.path.exists(q) for q in f): o.append("over uu L20 " + ci([(x, json.load(open(p))["res"][0]["D"][0]) for x, p in zip(d, f)]))
     if os.path.exists(f"r/p3.mad-L16@{K}@0"):
         J = [json.load(open(f"r/p3.mad-L16@{K}@{i}")) for i in range(0, n, 16)]; q = min(range(len(J[0]["res"])), key=lambda q: sum(sum(j["res"][q]["D"]) for j in J)); B = [sum(J[i // 16]["res"][q]["D"][i % 16:i % 16 + 8]) / 8 for i in range(0, n, 8)]; o.insert(0, f"over exact L16 mad {ci(list(zip(d, B)))}")
     say(f"uu read K {K} L{L} 2^{lm}: " + "; ".join(o))

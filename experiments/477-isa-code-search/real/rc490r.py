@@ -51,8 +51,8 @@ if __name__ == "__main__":
             for i, (k, name, l, p) in enumerate(L):
                 if float(k) != K: continue
                 f = f"{out}/{name}-K{K:g}.f32"; V = 2 if ";" in p else 1; v = table(p, int(l), f); assert len(v) == V << int(l) and v.std() > 0; v = v.reshape(V, -1); v = (v - v.mean(1, keepdims=True)); v = v / v.std(); v.astype(np.float32).tofile(f)
-                A.append(dict(K=K, name=name, L=int(l), V=V, ring=8, tab=f, iid=iid[f"{K:g}|{name}"]))
+                A.append(dict(K=K, name=name, L=int(l), V=V, ring=1 if int(l) == 16 else 8, tab=f, iid=iid[f"{K:g}|{name}"]))
         json.dump(A, open(out + "/arms.json", "w"))
         def one(a): subprocess.run([sys.executable, __file__, "job", str(a[0]), a[1], str(a[2]), out], stdout=subprocess.DEVNULL, stderr=open(out + "/err", "a"))
-        with ThreadPoolExecutor(int(sys.argv[3])) as ex: list(ex.map(one, sorted([(l, t, K) for l, t in rc484.T[:n] for K in KS], key=lambda a: "ffn" not in a[1])))
+        with ThreadPoolExecutor(int(sys.argv[3])) as ex: list(ex.map(one, sorted([(l, t, K) for l, t in rc484.T[:n] if t not in os.environ.get("RC_SKIP", "").split(",") for K in KS], key=lambda a: "ffn" not in a[1])))
         report(out); print("RCRDONE")
