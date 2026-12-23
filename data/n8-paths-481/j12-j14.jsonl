@@ -1,0 +1,138 @@
+{"run": [0, 2.5, 1, "v1", 0], "tensor": "10.linear_attn.in_proj_z", "err": 0.0027863, "other": -1.0, "g": 0.760383, "sec": 27.9}
+{"run": [1, 2.5, 1, "v1", 0], "tensor": "63.self_attn.o_proj", "err": 0.004892486, "other": -1.0, "g": 0.758394, "sec": 32.4}
+{"run": [0, 2.5, 1, "mad", 16384], "tensor": "10.linear_attn.in_proj_z", "err": 0.002714768, "other": -1.0, "g": 0.760383, "sec": 36.8}
+{"run": [1, 2.5, 1, "mad", 16384], "tensor": "63.self_attn.o_proj", "err": 0.004766747, "other": -1.0, "g": 0.758394, "sec": 45.1}
+{"run": [0, 2.5, 1, "n8", 16384], "tensor": "10.linear_attn.in_proj_z", "err": 0.002719706, "other": 0.002770835, "g": 0.710057, "sec": 43.7}
+{"run": [1, 2.5, 1, "n8", 16384], "tensor": "63.self_attn.o_proj", "err": 0.004778874, "other": 0.004836371, "g": 0.708199, "sec": 46.6}
+{"run": [0, 2.5, 1, "n8", 65536], "tensor": "10.linear_attn.in_proj_z", "err": 0.002664208, "other": 0.002714604, "g": 0.710057, "sec": 153.4}
+{"run": [0, 2.5, 0, "v1", 0], "tensor": "10.linear_attn.in_proj_z", "err": 0.002865098, "other": -1.0, "g": 0.760383, "sec": 4.8}
+{"run": [0, 2.5, 0, "mad", 16384], "tensor": "10.linear_attn.in_proj_z", "err": 0.002793307, "other": -1.0, "g": 0.760383, "sec": 27.2}
+{"run": [0, 2.5, 0, "n8", 16384], "tensor": "10.linear_attn.in_proj_z", "err": 0.002800073, "other": 0.002848749, "g": 0.710057, "sec": 30.8}
+{"run": [1, 2.5, 1, "n8", 65536], "tensor": "63.self_attn.o_proj", "err": 0.004680278, "other": 0.004737783, "g": 0.708199, "sec": 183.8}
+{"run": [1, 2.5, 0, "v1", 0], "tensor": "63.self_attn.o_proj", "err": 0.005065611, "other": -1.0, "g": 0.758394, "sec": 5.0}
+{"run": [0, 3, 1, "v1", 0], "tensor": "10.linear_attn.in_proj_z", "err": 0.001389737, "other": -1.0, "g": 0.748744, "sec": 18.7}
+{"run": [1, 2.5, 0, "mad", 16384], "tensor": "63.self_attn.o_proj", "err": 0.004934579, "other": -1.0, "g": 0.758394, "sec": 32.0}
+{"run": [0, 3, 1, "mad", 16384], "tensor": "10.linear_attn.in_proj_z", "err": 0.001350851, "other": -1.0, "g": 0.748744, "sec": 35.7}
+{"run": [1, 2.5, 0, "n8", 16384], "tensor": "63.self_attn.o_proj", "err": 0.004941264, "other": 0.004998544, "g": 0.708199, "sec": 36.2}
+{"run": [0, 3, 1, "n8", 16384], "tensor": "10.linear_attn.in_proj_z", "err": 0.001344085, "other": 0.001399476, "g": 0.658779, "sec": 40.4}
+{"run": [0, 3, 0, "v1", 0], "tensor": "10.linear_attn.in_proj_z", "err": 0.001428649, "other": -1.0, "g": 0.748744, "sec": 4.7}
+{"run": [1, 3, 1, "v1", 0], "tensor": "63.self_attn.o_proj", "err": 0.002428998, "other": -1.0, "g": 0.746332, "sec": 21.7}
+{"run": [0, 3, 0, "mad", 16384], "tensor": "10.linear_attn.in_proj_z", "err": 0.001390149, "other": -1.0, "g": 0.748744, "sec": 28.1}
+{"run": [1, 3, 1, "mad", 16384], "tensor": "63.self_attn.o_proj", "err": 0.002361536, "other": -1.0, "g": 0.746332, "sec": 42.3}
+{"run": [0, 3, 0, "n8", 16384], "tensor": "10.linear_attn.in_proj_z", "err": 0.00138119, "other": 0.00143848, "g": 0.658779, "sec": 32.6}
+{"run": [2, 2.5, 1, "v1", 0], "tensor": "2.linear_attn.in_proj_qkv", "err": 0.003407783, "other": -1.0, "g": 0.757617, "sec": 27.6}
+{"run": [1, 3, 1, "n8", 16384], "tensor": "63.self_attn.o_proj", "err": 0.002350836, "other": 0.002415879, "g": 0.656657, "sec": 47.7}
+{"run": [1, 3, 0, "v1", 0], "tensor": "63.self_attn.o_proj", "err": 0.002515784, "other": -1.0, "g": 0.746332, "sec": 4.9}
+{"run": [2, 2.5, 1, "mad", 16384], "tensor": "2.linear_attn.in_proj_qkv", "err": 0.003317301, "other": -1.0, "g": 0.757617, "sec": 36.1}
+{"run": [1, 3, 0, "mad", 16384], "tensor": "63.self_attn.o_proj", "err": 0.002442147, "other": -1.0, "g": 0.746332, "sec": 33.0}
+{"run": [2, 2.5, 1, "n8", 16384], "tensor": "2.linear_attn.in_proj_qkv", "err": 0.003323707, "other": 0.003372479, "g": 0.707474, "sec": 39.5}
+{"run": [1, 3, 0, "n8", 16384], "tensor": "63.self_attn.o_proj", "err": 0.002430138, "other": 0.002494923, "g": 0.656657, "sec": 38.3}
+{"run": [3, 2.5, 1, "v1", 0], "tensor": "11.self_attn.k_proj", "err": 0.004556328, "other": -1.0, "g": 0.758436, "sec": 27.6}
+{"run": [3, 2.5, 1, "mad", 16384], "tensor": "11.self_attn.k_proj", "err": 0.004442726, "other": -1.0, "g": 0.758436, "sec": 35.8}
+{"run": [3, 2.5, 1, "n8", 16384], "tensor": "11.self_attn.k_proj", "err": 0.004460471, "other": 0.004530916, "g": 0.708239, "sec": 39.5}
+{"run": [2, 2.5, 1, "n8", 65536], "tensor": "2.linear_attn.in_proj_qkv", "err": 0.003255468, "other": 0.003301451, "g": 0.707474, "sec": 153.6}
+{"run": [2, 2.5, 0, "v1", 0], "tensor": "2.linear_attn.in_proj_qkv", "err": 0.003531049, "other": -1.0, "g": 0.757617, "sec": 4.7}
+{"run": [2, 2.5, 0, "mad", 16384], "tensor": "2.linear_attn.in_proj_qkv", "err": 0.003435577, "other": -1.0, "g": 0.757617, "sec": 27.1}
+{"run": [2, 2.5, 0, "n8", 16384], "tensor": "2.linear_attn.in_proj_qkv", "err": 0.003440684, "other": 0.003491684, "g": 0.707474, "sec": 30.7}
+{"run": [2, 3, 1, "v1", 0], "tensor": "2.linear_attn.in_proj_qkv", "err": 0.001688935, "other": -1.0, "g": 0.745298, "sec": 18.6}
+{"run": [3, 2.5, 1, "n8", 65536], "tensor": "11.self_attn.k_proj", "err": 0.004359921, "other": 0.004430172, "g": 0.708239, "sec": 153.9}
+{"run": [3, 2.5, 0, "v1", 0], "tensor": "11.self_attn.k_proj", "err": 0.004968211, "other": -1.0, "g": 0.758436, "sec": 4.7}
+{"run": [2, 3, 1, "mad", 16384], "tensor": "2.linear_attn.in_proj_qkv", "err": 0.001641677, "other": -1.0, "g": 0.745298, "sec": 35.6}
+{"run": [3, 2.5, 0, "mad", 16384], "tensor": "11.self_attn.k_proj", "err": 0.004826461, "other": -1.0, "g": 0.758436, "sec": 27.1}
+{"run": [2, 3, 1, "n8", 16384], "tensor": "2.linear_attn.in_proj_qkv", "err": 0.001631658, "other": 0.001683734, "g": 0.655748, "sec": 40.5}
+{"run": [2, 3, 0, "v1", 0], "tensor": "2.linear_attn.in_proj_qkv", "err": 0.001748613, "other": -1.0, "g": 0.745298, "sec": 5.0}
+{"run": [3, 2.5, 0, "n8", 16384], "tensor": "11.self_attn.k_proj", "err": 0.004850017, "other": 0.004920357, "g": 0.708239, "sec": 31.0}
+{"run": [3, 3, 1, "v1", 0], "tensor": "11.self_attn.k_proj", "err": 0.002266709, "other": -1.0, "g": 0.743273, "sec": 18.7}
+{"run": [2, 3, 0, "mad", 16384], "tensor": "2.linear_attn.in_proj_qkv", "err": 0.001696556, "other": -1.0, "g": 0.745298, "sec": 28.5}
+{"run": [2, 3, 0, "n8", 16384], "tensor": "2.linear_attn.in_proj_qkv", "err": 0.001686627, "other": 0.001739475, "g": 0.655748, "sec": 32.7}
+{"run": [3, 3, 1, "mad", 16384], "tensor": "11.self_attn.k_proj", "err": 0.002205874, "other": -1.0, "g": 0.743273, "sec": 35.9}
+{"run": [4, 2.5, 1, "v1", 0], "tensor": "50.linear_attn.out_proj", "err": 0.0165136, "other": -1.0, "g": 0.761072, "sec": 32.2}
+{"run": [3, 3, 1, "n8", 16384], "tensor": "11.self_attn.k_proj", "err": 0.002196799, "other": 0.002272571, "g": 0.653966, "sec": 40.1}
+{"run": [3, 3, 0, "v1", 0], "tensor": "11.self_attn.k_proj", "err": 0.002463987, "other": -1.0, "g": 0.743273, "sec": 4.6}
+{"run": [4, 2.5, 1, "mad", 16384], "tensor": "50.linear_attn.out_proj", "err": 0.01609105, "other": -1.0, "g": 0.761072, "sec": 43.9}
+{"run": [3, 3, 0, "mad", 16384], "tensor": "11.self_attn.k_proj", "err": 0.002395171, "other": -1.0, "g": 0.743273, "sec": 29.2}
+{"run": [3, 3, 0, "n8", 16384], "tensor": "11.self_attn.k_proj", "err": 0.002378135, "other": 0.002459937, "g": 0.653966, "sec": 33.5}
+{"run": [5, 2.5, 1, "v1", 0], "tensor": "62.mlp.gate_proj", "err": 0.003904957, "other": -1.0, "g": 0.756932, "sec": 27.8}
+{"run": [5, 2.5, 1, "mad", 16384], "tensor": "62.mlp.gate_proj", "err": 0.003803896, "other": -1.0, "g": 0.756932, "sec": 36.2}
+{"run": [4, 2.5, 1, "n8", 16384], "tensor": "50.linear_attn.out_proj", "err": 0.01613137, "other": 0.01621378, "g": 0.710701, "sec": 47.6}
+{"run": [4, 2.5, 0, "v1", 0], "tensor": "50.linear_attn.out_proj", "err": 0.01711851, "other": -1.0, "g": 0.761072, "sec": 7.8}
+{"run": [4, 2.5, 0, "mad", 16384], "tensor": "50.linear_attn.out_proj", "err": 0.01667391, "other": -1.0, "g": 0.761072, "sec": 32.9}
+{"run": [4, 2.5, 0, "n8", 16384], "tensor": "50.linear_attn.out_proj", "err": 0.01670223, "other": 0.01678635, "g": 0.710701, "sec": 37.4}
+{"run": [4, 3, 1, "v1", 0], "tensor": "50.linear_attn.out_proj", "err": 0.008240121, "other": -1.0, "g": 0.749138, "sec": 24.5}
+{"run": [4, 3, 1, "mad", 16384], "tensor": "50.linear_attn.out_proj", "err": 0.008012684, "other": -1.0, "g": 0.749138, "sec": 43.0}
+{"run": [4, 3, 1, "n8", 16384], "tensor": "50.linear_attn.out_proj", "err": 0.007983967, "other": 0.008078813, "g": 0.659126, "sec": 48.6}
+{"run": [4, 3, 0, "v1", 0], "tensor": "50.linear_attn.out_proj", "err": 0.008542101, "other": -1.0, "g": 0.749138, "sec": 7.8}
+{"run": [4, 3, 0, "mad", 16384], "tensor": "50.linear_attn.out_proj", "err": 0.008304937, "other": -1.0, "g": 0.749138, "sec": 35.3}
+{"run": [4, 3, 0, "n8", 16384], "tensor": "50.linear_attn.out_proj", "err": 0.008261783, "other": 0.008358983, "g": 0.659126, "sec": 40.1}
+{"run": [4, 2.5, 1, "n8", 65536], "tensor": "50.linear_attn.out_proj", "err": 0.01580455, "other": 0.01588975, "g": 0.710701, "sec": 184.0}
+{"run": [5, 2.5, 1, "n8", 16384], "tensor": "62.mlp.gate_proj", "err": 0.003808356, "other": 0.003832949, "g": 0.706834, "sec": 42.5}
+{"run": [5, 2.5, 1, "n8", 65536], "tensor": "62.mlp.gate_proj", "err": 0.00373171, "other": 0.003756394, "g": 0.706834, "sec": 156.1}
+{"run": [5, 2.5, 0, "v1", 0], "tensor": "62.mlp.gate_proj", "err": 0.003940337, "other": -1.0, "g": 0.756932, "sec": 6.4}
+{"run": [5, 2.5, 0, "mad", 16384], "tensor": "62.mlp.gate_proj", "err": 0.003838268, "other": -1.0, "g": 0.756932, "sec": 30.0}
+{"run": [5, 2.5, 0, "n8", 16384], "tensor": "62.mlp.gate_proj", "err": 0.003841249, "other": 0.003865851, "g": 0.706834, "sec": 32.4}
+{"run": [5, 3, 1, "v1", 0], "tensor": "62.mlp.gate_proj", "err": 0.001953863, "other": -1.0, "g": 0.742933, "sec": 20.1}
+{"run": [5, 3, 1, "mad", 16384], "tensor": "62.mlp.gate_proj", "err": 0.001900184, "other": -1.0, "g": 0.742933, "sec": 38.6}
+{"run": [5, 3, 1, "n8", 16384], "tensor": "62.mlp.gate_proj", "err": 0.001888921, "other": 0.00191698, "g": 0.653667, "sec": 43.5}
+{"run": [5, 3, 0, "v1", 0], "tensor": "62.mlp.gate_proj", "err": 0.001971219, "other": -1.0, "g": 0.742933, "sec": 7.1}
+{"run": [5, 3, 0, "mad", 16384], "tensor": "62.mlp.gate_proj", "err": 0.0019171, "other": -1.0, "g": 0.742933, "sec": 29.3}
+{"run": [5, 3, 0, "n8", 16384], "tensor": "62.mlp.gate_proj", "err": 0.00190467, "other": 0.001932003, "g": 0.653667, "sec": 32.7}
+{"run": [0, 2.5, 1, "mad", 65536], "tensor": "10.linear_attn.in_proj_z", "err": 0.002700691, "other": -1.0, "g": 0.760383, "sec": 149.3}
+{"run": [0, 3, 1, "mad", 65536], "tensor": "10.linear_attn.in_proj_z", "err": 0.001345646, "other": -1.0, "g": 0.748744, "sec": 149.2}
+{"run": [0, 3, 1, "n8", 65536], "tensor": "10.linear_attn.in_proj_z", "err": 0.001321052, "other": 0.001375911, "g": 0.658779, "sec": 151.6}
+{"run": [1, 2.5, 1, "mad", 65536], "tensor": "63.self_attn.o_proj", "err": 0.004741805, "other": -1.0, "g": 0.758394, "sec": 178.7}
+{"run": [2, 2.5, 1, "mad", 65536], "tensor": "2.linear_attn.in_proj_qkv", "err": 0.003303112, "other": -1.0, "g": 0.757617, "sec": 147.4}
+{"run": [1, 3, 1, "mad", 65536], "tensor": "63.self_attn.o_proj", "err": 0.002352406, "other": -1.0, "g": 0.746332, "sec": 176.3}
+{"run": [2, 3, 1, "mad", 65536], "tensor": "2.linear_attn.in_proj_qkv", "err": 0.001635643, "other": -1.0, "g": 0.745298, "sec": 147.8}
+{"run": [1, 3, 1, "n8", 65536], "tensor": "63.self_attn.o_proj", "err": 0.00230932, "other": 0.002375484, "g": 0.656657, "sec": 182.5}
+{"run": [2, 3, 1, "n8", 65536], "tensor": "2.linear_attn.in_proj_qkv", "err": 0.001604661, "other": 0.001658098, "g": 0.655748, "sec": 154.6}
+{"run": [3, 2.5, 1, "mad", 65536], "tensor": "11.self_attn.k_proj", "err": 0.004418066, "other": -1.0, "g": 0.758436, "sec": 150.3}
+{"run": [3, 3, 1, "mad", 65536], "tensor": "11.self_attn.k_proj", "err": 0.00219578, "other": -1.0, "g": 0.743273, "sec": 149.7}
+{"run": [3, 3, 1, "n8", 65536], "tensor": "11.self_attn.k_proj", "err": 0.002155774, "other": 0.002239057, "g": 0.653966, "sec": 155.1}
+{"run": [0, 2.5, 1, "mad", 32768], "tensor": "10.linear_attn.in_proj_z", "err": 0.00270467, "g": 0.760383, "sec": 72.3}
+{"run": [0, 2.5, 1, "n8", 32768], "tensor": "10.linear_attn.in_proj_z", "err": 0.002683155, "g": 0.710057, "sec": 78.2}
+{"run": [0, 3, 1, "mad", 32768], "tensor": "10.linear_attn.in_proj_z", "err": 0.0013465, "g": 0.748744, "sec": 68.8}
+{"run": [0, 3, 1, "n8", 32768], "tensor": "10.linear_attn.in_proj_z", "err": 0.001328263, "g": 0.658779, "sec": 73.8}
+{"run": [0, 2, 1, "v1", 0], "tensor": "10.linear_attn.in_proj_z", "err": 0.0055845, "g": 0.777017, "sec": 39.7}
+{"run": [0, 2, 1, "mad", 16384], "tensor": "10.linear_attn.in_proj_z", "err": 0.005476471, "g": 0.777017, "sec": 34.1}
+{"run": [0, 2, 1, "n8", 16384], "tensor": "10.linear_attn.in_proj_z", "err": 0.005519518, "g": 0.672263, "sec": 38.8}
+{"run": [0, 2, 1, "mad", 32768], "tensor": "10.linear_attn.in_proj_z", "err": 0.005458608, "g": 0.777017, "sec": 68.2}
+{"run": [0, 2, 1, "n8", 32768], "tensor": "10.linear_attn.in_proj_z", "err": 0.00544333, "g": 0.672263, "sec": 77.2}
+{"run": [0, 2, 1, "mad", 65536], "tensor": "10.linear_attn.in_proj_z", "err": 0.005456729, "g": 0.777017, "sec": 139.6}
+{"run": [0, 2, 1, "n8", 65536], "tensor": "10.linear_attn.in_proj_z", "err": 0.005388532, "g": 0.672263, "sec": 154.0}
+{"run": [0, 4, 1, "v1", 0], "tensor": "10.linear_attn.in_proj_z", "err": 0.0003539107, "g": 0.723007, "sec": 13.3}
+{"run": [0, 4, 1, "mad", 16384], "tensor": "10.linear_attn.in_proj_z", "err": 0.0003412713, "g": 0.723007, "sec": 42.5}
+{"run": [0, 4, 1, "n8", 16384], "tensor": "10.linear_attn.in_proj_z", "err": 0.0003368904, "g": 0.636303, "sec": 47.5}
+{"run": [0, 4, 1, "mad", 32768], "tensor": "10.linear_attn.in_proj_z", "err": 0.0003406782, "g": 0.723007, "sec": 81.4}
+{"run": [0, 4, 1, "n8", 32768], "tensor": "10.linear_attn.in_proj_z", "err": 0.000335061, "g": 0.636303, "sec": 87.6}
+{"run": [1, 2.5, 1, "mad", 32768], "tensor": "63.self_attn.o_proj", "err": 0.004749106, "g": 0.758394, "sec": 84.8}
+{"run": [1, 2.5, 1, "n8", 32768], "tensor": "63.self_attn.o_proj", "err": 0.004715326, "g": 0.708199, "sec": 91.7}
+{"run": [1, 3, 1, "mad", 32768], "tensor": "63.self_attn.o_proj", "err": 0.002353651, "g": 0.746332, "sec": 79.4}
+{"run": [1, 3, 1, "n8", 32768], "tensor": "63.self_attn.o_proj", "err": 0.002321978, "g": 0.656657, "sec": 87.4}
+{"run": [1, 2, 1, "v1", 0], "tensor": "63.self_attn.o_proj", "err": 0.00991272, "g": 0.775807, "sec": 44.7}
+{"run": [1, 2, 1, "mad", 16384], "tensor": "63.self_attn.o_proj", "err": 0.009706291, "g": 0.775807, "sec": 39.4}
+{"run": [1, 2, 1, "n8", 16384], "tensor": "63.self_attn.o_proj", "err": 0.009806494, "g": 0.671216, "sec": 44.2}
+{"run": [1, 2, 1, "mad", 32768], "tensor": "63.self_attn.o_proj", "err": 0.009677675, "g": 0.775807, "sec": 79.3}
+{"run": [1, 2, 1, "n8", 32768], "tensor": "63.self_attn.o_proj", "err": 0.00966038, "g": 0.671216, "sec": 89.2}
+{"run": [1, 2, 1, "mad", 65536], "tensor": "63.self_attn.o_proj", "err": 0.009666049, "g": 0.775807, "sec": 166.0}
+{"run": [2, 2.5, 1, "mad", 32768], "tensor": "2.linear_attn.in_proj_qkv", "err": 0.003306932, "g": 0.757617, "sec": 70.9}
+{"run": [1, 2, 1, "n8", 65536], "tensor": "63.self_attn.o_proj", "err": 0.00956796, "g": 0.671216, "sec": 184.0}
+{"run": [1, 4, 1, "v1", 0], "tensor": "63.self_attn.o_proj", "err": 0.0006156462, "g": 0.720928, "sec": 15.4}
+{"run": [2, 2.5, 1, "n8", 32768], "tensor": "2.linear_attn.in_proj_qkv", "err": 0.00328143, "g": 0.707474, "sec": 77.5}
+{"run": [1, 4, 1, "mad", 16384], "tensor": "63.self_attn.o_proj", "err": 0.0005936639, "g": 0.720928, "sec": 50.2}
+{"run": [2, 3, 1, "mad", 32768], "tensor": "2.linear_attn.in_proj_qkv", "err": 0.001635776, "g": 0.745298, "sec": 67.5}
+{"run": [1, 4, 1, "n8", 16384], "tensor": "63.self_attn.o_proj", "err": 0.0005867734, "g": 0.634473, "sec": 56.2}
+{"run": [2, 3, 1, "n8", 32768], "tensor": "2.linear_attn.in_proj_qkv", "err": 0.001612473, "g": 0.655748, "sec": 73.9}
+{"run": [2, 2, 1, "v1", 0], "tensor": "2.linear_attn.in_proj_qkv", "err": 0.006927022, "g": 0.77649, "sec": 38.0}
+{"run": [1, 4, 1, "mad", 32768], "tensor": "63.self_attn.o_proj", "err": 0.000593068, "g": 0.720928, "sec": 96.7}
+{"run": [2, 2, 1, "mad", 16384], "tensor": "2.linear_attn.in_proj_qkv", "err": 0.006786748, "g": 0.77649, "sec": 33.6}
+{"run": [2, 2, 1, "n8", 16384], "tensor": "2.linear_attn.in_proj_qkv", "err": 0.006845042, "g": 0.671807, "sec": 37.7}
+{"run": [1, 4, 1, "n8", 32768], "tensor": "63.self_attn.o_proj", "err": 0.0005831107, "g": 0.634473, "sec": 104.2}
+{"run": [2, 2, 1, "mad", 32768], "tensor": "2.linear_attn.in_proj_qkv", "err": 0.006762284, "g": 0.77649, "sec": 67.1}
+{"run": [2, 2, 1, "n8", 32768], "tensor": "2.linear_attn.in_proj_qkv", "err": 0.006754063, "g": 0.671807, "sec": 75.4}
+{"run": [2, 2, 1, "mad", 65536], "tensor": "2.linear_attn.in_proj_qkv", "err": 0.00675592, "g": 0.77649, "sec": 140.3}
+{"run": [2, 2, 1, "n8", 65536], "tensor": "2.linear_attn.in_proj_qkv", "err": 0.006681999, "g": 0.671807, "sec": 156.7}
+{"run": [2, 4, 1, "v1", 0], "tensor": "2.linear_attn.in_proj_qkv", "err": 0.0004278088, "g": 0.719723, "sec": 13.5}
+{"run": [2, 4, 1, "mad", 16384], "tensor": "2.linear_attn.in_proj_qkv", "err": 0.000412668, "g": 0.719723, "sec": 42.9}
+{"run": [2, 4, 1, "n8", 16384], "tensor": "2.linear_attn.in_proj_qkv", "err": 0.0004069781, "g": 0.633413, "sec": 48.0}
+{"run": [2, 4, 1, "mad", 32768], "tensor": "2.linear_attn.in_proj_qkv", "err": 0.0004121242, "g": 0.719723, "sec": 81.9}
+{"run": [2, 4, 1, "n8", 32768], "tensor": "2.linear_attn.in_proj_qkv", "err": 0.0004049148, "g": 0.633413, "sec": 88.4}
