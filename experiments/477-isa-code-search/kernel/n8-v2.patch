@@ -1,7 +1,7 @@
 From 66abfa63fb3d95e1df24cf6216760f8444e4d5b2 Mon Sep 17 00:00:00 2001
 From: Hero <caleb@calebgj.io>
 Date: Tue, 22 Dec 2026 20:34:01 +0000
-Subject: [PATCH 1/6] research(ktqi): n8 hash (dot8 of the state's nibbles)
+Subject: [PATCH 1/7] research(ktqi): n8 hash (dot8 of the state's nibbles)
  behind KTQI_PKB=3
 
 ---
@@ -117,7 +117,7 @@ index 6a47fc2..3c83e19 100644
 From 117b4e206b6c1078a77d78c945f09a472661c1d1 Mon Sep 17 00:00:00 2001
 From: Hero <caleb@calebgj.io>
 Date: Tue, 22 Dec 2026 21:35:48 +0000
-Subject: [PATCH 2/6] test(ktqi): n8 in the reference decoder of w487's bench
+Subject: [PATCH 2/7] test(ktqi): n8 in the reference decoder of w487's bench
 
 ---
  plugins/ktqi/tests/w487_api.h       | 2 +-
@@ -184,7 +184,7 @@ index 0b50447..078165a 100644
 From eab30eb0ee65fa3cf4a03d3a1ff0f74dd690f844 Mon Sep 17 00:00:00 2001
 From: Hero <caleb@calebgj.io>
 Date: Tue, 22 Dec 2026 23:31:02 +0000
-Subject: [PATCH 3/6] research(ktqi): V = 2, one 20-bit state and two hashes
+Subject: [PATCH 3/7] research(ktqi): V = 2, one 20-bit state and two hashes
  for two weights (KTQI_PKB 4: of the state; 5: of its nibble dot), with its
  reference
 
@@ -372,7 +372,7 @@ index 078165a..aea2e9a 100644
 From 27f30950d4f75ffcb84f0b92dc692dec60b0b517 Mon Sep 17 00:00:00 2001
 From: Hero <caleb@calebgj.io>
 Date: Wed, 23 Dec 2026 00:52:35 +0000
-Subject: [PATCH 4/6] research(ktqi): V = 2 forms with a first step (dot4 of
+Subject: [PATCH 4/7] research(ktqi): V = 2 forms with a first step (dot4 of
  the state, pk_sub of its halves), signed multiply, reversed stream; reference
  to match
 
@@ -547,7 +547,7 @@ index aea2e9a..a4c91a3 100644
 From 2cb284dff5b37295f532fd3a9dbad5b08a10e56c Mon Sep 17 00:00:00 2001
 From: Hero <caleb@calebgj.io>
 Date: Wed, 23 Dec 2026 01:11:52 +0000
-Subject: [PATCH 5/6] research(ktqi): n8 with its own dot8 addend and bias
+Subject: [PATCH 5/7] research(ktqi): n8 with its own dot8 addend and bias
  (constants of the code), in the kernels and the reference
 
 ---
@@ -668,7 +668,7 @@ index a4c91a3..8ca3603 100644
 From c231733eb1b30b0adf3956be83d5d89fc67a833d Mon Sep 17 00:00:00 2001
 From: Hero <caleb@calebgj.io>
 Date: Wed, 23 Dec 2026 02:02:21 +0000
-Subject: [PATCH 6/6] test(ktqi): the int8 reference rounds at the code's own
+Subject: [PATCH 6/7] test(ktqi): the int8 reference rounds at the code's own
  bias
 
 ---
@@ -688,6 +688,33 @@ index 8ca3603..2f56bb9 100644
        d[e >> 2] |= ((unsigned)q & 255u) << (8 * (e & 3));
      }
    }
+-- 
+2.56.1
+
+
+From 06e1d733bc36f048fe3f3530875cc072a3a1e460 Mon Sep 17 00:00:00 2001
+From: Hero <caleb@calebgj.io>
+Date: Wed, 23 Dec 2026 02:33:03 +0000
+Subject: [PATCH 7/7] docs(ktqi): n8's bias is the even number nearest the byte
+ sum's mean
+
+---
+ plugins/ktqi/ktqi_pkb.hip.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/plugins/ktqi/ktqi_pkb.hip.h b/plugins/ktqi/ktqi_pkb.hip.h
+index df736ca..6f57fd5 100644
+--- a/plugins/ktqi/ktqi_pkb.hip.h
++++ b/plugins/ktqi/ktqi_pkb.hip.h
+@@ -64,7 +64,7 @@
+ #define KTQI_PKB_A (KTQI_PKB == 1 ? 0xCD521F53u : 0x39548C16u)
+ #define KTQI_PKB_TYPE (KTQI_PKB == 1 ? 2 : 1)
+ #endif
+-#ifndef KTQI_RBIAS   // the byte sum's mean, a constant of the code (n8: its rounded mean; needs mean - 512 <= S4 < mean + 510)
++#ifndef KTQI_RBIAS   // the byte sum's mean, a constant of the code (n8: the even number nearest its mean; S4 - bias in -513 .. 510 for the int8 kernels)
+ #define KTQI_RBIAS (KTQI_PKB == 2 ? 504 : 510)
+ #endif
+ typedef unsigned short ktqi_us2 __attribute__((ext_vector_type(2)));
 -- 
 2.56.1
 

@@ -8,7 +8,8 @@ Rule fixed before any run (12-22 7:10 PM CT):
   control: mad and pkb at the same three scales on the pick's 24 rings (their part-3 reads use scale 1)."""
 import subprocess, json, os, sys, math, time
 from concurrent.futures import ThreadPoolExecutor
-TAG = os.environ.get("TAG", ""); NP = int(os.environ.get("NP", "22")); PKB = {("2.5", 20): "13 cd521f53", ("3", 20): "13 9b267725", ("4", 20): "13 932a6929"}
+TAG = os.environ.get("TAG", ""); LS = [int(x) for x in os.environ.get("LS", "22,24" if TAG else "20,22,24").split(",")]   # LS=20: only that window
+NP = int(os.environ.get("NP", "22")); PKB = {("2.5", 20): "13 cd521f53", ("3", 20): "13 9b267725", ("4", 20): "13 932a6929"}
 def say(*a): print(time.strftime("%H:%M:%S", time.gmtime()), *a, flush=True)
 def ring(job):
     b, K, L, M, seed, first, rel, extra, out = job
@@ -61,10 +62,9 @@ if __name__ == "__main__":
     os.makedirs("sel", exist_ok=True)
     with ThreadPoolExecutor(NP) as ex:
         for K in (sys.argv[1:] or ["3", "2.5", "2", "4"]):
-            for L in (20, 22, 24) if not TAG else (22, 24):   # TAG=x: K 3 again with the extended candidates
+            for L in LS:   # TAG=x: K 3 again with the extended candidates
                 while not os.path.exists(f"c/L{L}_K{K}.txt"): time.sleep(20)
                 pick(ex, K, L)
             for lm in (14, 15, 16, 17, 18):
-                for L in (20, 22, 24) if not TAG else (22, 24): read(ex, K, L, lm)
-            say(f"PATHS K {K} complete")
-    say("PATHS DONE")
+                for L in LS: read(ex, K, L, lm)
+            say(f"PATHS K {K} L {LS} complete")
