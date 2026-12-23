@@ -1,0 +1,669 @@
+{
+ "format": "ktquant-kl-read/1",
+ "slice": "calib",
+ "model": "box2/w480/run27mix/mix0.rad",
+ "target_sha256": "73af7952a9e209decd2f45e88dce1668ee96d26a7069befaba054e15bed2d86a",
+ "reader": {
+  "backend": "radiance",
+  "kv_dtype": "bf16",
+  "tp": 1,
+  "max_num_seqs": 8,
+  "settings": {
+   "memory.host-headroom-mib": "8192",
+   "num-speculative-tokens": "0"
+  }
+ },
+ "serving": {
+  "kv_dtype": "bf16"
+ },
+ "input": {
+  "golden": "box2/challenge/golden/calib",
+  "manifest_sha256": "212fcf4e26eeddeed04e5efe0a0f96e3487b7b5df5e903df4907def0aa024ae7",
+  "genmask": "box2/challenge/golden/calib/gen.u8",
+  "documents": 75,
+  "tokens_sha256": "a2bf9f4cac3e70920e3167a69edc89a2c84abc3935a39b8f95ae1714e23b817b",
+  "mask_sha256": "bbc908101ddffbfe3d9e364501f5fbea9decca2409da490ed76ac197d2839f72",
+  "reference_sha256": "9a6b8dc0285c171bff1985566eb9e47296df2e7dcf3cd64ef5adcb7aa47c5fbc"
+ },
+ "ref_dir": "box2/challenge/golden/calib",
+ "corpus": "corpus/calib.jsonl",
+ "reference": "Qwen/Qwen3.8-27B",
+ "rows": 87885,
+ "kl_sum": 5695.991641511092,
+ "kl_row": 0.06481187508119807,
+ "all": {
+  "positions": 87885,
+  "kld": {
+   "mean": 0.06481187508119805,
+   "median": 0.023925863206386566,
+   "p90": 0.14032569825649271,
+   "p95": 0.22783651649951936,
+   "p99": 0.6741233229637169,
+   "p99_9": 2.543763185501011,
+   "p99_99": 4.73944322833992,
+   "max": 11.477703094482422
+  },
+  "top1_agreement": 0.8953632712364197,
+  "ppl": {
+   "candidate": 5.426339777063924,
+   "reference": 5.195537143789939,
+   "ratio": 1.0444232476616697
+  }
+ },
+ "timing": {
+  "golden_s": 0.0,
+  "engine_s": 61.142,
+  "read_s": 56.0,
+  "load_s": 5.142,
+  "total_s": 61.147,
+  "tokens_per_s": 1605.6
+ },
+ "created": "2026-12-23T09:51:05Z",
+ "docs": [
+  {
+   "i": 12,
+   "id": "f83967a00758efa9",
+   "source": "wikimedia",
+   "tokens": 1010,
+   "rows": 1009,
+   "kl_sum": 54.90454145044828
+  },
+  {
+   "i": 20,
+   "id": "b702480eefb89ed0",
+   "source": "fineweb2-hq/tur_Latn",
+   "tokens": 2643,
+   "rows": 2642,
+   "kl_sum": 278.1338261939945
+  },
+  {
+   "i": 88,
+   "id": "5115541b412d03da",
+   "source": "stackexchange",
+   "tokens": 289,
+   "rows": 288,
+   "kl_sum": 8.994064154491298
+  },
+  {
+   "i": 198,
+   "id": "eb575b4d13290506",
+   "source": "fineweb-edu",
+   "tokens": 854,
+   "rows": 853,
+   "kl_sum": 35.15606607884229
+  },
+  {
+   "i": 231,
+   "id": "db3f68c0e32cb5a9",
+   "source": "smoltalk2/systemchats",
+   "tokens": 1172,
+   "rows": 1099,
+   "kl_sum": 48.77189294806715
+  },
+  {
+   "i": 264,
+   "id": "5c26aaa7dff1e7ae",
+   "source": "stackexchange",
+   "tokens": 1817,
+   "rows": 1816,
+   "kl_sum": 78.54127258187873
+  },
+  {
+   "i": 514,
+   "id": "c56bcf6b9cd77dee",
+   "source": "stackexchange",
+   "tokens": 1368,
+   "rows": 1367,
+   "kl_sum": 52.72483729613077
+  },
+  {
+   "i": 538,
+   "id": "40cde30d7cb99d6e",
+   "source": "smoltalk2/table-gpt",
+   "tokens": 1026,
+   "rows": 857,
+   "kl_sum": 31.693171248886543
+  },
+  {
+   "i": 643,
+   "id": "51103de16fabfd6d",
+   "source": "wikimedia",
+   "tokens": 681,
+   "rows": 680,
+   "kl_sum": 31.432906306525183
+  },
+  {
+   "i": 652,
+   "id": "ec8bb18e762e86f8",
+   "source": "wikimedia",
+   "tokens": 377,
+   "rows": 376,
+   "kl_sum": 25.5228083951788
+  },
+  {
+   "i": 767,
+   "id": "74f2b97dfd2cb217",
+   "source": "gutenberg",
+   "tokens": 6848,
+   "rows": 6847,
+   "kl_sum": 428.6000938029909
+  },
+  {
+   "i": 822,
+   "id": "199a293422fb84db",
+   "source": "the-stack-smol-xl",
+   "tokens": 298,
+   "rows": 297,
+   "kl_sum": 10.542841973100849
+  },
+  {
+   "i": 875,
+   "id": "bfcc64f1ceaa11e3",
+   "source": "stackexchange",
+   "tokens": 737,
+   "rows": 736,
+   "kl_sum": 32.47759583649622
+  },
+  {
+   "i": 993,
+   "id": "b8f4588537902cc9",
+   "source": "stackv2-edu",
+   "tokens": 1247,
+   "rows": 1246,
+   "kl_sum": 53.71010663775179
+  },
+  {
+   "i": 1094,
+   "id": "33627a96e4d534be",
+   "source": "stackv2-edu",
+   "tokens": 691,
+   "rows": 690,
+   "kl_sum": 18.646650729277354
+  },
+  {
+   "i": 1132,
+   "id": "3f4824f064b2b212",
+   "source": "fineweb-edu",
+   "tokens": 385,
+   "rows": 384,
+   "kl_sum": 52.372547304054024
+  },
+  {
+   "i": 1262,
+   "id": "8f7e9f02828d3d3a",
+   "source": "fineweb-edu",
+   "tokens": 817,
+   "rows": 816,
+   "kl_sum": 42.58240153990482
+  },
+  {
+   "i": 1283,
+   "id": "7024bb2277b448c1",
+   "source": "finemath-4plus",
+   "tokens": 1302,
+   "rows": 1301,
+   "kl_sum": 39.95697411382478
+  },
+  {
+   "i": 1315,
+   "id": "91f560d7ec7b174f",
+   "source": "fineweb2-hq/por_Latn",
+   "tokens": 1239,
+   "rows": 1238,
+   "kl_sum": 72.46390867778314
+  },
+  {
+   "i": 1329,
+   "id": "885f205a47420fa5",
+   "source": "fineweb-edu",
+   "tokens": 282,
+   "rows": 281,
+   "kl_sum": 16.712057471890148
+  },
+  {
+   "i": 1348,
+   "id": "b83fd8c859b19d7f",
+   "source": "stackv2-edu",
+   "tokens": 220,
+   "rows": 219,
+   "kl_sum": 4.308756918346262
+  },
+  {
+   "i": 1558,
+   "id": "65b23f1ccb666cb2",
+   "source": "stackv2-edu",
+   "tokens": 762,
+   "rows": 761,
+   "kl_sum": 36.76577337356768
+  },
+  {
+   "i": 1602,
+   "id": "e4b700173d79d43e",
+   "source": "fineweb2-hq/ind_Latn",
+   "tokens": 499,
+   "rows": 498,
+   "kl_sum": 55.019281488278466
+  },
+  {
+   "i": 1640,
+   "id": "87eb4fa2d4ce0d28",
+   "source": "fineweb2-hq/deu_Latn",
+   "tokens": 1098,
+   "rows": 1097,
+   "kl_sum": 240.01516611558827
+  },
+  {
+   "i": 1708,
+   "id": "ff6d454d1cd57d13",
+   "source": "fineweb2-hq/dan_Latn",
+   "tokens": 1230,
+   "rows": 1229,
+   "kl_sum": 99.61853971562641
+  },
+  {
+   "i": 1718,
+   "id": "266af68979ccbe75",
+   "source": "stackv2-edu",
+   "tokens": 1199,
+   "rows": 1198,
+   "kl_sum": 80.45554516221073
+  },
+  {
+   "i": 1774,
+   "id": "ceccd1f3e47f7334",
+   "source": "finemath-4plus",
+   "tokens": 1375,
+   "rows": 1374,
+   "kl_sum": 89.50677417046609
+  },
+  {
+   "i": 1808,
+   "id": "0f6b72ee44f5d06f",
+   "source": "stackexchange",
+   "tokens": 663,
+   "rows": 662,
+   "kl_sum": 40.889661786938916
+  },
+  {
+   "i": 1824,
+   "id": "4b159d3a132b9b20",
+   "source": "fineweb-edu",
+   "tokens": 139,
+   "rows": 138,
+   "kl_sum": 7.92838471817231
+  },
+  {
+   "i": 1841,
+   "id": "14654acfdb69405a",
+   "source": "stackexchange",
+   "tokens": 449,
+   "rows": 448,
+   "kl_sum": 30.348060259524573
+  },
+  {
+   "i": 1891,
+   "id": "02ea6b26e681db17",
+   "source": "wikipedia/ko",
+   "tokens": 2177,
+   "rows": 2176,
+   "kl_sum": 362.253888992528
+  },
+  {
+   "i": 2023,
+   "id": "349d077d3e9a3cac",
+   "source": "wildchat",
+   "tokens": 1205,
+   "rows": 342,
+   "kl_sum": 19.959534287469936
+  },
+  {
+   "i": 2074,
+   "id": "c8ef7c7e8938db91",
+   "source": "fineweb-edu",
+   "tokens": 401,
+   "rows": 400,
+   "kl_sum": 26.222017425194508
+  },
+  {
+   "i": 2117,
+   "id": "7cd0c773f9a0c34c",
+   "source": "fineweb-edu",
+   "tokens": 390,
+   "rows": 389,
+   "kl_sum": 22.89184903759815
+  },
+  {
+   "i": 2181,
+   "id": "9df5b9dcbaccc2b4",
+   "source": "fineweb-edu",
+   "tokens": 504,
+   "rows": 503,
+   "kl_sum": 46.71845620710519
+  },
+  {
+   "i": 2201,
+   "id": "5d8312e8c240fe8d",
+   "source": "smoltalk2/systemchats",
+   "tokens": 1794,
+   "rows": 1691,
+   "kl_sum": 144.78344436050054
+  },
+  {
+   "i": 2274,
+   "id": "bb296bb2a70c4f2d",
+   "source": "fineweb-edu",
+   "tokens": 325,
+   "rows": 324,
+   "kl_sum": 21.145833169724938
+  },
+  {
+   "i": 2288,
+   "id": "5045d0ff62cb8192",
+   "source": "wikimedia",
+   "tokens": 1488,
+   "rows": 1487,
+   "kl_sum": 87.3208522929599
+  },
+  {
+   "i": 2369,
+   "id": "a15b7e4b40bac017",
+   "source": "libretexts",
+   "tokens": 6594,
+   "rows": 6593,
+   "kl_sum": 257.3691561018935
+  },
+  {
+   "i": 2404,
+   "id": "050b084e79efd26a",
+   "source": "wikimedia",
+   "tokens": 2016,
+   "rows": 2015,
+   "kl_sum": 107.45509101171046
+  },
+  {
+   "i": 2493,
+   "id": "9119709fb2c0bd76",
+   "source": "smoltalk2/multilingual",
+   "tokens": 2099,
+   "rows": 2026,
+   "kl_sum": 102.02502312837953
+  },
+  {
+   "i": 2537,
+   "id": "26f6f8b9a3c271f8",
+   "source": "doab",
+   "tokens": 764,
+   "rows": 763,
+   "kl_sum": 60.71789267490385
+  },
+  {
+   "i": 2593,
+   "id": "b3d7095026af5b46",
+   "source": "fineweb-edu",
+   "tokens": 488,
+   "rows": 487,
+   "kl_sum": 35.67473948028146
+  },
+  {
+   "i": 2716,
+   "id": "f1dac219fa69228f",
+   "source": "stackv2-edu",
+   "tokens": 408,
+   "rows": 407,
+   "kl_sum": 18.316372253269265
+  },
+  {
+   "i": 2929,
+   "id": "6ab82aacef1a5f5e",
+   "source": "finemath-4plus",
+   "tokens": 324,
+   "rows": 323,
+   "kl_sum": 47.18647597022209
+  },
+  {
+   "i": 3027,
+   "id": "26620132027e7428",
+   "source": "libretexts",
+   "tokens": 8038,
+   "rows": 8037,
+   "kl_sum": 359.5291770240367
+  },
+  {
+   "i": 3051,
+   "id": "7367e6383b4b7261",
+   "source": "peS2o",
+   "tokens": 5282,
+   "rows": 5281,
+   "kl_sum": 243.11783473411742
+  },
+  {
+   "i": 3115,
+   "id": "c0f1197fb60f0f81",
+   "source": "finemath-4plus",
+   "tokens": 1111,
+   "rows": 1110,
+   "kl_sum": 93.75790875628809
+  },
+  {
+   "i": 3180,
+   "id": "1da51d2f04871cf9",
+   "source": "fineweb2-hq/cmn_Hani",
+   "tokens": 617,
+   "rows": 616,
+   "kl_sum": 86.54989348383242
+  },
+  {
+   "i": 3265,
+   "id": "47178b9405964fc7",
+   "source": "fineweb-edu",
+   "tokens": 234,
+   "rows": 233,
+   "kl_sum": 22.48206905957636
+  },
+  {
+   "i": 3377,
+   "id": "347292c3a186a27d",
+   "source": "fineweb2-hq/por_Latn",
+   "tokens": 1935,
+   "rows": 1934,
+   "kl_sum": 136.90408156427247
+  },
+  {
+   "i": 3380,
+   "id": "35eeca3f55d511e2",
+   "source": "fineweb2-hq/arb_Arab",
+   "tokens": 1169,
+   "rows": 1168,
+   "kl_sum": 163.40389553696514
+  },
+  {
+   "i": 3489,
+   "id": "0b6297880f51f18f",
+   "source": "fineweb2-hq/pol_Latn",
+   "tokens": 206,
+   "rows": 205,
+   "kl_sum": 19.105300121680273
+  },
+  {
+   "i": 3512,
+   "id": "5a29f35a8a2bf912",
+   "source": "stackv2-edu",
+   "tokens": 272,
+   "rows": 271,
+   "kl_sum": 9.150667050012487
+  },
+  {
+   "i": 3519,
+   "id": "cceaa74cfd9efdc8",
+   "source": "fineweb-edu",
+   "tokens": 1482,
+   "rows": 1481,
+   "kl_sum": 76.27454950365154
+  },
+  {
+   "i": 3556,
+   "id": "eaf4e95121fa486f",
+   "source": "fineweb2-hq/fra_Latn",
+   "tokens": 317,
+   "rows": 316,
+   "kl_sum": 27.621351089848076
+  },
+  {
+   "i": 3656,
+   "id": "90f89e323f57d7ce",
+   "source": "smoltalk2/systemchats",
+   "tokens": 818,
+   "rows": 749,
+   "kl_sum": 36.08468952446726
+  },
+  {
+   "i": 3695,
+   "id": "4120b4ad0dedab8c",
+   "source": "stackv2-edu",
+   "tokens": 680,
+   "rows": 679,
+   "kl_sum": 14.177693370267598
+  },
+  {
+   "i": 3714,
+   "id": "8c34dd118761ad0f",
+   "source": "fineweb-edu",
+   "tokens": 844,
+   "rows": 843,
+   "kl_sum": 52.93015680963981
+  },
+  {
+   "i": 3764,
+   "id": "318949dadac98284",
+   "source": "stackv2-edu",
+   "tokens": 443,
+   "rows": 442,
+   "kl_sum": 24.646781030621696
+  },
+  {
+   "i": 3818,
+   "id": "b7e5297d4fad5fc0",
+   "source": "fineweb-edu",
+   "tokens": 2476,
+   "rows": 2475,
+   "kl_sum": 146.79938529615038
+  },
+  {
+   "i": 3862,
+   "id": "50111adaa8344937",
+   "source": "stackexchange",
+   "tokens": 603,
+   "rows": 602,
+   "kl_sum": 45.59343371743171
+  },
+  {
+   "i": 4005,
+   "id": "55fca123aa9ca6c6",
+   "source": "wikimedia",
+   "tokens": 1105,
+   "rows": 1104,
+   "kl_sum": 159.32128708991195
+  },
+  {
+   "i": 4013,
+   "id": "c330d8cca186986a",
+   "source": "stackv2-edu",
+   "tokens": 524,
+   "rows": 523,
+   "kl_sum": 12.13701109056413
+  },
+  {
+   "i": 4071,
+   "id": "960c7c967993c379",
+   "source": "fineweb-edu",
+   "tokens": 364,
+   "rows": 363,
+   "kl_sum": 28.04648161363002
+  },
+  {
+   "i": 4159,
+   "id": "7a04a073f06c2e9b",
+   "source": "fineweb2-hq/spa_Latn",
+   "tokens": 524,
+   "rows": 523,
+   "kl_sum": 77.42013877916963
+  },
+  {
+   "i": 4165,
+   "id": "6113377d237cb583",
+   "source": "fineweb-edu",
+   "tokens": 628,
+   "rows": 627,
+   "kl_sum": 37.97172342606609
+  },
+  {
+   "i": 4449,
+   "id": "4b5eaf9052678ab8",
+   "source": "stackv2-edu",
+   "tokens": 170,
+   "rows": 169,
+   "kl_sum": 4.270882283772835
+  },
+  {
+   "i": 4517,
+   "id": "ee5c022d282c8642",
+   "source": "smoltalk2/table-gpt",
+   "tokens": 3346,
+   "rows": 2804,
+   "kl_sum": 82.66437205686749
+  },
+  {
+   "i": 4537,
+   "id": "ec7b6817a96a2006",
+   "source": "fineweb2-hq/spa_Latn",
+   "tokens": 372,
+   "rows": 371,
+   "kl_sum": 39.41260439421785
+  },
+  {
+   "i": 4606,
+   "id": "b5a481e5b3b2d790",
+   "source": "fineweb2-hq/jpn_Jpan",
+   "tokens": 257,
+   "rows": 256,
+   "kl_sum": 32.88478770959773
+  },
+  {
+   "i": 4622,
+   "id": "79e2481a91a97c13",
+   "source": "smoltalk2/systemchats",
+   "tokens": 888,
+   "rows": 821,
+   "kl_sum": 55.245220973435664
+  },
+  {
+   "i": 4623,
+   "id": "b1dd9c6b9ddf8053",
+   "source": "stackexchange",
+   "tokens": 157,
+   "rows": 156,
+   "kl_sum": 7.7416427093266975
+  },
+  {
+   "i": 4628,
+   "id": "3aed2f36d24c47cb",
+   "source": "fineweb2-hq/spa_Latn",
+   "tokens": 959,
+   "rows": 958,
+   "kl_sum": 119.42033718532775
+  },
+  {
+   "i": 4664,
+   "id": "283c81813d89df13",
+   "source": "fineweb-edu",
+   "tokens": 396,
+   "rows": 395,
+   "kl_sum": 22.489149682365678
+  }
+ ],
+ "mix": "D11-text",
+ "reference_model": "Qwen/Qwen3.8-27B",
+ "ref_form": "top-512 + tail",
+ "all_positions_mean": 0.08104209714256198,
+ "rates_sha256": "89bf662b1dca3bcbf3c31b9b49fdff27c3550694a9b0d6a89880f1dc714b9ebe"
+}

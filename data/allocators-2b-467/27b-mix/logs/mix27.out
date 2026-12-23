@@ -1,0 +1,183 @@
+08:37:51 container 1: {'written': 336, 'trunk_bytes': 7610531840, 'seconds': 25.8}
+08:38:19 read box2/w480/run27mix/probe/C-text.json: 53 s, KL 0.05176
+08:38:19 hold ends
+08:57:15 container 0: {'written': 336, 'trunk_bytes': 7610531840, 'seconds': 14.9}
+08:57:15 next read: box2/w480/run27mix/probe/D01-text.json
+09:36:25 container 1: {'written': 200, 'trunk_bytes': 7610531840, 'seconds': 15.2}
+09:37:03 read box2/w480/run27mix/probe/D01-text.json: 53 s, KL 0.07229
+09:37:08 container 0: {'written': 168, 'trunk_bytes': 7621017600, 'seconds': 5.5}
+09:37:56 read box2/w480/run27mix/probe/D02-text.json: 53 s, KL 0.06694
+09:38:11 container 1: {'written': 168, 'trunk_bytes': 7621017600, 'seconds': 14.8}
+09:38:52 read box2/w480/run27mix/probe/D03-text.json: 57 s, KL 0.06777
+09:39:02 container 0: {'written': 176, 'trunk_bytes': 7610531840, 'seconds': 9.5}
+09:40:14 read box2/w480/run27mix/probe/D04-text.json: 82 s, KL 0.05365
+09:40:26 container 1: {'written': 192, 'trunk_bytes': 7621017600, 'seconds': 12.2}
+09:41:27 read box2/w480/run27mix/probe/D05-text.json: 73 s, KL 0.07697
+09:41:40 container 0: {'written': 224, 'trunk_bytes': 7610531840, 'seconds': 13.0}
+09:43:42 read box2/w480/run27mix/probe/D06-text.json: 135 s, KL 0.07673
+09:43:49 container 1: {'written': 144, 'trunk_bytes': 7621017600, 'seconds': 7.4}
+09:45:21 read box2/w480/run27mix/probe/D07-text.json: 99 s, KL 0.05540
+09:45:41 container 0: {'written': 212, 'trunk_bytes': 7615774720, 'seconds': 20.2}
+09:46:56 read box2/w480/run27mix/probe/D08-text.json: 95 s, KL 0.07345
+09:47:04 container 1: {'written': 204, 'trunk_bytes': 7615774720, 'seconds': 8.1}
+09:48:45 read box2/w480/run27mix/probe/D09-text.json: 109 s, KL 0.06431
+09:48:56 container 0: {'written': 180, 'trunk_bytes': 7610531840, 'seconds': 11.1}
+09:50:04 read box2/w480/run27mix/probe/D10-text.json: 79 s, KL 0.06715
+09:50:11 container 1: {'written': 168, 'trunk_bytes': 7615774720, 'seconds': 6.8}
+09:51:05 read box2/w480/run27mix/probe/D11-text.json: 61 s, KL 0.06481
+09:51:13 container 0: {'written': 184, 'trunk_bytes': 7621017600, 'seconds': 8.0}
+09:52:01 read box2/w480/run27mix/probe/D12-text.json: 56 s, KL 0.06505
+09:52:12 container 1: {'written': 192, 'trunk_bytes': 7615774720, 'seconds': 11.1}
+09:52:56 read box2/w480/run27mix/probe/D13-text.json: 55 s, KL 0.06339
+09:53:00 container 0: {'written': 160, 'trunk_bytes': 7621017600, 'seconds': 4.2}
+09:53:49 read box2/w480/run27mix/probe/D14-text.json: 53 s, KL 0.06260
+09:53:54 container 1: {'written': 148, 'trunk_bytes': 7621017600, 'seconds': 4.2}
+09:54:48 read box2/w480/run27mix/probe/D15-text.json: 59 s, KL 0.06616
+09:55:04 container 0: {'written': 204, 'trunk_bytes': 7615774720, 'seconds': 15.7}
+09:55:48 read box2/w480/run27mix/probe/D16-text.json: 60 s, KL 0.06079
+09:56:03 container 1: {'written': 200, 'trunk_bytes': 7621017600, 'seconds': 15.5}
+09:56:47 read box2/w480/run27mix/probe/D17-text.json: 59 s, KL 0.06557
+09:56:47 hold ends
+09:57:01 container 0: {'written': 180, 'trunk_bytes': 7621017600, 'seconds': 13.0}
+09:57:01 next read: box2/w480/run27mix/probe/D18-text.json
+10:33:42 container 1: {'written': 144, 'trunk_bytes': 7610531840, 'seconds': 8.9}
+10:34:26 read box2/w480/run27mix/probe/D18-text.json: 53 s, KL 0.05722
+10:34:36 container 0: {'written': 212, 'trunk_bytes': 7615774720, 'seconds': 9.7}
+10:35:57 read box2/w480/run27mix/probe/D19-text.json: 91 s, KL 0.06191
+10:36:08 container 1: {'written': 176, 'trunk_bytes': 7610531840, 'seconds': 11.0}
+10:37:23 read box2/w480/run27mix/probe/D20-text.json: 86 s, KL 0.06584
+10:37:31 container 0: {'written': 184, 'trunk_bytes': 7615774720, 'seconds': 8.0}
+10:38:47 read box2/w480/run27mix/probe/D21-text.json: 84 s, KL 0.06346
+10:38:53 container 1: {'written': 176, 'trunk_bytes': 7621017600, 'seconds': 6.6}
+10:39:56 read box2/w480/run27mix/probe/D22-text.json: 69 s, KL 0.05506
+10:40:02 container 0: {'written': 140, 'trunk_bytes': 7610531840, 'seconds': 6.4}
+10:41:54 read box2/w480/run27mix/probe/D23-text.json: 118 s, KL 0.06539
+10:41:58 container 1: {'written': 128, 'trunk_bytes': 7621017600, 'seconds': 4.4}
+10:43:15 read box2/w480/run27mix/probe/D24-text.json: 81 s, KL 0.06345
+10:43:26 container 0: {'written': 184, 'trunk_bytes': 7610531840, 'seconds': 10.9}
+10:44:06 read box2/w480/run27mix/probe/D25-text.json: 51 s, KL 0.06867
+10:44:12 container 1: {'written': 172, 'trunk_bytes': 7615774720, 'seconds': 6.0}
+10:44:56 read box2/w480/run27mix/probe/D26-text.json: 50 s, KL 0.06801
+10:45:09 container 0: {'written': 236, 'trunk_bytes': 7615774720, 'seconds': 12.9}
+10:45:47 read box2/w480/run27mix/probe/H1-text.json: 50 s, KL 0.06323
+10:45:50 container 1: {'written': 100, 'trunk_bytes': 7621017600, 'seconds': 3.6}
+10:46:39 read box2/w480/run27mix/probe/H2-text.json: 52 s, KL 0.05314
+10:47:29 read box2/w480/run27mix/probe/H3-text.json: 50 s, KL 0.06731
+10:47:47 container 0: {'written': 336, 'trunk_bytes': 7615774720, 'seconds': 17.9}
+10:47:55 container 1: {'written': 192, 'trunk_bytes': 7610531840, 'seconds': 8.0}
+10:49:18 read box2/w480/run27mix/probe/C-dp.json: 91 s, KL 0.02698
+10:49:28 container 0: {'written': 336, 'trunk_bytes': 7610531840, 'seconds': 10.0}
+10:50:45 read box2/w480/run27mix/probe/D01-dp.json: 87 s, KL 0.02739
+10:50:49 container 1: {'written': 168, 'trunk_bytes': 7621017600, 'seconds': 4.1}
+10:52:11 read box2/w480/run27mix/probe/D02-dp.json: 87 s, KL 0.03467
+10:52:17 container 0: {'written': 168, 'trunk_bytes': 7621017600, 'seconds': 6.0}
+10:53:38 read box2/w480/run27mix/probe/D03-dp.json: 87 s, KL 0.03018
+10:53:43 container 1: {'written': 176, 'trunk_bytes': 7610531840, 'seconds': 5.5}
+10:55:04 read box2/w480/run27mix/probe/D04-dp.json: 86 s, KL 0.02808
+10:55:04 hold ends
+10:55:11 container 0: {'written': 160, 'trunk_bytes': 7610531840, 'seconds': 6.6}
+10:55:11 next read: box2/w480/run27mix/probe/D05-dp.json
+11:29:09 container 1: {'written': 176, 'trunk_bytes': 7621017600, 'seconds': 10.1}
+11:30:27 read box2/w480/run27mix/probe/D05-dp.json: 89 s, KL 0.03272
+11:30:39 container 0: {'written': 224, 'trunk_bytes': 7610531840, 'seconds': 12.2}
+11:31:54 read box2/w480/run27mix/probe/D06-dp.json: 87 s, KL 0.03492
+11:32:00 container 1: {'written': 144, 'trunk_bytes': 7621017600, 'seconds': 6.0}
+11:33:22 read box2/w480/run27mix/probe/D07-dp.json: 88 s, KL 0.03051
+11:33:34 container 0: {'written': 212, 'trunk_bytes': 7615774720, 'seconds': 11.8}
+11:34:50 read box2/w480/run27mix/probe/D08-dp.json: 88 s, KL 0.02999
+11:34:56 container 1: {'written': 204, 'trunk_bytes': 7615774720, 'seconds': 5.5}
+11:36:18 read box2/w480/run27mix/probe/D09-dp.json: 88 s, KL 0.03220
+11:36:26 container 0: {'written': 180, 'trunk_bytes': 7610531840, 'seconds': 7.6}
+11:37:46 read box2/w480/run27mix/probe/D10-dp.json: 88 s, KL 0.03098
+11:37:50 container 1: {'written': 168, 'trunk_bytes': 7615774720, 'seconds': 4.4}
+11:39:13 read box2/w480/run27mix/probe/D11-dp.json: 88 s, KL 0.03346
+11:39:18 container 0: {'written': 184, 'trunk_bytes': 7621017600, 'seconds': 4.3}
+11:40:41 read box2/w480/run27mix/probe/D12-dp.json: 87 s, KL 0.03326
+11:40:46 container 1: {'written': 192, 'trunk_bytes': 7615774720, 'seconds': 5.4}
+11:42:08 read box2/w480/run27mix/probe/D13-dp.json: 87 s, KL 0.03582
+11:42:12 container 0: {'written': 160, 'trunk_bytes': 7621017600, 'seconds': 3.9}
+11:43:35 read box2/w480/run27mix/probe/D14-dp.json: 87 s, KL 0.02821
+11:43:39 container 1: {'written': 148, 'trunk_bytes': 7621017600, 'seconds': 4.3}
+11:45:02 read box2/w480/run27mix/probe/D15-dp.json: 87 s, KL 0.03359
+11:45:12 container 0: {'written': 204, 'trunk_bytes': 7615774720, 'seconds': 10.0}
+Traceback (most recent call last):
+  File "box2/w480/code27/mix27.py", line 65, in <module>
+    CARD.need(P("dp"))
+    ~~~~~~~~~^^^^^^^^^
+  File "box2/w480/code27/mix27.py", line 41, in need
+    r = self.reader(4 if kind == "judge" else 8); rec = r.read(self.buf[i].path, [sl()], mix=os.path.basename(out)[:-5])[0]; rec["rates_sha256"] = hashlib.sha256(json.dumps(sorted(m.items())).encode()).hexdigest()
+                                                        ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "box2/w480/tools/kl/ktquant_kl/readers.py", line 112, in read
+    rep, rows = self._run(target, view, work, max(s.g.docs[i]["tokens"] for s in slices for i in s.docs), tm)
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "box2/w480/tools/kl/ktquant_kl/readers.py", line 163, in _run
+    raise ReadError(f"radiance exited {rc} without a KL report:\n  " + "\n  ".join(errs[:12]))
+ktquant_kl.readers.ReadError: radiance exited 70 without a KL report:
+  E device: a synchronisation has seen no queue advance for 5 s; the queues:
+  E   device 0 queue 0x7f9610806000: written 3, read 3 -> idle
+  E   device 0 queue 0x7f960ab9e000: written 32109, read 31545 -> kernel _Z22ktqi_aq_rmsnorm_kernelILb0E12R4dUnchainedEv10KtqiAqArgs [prev=_Z20ktqi_a8_gemmd_kernelI7RateIntILi3ELi0EEEvN8ktqi_8a84TileE10KtqiA8ArgsPj]
+  E   device 0 queue 0x7f9609d6f000: written 3049, read 3049 -> idle
+  E device: nothing has advanced in the 5 s since: the GPU is not running the packet named above -- a hung kernel, or a queue the driver evicted and could not restore (amdgpu cwsr_enable=0 is one cause). The process exits once this has stood for scheduler.stuck-exit (60 s; 0 never)
+  E device: the device has seen no queue advance for 5 s; the queues:
+  E   device 0 queue 0x7f9610806000: written 3, read 3 -> idle
+  E   device 0 queue 0x7f960ab9e000: written 32109, read 31545 -> kernel _Z22ktqi_aq_rmsnorm_kernelILb0E12R4dUnchainedEv10KtqiAqArgs [prev=_Z20ktqi_a8_gemmd_kernelI7RateIntILi3ELi0EEEvN8ktqi_8a84TileE10KtqiA8ArgsPj]
+  E   device 0 queue 0x7f9609d6f000: written 3049, read 3049 -> idle
+11:46:39 container 0: {'written': 140, 'trunk_bytes': 7621017600, 'seconds': 3.7}
+11:46:39 next read: box2/w480/run27mix/probe/D16-dp.json
+12:23:26 container 1: {'written': 140, 'trunk_bytes': 7615774720, 'seconds': 6.4}
+12:24:49 read box2/w480/run27mix/probe/D16-dp.json: 89 s, KL 0.02912
+12:24:59 container 0: {'written': 200, 'trunk_bytes': 7621017600, 'seconds': 9.7}
+12:26:20 read box2/w480/run27mix/probe/D17-dp.json: 91 s, KL 0.03105
+Traceback (most recent call last):
+  File "box2/w480/code27/mix27.py", line 65, in <module>
+    CARD.need(P("dp"))
+    ~~~~~~~~~^^^^^^^^^
+  File "box2/w480/code27/mix27.py", line 41, in need
+    r = self.reader(4 if kind == "judge" else 8); rec = r.read(self.buf[i].path, [sl()], mix=os.path.basename(out)[:-5])[0]; rec["rates_sha256"] = hashlib.sha256(json.dumps(sorted(m.items())).encode()).hexdigest()
+                                                        ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "box2/w480/tools/kl/ktquant_kl/readers.py", line 112, in read
+    rep, rows = self._run(target, view, work, max(s.g.docs[i]["tokens"] for s in slices for i in s.docs), tm)
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "box2/w480/tools/kl/ktquant_kl/readers.py", line 163, in _run
+    raise ReadError(f"radiance exited {rc} without a KL report:\n  " + "\n  ".join(errs[:12]))
+ktquant_kl.readers.ReadError: radiance exited -6 without a KL report:
+  E device: the AQL backend cannot start: /dev/kfd could not be opened: Invalid argument
+12:26:25 container 1: {'written': 180, 'trunk_bytes': 7610531840, 'seconds': 5.5}
+12:29:26 next read: box2/w480/run27mix/probe/D18-dp.json
+12:36:36 read box2/w480/run27mix/probe/D18-dp.json: 91 s, KL 0.03258
+12:36:46 container 0: {'written': 212, 'trunk_bytes': 7615774720, 'seconds': 10.1}
+12:38:06 read box2/w480/run27mix/probe/D19-dp.json: 90 s, KL 0.03484
+12:38:18 container 1: {'written': 176, 'trunk_bytes': 7610531840, 'seconds': 11.5}
+12:39:34 read box2/w480/run27mix/probe/D20-dp.json: 87 s, KL 0.03237
+12:39:41 container 0: {'written': 184, 'trunk_bytes': 7615774720, 'seconds': 7.5}
+12:41:02 read box2/w480/run27mix/probe/D21-dp.json: 89 s, KL 0.03123
+12:41:11 container 1: {'written': 176, 'trunk_bytes': 7621017600, 'seconds': 8.4}
+12:42:30 read box2/w480/run27mix/probe/D22-dp.json: 87 s, KL 0.02693
+12:42:38 container 0: {'written': 140, 'trunk_bytes': 7610531840, 'seconds': 8.0}
+12:43:57 read box2/w480/run27mix/probe/D23-dp.json: 88 s, KL 0.03274
+12:44:00 container 1: {'written': 128, 'trunk_bytes': 7621017600, 'seconds': 2.6}
+12:45:29 read box2/w480/run27mix/probe/D24-dp.json: 92 s, KL 0.03123
+12:45:45 container 0: {'written': 184, 'trunk_bytes': 7610531840, 'seconds': 16.5}
+12:46:58 read box2/w480/run27mix/probe/D25-dp.json: 90 s, KL 0.03146
+12:47:08 container 1: {'written': 172, 'trunk_bytes': 7615774720, 'seconds': 9.5}
+12:48:28 read box2/w480/run27mix/probe/D26-dp.json: 89 s, KL 0.03215
+12:48:43 container 0: {'written': 236, 'trunk_bytes': 7615774720, 'seconds': 15.6}
+12:49:56 read box2/w480/run27mix/probe/H1-dp.json: 88 s, KL 0.03027
+12:49:58 container 1: {'written': 100, 'trunk_bytes': 7621017600, 'seconds': 2.0}
+12:51:28 read box2/w480/run27mix/probe/H2-dp.json: 93 s, KL 0.02883
+12:52:58 read box2/w480/run27mix/probe/H3-dp.json: 89 s, KL 0.03439
+12:52:58 DW-mix {'s': 1.2, 'g': 0.906100004969668, 'fits': [{'s': 0.15, 'loo_rmse': 0.0303769129312149, 'heldout_rmse': 0.045058502448001254, 'g': 0.9161763047355888}, {'s': 0.3, 'loo_rmse': 0.02581972763335973, 'heldout_rmse': 0.037085938122190146, 'g': 0.9132113915481344}, {'s': 0.6, 'loo_rmse': 0.02465678460073964, 'heldout_rmse': 0.0324463488682006, 'g': 0.9122940788085362}, {'s': 1.2, 'loo_rmse': 0.02454754989826025, 'heldout_rmse': 0.02738651056173266, 'g': 0.9112429313198698}, {'s': 2.4, 'loo_rmse': 0.02857117471225197, 'heldout_rmse': 0.026001033336976162, 'g': 0.910764261199196}], 'damage_by_depth_quarter': [0.12042758470021106, 0.20501316566550787, 0.27337567230159493, 0.4011835773326861], 'predicted_ratio': 0.853902679472436}
+12:52:58 hold ends
+12:53:25 container 0: {'written': 336, 'trunk_bytes': 7615774720, 'seconds': 26.8}
+12:53:25 next read: box2/w480/run27mix/judge/U.json
+13:16:08 container 1: {'written': 280, 'trunk_bytes': 7615774720, 'seconds': 17.4}
+13:25:55 read box2/w480/run27mix/judge/U.json: 604 s, KL 0.04399
+13:26:22 container 0: {'written': 269, 'trunk_bytes': 7615774720, 'seconds': 27.4}
+13:36:46 read box2/w480/run27mix/judge/S.json: 651 s, KL 0.03843
+13:36:46 hold ends
+13:36:46 next read: box2/w480/run27mix/judge/DW.json
+13:53:20 container 1: {'written': 244, 'trunk_bytes': 7615774720, 'seconds': 16.4}
+14:02:05 read box2/w480/run27mix/judge/DW.json: 541 s, KL 0.03888
+14:10:57 read box2/w480/run27mix/judge/DWmix.json: 532 s, KL 0.03898
+14:10:57 ALL READS DONE
+14:10:57 ALL READS DONE

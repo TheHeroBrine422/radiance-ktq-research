@@ -1,0 +1,7202 @@
+[
+{
+"xg_id": "f338-dj-0000",
+"oid": "xg-987215233ec870",
+"source": "thomasmustier/pi-for-excel-sessions",
+"category": "agentic",
+"cell": "agentic",
+"tokens": 14118,
+"gen_rows": 1690,
+"sha256": "d0dc27087520449ff3e35268cde80811d08fd47883ebfbc19353284c249697c3"
+},
+{
+"xg_id": "f338-dj-0001",
+"oid": "xg-d8813227678b06",
+"source": "Infatoshi/kernelbench-mega-traces",
+"category": "agentic",
+"cell": "agentic",
+"tokens": 14095,
+"gen_rows": 12313,
+"sha256": "837f2edaaab7a936d325d948736b477da2f846b60f92d9bc1451adde84ee1fe7"
+},
+{
+"xg_id": "f338-dj-0002",
+"oid": "xg-84661bf03b3a7d",
+"source": "thomasmustier/pi-mono-sessions",
+"category": "agentic",
+"cell": "agentic",
+"tokens": 13891,
+"gen_rows": 1614,
+"sha256": "f59f3854e3b5825817b31ee6f5b93608395e3434848fa8c0fdb958644a4da0fb"
+},
+{
+"xg_id": "f338-dj-0003",
+"oid": "xcorp-swe-smith-000092",
+"source": "swe-smith",
+"category": "agentic",
+"cell": "agentic",
+"tokens": 13719,
+"gen_rows": 3345,
+"sha256": "971ac44a93ead30c030c4b88bf1959920eda3c49c9bbfcddc767de329b18ac6d"
+},
+{
+"xg_id": "f338-dj-0004",
+"oid": "xg-b77f2608710997",
+"source": "thomasmustier/pi-mono-sessions",
+"category": "agentic",
+"cell": "agentic",
+"tokens": 13619,
+"gen_rows": 1165,
+"sha256": "3086dbeb8afc6e237b0f39dd4d3a6544992476b90513be9be84f765cb84db4b5"
+},
+{
+"xg_id": "f338-dj-0005",
+"oid": "xg-fa68f8ed46c8df",
+"source": "swe-smith",
+"category": "agentic",
+"cell": "agentic",
+"tokens": 11632,
+"gen_rows": 5416,
+"sha256": "40682e62fecb5f0ecb818a2674c7516ecba589d544bfd786cfb5b029d3573efd"
+},
+{
+"xg_id": "f338-dj-0006",
+"oid": "xg-ca30980ae0f12b",
+"source": "thomasmustier/pi-for-excel-sessions",
+"category": "agentic",
+"cell": "agentic",
+"tokens": 11554,
+"gen_rows": 1305,
+"sha256": "c079e541525131fdec5ec69991927f384bd178f5dc64f18ae56b48156929ecdd"
+},
+{
+"xg_id": "f338-dj-0007",
+"oid": "xg-48fb4e9a8087cd",
+"source": "thomasmustier/pi-mono-sessions",
+"category": "agentic",
+"cell": "agentic",
+"tokens": 11289,
+"gen_rows": 1331,
+"sha256": "ad47f6158355753c900593904e398c8bbe9802023a204f160943dcc890dfbfc0"
+},
+{
+"xg_id": "f338-dj-0008",
+"oid": "xcorp-swe-smith-000025",
+"source": "swe-smith",
+"category": "agentic",
+"cell": "agentic",
+"tokens": 10598,
+"gen_rows": 2551,
+"sha256": "3755b869e1a7c5b6f42b048d8f46336d484845b8631cce2ce5b473adb32c76f5"
+},
+{
+"xg_id": "f338-dj-0009",
+"oid": "xg-28cdd591edcab2",
+"source": "thomasmustier/pi-for-excel-sessions",
+"category": "agentic",
+"cell": "agentic",
+"tokens": 9873,
+"gen_rows": 498,
+"sha256": "a54454c10c829c819f3dd5a5f23b698cb584af1d07ae90a1cd955c9eae66196d"
+},
+{
+"xg_id": "f338-dj-0010",
+"oid": "xg-87ad60bd170cc5",
+"source": "thomasmustier/pi-extensions-sessions",
+"category": "agentic",
+"cell": "agentic",
+"tokens": 9846,
+"gen_rows": 1500,
+"sha256": "667b6bfdc9bb55dee12aed4b60726e212b1c124841613a19c4de312c4e0ef639"
+},
+{
+"xg_id": "f338-dj-0011",
+"oid": "xg-0713a90de96960",
+"source": "thomasmustier/pine-of-glass-sessions",
+"category": "agentic",
+"cell": "agentic",
+"tokens": 9643,
+"gen_rows": 1942,
+"sha256": "d412f941b4b77859f589a094746122edfd8d096e4f230bbf26ff586e595b19b2"
+},
+{
+"xg_id": "f338-dj-0012",
+"oid": "xcorp-gutenberg-000044",
+"source": "gutenberg",
+"category": "books",
+"cell": "text:books",
+"tokens": 8192,
+"gen_rows": 8191,
+"sha256": "6d8c498e27c5e5d28cf3c46177ab27b1264988b8ef15c7ee42094e0bdce77fbb"
+},
+{
+"xg_id": "f338-dj-0013",
+"oid": "xcorp-gutenberg-000049",
+"source": "gutenberg",
+"category": "books",
+"cell": "text:books",
+"tokens": 8192,
+"gen_rows": 8191,
+"sha256": "0c9bc1af82144b92c20087fd8fed5f2c37ee6ba54d99d9b3a184b0a86a10c115"
+},
+{
+"xg_id": "f338-dj-0014",
+"oid": "xcorp-libretexts-000138",
+"source": "libretexts",
+"category": "math",
+"cell": "text:math",
+"tokens": 8192,
+"gen_rows": 8191,
+"sha256": "8200fe122eeedd970671a64b12ca5a8a79a5223aff97c76ff237281921d10e9c"
+},
+{
+"xg_id": "f338-dj-0015",
+"oid": "xcorp-pg19-000195",
+"source": "pg19",
+"category": "books",
+"cell": "text:books",
+"tokens": 8192,
+"gen_rows": 8191,
+"sha256": "651aef20588bcb49ec1ab38c735633c5ad75b63cf5fef34dd18b02a10c40ca41"
+},
+{
+"xg_id": "f338-dj-0016",
+"oid": "xcorp-pg19-000216",
+"source": "pg19",
+"category": "books",
+"cell": "text:books",
+"tokens": 8192,
+"gen_rows": 8191,
+"sha256": "3f1b52b8e684ef3d16d913187c55bdb0acb30ac7c75e2d8e1e5b69826e238672"
+},
+{
+"xg_id": "f338-dj-0017",
+"oid": "xcorp-pg19-000236",
+"source": "pg19",
+"category": "books",
+"cell": "text:books",
+"tokens": 8192,
+"gen_rows": 8191,
+"sha256": "c5bb2a17ca9133ef23298540acefd939d9a8036c6babb394142f14a90a942eaa"
+},
+{
+"xg_id": "f338-dj-0018",
+"oid": "xcorp-pg19-000303",
+"source": "pg19",
+"category": "books",
+"cell": "text:books",
+"tokens": 8192,
+"gen_rows": 8191,
+"sha256": "d9f788aafd0c16315b7e1d527e4ed2879d8a3c397e1d2fd09651348e0f70baa4"
+},
+{
+"xg_id": "f338-dj-0019",
+"oid": "xcorp-wikipedia__bn-000046",
+"source": "wikipedia/bn",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 8192,
+"gen_rows": 8191,
+"sha256": "6417f0ced37671c1cd8002b252b48dd7e0d050f52b62afd884236ca9c46c96fd"
+},
+{
+"xg_id": "f338-dj-0020",
+"oid": "xcorp-stackv2-edu-005067",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 7948,
+"gen_rows": 7947,
+"sha256": "b10ebe4c53c03d44baa0abe3771c633f5cd514481c50f8704c78e8f20d75a78c"
+},
+{
+"xg_id": "f338-dj-0021",
+"oid": "xg-30240561edc66e",
+"source": "AlinCiocan/fable-5-claude-code-traces",
+"category": "agentic",
+"cell": "agentic",
+"tokens": 7679,
+"gen_rows": 3302,
+"sha256": "6abd98ca39c716fd0ce8a41884d7e7b9a34f05a845e384adef59d9c42fad2b9f"
+},
+{
+"xg_id": "f338-dj-0022",
+"oid": "xcorp-pubmed-000114",
+"source": "pubmed",
+"category": "science",
+"cell": "text:science",
+"tokens": 7195,
+"gen_rows": 7194,
+"sha256": "9c9254cbaf1cd991ebd108c99a304d0c3a3cbc290900b5cb45c594b68d3c3921"
+},
+{
+"xg_id": "f338-dj-0023",
+"oid": "xcorp-peS2o-000181",
+"source": "peS2o",
+"category": "science",
+"cell": "text:science",
+"tokens": 7074,
+"gen_rows": 7073,
+"sha256": "9587c5d444300331a4dee14717f8d3bc68dbc7761046850dc763ad8f0d5ff384"
+},
+{
+"xg_id": "f338-dj-0024",
+"oid": "xg-e81feddbd47b6a",
+"source": "thomasmustier/pi-nes-sessions",
+"category": "agentic",
+"cell": "agentic",
+"tokens": 6918,
+"gen_rows": 1167,
+"sha256": "40069cbc629274c8d6f8d0cd3d80a7da3014c2522ca14a40e7f78e9d424d25b7"
+},
+{
+"xg_id": "f338-dj-0025",
+"oid": "xg-eef320e66b8864",
+"source": "championswimmer/pi-coding-sessions",
+"category": "agentic",
+"cell": "agentic",
+"tokens": 6844,
+"gen_rows": 1448,
+"sha256": "8eaaea69874eedc738a180a9181dc933331efd3be8bf15419cca71d17e7f8fd4"
+},
+{
+"xg_id": "f338-dj-0026",
+"oid": "xcorp-libretexts-000537",
+"source": "libretexts",
+"category": "math",
+"cell": "text:math",
+"tokens": 6824,
+"gen_rows": 6823,
+"sha256": "6175c4d04a4ba1c773477783db5c5df5ab997430916b82a7adaef2e9d407d89d"
+},
+{
+"xg_id": "f338-dj-0027",
+"oid": "xg-3c292b35e404c2",
+"source": "thomasmustier/pi-mono-sessions",
+"category": "agentic",
+"cell": "agentic",
+"tokens": 6683,
+"gen_rows": 1111,
+"sha256": "14f0f211bb8b2ea983e875dc1ddda89bdc000784c4c7a709f8adf7bb3f2b43f0"
+},
+{
+"xg_id": "f338-dj-0028",
+"oid": "xg-4fd249931b72e2",
+"source": "thomasmustier/pi-extensions-sessions",
+"category": "agentic",
+"cell": "agentic",
+"tokens": 6526,
+"gen_rows": 2609,
+"sha256": "fe7966fa05a6a0d6c857c0ceea78dc4f194f9328747d50c21fb980deed5e9f8d"
+},
+{
+"xg_id": "f338-dj-0029",
+"oid": "xcorp-peS2o-000245",
+"source": "peS2o",
+"category": "science",
+"cell": "text:science",
+"tokens": 6307,
+"gen_rows": 6306,
+"sha256": "fd3f7fc9318a9a3df7cb1c32e44dfc51e753398b9bffce1e861f3e747b1805b9"
+},
+{
+"xg_id": "f338-dj-0030",
+"oid": "xcorp-peS2o-000127",
+"source": "peS2o",
+"category": "science",
+"cell": "text:science",
+"tokens": 6256,
+"gen_rows": 6255,
+"sha256": "c3f1ed29d81de5f35f5408fcee5d8bcb84c06e1dfe049f63c7f44cf9a3f13731"
+},
+{
+"xg_id": "f338-dj-0031",
+"oid": "xcorp-gutenberg-000135",
+"source": "gutenberg",
+"category": "books",
+"cell": "text:books",
+"tokens": 6186,
+"gen_rows": 6185,
+"sha256": "82b86a990994e377516d7f63b17901948a33b60884c85918491c2f969a5b72a4"
+},
+{
+"xg_id": "f338-dj-0032",
+"oid": "xcorp-wikipedia__fi-000065",
+"source": "wikipedia/fi",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 5759,
+"gen_rows": 5758,
+"sha256": "e75f18b4d6cd3fd4a2da7afde3f2a1fc87bf725a2188a920432c9fb8b381369f"
+},
+{
+"xg_id": "f338-dj-0033",
+"oid": "xcorp-smoltalk2__multi-turn-reasoning-000340",
+"source": "smoltalk2/multi-turn-reasoning",
+"category": "reasoning",
+"cell": "text:reasoning",
+"tokens": 5724,
+"gen_rows": 5413,
+"sha256": "a76306046072fd19e980a0fb4674e707db7566b2260b3ad9b6920bcc7cf4fbde"
+},
+{
+"xg_id": "f338-dj-0034",
+"oid": "xcorp-peS2o-000028",
+"source": "peS2o",
+"category": "science",
+"cell": "text:science",
+"tokens": 5526,
+"gen_rows": 5525,
+"sha256": "103dfa3076cce32557fed0ace9a17fc49307425e5e6cf2bfa418f21a971a87ba"
+},
+{
+"xg_id": "f338-dj-0035",
+"oid": "xcorp-stackv2-edu-000184",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 5311,
+"gen_rows": 5310,
+"sha256": "187a21a816c0eceffcafc556a8d1314607fd1cd97973bda6dc6cb7168bc9f9b6"
+},
+{
+"xg_id": "f338-dj-0036",
+"oid": "xcorp-swe-smith-000021",
+"source": "swe-smith",
+"category": "agentic",
+"cell": "agentic",
+"tokens": 5247,
+"gen_rows": 1231,
+"sha256": "8c04d29eeb04f668d869f62fc8b8bfb5debc93c77c450fa0869ec665b0ee632f"
+},
+{
+"xg_id": "f338-dj-0037",
+"oid": "xg-0bf3e226dfbc29",
+"source": "championswimmer/pi-coding-sessions",
+"category": "agentic",
+"cell": "agentic",
+"tokens": 5168,
+"gen_rows": 1252,
+"sha256": "4613931fbebfeea4f0f2008ca65634056fa8020a592264f10033af94575ea853"
+},
+{
+"xg_id": "f338-dj-0038",
+"oid": "xcorp-peS2o-000041",
+"source": "peS2o",
+"category": "science",
+"cell": "text:science",
+"tokens": 5150,
+"gen_rows": 5149,
+"sha256": "cc31bd022d086b4f6eff46ec9b856fe01288fe028618e86096b2e2ac02b950f4"
+},
+{
+"xg_id": "f338-dj-0039",
+"oid": "xcorp-libretexts-000131",
+"source": "libretexts",
+"category": "math",
+"cell": "text:math",
+"tokens": 4794,
+"gen_rows": 4793,
+"sha256": "6cd855bafe63c056e988a2fb44da1657080e7b014910f21a5cfc1ae792a666f7"
+},
+{
+"xg_id": "f338-dj-0040",
+"oid": "xcorp-wikipedia__ko-000003",
+"source": "wikipedia/ko",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 4789,
+"gen_rows": 4788,
+"sha256": "716391eed2eafff10b66ea940ae3f5fafcc2e9ce78c588f31d153232df78a31f"
+},
+{
+"xg_id": "f338-dj-0041",
+"oid": "xcorp-stackv2-edu-002655",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 4776,
+"gen_rows": 4775,
+"sha256": "20d5b0170fb09168fe42c1d27e6ccec7bcfd15bb212e36dbd1fcebdac24f247c"
+},
+{
+"xg_id": "f338-dj-0042",
+"oid": "xcorp-fineweb-edu-004027",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 4690,
+"gen_rows": 4689,
+"sha256": "99e049237eb3803fb0242f929ba23f5d4218863356a4ef49629ae9434d77dcaf"
+},
+{
+"xg_id": "f338-dj-0043",
+"oid": "xcorp-the-stack-smol-xl-002050",
+"source": "the-stack-smol-xl",
+"category": "code",
+"cell": "text:code",
+"tokens": 4470,
+"gen_rows": 4469,
+"sha256": "efaefdc61253243c8f0df6fe1857e5f931a467349a7cc8f4fa4b6ade71cf7a84"
+},
+{
+"xg_id": "f338-dj-0044",
+"oid": "xcorp-smoltalk2__s1k-000009",
+"source": "smoltalk2/s1k",
+"category": "reasoning",
+"cell": "text:reasoning",
+"tokens": 4397,
+"gen_rows": 4268,
+"sha256": "bd24b0ebd2f4010d23b4627abda8aa7211da0258d3c7a08217e2e9b997bc73b9"
+},
+{
+"xg_id": "f338-dj-0045",
+"oid": "xg-358de1aa1be381",
+"source": "thomasmustier/pi-mono-sessions",
+"category": "agentic",
+"cell": "agentic",
+"tokens": 4350,
+"gen_rows": 1418,
+"sha256": "2aa089a7a9549eb93c6bc8f2d428d8357ace1dd88873f410a48351c488554b48"
+},
+{
+"xg_id": "f338-dj-0046",
+"oid": "xcorp-libretexts-000567",
+"source": "libretexts",
+"category": "math",
+"cell": "text:math",
+"tokens": 4324,
+"gen_rows": 4323,
+"sha256": "0343f2e88bec592ca439204573add618d1a75c58492ba77d72dc16d7d493fed6"
+},
+{
+"xg_id": "f338-dj-0047",
+"oid": "xcorp-finemath-4plus-000745",
+"source": "finemath-4plus",
+"category": "math",
+"cell": "text:math",
+"tokens": 4218,
+"gen_rows": 4217,
+"sha256": "ba7185f65cea2c3eaaa2e6181e57f9debc24c916da1e46beb53cbdd22186d12a"
+},
+{
+"xg_id": "f338-dj-0048",
+"oid": "xcorp-fineweb-edu-004040",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 4197,
+"gen_rows": 4196,
+"sha256": "31ce52f491c2cd4d8be0ee83fd437d16adf10972554ec77a6e0174db812fca01"
+},
+{
+"xg_id": "f338-dj-0049",
+"oid": "xcorp-smoltalk2__multi-turn-reasoning-000251",
+"source": "smoltalk2/multi-turn-reasoning",
+"category": "reasoning",
+"cell": "text:reasoning",
+"tokens": 4120,
+"gen_rows": 3974,
+"sha256": "5e9843e8966c6c74c8538abdd7aaf9aab20bc5398bf85d34436382cce1001774"
+},
+{
+"xg_id": "f338-dj-0050",
+"oid": "xcorp-fineweb2-hq__fra_Latn-000101",
+"source": "fineweb2-hq/fra_Latn",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 4095,
+"gen_rows": 4094,
+"sha256": "ae2e1b48f847f0c630bce1c347e01b889f271f0627fac0dafe64520a39c443f7"
+},
+{
+"xg_id": "f338-dj-0051",
+"oid": "xcorp-finemath-4plus-000794",
+"source": "finemath-4plus",
+"category": "math",
+"cell": "text:math",
+"tokens": 4087,
+"gen_rows": 4086,
+"sha256": "2fc0a7574020116e014b31846500d1a668d0e59ef202dbf11b17b927953c3091"
+},
+{
+"xg_id": "f338-dj-0052",
+"oid": "xcorp-wikimedia-000725",
+"source": "wikimedia",
+"category": "encyclopedic",
+"cell": "text:encyclopedic",
+"tokens": 3953,
+"gen_rows": 3952,
+"sha256": "ccc8d46fbbccf5a92ac2118f2de686c42a707e6c7478a213fbfdcd3b7985e114"
+},
+{
+"xg_id": "f338-dj-0053",
+"oid": "xcorp-fineweb2-hq__tur_Latn-000411",
+"source": "fineweb2-hq/tur_Latn",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 3922,
+"gen_rows": 3921,
+"sha256": "435a8509b87fd52e4e91defd8f9a5c55705688a3d7d13f873bab730cfa41d509"
+},
+{
+"xg_id": "f338-dj-0054",
+"oid": "xcorp-peS2o-000135",
+"source": "peS2o",
+"category": "science",
+"cell": "text:science",
+"tokens": 3916,
+"gen_rows": 3915,
+"sha256": "2babec1b712c423ea2633b6e7953e8bad9d1e640d739df58f55470e7b35e0c8e"
+},
+{
+"xg_id": "f338-dj-0055",
+"oid": "xcorp-the-stack-smol-xl-000944",
+"source": "the-stack-smol-xl",
+"category": "code",
+"cell": "text:code",
+"tokens": 3880,
+"gen_rows": 3879,
+"sha256": "4e50947cbe37bb20efd490140d6cda552f433efec3ad8876ebc31bbc1a2221d0"
+},
+{
+"xg_id": "f338-dj-0056",
+"oid": "xcorp-libretexts-000345",
+"source": "libretexts",
+"category": "math",
+"cell": "text:math",
+"tokens": 3499,
+"gen_rows": 3498,
+"sha256": "174682146e972398fa27fca802d1b2d91fdc43adf2901a94efe0b021cb40e90e"
+},
+{
+"xg_id": "f338-dj-0057",
+"oid": "xcorp-fineweb2-hq__rus_Cyrl-000113",
+"source": "fineweb2-hq/rus_Cyrl",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 3397,
+"gen_rows": 3396,
+"sha256": "d6231de304e20cde5bbd10496060f632003f3409465ab2eb4d5215a52d590547"
+},
+{
+"xg_id": "f338-dj-0058",
+"oid": "xcorp-libretexts-000388",
+"source": "libretexts",
+"category": "math",
+"cell": "text:math",
+"tokens": 3373,
+"gen_rows": 3372,
+"sha256": "f1641ec9a77409aed7ffc1bfa2cb8757d50958d7dc0112dd130041447ba9a927"
+},
+{
+"xg_id": "f338-dj-0059",
+"oid": "xcorp-stackv2-edu-000033",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 3358,
+"gen_rows": 3357,
+"sha256": "5ceb1b63c8308780b69a9f8b8ea4393cc7091a1faed69f10c87bcb26429c60b4"
+},
+{
+"xg_id": "f338-dj-0060",
+"oid": "xcorp-libretexts-000446",
+"source": "libretexts",
+"category": "math",
+"cell": "text:math",
+"tokens": 3278,
+"gen_rows": 3277,
+"sha256": "cc396cef405fcdeeba6b0be1b37e8ce5b79b85aec98abd13106068d1e6b2b096"
+},
+{
+"xg_id": "f338-dj-0061",
+"oid": "xcorp-hermes-fc-000035",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 3107,
+"gen_rows": 1204,
+"sha256": "305772a9336318235e0cc20537d77ef161e62a9ee972e0ed5726b4e32133592c"
+},
+{
+"xg_id": "f338-dj-0062",
+"oid": "xcorp-fineweb-edu-009149",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 3017,
+"gen_rows": 3016,
+"sha256": "d24dbb2dcb9dd9186dce973b50d602d63273fc3f8ac65341fd0c947290d037df"
+},
+{
+"xg_id": "f338-dj-0063",
+"oid": "xcorp-stackv2-edu-002771",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 2953,
+"gen_rows": 2952,
+"sha256": "f63e801911ca4a388c7b3205c850c543a28682b4619269233441fcf441dbe100"
+},
+{
+"xg_id": "f338-dj-0064",
+"oid": "xcorp-caselaw-000378",
+"source": "caselaw",
+"category": "legal",
+"cell": "text:legal",
+"tokens": 2912,
+"gen_rows": 2911,
+"sha256": "e69b2ca633a5cebaa7a7cf6786dbee982c30ac5889037487d0f8544210704d91"
+},
+{
+"xg_id": "f338-dj-0065",
+"oid": "xcorp-stackv2-edu-000558",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 2889,
+"gen_rows": 2888,
+"sha256": "8de3e312ae0f5f0ff2ede724acdeb0317f1a319e811300a72889babfb303c6a8"
+},
+{
+"xg_id": "f338-dj-0066",
+"oid": "xg-ef650c743a1957",
+"source": "hermes-fc/func_calling",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 2870,
+"gen_rows": 1032,
+"sha256": "ad1fc38872e72e6651073be5f1b76fb3175b97b78439085482c7ef00480affb8"
+},
+{
+"xg_id": "f338-dj-0067",
+"oid": "xcorp-finemath-4plus-000725",
+"source": "finemath-4plus",
+"category": "math",
+"cell": "text:math",
+"tokens": 2742,
+"gen_rows": 2741,
+"sha256": "cbb9c649ab55586550fbd4e148d20f2c6252f5c37d6db5135344d05c5f18d624"
+},
+{
+"xg_id": "f338-dj-0068",
+"oid": "xcorp-stackv2-edu-001745",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 2643,
+"gen_rows": 2642,
+"sha256": "907c06b2284ca9493ae3a100f77cc3248825e2eecef0b9bdbdf481d6dc8cb953"
+},
+{
+"xg_id": "f338-dj-0069",
+"oid": "xcorp-hermes-fc-000048",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 2639,
+"gen_rows": 737,
+"sha256": "597399eaf89bdc7fbc90fc3f33d3f0197d38200fadeab972e07b5c11861fd08f"
+},
+{
+"xg_id": "f338-dj-0070",
+"oid": "xcorp-stackv2-edu-001456",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 2589,
+"gen_rows": 2588,
+"sha256": "f09745bff127c7102c558196f48a5675be6841bb485f9d494a334d6ab13f8cf8"
+},
+{
+"xg_id": "f338-dj-0071",
+"oid": "xg-61def2037760ff",
+"source": "hermes-fc/func_calling",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 2551,
+"gen_rows": 815,
+"sha256": "4ddaf702b20645fe7646879d2e359132a2f63b27f18d44f02c823003cd9a6aad"
+},
+{
+"xg_id": "f338-dj-0072",
+"oid": "xcorp-smoltalk2__multilingual-000533",
+"source": "smoltalk2/multilingual",
+"category": "chat",
+"cell": "text:chat",
+"tokens": 2517,
+"gen_rows": 2406,
+"sha256": "708156a9b3d6d83009a34699eee6558eab796db5309882246f7a2db102fdd3d9"
+},
+{
+"xg_id": "f338-dj-0073",
+"oid": "xg-d529e310acb3e7",
+"source": "hermes-fc/func_calling",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 2500,
+"gen_rows": 971,
+"sha256": "bb1e79543bd0007a21aeddfd3f04e08dfee8d95306e71a7cd82d23175ee91c65"
+},
+{
+"xg_id": "f338-dj-0074",
+"oid": "xcorp-stackv2-edu-000147",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 2488,
+"gen_rows": 2487,
+"sha256": "5d1555a30ad859ac50ba7dc2d06160f06f34f5c92ecbe8f7d55125adfd4f0bf7"
+},
+{
+"xg_id": "f338-dj-0075",
+"oid": "xcorp-finemath-4plus-000152",
+"source": "finemath-4plus",
+"category": "math",
+"cell": "text:math",
+"tokens": 2469,
+"gen_rows": 2468,
+"sha256": "4ebc0e22c93a937942bd16bcb807fb41b96d36f59453e40717db910468d0883e"
+},
+{
+"xg_id": "f338-dj-0076",
+"oid": "xg-8fae87d8f42125",
+"source": "hermes-fc/func_calling",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 2453,
+"gen_rows": 780,
+"sha256": "e70cc6fa5cd9ef9b7c29d2046e41311a80f2a0e747f47b5dbde9f8ba31a26cb4"
+},
+{
+"xg_id": "f338-dj-0077",
+"oid": "xcorp-hermes-fc-000084",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 2435,
+"gen_rows": 594,
+"sha256": "e5f1adbf168a346e70d2ba6bfe5ed3bb8ab1f4c0e13eb7a38ff05e0a7814c35b"
+},
+{
+"xg_id": "f338-dj-0078",
+"oid": "xcorp-hermes-fc-000037",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 2430,
+"gen_rows": 689,
+"sha256": "61ef2cce2db7d67f035fbbcd7c77248f57dcff17ca00520847a23dc42855a104"
+},
+{
+"xg_id": "f338-dj-0079",
+"oid": "xcorp-stackv2-edu-003829",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 2428,
+"gen_rows": 2427,
+"sha256": "0a64633693e4cae5c356a218ec70261581cc291cad587d9acbc53b8e3ff6db3d"
+},
+{
+"xg_id": "f338-dj-0080",
+"oid": "xg-a9ebcd7d1ebaf9",
+"source": "hermes-fc/func_calling",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 2396,
+"gen_rows": 926,
+"sha256": "8fd72fd8ead7e7d7527983a2dbc1c961ffbed23ee44e56dd0d1c642ee628a296"
+},
+{
+"xg_id": "f338-dj-0081",
+"oid": "xcorp-hermes-fc-000214",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 2373,
+"gen_rows": 721,
+"sha256": "f95b5914d75d86cfab437fc2fa85273c8999c4991aa99886ca0d11aee624e86f"
+},
+{
+"xg_id": "f338-dj-0082",
+"oid": "xcorp-hermes-fc-000045",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 2362,
+"gen_rows": 786,
+"sha256": "e84769913ee436d1a26ea6c6af30828576a1324f23ee9663c18afa2ac197a275"
+},
+{
+"xg_id": "f338-dj-0083",
+"oid": "xcorp-stackv2-edu-003978",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 2355,
+"gen_rows": 2354,
+"sha256": "61e6d5eeab60376feb446baf171bad486cbe9cdbb11a3b5764fe6f6eb1ee7546"
+},
+{
+"xg_id": "f338-dj-0084",
+"oid": "xg-d57bcc4fd2e3d2",
+"source": "hermes-fc/func_calling",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 2318,
+"gen_rows": 783,
+"sha256": "cf01f608699f5c9fa1a5a37ce1fe5ac30e74aa5f2fad2c564782bdca5ee932a2"
+},
+{
+"xg_id": "f338-dj-0085",
+"oid": "xcorp-libretexts-000176",
+"source": "libretexts",
+"category": "math",
+"cell": "text:math",
+"tokens": 2317,
+"gen_rows": 2316,
+"sha256": "7bf06682e8803281ab5c1ab28c212eb982c5c852cc52fa3ae6e3c1ce767d6812"
+},
+{
+"xg_id": "f338-dj-0086",
+"oid": "xg-bc230fd22abd65",
+"source": "hermes-fc/func_calling",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 2300,
+"gen_rows": 870,
+"sha256": "b78973c7531013adc797fc7d2532d306dbf47e6f8078ddf886f7417d0275479b"
+},
+{
+"xg_id": "f338-dj-0087",
+"oid": "xcorp-when2call-000448",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 2272,
+"gen_rows": 37,
+"sha256": "50f8b046ebe178e7121bb29a22c5d5474eb1076eb1f1e4a8896716452598337d"
+},
+{
+"xg_id": "f338-dj-0088",
+"oid": "xcorp-hermes-fc-000409",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 2259,
+"gen_rows": 838,
+"sha256": "749b8bce36b8ec423d7c2593c395e1a7723e274e2ff2f6f8fb3c2f23cf7b515a"
+},
+{
+"xg_id": "f338-dj-0089",
+"oid": "xcorp-wikipedia__hi-000044",
+"source": "wikipedia/hi",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 2246,
+"gen_rows": 2245,
+"sha256": "1689a92fb81c23dc7316c2be199eb890259befcc60bca398f7e88748b208cf06"
+},
+{
+"xg_id": "f338-dj-0090",
+"oid": "xcorp-hermes-fc-000463",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 2197,
+"gen_rows": 601,
+"sha256": "21581e979731a1f09f182a6fbae9a18ffed78062157e6b47a2a83791cbf81ad4"
+},
+{
+"xg_id": "f338-dj-0091",
+"oid": "xcorp-hermes-fc-000287",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 2183,
+"gen_rows": 761,
+"sha256": "8c92c8c04cbc5aba5f8d7191b5781f0511dcf58d5099a4c442634b88f7b4858d"
+},
+{
+"xg_id": "f338-dj-0092",
+"oid": "xg-bddccbda3eda80",
+"source": "hermes-fc/func_calling",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 2178,
+"gen_rows": 727,
+"sha256": "54f7001b8d81cb52f101859ba95a5d86e518dcb4e588342c73fbb237e91c1d8d"
+},
+{
+"xg_id": "f338-dj-0093",
+"oid": "xcorp-hermes-fc-000073",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 2167,
+"gen_rows": 591,
+"sha256": "ec759bc6ba176a6ec993c17c06d0c3a8e23c0a375c65b04d6cdc8e7d2323ef3d"
+},
+{
+"xg_id": "f338-dj-0094",
+"oid": "xcorp-the-stack-smol-xl-001292",
+"source": "the-stack-smol-xl",
+"category": "code",
+"cell": "text:code",
+"tokens": 2152,
+"gen_rows": 2151,
+"sha256": "d7d35ae90b89ce21afbbf0ec527b3047c2ddbb41092667f7fce9807e5b519128"
+},
+{
+"xg_id": "f338-dj-0095",
+"oid": "xcorp-hermes-fc-000008",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 2146,
+"gen_rows": 730,
+"sha256": "7a8bc06921118e8de4e58860ec8a9b332ede4b00521893843cdc89006867841c"
+},
+{
+"xg_id": "f338-dj-0096",
+"oid": "xcorp-the-stack-smol-xl-000029",
+"source": "the-stack-smol-xl",
+"category": "code",
+"cell": "text:code",
+"tokens": 2145,
+"gen_rows": 2144,
+"sha256": "ba5ec35ca303434ab7058c8b451cd664d3df6536419e7f3d7bcead292630b6cf"
+},
+{
+"xg_id": "f338-dj-0097",
+"oid": "xcorp-finemath-4plus-002918",
+"source": "finemath-4plus",
+"category": "math",
+"cell": "text:math",
+"tokens": 2129,
+"gen_rows": 2128,
+"sha256": "707ae6a150bf7b0c4c1d1a7f21b28217ef8a22b23603aa2cbb14657565d43bb2"
+},
+{
+"xg_id": "f338-dj-0098",
+"oid": "xcorp-hermes-fc-000367",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 2115,
+"gen_rows": 929,
+"sha256": "b69474dce62067f3a26926abeeeb85aac62c1b689899f7fef1e5c45665f3dc90"
+},
+{
+"xg_id": "f338-dj-0099",
+"oid": "xcorp-hermes-fc-000404",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 2108,
+"gen_rows": 599,
+"sha256": "63d3e5832fdeae7416646e696bcf45f47de4790a0a89e0962210bd6d814077af"
+},
+{
+"xg_id": "f338-dj-0100",
+"oid": "xcorp-hermes-fc-000388",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 2105,
+"gen_rows": 649,
+"sha256": "a3e1beac02ad284e975c45a72bf743c5b4477205b960f2e2c48cf763bf68a884"
+},
+{
+"xg_id": "f338-dj-0101",
+"oid": "xcorp-wikipedia__he-000126",
+"source": "wikipedia/he",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 2027,
+"gen_rows": 2026,
+"sha256": "646e76f8721e3b185a81b3ee90012ebdb65de0f6c7f119fb0bf375ec485a6d14"
+},
+{
+"xg_id": "f338-dj-0102",
+"oid": "xg-e5f05c11a6555b",
+"source": "hermes-fc/func_calling",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 2026,
+"gen_rows": 834,
+"sha256": "2e46969c0ac3e08b4b528694634580d5b708c269f671f22d04fb223e28eb10a6"
+},
+{
+"xg_id": "f338-dj-0103",
+"oid": "xcorp-smoltalk2__multilingual-000303",
+"source": "smoltalk2/multilingual",
+"category": "chat",
+"cell": "text:chat",
+"tokens": 2013,
+"gen_rows": 1853,
+"sha256": "8674193eff72cf5ade596e527646c446bbd8659e6dffed13ab29afb82961b176"
+},
+{
+"xg_id": "f338-dj-0104",
+"oid": "xg-94842f214c882d",
+"source": "hermes-fc/func_calling",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 2011,
+"gen_rows": 815,
+"sha256": "530b0462ab1d4b87fb18f65a27f37f14069c817520b80438c8808f80f6d1c55e"
+},
+{
+"xg_id": "f338-dj-0105",
+"oid": "xcorp-hermes-fc-000234",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 2008,
+"gen_rows": 730,
+"sha256": "fa7136fc14449ca7e12f5913a23cd81f4b931cf043c55626b0a54b13d4dc18d3"
+},
+{
+"xg_id": "f338-dj-0106",
+"oid": "xg-73cae6d91cb8db",
+"source": "hermes-fc/func_calling",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 2002,
+"gen_rows": 714,
+"sha256": "b65ee0f2325a5fa310c7a923825e8c294c991b039b3ae097dfffffddecbd64d2"
+},
+{
+"xg_id": "f338-dj-0107",
+"oid": "xg-ea9de03d468290",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1997,
+"gen_rows": 540,
+"sha256": "c6d9c8bc077c411ceda74b3bc6134cd48476426d5a2db2ffb4e4e3d8f5267586"
+},
+{
+"xg_id": "f338-dj-0108",
+"oid": "xcorp-hermes-fc-000102",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1984,
+"gen_rows": 613,
+"sha256": "556b465597a48f875696693e993e9345b9a9c191c7783d826304c83c4e108b28"
+},
+{
+"xg_id": "f338-dj-0109",
+"oid": "xcorp-stackv2-edu-004473",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 1966,
+"gen_rows": 1965,
+"sha256": "0fb04b85bcd37518ce73c07bf8c4ab41264e9f41f331404505348b35fe64505e"
+},
+{
+"xg_id": "f338-dj-0110",
+"oid": "xcorp-hermes-fc-000058",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1950,
+"gen_rows": 348,
+"sha256": "d74cc61d94eb642bcf116dc663e88c75233a67cdf9a13587024a0012c38e3e0f"
+},
+{
+"xg_id": "f338-dj-0111",
+"oid": "xcorp-smoltalk2__multilingual-000341",
+"source": "smoltalk2/multilingual",
+"category": "chat",
+"cell": "text:chat",
+"tokens": 1949,
+"gen_rows": 1861,
+"sha256": "4024d04d8d1099aa0746166cd7dbb2af5f0f46483079c9d941297d14b6046914"
+},
+{
+"xg_id": "f338-dj-0112",
+"oid": "xcorp-smoltalk2__multilingual-000259",
+"source": "smoltalk2/multilingual",
+"category": "chat",
+"cell": "text:chat",
+"tokens": 1943,
+"gen_rows": 1869,
+"sha256": "82f8a3049a4b8f2dfd3d5737b558d268abbfed26f4ffd401ea9aea035a30b51c"
+},
+{
+"xg_id": "f338-dj-0113",
+"oid": "xcorp-hermes-fc-000467",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1933,
+"gen_rows": 520,
+"sha256": "0d53325444243d7b666086e35186b23706c8d0880ee72ba0a15bf520501735b4"
+},
+{
+"xg_id": "f338-dj-0114",
+"oid": "xcorp-hermes-fc-000062",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1876,
+"gen_rows": 565,
+"sha256": "1d22f548cf1145289b6ceb1c1af848d283eb8751f420cbe5c7a826e0c081a560"
+},
+{
+"xg_id": "f338-dj-0115",
+"oid": "xcorp-peS2o-000226",
+"source": "peS2o",
+"category": "science",
+"cell": "text:science",
+"tokens": 1875,
+"gen_rows": 1874,
+"sha256": "4193c4b8b384317c2582221287503d6783e6edd5db1c1742a71f8df2e2847dbe"
+},
+{
+"xg_id": "f338-dj-0116",
+"oid": "xcorp-hermes-fc-000167",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1874,
+"gen_rows": 477,
+"sha256": "7fa3957ed28db70b222efa5f5220041a7dec85a405c098f35761cfd8c16ec6e5"
+},
+{
+"xg_id": "f338-dj-0117",
+"oid": "xg-9b679a1f014685",
+"source": "hermes-fc/func_calling",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1867,
+"gen_rows": 665,
+"sha256": "e22ba1affd2350ab0b553582476dad06c9f4e14a7fb5596ecb1cdb2a6d1a261a"
+},
+{
+"xg_id": "f338-dj-0118",
+"oid": "xcorp-caselaw-000121",
+"source": "caselaw",
+"category": "legal",
+"cell": "text:legal",
+"tokens": 1860,
+"gen_rows": 1859,
+"sha256": "f6c33044f6490af2e4efe8dd5728b85d1e1ef681443d7a5e5c85f746f9db1ad7"
+},
+{
+"xg_id": "f338-dj-0119",
+"oid": "xg-02f07246ad2340",
+"source": "hermes-fc/func_calling",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1835,
+"gen_rows": 719,
+"sha256": "2c97d0fd3e5fd824ec1cac67f927145de6576996938d3344d2bdc4721eb24fb3"
+},
+{
+"xg_id": "f338-dj-0120",
+"oid": "xcorp-hermes-fc-000255",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1833,
+"gen_rows": 740,
+"sha256": "d5fa1a8010d1fe0cd1411c0c2446086a1bb23b5f2c241dffb8af33d4a35867a7"
+},
+{
+"xg_id": "f338-dj-0121",
+"oid": "xcorp-stackexchange-003152",
+"source": "stackexchange",
+"category": "qa",
+"cell": "text:qa",
+"tokens": 1828,
+"gen_rows": 1827,
+"sha256": "af2074b86b63c70311a94b791ee762abba8dd46b273eb600ff625427083d5c45"
+},
+{
+"xg_id": "f338-dj-0122",
+"oid": "xcorp-hermes-fc-000373",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1817,
+"gen_rows": 597,
+"sha256": "c09e579f9db4bd31fe49bc0431d05321d3241bb4ea4e03ebdfe387cc3a91156e"
+},
+{
+"xg_id": "f338-dj-0123",
+"oid": "xcorp-stackv2-edu-000739",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 1816,
+"gen_rows": 1815,
+"sha256": "3291b31a08debd3c77396f00f0862adcf63cd7a679adff8ec780e85a126cd44d"
+},
+{
+"xg_id": "f338-dj-0124",
+"oid": "xcorp-hermes-fc-000001",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1812,
+"gen_rows": 359,
+"sha256": "ab13c04a8b56ea527b7c7b30b6c8a88d7a37681279b10aa5e9b212a3f4c9e01a"
+},
+{
+"xg_id": "f338-dj-0125",
+"oid": "xg-637f8dc3eb050b",
+"source": "hermes-fc/func_calling",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1799,
+"gen_rows": 492,
+"sha256": "ac6e71ebd8151d4441b867097baefd0fd288fbfb36e68dd1cd51d5390c9a3b1a"
+},
+{
+"xg_id": "f338-dj-0126",
+"oid": "xcorp-hermes-fc-000075",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1797,
+"gen_rows": 551,
+"sha256": "3957abf75ab87703ebee5b74004c56f37c4d406bff419627fff05e08ae388045"
+},
+{
+"xg_id": "f338-dj-0127",
+"oid": "xcorp-the-stack-smol-xl-001260",
+"source": "the-stack-smol-xl",
+"category": "code",
+"cell": "text:code",
+"tokens": 1793,
+"gen_rows": 1792,
+"sha256": "4baac7d268fc80bc2b30b39f00e8282774756c2c327c965bb516be870e62f954"
+},
+{
+"xg_id": "f338-dj-0128",
+"oid": "xg-3607774c60410d",
+"source": "hermes-fc/func_calling",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1765,
+"gen_rows": 561,
+"sha256": "f95b8a3e0083ecc8bd11b79cb712f615ecf5b87716ec7f1fc05c871c6dff730a"
+},
+{
+"xg_id": "f338-dj-0129",
+"oid": "xcorp-libretexts-000301",
+"source": "libretexts",
+"category": "math",
+"cell": "text:math",
+"tokens": 1763,
+"gen_rows": 1762,
+"sha256": "ba1d0e59f547d0dfc25e671ecc731b922c54e78b637087cabd61c54b4d4d5cb4"
+},
+{
+"xg_id": "f338-dj-0130",
+"oid": "xg-b58f681d15e640",
+"source": "hermes-fc/func_calling",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1763,
+"gen_rows": 394,
+"sha256": "8008dde87865199bdb45e0f3e7e3d0f89cdb151f164545425cc603fcbd9d0853"
+},
+{
+"xg_id": "f338-dj-0131",
+"oid": "xcorp-hermes-fc-000026",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1762,
+"gen_rows": 571,
+"sha256": "b3dcceffb59d3d37007c2a6d03dec44a4f7ab9ad752abdc63479be37c69a0d6c"
+},
+{
+"xg_id": "f338-dj-0132",
+"oid": "xg-fe6254a5eb34f5",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1760,
+"gen_rows": 442,
+"sha256": "d3590ac4e982049ddc3a914f0d0399393d03a757fffc02c2b0735f48901cd78d"
+},
+{
+"xg_id": "f338-dj-0133",
+"oid": "xcorp-smoltalk2__multilingual-000466",
+"source": "smoltalk2/multilingual",
+"category": "chat",
+"cell": "text:chat",
+"tokens": 1756,
+"gen_rows": 1653,
+"sha256": "1e26266198109e11b3aa9ccafb76754275b0e08b22c703d879bd797847ded360"
+},
+{
+"xg_id": "f338-dj-0134",
+"oid": "xcorp-hermes-fc-000338",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1751,
+"gen_rows": 271,
+"sha256": "b268ae37fe2a263ca697543e5f7225aa62e0ed06c0fcf61829f9b31b51841908"
+},
+{
+"xg_id": "f338-dj-0135",
+"oid": "xcorp-hermes-fc-000474",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1748,
+"gen_rows": 549,
+"sha256": "7e77388d5b7b273930f5ac3a4ad01b55897c0a1a2b3aeb65151a9b26f85a3849"
+},
+{
+"xg_id": "f338-dj-0136",
+"oid": "xcorp-hermes-fc-000475",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1745,
+"gen_rows": 534,
+"sha256": "a7836b85ff89ffdba1a501d142cd06730dfec425c8246dcb575e0be544590f17"
+},
+{
+"xg_id": "f338-dj-0137",
+"oid": "xcorp-hermes-fc-000039",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1710,
+"gen_rows": 442,
+"sha256": "706066ba15bcc25359854a3980acb3455cdec8140d87c9f8c230d49e4c315f33"
+},
+{
+"xg_id": "f338-dj-0138",
+"oid": "xcorp-hermes-fc-000051",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1703,
+"gen_rows": 547,
+"sha256": "ff6c2ea4f5818808f505612482a20ad39958d018f77cb1b058a2ab42a7ca64f7"
+},
+{
+"xg_id": "f338-dj-0139",
+"oid": "xcorp-hermes-fc-000187",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1696,
+"gen_rows": 615,
+"sha256": "73fccb0399584f376e04b771fe8b7c2e167bbf41f7ac8767ef18bad84b597edb"
+},
+{
+"xg_id": "f338-dj-0140",
+"oid": "xg-76aa3f0b8d8f9c",
+"source": "hermes-fc/func_calling",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1695,
+"gen_rows": 450,
+"sha256": "726927956f63efadf6bbc6bb2cb0cf1f0ccad00e0e172c46364b7de3a0442c38"
+},
+{
+"xg_id": "f338-dj-0141",
+"oid": "xcorp-smoltalk2__everyday-000218",
+"source": "smoltalk2/everyday",
+"category": "chat",
+"cell": "text:chat",
+"tokens": 1680,
+"gen_rows": 1594,
+"sha256": "d00f022ec8e4c2b92c7b1d1534af51ba7cd6d57d21b9e27a7c9d3effc386451c"
+},
+{
+"xg_id": "f338-dj-0142",
+"oid": "xcorp-fineweb-edu-003340",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 1674,
+"gen_rows": 1673,
+"sha256": "637918578747a3a9aa88da00ddcc3ba95927f59dfdee6ea3994e65c4e8901496"
+},
+{
+"xg_id": "f338-dj-0143",
+"oid": "xcorp-fineweb-edu-003491",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 1672,
+"gen_rows": 1671,
+"sha256": "0ce4152e2a9044599bbb1532e86bf25427af2348c27c2b206813b4604142d6de"
+},
+{
+"xg_id": "f338-dj-0144",
+"oid": "xcorp-stackv2-edu-001430",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 1662,
+"gen_rows": 1661,
+"sha256": "265fe9111295dcfee4778358c708d06fd733fa27741effad610a9085ce28210c"
+},
+{
+"xg_id": "f338-dj-0145",
+"oid": "xcorp-libretexts-000242",
+"source": "libretexts",
+"category": "math",
+"cell": "text:math",
+"tokens": 1657,
+"gen_rows": 1656,
+"sha256": "05cc11d8d2d6f34971e88d3270f08089905c35d3199f00a60fcfd444988080f6"
+},
+{
+"xg_id": "f338-dj-0146",
+"oid": "xcorp-hermes-fc-000300",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1656,
+"gen_rows": 291,
+"sha256": "0ee1ad6c3447eee76842a826c7861fca47c58855bdf97b12831f7df82c229c9f"
+},
+{
+"xg_id": "f338-dj-0147",
+"oid": "xg-fe25c2def65706",
+"source": "hermes-fc/func_calling",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1639,
+"gen_rows": 474,
+"sha256": "d1b9aca1f1353052a0274931047888c42e306ae9deacbe5509f7e7955a14dbac"
+},
+{
+"xg_id": "f338-dj-0148",
+"oid": "xg-c2e52f2f00bb5f",
+"source": "hermes-fc/func_calling",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1636,
+"gen_rows": 443,
+"sha256": "410458f6205adf1af1e1220ee80c37190689aef9d742aa0c18bd374107b35ace"
+},
+{
+"xg_id": "f338-dj-0149",
+"oid": "xg-110b55044ffaf4",
+"source": "hermes-fc/func_calling",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1634,
+"gen_rows": 457,
+"sha256": "b0222ae7e99445d2048905c8ea65a47f780e3d300c3b831a7ce394d4fdfb231b"
+},
+{
+"xg_id": "f338-dj-0150",
+"oid": "xcorp-stackv2-edu-002492",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 1632,
+"gen_rows": 1631,
+"sha256": "4cef7d7312f8996987f5637e61589efcc088367a939f5d8638461046aca75fdc"
+},
+{
+"xg_id": "f338-dj-0151",
+"oid": "xcorp-wikimedia-001232",
+"source": "wikimedia",
+"category": "encyclopedic",
+"cell": "text:encyclopedic",
+"tokens": 1630,
+"gen_rows": 1629,
+"sha256": "efeddfe7af3da3cde2934ca7f1fa49419daa560b24925d8771f511f86059f40e"
+},
+{
+"xg_id": "f338-dj-0152",
+"oid": "xcorp-stackv2-edu-003858",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 1626,
+"gen_rows": 1625,
+"sha256": "cfad852123ef417dd288c5b10a9ee0f477337f96ac4523091db8b52259fd7d96"
+},
+{
+"xg_id": "f338-dj-0153",
+"oid": "xcorp-hermes-fc-000285",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1625,
+"gen_rows": 87,
+"sha256": "ff15b3274b9b7327e742df0613f372def199e3fd1d1c279c4da78524a6e5ca1a"
+},
+{
+"xg_id": "f338-dj-0154",
+"oid": "xg-42d5f557b07264",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1599,
+"gen_rows": 119,
+"sha256": "0b8218a3c52372c703f3267fb50b8298313273ba39922c06051e74462888a4b2"
+},
+{
+"xg_id": "f338-dj-0155",
+"oid": "xcorp-pubmed-000134",
+"source": "pubmed",
+"category": "science",
+"cell": "text:science",
+"tokens": 1589,
+"gen_rows": 1588,
+"sha256": "d5973d120120960a1ffa7924585de064b3693101f3eb7eb8e3e29b58e0cd92c5"
+},
+{
+"xg_id": "f338-dj-0156",
+"oid": "xcorp-hermes-fc-000239",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1584,
+"gen_rows": 334,
+"sha256": "93ce918c3809111946c6f2f3871507dd074b3aa83ee86e52e48f04e1d7c613cf"
+},
+{
+"xg_id": "f338-dj-0157",
+"oid": "xcorp-fineweb2-hq__vie_Latn-000293",
+"source": "fineweb2-hq/vie_Latn",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 1578,
+"gen_rows": 1577,
+"sha256": "fe87b127bb07bf32341395b190ea0ccdaf4b94c224e836b51bad7d7699cb9678"
+},
+{
+"xg_id": "f338-dj-0158",
+"oid": "xcorp-smoltalk2__multi-turn-reasoning-000238",
+"source": "smoltalk2/multi-turn-reasoning",
+"category": "reasoning",
+"cell": "text:reasoning",
+"tokens": 1554,
+"gen_rows": 1404,
+"sha256": "57458f67c6af7fe7b8dbbdb28aac70cd0aba76ab0dfb86d84c7074982a5e23d7"
+},
+{
+"xg_id": "f338-dj-0159",
+"oid": "xcorp-hermes-fc-000104",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1552,
+"gen_rows": 87,
+"sha256": "4baf1aa8ea97a9b4b617ee15fdda8700482875cdd74f950e0c0b1a8c21cf7c71"
+},
+{
+"xg_id": "f338-dj-0160",
+"oid": "xcorp-hermes-fc-000426",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1547,
+"gen_rows": 299,
+"sha256": "218ec3cca160eda61803b80adf70000f52bcea4a030aee3756a725d97d53af8c"
+},
+{
+"xg_id": "f338-dj-0161",
+"oid": "xcorp-fineweb-edu-006663",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 1541,
+"gen_rows": 1540,
+"sha256": "c3be22cc2ea384220ee7b20a402493d4a19062de48e29797f88800c0ffcf24e2"
+},
+{
+"xg_id": "f338-dj-0162",
+"oid": "xcorp-stackv2-edu-000216",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 1528,
+"gen_rows": 1527,
+"sha256": "c07b9011b8c39dc9c930ed49291063143c84cfbde2818ab50f16fa6b6002ba25"
+},
+{
+"xg_id": "f338-dj-0163",
+"oid": "xcorp-stackv2-edu-005246",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 1519,
+"gen_rows": 1518,
+"sha256": "ba3907a849c39ee23af73f833be1c91d995b46093da720533cf4a3f750aa07cf"
+},
+{
+"xg_id": "f338-dj-0164",
+"oid": "xcorp-hermes-fc-000165",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1516,
+"gen_rows": 496,
+"sha256": "386e81671e59b620a967a47925e43f255ddabea572961e3ceefd8541d3817522"
+},
+{
+"xg_id": "f338-dj-0165",
+"oid": "xcorp-hermes-fc-000337",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1516,
+"gen_rows": 239,
+"sha256": "4165eb6747b4e83fef1fe0188ef1dc11c4712f93255da5a943f5ab2569149640"
+},
+{
+"xg_id": "f338-dj-0166",
+"oid": "xcorp-stackv2-edu-000504",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 1515,
+"gen_rows": 1514,
+"sha256": "e6f395225a0d9255491afb83d70fb8474c9fd647340d8a0676dfa8453e79b444"
+},
+{
+"xg_id": "f338-dj-0167",
+"oid": "xcorp-stackexchange-000476",
+"source": "stackexchange",
+"category": "qa",
+"cell": "text:qa",
+"tokens": 1509,
+"gen_rows": 1508,
+"sha256": "b95ec334cbbe82cdb4203f44c46823ef10f9439edd3f776543eb5b95deb0d13f"
+},
+{
+"xg_id": "f338-dj-0168",
+"oid": "xcorp-stackv2-edu-001233",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 1508,
+"gen_rows": 1507,
+"sha256": "63ee7668ad77ff7ce6116886470d531224f0c3a9e3f2278bafdbbd35e2ad3427"
+},
+{
+"xg_id": "f338-dj-0169",
+"oid": "xg-969ad580f68155",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 1504,
+"gen_rows": 29,
+"sha256": "3c3b51b96b16efc374de8755e80a240277cf51f8c7d934cc97adf7e006e9850a"
+},
+{
+"xg_id": "f338-dj-0170",
+"oid": "xg-e4f87bf6731845",
+"source": "hermes-fc/func_calling",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1491,
+"gen_rows": 555,
+"sha256": "53e25acb584d60400dcb20ff1ff38a391720c76ea969ee1716532f963016ebdb"
+},
+{
+"xg_id": "f338-dj-0171",
+"oid": "xg-07d0a8a4260a60",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1483,
+"gen_rows": 565,
+"sha256": "0d8ea0d737e8ea37b5d92d54afc009645d67343c396a50ddc426f56509baeaa4"
+},
+{
+"xg_id": "f338-dj-0172",
+"oid": "xcorp-finemath-4plus-001165",
+"source": "finemath-4plus",
+"category": "math",
+"cell": "text:math",
+"tokens": 1478,
+"gen_rows": 1477,
+"sha256": "a7e1cdc1023c8154f337ef13f7f704ad253c5e391d468406bb23bd2444c9825f"
+},
+{
+"xg_id": "f338-dj-0173",
+"oid": "xcorp-fineweb2-hq__hun_Latn-000074",
+"source": "fineweb2-hq/hun_Latn",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 1472,
+"gen_rows": 1471,
+"sha256": "e191c90fe6b5002ca264393f898acda6991f3ce47907230beebd8257435dc7b2"
+},
+{
+"xg_id": "f338-dj-0174",
+"oid": "xcorp-hermes-fc-000107",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1463,
+"gen_rows": 431,
+"sha256": "40c081c250e5d1d463179b59e4fb7579ba7e086017f00ae9f5ac8f2735a7f27f"
+},
+{
+"xg_id": "f338-dj-0175",
+"oid": "xcorp-hermes-fc-000109",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1456,
+"gen_rows": 225,
+"sha256": "594db0e1862e813d2c1ccc6bbf48116571324c3ae6388d40db2d1ca00708ff17"
+},
+{
+"xg_id": "f338-dj-0176",
+"oid": "xcorp-when2call-001049",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 1455,
+"gen_rows": 31,
+"sha256": "c6b32b24a41ddd0c309a065dfa778d7f62ab8b2abab831dc391ee5fe5df79caf"
+},
+{
+"xg_id": "f338-dj-0177",
+"oid": "xcorp-stackv2-edu-002148",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 1452,
+"gen_rows": 1451,
+"sha256": "9f7a3e327944e0fa311045342f9100ccba6a52154401344be7f45c84fbe1ea19"
+},
+{
+"xg_id": "f338-dj-0178",
+"oid": "xg-78f08ad07aa5a5",
+"source": "hermes-fc/func_calling",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1438,
+"gen_rows": 338,
+"sha256": "066a97bf646467380dedad202f64e6c59c1f174a3ba07925e94bd18a030a3802"
+},
+{
+"xg_id": "f338-dj-0179",
+"oid": "xcorp-stackv2-edu-002661",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 1437,
+"gen_rows": 1436,
+"sha256": "e55a50a10e2b4c2d1fc6405761791520b7f9aa06a273bb445c133cfbf05dd13b"
+},
+{
+"xg_id": "f338-dj-0180",
+"oid": "xcorp-hermes-fc-000203",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1434,
+"gen_rows": 416,
+"sha256": "9dd203a8bafe75724e40bd7e8eaf62ed959e03a3e7897132d425eea2f7b43dcd"
+},
+{
+"xg_id": "f338-dj-0181",
+"oid": "xcorp-fineweb-edu-004862",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 1428,
+"gen_rows": 1427,
+"sha256": "c6a845f22d30b453107e2c846c0f73938d0a8abcc814d4a55301a976af77324e"
+},
+{
+"xg_id": "f338-dj-0182",
+"oid": "xcorp-hermes-fc-000005",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1427,
+"gen_rows": 75,
+"sha256": "8c2e555c9722a6f47929706bf5a6148564e8b5f977b9739858fb93cd6fab691e"
+},
+{
+"xg_id": "f338-dj-0183",
+"oid": "xg-f68df1efd7321c",
+"source": "hermes-fc/func_calling",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1426,
+"gen_rows": 462,
+"sha256": "09faf38f93f0ab997bb824a57e0830cd0742b8fa4f50bc473bfc9601717444fc"
+},
+{
+"xg_id": "f338-dj-0184",
+"oid": "xg-64695e78e6f7f5",
+"source": "hermes-fc/func_calling",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1410,
+"gen_rows": 318,
+"sha256": "cd2a22bb606c9591ac67107b277511969333851210e268aa26abd6e427ae9ae0"
+},
+{
+"xg_id": "f338-dj-0185",
+"oid": "xcorp-fineweb-edu-003059",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 1402,
+"gen_rows": 1401,
+"sha256": "8ebc36b87064d9a4b069dbfc46fcf7512e913b0ebc460154b8d1c9a6a128e622"
+},
+{
+"xg_id": "f338-dj-0186",
+"oid": "xcorp-stackv2-edu-000963",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 1375,
+"gen_rows": 1374,
+"sha256": "f029519f039678060ef334ea058c174cc4b07aec00c71cf777d026055900a9dd"
+},
+{
+"xg_id": "f338-dj-0187",
+"oid": "xcorp-hermes-fc-000441",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1360,
+"gen_rows": 65,
+"sha256": "72df1919f6379e07808a3711b54ae7ccf511c9cfb0bac9d19dc0ab3ac8c8e74a"
+},
+{
+"xg_id": "f338-dj-0188",
+"oid": "xcorp-hermes-fc-000454",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1360,
+"gen_rows": 229,
+"sha256": "beaa17056d4b2fbc06f4df57ef55c7b34a83c72b4dffd5783209b7a7ddee80f3"
+},
+{
+"xg_id": "f338-dj-0189",
+"oid": "xcorp-smoltalk2__everyday-000212",
+"source": "smoltalk2/everyday",
+"category": "chat",
+"cell": "text:chat",
+"tokens": 1329,
+"gen_rows": 1249,
+"sha256": "5c3310aaccb937dea5a7be577bd24a1cd94f7821d093c594e8db309d3a0d6781"
+},
+{
+"xg_id": "f338-dj-0190",
+"oid": "xcorp-fineweb-edu-006802",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 1328,
+"gen_rows": 1327,
+"sha256": "667c7fc5b3559554258129cf99b46adb351493af7c0c1e75df70a09198c4c5ae"
+},
+{
+"xg_id": "f338-dj-0191",
+"oid": "xcorp-when2call-001185",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 1311,
+"gen_rows": 26,
+"sha256": "0b262b52d2c8580da3b97cd2e2dedd4040560e7a7a90a043c156c286f64ef23f"
+},
+{
+"xg_id": "f338-dj-0192",
+"oid": "xg-2673d15b0df948",
+"source": "hermes-fc/func_calling",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1309,
+"gen_rows": 227,
+"sha256": "44ab2625c8ba396ac46270f1fa8f883b64c4eea09afad4b1caa3e767e5fabdff"
+},
+{
+"xg_id": "f338-dj-0193",
+"oid": "xcorp-smoltalk2__everyday-000418",
+"source": "smoltalk2/everyday",
+"category": "chat",
+"cell": "text:chat",
+"tokens": 1303,
+"gen_rows": 1228,
+"sha256": "60cd7a58a88e7177575287f999a35897d04d15011674090d5a7a57be0fc530c6"
+},
+{
+"xg_id": "f338-dj-0194",
+"oid": "xcorp-hermes-fc-000141",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1299,
+"gen_rows": 404,
+"sha256": "aa079cbf7ab0848fd4e4bb7cc8d1c9a81546f25da39d2deed494f5293754899e"
+},
+{
+"xg_id": "f338-dj-0195",
+"oid": "xcorp-hermes-fc-000362",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1298,
+"gen_rows": 368,
+"sha256": "2d2d9a0680c252632dc257927d5cea6ed7d54ffece34504bd311fd3d9bef7e3d"
+},
+{
+"xg_id": "f338-dj-0196",
+"oid": "xg-5f699dbdce4b1c",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1291,
+"gen_rows": 177,
+"sha256": "885eb59ecf9268c580cd04fd7c09479ba1193011646a7c11f809df4c4fe719f5"
+},
+{
+"xg_id": "f338-dj-0197",
+"oid": "xcorp-hermes-fc-000238",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1290,
+"gen_rows": 160,
+"sha256": "c6802bcb7fa5906d893c747dea6b8a2b3a1fbcf50ce9c2b05a578721e8ce836e"
+},
+{
+"xg_id": "f338-dj-0198",
+"oid": "xcorp-hermes-fc-000348",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1290,
+"gen_rows": 61,
+"sha256": "d2826b3e07f040b0a35344015f8a5f0cf101ac4b23c9b0f4ff15e143361a85e3"
+},
+{
+"xg_id": "f338-dj-0199",
+"oid": "xg-d7c3db7b06fc36",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 1287,
+"gen_rows": 25,
+"sha256": "03bc209629b74c0e9e496ad07448a952089e146c2d4296402c9b2407a936a23c"
+},
+{
+"xg_id": "f338-dj-0200",
+"oid": "xg-d7c0b5556f1197",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1283,
+"gen_rows": 234,
+"sha256": "a40489ccb4fcd2730cfb94e931bc00911ae7067d45b4f37339c126cc6d7e0c2b"
+},
+{
+"xg_id": "f338-dj-0201",
+"oid": "xg-3ae2417e0df64b",
+"source": "hermes-fc/func_calling",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1282,
+"gen_rows": 344,
+"sha256": "aa21812faf957b243ca75d7d66e80a7a858e6dfeff5b9f21c71a78b5e9f13f8c"
+},
+{
+"xg_id": "f338-dj-0202",
+"oid": "xcorp-fineweb2-hq__cmn_Hani-000132",
+"source": "fineweb2-hq/cmn_Hani",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 1276,
+"gen_rows": 1275,
+"sha256": "e64866797012066acf791b6bf90363f02623e764a8b84c86bb8b92afc6ee4700"
+},
+{
+"xg_id": "f338-dj-0203",
+"oid": "xg-316cbb3fe200dc",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1272,
+"gen_rows": 140,
+"sha256": "4ea6b3a70a6021435590ec3a9ed119d1d51cee736539f466fdaad86c1f89f8fd"
+},
+{
+"xg_id": "f338-dj-0204",
+"oid": "xcorp-when2call-000576",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 1270,
+"gen_rows": 39,
+"sha256": "26ef6f7af1010bb4de86afc01bfe344ea5ec72eb2c0bbadb431ebc6142ecc6d4"
+},
+{
+"xg_id": "f338-dj-0205",
+"oid": "xcorp-smoltalk2__everyday-000536",
+"source": "smoltalk2/everyday",
+"category": "chat",
+"cell": "text:chat",
+"tokens": 1262,
+"gen_rows": 1180,
+"sha256": "1a03b6ddec4fec576f09ed4a9f48d85e5808c441aed0f9c600e741ec206be43e"
+},
+{
+"xg_id": "f338-dj-0206",
+"oid": "xcorp-fineweb-edu-008526",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 1261,
+"gen_rows": 1260,
+"sha256": "1c3ffb30d0f522cde64ac6171137b567eb25ddf7fa0969e9ccd17548723e3159"
+},
+{
+"xg_id": "f338-dj-0207",
+"oid": "xcorp-hermes-fc-000317",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1255,
+"gen_rows": 406,
+"sha256": "b39bd99b7169f6c296397f62c43fb33b93e9f942368d2fd0d7279651fade4ac4"
+},
+{
+"xg_id": "f338-dj-0208",
+"oid": "xcorp-smoltalk2__multilingual-000054",
+"source": "smoltalk2/multilingual",
+"category": "chat",
+"cell": "text:chat",
+"tokens": 1254,
+"gen_rows": 1178,
+"sha256": "4ba529625863a5ab72057b334dbfd7a12505ada9923bc78e9a5c246a53f88cb9"
+},
+{
+"xg_id": "f338-dj-0209",
+"oid": "xg-32a633456dbfb3",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1252,
+"gen_rows": 212,
+"sha256": "9ea03f72c638f99c6f57b5d895a11d17611dd0ce0c55580f5d073262f9c8b743"
+},
+{
+"xg_id": "f338-dj-0210",
+"oid": "xcorp-fineweb-edu-000514",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 1249,
+"gen_rows": 1248,
+"sha256": "9ca3ce62ea53fcc4441c3ecf328c9fffa7a5a3144bdaed892dafb916a7507d99"
+},
+{
+"xg_id": "f338-dj-0211",
+"oid": "xcorp-libretexts-000352",
+"source": "libretexts",
+"category": "math",
+"cell": "text:math",
+"tokens": 1246,
+"gen_rows": 1245,
+"sha256": "7b168ea510d05f27fcc878ca1ce3c05b32bcd05ee9fbf51679591abd13ba777c"
+},
+{
+"xg_id": "f338-dj-0212",
+"oid": "xg-22f3ae19ce8a09",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1246,
+"gen_rows": 61,
+"sha256": "09f2123dff9de59ddb37e8d3c2f4ab0af4537bbff3b42c9811d82c7f758513eb"
+},
+{
+"xg_id": "f338-dj-0213",
+"oid": "xg-7a61c04304ceb5",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1245,
+"gen_rows": 209,
+"sha256": "80d30d174d88d0b647cfff9abe9757cd297615e972a86e7215b8d2b746661ecc"
+},
+{
+"xg_id": "f338-dj-0214",
+"oid": "xcorp-fineweb2-hq__dan_Latn-000021",
+"source": "fineweb2-hq/dan_Latn",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 1240,
+"gen_rows": 1239,
+"sha256": "fe23f3a7c5928659ae0ce5c6ed169029ede044f27cb521b6f70a1d84a7fe70d6"
+},
+{
+"xg_id": "f338-dj-0215",
+"oid": "xg-bd105626b4d40b",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1239,
+"gen_rows": 224,
+"sha256": "f9a5df969cc2a4c8efc4433a36d98c21dd5acf1d6d245dbce428acf00470d80a"
+},
+{
+"xg_id": "f338-dj-0216",
+"oid": "xcorp-when2call-000625",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 1229,
+"gen_rows": 31,
+"sha256": "ead73df428b48df6eeb71a0a9c66b586ed77ad455b3532c7b474a897e4888096"
+},
+{
+"xg_id": "f338-dj-0217",
+"oid": "xcorp-hermes-fc-000244",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1224,
+"gen_rows": 285,
+"sha256": "c87bd52348685434e6d3daea969a2d0799697a5022ef68e7da80a21dfcb5aeeb"
+},
+{
+"xg_id": "f338-dj-0218",
+"oid": "xcorp-stackexchange-000013",
+"source": "stackexchange",
+"category": "qa",
+"cell": "text:qa",
+"tokens": 1220,
+"gen_rows": 1219,
+"sha256": "7b1391b41b83b58333007df91b94490c0a6cfee2d5e9eabe2756cd6f6380780c"
+},
+{
+"xg_id": "f338-dj-0219",
+"oid": "xcorp-smoltalk2__systemchats-000876",
+"source": "smoltalk2/systemchats",
+"category": "chat",
+"cell": "text:chat",
+"tokens": 1212,
+"gen_rows": 1120,
+"sha256": "f10b1d9c62777e7801849965dd22eee0d26b9cf14c5b56d191eea433595cbc05"
+},
+{
+"xg_id": "f338-dj-0220",
+"oid": "xcorp-stackv2-edu-005273",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 1211,
+"gen_rows": 1210,
+"sha256": "0f364a067f464c6522fb54b6558c93ed5df4c8beb9f978f9a64a2c9e2c27af77"
+},
+{
+"xg_id": "f338-dj-0221",
+"oid": "xg-1a2eb3edc9173f",
+"source": "hermes-fc/func_calling",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1210,
+"gen_rows": 331,
+"sha256": "a69b3a8aa2b0c3d8f178e40c7b0f74522ae93eb4aa6bca38db045af2cde3c4da"
+},
+{
+"xg_id": "f338-dj-0222",
+"oid": "xcorp-fineweb-edu-009021",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 1209,
+"gen_rows": 1208,
+"sha256": "706a93e9eaab276fde4bddefd594700d962b3e41bfc58cd3924a955fc884ae01"
+},
+{
+"xg_id": "f338-dj-0223",
+"oid": "xg-fc4e46d383df26",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 1208,
+"gen_rows": 34,
+"sha256": "b9ef61d5fbc47f026dcd7c85ae15a0a500dd3f256ecbc8dc15068d605992c24e"
+},
+{
+"xg_id": "f338-dj-0224",
+"oid": "xcorp-hermes-fc-000146",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1200,
+"gen_rows": 139,
+"sha256": "ec863ef38c3fa56705b855ee5bd856140bf8d49f1aa2cb39d642eff9e21ca7c7"
+},
+{
+"xg_id": "f338-dj-0225",
+"oid": "xcorp-libretexts-000438",
+"source": "libretexts",
+"category": "math",
+"cell": "text:math",
+"tokens": 1199,
+"gen_rows": 1198,
+"sha256": "1391a0b8bf99b53f11c2110325853055c3233dc0a68045b04bd3bdf17eeb63ac"
+},
+{
+"xg_id": "f338-dj-0226",
+"oid": "xcorp-fineweb-edu-003548",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 1198,
+"gen_rows": 1197,
+"sha256": "7f4b9f90113643cd555d40945d1c3e80217b0b30b6a2f491082d2429f75be24e"
+},
+{
+"xg_id": "f338-dj-0227",
+"oid": "xcorp-caselaw-000242",
+"source": "caselaw",
+"category": "legal",
+"cell": "text:legal",
+"tokens": 1193,
+"gen_rows": 1192,
+"sha256": "9881bdac58c83a4902433ff91770f095c7df3675aa18721981d653ba03887aa6"
+},
+{
+"xg_id": "f338-dj-0228",
+"oid": "xcorp-fineweb-edu-003596",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 1193,
+"gen_rows": 1192,
+"sha256": "2202ab05b0a3c6a988e58a20441ca83c2d63f11a948844ef80cfa83d98a85047"
+},
+{
+"xg_id": "f338-dj-0229",
+"oid": "xcorp-doab-000227",
+"source": "doab",
+"category": "books",
+"cell": "text:books",
+"tokens": 1188,
+"gen_rows": 1187,
+"sha256": "7be7079245b0639933285a45bea4c34176edd104dc7a10614c3f3ff4c2e0639d"
+},
+{
+"xg_id": "f338-dj-0230",
+"oid": "xcorp-when2call-001176",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 1187,
+"gen_rows": 32,
+"sha256": "ee8cc556e3884b423782cf3c030d01ba901c051285a0b56e3248caeb47ffba97"
+},
+{
+"xg_id": "f338-dj-0231",
+"oid": "xg-ad5c79a9418623",
+"source": "hermes-fc/func_calling",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1184,
+"gen_rows": 397,
+"sha256": "a9643b13f23ebac5ee9781f7926b82ab0373ecd4c63396597de453759161c2e3"
+},
+{
+"xg_id": "f338-dj-0232",
+"oid": "xcorp-smoltalk2__everyday-000060",
+"source": "smoltalk2/everyday",
+"category": "chat",
+"cell": "text:chat",
+"tokens": 1166,
+"gen_rows": 1089,
+"sha256": "4abcc28134ae9b4f117e8c07633526f34d8ca60ae7a8ca5f595880bc38a61f3f"
+},
+{
+"xg_id": "f338-dj-0233",
+"oid": "xg-4ee798a4dd2bf5",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1164,
+"gen_rows": 158,
+"sha256": "8bcd5caf6575e6b106668f7a27551674bb4ebfa8899710b92b0a8b98d2a30c2e"
+},
+{
+"xg_id": "f338-dj-0234",
+"oid": "xcorp-smoltalk2__systemchats-000462",
+"source": "smoltalk2/systemchats",
+"category": "chat",
+"cell": "text:chat",
+"tokens": 1160,
+"gen_rows": 1048,
+"sha256": "d9f660dd674937f7cb556406150e7f1f7c5bcd9b0aa1f774dfaa7f08741650ee"
+},
+{
+"xg_id": "f338-dj-0235",
+"oid": "xcorp-stackv2-edu-003324",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 1147,
+"gen_rows": 1146,
+"sha256": "7227557b85c6c5b35524ddbcb7dbbcf5b8ac30db6521067cf9da61fc4ea39468"
+},
+{
+"xg_id": "f338-dj-0236",
+"oid": "xcorp-hermes-fc-000355",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1144,
+"gen_rows": 34,
+"sha256": "0fb2414d2e38c95e4ef7556b0e78a0069a3ec34eb568f72fe5d071098c005f5f"
+},
+{
+"xg_id": "f338-dj-0237",
+"oid": "xcorp-fineweb-edu-001943",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 1140,
+"gen_rows": 1139,
+"sha256": "1101fb7b927d3399f28305e4ab4111820660b86480aee80bab7a6b87fce7ff58"
+},
+{
+"xg_id": "f338-dj-0238",
+"oid": "xcorp-when2call-000914",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 1136,
+"gen_rows": 37,
+"sha256": "ff5a4b3e3ef5ae6d13ce506f475ccb85d892808227613422eab62bbf7dc44a31"
+},
+{
+"xg_id": "f338-dj-0239",
+"oid": "xcorp-finemath-4plus-001169",
+"source": "finemath-4plus",
+"category": "math",
+"cell": "text:math",
+"tokens": 1131,
+"gen_rows": 1130,
+"sha256": "1f2151070dba0bc2dabdd1d2e715ad1a1e95e9ab049147a76a314795dcdeca39"
+},
+{
+"xg_id": "f338-dj-0240",
+"oid": "xg-16e2cc034aaf91",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1126,
+"gen_rows": 168,
+"sha256": "cbe8ffb28592c85c421acc5e4bb0638fd28876350f714b744521527207793a7b"
+},
+{
+"xg_id": "f338-dj-0241",
+"oid": "xcorp-smoltalk2__table-gpt-000204",
+"source": "smoltalk2/table-gpt",
+"category": "reasoning",
+"cell": "text:reasoning",
+"tokens": 1122,
+"gen_rows": 426,
+"sha256": "7b49b9cf1c542b1cb7df2c34a1cd55564a52c1ddc890f49f873948173b52ebc0"
+},
+{
+"xg_id": "f338-dj-0242",
+"oid": "xcorp-finemath-4plus-000078",
+"source": "finemath-4plus",
+"category": "math",
+"cell": "text:math",
+"tokens": 1119,
+"gen_rows": 1118,
+"sha256": "2009f8b1013210748434fb5e130869d7c053da3d3b7f40ed1fd67e3137a78c7e"
+},
+{
+"xg_id": "f338-dj-0243",
+"oid": "xcorp-stackv2-edu-003145",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 1111,
+"gen_rows": 1110,
+"sha256": "70f62890ec2d5f8723a4e968c6f7821a77fc131648f835169fa2ec7a03662d5d"
+},
+{
+"xg_id": "f338-dj-0244",
+"oid": "xcorp-stackv2-edu-005692",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 1105,
+"gen_rows": 1104,
+"sha256": "76dd9c50c843000dab3bf8fa67a28fa824fb5feae7604174530b56385aeb4f54"
+},
+{
+"xg_id": "f338-dj-0245",
+"oid": "xg-ba18aacc9fcb80",
+"source": "hermes-fc/func_calling",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1105,
+"gen_rows": 375,
+"sha256": "102ac06605ded1c523a206807ff2a854f35ee55fb340d0bb39a307a5766835bc"
+},
+{
+"xg_id": "f338-dj-0246",
+"oid": "xg-0f451eaa0d8632",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1098,
+"gen_rows": 141,
+"sha256": "f93ca67a3b5a3ae563764851c7287983e25174ef6edd1ff69347e21aff0f7e15"
+},
+{
+"xg_id": "f338-dj-0247",
+"oid": "xg-5d1b74a91e09a3",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 1093,
+"gen_rows": 24,
+"sha256": "b980acc83e5226bc4dd03988360ac2346a68175a006a24d3a454ee3793b960d2"
+},
+{
+"xg_id": "f338-dj-0248",
+"oid": "xcorp-hermes-fc-000267",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1089,
+"gen_rows": 338,
+"sha256": "37c581d4b2c546c951e7f85ecd7a1c10a4af4c5e7753ee49ec5ce8c6e6df72f2"
+},
+{
+"xg_id": "f338-dj-0249",
+"oid": "xcorp-stackv2-edu-000748",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 1087,
+"gen_rows": 1086,
+"sha256": "4a71851e0be0b55660fe7496a3af579d81c17823147b63a3bf36f5d73bd5f202"
+},
+{
+"xg_id": "f338-dj-0250",
+"oid": "xg-3c12f60ad6946d",
+"source": "hermes-fc/func_calling",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1077,
+"gen_rows": 294,
+"sha256": "de3b2a17a0509574bc1fd3ecdba4dbc958103a095a98052a3bb66570dde7bddf"
+},
+{
+"xg_id": "f338-dj-0251",
+"oid": "xcorp-fineweb-edu-007466",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 1076,
+"gen_rows": 1075,
+"sha256": "2d88596fb91f60005103975b809cfb3c33f7438bd3ac22fe93cc5ef838846de2"
+},
+{
+"xg_id": "f338-dj-0252",
+"oid": "xcorp-smoltalk2__table-gpt-000004",
+"source": "smoltalk2/table-gpt",
+"category": "reasoning",
+"cell": "text:reasoning",
+"tokens": 1074,
+"gen_rows": 750,
+"sha256": "d1ad92e415ce505edafe21404dbc91c43e83b76a4022bfe1e822a69385b62800"
+},
+{
+"xg_id": "f338-dj-0253",
+"oid": "xcorp-hermes-fc-000241",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1069,
+"gen_rows": 119,
+"sha256": "39b2501d5ba41aa9c506d14c712c3288b6e6dad627e0165f92feb3e8da560a3a"
+},
+{
+"xg_id": "f338-dj-0254",
+"oid": "xg-42857f105e4199",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1069,
+"gen_rows": 68,
+"sha256": "b5b3e09362ae67efd8f0b2802ca89c2ea8563d9581ed418ed21a8fe3ab24b4e1"
+},
+{
+"xg_id": "f338-dj-0255",
+"oid": "xcorp-when2call-000029",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 1063,
+"gen_rows": 25,
+"sha256": "245d6245d1c221ded7a5e738486889cf9c0aeddeb127baee88cb0beea77d69c5"
+},
+{
+"xg_id": "f338-dj-0256",
+"oid": "xcorp-fineweb-edu-003317",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 1060,
+"gen_rows": 1059,
+"sha256": "f400c7f3db73b6c964978c8c411a56b130e5e8fe92bc7a0482758af6aac71f75"
+},
+{
+"xg_id": "f338-dj-0257",
+"oid": "xcorp-stackv2-edu-002303",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 1059,
+"gen_rows": 1058,
+"sha256": "38fba406bafaea0888fd4fc4d83f983d1d1d9aed8bea07b412008e4ecf409246"
+},
+{
+"xg_id": "f338-dj-0258",
+"oid": "xg-bcd1254d5d7de0",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 1057,
+"gen_rows": 33,
+"sha256": "6e3e074231f6ce2c7105a92febb73e38c3f2846933bccfdc0dfa2d60a5f49f17"
+},
+{
+"xg_id": "f338-dj-0259",
+"oid": "xg-301c8355996b1d",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 1055,
+"gen_rows": 36,
+"sha256": "1e8f4ec1411bc0709117a578ef5392af3ab5a352c0783361539e636dc13b13fb"
+},
+{
+"xg_id": "f338-dj-0260",
+"oid": "xcorp-fineweb-edu-010073",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 1054,
+"gen_rows": 1053,
+"sha256": "1384a0022b8a29339c1be4afa4ed01de841b3551680ff6b30e6c26a54a39d696"
+},
+{
+"xg_id": "f338-dj-0261",
+"oid": "xcorp-when2call-000395",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 1051,
+"gen_rows": 36,
+"sha256": "9b6b8d59fc5dc557cda19eb6dc0bc1cfa0cb5b6dbf355a8948b3524ae1c3085f"
+},
+{
+"xg_id": "f338-dj-0262",
+"oid": "xcorp-smoltalk2__table-gpt-000242",
+"source": "smoltalk2/table-gpt",
+"category": "reasoning",
+"cell": "text:reasoning",
+"tokens": 1047,
+"gen_rows": 706,
+"sha256": "a16f4426ed71876f3cf90583bb60a20af37411f2cb66718621f638451782b58f"
+},
+{
+"xg_id": "f338-dj-0263",
+"oid": "xcorp-stackv2-edu-001127",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 1043,
+"gen_rows": 1042,
+"sha256": "92c5b8aee29e75c6522ae635c414bd9db35c9e2e1f3a7085ebb248fa0fa7b78f"
+},
+{
+"xg_id": "f338-dj-0264",
+"oid": "xcorp-fineweb-edu-006323",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 1039,
+"gen_rows": 1038,
+"sha256": "d1929dd3370e56dee2a68b01be8a6e8b3cd663faadb672e8cd767edd1b91bc63"
+},
+{
+"xg_id": "f338-dj-0265",
+"oid": "xcorp-when2call-000634",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 1038,
+"gen_rows": 37,
+"sha256": "6d66b89b6cdd6e74ef3463e3c9108ce5394f57d534e5174fc18358d3e2aa4498"
+},
+{
+"xg_id": "f338-dj-0266",
+"oid": "xcorp-hermes-fc-000314",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1033,
+"gen_rows": 193,
+"sha256": "5d1c6193a2ebaf461ee2ef2df695554e366d82dc8c7698ef1b2f40fb3ee8ae8b"
+},
+{
+"xg_id": "f338-dj-0267",
+"oid": "xg-d3ce00fbeba978",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1033,
+"gen_rows": 152,
+"sha256": "a192c95be14c09897afecd3daced1c28a6451d5154866818c1a6fe8ee8e06863"
+},
+{
+"xg_id": "f338-dj-0268",
+"oid": "xcorp-when2call-001054",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 1029,
+"gen_rows": 28,
+"sha256": "3db28ed678d6fcd5d2ab3d1f70fccaa1864c4942b133fee9662da6152aff8bf8"
+},
+{
+"xg_id": "f338-dj-0269",
+"oid": "xcorp-fineweb-edu-003809",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 1022,
+"gen_rows": 1021,
+"sha256": "793fa7bbb8e46b811eee0b50e0690546d13d6d729c9b35c7e80d042d78e01858"
+},
+{
+"xg_id": "f338-dj-0270",
+"oid": "xcorp-stackv2-edu-003075",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 1022,
+"gen_rows": 1021,
+"sha256": "32e216b7407d9c4a20edf190a51743491e2713e0b050c08ffbecb46ffb229785"
+},
+{
+"xg_id": "f338-dj-0271",
+"oid": "xcorp-when2call-000921",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 1022,
+"gen_rows": 27,
+"sha256": "1e8ff7b2a75d727721ba205119da8f976830d9afc65028c57b616c0e46e4fa70"
+},
+{
+"xg_id": "f338-dj-0272",
+"oid": "xcorp-smoltalk2__table-gpt-000019",
+"source": "smoltalk2/table-gpt",
+"category": "reasoning",
+"cell": "text:reasoning",
+"tokens": 1012,
+"gen_rows": 522,
+"sha256": "ea4700469ea2969b7a08a5e2447c1908b5b4f2e8afa0e0d87fda0cdde036d364"
+},
+{
+"xg_id": "f338-dj-0273",
+"oid": "xcorp-when2call-000457",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 1009,
+"gen_rows": 32,
+"sha256": "8e37ee08e38573a18bffa00f490ed7760a490d9fc36a478bf67312acf1835b20"
+},
+{
+"xg_id": "f338-dj-0274",
+"oid": "xg-41d8b5a7df326a",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1008,
+"gen_rows": 165,
+"sha256": "235dc009a01b60204febceccf0296046ab7cd7a1187152eae421cb2662c566a8"
+},
+{
+"xg_id": "f338-dj-0275",
+"oid": "xg-56bac4269745ff",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 1004,
+"gen_rows": 29,
+"sha256": "7d33a2f492605fe8c1950b6794d6d401a4c9421861ce77c4e8226af5a123b3ab"
+},
+{
+"xg_id": "f338-dj-0276",
+"oid": "xcorp-when2call-001482",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 1003,
+"gen_rows": 26,
+"sha256": "b9256d8e6b9e563ece736fd7b9861c108e80677860808ed50c17d204d6575c9a"
+},
+{
+"xg_id": "f338-dj-0277",
+"oid": "xg-222a8133d785ec",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 1003,
+"gen_rows": 192,
+"sha256": "13790b0845825d7e1126abce6f00406982fe2795d4a9e8843c6cf95df0845a22"
+},
+{
+"xg_id": "f338-dj-0278",
+"oid": "xg-156f62d61dd720",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 998,
+"gen_rows": 192,
+"sha256": "3f6cbfb4b204f52869de8624d725d1df430cf624200bda52ac12007b218a7f14"
+},
+{
+"xg_id": "f338-dj-0279",
+"oid": "xcorp-fineweb-edu-009120",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 997,
+"gen_rows": 996,
+"sha256": "60fb31ab2ccc78541110fbead1bf41f843704383f7719f5512f3162555c69eac"
+},
+{
+"xg_id": "f338-dj-0280",
+"oid": "xcorp-stackexchange-000580",
+"source": "stackexchange",
+"category": "qa",
+"cell": "text:qa",
+"tokens": 996,
+"gen_rows": 995,
+"sha256": "7b017c45150e3d2c403950937de99fba2a461684eb22e812cd582d5bfab708c4"
+},
+{
+"xg_id": "f338-dj-0281",
+"oid": "xg-62798a23a1aa54",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 995,
+"gen_rows": 79,
+"sha256": "b9132f21a8141fa0031eb4ebc49623047cb6d3e4eacaf80440d4e29c93ef1abf"
+},
+{
+"xg_id": "f338-dj-0282",
+"oid": "xg-9fbc142cbc8588",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 993,
+"gen_rows": 144,
+"sha256": "dea33a80286dc2ba2b745b75237837c691fc9e5c1c9ae82b50139dd1da8b9dd0"
+},
+{
+"xg_id": "f338-dj-0283",
+"oid": "xg-91895e5ffe4ea0",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 986,
+"gen_rows": 131,
+"sha256": "70a52edf22b2c71287afe8692090045eeefc15175e2b29e339b1bc43a3a161a9"
+},
+{
+"xg_id": "f338-dj-0284",
+"oid": "xcorp-glaive-fc-v2-000931",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 985,
+"gen_rows": 314,
+"sha256": "03ce30ef11e59c5842e901ddac6fc1eaa43a270d9644d1369cc54f9bc189fcc6"
+},
+{
+"xg_id": "f338-dj-0285",
+"oid": "xg-2e1e0dac4b9781",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 985,
+"gen_rows": 143,
+"sha256": "17afdd44b1c69d55233cb5190d6167edf073334bb57d97dc57f15c15018f8aca"
+},
+{
+"xg_id": "f338-dj-0286",
+"oid": "xcorp-when2call-000145",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 983,
+"gen_rows": 33,
+"sha256": "088c9ef8e203558250bb82544f5e0220dbe541054c816100f065cbaf8d527b70"
+},
+{
+"xg_id": "f338-dj-0287",
+"oid": "xcorp-stackv2-edu-004535",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 980,
+"gen_rows": 979,
+"sha256": "b8feaae2c5c4f49dd3bfa5c1ab0a57e453af13f55c580987f0019a46219a1265"
+},
+{
+"xg_id": "f338-dj-0288",
+"oid": "xcorp-fineweb-edu-006043",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 977,
+"gen_rows": 976,
+"sha256": "0c6031b436b654e49739c9024a61c4b9d0d0f8f892385ee070f4e0c99baa2853"
+},
+{
+"xg_id": "f338-dj-0289",
+"oid": "xg-3d2f21fbfeb33e",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 977,
+"gen_rows": 138,
+"sha256": "43e92d09a1857dce169900b03b2f7b8e351eec82cc6f17028e91fb7f6f99405b"
+},
+{
+"xg_id": "f338-dj-0290",
+"oid": "xcorp-stackv2-edu-002370",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 973,
+"gen_rows": 972,
+"sha256": "615c0b2551ca05ba8295cfeebc6531f1ba6b822f99a1b5b1d2175f7a2646a11f"
+},
+{
+"xg_id": "f338-dj-0291",
+"oid": "xcorp-fineweb2-hq__ces_Latn-000205",
+"source": "fineweb2-hq/ces_Latn",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 968,
+"gen_rows": 967,
+"sha256": "d86a2e0b500d75dd65e5abebdb152a8f26ad016cb124a4df162f7c0a859c4607"
+},
+{
+"xg_id": "f338-dj-0292",
+"oid": "xcorp-fineweb-edu-006006",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 956,
+"gen_rows": 955,
+"sha256": "5bd17de28d215a91a83c5b03b88dac95d431de86288aafc43f865995937223ac"
+},
+{
+"xg_id": "f338-dj-0293",
+"oid": "xcorp-stackexchange-002565",
+"source": "stackexchange",
+"category": "qa",
+"cell": "text:qa",
+"tokens": 946,
+"gen_rows": 945,
+"sha256": "fd5410e61ea7d52e31cb341401b71bc402a5b6aba8e5e89da364f79ea0858a82"
+},
+{
+"xg_id": "f338-dj-0294",
+"oid": "xcorp-when2call-000292",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 943,
+"gen_rows": 42,
+"sha256": "a9db2afdbc8aaa07021575ee4250e2e10201c0f8351a04169c531c38e604415e"
+},
+{
+"xg_id": "f338-dj-0295",
+"oid": "xcorp-hermes-fc-000446",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 942,
+"gen_rows": 222,
+"sha256": "f96358dc8df16c095d76fb6c0721ba7b65bdfd2a055183b7e4d86877abbbc8a5"
+},
+{
+"xg_id": "f338-dj-0296",
+"oid": "xcorp-hermes-fc-000453",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 941,
+"gen_rows": 190,
+"sha256": "d950366e476c1aa747fc39ce45e3ac2b430d600c5273380179cfbbf4b0d320f9"
+},
+{
+"xg_id": "f338-dj-0297",
+"oid": "xcorp-smoltalk2__systemchats-000388",
+"source": "smoltalk2/systemchats",
+"category": "chat",
+"cell": "text:chat",
+"tokens": 941,
+"gen_rows": 859,
+"sha256": "2c601032f21a80b9935b68349b295816945c69053a38ee3af718591d4fee6b3f"
+},
+{
+"xg_id": "f338-dj-0298",
+"oid": "xg-f9f9c0ac69b61e",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 941,
+"gen_rows": 23,
+"sha256": "654b4d91bcccdd2895e88e7ad556eb95e8938fce7d213507f9605f7c9b4a86bd"
+},
+{
+"xg_id": "f338-dj-0299",
+"oid": "xg-e22dc16c3962a8",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 927,
+"gen_rows": 32,
+"sha256": "85a9e88630a5ee07e3b8278f6e42eae64f3b14adab3692c8829353da97294b76"
+},
+{
+"xg_id": "f338-dj-0300",
+"oid": "xcorp-when2call-000499",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 906,
+"gen_rows": 48,
+"sha256": "e1e0ddbfb8b9f8ba065ec77ae1635d084cbe0fc69ba6636bb84658daa3ed8420"
+},
+{
+"xg_id": "f338-dj-0301",
+"oid": "xg-c5be86d3094fc2",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 906,
+"gen_rows": 299,
+"sha256": "14db18209c80e90b91fe740c8751e53cae777992dd11d2c525e1c2c4f34835f0"
+},
+{
+"xg_id": "f338-dj-0302",
+"oid": "xcorp-hermes-fc-000293",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 905,
+"gen_rows": 167,
+"sha256": "76b011da0bf784b7e72bbc5efa056a358de5b6b41f65bb6c692bee00279671d2"
+},
+{
+"xg_id": "f338-dj-0303",
+"oid": "xcorp-stackexchange-001993",
+"source": "stackexchange",
+"category": "qa",
+"cell": "text:qa",
+"tokens": 904,
+"gen_rows": 903,
+"sha256": "113fe0d76e7897d6d23b8ade55df433e25ed912e5cacce75557d56f4640e8930"
+},
+{
+"xg_id": "f338-dj-0304",
+"oid": "xcorp-when2call-001198",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 899,
+"gen_rows": 27,
+"sha256": "eb55ff7316e12c86067de6d8c79e6897a4f3d2c57e283bff7fa9a2f3c6b6ab6e"
+},
+{
+"xg_id": "f338-dj-0305",
+"oid": "xcorp-stackv2-edu-000966",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 898,
+"gen_rows": 897,
+"sha256": "d497be8e2836da68e1d1e286eb55655b8847ec386ed69a9c3252d2adb3665f91"
+},
+{
+"xg_id": "f338-dj-0306",
+"oid": "xcorp-when2call-000798",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 898,
+"gen_rows": 25,
+"sha256": "c220249e62c3710c6da04fae04866fa5039a1ad55ff87ad9f01de23bee419514"
+},
+{
+"xg_id": "f338-dj-0307",
+"oid": "xcorp-finemath-4plus-002691",
+"source": "finemath-4plus",
+"category": "math",
+"cell": "text:math",
+"tokens": 897,
+"gen_rows": 896,
+"sha256": "444913ef6dc43237576c65c967bb4b3591b8224fc2029b9809639fb3261c2627"
+},
+{
+"xg_id": "f338-dj-0308",
+"oid": "xcorp-glaive-fc-v2-003382",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 895,
+"gen_rows": 207,
+"sha256": "90e32d90ceb453ddb0ee7616581b62fcf4ba95fc5a312a8b81d00457df58d3d9"
+},
+{
+"xg_id": "f338-dj-0309",
+"oid": "xcorp-glaive-fc-v2-003060",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 894,
+"gen_rows": 313,
+"sha256": "588b1151e87c2847213369f14d54cb4d6a6110888cb0f8777e8826b4ac65ed4e"
+},
+{
+"xg_id": "f338-dj-0310",
+"oid": "xcorp-when2call-000328",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 890,
+"gen_rows": 28,
+"sha256": "be809193b498a68710f3404e2037b92549ecdf79177947258d27cb1292e9b695"
+},
+{
+"xg_id": "f338-dj-0311",
+"oid": "xg-0f527ea658784a",
+"source": "hermes-fc/func_calling",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 887,
+"gen_rows": 237,
+"sha256": "79fbd55264f61835f4f9d02ee159cde7be6b26042f97e69c1a3b51aad4a75de7"
+},
+{
+"xg_id": "f338-dj-0312",
+"oid": "xcorp-libretexts-000260",
+"source": "libretexts",
+"category": "math",
+"cell": "text:math",
+"tokens": 885,
+"gen_rows": 884,
+"sha256": "b17b68ed54eb22a189694b43f6f33c08a71085c4fbae3d68d0b520a949a0c753"
+},
+{
+"xg_id": "f338-dj-0313",
+"oid": "xcorp-fineweb-edu-010192",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 882,
+"gen_rows": 881,
+"sha256": "431769eabe578d6e58ad614cc3d780e223aa22bff592c8a21368112313ce3cce"
+},
+{
+"xg_id": "f338-dj-0314",
+"oid": "xcorp-when2call-000946",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 879,
+"gen_rows": 18,
+"sha256": "eb0bf62b67175eb51c511812fee8dc60f95d8f040dacbf8927633e5bba2091b5"
+},
+{
+"xg_id": "f338-dj-0315",
+"oid": "xg-663122468c8c4e",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 878,
+"gen_rows": 139,
+"sha256": "7980daedbe326e5ba947dc058a75e68fcda39393481b8acb12d5b713ea053859"
+},
+{
+"xg_id": "f338-dj-0316",
+"oid": "xg-761cf26b49257c",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 875,
+"gen_rows": 101,
+"sha256": "d49468e4d77b7291809ef9500aecd47cc9a1bed46d4f17d2062a869db7de7cbd"
+},
+{
+"xg_id": "f338-dj-0317",
+"oid": "xg-447556e9c6b343",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 874,
+"gen_rows": 158,
+"sha256": "ebeab5993b993bf72a9d4ba9506776a9f53e0bf1dce68dbf03b20061a6f58ab2"
+},
+{
+"xg_id": "f338-dj-0318",
+"oid": "xcorp-glaive-fc-v2-001031",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 873,
+"gen_rows": 240,
+"sha256": "5960b3dfeea4fc34246bb7cd747d55c5ded3e7420877eef7ab152527c53d2fef"
+},
+{
+"xg_id": "f338-dj-0319",
+"oid": "xcorp-when2call-000515",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 872,
+"gen_rows": 33,
+"sha256": "6049c53f721c6d50417513c9ef351823ba1a1cfe94ba19676a0b86183139b1e6"
+},
+{
+"xg_id": "f338-dj-0320",
+"oid": "xcorp-smoltalk2__systemchats-000486",
+"source": "smoltalk2/systemchats",
+"category": "chat",
+"cell": "text:chat",
+"tokens": 871,
+"gen_rows": 779,
+"sha256": "8ede637883c7c07a83b2b05323123afc63433c9517ce9274f5721640974ffe1a"
+},
+{
+"xg_id": "f338-dj-0321",
+"oid": "xcorp-fineweb-edu-000716",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 868,
+"gen_rows": 867,
+"sha256": "f14c6ef3b07f054e6175f729838abfd503d02c4b88b03019c51f3a9bde406ec3"
+},
+{
+"xg_id": "f338-dj-0322",
+"oid": "xcorp-stackexchange-004014",
+"source": "stackexchange",
+"category": "qa",
+"cell": "text:qa",
+"tokens": 866,
+"gen_rows": 865,
+"sha256": "b0bd81418eec2b6f8a2f31ba0fb68cf6b07ddd8ab42fefdc42e99a0f9790a380"
+},
+{
+"xg_id": "f338-dj-0323",
+"oid": "xg-d96df1101bec03",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 865,
+"gen_rows": 111,
+"sha256": "0a0bd4500c608e06538c512190165d482dc42ecc588aa58a5773073669deb062"
+},
+{
+"xg_id": "f338-dj-0324",
+"oid": "xg-0d9111c784bea3",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 862,
+"gen_rows": 127,
+"sha256": "e860b8459166dc5c74b484db98792b3aaf5550d85f21efa79073a11cbd85334a"
+},
+{
+"xg_id": "f338-dj-0325",
+"oid": "xg-4a7e2d22083999",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 859,
+"gen_rows": 32,
+"sha256": "e95f948ad8e9921e6099b380dda432f442a2a789f4021ea65565761f1e1eafd9"
+},
+{
+"xg_id": "f338-dj-0326",
+"oid": "xcorp-stackexchange-004057",
+"source": "stackexchange",
+"category": "qa",
+"cell": "text:qa",
+"tokens": 855,
+"gen_rows": 854,
+"sha256": "4e9c2edc10f09e5a97d00790f7d6be47b0ab9f2e62c161c3a9cfc9b6481515d7"
+},
+{
+"xg_id": "f338-dj-0327",
+"oid": "xcorp-when2call-001382",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 854,
+"gen_rows": 24,
+"sha256": "482e693865898cab38ed209d4935aed5d8c0696c830e17f1d51b3a19641b5793"
+},
+{
+"xg_id": "f338-dj-0328",
+"oid": "xcorp-stackv2-edu-000196",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 849,
+"gen_rows": 848,
+"sha256": "5e5435e40af14a5aa4fb0e1da45a8d06db493ce0d0038571d0d3d0ccb58b08e4"
+},
+{
+"xg_id": "f338-dj-0329",
+"oid": "xcorp-stackv2-edu-005027",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 846,
+"gen_rows": 845,
+"sha256": "d5d1059149dac7339681dd207fdc267d4c20a8d9704d8cf2b8c262b6bd38107f"
+},
+{
+"xg_id": "f338-dj-0330",
+"oid": "xcorp-smoltalk2__everyday-000254",
+"source": "smoltalk2/everyday",
+"category": "chat",
+"cell": "text:chat",
+"tokens": 842,
+"gen_rows": 764,
+"sha256": "6be267d5b886dcbea83e408efdfa19239afa0b1078810d611b73c3f6d4fd4740"
+},
+{
+"xg_id": "f338-dj-0331",
+"oid": "xg-11bd8ae20422e7",
+"source": "hermes-fc/func_calling",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 840,
+"gen_rows": 235,
+"sha256": "1f40fa96793002a19648422e7e034291d98b159488118b1d2567042f108aa2d8"
+},
+{
+"xg_id": "f338-dj-0332",
+"oid": "xcorp-when2call-001365",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 836,
+"gen_rows": 29,
+"sha256": "d40f52153de981ec405bee4b9aa9b1c095a138bb4c7811f0aae2ebc90aa68e62"
+},
+{
+"xg_id": "f338-dj-0333",
+"oid": "xcorp-glaive-fc-v2-003123",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 832,
+"gen_rows": 222,
+"sha256": "2619390b0158a5699094f076e793060ecb52557fa075ae42a8113f2adcf27a2a"
+},
+{
+"xg_id": "f338-dj-0334",
+"oid": "xg-a2885e3bfccc7a",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 832,
+"gen_rows": 90,
+"sha256": "123dd0da745471cb0a4f2c3ffdfde225317f30244287badf1d403bba9a35c430"
+},
+{
+"xg_id": "f338-dj-0335",
+"oid": "xg-efc7b2a2c37afe",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 831,
+"gen_rows": 125,
+"sha256": "05ae4e802c4450765bacdb2bd26ab0322094b0f96f02c30273d8cdb2febfd61e"
+},
+{
+"xg_id": "f338-dj-0336",
+"oid": "xcorp-glaive-fc-v2-001209",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 826,
+"gen_rows": 253,
+"sha256": "aaeb5388f8d07e39322072c2f6c8e657f2e8a33b83fe5e1305e17a86f9c167bf"
+},
+{
+"xg_id": "f338-dj-0337",
+"oid": "xcorp-hermes-fc-000308",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 825,
+"gen_rows": 157,
+"sha256": "558845b0854d4c5dcc730b751a23aca3377f99772b16a3b096a2a0e17c6ff87d"
+},
+{
+"xg_id": "f338-dj-0338",
+"oid": "xcorp-when2call-001544",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 824,
+"gen_rows": 33,
+"sha256": "3f0cbbd766aa5767760f955c7c18a3af02b5e5cbf1319a54f93bbf82b9ddce19"
+},
+{
+"xg_id": "f338-dj-0339",
+"oid": "xg-6e3662dee6187b",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 822,
+"gen_rows": 62,
+"sha256": "2ed95b58a481be1b8555a5714d57934d10db6b6eb27dd77b76a3a2c4888191f8"
+},
+{
+"xg_id": "f338-dj-0340",
+"oid": "xg-1b13d45b6e2a32",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 815,
+"gen_rows": 30,
+"sha256": "a8bdc28cfedf2b69f15ba5a1ebb77f669922d8483a6cd77176ec5a4905ef8043"
+},
+{
+"xg_id": "f338-dj-0341",
+"oid": "xg-90964ae370aa1c",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 815,
+"gen_rows": 24,
+"sha256": "b623908c728b27e02274959634195008d95f4c0bd1f5452fab7f9e0ac1c33cd0"
+},
+{
+"xg_id": "f338-dj-0342",
+"oid": "xcorp-glaive-fc-v2-002478",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 811,
+"gen_rows": 179,
+"sha256": "ceb39f336da4713cdf59c11a06d4c1b27f2c157dcfcdae64d93dfed26c5e485d"
+},
+{
+"xg_id": "f338-dj-0343",
+"oid": "xcorp-glaive-fc-v2-003277",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 809,
+"gen_rows": 236,
+"sha256": "84fcdab75b22c0b230ec88c6b289f7d0abe1036c983e8df9bd462e80e3f31dae"
+},
+{
+"xg_id": "f338-dj-0344",
+"oid": "xcorp-glaive-fc-v2-001206",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 807,
+"gen_rows": 233,
+"sha256": "a99f7aa3cea7234c5919aabc949fb33bb5acaf5803c07a7107c5d1dd04bb6549"
+},
+{
+"xg_id": "f338-dj-0345",
+"oid": "xcorp-glaive-fc-v2-002568",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 807,
+"gen_rows": 154,
+"sha256": "787a55821b07dae5a56269a1f2654cbdf135bd814c02c82deed8d4ca018d9b6e"
+},
+{
+"xg_id": "f338-dj-0346",
+"oid": "xcorp-glaive-fc-v2-001330",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 806,
+"gen_rows": 236,
+"sha256": "a3640c86940799ef53c68ff3d828f3df8e88682f0e82ac58e7304eba3ca12840"
+},
+{
+"xg_id": "f338-dj-0347",
+"oid": "xg-4543b6f0bca90b",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 806,
+"gen_rows": 68,
+"sha256": "2ada100264db8f4750708cbc875f6042167db2265246668aa7ee0d9591f58bb9"
+},
+{
+"xg_id": "f338-dj-0348",
+"oid": "xcorp-when2call-000146",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 804,
+"gen_rows": 25,
+"sha256": "ef5c6bc5bd7fcdd35f731a0aecb6fdacbfbc56289b01d99a2db140c3496d4199"
+},
+{
+"xg_id": "f338-dj-0349",
+"oid": "xcorp-fineweb-edu-004880",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 801,
+"gen_rows": 800,
+"sha256": "bffde85919eb2d8bc74ac689b08f67e86819bb34ade5767838a6eb306ee915e1"
+},
+{
+"xg_id": "f338-dj-0350",
+"oid": "xcorp-when2call-001174",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 801,
+"gen_rows": 32,
+"sha256": "c9475066c53192c5b6f24ec00f2123bc27ff4ae45beda2d662338025ed153b7c"
+},
+{
+"xg_id": "f338-dj-0351",
+"oid": "xg-06fbc37d9f18f0",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 801,
+"gen_rows": 34,
+"sha256": "ae401cb8229d9310c376481ef1a5f1be329765619f5d115edf40c63cdfd17cff"
+},
+{
+"xg_id": "f338-dj-0352",
+"oid": "xcorp-when2call-000161",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 800,
+"gen_rows": 25,
+"sha256": "b03137e88dfd2fdf755d6eea85122cf3ad2a0c6851a3bcf0f9547829ed7e99f1"
+},
+{
+"xg_id": "f338-dj-0353",
+"oid": "xcorp-when2call-000331",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 800,
+"gen_rows": 31,
+"sha256": "f50a43d04a5863bab151d8c4f87641dbd0ff7f433d90276ef3bf16aa83d33db1"
+},
+{
+"xg_id": "f338-dj-0354",
+"oid": "xg-f6990c8caa29f3",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 798,
+"gen_rows": 27,
+"sha256": "658f44eaba0c140028bc8ff6a95f309dbf0ad76250be5629b5bba5ac4068a683"
+},
+{
+"xg_id": "f338-dj-0355",
+"oid": "xcorp-hermes-fc-000157",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 796,
+"gen_rows": 152,
+"sha256": "a776c06de3a91b37873bbc0508709635f4b3829962963281ab5388f0bff308dd"
+},
+{
+"xg_id": "f338-dj-0356",
+"oid": "xcorp-when2call-000017",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 796,
+"gen_rows": 43,
+"sha256": "d31c61a35617c8b3bf42dd773a85134fa5ba7c9094a2ecda4b80a097d1cca884"
+},
+{
+"xg_id": "f338-dj-0357",
+"oid": "xg-5850788fafa695",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 793,
+"gen_rows": 25,
+"sha256": "00dd226f11732d3d2c489a03d3b929f904dc96827d0869ca27eaf22f52c8f39f"
+},
+{
+"xg_id": "f338-dj-0358",
+"oid": "xcorp-wikimedia-000238",
+"source": "wikimedia",
+"category": "encyclopedic",
+"cell": "text:encyclopedic",
+"tokens": 788,
+"gen_rows": 787,
+"sha256": "4460f1afb2731160239bb9aadeab2266414a8303017a6f8044a8d0892138a827"
+},
+{
+"xg_id": "f338-dj-0359",
+"oid": "xcorp-when2call-001290",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 784,
+"gen_rows": 30,
+"sha256": "02d1d18255c0b5e3be15f359cb7056acb81ea67bead731fa8c7979309d80b66d"
+},
+{
+"xg_id": "f338-dj-0360",
+"oid": "xcorp-when2call-001375",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 778,
+"gen_rows": 50,
+"sha256": "d3f40ec07401d76548b30908a3e648e7ae93adafaa56aed8ee2a7bd775c4f4cb"
+},
+{
+"xg_id": "f338-dj-0361",
+"oid": "xcorp-glaive-fc-v2-001187",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 777,
+"gen_rows": 241,
+"sha256": "4fe13a73a528a1f9930a146e822831029921e2affb73d153d094911141b465f7"
+},
+{
+"xg_id": "f338-dj-0362",
+"oid": "xcorp-glaive-fc-v2-001401",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 769,
+"gen_rows": 220,
+"sha256": "15a3436bf990133d64b482d79f8016f7097120ce2a5be65f8a216e73d81ac4b5"
+},
+{
+"xg_id": "f338-dj-0363",
+"oid": "xcorp-when2call-000540",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 768,
+"gen_rows": 35,
+"sha256": "5d863c610d72ffc513e478501f4b527d9c99b1c37f4e93044d288b8c3b6aedd5"
+},
+{
+"xg_id": "f338-dj-0364",
+"oid": "xcorp-fineweb2-hq__spa_Latn-000223",
+"source": "fineweb2-hq/spa_Latn",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 767,
+"gen_rows": 766,
+"sha256": "be3acf25f17dcc54ddea5801e0c205b6f962e1645a69498c0cc2ee9da4ab82b5"
+},
+{
+"xg_id": "f338-dj-0365",
+"oid": "xcorp-fineweb-edu-004967",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 766,
+"gen_rows": 765,
+"sha256": "04c4d1d833a9f6430646d5b04e7c25cc19e811cb50ecdfc8529d82f6b42330eb"
+},
+{
+"xg_id": "f338-dj-0366",
+"oid": "xcorp-glaive-fc-v2-002510",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 762,
+"gen_rows": 197,
+"sha256": "e2a93713b7391798d19746bf7a6124645b2843db946093f175b1ef2adf228cd4"
+},
+{
+"xg_id": "f338-dj-0367",
+"oid": "xcorp-the-stack-smol-xl-002077",
+"source": "the-stack-smol-xl",
+"category": "code",
+"cell": "text:code",
+"tokens": 762,
+"gen_rows": 761,
+"sha256": "d39657ab055dcf47f3d94a8610ef5e2c2acccc68b0f8628317eea0da97bf7590"
+},
+{
+"xg_id": "f338-dj-0368",
+"oid": "xcorp-when2call-000647",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 762,
+"gen_rows": 31,
+"sha256": "36b35eb35478fa10577da212c0c2778059965265b562c651b0c79a52c8eb5668"
+},
+{
+"xg_id": "f338-dj-0369",
+"oid": "xcorp-when2call-000614",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 758,
+"gen_rows": 32,
+"sha256": "36a793119c8df016d9a4b68b97dbad01932d7249401c076ebf2dd25c1d3c99fa"
+},
+{
+"xg_id": "f338-dj-0370",
+"oid": "xcorp-fineweb2-hq__deu_Latn-000098",
+"source": "fineweb2-hq/deu_Latn",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 756,
+"gen_rows": 755,
+"sha256": "89a089b93ad8766f915b9bf40dbd10c5934ea8eccd2d36de61e8b3f4f28ec39f"
+},
+{
+"xg_id": "f338-dj-0371",
+"oid": "xcorp-hermes-fc-000252",
+"source": "hermes-fc",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 755,
+"gen_rows": 175,
+"sha256": "afe7b03e36da67d959123933e1891296cbbfb7a6840dfbd6087c401b6052d386"
+},
+{
+"xg_id": "f338-dj-0372",
+"oid": "xg-9f38c145efde70",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 753,
+"gen_rows": 24,
+"sha256": "d417f91c02df392d6ae4a046c1d20211cfbdada78c0dfd792b7d0f652e1e1b44"
+},
+{
+"xg_id": "f338-dj-0373",
+"oid": "xcorp-glaive-fc-v2-001055",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 752,
+"gen_rows": 153,
+"sha256": "83e52df2bec93d21f2ab098f24060ee1b39699aca80cb28ca7f4903225ef73c8"
+},
+{
+"xg_id": "f338-dj-0374",
+"oid": "xcorp-glaive-fc-v2-001522",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 752,
+"gen_rows": 158,
+"sha256": "a6900b13501bc105c74e12d6fa4430ebbd8cea2a4d1414a82d74f6048201cac6"
+},
+{
+"xg_id": "f338-dj-0375",
+"oid": "xcorp-glaive-fc-v2-002985",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 748,
+"gen_rows": 210,
+"sha256": "d8f493a2e34f53a4017a10fe0c4b66c3f205dee9a3c686b5df26c0fa92efe9e6"
+},
+{
+"xg_id": "f338-dj-0376",
+"oid": "xcorp-when2call-000003",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 748,
+"gen_rows": 35,
+"sha256": "b96fd48bc9a75649e2ec1381ffbcf0be72bbaac37e8aba0d3b42446a99eeeba6"
+},
+{
+"xg_id": "f338-dj-0377",
+"oid": "xcorp-glaive-fc-v2-002045",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 747,
+"gen_rows": 144,
+"sha256": "a9fd8351c2e98985e53c82cb7ae445a238252c4224003923d750ae075f4f6016"
+},
+{
+"xg_id": "f338-dj-0378",
+"oid": "xcorp-glaive-fc-v2-002558",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 745,
+"gen_rows": 167,
+"sha256": "337d9bcbd38070387e02121387616bad2ea354b7719018e046d5ace7b5e0048f"
+},
+{
+"xg_id": "f338-dj-0379",
+"oid": "xcorp-glaive-fc-v2-000404",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 743,
+"gen_rows": 163,
+"sha256": "f13a19f70a225f6bd98e2ac2a508086e49cd69051f98ec28edb7f6b5fcac970e"
+},
+{
+"xg_id": "f338-dj-0380",
+"oid": "xg-ad99559e51e7a0",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 742,
+"gen_rows": 31,
+"sha256": "889bbba5fe45b46ef1dadb9914478b92b0a87e13eda574919f1a8dd3a2de6291"
+},
+{
+"xg_id": "f338-dj-0381",
+"oid": "xg-456b713b936123",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 738,
+"gen_rows": 175,
+"sha256": "6c0fdc587e24e2402beaf90dc7036a8c6a6fcb60575473f267e496cf9f14db37"
+},
+{
+"xg_id": "f338-dj-0382",
+"oid": "xcorp-stackv2-edu-003011",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 736,
+"gen_rows": 735,
+"sha256": "f95801b1b8bebf2cd384590bda8a614f081d26044fc4b6a243e27bf15df0c1c1"
+},
+{
+"xg_id": "f338-dj-0383",
+"oid": "xcorp-glaive-fc-v2-002379",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 734,
+"gen_rows": 143,
+"sha256": "4a22b754594dd306d98d4014d40e135ffad17577c008b6f1b5bdd25804fe1b2f"
+},
+{
+"xg_id": "f338-dj-0384",
+"oid": "xcorp-fineweb-edu-000288",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 729,
+"gen_rows": 728,
+"sha256": "af0d387f6a5b95ac72f590215e368088a16b71e917490a8a7f3ec393bbc90939"
+},
+{
+"xg_id": "f338-dj-0385",
+"oid": "xcorp-glaive-fc-v2-002055",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 729,
+"gen_rows": 201,
+"sha256": "8360afe12b9af4a0d3be93164ab24c68ba6aa21fdfc9d991b248a8a250078457"
+},
+{
+"xg_id": "f338-dj-0386",
+"oid": "xcorp-when2call-001145",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 729,
+"gen_rows": 35,
+"sha256": "015fbd41545253b819dbaed3835fdf0e716d0665abd7618e60a8685b4dbbf2d0"
+},
+{
+"xg_id": "f338-dj-0387",
+"oid": "xcorp-glaive-fc-v2-002417",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 728,
+"gen_rows": 188,
+"sha256": "90af4ed769f2a7e88c47bec180a6cbad7877be87e7f063c97bb7865555d3468f"
+},
+{
+"xg_id": "f338-dj-0388",
+"oid": "xcorp-when2call-000400",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 725,
+"gen_rows": 24,
+"sha256": "b0310b0f892b8de6d0b972a9291e80785fa0202621964d103417fcc030aea8fb"
+},
+{
+"xg_id": "f338-dj-0389",
+"oid": "xg-0aaaed1b22f3a1",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 723,
+"gen_rows": 54,
+"sha256": "2a989bf7b2af1c534b82c80a9d3214ec17e55a11d151440756840a1d1bce144e"
+},
+{
+"xg_id": "f338-dj-0390",
+"oid": "xcorp-fineweb2-hq__fas_Arab-000259",
+"source": "fineweb2-hq/fas_Arab",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 722,
+"gen_rows": 721,
+"sha256": "7d97657357ac6543d9a167c0b557552f0215c547553524ee14ecf20b065fe041"
+},
+{
+"xg_id": "f338-dj-0391",
+"oid": "xg-fb7a4b16ae717b",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 721,
+"gen_rows": 52,
+"sha256": "753b71ee266818802ee9ef2493ef42d49743541f44622437be4ab1fd3c599135"
+},
+{
+"xg_id": "f338-dj-0392",
+"oid": "xcorp-stackv2-edu-001289",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 719,
+"gen_rows": 718,
+"sha256": "0c27809748e45c72ad63b5777311b54e0d8f0fefa5e023c065832fce9aa452d8"
+},
+{
+"xg_id": "f338-dj-0393",
+"oid": "xg-321ffb53a59692",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 719,
+"gen_rows": 31,
+"sha256": "db271003b1c950bb3f9a83b188e69d3fe98e0aa1bd26f744d39c2734f13b25c4"
+},
+{
+"xg_id": "f338-dj-0394",
+"oid": "xcorp-when2call-000095",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 717,
+"gen_rows": 39,
+"sha256": "5af0f736bb265cb658f2f30244095e1d844983c8fddf8daf4161c46475f62330"
+},
+{
+"xg_id": "f338-dj-0395",
+"oid": "xg-062cf870ee15be",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 717,
+"gen_rows": 33,
+"sha256": "be01ef611bc6ffb9b036313b6f90787d5ea8de27d5c92ee38d26ee74c970f155"
+},
+{
+"xg_id": "f338-dj-0396",
+"oid": "xcorp-glaive-fc-v2-002445",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 715,
+"gen_rows": 151,
+"sha256": "badc44c16874f3791294118c61d25d545457e6339f586ae44891199fd28dabb9"
+},
+{
+"xg_id": "f338-dj-0397",
+"oid": "xg-e4f6e180ebb2ff",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 713,
+"gen_rows": 86,
+"sha256": "b2a97462a5ed4669cd0338b6b6f4a3e4b1bfd65f5f50912e9835985bb5f18606"
+},
+{
+"xg_id": "f338-dj-0398",
+"oid": "xcorp-stackexchange-001270",
+"source": "stackexchange",
+"category": "qa",
+"cell": "text:qa",
+"tokens": 712,
+"gen_rows": 711,
+"sha256": "3c7b46b178c2da28bcf85c4fb73202bd3bb92a85f4ae331c79eaf0f9c6262ab4"
+},
+{
+"xg_id": "f338-dj-0399",
+"oid": "xg-2115c76da67b67",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 712,
+"gen_rows": 33,
+"sha256": "7118eba97840150b5250fc4694393320ad129d5311585a172de0a4404f373230"
+},
+{
+"xg_id": "f338-dj-0400",
+"oid": "xg-6b1778db076e62",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 712,
+"gen_rows": 209,
+"sha256": "84c78dd410459040be85912798beed32c4d8dc50493e098d5906c3bea74c7da3"
+},
+{
+"xg_id": "f338-dj-0401",
+"oid": "xcorp-when2call-000026",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 710,
+"gen_rows": 28,
+"sha256": "8b8653c3721c0c0073979cf7fba0419efd2348c0a15babf11640f9307ad68e7f"
+},
+{
+"xg_id": "f338-dj-0402",
+"oid": "xcorp-fineweb2-hq__deu_Latn-000069",
+"source": "fineweb2-hq/deu_Latn",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 709,
+"gen_rows": 708,
+"sha256": "7a5f2a1f5dd21cb5c0e9ecb89e50030c6b66a490d311226e119231e64b1c0761"
+},
+{
+"xg_id": "f338-dj-0403",
+"oid": "xcorp-glaive-fc-v2-000039",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 709,
+"gen_rows": 221,
+"sha256": "57af6fba0e9d8d7302344a38ea23a97b72e4d4501f03e8f4fa540eea5426e3a0"
+},
+{
+"xg_id": "f338-dj-0404",
+"oid": "xcorp-fineweb-edu-007700",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 707,
+"gen_rows": 706,
+"sha256": "a1b0edf948cd143ee3cdc0e6765b581811ec27bad34ce17ea2ec9c0de8d23250"
+},
+{
+"xg_id": "f338-dj-0405",
+"oid": "xg-b9621569a6cc78",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 707,
+"gen_rows": 67,
+"sha256": "8edf741199d447055fdf0a8b93c155cb2e4b10239525e803c18c165a711fc06e"
+},
+{
+"xg_id": "f338-dj-0406",
+"oid": "xcorp-when2call-000554",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 706,
+"gen_rows": 30,
+"sha256": "1ce8b5a6a97fbd3f6caeb6c454de8095a4e9da5a32e2e593ef30bd1b5dfd9008"
+},
+{
+"xg_id": "f338-dj-0407",
+"oid": "xcorp-when2call-000128",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 701,
+"gen_rows": 38,
+"sha256": "371d0e58311610369f48cf3bdd7d34d5e66f0457c4abfc67bbbf1fc103cefc6c"
+},
+{
+"xg_id": "f338-dj-0408",
+"oid": "xcorp-fineweb-edu-007920",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 700,
+"gen_rows": 699,
+"sha256": "0397a1e80af0e964a9ad30d81ea5959725a9fde45079152bcafc2a449740102a"
+},
+{
+"xg_id": "f338-dj-0409",
+"oid": "xcorp-when2call-000622",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 699,
+"gen_rows": 30,
+"sha256": "51b1842692214fd38a4f6be6aa5447c2fd5a8d9d402d94d2596c6535bbe4e516"
+},
+{
+"xg_id": "f338-dj-0410",
+"oid": "xg-f3ae78bcb7322f",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 699,
+"gen_rows": 40,
+"sha256": "3ef08c59c8a22d67bd88204c964e8130f8b1ba2658ba514e0975c06fd4dc70da"
+},
+{
+"xg_id": "f338-dj-0411",
+"oid": "xcorp-doab-000142",
+"source": "doab",
+"category": "books",
+"cell": "text:books",
+"tokens": 696,
+"gen_rows": 695,
+"sha256": "c47989ab81444b43770949a3592a9db8408f6757bb5334cae63d4136c7b03488"
+},
+{
+"xg_id": "f338-dj-0412",
+"oid": "xcorp-smoltalk2__systemchats-000507",
+"source": "smoltalk2/systemchats",
+"category": "chat",
+"cell": "text:chat",
+"tokens": 695,
+"gen_rows": 616,
+"sha256": "e7e1d1a5f7fbc1d98aabf508b8b192b13ce8c006c4f8428ab9f2485466cbafcf"
+},
+{
+"xg_id": "f338-dj-0413",
+"oid": "xcorp-when2call-000384",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 694,
+"gen_rows": 35,
+"sha256": "83a7d8e380c5197440da5052a971fa6249252b10927f98eaa64f9a4b66332ffb"
+},
+{
+"xg_id": "f338-dj-0414",
+"oid": "xcorp-stackv2-edu-004364",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 693,
+"gen_rows": 692,
+"sha256": "dbd7905af9808a3fa03b5c265231bfd9f2d24d05557f8f854f905625d4007e82"
+},
+{
+"xg_id": "f338-dj-0415",
+"oid": "xcorp-fineweb2-hq__swe_Latn-000200",
+"source": "fineweb2-hq/swe_Latn",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 691,
+"gen_rows": 690,
+"sha256": "67fb497613214c40fdf77d4d6923cd2338a8080ad0335ceb48ae60f907e810d8"
+},
+{
+"xg_id": "f338-dj-0416",
+"oid": "xcorp-stackv2-edu-003407",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 691,
+"gen_rows": 690,
+"sha256": "f26cde6be98ef60ef32b29ca6b7522d026d81bbf378ab99bf6e78a75f28d7812"
+},
+{
+"xg_id": "f338-dj-0417",
+"oid": "xcorp-stackexchange-003643",
+"source": "stackexchange",
+"category": "qa",
+"cell": "text:qa",
+"tokens": 684,
+"gen_rows": 683,
+"sha256": "d41399be3f76d3311b353c82cdb0870c9759a85ffb453e08ac5fcb3ac3382c0a"
+},
+{
+"xg_id": "f338-dj-0418",
+"oid": "xcorp-glaive-fc-v2-002780",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 679,
+"gen_rows": 162,
+"sha256": "1566375198acbee172492c90ea21138fd14fa1f09445f6c2690dd0242acb243a"
+},
+{
+"xg_id": "f338-dj-0419",
+"oid": "xcorp-glaive-fc-v2-001066",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 678,
+"gen_rows": 158,
+"sha256": "3f991d6cc3273c28110d6a135d72104ca1b4178d418d5fc54ef3ddc28d69c136"
+},
+{
+"xg_id": "f338-dj-0420",
+"oid": "xcorp-when2call-000394",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 676,
+"gen_rows": 31,
+"sha256": "4572a46679524189f972d37972af23d27cd6dfe2741fb6e0f9924029b833592b"
+},
+{
+"xg_id": "f338-dj-0421",
+"oid": "xcorp-when2call-001497",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 676,
+"gen_rows": 39,
+"sha256": "c192ddbb0d6e7886a1ed67532a681f93dee793dc0e000ea58c9ab6e8570fe955"
+},
+{
+"xg_id": "f338-dj-0422",
+"oid": "xcorp-glaive-fc-v2-000083",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 675,
+"gen_rows": 196,
+"sha256": "d2e9276f1ea54caeb7f6f84e62ecfeb38aaaf8909ae5fb05cca3fb86e37aa16d"
+},
+{
+"xg_id": "f338-dj-0423",
+"oid": "xcorp-when2call-001259",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 675,
+"gen_rows": 26,
+"sha256": "bbb56b52e700b10bf67254c1c965ea76e5ff58e573326aea101a377cc8c16285"
+},
+{
+"xg_id": "f338-dj-0424",
+"oid": "xcorp-glaive-fc-v2-000463",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 674,
+"gen_rows": 203,
+"sha256": "f758f70df0d42f8c19b417ff81b2713eb470047531d8c9f546ba9856e5a0d2cb"
+},
+{
+"xg_id": "f338-dj-0425",
+"oid": "xg-10d4c6d1c425d6",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 671,
+"gen_rows": 65,
+"sha256": "778d7dff06347dd0820400005fae8fb9f7ac1b3b2638e90eb1738d7242daaab2"
+},
+{
+"xg_id": "f338-dj-0426",
+"oid": "xcorp-when2call-000495",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 670,
+"gen_rows": 21,
+"sha256": "f375dce151e6e3485a272d119f25d7945ff58ec6680bc87f953eb39e15d3353a"
+},
+{
+"xg_id": "f338-dj-0427",
+"oid": "xcorp-glaive-fc-v2-002116",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 669,
+"gen_rows": 185,
+"sha256": "ae5a8fdd8bec8d7c2e5cee3d1eb0779f6622638f19ceee1503a3d6a5a95869c0"
+},
+{
+"xg_id": "f338-dj-0428",
+"oid": "xcorp-when2call-000989",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 669,
+"gen_rows": 28,
+"sha256": "0850aa4ad0b7004b9fdafb89d35a825a8003fe1b2c060500fa48856729db2052"
+},
+{
+"xg_id": "f338-dj-0429",
+"oid": "xcorp-fineweb-edu-004470",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 667,
+"gen_rows": 666,
+"sha256": "0c228d41de5282b95176e82543ef6a02f7f31474002f7e94152df1d398888ace"
+},
+{
+"xg_id": "f338-dj-0430",
+"oid": "xcorp-glaive-fc-v2-003037",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 662,
+"gen_rows": 187,
+"sha256": "37f9ae56cd6c21e0c5f5b11d9729548232c83ebb3e145f47ad53a0f26ad1752a"
+},
+{
+"xg_id": "f338-dj-0431",
+"oid": "xcorp-when2call-000645",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 660,
+"gen_rows": 27,
+"sha256": "e3d5923cab935a4841c8763f622e3fa7c1a2c62b15aa05bcb0ff5306885df8a3"
+},
+{
+"xg_id": "f338-dj-0432",
+"oid": "xcorp-wikimedia-002743",
+"source": "wikimedia",
+"category": "encyclopedic",
+"cell": "text:encyclopedic",
+"tokens": 659,
+"gen_rows": 658,
+"sha256": "d80f3bd3b7bd30d8744325c6cfa2fc940ef3da791d0a59ce7efa91448ea07427"
+},
+{
+"xg_id": "f338-dj-0433",
+"oid": "xcorp-stackv2-edu-002020",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 655,
+"gen_rows": 654,
+"sha256": "a04fc33087dafa7a4dd43383512d691d6a0cc3fe7e3318e135c54b02e772f13a"
+},
+{
+"xg_id": "f338-dj-0434",
+"oid": "xg-87c19ed7a46ab8",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 654,
+"gen_rows": 194,
+"sha256": "b97eb9bb1a59d812dbf4ae1e4369345859748d6f9507325eceddbe0baa87b3e7"
+},
+{
+"xg_id": "f338-dj-0435",
+"oid": "xcorp-glaive-fc-v2-000398",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 650,
+"gen_rows": 182,
+"sha256": "52e566d37a2cbb68304c68b82ed86496ef8cd22bb4005cb2de428f287ccf0f2c"
+},
+{
+"xg_id": "f338-dj-0436",
+"oid": "xcorp-when2call-001464",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 650,
+"gen_rows": 21,
+"sha256": "f0771e8ebd09051a792044491c93cb36d58764e7b57b045ff9b16fc7702f3a74"
+},
+{
+"xg_id": "f338-dj-0437",
+"oid": "xcorp-glaive-fc-v2-001640",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 646,
+"gen_rows": 156,
+"sha256": "6616ca3bf01a5b267bfc8cb4875201e638b7436a9efe2e44a7a498a7728fb37b"
+},
+{
+"xg_id": "f338-dj-0438",
+"oid": "xcorp-wikimedia-001596",
+"source": "wikimedia",
+"category": "encyclopedic",
+"cell": "text:encyclopedic",
+"tokens": 645,
+"gen_rows": 644,
+"sha256": "8d792ff67decaef071b9f341e1462755214846ade609063655dd913d65c6af12"
+},
+{
+"xg_id": "f338-dj-0439",
+"oid": "xcorp-glaive-fc-v2-000010",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 644,
+"gen_rows": 136,
+"sha256": "43f7f346a70fd2a320602048d87bf1cb4e255b9b7270f67c55829438ef93556e"
+},
+{
+"xg_id": "f338-dj-0440",
+"oid": "xcorp-glaive-fc-v2-002309",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 644,
+"gen_rows": 180,
+"sha256": "4180953114a7aa4d73e90c0431ae648a5c194dcfc3a66049bc6570a63f1aa815"
+},
+{
+"xg_id": "f338-dj-0441",
+"oid": "xcorp-when2call-000669",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 644,
+"gen_rows": 33,
+"sha256": "67b7f276f06cffceb297acdbf0983995123ee308077fe58270cf44d064dc03b9"
+},
+{
+"xg_id": "f338-dj-0442",
+"oid": "xcorp-when2call-000541",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 643,
+"gen_rows": 34,
+"sha256": "0a307136b967de2341a553dbbf41fe69a01b342cce21360ce85939b067bf22e0"
+},
+{
+"xg_id": "f338-dj-0443",
+"oid": "xcorp-glaive-fc-v2-002060",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 640,
+"gen_rows": 169,
+"sha256": "f2d5c2219f14bf7a972db4862f845aa7e94e525c6f83452717ebc59fd164879d"
+},
+{
+"xg_id": "f338-dj-0444",
+"oid": "xcorp-glaive-fc-v2-000164",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 638,
+"gen_rows": 181,
+"sha256": "b175993839c7a2fdd7c28b3cc4c6d541fc363ae3c81edec8e7b6868fd1f4e752"
+},
+{
+"xg_id": "f338-dj-0445",
+"oid": "xcorp-glaive-fc-v2-001317",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 637,
+"gen_rows": 181,
+"sha256": "8c45ce6a883e85f6cd2fa161a4b13cef8e17165efdd8ad1be061ec5b4afc89ed"
+},
+{
+"xg_id": "f338-dj-0446",
+"oid": "xcorp-glaive-fc-v2-001537",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 635,
+"gen_rows": 173,
+"sha256": "08f6852e0368ee15f91d2ac31b228f748ea40db42533d53039db36042540384c"
+},
+{
+"xg_id": "f338-dj-0447",
+"oid": "xcorp-glaive-fc-v2-002768",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 634,
+"gen_rows": 125,
+"sha256": "ca304fd551cedfb315485e5cd0f9c9ac27f1431af54f4cbc8d568edc89d011e3"
+},
+{
+"xg_id": "f338-dj-0448",
+"oid": "xcorp-glaive-fc-v2-001269",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 633,
+"gen_rows": 121,
+"sha256": "29eb8c4462d2ca4aa2e1cb9abafab7c5116198757f4c60561b68d277e2dc38c0"
+},
+{
+"xg_id": "f338-dj-0449",
+"oid": "xcorp-glaive-fc-v2-003253",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 632,
+"gen_rows": 162,
+"sha256": "e055b1bab8e10d3dd1be0c69b9c8f942142765d327bd4abae75d8ac988fb7981"
+},
+{
+"xg_id": "f338-dj-0450",
+"oid": "xcorp-glaive-fc-v2-000391",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 631,
+"gen_rows": 139,
+"sha256": "763f40a3f69e3cc4e4bc38c0c367bee62c86ea5a57da5719bca11c07c12054de"
+},
+{
+"xg_id": "f338-dj-0451",
+"oid": "xcorp-stackv2-edu-000972",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 631,
+"gen_rows": 630,
+"sha256": "e15803858572fb9519d0b34e21d21ab1abbfbdbfdbd1de66328a8cb3e18bb42c"
+},
+{
+"xg_id": "f338-dj-0452",
+"oid": "xcorp-finemath-4plus-001988",
+"source": "finemath-4plus",
+"category": "math",
+"cell": "text:math",
+"tokens": 630,
+"gen_rows": 629,
+"sha256": "56b2770f65c2f3deb214d962d27da93470cbed265f6f9227de73a7026a5bc598"
+},
+{
+"xg_id": "f338-dj-0453",
+"oid": "xg-3afab845e27dfa",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 630,
+"gen_rows": 25,
+"sha256": "7c161e7563453c78559b2799bff6fcf7852463b98d2ab8798de13ad2e4bb663d"
+},
+{
+"xg_id": "f338-dj-0454",
+"oid": "xcorp-glaive-fc-v2-001702",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 628,
+"gen_rows": 90,
+"sha256": "eff05fa5167e19441ec5fae197b057d18f87e1504bf9f17e4600846c593f2aa2"
+},
+{
+"xg_id": "f338-dj-0455",
+"oid": "xcorp-glaive-fc-v2-003096",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 628,
+"gen_rows": 179,
+"sha256": "81fae7032b711195803614ac40501c46b1791ede84b97435922500e75b1e87bf"
+},
+{
+"xg_id": "f338-dj-0456",
+"oid": "xcorp-when2call-000821",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 628,
+"gen_rows": 32,
+"sha256": "bdffd56b9966fe3b72514d6d8ddb540584605db4e1b47c10715811edef5ee010"
+},
+{
+"xg_id": "f338-dj-0457",
+"oid": "xcorp-glaive-fc-v2-003351",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 627,
+"gen_rows": 175,
+"sha256": "1c33544d9dcdc4a89aee098d71c0373652d7c7bb7987e250a3b71a63ff9f0002"
+},
+{
+"xg_id": "f338-dj-0458",
+"oid": "xcorp-libretexts-000083",
+"source": "libretexts",
+"category": "math",
+"cell": "text:math",
+"tokens": 627,
+"gen_rows": 626,
+"sha256": "2bcb9b0c9575093da09a1b92c65542e67b9ff84f51e8deee07e7049b1cd95eb1"
+},
+{
+"xg_id": "f338-dj-0459",
+"oid": "xg-09aefc324b22ac",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 627,
+"gen_rows": 173,
+"sha256": "d98e7ebeb9c5ea16bf852391e3028b68023415bb09ad7724e5d44a849b6f7415"
+},
+{
+"xg_id": "f338-dj-0460",
+"oid": "xcorp-glaive-fc-v2-002325",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 626,
+"gen_rows": 154,
+"sha256": "6d1bceb4d584f231baaf1a2fd43829369b7d34bee8a82cbc1650ad5148969633"
+},
+{
+"xg_id": "f338-dj-0461",
+"oid": "xcorp-glaive-fc-v2-000200",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 625,
+"gen_rows": 134,
+"sha256": "99128b1ed274943e26950a1b3ac741a5d5fb94e1c7a48b2a10cd5ac5114deb46"
+},
+{
+"xg_id": "f338-dj-0462",
+"oid": "xcorp-stackexchange-003724",
+"source": "stackexchange",
+"category": "qa",
+"cell": "text:qa",
+"tokens": 623,
+"gen_rows": 622,
+"sha256": "35b97bd6a257e3e9ea23cbcc0e84390e1c4bf76690b025fc40528a03d084670b"
+},
+{
+"xg_id": "f338-dj-0463",
+"oid": "xcorp-libretexts-000010",
+"source": "libretexts",
+"category": "math",
+"cell": "text:math",
+"tokens": 622,
+"gen_rows": 621,
+"sha256": "30e4d3f310801b4641acc509d346afc2cee174f6ce1ea44e8966bdf0d7aa671c"
+},
+{
+"xg_id": "f338-dj-0464",
+"oid": "xcorp-glaive-fc-v2-001355",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 621,
+"gen_rows": 176,
+"sha256": "46331afcdf9d47c83970a92819834c7ef15ebb3448fa19e14122702062510f4a"
+},
+{
+"xg_id": "f338-dj-0465",
+"oid": "xcorp-fineweb-edu-001606",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 620,
+"gen_rows": 619,
+"sha256": "37cb1eae173899124d2e4042011e50be48e35c399da7ed753c966d81dc7eaaa5"
+},
+{
+"xg_id": "f338-dj-0466",
+"oid": "xcorp-fineweb-edu-007555",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 619,
+"gen_rows": 618,
+"sha256": "ed7e03332364445ede2177edbe135f60fdef3a052722745c604bad22db42b48b"
+},
+{
+"xg_id": "f338-dj-0467",
+"oid": "xcorp-glaive-fc-v2-002546",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 617,
+"gen_rows": 155,
+"sha256": "a6db53e478bf8fcd3f1152a6e4483a9d5d6b677b0c18e7300aa2b2af8fa4975c"
+},
+{
+"xg_id": "f338-dj-0468",
+"oid": "xcorp-when2call-000137",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 615,
+"gen_rows": 17,
+"sha256": "5942659259f1c2488370728f9bde163ae0c12e5af008ef02387aac5fa7b1ecdc"
+},
+{
+"xg_id": "f338-dj-0469",
+"oid": "xg-6eb57543f18f1f",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 612,
+"gen_rows": 160,
+"sha256": "2e55891a1381f48124b444e982a5ab81e3f0f067a54a1851d274e6ae73187719"
+},
+{
+"xg_id": "f338-dj-0470",
+"oid": "xcorp-glaive-fc-v2-002137",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 611,
+"gen_rows": 168,
+"sha256": "a1ab55db10fbf7fca11ac6a40e89694e632dc1bcc8607c6911a5c2811113e32a"
+},
+{
+"xg_id": "f338-dj-0471",
+"oid": "xcorp-glaive-fc-v2-003154",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 610,
+"gen_rows": 154,
+"sha256": "31c9ec36e2ccc0bd444135a96a3840e6f1f6fcc7242a4151d2bee99fe142fab4"
+},
+{
+"xg_id": "f338-dj-0472",
+"oid": "xg-278f2be2fca10f",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 608,
+"gen_rows": 44,
+"sha256": "106715d4b50a5ba8f85555b3cfd2f736a08d31ea2d3d4cf29c1bdaec2cc207f0"
+},
+{
+"xg_id": "f338-dj-0473",
+"oid": "xcorp-glaive-fc-v2-002143",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 606,
+"gen_rows": 154,
+"sha256": "3b2e3555a31cda71314c80dde3f390a00c7365deeec128a9befe47237b3576c1"
+},
+{
+"xg_id": "f338-dj-0474",
+"oid": "xcorp-glaive-fc-v2-001435",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 605,
+"gen_rows": 153,
+"sha256": "8d1d536ecd19d020d75e2c113c4df5b690ecfc682b11deb6cc20b0a7483bd651"
+},
+{
+"xg_id": "f338-dj-0475",
+"oid": "xg-ccb2a75047e5bc",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 605,
+"gen_rows": 153,
+"sha256": "748ff034f671a1628aebbb359c6106271ca5f0e1e253c8f5ed09330b03331a1e"
+},
+{
+"xg_id": "f338-dj-0476",
+"oid": "xg-d6e6f7290ea5a8",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 605,
+"gen_rows": 21,
+"sha256": "de198fc045c3fae915909dd5867624cc53550dc4b7637f20951ff0a77490d3e8"
+},
+{
+"xg_id": "f338-dj-0477",
+"oid": "xcorp-stackv2-edu-000075",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 600,
+"gen_rows": 599,
+"sha256": "33c760af953c7317659cd2db2767c5ab6fde0c20f53833c818fc22a45d1acdcf"
+},
+{
+"xg_id": "f338-dj-0478",
+"oid": "xcorp-glaive-fc-v2-000754",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 598,
+"gen_rows": 151,
+"sha256": "d24be055f8f1762ddea19d6e4d020693a6cc2780a7825f2bf81c7632fceb7ffb"
+},
+{
+"xg_id": "f338-dj-0479",
+"oid": "xcorp-glaive-fc-v2-000913",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 598,
+"gen_rows": 158,
+"sha256": "bd54d6722414ed72039f68c398a09d65a89b4738eb7e891aa025f532a28b8772"
+},
+{
+"xg_id": "f338-dj-0480",
+"oid": "xcorp-fineweb-edu-000537",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 597,
+"gen_rows": 596,
+"sha256": "604f070400c918b6581140222cd0b45452f5c11845743f1b305aa22bb8ccb1ab"
+},
+{
+"xg_id": "f338-dj-0481",
+"oid": "xcorp-glaive-fc-v2-003432",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 597,
+"gen_rows": 89,
+"sha256": "0603983b38f6307c1399fbffa8e3f11d2f8504586d97045023e1d780739634ea"
+},
+{
+"xg_id": "f338-dj-0482",
+"oid": "xcorp-when2call-000883",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 597,
+"gen_rows": 32,
+"sha256": "bf8f7e64793bc78e0715647d7d0cb80ebc2d69dcd96136ce8ff81ff1bb3d7483"
+},
+{
+"xg_id": "f338-dj-0483",
+"oid": "xcorp-glaive-fc-v2-002791",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 596,
+"gen_rows": 89,
+"sha256": "87c6d68f379dd333c736ab4cedf3be06cc73a2ecc08235b27f52739512684ddb"
+},
+{
+"xg_id": "f338-dj-0484",
+"oid": "xcorp-smoltalk2__systemchats-000322",
+"source": "smoltalk2/systemchats",
+"category": "chat",
+"cell": "text:chat",
+"tokens": 591,
+"gen_rows": 507,
+"sha256": "20504c37a1b7188a5a3c493feee708f1964ec5623ab230b0edc82b88801cb20f"
+},
+{
+"xg_id": "f338-dj-0485",
+"oid": "xcorp-glaive-fc-v2-001595",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 589,
+"gen_rows": 138,
+"sha256": "63976c0b6bb288d67310f62d5187252a36aa1692b79335bc5dbaa52c28cff0fa"
+},
+{
+"xg_id": "f338-dj-0486",
+"oid": "xcorp-when2call-000323",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 589,
+"gen_rows": 32,
+"sha256": "e16166ce13060bf287d8bbc34445d066ff91223038872c10cd65ec3bac661df8"
+},
+{
+"xg_id": "f338-dj-0487",
+"oid": "xcorp-glaive-fc-v2-000703",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 588,
+"gen_rows": 135,
+"sha256": "cc0fc9f508bde9bf7a5e14d66aff2b393a9f0436daf0c2d962de1a72f9519aab"
+},
+{
+"xg_id": "f338-dj-0488",
+"oid": "xg-371428f33c4cbc",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 588,
+"gen_rows": 47,
+"sha256": "174d45041b496d37de88ee129172794bf8b4732e761e42cfb102120206fbc2f1"
+},
+{
+"xg_id": "f338-dj-0489",
+"oid": "xcorp-glaive-fc-v2-002365",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 587,
+"gen_rows": 159,
+"sha256": "0c99cb189c1d7f1a064b4e4b46b3f212fdc17b804bab70f2ded6ec89068de8ff"
+},
+{
+"xg_id": "f338-dj-0490",
+"oid": "xcorp-glaive-fc-v2-000712",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 585,
+"gen_rows": 126,
+"sha256": "2ac3baf9f54dc7a5ab2dc26f29e44d8e12e72fa9826dd4064770fe80dec28481"
+},
+{
+"xg_id": "f338-dj-0491",
+"oid": "xcorp-glaive-fc-v2-000119",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 584,
+"gen_rows": 76,
+"sha256": "4ba33efedc2e8623921e6c67a3da101970da935ab195e26b6e218f80daaf5626"
+},
+{
+"xg_id": "f338-dj-0492",
+"oid": "xcorp-fineweb-edu-008079",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 583,
+"gen_rows": 582,
+"sha256": "7b6e0e81f1e0a569d9622c5ef811f9508e1e943ec192694e032f37863c8bc713"
+},
+{
+"xg_id": "f338-dj-0493",
+"oid": "xcorp-when2call-001257",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 583,
+"gen_rows": 23,
+"sha256": "7c40749b9d62d684f47dd81acb406f175f1959cf2cfe15ad2bf5ad4dbb5c0018"
+},
+{
+"xg_id": "f338-dj-0494",
+"oid": "xg-3ab3ec9471bd12",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 583,
+"gen_rows": 41,
+"sha256": "21ea266d1282c3f0d1d1645d4d9885bfb0931bbc4ab90d849ca8e8ccbadddd95"
+},
+{
+"xg_id": "f338-dj-0495",
+"oid": "xcorp-glaive-fc-v2-003141",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 580,
+"gen_rows": 137,
+"sha256": "74a5b1f91b71f92849d54962c6c025f0c38f4df30124b816e1949f7b3520c87c"
+},
+{
+"xg_id": "f338-dj-0496",
+"oid": "xcorp-glaive-fc-v2-000876",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 579,
+"gen_rows": 145,
+"sha256": "e64a7fed685bc50d6f76dc1276f9c7d34ac82622814506b5e1058aa6b9ee182d"
+},
+{
+"xg_id": "f338-dj-0497",
+"oid": "xcorp-glaive-fc-v2-002767",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 579,
+"gen_rows": 64,
+"sha256": "2e51cc216cf6205ef1fa05db606e76e867848a82347cc695b272717846a69ab2"
+},
+{
+"xg_id": "f338-dj-0498",
+"oid": "xcorp-when2call-000451",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 579,
+"gen_rows": 31,
+"sha256": "e911df1c66b20dde8644a8bd6364be22967cbaa3ceae70e4a82a06e4fd523f28"
+},
+{
+"xg_id": "f338-dj-0499",
+"oid": "xcorp-fineweb-edu-001831",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 578,
+"gen_rows": 577,
+"sha256": "1bfec18634ce8f11db10071c94be847c0e6b0ee431f3075387e3816f0ea6b5ff"
+},
+{
+"xg_id": "f338-dj-0500",
+"oid": "xcorp-fineweb-edu-008917",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 576,
+"gen_rows": 575,
+"sha256": "44d73acc49320b2063f3932995951e16432ae1aaf08f168f273f20c901314c37"
+},
+{
+"xg_id": "f338-dj-0501",
+"oid": "xcorp-glaive-fc-v2-000889",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 576,
+"gen_rows": 147,
+"sha256": "9e42cadd96fcf8a41b6f880ae817e505310a9ff28e154bcd3fd9b157cf2b0c6d"
+},
+{
+"xg_id": "f338-dj-0502",
+"oid": "xcorp-when2call-000064",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 575,
+"gen_rows": 31,
+"sha256": "c2061c842350082776362b829eac68e92e783be4ba249b94853ed2d2a6fa2fb8"
+},
+{
+"xg_id": "f338-dj-0503",
+"oid": "xcorp-glaive-fc-v2-000757",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 574,
+"gen_rows": 148,
+"sha256": "b29ccf11745255e2b2ccdabdb67a1860e07f13bda70e851485ecf9536c8e2484"
+},
+{
+"xg_id": "f338-dj-0504",
+"oid": "xcorp-glaive-fc-v2-000574",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 573,
+"gen_rows": 141,
+"sha256": "0a94e9065fa81c41edd047417bc2c9287324c5229653739a953b7e81b67dd48e"
+},
+{
+"xg_id": "f338-dj-0505",
+"oid": "xg-4be30ba09c7410",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 573,
+"gen_rows": 172,
+"sha256": "a51064c093b1f6856b8a1ec6dc6f5cefd9c3660ec1ea3b0884b330b656e5d285"
+},
+{
+"xg_id": "f338-dj-0506",
+"oid": "xcorp-fineweb-edu-005973",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 572,
+"gen_rows": 571,
+"sha256": "159e1dc53ca804f411c771339426036d2217473d2a63fca2eeb0e56952205a06"
+},
+{
+"xg_id": "f338-dj-0507",
+"oid": "xcorp-finemath-4plus-002880",
+"source": "finemath-4plus",
+"category": "math",
+"cell": "text:math",
+"tokens": 571,
+"gen_rows": 570,
+"sha256": "35151c780f925de2b677a4e0cce10671b9c04201e934c8d378a5a1bdd094860d"
+},
+{
+"xg_id": "f338-dj-0508",
+"oid": "xcorp-glaive-fc-v2-000278",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 571,
+"gen_rows": 145,
+"sha256": "cb48052444c88bc088664ec2b4a62ab51b32a4e066c9e18e3daab45f5ba6d2b4"
+},
+{
+"xg_id": "f338-dj-0509",
+"oid": "xcorp-glaive-fc-v2-000559",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 570,
+"gen_rows": 143,
+"sha256": "388b4ab4fb8e9ed69006c2af62e66dce6d27b17de7edab5cdcc14f134734b661"
+},
+{
+"xg_id": "f338-dj-0510",
+"oid": "xcorp-glaive-fc-v2-000222",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 567,
+"gen_rows": 150,
+"sha256": "1dc9be0d18eb080fa2413f4fe93a162fb341170a5aa5cc01e1ffdcd2b5c91ff9"
+},
+{
+"xg_id": "f338-dj-0511",
+"oid": "xcorp-glaive-fc-v2-002347",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 565,
+"gen_rows": 148,
+"sha256": "067b9fe264b39b3bd3511f380231ac2ce7409f42c708b89e5ec7e8bcfe84aa08"
+},
+{
+"xg_id": "f338-dj-0512",
+"oid": "xcorp-fineweb2-hq__vie_Latn-000194",
+"source": "fineweb2-hq/vie_Latn",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 564,
+"gen_rows": 563,
+"sha256": "cc7dd0e8661ccd51bef80b2b14b29af1ba7c67b1536f6ab83b915701cad4427a"
+},
+{
+"xg_id": "f338-dj-0513",
+"oid": "xcorp-glaive-fc-v2-002612",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 564,
+"gen_rows": 145,
+"sha256": "787e4a37bc0995263bcdc10953a0428b2cae273ef952afebc1fce54ddec79319"
+},
+{
+"xg_id": "f338-dj-0514",
+"oid": "xg-d4926aecf3a540",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 564,
+"gen_rows": 146,
+"sha256": "1ec0a1d30b93dfef93a2ca89a961bd28afaa7323b52ca007485799df6a45f2b6"
+},
+{
+"xg_id": "f338-dj-0515",
+"oid": "xcorp-glaive-fc-v2-002044",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 562,
+"gen_rows": 142,
+"sha256": "1cee20944c495099a8ebd25e8d4942aaac20fb4db53ec5a6ec9061bd75073cb2"
+},
+{
+"xg_id": "f338-dj-0516",
+"oid": "xcorp-glaive-fc-v2-002995",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 559,
+"gen_rows": 146,
+"sha256": "7edc889a897be060487e21e2ec187c03a2919d2b5187c6bf515d501ddbf83744"
+},
+{
+"xg_id": "f338-dj-0517",
+"oid": "xcorp-glaive-fc-v2-000846",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 558,
+"gen_rows": 92,
+"sha256": "95952cabc4c866372aa983fc4ba698264da70707c9447b375edf1c2dd7021339"
+},
+{
+"xg_id": "f338-dj-0518",
+"oid": "xcorp-glaive-fc-v2-001173",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 558,
+"gen_rows": 133,
+"sha256": "f6bdc6b2193757e2ab2ebe20ef34d3b038042b9c0221d592073b3126ae71d0e1"
+},
+{
+"xg_id": "f338-dj-0519",
+"oid": "xcorp-wikimedia-001445",
+"source": "wikimedia",
+"category": "encyclopedic",
+"cell": "text:encyclopedic",
+"tokens": 558,
+"gen_rows": 557,
+"sha256": "96672f358c998c63711fc44b24d18877554cab44403caa7c15ef0096a746ac6f"
+},
+{
+"xg_id": "f338-dj-0520",
+"oid": "xcorp-glaive-fc-v2-001669",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 557,
+"gen_rows": 75,
+"sha256": "41f1d8b8dab6938049ac22b60f97aefb2347cd2887b4873b5e17c5340ac77f07"
+},
+{
+"xg_id": "f338-dj-0521",
+"oid": "xcorp-smoltalk2__multilingual-000561",
+"source": "smoltalk2/multilingual",
+"category": "chat",
+"cell": "text:chat",
+"tokens": 557,
+"gen_rows": 455,
+"sha256": "53b1b4948bf013bed45778bd34565d49efed63e16f3c2492739df52b350e5717"
+},
+{
+"xg_id": "f338-dj-0522",
+"oid": "xcorp-wikimedia-003134",
+"source": "wikimedia",
+"category": "encyclopedic",
+"cell": "text:encyclopedic",
+"tokens": 557,
+"gen_rows": 556,
+"sha256": "a1da6fffe64188ce9bdf8fe9782ce05a335981684720661fc4be9754ebc2a05c"
+},
+{
+"xg_id": "f338-dj-0523",
+"oid": "xcorp-glaive-fc-v2-002080",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 556,
+"gen_rows": 132,
+"sha256": "68cf980f0a5d44276cec2556ad04af74c29b090dbb3d29a4b2179bba24026ef6"
+},
+{
+"xg_id": "f338-dj-0524",
+"oid": "xcorp-glaive-fc-v2-003307",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 554,
+"gen_rows": 115,
+"sha256": "550b6dc69fd8c2d4412ebabdaecd49ac50ec9b888a6ad52d6b9915391e36f786"
+},
+{
+"xg_id": "f338-dj-0525",
+"oid": "xcorp-glaive-fc-v2-003392",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 554,
+"gen_rows": 133,
+"sha256": "342cc9b42a32646259bab3652c8bc0ec933df2526875ed54196b9afcb91d7e6c"
+},
+{
+"xg_id": "f338-dj-0526",
+"oid": "xcorp-glaive-fc-v2-001319",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 553,
+"gen_rows": 129,
+"sha256": "a54c4516108eedf8c72555c4895af7893760721a732603f04d503e4e0c965396"
+},
+{
+"xg_id": "f338-dj-0527",
+"oid": "xg-1acc6cbe4075e0",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 553,
+"gen_rows": 30,
+"sha256": "45b07a6063fc355dfdd1e302856f2f692f63b59520b16fd062587ac66c9d438b"
+},
+{
+"xg_id": "f338-dj-0528",
+"oid": "xcorp-when2call-001449",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 552,
+"gen_rows": 33,
+"sha256": "9b843335cf469fcbd04d5a88757aa75f0e6908bb24db96d5518b404ee6c9151b"
+},
+{
+"xg_id": "f338-dj-0529",
+"oid": "xcorp-glaive-fc-v2-001143",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 551,
+"gen_rows": 120,
+"sha256": "8bdc4444d2238b192f180fd47b333cd207a3f85615f612fe69a077d3c8e5a70a"
+},
+{
+"xg_id": "f338-dj-0530",
+"oid": "xcorp-when2call-001108",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 551,
+"gen_rows": 24,
+"sha256": "a85d327c688fb591868a47591cee8b3b5bd11eda0c2b525c0a549f70943b571d"
+},
+{
+"xg_id": "f338-dj-0531",
+"oid": "xcorp-glaive-fc-v2-001345",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 550,
+"gen_rows": 112,
+"sha256": "892282e0a98b8a5e1328d0a797aee9a1f2a55de6fd96e5afdc8ed65f60b92dae"
+},
+{
+"xg_id": "f338-dj-0532",
+"oid": "xcorp-glaive-fc-v2-002783",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 550,
+"gen_rows": 142,
+"sha256": "ab0d3a7c412ddbd06e2f7d678ff65010e22023c50f7ebdd4adda2bdef4a19d2e"
+},
+{
+"xg_id": "f338-dj-0533",
+"oid": "xcorp-fineweb-edu-002287",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 549,
+"gen_rows": 548,
+"sha256": "1bb6e2d276b211b8cca99652e95cbf1583f831fae5e27a2348b279a239d67560"
+},
+{
+"xg_id": "f338-dj-0534",
+"oid": "xcorp-glaive-fc-v2-003039",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 548,
+"gen_rows": 141,
+"sha256": "2e2bce90d63d7558c3125925599abf0d8623bf6dd7636a0bb8313f70a82e2767"
+},
+{
+"xg_id": "f338-dj-0535",
+"oid": "xcorp-glaive-fc-v2-003337",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 548,
+"gen_rows": 136,
+"sha256": "9d8fd79dc641e7e93695ae2f0729f00f74f32406dc8991b6e2c20e9fa00f5c48"
+},
+{
+"xg_id": "f338-dj-0536",
+"oid": "xg-89e4269962487e",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 548,
+"gen_rows": 93,
+"sha256": "41ff0842d966a670f27341b87ebbfafbe66503d896d952c6d0433334107a4174"
+},
+{
+"xg_id": "f338-dj-0537",
+"oid": "xcorp-wikipedia__ko-000074",
+"source": "wikipedia/ko",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 547,
+"gen_rows": 546,
+"sha256": "95f074d011be37006208b7998e01af8b9eededf0f05280324c3f48e24ae8b58c"
+},
+{
+"xg_id": "f338-dj-0538",
+"oid": "xcorp-when2call-000535",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 545,
+"gen_rows": 35,
+"sha256": "aa332addef12600f0039d1a6e7e8f143601d25fbf0d1b29e6bf6c8813c1b9cb4"
+},
+{
+"xg_id": "f338-dj-0539",
+"oid": "xcorp-fineweb-edu-008530",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 544,
+"gen_rows": 543,
+"sha256": "c8a8f16552096ff297aa907d4bc65597623733b8f0c4730f8343bc65f703b58d"
+},
+{
+"xg_id": "f338-dj-0540",
+"oid": "xcorp-glaive-fc-v2-000723",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 544,
+"gen_rows": 128,
+"sha256": "0e613a2b1e7cf51e5edfce708982fcbbf2a7cb5d4dac1f08fb5df38e658b3067"
+},
+{
+"xg_id": "f338-dj-0541",
+"oid": "xcorp-stackexchange-001532",
+"source": "stackexchange",
+"category": "qa",
+"cell": "text:qa",
+"tokens": 544,
+"gen_rows": 543,
+"sha256": "1b7c23f5f8f51c5dbd9ff5021f6017d8f2643ee0228153121c51f7345824eef6"
+},
+{
+"xg_id": "f338-dj-0542",
+"oid": "xcorp-stackexchange-001640",
+"source": "stackexchange",
+"category": "qa",
+"cell": "text:qa",
+"tokens": 543,
+"gen_rows": 542,
+"sha256": "4ed847a0bd855bf99a2460b402ea30d488e0036c22aef320922cb5d57a4d0bdd"
+},
+{
+"xg_id": "f338-dj-0543",
+"oid": "xg-1475aae9f7fbea",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 543,
+"gen_rows": 30,
+"sha256": "abb733f8de1f6d3251caa239e788fded897e63227f2760d6a230df68fb43b4f4"
+},
+{
+"xg_id": "f338-dj-0544",
+"oid": "xcorp-when2call-000615",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 540,
+"gen_rows": 36,
+"sha256": "8b1a75b760961a00c98fb6b0c8317ae86d64a77b092a91319ebb3fbe9af3cc62"
+},
+{
+"xg_id": "f338-dj-0545",
+"oid": "xg-01ac6bb4ccbabf",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 538,
+"gen_rows": 31,
+"sha256": "f3c19365c2b118e0f42e033ca99b09a957b3a39fe7dc24e2a0f96b8a7763c1a4"
+},
+{
+"xg_id": "f338-dj-0546",
+"oid": "xcorp-glaive-fc-v2-000421",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 537,
+"gen_rows": 64,
+"sha256": "769c54e4070cced178c1390750b376ca0ea5cea357f69af80f1cc5ba2f5ea81f"
+},
+{
+"xg_id": "f338-dj-0547",
+"oid": "xcorp-when2call-000542",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 534,
+"gen_rows": 25,
+"sha256": "b0a56dde7ac19deac9c21c1074c326ba40e9471451c5eaa2f345530cd15dc6fa"
+},
+{
+"xg_id": "f338-dj-0548",
+"oid": "xcorp-glaive-fc-v2-003015",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 533,
+"gen_rows": 132,
+"sha256": "5738b769ad848b7c60825fc6c9366a4d4bd5a94a6b23abb349825fbfc28530bb"
+},
+{
+"xg_id": "f338-dj-0549",
+"oid": "xcorp-glaive-fc-v2-003442",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 531,
+"gen_rows": 116,
+"sha256": "0fc5894fba85a2698717f032dcefb9a7e0b87752cd51977198f5dddcbf8ee125"
+},
+{
+"xg_id": "f338-dj-0550",
+"oid": "xcorp-glaive-fc-v2-000789",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 529,
+"gen_rows": 136,
+"sha256": "5f018fae1c6c08d6ba42d9ec85d167cf87d0f8243f4af9b2a6c0aff1169108a9"
+},
+{
+"xg_id": "f338-dj-0551",
+"oid": "xg-82a8632632448e",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 529,
+"gen_rows": 145,
+"sha256": "3909be304020345fbb8b2edaea559e41dcc39b5204d0847d58c33dbba5525df0"
+},
+{
+"xg_id": "f338-dj-0552",
+"oid": "xcorp-glaive-fc-v2-000212",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 527,
+"gen_rows": 88,
+"sha256": "92fc68571bb0b7e625a2df967afc539354e116c2c845c2b97d00490e965bed50"
+},
+{
+"xg_id": "f338-dj-0553",
+"oid": "xcorp-glaive-fc-v2-002759",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 527,
+"gen_rows": 125,
+"sha256": "d77725c9c209afc2395b6307ac8eee15eda107986796f6628d93766758e665d4"
+},
+{
+"xg_id": "f338-dj-0554",
+"oid": "xg-b1bbad1bc1d456",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 527,
+"gen_rows": 47,
+"sha256": "20250f75bbe89ced4b29259dda921da67fdbe58091620f4134e5e2beda35f3d8"
+},
+{
+"xg_id": "f338-dj-0555",
+"oid": "xg-690fd1e6807abe",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 525,
+"gen_rows": 136,
+"sha256": "35f45568094286707b5fadd6096aa17b5f5c563b173ee6d2a06e7d534d5bf46e"
+},
+{
+"xg_id": "f338-dj-0556",
+"oid": "xg-96222d7a2b7db4",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 522,
+"gen_rows": 34,
+"sha256": "af29ee16b1e14d653200025bbb92030c91bd9c289b4fee37100dd0c77db4444e"
+},
+{
+"xg_id": "f338-dj-0557",
+"oid": "xcorp-fineweb-edu-009832",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 519,
+"gen_rows": 518,
+"sha256": "7b6a3cfcc740548795b2fa469409af8996d890ba87d9dcb095aff5c130f0e90a"
+},
+{
+"xg_id": "f338-dj-0558",
+"oid": "xg-7c4df32bf73a7f",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 519,
+"gen_rows": 128,
+"sha256": "6c44dc3d2b333888e4cbe20f2f79a2a4f9190c2d3e307c27dfb685c091e4cc82"
+},
+{
+"xg_id": "f338-dj-0559",
+"oid": "xcorp-fineweb2-hq__ell_Grek-000076",
+"source": "fineweb2-hq/ell_Grek",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 518,
+"gen_rows": 517,
+"sha256": "61b399d2f1e2743656a4be2087b2ca102a67b814987e395666c387ef8df1803d"
+},
+{
+"xg_id": "f338-dj-0560",
+"oid": "xcorp-glaive-fc-v2-000996",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 517,
+"gen_rows": 90,
+"sha256": "5f1da4310b2252a0172f6c2b7a39cd3781310672a48ff05c9bb98a1af69dde9a"
+},
+{
+"xg_id": "f338-dj-0561",
+"oid": "xcorp-glaive-fc-v2-003034",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 515,
+"gen_rows": 102,
+"sha256": "b12243e5050490d0c86b920526003ca25707ea4b8bb00d1325067a11fe85bbd1"
+},
+{
+"xg_id": "f338-dj-0562",
+"oid": "xcorp-when2call-001508",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 515,
+"gen_rows": 28,
+"sha256": "734f3bba7ee93ccfb86ef8ad915486b2fc9efe6ed50f607237a0a94efdfd12fb"
+},
+{
+"xg_id": "f338-dj-0563",
+"oid": "xcorp-glaive-fc-v2-001096",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 514,
+"gen_rows": 102,
+"sha256": "a33ab1a38a709744865fd91a3c2c59fcb6c487279962acc8032fefcc653cdbd4"
+},
+{
+"xg_id": "f338-dj-0564",
+"oid": "xcorp-when2call-001500",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 514,
+"gen_rows": 25,
+"sha256": "31393993c1a3cf7133024c8cc3d3d52755531739534357d4967fe0ee930cb711"
+},
+{
+"xg_id": "f338-dj-0565",
+"oid": "xcorp-glaive-fc-v2-001196",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 513,
+"gen_rows": 85,
+"sha256": "ee7fe0294feed40f93d6535db6771cada7d2fedbd4ecade9ed3c28c02580bdd2"
+},
+{
+"xg_id": "f338-dj-0566",
+"oid": "xcorp-when2call-000152",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 513,
+"gen_rows": 26,
+"sha256": "2594ef559704d3f79ca9862bd849f64b08ec56cf27e91520497f1d6512fbf631"
+},
+{
+"xg_id": "f338-dj-0567",
+"oid": "xcorp-stackv2-edu-004513",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 512,
+"gen_rows": 511,
+"sha256": "56f513fde73619c252017885064fcae4b592f315b792b7d931d659d54acd7234"
+},
+{
+"xg_id": "f338-dj-0568",
+"oid": "xcorp-stackv2-edu-001919",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 506,
+"gen_rows": 505,
+"sha256": "8c5815fce03628410654c6f762a1c34b2bb5d6d16ac514f34bedbc666d395a8d"
+},
+{
+"xg_id": "f338-dj-0569",
+"oid": "xg-419bbb724bea0b",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 505,
+"gen_rows": 62,
+"sha256": "6e484ecb00b2e9e8fecb7a1fa7134d3e886bbfdd0f213ef2d77e23c40d5e34b3"
+},
+{
+"xg_id": "f338-dj-0570",
+"oid": "xcorp-when2call-000330",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 504,
+"gen_rows": 35,
+"sha256": "d6910baa3414efe6bd38bf5bcd5834c32e7b0c8dddf1b21412befb15d4430a88"
+},
+{
+"xg_id": "f338-dj-0571",
+"oid": "xcorp-stackv2-edu-002787",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 497,
+"gen_rows": 496,
+"sha256": "239471b9492d8b72aac39060ce7a8e3a4a48e62a4be029f37f364d2487e9232b"
+},
+{
+"xg_id": "f338-dj-0572",
+"oid": "xcorp-glaive-fc-v2-001224",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 496,
+"gen_rows": 88,
+"sha256": "993b7e8a12aa687820836640cca653011b5131a72e84fc1cdc94aa8ddf06e762"
+},
+{
+"xg_id": "f338-dj-0573",
+"oid": "xcorp-stackexchange-004438",
+"source": "stackexchange",
+"category": "qa",
+"cell": "text:qa",
+"tokens": 492,
+"gen_rows": 491,
+"sha256": "c19dcfced35bb5ebd6fe97e457184b8841d697a6d7df547c20fd0b5aa63585ad"
+},
+{
+"xg_id": "f338-dj-0574",
+"oid": "xcorp-when2call-000058",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 488,
+"gen_rows": 26,
+"sha256": "53f14ede3d49606679974a41267fd787459015f30f5f4ad653c63c6d17838dcf"
+},
+{
+"xg_id": "f338-dj-0575",
+"oid": "xcorp-when2call-001038",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 488,
+"gen_rows": 26,
+"sha256": "07ed0a2044ff0d97c1c94084cd47ea7627a1353396011cbb6fb15331582f3517"
+},
+{
+"xg_id": "f338-dj-0576",
+"oid": "xcorp-stackexchange-000026",
+"source": "stackexchange",
+"category": "qa",
+"cell": "text:qa",
+"tokens": 487,
+"gen_rows": 486,
+"sha256": "b6b80877e16ea2bbfb7ad8506e071400570b4bc3348e7935ecf44a4f7b3fcc4a"
+},
+{
+"xg_id": "f338-dj-0577",
+"oid": "xcorp-glaive-fc-v2-001563",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 485,
+"gen_rows": 90,
+"sha256": "c660296f6a440845bb1159455ab4b4ac93392f42a594e1fdd41a6ce526e84c20"
+},
+{
+"xg_id": "f338-dj-0578",
+"oid": "xcorp-glaive-fc-v2-003291",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 485,
+"gen_rows": 72,
+"sha256": "1ebc569492943697bb1e513d5d77645cf08f8784bf1774b209c732fb36c976fe"
+},
+{
+"xg_id": "f338-dj-0579",
+"oid": "xcorp-glaive-fc-v2-001658",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 484,
+"gen_rows": 91,
+"sha256": "f0c5ee9ffb5b480a661549b594f696103c0fe24580b17de44e4ac1f6df44f981"
+},
+{
+"xg_id": "f338-dj-0580",
+"oid": "xg-ac6e6f468ff9cb",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 483,
+"gen_rows": 98,
+"sha256": "9d42e962afd8fc49f49132c0adb3bf2fe81fd9130f9ef9942d9a25e73d5cdb2f"
+},
+{
+"xg_id": "f338-dj-0581",
+"oid": "xcorp-the-stack-smol-xl-002070",
+"source": "the-stack-smol-xl",
+"category": "code",
+"cell": "text:code",
+"tokens": 482,
+"gen_rows": 481,
+"sha256": "692e2eae30556b1894d6df01ecbecc2d5e7921a1617d8ca249d9cdff93ce79f8"
+},
+{
+"xg_id": "f338-dj-0582",
+"oid": "xcorp-stackv2-edu-001204",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 480,
+"gen_rows": 479,
+"sha256": "93238f67f099a58c0ebe104c30affabb1ce09b934748ed21d098bfbabe4886a1"
+},
+{
+"xg_id": "f338-dj-0583",
+"oid": "xcorp-when2call-000608",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 480,
+"gen_rows": 31,
+"sha256": "1cf747e4f60daf29454a88824c048cde0cf01a04a8bd9a76afdec48383081f9f"
+},
+{
+"xg_id": "f338-dj-0584",
+"oid": "xcorp-glaive-fc-v2-002418",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 477,
+"gen_rows": 75,
+"sha256": "31af37c812816987f7bd8dee43f34898be7f3409eefc8189db9064f6dbf99dd3"
+},
+{
+"xg_id": "f338-dj-0585",
+"oid": "xcorp-glaive-fc-v2-003211",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 477,
+"gen_rows": 82,
+"sha256": "9a89ff047dc8971ec4f0dc86b2d2e90eaf9226b7bbf182dc02e1bd4786fa9e59"
+},
+{
+"xg_id": "f338-dj-0586",
+"oid": "xcorp-the-stack-smol-xl-001414",
+"source": "the-stack-smol-xl",
+"category": "code",
+"cell": "text:code",
+"tokens": 477,
+"gen_rows": 476,
+"sha256": "3e523d5a97ee44ff0bd702f551dea72b9b1d52430110b2eaa46c99cb2ab8461e"
+},
+{
+"xg_id": "f338-dj-0587",
+"oid": "xcorp-glaive-fc-v2-000542",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 476,
+"gen_rows": 71,
+"sha256": "7094ba5a62c46a375432a9bba8d623d39eca4f5f1ca0b406c6a23bdc6648ad5e"
+},
+{
+"xg_id": "f338-dj-0588",
+"oid": "xcorp-glaive-fc-v2-002902",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 476,
+"gen_rows": 96,
+"sha256": "17235de16bf166c31b8c72acfb4945e79b3ceba0ba852b5e51acf4dade4682da"
+},
+{
+"xg_id": "f338-dj-0589",
+"oid": "xcorp-glaive-fc-v2-001745",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 475,
+"gen_rows": 84,
+"sha256": "d1a3671bd1efdbd3203d45e7664ff1e3f4a9c4be3e171d4c17a68afbfbefd3f7"
+},
+{
+"xg_id": "f338-dj-0590",
+"oid": "xcorp-when2call-001228",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 474,
+"gen_rows": 21,
+"sha256": "2a452377e7092d3d75034193f8b8fef99da22f57e9b38d065162eb0becb0b44f"
+},
+{
+"xg_id": "f338-dj-0591",
+"oid": "xg-cac2ef3e6b8207",
+"source": "hermes-fc/func_calling_singleturn",
+"category": "tools",
+"cell": "hermes-fc",
+"tokens": 471,
+"gen_rows": 48,
+"sha256": "940c32a78ca1a28553ddcb075cd6d048bdc0c877b20aa9b7b0f76f052b6a5d2c"
+},
+{
+"xg_id": "f338-dj-0592",
+"oid": "xcorp-fineweb-edu-000615",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 469,
+"gen_rows": 468,
+"sha256": "8ffb314f15f7b53d7208659704223a01d9ae056c2c98d00b5e66282d87a7202d"
+},
+{
+"xg_id": "f338-dj-0593",
+"oid": "xcorp-fineweb-edu-007349",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 469,
+"gen_rows": 468,
+"sha256": "d2965bd1173265d81aec9a748b385b4d9d7c99fa1754cfc4d5ec64e9ad41c960"
+},
+{
+"xg_id": "f338-dj-0594",
+"oid": "xg-fc49c1cb2edbd5",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 467,
+"gen_rows": 37,
+"sha256": "2828ff25f4b9deb181ed94baa3910236f12d748c7c4f273ace2cd786ac66426e"
+},
+{
+"xg_id": "f338-dj-0595",
+"oid": "xcorp-when2call-000113",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 466,
+"gen_rows": 38,
+"sha256": "28cf38befcd7a13b08ad1b3f3cdc561f903bf66fefeb84577e270540a0196f10"
+},
+{
+"xg_id": "f338-dj-0596",
+"oid": "xcorp-glaive-fc-v2-002711",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 464,
+"gen_rows": 71,
+"sha256": "70dadf7f3729bb7c2774eb02c66d81a3eb975b258f9a79910874b5c7bc2e0dba"
+},
+{
+"xg_id": "f338-dj-0597",
+"oid": "xcorp-when2call-000139",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 463,
+"gen_rows": 20,
+"sha256": "f0612eae6156b645ef5f6f618882d7d23060c32966cb8a69aca39e4394b4e553"
+},
+{
+"xg_id": "f338-dj-0598",
+"oid": "xcorp-glaive-fc-v2-001859",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 461,
+"gen_rows": 75,
+"sha256": "68e32ff52ea0f1e7100c57e1d5a3d04dc947cb229785b93991d1336e2be1a934"
+},
+{
+"xg_id": "f338-dj-0599",
+"oid": "xcorp-glaive-fc-v2-002702",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 460,
+"gen_rows": 89,
+"sha256": "bcdae68080e75ba7b8132df5cd2eed5f6ca8d22248a132a010e4697c665b4e38"
+},
+{
+"xg_id": "f338-dj-0600",
+"oid": "xcorp-glaive-fc-v2-002657",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 458,
+"gen_rows": 65,
+"sha256": "4cf8cd99ca3c3e3b52f3763245b4d2c0af120eed8108dd7e0de7e1075ad8f60f"
+},
+{
+"xg_id": "f338-dj-0601",
+"oid": "xcorp-stackexchange-003668",
+"source": "stackexchange",
+"category": "qa",
+"cell": "text:qa",
+"tokens": 454,
+"gen_rows": 453,
+"sha256": "14feff63327d8afa7e35e41386be56acf1526a4c3c93c10bf3a0b07936cebcc4"
+},
+{
+"xg_id": "f338-dj-0602",
+"oid": "xcorp-when2call-001111",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 450,
+"gen_rows": 37,
+"sha256": "8cd9e6973f1bf957a9b9f3ee4bf7301694ddc1f87f32142a504febb93c053e5b"
+},
+{
+"xg_id": "f338-dj-0603",
+"oid": "xcorp-stackv2-edu-001197",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 449,
+"gen_rows": 448,
+"sha256": "72898bdab6fafc7f06a2b945e1a30ab18b3f8a1112a7d02ba48d55acbe7f1275"
+},
+{
+"xg_id": "f338-dj-0604",
+"oid": "xcorp-glaive-fc-v2-001747",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 446,
+"gen_rows": 64,
+"sha256": "32fb912940c621d0b54b752ba83d6bd223e0be7ec994f47747ac05a8b03967e7"
+},
+{
+"xg_id": "f338-dj-0605",
+"oid": "xcorp-fineweb2-hq__nld_Latn-000291",
+"source": "fineweb2-hq/nld_Latn",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 443,
+"gen_rows": 442,
+"sha256": "2f93b7a10e5a66757166c2b5d94393cf1617428828ec01809b19909df798ff1b"
+},
+{
+"xg_id": "f338-dj-0606",
+"oid": "xcorp-stackexchange-001950",
+"source": "stackexchange",
+"category": "qa",
+"cell": "text:qa",
+"tokens": 442,
+"gen_rows": 441,
+"sha256": "b64b487bd7343e90bb09dd509fa8113a7c94c5710038f25403be9ba2936c3c80"
+},
+{
+"xg_id": "f338-dj-0607",
+"oid": "xcorp-when2call-001306",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 441,
+"gen_rows": 29,
+"sha256": "9c9518c3502efcda0284a229f80ba63c58b2cc3d4527a8109bf89dfab4ccddde"
+},
+{
+"xg_id": "f338-dj-0608",
+"oid": "xcorp-glaive-fc-v2-000495",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 440,
+"gen_rows": 61,
+"sha256": "eba297c78bedda34fc3c447bf21cd10085449937f204689c67735ed4e4ce5260"
+},
+{
+"xg_id": "f338-dj-0609",
+"oid": "xg-a8be9d645be475",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 438,
+"gen_rows": 19,
+"sha256": "5cc2eb8de2ff23c694b710b94f22ba865ec01c11bc6dfbe396b6b34ed6ed8266"
+},
+{
+"xg_id": "f338-dj-0610",
+"oid": "xcorp-finemath-4plus-000586",
+"source": "finemath-4plus",
+"category": "math",
+"cell": "text:math",
+"tokens": 436,
+"gen_rows": 435,
+"sha256": "a5cddb6f320f0cd828c1038278e857d0855655ca14733d7eae94f1e136a7cd78"
+},
+{
+"xg_id": "f338-dj-0611",
+"oid": "xcorp-finemath-4plus-002238",
+"source": "finemath-4plus",
+"category": "math",
+"cell": "text:math",
+"tokens": 436,
+"gen_rows": 435,
+"sha256": "3728c37556eb17717fe7ee7e2cc7253132245a9ff9253eb989a822ee568e51b8"
+},
+{
+"xg_id": "f338-dj-0612",
+"oid": "xcorp-fineweb2-hq__ita_Latn-000157",
+"source": "fineweb2-hq/ita_Latn",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 434,
+"gen_rows": 433,
+"sha256": "126641f0c7dfc898aa6896cd7c2db6590c557a87f7a4aa161d920efd1b0ad477"
+},
+{
+"xg_id": "f338-dj-0613",
+"oid": "xg-2df6e2715cc6f4",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 434,
+"gen_rows": 32,
+"sha256": "e30ec0976497c979c9a187260f81d43901f59e50b74ff22d47dfe9bf42ad6e19"
+},
+{
+"xg_id": "f338-dj-0614",
+"oid": "xcorp-glaive-fc-v2-001077",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 432,
+"gen_rows": 50,
+"sha256": "c98d6a65987feff0fe7350565b7991e712f5691d85b869cebd579f2b071d5936"
+},
+{
+"xg_id": "f338-dj-0615",
+"oid": "xcorp-fineweb-edu-001840",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 431,
+"gen_rows": 430,
+"sha256": "4a876fcb24fb72adacb28f8580a0e404198efea2d62258c571891f32b0c29978"
+},
+{
+"xg_id": "f338-dj-0616",
+"oid": "xcorp-finemath-4plus-001776",
+"source": "finemath-4plus",
+"category": "math",
+"cell": "text:math",
+"tokens": 430,
+"gen_rows": 429,
+"sha256": "93e8ac38fa889ee3b77f3a095897a8d0192f2cbe37879cf6eeaaa782488d1be8"
+},
+{
+"xg_id": "f338-dj-0617",
+"oid": "xcorp-fineweb-edu-006083",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 430,
+"gen_rows": 429,
+"sha256": "88f315194206383a9058c65759f81bdc705c3511e0fda84bd013f30182aebcb7"
+},
+{
+"xg_id": "f338-dj-0618",
+"oid": "xcorp-stackv2-edu-004189",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 428,
+"gen_rows": 427,
+"sha256": "79501ec8dec416d8c4462fa0491ade86d4c5c5e8e02cb2f5754624e10ff9158e"
+},
+{
+"xg_id": "f338-dj-0619",
+"oid": "xcorp-fineweb-edu-004746",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 424,
+"gen_rows": 423,
+"sha256": "9e7fde21310ca6e627cb7c97a7d38cf494fb9e63adeb896b1595f19de4d3a527"
+},
+{
+"xg_id": "f338-dj-0620",
+"oid": "xcorp-smoltalk2__systemchats-000469",
+"source": "smoltalk2/systemchats",
+"category": "chat",
+"cell": "text:chat",
+"tokens": 424,
+"gen_rows": 340,
+"sha256": "43a0162dc3bad2ba2e7df3502a62d7f8da4ffe265dbba7bdfb98a535aaadc24f"
+},
+{
+"xg_id": "f338-dj-0621",
+"oid": "xcorp-glaive-fc-v2-000901",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 423,
+"gen_rows": 71,
+"sha256": "33cf47aa6fc648c4f4cc7b76ebbdc462033bb53119829d807362b808118d9f9b"
+},
+{
+"xg_id": "f338-dj-0622",
+"oid": "xcorp-when2call-000573",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 422,
+"gen_rows": 31,
+"sha256": "d86b666ab7a0bf931e022d2f97eaaefe48ce54be385725cd508afe209cefc0e0"
+},
+{
+"xg_id": "f338-dj-0623",
+"oid": "xcorp-when2call-001366",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 419,
+"gen_rows": 31,
+"sha256": "82cd1c60b652359dc3da1e01b88b18a73a0f739ba7417ed656283c97f590ede4"
+},
+{
+"xg_id": "f338-dj-0624",
+"oid": "xcorp-glaive-fc-v2-000879",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 418,
+"gen_rows": 47,
+"sha256": "b2d55643c65cf06f52f65febda4a545386229b46eb6600c23c219e42b0679289"
+},
+{
+"xg_id": "f338-dj-0625",
+"oid": "xcorp-fineweb-edu-005883",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 417,
+"gen_rows": 416,
+"sha256": "0177c655d79db97612f4579cc98f001d9098425ef695ded5430be742029baf6f"
+},
+{
+"xg_id": "f338-dj-0626",
+"oid": "xcorp-fineweb-edu-006930",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 417,
+"gen_rows": 416,
+"sha256": "618e9c2a302a48f5c3f2c914c675947ce851f4d9cd1b30dee4df5c3e14a636cb"
+},
+{
+"xg_id": "f338-dj-0627",
+"oid": "xcorp-fineweb-edu-010099",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 412,
+"gen_rows": 411,
+"sha256": "1816de9111a57bf6f5d167e33e22b6b6b66b4f063b9b0546947746a653e607be"
+},
+{
+"xg_id": "f338-dj-0628",
+"oid": "xg-7b66404e7fd370",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 411,
+"gen_rows": 22,
+"sha256": "e2c538ea1e53b248759ed9819fb5ec1448c2b03bf6ca147630da671e4c98fb14"
+},
+{
+"xg_id": "f338-dj-0629",
+"oid": "xcorp-stackv2-edu-003798",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 410,
+"gen_rows": 409,
+"sha256": "2ec4f7f8a100dd57e7e67ee6239e9c99c52c1857864ae6f87a7a43d76b41fcf1"
+},
+{
+"xg_id": "f338-dj-0630",
+"oid": "xcorp-when2call-000046",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 409,
+"gen_rows": 34,
+"sha256": "33f11f0fa91e4aa31715a02b8274f0076fbc10231f9a31197ca6246a2ea309e5"
+},
+{
+"xg_id": "f338-dj-0631",
+"oid": "xcorp-wikipedia__th-000100",
+"source": "wikipedia/th",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 401,
+"gen_rows": 400,
+"sha256": "3551bec5635d483c6c153207930ee47e71b36f254d6b7d7f0defadc3afe5adfc"
+},
+{
+"xg_id": "f338-dj-0632",
+"oid": "xcorp-stackexchange-001391",
+"source": "stackexchange",
+"category": "qa",
+"cell": "text:qa",
+"tokens": 399,
+"gen_rows": 398,
+"sha256": "29adb8ac2d59581fb1659f9c906567a3952c94198088ac782fa744adaec0a9ff"
+},
+{
+"xg_id": "f338-dj-0633",
+"oid": "xcorp-when2call-000755",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 397,
+"gen_rows": 33,
+"sha256": "ffeb5494c3226f8bcd21bd732017adb89a0014c233cd6176ab63c5188a73514f"
+},
+{
+"xg_id": "f338-dj-0634",
+"oid": "xcorp-glaive-fc-v2-002359",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 396,
+"gen_rows": 71,
+"sha256": "8430a16ca922bf716376af876c66184ed888bda381fa72b343ff16556d0ce30b"
+},
+{
+"xg_id": "f338-dj-0635",
+"oid": "xcorp-glaive-fc-v2-001494",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 393,
+"gen_rows": 58,
+"sha256": "334f5b59b9b4fe208f5b189e10cb079b6d942a4226db9e7af2a1b86e568efbdd"
+},
+{
+"xg_id": "f338-dj-0636",
+"oid": "xcorp-when2call-000926",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 391,
+"gen_rows": 30,
+"sha256": "302c64552227bb460524f7d2a988c821219c36e5ba8a29c32cc870e84a6afc4e"
+},
+{
+"xg_id": "f338-dj-0637",
+"oid": "xg-d06839ac108704",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 391,
+"gen_rows": 31,
+"sha256": "5613b16b9f697a8629fe2a4bb57d0d8bf94540178653b0c83fb61e30adabc778"
+},
+{
+"xg_id": "f338-dj-0638",
+"oid": "xg-d5acf0ca59590e",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 390,
+"gen_rows": 37,
+"sha256": "99e24a672563b55b3bad7f60f4832651ee064e253defe8ab8e04e51ef5edd593"
+},
+{
+"xg_id": "f338-dj-0639",
+"oid": "xcorp-when2call-000799",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 388,
+"gen_rows": 34,
+"sha256": "1107272d707134127fe54804c0cccfbe0c20c0f1f4728a3a5dbf3641b091b03f"
+},
+{
+"xg_id": "f338-dj-0640",
+"oid": "xg-c7813910112ced",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 387,
+"gen_rows": 26,
+"sha256": "9df36681c94ef898008a8583a1f91ce49fd9417a5c0cca328067a2d455b58341"
+},
+{
+"xg_id": "f338-dj-0641",
+"oid": "xcorp-stackexchange-001548",
+"source": "stackexchange",
+"category": "qa",
+"cell": "text:qa",
+"tokens": 385,
+"gen_rows": 384,
+"sha256": "c0e0c15717baf4b25a58290b785a552b9ac06a23215e1d7f3102a0e604d27f1e"
+},
+{
+"xg_id": "f338-dj-0642",
+"oid": "xg-3197d600d5ed0c",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 385,
+"gen_rows": 44,
+"sha256": "2338d478a9e053612f798db3fec0f80c34442cee89674169d53e7dcbfafa7005"
+},
+{
+"xg_id": "f338-dj-0643",
+"oid": "xcorp-when2call-000350",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 383,
+"gen_rows": 26,
+"sha256": "77cd9fe5d5ccb1c11b2c45673c4f71a572613b049ca0d8b3a4ed7ad27cc6922e"
+},
+{
+"xg_id": "f338-dj-0644",
+"oid": "xcorp-when2call-001352",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 382,
+"gen_rows": 34,
+"sha256": "43f8a9736a627d844bae1ff6e7d593b1f266b2d473961086a1fe516cd1f3a8fe"
+},
+{
+"xg_id": "f338-dj-0645",
+"oid": "xcorp-fineweb-edu-001660",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 381,
+"gen_rows": 380,
+"sha256": "7109d390fdafb03714b025c4369af3d3384af1405ec96fb70358f432c5d68884"
+},
+{
+"xg_id": "f338-dj-0646",
+"oid": "xcorp-wikimedia-000926",
+"source": "wikimedia",
+"category": "encyclopedic",
+"cell": "text:encyclopedic",
+"tokens": 378,
+"gen_rows": 377,
+"sha256": "a517a9ba08df4bf4729cbf6ec86aa5fe22386fca1df2d08ebdaad6d25915fddc"
+},
+{
+"xg_id": "f338-dj-0647",
+"oid": "xcorp-when2call-000117",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 374,
+"gen_rows": 28,
+"sha256": "649a98411cca0403c003599e226bebd1ed459d97c3661d11f3efffde8c56c50f"
+},
+{
+"xg_id": "f338-dj-0648",
+"oid": "xcorp-fineweb2-hq__arb_Arab-000084",
+"source": "fineweb2-hq/arb_Arab",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 373,
+"gen_rows": 372,
+"sha256": "caa7e7c17d147946343be7550e69f51f789e26835ce426d1c383aeca95bc1692"
+},
+{
+"xg_id": "f338-dj-0649",
+"oid": "xcorp-when2call-000894",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 373,
+"gen_rows": 33,
+"sha256": "3f600e8d6b37b43efd80ff01096feb68c09b66df35622708bc75d7db69a481a4"
+},
+{
+"xg_id": "f338-dj-0650",
+"oid": "xg-0908e0f85a43b8",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 373,
+"gen_rows": 34,
+"sha256": "f9d780f5cd32e30e773d34ba5c6b79c46c6d6286942aa0b1ca9220e1607437b4"
+},
+{
+"xg_id": "f338-dj-0651",
+"oid": "xcorp-stackv2-edu-004158",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 372,
+"gen_rows": 371,
+"sha256": "f53330b44fa3e8df53098ef883e6d471179a268e1ec52cf2730c3f069fe6961d"
+},
+{
+"xg_id": "f338-dj-0652",
+"oid": "xcorp-fineweb-edu-006526",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 371,
+"gen_rows": 370,
+"sha256": "39fbbe336b3dc1e3db54b515bbf719c60fc13523308d287b4948b504173711c3"
+},
+{
+"xg_id": "f338-dj-0653",
+"oid": "xcorp-fineweb-edu-007762",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 368,
+"gen_rows": 367,
+"sha256": "75be168e0ddcb6bae954a52a8923e9c1afb55f1e9a33bf1ca649a2c985634d74"
+},
+{
+"xg_id": "f338-dj-0654",
+"oid": "xcorp-when2call-000028",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 360,
+"gen_rows": 26,
+"sha256": "72bc7ab64500795d6701576a071fe0e445278a6fe2f6bafa5eb3d712c6536214"
+},
+{
+"xg_id": "f338-dj-0655",
+"oid": "xcorp-when2call-000281",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 359,
+"gen_rows": 24,
+"sha256": "11a84e6a252e4d904192022b7e3c5679e96ce5c2ab1e15ee397ba1395cc0b374"
+},
+{
+"xg_id": "f338-dj-0656",
+"oid": "xcorp-stackv2-edu-002167",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 357,
+"gen_rows": 356,
+"sha256": "4f375d545e8ae41e786de3504e25572fabc418d2a7cd1078d51b65046b39d4f2"
+},
+{
+"xg_id": "f338-dj-0657",
+"oid": "xg-a663c7e164097a",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 355,
+"gen_rows": 31,
+"sha256": "f7a9cbf109fc771ac55d7b6144a76c173799c7c17daf36f7834bd4fd36b94b5e"
+},
+{
+"xg_id": "f338-dj-0658",
+"oid": "xg-ff42bd6b218b13",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 355,
+"gen_rows": 21,
+"sha256": "35f905d44c3ba1644b8c692b4a640535cd46a26e154e111c166988dbc39d3eaa"
+},
+{
+"xg_id": "f338-dj-0659",
+"oid": "xcorp-glaive-fc-v2-003424",
+"source": "glaive-fc-v2",
+"category": "tools",
+"cell": "glaive-fc-v2",
+"tokens": 354,
+"gen_rows": 36,
+"sha256": "706746c397590ee2f9723119ca34edf313e2f5c8a8de660fdf0a8da84f667519"
+},
+{
+"xg_id": "f338-dj-0660",
+"oid": "xcorp-fineweb2-hq__fas_Arab-000054",
+"source": "fineweb2-hq/fas_Arab",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 351,
+"gen_rows": 350,
+"sha256": "c00830f26ac689820cf17a2d5c7d6bac3b1fdce32324876b229cb85cbdc460e0"
+},
+{
+"xg_id": "f338-dj-0661",
+"oid": "xg-02241b9caf43d9",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 349,
+"gen_rows": 34,
+"sha256": "e307e015421cb5370906154b4586928ee0870e5940763779d24c5176a764a4cf"
+},
+{
+"xg_id": "f338-dj-0662",
+"oid": "xcorp-fineweb-edu-007064",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 343,
+"gen_rows": 342,
+"sha256": "45f626f321046edd7abb00412e8782816d8d8ab1e84bdced4a1736dd6b0ad7df"
+},
+{
+"xg_id": "f338-dj-0663",
+"oid": "xcorp-fineweb-edu-008851",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 340,
+"gen_rows": 339,
+"sha256": "92dc0e31fb7d6d3c51c70912d5e3e942f0852788f66ffcf8f1e783a5f5a67d31"
+},
+{
+"xg_id": "f338-dj-0664",
+"oid": "xg-1e15dc45ff3f36",
+"source": "when2call",
+"category": "tools",
+"cell": "when2call",
+"tokens": 336,
+"gen_rows": 28,
+"sha256": "8c4eda92a67c6c1f6e68b991e003f252e68c507cf46c24c0625f6007dd515466"
+},
+{
+"xg_id": "f338-dj-0665",
+"oid": "xcorp-wikimedia-002588",
+"source": "wikimedia",
+"category": "encyclopedic",
+"cell": "text:encyclopedic",
+"tokens": 335,
+"gen_rows": 334,
+"sha256": "7472ee9156cb5bec7e0c9ef36a7929986e9ff441335aa6a784ad3b2c7784c81d"
+},
+{
+"xg_id": "f338-dj-0666",
+"oid": "xcorp-stackv2-edu-004656",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 327,
+"gen_rows": 326,
+"sha256": "5082f8074638e7dd2d938f0b369ec79d61a7606b014d72acde966aa473beaf0c"
+},
+{
+"xg_id": "f338-dj-0667",
+"oid": "xcorp-doab-000364",
+"source": "doab",
+"category": "books",
+"cell": "text:books",
+"tokens": 325,
+"gen_rows": 324,
+"sha256": "da3d27e7ca5a501b5d80d1c449bd064ae91ce495032a7fb465dec5b82e630ba4"
+},
+{
+"xg_id": "f338-dj-0668",
+"oid": "xcorp-stackv2-edu-001552",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 324,
+"gen_rows": 323,
+"sha256": "2202060fde443e7cc042326c4c71a70cd09f13da1c247f240e725d11f081edf8"
+},
+{
+"xg_id": "f338-dj-0669",
+"oid": "xcorp-stackv2-edu-004631",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 306,
+"gen_rows": 305,
+"sha256": "ebe249fe5b95e158dc97d6c2914e20dbcfcde9e99de8ca0576e56949c0a28bdd"
+},
+{
+"xg_id": "f338-dj-0670",
+"oid": "xcorp-stackv2-edu-005419",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 304,
+"gen_rows": 303,
+"sha256": "b9a461bee1d33625712a0e97d443d79312c5c134a40b341285b4b3f55f1cd141"
+},
+{
+"xg_id": "f338-dj-0671",
+"oid": "xcorp-fineweb2-hq__cmn_Hani-000089",
+"source": "fineweb2-hq/cmn_Hani",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 297,
+"gen_rows": 296,
+"sha256": "0554321e31b4841d91b919be0e2bead113f5b1ff2e66c01a00970f7582ffc166"
+},
+{
+"xg_id": "f338-dj-0672",
+"oid": "xcorp-fineweb-edu-007710",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 294,
+"gen_rows": 293,
+"sha256": "3d3fae875d8eca686bff0c22f3a2823a07ae9009b8ed5e36c9a84d7cc1102ebe"
+},
+{
+"xg_id": "f338-dj-0673",
+"oid": "xcorp-stackv2-edu-002997",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 285,
+"gen_rows": 284,
+"sha256": "c2498922ef9fd86ea332a9b48013d66f907ffb2669014ccccd7f1ac3c5c74556"
+},
+{
+"xg_id": "f338-dj-0674",
+"oid": "xcorp-stackexchange-002014",
+"source": "stackexchange",
+"category": "qa",
+"cell": "text:qa",
+"tokens": 273,
+"gen_rows": 272,
+"sha256": "7e03fad4aca278e22e3c24e93307bf553285bda49f643fcd8ad2de5efb539994"
+},
+{
+"xg_id": "f338-dj-0675",
+"oid": "xcorp-stackv2-edu-003855",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 273,
+"gen_rows": 272,
+"sha256": "f57657486341a980e295d8465184fe48fe5fd3e8fb442dddbee7bbbfc8ee1a98"
+},
+{
+"xg_id": "f338-dj-0676",
+"oid": "xcorp-fineweb2-hq__por_Latn-000348",
+"source": "fineweb2-hq/por_Latn",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 272,
+"gen_rows": 271,
+"sha256": "72cca911ea627be8442544a52d9357e718a4e263be586abd7932527228f006d9"
+},
+{
+"xg_id": "f338-dj-0677",
+"oid": "xcorp-fineweb2-hq__fra_Latn-000163",
+"source": "fineweb2-hq/fra_Latn",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 270,
+"gen_rows": 269,
+"sha256": "01bb96078e7970210175ab85f0f4155162e1e166bd8f0014471944ae315c82ac"
+},
+{
+"xg_id": "f338-dj-0678",
+"oid": "xcorp-wikimedia-000484",
+"source": "wikimedia",
+"category": "encyclopedic",
+"cell": "text:encyclopedic",
+"tokens": 268,
+"gen_rows": 267,
+"sha256": "15df3a40c5a1b44c23330961f8270a7b4bc40a1b91e07e34951ff016868b9365"
+},
+{
+"xg_id": "f338-dj-0679",
+"oid": "xcorp-stackv2-edu-000908",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 261,
+"gen_rows": 260,
+"sha256": "ed2a21e146b1f9327d1b237499fc4de0e62a87267cfd8b013656d2c01967d8dc"
+},
+{
+"xg_id": "f338-dj-0680",
+"oid": "xcorp-fineweb-edu-003476",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 258,
+"gen_rows": 257,
+"sha256": "bfbdbceb7083b61c184af70f0c74e514549c48c4b1abba5b7ef8fd45ec3cb460"
+},
+{
+"xg_id": "f338-dj-0681",
+"oid": "xcorp-stackv2-edu-004999",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 254,
+"gen_rows": 253,
+"sha256": "4752ebf6ec2831b4227619512dca441e9f55deb6ecca50822a7971700c067b90"
+},
+{
+"xg_id": "f338-dj-0682",
+"oid": "xcorp-stackv2-edu-001377",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 252,
+"gen_rows": 251,
+"sha256": "17d14dc66b0b44bf2dbe32e05b7af30ec6c795774163df199da5d13ff3206b56"
+},
+{
+"xg_id": "f338-dj-0683",
+"oid": "xcorp-fineweb2-hq__jpn_Jpan-000427",
+"source": "fineweb2-hq/jpn_Jpan",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 250,
+"gen_rows": 249,
+"sha256": "c3ded70947e918e7f7198b3f8f6d1f379f515687aa82875b6a4443f34a207e6a"
+},
+{
+"xg_id": "f338-dj-0684",
+"oid": "xcorp-stackexchange-000102",
+"source": "stackexchange",
+"category": "qa",
+"cell": "text:qa",
+"tokens": 244,
+"gen_rows": 243,
+"sha256": "eb347a285bc7537a067867183991dc43e7115afcc99cb6d13187f7ec6c74da55"
+},
+{
+"xg_id": "f338-dj-0685",
+"oid": "xcorp-wikipedia__uk-000181",
+"source": "wikipedia/uk",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 244,
+"gen_rows": 243,
+"sha256": "ea0c99d6a0be74b30f80d8cbda270539ef9a71e617c614eb171d5df304d438d0"
+},
+{
+"xg_id": "f338-dj-0686",
+"oid": "xcorp-stackv2-edu-005262",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 242,
+"gen_rows": 241,
+"sha256": "67b3199a86746b1abf78d2fc00efb4c2409e081554affd269b3f788dab327a70"
+},
+{
+"xg_id": "f338-dj-0687",
+"oid": "xcorp-fineweb-edu-005537",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 239,
+"gen_rows": 238,
+"sha256": "ead3ef88a2d136f2926ef78fcde63df926774df15f0281f7219aab89270a7614"
+},
+{
+"xg_id": "f338-dj-0688",
+"oid": "xcorp-stackexchange-001545",
+"source": "stackexchange",
+"category": "qa",
+"cell": "text:qa",
+"tokens": 234,
+"gen_rows": 233,
+"sha256": "1ca5df24b8eeaabe86a4b52051d8d384f748c95612348682d00b0ab9e00f00dd"
+},
+{
+"xg_id": "f338-dj-0689",
+"oid": "xcorp-fineweb2-hq__ita_Latn-000223",
+"source": "fineweb2-hq/ita_Latn",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 227,
+"gen_rows": 226,
+"sha256": "5a1d316da5d7648579b4e3da788f6b8e28e7145349b78453e7a6c18432164acc"
+},
+{
+"xg_id": "f338-dj-0690",
+"oid": "xcorp-stackv2-edu-002184",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 226,
+"gen_rows": 225,
+"sha256": "d5927bacee8180a4888a4e396162a1444617fb7cbeaa892226bc140752fd59a1"
+},
+{
+"xg_id": "f338-dj-0691",
+"oid": "xcorp-fineweb-edu-010357",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 225,
+"gen_rows": 224,
+"sha256": "91a6ca94127be8b9239c54e516100519f87bbd20b5a0f73eccb907991b75729d"
+},
+{
+"xg_id": "f338-dj-0692",
+"oid": "xcorp-wikimedia-003286",
+"source": "wikimedia",
+"category": "encyclopedic",
+"cell": "text:encyclopedic",
+"tokens": 221,
+"gen_rows": 220,
+"sha256": "7ea6ab755c7ca397453202b54e20a4726b33c0cd4c0b5d98cac1f724d779c774"
+},
+{
+"xg_id": "f338-dj-0693",
+"oid": "xcorp-stackv2-edu-001428",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 219,
+"gen_rows": 218,
+"sha256": "de092f8c93a8d57c36c0edb157232fd12bd4d3901efa31df45f45de73d86e223"
+},
+{
+"xg_id": "f338-dj-0694",
+"oid": "xcorp-stackexchange-001704",
+"source": "stackexchange",
+"category": "qa",
+"cell": "text:qa",
+"tokens": 211,
+"gen_rows": 210,
+"sha256": "0b6df7acf01cab7ee6236b1eb68990af665e4c5efdc3638281c219443c7476fc"
+},
+{
+"xg_id": "f338-dj-0695",
+"oid": "xcorp-fineweb-edu-004963",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 208,
+"gen_rows": 207,
+"sha256": "7c46219bac1175c84e0e10f3ad489cc013f874e2acb14fe18da4d83786483b40"
+},
+{
+"xg_id": "f338-dj-0696",
+"oid": "xcorp-fineweb2-hq__ind_Latn-000095",
+"source": "fineweb2-hq/ind_Latn",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 208,
+"gen_rows": 207,
+"sha256": "313a74593e45d7a1c133376f6fbe814f426ce90b3c3a9fa95c2fba5e0a47488b"
+},
+{
+"xg_id": "f338-dj-0697",
+"oid": "xcorp-wikimedia-002619",
+"source": "wikimedia",
+"category": "encyclopedic",
+"cell": "text:encyclopedic",
+"tokens": 206,
+"gen_rows": 205,
+"sha256": "490986f5a36fcd8f2abe373830bc819c82432f71b4a81d209d7acefef78e6c14"
+},
+{
+"xg_id": "f338-dj-0698",
+"oid": "xcorp-fineweb2-hq__pol_Latn-000300",
+"source": "fineweb2-hq/pol_Latn",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 202,
+"gen_rows": 201,
+"sha256": "d530b9557e39ded682ce2f51a6ae46ca79117cc5b876a162c6bf22052baab449"
+},
+{
+"xg_id": "f338-dj-0699",
+"oid": "xcorp-fineweb-edu-008579",
+"source": "fineweb-edu",
+"category": "web",
+"cell": "text:web",
+"tokens": 200,
+"gen_rows": 199,
+"sha256": "44b8d933ef1547692f0af3842491c5ef123b66e0d0aa617abf60be94b28526df"
+},
+{
+"xg_id": "f338-dj-0700",
+"oid": "xcorp-fineweb2-hq__pol_Latn-000012",
+"source": "fineweb2-hq/pol_Latn",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 195,
+"gen_rows": 194,
+"sha256": "cf467f8dcf620178dcf6309ab173a27ff76490c87eb67e0911522f1188b72d8b"
+},
+{
+"xg_id": "f338-dj-0701",
+"oid": "xcorp-stackexchange-000896",
+"source": "stackexchange",
+"category": "qa",
+"cell": "text:qa",
+"tokens": 192,
+"gen_rows": 191,
+"sha256": "fcd8913ac613d689252d95abb22f5f2aec1dc8b25fc2e11cf4973862c9c0b399"
+},
+{
+"xg_id": "f338-dj-0702",
+"oid": "xcorp-fineweb2-hq__por_Latn-000320",
+"source": "fineweb2-hq/por_Latn",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 183,
+"gen_rows": 182,
+"sha256": "1d62959ae8f385616092421298c0dd7e01bd8365ed6cd01b8173989b81b53869"
+},
+{
+"xg_id": "f338-dj-0703",
+"oid": "xcorp-stackexchange-001711",
+"source": "stackexchange",
+"category": "qa",
+"cell": "text:qa",
+"tokens": 182,
+"gen_rows": 181,
+"sha256": "60de1a84e64e0af1f493ffe276d4c3a9d672c9d2bf3279504bdf5c148af162a1"
+},
+{
+"xg_id": "f338-dj-0704",
+"oid": "xcorp-wikimedia-002621",
+"source": "wikimedia",
+"category": "encyclopedic",
+"cell": "text:encyclopedic",
+"tokens": 177,
+"gen_rows": 176,
+"sha256": "3ef84e46623160a5c7a62b51e08ac310a59d409052071f811ba89e6260c3ce27"
+},
+{
+"xg_id": "f338-dj-0705",
+"oid": "xcorp-stackexchange-001652",
+"source": "stackexchange",
+"category": "qa",
+"cell": "text:qa",
+"tokens": 171,
+"gen_rows": 170,
+"sha256": "0aa8c0ecee1bca56cc72fb0166307314320a78b2c18256fbe63ea2582eab42a1"
+},
+{
+"xg_id": "f338-dj-0706",
+"oid": "xcorp-stackexchange-004622",
+"source": "stackexchange",
+"category": "qa",
+"cell": "text:qa",
+"tokens": 165,
+"gen_rows": 164,
+"sha256": "e0e9e6f0b511f29e472b4be930b13d4d0635bcd4f46f6009923f36846df683dd"
+},
+{
+"xg_id": "f338-dj-0707",
+"oid": "xcorp-stackv2-edu-000287",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 165,
+"gen_rows": 164,
+"sha256": "c1e8b61092052c64e934b8f404fec198d9c5abe00c9d062a1aef910e7c3b4dc6"
+},
+{
+"xg_id": "f338-dj-0708",
+"oid": "xcorp-wildchat-001721",
+"source": "wildchat",
+"category": "chat",
+"cell": "text:chat",
+"tokens": 153,
+"gen_rows": 95,
+"sha256": "56407a6aa0f88410c7b925207d1c9c9230df15527ff3bf94bfe847a594f2836f"
+},
+{
+"xg_id": "f338-dj-0709",
+"oid": "xcorp-wikimedia-000810",
+"source": "wikimedia",
+"category": "encyclopedic",
+"cell": "text:encyclopedic",
+"tokens": 152,
+"gen_rows": 151,
+"sha256": "b7ddf57fcc84019dd76c0f2935422d9198e37477fecbc0c2a86a7022db11dfc0"
+},
+{
+"xg_id": "f338-dj-0710",
+"oid": "xcorp-stackv2-edu-004908",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 151,
+"gen_rows": 150,
+"sha256": "ce526b5cb9a4fcb8d2c24406bb1f9d266ec6ddc0145fb79291afb98e4410c2e6"
+},
+{
+"xg_id": "f338-dj-0711",
+"oid": "xcorp-fineweb2-hq__ces_Latn-000309",
+"source": "fineweb2-hq/ces_Latn",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 148,
+"gen_rows": 147,
+"sha256": "e1b8ab0d7775c239253dfd395d48a6234b23c8ac28908b2379a8208f0ec4fdb3"
+},
+{
+"xg_id": "f338-dj-0712",
+"oid": "xcorp-stackv2-edu-002372",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 145,
+"gen_rows": 144,
+"sha256": "6436f7a6fed5648b9e2eb0ee425ed184c198f9134cf8c685570ff712b4215606"
+},
+{
+"xg_id": "f338-dj-0713",
+"oid": "xcorp-stackv2-edu-001637",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 144,
+"gen_rows": 143,
+"sha256": "753f2a5383ddb85752a61515618a045d92e3181ae6c4208ba23faf40c0a3812d"
+},
+{
+"xg_id": "f338-dj-0714",
+"oid": "xcorp-wikimedia-001966",
+"source": "wikimedia",
+"category": "encyclopedic",
+"cell": "text:encyclopedic",
+"tokens": 143,
+"gen_rows": 142,
+"sha256": "e66eb6f0851be4219bf3aad2030c06a8507c053b9bda31d71a397519a8e12b85"
+},
+{
+"xg_id": "f338-dj-0715",
+"oid": "xcorp-stackv2-edu-004540",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 136,
+"gen_rows": 135,
+"sha256": "b2e7e3753e1be35355cd9c82ef0213dc0faf6aeba4e32847dbe7b892e7c92846"
+},
+{
+"xg_id": "f338-dj-0716",
+"oid": "xcorp-fineweb2-hq__ind_Latn-000112",
+"source": "fineweb2-hq/ind_Latn",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 135,
+"gen_rows": 134,
+"sha256": "aad1c98b45b2e605af92a3a3356b74e8f183121e7bcf4b894f1e72e9a4996c10"
+},
+{
+"xg_id": "f338-dj-0717",
+"oid": "xcorp-fineweb2-hq__tur_Latn-000210",
+"source": "fineweb2-hq/tur_Latn",
+"category": "multilingual",
+"cell": "text:multilingual",
+"tokens": 135,
+"gen_rows": 134,
+"sha256": "49b513ed6876a733466f7066a6627695a593fd2746b44924dd95b29dc1a4dca7"
+},
+{
+"xg_id": "f338-dj-0718",
+"oid": "xcorp-finemath-4plus-000222",
+"source": "finemath-4plus",
+"category": "math",
+"cell": "text:math",
+"tokens": 130,
+"gen_rows": 129,
+"sha256": "b3a2d457450b3e1c676575f508ace5283dc852a21c4531cf988b21d95397132c"
+},
+{
+"xg_id": "f338-dj-0719",
+"oid": "xcorp-stackv2-edu-000396",
+"source": "stackv2-edu",
+"category": "code",
+"cell": "text:code",
+"tokens": 130,
+"gen_rows": 129,
+"sha256": "98be18e467f3ab2109896cfb35c48dc8b75bbc34443b0d76b9d3ae6cb7cfb173"
+}
+]

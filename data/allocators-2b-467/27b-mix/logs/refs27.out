@@ -1,0 +1,8 @@
+08:37:25 card 0 lock held
+08:37:27 card 1 lock held
+08:38:19 dp: chain start
+08:41:04 dp: chain rc 0
+08:41:04 dj: chain start
+08:57:00 dj: chain rc 0
+08:57:00 card 0 released
+08:57:00 card 1 released
