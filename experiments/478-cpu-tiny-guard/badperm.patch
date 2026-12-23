@@ -1,0 +1,11 @@
+--- a/native/src/lq_exl3v3_gpu.hip	2026-12-22 20:27:19.480677690 +0000
++++ b/native/src/lq_exl3v3_gpu.hip	2026-12-22 20:27:19.482747661 +0000
+@@ -666,7 +666,7 @@
+     for (int p = 0; p < 256; ++p) {
+         int r, cc;
+         if (harness) { r = 15 - (p & 15); cc = p >> 4; }   /* row-major [n][k] tiles over the reversed k */
+-        else pos_to_tile(p, &r, &cc);
++        else pos_to_tile(p == 10 ? 100 : p == 100 ? 10 : p, &r, &cc);   /* BROKEN on purpose (w491 guard check) */
+         pr[p] = (uint8_t)r; pc[p] = (uint8_t)cc; ip[r * 16 + cc] = (uint8_t)p;
+     }
+ }
