@@ -2,6 +2,7 @@
 #include "lq_exl3v3.h"
 #include "ktqi_decode.h"
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <string>
 #include <vector>
@@ -15,6 +16,8 @@ extern "C" void ktq_close(void* c) { card_close((Card*)c); }
 extern "C" int ktq_batch(void* card, int B, int64_t n, int64_t k, int m, int psp, const float* const* w, const double* const* h, const double* count,
                          const uint64_t* seed, uint32_t* record, uint16_t* suh, uint16_t* svh, uint16_t* suh0, uint16_t* svh0, double* proxy, double* sec) {
     Options o; o.m = m; lq_exl3v3_cb_mad(&o.cb);
+    const char* ssuh = getenv("KTQ_SUH");   // "sign": one +-1 suh from the seed, the scales in svh (ktquant shared_suh=sign)
+    if (ssuh && !strcmp(ssuh, "sign")) o.suh_mode = Options::SuhMode::SharedSign;
     if (psp) { o.psp = true; o.psp_mode = psp == 2 ? 2 : 0; }
     std::vector<BatchItem> it((size_t)B); std::vector<Result> r((size_t)B);
     for (int b = 0; b < B; ++b) { it[b].w = w[b]; it[b].hsum = h[b]; it[b].count = count[b]; it[b].seed = seed[b]; }

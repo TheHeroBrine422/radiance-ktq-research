@@ -7,16 +7,19 @@ import numpy as np
 from safetensors import safe_open
 sys.path.insert(0, "/hero/q27/w473/code/ktqkl")
 from rad import Rad
-W = os.environ.get("W473", "/hero/q27/w473"); K, ARM = sys.argv[1:3]; path = f"{W}/rad/K{K}.rad"; p = ARM.split("-j"); seed = int(p[1]) if len(p) > 1 else None
+W = os.environ.get("W473", "/hero/q27/w473"); K, ARM = sys.argv[1:3]; VAR = os.environ.get("VAR", ""); path = f"{W}/rad/K{K}{'-' + VAR if VAR else ''}.rad"; p = ARM.split("-j"); seed = int(p[1]) if len(p) > 1 else None
 i = p[0].index("-"); refit = p[0][:i]; rest = p[0][i + 1:]; j = rest.index("-"); sw = rest[:j]; al = rest[j + 1:].split("_"); assert refit in ("on", "off") and len(al) == 3
 beta = None if sw == "none" else float(sw); R = Rad(path); fd = os.open(path, os.O_RDWR); rng = np.random.default_rng(seed); chk = path + ".codes-ok"; changed = collections.Counter(); total = collections.Counter(); H = {}
 FAM = {"attn_qg": ["self_attn.q_proj"], "attn_k": ["self_attn.k_proj"], "attn_v": ["self_attn.v_proj"], "attn_output": ["self_attn.o_proj"], "ssm_qkv": ["linear_attn.in_proj_qkv"], "ssm_z": ["linear_attn.in_proj_z"], "ssm_out": ["linear_attn.out_proj"]}
 FAM.update({"ffn_gate_up_shexp": ["mlp.shared_expert.gate_proj", "mlp.shared_expert.up_proj"], "ffn_down_shexp": ["mlp.shared_expert.down_proj"]})
 
 
-def f(kind, tag):
-    if (kind, tag) not in H: H.clear() if len(H) > 6 else None; H[kind, tag] = safe_open(f"{W}/enc/{kind}-K{'4' if tag == 'head' else K}/{tag}.safetensors", "np").__enter__()
-    return H[kind, tag]
+def f(kind, tag, var=""):   # var: the experts' gate_up of a variant encode (gu473.py)
+    if (kind, tag, var) not in H: H.clear() if len(H) > 12 else None; H[kind, tag, var] = safe_open(f"{W}/enc/{'var-' + var + '/' if var else ''}{kind}-K{'4' if tag == 'head' else K}/{tag}.safetensors", "np").__enter__()
+    return H[kind, tag, var]
+
+
+def var_of(fam): return VAR if fam == "ffn_gate_up_exps" else ""
 
 
 def keys(n):
@@ -34,7 +37,7 @@ def alpha(fam):
 
 
 def scales(n, refit, beta, C9, jit):
-    tag, ks, fam = keys(n); S = f("scales", tag); v = []; u = [S.get_tensor(f"{k}|suh_{refit}") for k in ks]
+    tag, ks, fam = keys(n); S = f("scales", tag, var_of(fam)); v = []; u = [S.get_tensor(f"{k}|suh_{refit}") for k in ks]
     for k in ks:
         x = S.get_tensor(f"{k}|svh_{refit}").astype(np.float32); c = None
         if beta is not None and fam.startswith("ffn_gate_up"):
@@ -52,9 +55,9 @@ for n in ks:
     e = R.entries[n]; u, v, fam = scales(n, refit, beta, True, seed is not None); ru, rv, _ = scales(n, "on", 0., False, False); total[fam] += 1; changed[fam] += any((a != b).any() for a, b in zip(u, ru)) or bool((v != rv).any())
     pl = {"suh": u[0].tobytes(), "svh": v.tobytes()}
     if len(u) == 2: pl["suh.1"] = u[1].tobytes()
-    assert set(e.planes) == {"record"} | set(pl), (n, e.planes)
+    assert set(e.planes) == {"record", "codes"} | set(pl), (n, e.planes)
     if not os.path.exists(chk):
-        tag, kk, _ = keys(n); rec = b"".join(np.ascontiguousarray(f("level", tag).get_tensor(k + ".trellis").transpose(1, 0, 2)).tobytes() for k in kk); assert rec == R.read(n, "record"), n
+        tag, kk, fm = keys(n); rec = b"".join(np.ascontiguousarray(f("level", tag, var_of(fm)).get_tensor(k + ".trellis").transpose(1, 0, 2)).tobytes() for k in kk); assert rec == R.read(n, "record"), n
     for r, b in pl.items(): off, m = e.planes[r]; assert m == len(b), (n, r, m, len(b)); assert os.pwrite(fd, b, off) == m
 os.fsync(fd); open(chk, "w").write("every record plane equals the level's\n")
-open(f"{W}/logs/arms.jsonl", "a").write(json.dumps({"K": K, "arm": ARM, "tensors_that_differ_from_on-0-0_0_0": {k: f"{changed[k]} of {total[k]}" for k in sorted(total)}}) + "\n")
+open(f"{W}/logs/arms.jsonl", "a").write(json.dumps({"K": K, "var": VAR, "arm": ARM, "tensors_that_differ_from_on-0-0_0_0": {k: f"{changed[k]} of {total[k]}" for k in sorted(total)}}) + "\n")
