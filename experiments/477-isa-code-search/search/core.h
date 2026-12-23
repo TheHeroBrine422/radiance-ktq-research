@@ -12,6 +12,7 @@
 #include <atomic>
 using std::vector; using std::string;
 static int LB = 16;   // state bits
+static bool PLAIN = getenv("PLAIN") != nullptr;   // PLAIN=1: only the form the n8 kernel takes as it is: state in place, no reversed stream, all four bytes, unsigned, no third constant in the first step
 // terminals: value(t) and what it costs in instructions a weight besides the ops. D4/D4S: byte dot product (each byte +-1 or 0). D8: eight nibbles, two dot products
 // (x is split in two 4-bit parts). F2 / B2: dot2 on halves read as f16 / bf16. E8 / G8: dot4 on bytes read as fp8 (e4m3) / bf8 (e5m2), two dot products.
 // I16 / F16 / B16H: one half as int16 / f16 (a multiply-add). I24: low 24 bits, signed. F32: the word as f32.
@@ -37,7 +38,8 @@ static inline bool sel16(int op) { return OI[op].t == T16 || OI[op].t == TPK || 
 static void randstep(Step &s, u64 &g) { const OpInfo &I = OI[s.op]; for (int i = 0; i < I.ar; i++) { s.k[i] = kconst(I.role[i], g); if (sel16(s.op)) { const u32 q = rng32(g) & 7; s.sel[i] = s.w[i] == WC ? 2 : s.w[i] == WS ? (q & 1) * 3 : q < 3 ? 0 : q < 5 ? 2 : q == 5 ? 1 : 3; } } s.dsel = rng32(g) & 1; if (s.op == O_PERM && s.w[2] == WC) s.k[2] = kconst('p', g); }
 static const u8 UP[] = {0, 0, 0, 0, 0, 0, 16, 16};   // a clean window at bit 0 or 16 costs one shift / bit-field extract; other places would cost a second instruction (stage 0 of 12-22 still allowed 4, 8, 12: s1climb repairs those)
 static bool usesU32(const Prog &p) { for (int i = 0; i < p.n; i++) for (int j = 0; j < OI[p.s[i].op].ar; j++) if (p.s[i].w[j] == WU) return true; return false; }
-static void randmisc(Prog &p, u64 &g) { p.up = UP[rng32(g) & 7]; p.rev = rng32(g) & 1; p.tw = 15; p.ts = 0; if (rng32(g) % 4 == 0) p.ts = rng32(g) & 15; if (rng32(g) % 12 == 0) p.tw = rng32(g) & 15; if (!p.tw) p.tw = 15; p.sty = rng32(g) % (LB > 16 ? 9 : 5); }
+static void plainfix(Prog &p) { p.up = p.rev = 0; p.tw = 15; p.ts = 0; p.term = D4; p.sty = 0; p.s[0].k[2] = 0; if (LB < 32) for (int j = 0; j < 2; j++) if (p.s[0].w[j] == WC) p.s[0].k[j] &= (1u << (LB + 3) / 4 * 4) - 1; }
+static void randmisc(Prog &p, u64 &g) { if (PLAIN) { plainfix(p); return; } p.up = UP[rng32(g) & 7]; p.rev = rng32(g) & 1; p.tw = 15; p.ts = 0; if (rng32(g) % 4 == 0) p.ts = rng32(g) & 15; if (rng32(g) % 12 == 0) p.tw = rng32(g) & 15; if (!p.tw) p.tw = 15; p.sty = rng32(g) % (LB > 16 ? 9 : 5); }
 static void randprog(Prog &p, u64 &g) { for (int i = 0; i < p.n; i++) randstep(p.s[i], g); randmisc(p, g); }
 static u32 mutk(char r, u32 k, u64 &g) {
   const u32 q = rng32(g) % 10; auto R = [&]() { return rng32(g); };
@@ -46,12 +48,14 @@ static u32 mutk(char r, u32 k, u64 &g) {
     case 'm': return (q < 6 ? k ^ 1u << (R() % 24) : q < 8 ? k + (R() % 512) - 256 : q < 9 ? k ^ (R() & (0xFFFFFFu >> (R() % 20))) : R()) & 0xFFFFFF;
     default: return q < 6 ? k ^ 1u << (R() % 32) : q < 7 ? k + (R() % 512) - 256 : q < 8 ? k ^ (R() & (~0u >> (R() % 28))) : q < 9 ? k ^ (R() & 0xFFFF) << 16 : kconst(r, g); }
 }
-static void mutate(Prog &p, u64 &g) {
+static string ser(const Prog &p) { char b[512]; int n = snprintf(b, sizeof b, "%d,%d,%d,%d,%d,%d,%d,%d", p.n, p.term, p.up, p.rev, p.tw, p.ts, p.sty, p.sdx); for (int i = 0; i < p.n; i++) { const Step &s = p.s[i]; n += snprintf(b + n, sizeof b - n, "/%d,%d,%d,%d,%d,%d,%d,%d,%d,%x,%x,%x", s.op, s.w[0], s.w[1], s.w[2], s.old, s.dsel, s.sel[0], s.sel[1], s.sel[2], s.k[0], s.k[1], s.k[2]); } return b; }
+static void mutate1(Prog &p, u64 &g) {
   const u32 q = rng32(g) % 16;
   if (q == 0) p.up = UP[rng32(g) & 7]; else if (q == 1) p.rev ^= 1; else if (q == 2 && (p.term == D4 || p.term == D4S)) { if (rng32(g) % 3) p.ts ^= 1 << (rng32(g) & 3); else { p.tw ^= 1 << (rng32(g) & 3); if (!p.tw) p.tw = 15; } } else if (q == 3) p.sty = rng32(g) % (LB > 16 ? 9 : 5);
   else { Step &s = p.s[rng32(g) % p.n]; const OpInfo &I = OI[s.op]; int c[3], nc = 0; for (int i = 0; i < I.ar; i++) if (s.w[i] == WC && I.role[i] != 'x') c[nc++] = i;
     if (sel16(s.op) && (nc == 0 || rng32(g) % 5 == 0)) { const int i = rng32(g) % I.ar; if (s.w[i] != WC) s.sel[i] = s.w[i] == WS ? s.sel[i] ^ 3 : rng32(g) & 3; else if (I.t == T16) s.dsel ^= 1; } else if (nc) { const int i = c[rng32(g) % nc]; s.k[i] = mutk(I.role[i], s.k[i], g); } }
 }
+static void mutate(Prog &p, u64 &g) { if (!PLAIN) { mutate1(p, g); return; } const string a = ser(p); for (int i = 0; i < 40; i++) { mutate1(p, g); plainfix(p); if (ser(p) != a) return; } }
 // ---- states and evaluation
 struct States { vector<u32> u, ur; int n = 0; void set(const vector<u32> &x) { u = x; n = (int)x.size(); ur.resize(n); for (int i = 0; i < n; i++) ur[i] = rev32(x[i]) >> (32 - LB); } };
 struct Buf { vector<u32> U, S, T[3]; vector<float> v; vector<i16> q; void init(int n) { U.resize(n); S.resize(n); for (auto &t : T) t.resize(n); v.resize(n); q.resize(n); } };
@@ -75,7 +79,6 @@ static void values(const Prog &p, const States &st, Buf &b, int n, int sshift = 
 }
 static bool structsame(const Prog &a, const Prog &b) { if (a.n != b.n || a.term != b.term) return false; for (int i = 0; i < a.n; i++) if (a.s[i].op != b.s[i].op || memcmp(a.s[i].w, b.s[i].w, 3) || a.s[i].old != b.s[i].old) return false; return true; }
 static string sname(const Prog &p) { string r; static const char *wn = "CUS123"; for (int i = 0; i < p.n; i++) { r += OI[p.s[i].op].n; r += '('; for (int j = 0; j < OI[p.s[i].op].ar; j++) r += wn[p.s[i].w[j]]; if (OI[p.s[i].op].t == T16 && p.s[i].op != O_MADU32U16 && p.s[i].op != O_MADI32I16) { r += '|'; r += wn[p.s[i].old]; } r += ")"; r += i + 1 < p.n ? ">" : ">"; } return r + TMN[p.term] + (p.sdx ? "~ab" : ""); }
-static string ser(const Prog &p) { char b[512]; int n = snprintf(b, sizeof b, "%d,%d,%d,%d,%d,%d,%d,%d", p.n, p.term, p.up, p.rev, p.tw, p.ts, p.sty, p.sdx); for (int i = 0; i < p.n; i++) { const Step &s = p.s[i]; n += snprintf(b + n, sizeof b - n, "/%d,%d,%d,%d,%d,%d,%d,%d,%d,%x,%x,%x", s.op, s.w[0], s.w[1], s.w[2], s.old, s.dsel, s.sel[0], s.sel[1], s.sel[2], s.k[0], s.k[1], s.k[2]); } return b; }
 static bool des(const char *l, Prog &p) { int a[8]; int k = 0; p = Prog(); if (sscanf(l, "%d,%d,%d,%d,%d,%d,%d,%d%n", a, a + 1, a + 2, a + 3, a + 4, a + 5, a + 6, a + 7, &k) != 8) return false; p.n = a[0]; p.term = a[1]; p.up = a[2]; p.rev = a[3]; p.tw = a[4]; p.ts = a[5]; p.sty = a[6]; p.sdx = a[7]; l += k; for (int i = 0; i < p.n; i++) { int q[9]; u32 c[3]; if (sscanf(l, "/%d,%d,%d,%d,%d,%d,%d,%d,%d,%x,%x,%x%n", q, q + 1, q + 2, q + 3, q + 4, q + 5, q + 6, q + 7, q + 8, c, c + 1, c + 2, &k) != 12) return false; Step &s = p.s[i]; s.op = q[0]; for (int j = 0; j < 3; j++) s.w[j] = q[1 + j], s.sel[j] = q[6 + j], s.k[j] = c[j]; s.old = q[4]; s.dsel = q[5]; l += k; } return true; }
 // ---- score 1: value distribution + one-step branch / merge closeness, on a sample of states
 static const int NQ = 512; static const float QS = 56.f;   // table grid: sd / 56
