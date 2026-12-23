@@ -1,0 +1,19 @@
+f32:/data/work/w490/real/runs/A/t0.f32 2	n8	2,0,16,1,7,8,1,0/64,1,0,0,0,0,2,2,2,0,123c984c,2000008/28,0,3,0,0,0,2,2,2,363525,0,c74dd657
+f32:/data/work/w490/real/runs/A/t1.f32 2	n8	2,1,0,1,7,0,2,0/64,1,0,0,0,0,2,2,2,0,28b8f85c,aaa4ddb1/28,0,3,0,0,0,2,2,2,98e335,0,94491f1a
+f32:/data/work/w490/real/runs/A/t2.f32 2	n8	2,1,0,1,7,8,2,0/64,1,0,0,0,0,2,2,2,0,28b8f85c,2aa4ddb1/28,0,3,0,0,0,2,2,2,98e335,0,94491f1a
+f32:/data/work/w490/real/runs/A/t3.f32 2	n8	2,0,16,0,7,8,1,0/64,1,0,0,0,0,2,2,2,0,123c984c,8/28,0,3,0,0,0,2,2,2,363525,0,c74dd657
+f32:/data/work/w490/real/runs/A/t4.f32 3	DOT8UI(UCU)>PKMAD(C11)>D4	2,0,16,1,15,0,0,0/65,1,0,1,0,0,2,2,2,50248390,d1ba2e85,c381b1fe/88,0,3,3,0,0,2,0,3,f0a0e09,f66a2f30,29a765a0
+f32:/data/work/w490/real/runs/A/t5.f32 3	DOT8UI(UCU)>PKMAD(C1U)>D4	2,0,16,0,15,10,0,0/65,1,0,1,0,1,2,2,2,1010101,ffb77910,adab427f/88,0,3,1,0,0,2,0,1,64cac23d,5065e8bf,6be9c5b5
+f32:/data/work/w490/real/runs/A/t6.f32 3	DOT8U(CUC)>PKMAD(C1C)>D4S	2,1,0,0,15,0,2,0/63,0,1,0,0,0,2,2,2,a2715eda,1010101,91eb5da7/88,0,3,0,0,1,2,0,2,3e8877c5,42728f83,7f667cc8
+K2 n 12 dbit +0.0158 [+0.0151, +0.0166] better 12/12 err -2.17% f32:/data/work/w490/real/runs/A/t0.f32
+K2 n 12 dbit +0.0152 [+0.0143, +0.0161] better 12/12 err -2.09% f32:/data/work/w490/real/runs/A/t1.f32
+K2 n 12 dbit +0.0152 [+0.0143, +0.0161] better 12/12 err -2.09% f32:/data/work/w490/real/runs/A/t2.f32
+K2 n 12 dbit +0.0158 [+0.0145, +0.0169] better 12/12 err -2.17% f32:/data/work/w490/real/runs/A/t3.f32
+K2 n 12 dbit +0.0201 [+0.0193, +0.0210] better 12/12 err -2.75% gf2
+K2 n 12 dbit +0.0107 [+0.0096, +0.0118] better 12/12 err -1.47% pkb:cd521f53:0:0:2:ffffffff
+K3 n 12 dbit +0.0184 [+0.0169, +0.0197] better 12/12 err -2.51% f32:/data/work/w490/real/runs/A/t4.f32
+K3 n 12 dbit +0.0175 [+0.0152, +0.0192] better 12/12 err -2.39% f32:/data/work/w490/real/runs/A/t5.f32
+K3 n 12 dbit +0.0159 [+0.0143, +0.0173] better 12/12 err -2.17% f32:/data/work/w490/real/runs/A/t6.f32
+K3 n 12 dbit +0.0298 [+0.0286, +0.0312] better 12/12 err -4.05% gf2
+K3 n 12 dbit +0.0130 [+0.0118, +0.0139] better 12/12 err -1.78% pkb:cd521f53:0:0:2:ffffffff
+RC DONE

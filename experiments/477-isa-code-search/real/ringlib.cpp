@@ -1,0 +1,7 @@
+// ringlib.cpp (w490): exact encoder for real tiles: rings of up to n tiles, V = 1 or 2, any value table; reconstructions out. Built next to search/{core.h,...}: g++ -O3 -march=native -ffast-math -fno-finite-math-only -std=c++20 -shared -fPIC ringlib.cpp -o ringlib.so
+#include "core.h"
+#include "lab484.cpp"
+#include "ring.h.min"
+extern "C" void ring_enc(const float *t, float *o, int nt, const float *tab, int V, int L, const char *pat, int ring) {   // t: nt tiles of 256, in units of the table (reconstruction = a table value)
+  const size_t S = (size_t)1 << L; static thread_local std::map<string, std::unique_ptr<RingP>> E; float mx = 0; for (size_t i = 0; i < V * S; i++) mx = std::max(mx, fabsf(tab[i])); const float f = 30000 / mx; static thread_local vector<i16> q; static thread_local const float *last = nullptr; if (last != tab || q.size() != V * S) { q.resize(V * S); for (size_t i = 0; i < V * S; i++) q[i] = (i16)lrintf(tab[i] * f); last = tab; }
+  for (int a = 0; a < nt; a += ring) { const int n = std::min(ring, nt - a); auto &e = E[string(pat) + "/" + std::to_string(V * 100 + L) + "/" + std::to_string(n)]; if (!e) { e.reset(new RingP); e->init(L, V, pat, n); } vector<float> x((size_t)256 * n); for (size_t i = 0; i < x.size(); i++) x[i] = t[(size_t)a * 256 + i] * f; vector<u32> s; e->run(q.data(), x.data(), s); for (int i = 0; i < e->T; i++) for (int v = 0; v < V; v++) o[(size_t)a * 256 + i * V + v] = tab[(size_t)v * S + s[i]]; } }

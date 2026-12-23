@@ -1,0 +1,94 @@
+01:38:51   2ec5c,0,0,4a138a,556a70a1,81a2f1 rel 0.9875 over mad +0.0145 (confirmed table)
+01:38:51   67504,0,1,7c7b9f,20302,150000 rel 0.9848 over mad +0.0137 (confirmed table)
+01:38:51   340d6,0,0,78a6a6,5140e4d3 rel 0.9941 over mad +0.0119
+01:38:51   48818,0,1,a3efff,c7583ef4 rel 0.9958 over mad +0.0118
+01:38:51   d76de,0,0,4b3c83,4b763d02 rel 0.9700 over mad +0.0118
+01:38:51   48818,0,1,a3efff,cf583af4 rel 0.9971 over mad +0.0118
+01:38:51 pick K 3 L 20: 2ec5c,0,0,4a138a,556a70a1,81a2f1 rel 0.9875; over mad (its scale 1) +0.0145; gain of a refitted scale: mad +0.0000 (x0.9987) 13 +0.0001 (x0.9927)
+01:41:54   37db1f,0,0,fec0d7,b69d2657 rel 0.9943 over mad +0.0125
+01:41:54   af4dbf,0,0,5b69c1,f99ed855 rel 1.0227 over mad +0.0092
+01:41:54   fa1c18,0,1,d5d4b1,a0a15e8 rel 0.9933 over mad +0.0085
+01:41:54   94199e,0,0,283e4e,b25a55f8 rel 0.9700 over mad +0.0073
+01:41:54   ed0a94,0,1,9b99e7,ef271c31 rel 1.0300 over mad +0.0073
+01:41:54 pick K 3 L 22: 37db1f,0,0,fec0d7,b69d2657 rel 0.9943; over mad (its scale 1) +0.0125; gain of a refitted scale: mad -0.0000 (x1.0021)
+01:44:35   2ec5c,0,0,4a138a,556a70a1,81a2f1 rel 1.0300 over mad +0.0014 (confirmed table)
+01:44:35   b4c03d,1,0,3118d6,7db28735,559286 rel 0.9820 over mad -0.0023
+01:44:35   5c548b,1,1,ffdde8,41d268d,ca8170 rel 1.0093 over mad -0.0036
+01:44:35   5c448b,1,1,ffdde8,41d268d,ca8170 rel 0.9700 over mad -0.0097
+01:44:35 pick K 3 L 24: 2ec5c,0,0,4a138a,556a70a1,81a2f1 rel 1.0300; over mad (its scale 1) +0.0014; gain of a refitted scale: mad +0.0001 (x1.0037)
+01:44:44 read K 3 L20 2^14: K_eff 2.9546, over mad same window and paths +0.0123
+01:44:54 read K 3 L22 2^14: K_eff 2.9478, over mad same window and paths +0.0005
+01:45:07 read K 3 L24 2^14: K_eff 2.9502, over mad same window and paths +0.0056
+01:45:24 read K 3 L20 2^15: K_eff 2.9581, over mad same window and paths +0.0139
+01:45:44 read K 3 L22 2^15: K_eff 2.9533, over mad same window and paths +0.0018
+01:46:12 read K 3 L24 2^15: K_eff 2.9532, over mad same window and paths +0.0026
+01:46:45 read K 3 L20 2^16: K_eff 2.9603, over mad same window and paths +0.0159
+01:47:32 read K 3 L22 2^16: K_eff 2.9581, over mad same window and paths +0.0049
+01:48:33 read K 3 L24 2^16: K_eff 2.9553, over mad same window and paths +0.0011
+01:49:11 read K 3 L20 2^17: K_eff 2.9638, over mad same window and paths +0.0153
+01:50:09 read K 3 L22 2^17: K_eff 2.9636, over mad same window and paths +0.0072
+01:51:20 read K 3 L24 2^17: K_eff 2.9577, over mad same window and paths -0.0029
+01:52:27 read K 3 L20 2^18: K_eff 2.9638, over mad same window and paths +0.0154
+01:54:14 read K 3 L22 2^18: K_eff 2.9649, over mad same window and paths +0.0084
+01:56:29 read K 3 L24 2^18: K_eff 2.9577, over mad same window and paths -0.0038
+01:56:29 PATHS K 3 complete
+01:56:29 PATHS DONE
+01:58:37 read K 3 L20 2^14: K_eff 2.9546, over mad same window and paths +0.0123
+01:58:37 read K 3 L22 2^14: K_eff 2.9478, over mad same window and paths +0.0005
+01:58:37 read K 3 L24 2^14: K_eff 2.9502, over mad same window and paths +0.0056
+01:58:37 read K 3 L20 2^15: K_eff 2.9581, over mad same window and paths +0.0139
+01:58:37 read K 3 L22 2^15: K_eff 2.9533, over mad same window and paths +0.0018
+01:58:37 read K 3 L24 2^15: K_eff 2.9532, over mad same window and paths +0.0026
+01:58:37 read K 3 L20 2^16: K_eff 2.9603, over mad same window and paths +0.0159
+01:58:37 read K 3 L22 2^16: K_eff 2.9581, over mad same window and paths +0.0049
+01:58:38 read K 3 L24 2^16: K_eff 2.9553, over mad same window and paths +0.0011
+01:58:38 read K 3 L20 2^17: K_eff 2.9638, over mad same window and paths +0.0153
+01:58:38 read K 3 L22 2^17: K_eff 2.9636, over mad same window and paths +0.0072
+01:58:38 read K 3 L24 2^17: K_eff 2.9577, over mad same window and paths -0.0029
+01:58:38 read K 3 L20 2^18: K_eff 2.9638, over mad same window and paths +0.0154
+01:58:38 read K 3 L22 2^18: K_eff 2.9649, over mad same window and paths +0.0084
+01:58:38 read K 3 L24 2^18: K_eff 2.9577, over mad same window and paths -0.0038
+01:58:38 PATHS K 3 complete
+01:58:38 PATHS DONE
+02:40:48   9aef6,0,1,690ffb,7a880ff2,5dd32b rel 0.9927 over mad +0.0150
+02:40:48   c49fe,1,0,40b3e2,1ff76db6,d1ec9c rel 0.9775 over mad +0.0145
+02:40:48   dbcd4,1,1,363525,a326bb46,3c6f5d rel 0.9700 over mad +0.0138 (confirmed table)
+02:40:48   5987b,1,0,3c5a6f,196c8b31,1a546d rel 0.9956 over mad +0.0138
+02:40:48   bccaf,0,0,3635a1,9211e492,7f5f65 rel 0.9894 over mad +0.0134
+02:40:48   d5914,1,1,363525,9324ad6b,e0004 rel 1.0300 over mad +0.0095 (confirmed table)
+02:40:48   27668,1,1,61eec7,9200802,fdb90d rel 0.9974 over mad +0.0077
+02:40:48 pick K 2.5 L 20: 9aef6,0,1,690ffb,7a880ff2,5dd32b rel 0.9927; over mad (its scale 1) +0.0150; gain of a refitted scale: mad +0.0000 (x1.0041) 13 +0.0001 (x0.9925)
+02:40:56 read K 2.5 L20 2^14: K_eff 2.4549, over mad same window and paths +0.0087
+02:41:13 read K 2.5 L20 2^15: K_eff 2.4588, over mad same window and paths +0.0106
+02:41:48 read K 2.5 L20 2^16: K_eff 2.4614, over mad same window and paths +0.0128
+02:42:27 read K 2.5 L20 2^17: K_eff 2.4653, over mad same window and paths +0.0134
+02:43:33 read K 2.5 L20 2^18: K_eff 2.4655, over mad same window and paths +0.0136
+02:43:33 PATHS K 2.5 L [20] complete
+02:56:17   f11bc,1,1,363525,5847d756,b40004,ff000000 rel 0.9898 over mad +0.0133 (one byte subtracted)
+02:56:17   9405e,1,0,14ba5f,e6c3a771,4d0c43 rel 1.0009 over mad +0.0126
+02:56:17   df572,1,1,362345,172ccc87,ffd821 rel 0.9957 over mad +0.0110
+02:56:17   d443c,1,1,e2e449,21ee9,8ed0cd rel 1.0007 over mad +0.0107
+02:56:17   fed9c,0,1,363525,2002fd55,f6c9c2 rel 0.9882 over mad +0.0103
+02:56:17   fed9c,0,1,363525,2202fd55,f6c9c2 rel 0.9882 over mad +0.0103
+02:56:17   f737c,1,1,98e335,d1002201,efcdcb rel 0.9700 over mad -0.0078 (confirmed table)
+02:56:17   f737c,1,1,98e335,d3002201,efcdcb rel 1.0300 over mad -0.0094 (confirmed table)
+02:56:17 pick K 2 L 20: 9405e,1,0,14ba5f,e6c3a771,4d0c43 rel 1.0009; over mad (its scale 1) +0.0126; gain of a refitted scale: mad +0.0000 (x0.9908)
+02:56:24 read K 2 L20 2^14: K_eff 1.9578
+02:56:39 read K 2 L20 2^15: K_eff 1.9629
+02:57:08 read K 2 L20 2^16: K_eff 1.9655
+02:57:44 read K 2 L20 2^17: K_eff 1.9682
+02:58:51 read K 2 L20 2^18: K_eff 1.9688
+02:58:51 PATHS K 2 L [20] complete
+03:05:09   2fd62,1,0,52cfa5,65fc31e,c873e4 rel 0.9941 over mad +0.0125
+03:05:09   c2fe1,0,0,497fa0,499bba37,568005 rel 1.0164 over mad +0.0118 (confirmed table)
+03:05:09   bfdfb,0,0,36344e,132dba5b,8082 rel 1.0021 over mad +0.0113
+03:05:09   d3ed3,0,0,497fa0,aababa75,448009 rel 0.9885 over mad +0.0111 (confirmed table)
+03:05:09   f9faf,1,0,363525,a13e0f81,960030 rel 1.0300 over mad +0.0014
+03:05:09 pick K 4 L 20: 2fd62,1,0,52cfa5,65fc31e,c873e4 rel 0.9941; over mad (its scale 1) +0.0125; gain of a refitted scale: mad +0.0022 (x0.9700) 13 +0.0021 (x0.9780)
+03:05:21 read K 4 L20 2^14: K_eff 3.9386, over mad same window and paths +0.0104
+03:05:44 read K 4 L20 2^15: K_eff 3.9408, over mad same window and paths +0.0120
+03:06:26 read K 4 L20 2^16: K_eff 3.9416, over mad same window and paths +0.0126
+03:07:04 read K 4 L20 2^17: K_eff 3.9473, over mad same window and paths +0.0140
+03:07:48 read K 4 L20 2^18: K_eff 3.9473, over mad same window and paths +0.0140
+03:07:48 PATHS K 4 L [20] complete
+L20 ALL DONE

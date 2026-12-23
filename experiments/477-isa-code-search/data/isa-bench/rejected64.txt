@@ -1,0 +1,56 @@
+V_CVT_F32_FP8:ind	v_cvt_f32_fp8 v16, v1.l	invalid operand for instruction
+V_CVT_F32_FP8:dep	v_cvt_f32_fp8 v16, v1.l	invalid operand for instruction
+V_CVT_F32_BF8:ind	v_cvt_f32_bf8 v16, v1.l	invalid operand for instruction
+V_CVT_F32_BF8:dep	v_cvt_f32_bf8 v16, v1.l	invalid operand for instruction
+V_FMAMK_F32:ind	v_fmamk_f32 v16, v1, v2, v3	invalid operand for instruction
+V_FMAMK_F32:dep	v_fmamk_f32 v16, v1, v2, v3	invalid operand for instruction
+V_FMAMK_F32:sb	v_fmamk_f32 v16, v1, v5, v9	invalid operand for instruction
+V_FMAAK_F32:ind	v_fmaak_f32 v16, v1, v2, v3	invalid operand for instruction
+V_FMAAK_F32:dep	v_fmaak_f32 v16, v1, v2, v3	invalid operand for instruction
+V_FMAAK_F32:lit	v_fmaak_f32 v16, v1, 0x0305071b, v3	invalid operand for instruction
+V_FMAAK_F32:sb	v_fmaak_f32 v16, v1, v5, v9	invalid operand for instruction
+V_FMAMK_F16:ind	v_fmamk_f16 v16.l, v1.l, v2.l, v3.l	invalid operand for instruction
+V_FMAMK_F16:dep	v_fmamk_f16 v16.l, v1.l, v2.l, v3.l	invalid operand for instruction
+V_FMAMK_F16:sb	v_fmamk_f16 v16.l, v1.l, v5.l, v9.l	invalid operand for instruction
+V_FMAAK_F16:ind	v_fmaak_f16 v16.l, v1.l, v2.l, v3.l	invalid operand for instruction
+V_FMAAK_F16:dep	v_fmaak_f16 v16.l, v1.l, v2.l, v3.l	invalid operand for instruction
+V_FMAAK_F16:lit	v_fmaak_f16 v16.l, v1.l, 0x3c17, v3.l	invalid operand for instruction
+V_FMAAK_F16:sb	v_fmaak_f16 v16.l, v1.l, v5.l, v9.l	invalid operand for instruction
+V_PK_FMAC_F16:lit	v_pk_fmac_f16 v16, v1, 0x0305071b	operands are not valid for this GPU or mode
+V_CVT_SR_FP8_F32:ind	v_cvt_sr_fp8_f32 v16.l, v1, v2	invalid operand for instruction
+V_CVT_SR_FP8_F32:dep	v_cvt_sr_fp8_f32 v16.l, v1, v2	invalid operand for instruction
+V_CVT_SR_FP8_F32:lit	v_cvt_sr_fp8_f32 v16.l, v1, 0x0305071b	invalid operand for instruction
+V_CVT_SR_BF8_F32:ind	v_cvt_sr_bf8_f32 v16.l, v1, v2	invalid operand for instruction
+V_CVT_SR_BF8_F32:dep	v_cvt_sr_bf8_f32 v16.l, v1, v2	invalid operand for instruction
+V_CVT_SR_BF8_F32:lit	v_cvt_sr_bf8_f32 v16.l, v1, 0x0305071b	invalid operand for instruction
+V_FMA_MIX_F32:lit	v_fma_mix_f32 v16, v1, 0x0305071b, v3	invalid operand for instruction
+V_FMA_MIXLO_F16:ind	v_fma_mixlo_f16 v16.l, v1, v2, v3	invalid operand for instruction
+V_FMA_MIXLO_F16:dep	v_fma_mixlo_f16 v16.l, v1, v2, v3	invalid operand for instruction
+V_FMA_MIXLO_F16:lit	v_fma_mixlo_f16 v16.l, v1, 0x0305071b, v3	invalid operand for instruction
+V_FMA_MIXLO_F16:sb	v_fma_mixlo_f16 v16.l, v1, v5, v9	invalid operand for instruction
+V_FMA_MIXHI_F16:ind	v_fma_mixhi_f16 v16.l, v1, v2, v3	invalid operand for instruction
+V_FMA_MIXHI_F16:dep	v_fma_mixhi_f16 v16.l, v1, v2, v3	invalid operand for instruction
+V_FMA_MIXHI_F16:lit	v_fma_mixhi_f16 v16.l, v1, 0x0305071b, v3	invalid operand for instruction
+V_FMA_MIXHI_F16:sb	v_fma_mixhi_f16 v16.l, v1, v5, v9	invalid operand for instruction
+V_WMMA_F32_16X16X16_F16:ind	v_wmma_f32_16x16x16_f16 v[16:23], v[4:7], v[8:11], v[12:19]	operands are not valid for this GPU or mode
+V_WMMA_F32_16X16X16_F16:dep	v_wmma_f32_16x16x16_f16 v[16:23], v[4:7], v[8:11], v[12:19]	operands are not valid for this GPU or mode
+V_WMMA_F32_16X16X16_BF16:ind	v_wmma_f32_16x16x16_bf16 v[16:23], v[4:7], v[8:11], v[12:19]	operands are not valid for this GPU or mode
+V_WMMA_F32_16X16X16_BF16:dep	v_wmma_f32_16x16x16_bf16 v[16:23], v[4:7], v[8:11], v[12:19]	operands are not valid for this GPU or mode
+V_WMMA_F16_16X16X16_F16:ind	v_wmma_f16_16x16x16_f16 v[16:19], v[4:7], v[8:11], v[12:15]	operands are not valid for this GPU or mode
+V_WMMA_F16_16X16X16_F16:dep	v_wmma_f16_16x16x16_f16 v[16:19], v[4:7], v[8:11], v[12:15]	operands are not valid for this GPU or mode
+V_WMMA_BF16_16X16X16_BF16:ind	v_wmma_bf16_16x16x16_bf16 v[16:19], v[4:7], v[8:11], v[12:15]	operands are not valid for this GPU or mode
+V_WMMA_BF16_16X16X16_BF16:dep	v_wmma_bf16_16x16x16_bf16 v[16:19], v[4:7], v[8:11], v[12:15]	operands are not valid for this GPU or mode
+V_WMMA_I32_16X16X16_IU8:ind	v_wmma_i32_16x16x16_iu8 v[16:23], v[4:5], v[6:7], v[12:19] neg_lo:[1,1,0]	operands are not valid for this GPU or mode
+V_WMMA_I32_16X16X16_IU8:dep	v_wmma_i32_16x16x16_iu8 v[16:23], v[4:5], v[6:7], v[12:19] neg_lo:[1,1,0]	operands are not valid for this GPU or mode
+V_WMMA_I32_16X16X16_IU4:ind	v_wmma_i32_16x16x16_iu4 v[16:23], v1, v2, v[12:19]	operands are not valid for this GPU or mode
+V_WMMA_I32_16X16X16_IU4:dep	v_wmma_i32_16x16x16_iu4 v[16:23], v1, v2, v[12:19]	operands are not valid for this GPU or mode
+V_WMMA_F32_16X16X16_FP8_FP8:ind	v_wmma_f32_16x16x16_fp8_fp8 v[16:23], v[4:5], v[6:7], v[12:19]	operands are not valid for this GPU or mode
+V_WMMA_F32_16X16X16_FP8_FP8:dep	v_wmma_f32_16x16x16_fp8_fp8 v[16:23], v[4:5], v[6:7], v[12:19]	operands are not valid for this GPU or mode
+V_WMMA_F32_16X16X16_FP8_BF8:ind	v_wmma_f32_16x16x16_fp8_bf8 v[16:23], v[4:5], v[6:7], v[12:19]	operands are not valid for this GPU or mode
+V_WMMA_F32_16X16X16_FP8_BF8:dep	v_wmma_f32_16x16x16_fp8_bf8 v[16:23], v[4:5], v[6:7], v[12:19]	operands are not valid for this GPU or mode
+V_WMMA_F32_16X16X16_BF8_FP8:ind	v_wmma_f32_16x16x16_bf8_fp8 v[16:23], v[4:5], v[6:7], v[12:19]	operands are not valid for this GPU or mode
+V_WMMA_F32_16X16X16_BF8_FP8:dep	v_wmma_f32_16x16x16_bf8_fp8 v[16:23], v[4:5], v[6:7], v[12:19]	operands are not valid for this GPU or mode
+V_WMMA_F32_16X16X16_BF8_BF8:ind	v_wmma_f32_16x16x16_bf8_bf8 v[16:23], v[4:5], v[6:7], v[12:19]	operands are not valid for this GPU or mode
+V_WMMA_F32_16X16X16_BF8_BF8:dep	v_wmma_f32_16x16x16_bf8_bf8 v[16:23], v[4:5], v[6:7], v[12:19]	operands are not valid for this GPU or mode
+V_WMMA_I32_16X16X32_IU4:ind	v_wmma_i32_16x16x32_iu4 v[16:23], v[4:5], v[6:7], v[12:19]	operands are not valid for this GPU or mode
+V_WMMA_I32_16X16X32_IU4:dep	v_wmma_i32_16x16x32_iu4 v[16:23], v[4:5], v[6:7], v[12:19]	operands are not valid for this GPU or mode

@@ -1,0 +1,23 @@
+climb L 20 K 3 01:02
+climb L 22 K 3 01:15
+climb L 24 K 3 01:34
+./climb.sh: line 9: syntax error near unexpected token `done'
+./climb.sh: line 9: `000; done; echo CLIMBDONE'
+climb L 20 K 2.5 02:06
+climb L 22 K 2.5 02:23
+climb L 20 K 2 02:52
+climb L 20 K 4 03:00
+climb L 20 K 1 03:28
+climb L 20 K 1.5 03:32
+climb L 20 K 5 03:33
+climb L 20 K 6 03:33
+climb L 20 K 1.75 03:36
+climbuu L 20 K 2 04:27
+climbuu L 20 K 2.5 04:33
+climbuu L 20 K 4 04:38
+climbuu L 20 K 3 04:42
+climbuu L 20 K 2.5 05:22
+climbuu L 24 K 4 05:47
+climbuu L 24 K 3 06:27
+climbuu L 24 K 2.5 07:05
+climbuu L 24 K 2 07:51

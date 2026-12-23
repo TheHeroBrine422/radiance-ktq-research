@@ -1,0 +1,533 @@
+instruction	search op	why not
+V_ADD3_U32	ADD3	
+V_ADD_CO_CI_U32		needs a mask made by another instruction: never within two steps
+V_ADD_CO_U32	ADD	
+V_ADD_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_ADD_F32	ADDF	
+V_ADD_F64		64-bit float: 32 issue slots
+V_ADD_LSHL_U32	ADDLSHL	
+V_ADD_NC_I16	ADD16	
+V_ADD_NC_I32	ADD	
+V_ADD_NC_U16	ADD16	
+V_ADD_NC_U32	ADD	
+V_ALIGNBIT_B32	ALIGNBIT	
+V_ALIGNBYTE_B32	ALIGNBYTE	
+V_AND_B16	AND16	
+V_AND_B32	AND	
+V_AND_OR_B32	ANDOR	
+V_ASHRREV_I16	ASR16	
+V_ASHRREV_I32	ASR	
+V_ASHRREV_I64		64-bit result: 2 or 4 slots
+V_BCNT_U32_B32	BCNT	
+V_BFE_I32	BFEI	
+V_BFE_U32	BFE	
+V_BFI_B32	BFI	
+V_BFM_B32	BFM	
+V_BFREV_B32	BFREV	
+V_CEIL_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_CEIL_F32		other f32 form (rounding, min / max / med, conversion): not tried
+V_CEIL_F64		64-bit float: 32 issue slots
+V_CLS_I32	CLS	
+V_CLZ_I32_U32	CLZ	
+V_CMPX_CLASS_F16		compare: writes a mask, not a value
+V_CMPX_CLASS_F32		compare: writes a mask, not a value
+V_CMPX_CLASS_F64		compare: writes a mask, not a value
+V_CMPX_EQ_F16		compare: writes a mask, not a value
+V_CMPX_EQ_F32		compare: writes a mask, not a value
+V_CMPX_EQ_F64		compare: writes a mask, not a value
+V_CMPX_EQ_I16		compare: writes a mask, not a value
+V_CMPX_EQ_I32		compare: writes a mask, not a value
+V_CMPX_EQ_I64		compare: writes a mask, not a value
+V_CMPX_EQ_U16		compare: writes a mask, not a value
+V_CMPX_EQ_U32		compare: writes a mask, not a value
+V_CMPX_EQ_U64		compare: writes a mask, not a value
+V_CMPX_GE_F16		compare: writes a mask, not a value
+V_CMPX_GE_F32		compare: writes a mask, not a value
+V_CMPX_GE_F64		compare: writes a mask, not a value
+V_CMPX_GE_I16		compare: writes a mask, not a value
+V_CMPX_GE_I32		compare: writes a mask, not a value
+V_CMPX_GE_I64		compare: writes a mask, not a value
+V_CMPX_GE_U16		compare: writes a mask, not a value
+V_CMPX_GE_U32		compare: writes a mask, not a value
+V_CMPX_GE_U64		compare: writes a mask, not a value
+V_CMPX_GT_F16		compare: writes a mask, not a value
+V_CMPX_GT_F32		compare: writes a mask, not a value
+V_CMPX_GT_F64		compare: writes a mask, not a value
+V_CMPX_GT_I16		compare: writes a mask, not a value
+V_CMPX_GT_I32		compare: writes a mask, not a value
+V_CMPX_GT_I64		compare: writes a mask, not a value
+V_CMPX_GT_U16		compare: writes a mask, not a value
+V_CMPX_GT_U32		compare: writes a mask, not a value
+V_CMPX_GT_U64		compare: writes a mask, not a value
+V_CMPX_LE_F16		compare: writes a mask, not a value
+V_CMPX_LE_F32		compare: writes a mask, not a value
+V_CMPX_LE_F64		compare: writes a mask, not a value
+V_CMPX_LE_I16		compare: writes a mask, not a value
+V_CMPX_LE_I32		compare: writes a mask, not a value
+V_CMPX_LE_I64		compare: writes a mask, not a value
+V_CMPX_LE_U16		compare: writes a mask, not a value
+V_CMPX_LE_U32		compare: writes a mask, not a value
+V_CMPX_LE_U64		compare: writes a mask, not a value
+V_CMPX_LG_F16		compare: writes a mask, not a value
+V_CMPX_LG_F32		compare: writes a mask, not a value
+V_CMPX_LG_F64		compare: writes a mask, not a value
+V_CMPX_LT_F16		compare: writes a mask, not a value
+V_CMPX_LT_F32		compare: writes a mask, not a value
+V_CMPX_LT_F64		compare: writes a mask, not a value
+V_CMPX_LT_I16		compare: writes a mask, not a value
+V_CMPX_LT_I32		compare: writes a mask, not a value
+V_CMPX_LT_I64		compare: writes a mask, not a value
+V_CMPX_LT_U16		compare: writes a mask, not a value
+V_CMPX_LT_U32		compare: writes a mask, not a value
+V_CMPX_LT_U64		compare: writes a mask, not a value
+V_CMPX_NEQ_F16		compare: writes a mask, not a value
+V_CMPX_NEQ_F32		compare: writes a mask, not a value
+V_CMPX_NEQ_F64		compare: writes a mask, not a value
+V_CMPX_NE_I16		compare: writes a mask, not a value
+V_CMPX_NE_I32		compare: writes a mask, not a value
+V_CMPX_NE_I64		compare: writes a mask, not a value
+V_CMPX_NE_U16		compare: writes a mask, not a value
+V_CMPX_NE_U32		compare: writes a mask, not a value
+V_CMPX_NE_U64		compare: writes a mask, not a value
+V_CMPX_NGE_F16		compare: writes a mask, not a value
+V_CMPX_NGE_F32		compare: writes a mask, not a value
+V_CMPX_NGE_F64		compare: writes a mask, not a value
+V_CMPX_NGT_F16		compare: writes a mask, not a value
+V_CMPX_NGT_F32		compare: writes a mask, not a value
+V_CMPX_NGT_F64		compare: writes a mask, not a value
+V_CMPX_NLE_F16		compare: writes a mask, not a value
+V_CMPX_NLE_F32		compare: writes a mask, not a value
+V_CMPX_NLE_F64		compare: writes a mask, not a value
+V_CMPX_NLG_F16		compare: writes a mask, not a value
+V_CMPX_NLG_F32		compare: writes a mask, not a value
+V_CMPX_NLG_F64		compare: writes a mask, not a value
+V_CMPX_NLT_F16		compare: writes a mask, not a value
+V_CMPX_NLT_F32		compare: writes a mask, not a value
+V_CMPX_NLT_F64		compare: writes a mask, not a value
+V_CMPX_O_F16		compare: writes a mask, not a value
+V_CMPX_O_F32		compare: writes a mask, not a value
+V_CMPX_O_F64		compare: writes a mask, not a value
+V_CMPX_U_F16		compare: writes a mask, not a value
+V_CMPX_U_F32		compare: writes a mask, not a value
+V_CMPX_U_F64		compare: writes a mask, not a value
+V_CMP_CLASS_F16		compare: writes a mask, not a value
+V_CMP_CLASS_F32		compare: writes a mask, not a value
+V_CMP_CLASS_F64		compare: writes a mask, not a value
+V_CMP_EQ_F16		compare: writes a mask, not a value
+V_CMP_EQ_F32		compare: writes a mask, not a value
+V_CMP_EQ_F64		compare: writes a mask, not a value
+V_CMP_EQ_I16		compare: writes a mask, not a value
+V_CMP_EQ_I32		compare: writes a mask, not a value
+V_CMP_EQ_I64		compare: writes a mask, not a value
+V_CMP_EQ_U16		compare: writes a mask, not a value
+V_CMP_EQ_U32		compare: writes a mask, not a value
+V_CMP_EQ_U64		compare: writes a mask, not a value
+V_CMP_GE_F16		compare: writes a mask, not a value
+V_CMP_GE_F32		compare: writes a mask, not a value
+V_CMP_GE_F64		compare: writes a mask, not a value
+V_CMP_GE_I16		compare: writes a mask, not a value
+V_CMP_GE_I32		compare: writes a mask, not a value
+V_CMP_GE_I64		compare: writes a mask, not a value
+V_CMP_GE_U16		compare: writes a mask, not a value
+V_CMP_GE_U32		compare: writes a mask, not a value
+V_CMP_GE_U64		compare: writes a mask, not a value
+V_CMP_GT_F16		compare: writes a mask, not a value
+V_CMP_GT_F32		compare: writes a mask, not a value
+V_CMP_GT_F64		compare: writes a mask, not a value
+V_CMP_GT_I16		compare: writes a mask, not a value
+V_CMP_GT_I32		compare: writes a mask, not a value
+V_CMP_GT_I64		compare: writes a mask, not a value
+V_CMP_GT_U16		compare: writes a mask, not a value
+V_CMP_GT_U32		compare: writes a mask, not a value
+V_CMP_GT_U64		compare: writes a mask, not a value
+V_CMP_LE_F16		compare: writes a mask, not a value
+V_CMP_LE_F32		compare: writes a mask, not a value
+V_CMP_LE_F64		compare: writes a mask, not a value
+V_CMP_LE_I16		compare: writes a mask, not a value
+V_CMP_LE_I32		compare: writes a mask, not a value
+V_CMP_LE_I64		compare: writes a mask, not a value
+V_CMP_LE_U16		compare: writes a mask, not a value
+V_CMP_LE_U32		compare: writes a mask, not a value
+V_CMP_LE_U64		compare: writes a mask, not a value
+V_CMP_LG_F16		compare: writes a mask, not a value
+V_CMP_LG_F32		compare: writes a mask, not a value
+V_CMP_LG_F64		compare: writes a mask, not a value
+V_CMP_LT_F16		compare: writes a mask, not a value
+V_CMP_LT_F32		compare: writes a mask, not a value
+V_CMP_LT_F64		compare: writes a mask, not a value
+V_CMP_LT_I16		compare: writes a mask, not a value
+V_CMP_LT_I32		compare: writes a mask, not a value
+V_CMP_LT_I64		compare: writes a mask, not a value
+V_CMP_LT_U16		compare: writes a mask, not a value
+V_CMP_LT_U32		compare: writes a mask, not a value
+V_CMP_LT_U64		compare: writes a mask, not a value
+V_CMP_NEQ_F16		compare: writes a mask, not a value
+V_CMP_NEQ_F32		compare: writes a mask, not a value
+V_CMP_NEQ_F64		compare: writes a mask, not a value
+V_CMP_NE_I16		compare: writes a mask, not a value
+V_CMP_NE_I32		compare: writes a mask, not a value
+V_CMP_NE_I64		compare: writes a mask, not a value
+V_CMP_NE_U16		compare: writes a mask, not a value
+V_CMP_NE_U32		compare: writes a mask, not a value
+V_CMP_NE_U64		compare: writes a mask, not a value
+V_CMP_NGE_F16		compare: writes a mask, not a value
+V_CMP_NGE_F32		compare: writes a mask, not a value
+V_CMP_NGE_F64		compare: writes a mask, not a value
+V_CMP_NGT_F16		compare: writes a mask, not a value
+V_CMP_NGT_F32		compare: writes a mask, not a value
+V_CMP_NGT_F64		compare: writes a mask, not a value
+V_CMP_NLE_F16		compare: writes a mask, not a value
+V_CMP_NLE_F32		compare: writes a mask, not a value
+V_CMP_NLE_F64		compare: writes a mask, not a value
+V_CMP_NLG_F16		compare: writes a mask, not a value
+V_CMP_NLG_F32		compare: writes a mask, not a value
+V_CMP_NLG_F64		compare: writes a mask, not a value
+V_CMP_NLT_F16		compare: writes a mask, not a value
+V_CMP_NLT_F32		compare: writes a mask, not a value
+V_CMP_NLT_F64		compare: writes a mask, not a value
+V_CMP_O_F16		compare: writes a mask, not a value
+V_CMP_O_F32		compare: writes a mask, not a value
+V_CMP_O_F64		compare: writes a mask, not a value
+V_CMP_U_F16		compare: writes a mask, not a value
+V_CMP_U_F32		compare: writes a mask, not a value
+V_CMP_U_F64		compare: writes a mask, not a value
+V_CNDMASK_B16		needs a mask made by another instruction: never within two steps
+V_CNDMASK_B32		needs a mask made by another instruction: never within two steps
+V_COS_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_COS_F32	SINF	
+V_CTZ_I32_B32	CTZ	
+V_CUBEID_F32		float cube-map helper: not tried
+V_CUBEMA_F32		float cube-map helper: not tried
+V_CUBESC_F32		float cube-map helper: not tried
+V_CUBETC_F32		float cube-map helper: not tried
+V_CVT_F16_F32		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_CVT_F16_I16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_CVT_F16_U16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_CVT_F32_BF8		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_CVT_F32_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_CVT_F32_F64		64-bit float: 32 issue slots
+V_CVT_F32_FP8		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_CVT_F32_I32	CVTFI32	
+V_CVT_F32_U32	CVTFU32	
+V_CVT_F32_UBYTE0	CVTUB0	
+V_CVT_F32_UBYTE1	CVTUB1	
+V_CVT_F32_UBYTE2	CVTUB2	
+V_CVT_F32_UBYTE3	CVTUB3	
+V_CVT_F64_F32		64-bit float: 32 issue slots
+V_CVT_F64_I32		64-bit float: 32 issue slots
+V_CVT_F64_U32		64-bit float: 32 issue slots
+V_CVT_FLOOR_I32_F32		other f32 form (rounding, min / max / med, conversion): not tried
+V_CVT_I16_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_CVT_I32_F32		other f32 form (rounding, min / max / med, conversion): not tried
+V_CVT_I32_F64		64-bit float: 32 issue slots
+V_CVT_I32_I16	BFEI	
+V_CVT_NEAREST_I32_F32		other f32 form (rounding, min / max / med, conversion): not tried
+V_CVT_NORM_I16_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_CVT_NORM_U16_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_CVT_OFF_F32_I4		other f32 form (rounding, min / max / med, conversion): not tried
+V_CVT_PK_BF8_F32		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_CVT_PK_F32_BF8		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_CVT_PK_F32_FP8		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_CVT_PK_FP8_F32		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_CVT_PK_I16_F32		other f32 form (rounding, min / max / med, conversion): not tried
+V_CVT_PK_I16_I32	CVTPKI16	
+V_CVT_PK_NORM_I16_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_CVT_PK_NORM_I16_F32		other f32 form (rounding, min / max / med, conversion): not tried
+V_CVT_PK_NORM_U16_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_CVT_PK_NORM_U16_F32		other f32 form (rounding, min / max / med, conversion): not tried
+V_CVT_PK_RTZ_F16_F32		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_CVT_PK_U16_F32		other f32 form (rounding, min / max / med, conversion): not tried
+V_CVT_PK_U16_U32	CVTPKU16	
+V_CVT_PK_U8_F32		other f32 form (rounding, min / max / med, conversion): not tried
+V_CVT_SR_BF8_F32		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_CVT_SR_FP8_F32		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_CVT_U16_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_CVT_U32_F32		other f32 form (rounding, min / max / med, conversion): not tried
+V_CVT_U32_F64		64-bit float: 32 issue slots
+V_CVT_U32_U16	BFE	
+V_DIV_FIXUP_F16		lane, register-index or bookkeeping instruction
+V_DIV_FIXUP_F32		lane, register-index or bookkeeping instruction
+V_DIV_FIXUP_F64		64-bit float: 32 issue slots
+V_DIV_FMAS_F32		lane, register-index or bookkeeping instruction
+V_DIV_FMAS_F64		64-bit float: 32 issue slots
+V_DIV_SCALE_F32		lane, register-index or bookkeeping instruction
+V_DIV_SCALE_F64		64-bit float: 32 issue slots
+V_DOT2_BF16_BF16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_DOT2_F16_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_DOT2_F32_BF16	DOT2BF16, terminal B2	
+V_DOT2_F32_F16	DOT2F16, terminal F2	
+V_DOT4_F32_BF8_BF8	terminals E8 / G8 (one-step level only)	
+V_DOT4_F32_BF8_FP8	terminals E8 / G8 (one-step level only)	
+V_DOT4_F32_FP8_BF8	terminals E8 / G8 (one-step level only)	
+V_DOT4_F32_FP8_FP8	terminals E8 / G8 (one-step level only)	
+V_DOT4_I32_IU8	DOT4I / DOT4UI	
+V_DOT4_U32_U8	DOT4U	
+V_DOT8_I32_IU4	DOT8I / DOT8UI	
+V_DOT8_U32_U4	DOT8U	
+V_DUAL_ADD_F32		the same operations, paired (a cost question, not a new function)
+V_DUAL_ADD_NC_U32		the same operations, paired (a cost question, not a new function)
+V_DUAL_AND_B32		the same operations, paired (a cost question, not a new function)
+V_DUAL_CNDMASK_B32		the same operations, paired (a cost question, not a new function)
+V_DUAL_DOT2ACC_F32_BF16		the same operations, paired (a cost question, not a new function)
+V_DUAL_DOT2ACC_F32_F16		the same operations, paired (a cost question, not a new function)
+V_DUAL_FMAAK_F32		the same operations, paired (a cost question, not a new function)
+V_DUAL_FMAC_F32		the same operations, paired (a cost question, not a new function)
+V_DUAL_FMAMK_F32		the same operations, paired (a cost question, not a new function)
+V_DUAL_LSHLREV_B32		the same operations, paired (a cost question, not a new function)
+V_DUAL_MAX_NUM_F32		the same operations, paired (a cost question, not a new function)
+V_DUAL_MIN_NUM_F32		the same operations, paired (a cost question, not a new function)
+V_DUAL_MOV_B32		the same operations, paired (a cost question, not a new function)
+V_DUAL_MUL_DX9_ZERO_F32		the same operations, paired (a cost question, not a new function)
+V_DUAL_MUL_F32		the same operations, paired (a cost question, not a new function)
+V_DUAL_SUBREV_F32		the same operations, paired (a cost question, not a new function)
+V_DUAL_SUB_F32		the same operations, paired (a cost question, not a new function)
+V_EXP_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_EXP_F32	EXPF	
+V_FLOOR_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_FLOOR_F32		other f32 form (rounding, min / max / med, conversion): not tried
+V_FLOOR_F64		64-bit float: 32 issue slots
+V_FMAAK_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_FMAAK_F32	FMAF, terminal F32	
+V_FMAC_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_FMAC_F32	FMAF, terminal F32	
+V_FMAMK_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_FMAMK_F32	FMAF, terminal F32	
+V_FMA_DX9_ZERO_F32		other f32 form (rounding, min / max / med, conversion): not tried
+V_FMA_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_FMA_F32	FMAF, terminal F32	
+V_FMA_F64		64-bit float: 32 issue slots
+V_FMA_MIXHI_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_FMA_MIXLO_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_FMA_MIX_F32	FMAMIX, terminal F16	
+V_FRACT_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_FRACT_F32	FRACT	
+V_FRACT_F64		64-bit float: 32 issue slots
+V_FREXP_EXP_I16_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_FREXP_EXP_I32_F32		other f32 form (rounding, min / max / med, conversion): not tried
+V_FREXP_EXP_I32_F64		64-bit float: 32 issue slots
+V_FREXP_MANT_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_FREXP_MANT_F32	FREXPM	
+V_FREXP_MANT_F64		64-bit float: 32 issue slots
+V_INTERP_P10_F16_F32		lane, register-index or bookkeeping instruction
+V_INTERP_P10_F32		lane, register-index or bookkeeping instruction
+V_INTERP_P10_RTZ_F16_F32		lane, register-index or bookkeeping instruction
+V_INTERP_P2_F16_F32		lane, register-index or bookkeeping instruction
+V_INTERP_P2_F32		lane, register-index or bookkeeping instruction
+V_INTERP_P2_RTZ_F16_F32		lane, register-index or bookkeeping instruction
+V_LDEXP_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_LDEXP_F32	LDEXPF	
+V_LDEXP_F64		64-bit float: 32 issue slots
+V_LERP_U8	LERP	
+V_LOG_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_LOG_F32	LOGF	
+V_LSHLREV_B16	SHL16	
+V_LSHLREV_B32	SHL	
+V_LSHLREV_B64		64-bit result: 2 or 4 slots
+V_LSHL_ADD_U32	LSHLADD	
+V_LSHL_OR_B32	LSHLOR	
+V_LSHRREV_B16	SHR16	
+V_LSHRREV_B32	SHR	
+V_LSHRREV_B64		64-bit result: 2 or 4 slots
+V_MAD_CO_I64_I32		64-bit result: 2 or 4 slots
+V_MAD_CO_U64_U32		64-bit result: 2 or 4 slots
+V_MAD_I16	MAD16	
+V_MAD_I32_I16	MADI32I16	
+V_MAD_I32_I24	MADI24	
+V_MAD_U16	MAD16	
+V_MAD_U32_U16	MADU32U16	
+V_MAD_U32_U24	MAD24	
+V_MAX3_I16	MAX3I16	
+V_MAX3_I32	MAX3I	
+V_MAX3_NUM_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_MAX3_NUM_F32		other f32 form (rounding, min / max / med, conversion): not tried
+V_MAX3_U16	MAX3U16	
+V_MAX3_U32	MAX3U	
+V_MAXIMUM3_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_MAXIMUM3_F32		other f32 form (rounding, min / max / med, conversion): not tried
+V_MAXIMUMMINIMUM_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_MAXIMUMMINIMUM_F32		other f32 form (rounding, min / max / med, conversion): not tried
+V_MAXIMUM_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_MAXIMUM_F32		other f32 form (rounding, min / max / med, conversion): not tried
+V_MAXIMUM_F64		64-bit float: 32 issue slots
+V_MAXMIN_I32	MAXMINI	
+V_MAXMIN_NUM_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_MAXMIN_NUM_F32		other f32 form (rounding, min / max / med, conversion): not tried
+V_MAXMIN_U32	MAXMINU	
+V_MAX_I16	MAXI16	
+V_MAX_I32	MAXI	
+V_MAX_NUM_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_MAX_NUM_F32		other f32 form (rounding, min / max / med, conversion): not tried
+V_MAX_NUM_F64		64-bit float: 32 issue slots
+V_MAX_U16	MAXU16	
+V_MAX_U32	MAXU	
+V_MBCNT_HI_U32_B32		lane, register-index or bookkeeping instruction
+V_MBCNT_LO_U32_B32		lane, register-index or bookkeeping instruction
+V_MED3_I16	MED3I16	
+V_MED3_I32	MED3I	
+V_MED3_NUM_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_MED3_NUM_F32		other f32 form (rounding, min / max / med, conversion): not tried
+V_MED3_U16	MED3U16	
+V_MED3_U32	MED3U	
+V_MIN3_I16	MIN3I16	
+V_MIN3_I32	MIN3I	
+V_MIN3_NUM_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_MIN3_NUM_F32		other f32 form (rounding, min / max / med, conversion): not tried
+V_MIN3_U16	MIN3U16	
+V_MIN3_U32	MIN3U	
+V_MINIMUM3_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_MINIMUM3_F32		other f32 form (rounding, min / max / med, conversion): not tried
+V_MINIMUMMAXIMUM_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_MINIMUMMAXIMUM_F32		other f32 form (rounding, min / max / med, conversion): not tried
+V_MINIMUM_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_MINIMUM_F32		other f32 form (rounding, min / max / med, conversion): not tried
+V_MINIMUM_F64		64-bit float: 32 issue slots
+V_MINMAX_I32	MINMAXI	
+V_MINMAX_NUM_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_MINMAX_NUM_F32		other f32 form (rounding, min / max / med, conversion): not tried
+V_MINMAX_U32	MINMAXU	
+V_MIN_I16	MINI16	
+V_MIN_I32	MINI	
+V_MIN_NUM_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_MIN_NUM_F32		other f32 form (rounding, min / max / med, conversion): not tried
+V_MIN_NUM_F64		64-bit float: 32 issue slots
+V_MIN_U16	MINU16	
+V_MIN_U32	MINU	
+V_MOVRELD_B32		lane, register-index or bookkeeping instruction
+V_MOVRELSD_2_B32		lane, register-index or bookkeeping instruction
+V_MOVRELSD_B32		lane, register-index or bookkeeping instruction
+V_MOVRELS_B32		lane, register-index or bookkeeping instruction
+V_MOV_B16	ADD16 (zero addend)	
+V_MOV_B32		identity
+V_MQSAD_PK_U16_U8		four sums for four slots: v_sad_u8 four times
+V_MQSAD_U32_U8		four sums for four slots: v_sad_u8 four times
+V_MSAD_U8	MSADU8	
+V_MULLIT_F32		other f32 form (rounding, min / max / med, conversion): not tried
+V_MUL_DX9_ZERO_F32		other f32 form (rounding, min / max / med, conversion): not tried
+V_MUL_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_MUL_F32	MULF	
+V_MUL_F64		64-bit float: 32 issue slots
+V_MUL_HI_I32	MULHII32	
+V_MUL_HI_I32_I24	MULHII24	
+V_MUL_HI_U32	MULHI32	
+V_MUL_HI_U32_U24	MULHI24	
+V_MUL_I32_I24	MULI24	
+V_MUL_LO_U16	MUL16	
+V_MUL_LO_U32	MULLO32	
+V_MUL_U32_U24	MULLO24	
+V_NOP		lane, register-index or bookkeeping instruction
+V_NOT_B16	XOR16	
+V_NOT_B32	XOR	
+V_OR3_B32	OR3	
+V_OR_B16	OR16	
+V_OR_B32	OR	
+V_PACK_B32_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_PERMLANE16_B32		lane, register-index or bookkeeping instruction
+V_PERMLANE16_VAR_B32		lane, register-index or bookkeeping instruction
+V_PERMLANE64_B32		lane, register-index or bookkeeping instruction
+V_PERMLANEX16_B32		lane, register-index or bookkeeping instruction
+V_PERMLANEX16_VAR_B32		lane, register-index or bookkeeping instruction
+V_PERM_B32	PERM	
+V_PIPEFLUSH		lane, register-index or bookkeeping instruction
+V_PK_ADD_F16	PKADDF	
+V_PK_ADD_I16	PKADD	
+V_PK_ADD_U16	PKADD	
+V_PK_ASHRREV_I16	PKASR	
+V_PK_FMAC_F16	PKFMAF	
+V_PK_FMA_F16	PKFMAF	
+V_PK_LSHLREV_B16	PKSHL	
+V_PK_LSHRREV_B16	PKSHR	
+V_PK_MAD_I16	PKMAD	
+V_PK_MAD_U16	PKMAD	
+V_PK_MAXIMUM_F16	PKMAXF	
+V_PK_MAX_I16	PKMAXI	
+V_PK_MAX_NUM_F16	PKMAXF	
+V_PK_MAX_U16	PKMAXU	
+V_PK_MINIMUM_F16	PKMINF	
+V_PK_MIN_I16	PKMINI	
+V_PK_MIN_NUM_F16	PKMINF	
+V_PK_MIN_U16	PKMINU	
+V_PK_MUL_F16	PKMULF	
+V_PK_MUL_LO_U16	PKMUL	
+V_PK_SUB_I16	PKSUB	
+V_PK_SUB_U16	PKSUB	
+V_QSAD_PK_U16_U8		four sums for four slots: v_sad_u8 four times
+V_RCP_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_RCP_F32	RCPF	
+V_RCP_F64		64-bit float: 32 issue slots
+V_RCP_IFLAG_F32	RCPF	
+V_READFIRSTLANE_B32		lane, register-index or bookkeeping instruction
+V_READLANE_B32		lane, register-index or bookkeeping instruction
+V_RNDNE_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_RNDNE_F32		other f32 form (rounding, min / max / med, conversion): not tried
+V_RNDNE_F64		64-bit float: 32 issue slots
+V_RSQ_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_RSQ_F32		other f32 form (rounding, min / max / med, conversion): not tried
+V_RSQ_F64		64-bit float: 32 issue slots
+V_SAD_HI_U8	SADHIU8	
+V_SAD_U16	SADU16	
+V_SAD_U32	SADU32	
+V_SAD_U8	SADU8	
+V_SAT_PK_U8_I16	SATPKU8	
+V_SIN_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_SIN_F32	SINF	
+V_SQRT_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_SQRT_F32	SQRTF	
+V_SQRT_F64		64-bit float: 32 issue slots
+V_SUBREV_CO_CI_U32		needs a mask made by another instruction: never within two steps
+V_SUBREV_CO_U32	SUB	
+V_SUBREV_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_SUBREV_F32	ADDF (sign in the constant)	
+V_SUBREV_NC_U32	SUB	
+V_SUB_CO_CI_U32		needs a mask made by another instruction: never within two steps
+V_SUB_CO_U32	SUB	
+V_SUB_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_SUB_F32	ADDF (sign in the constant)	
+V_SUB_NC_I16	SUB16	
+V_SUB_NC_I32	SUB	
+V_SUB_NC_U16	SUB16	
+V_SUB_NC_U32	SUB	
+V_SWAPREL_B32		lane, register-index or bookkeeping instruction
+V_SWAP_B16		lane, register-index or bookkeeping instruction
+V_SWAP_B32		lane, register-index or bookkeeping instruction
+V_SWMMAC_BF16_16X16X32_BF16		matrix product: the consumer, not a decode step
+V_SWMMAC_F16_16X16X32_F16		matrix product: the consumer, not a decode step
+V_SWMMAC_F32_16X16X32_BF16		matrix product: the consumer, not a decode step
+V_SWMMAC_F32_16X16X32_BF8_BF8		matrix product: the consumer, not a decode step
+V_SWMMAC_F32_16X16X32_BF8_FP8		matrix product: the consumer, not a decode step
+V_SWMMAC_F32_16X16X32_F16		matrix product: the consumer, not a decode step
+V_SWMMAC_F32_16X16X32_FP8_BF8		matrix product: the consumer, not a decode step
+V_SWMMAC_F32_16X16X32_FP8_FP8		matrix product: the consumer, not a decode step
+V_SWMMAC_I32_16X16X32_IU4		matrix product: the consumer, not a decode step
+V_SWMMAC_I32_16X16X32_IU8		matrix product: the consumer, not a decode step
+V_SWMMAC_I32_16X16X64_IU4		matrix product: the consumer, not a decode step
+V_S_EXP_F16		lane, register-index or bookkeeping instruction
+V_S_EXP_F32		lane, register-index or bookkeeping instruction
+V_S_LOG_F16		lane, register-index or bookkeeping instruction
+V_S_LOG_F32		lane, register-index or bookkeeping instruction
+V_S_RCP_F16		lane, register-index or bookkeeping instruction
+V_S_RCP_F32		lane, register-index or bookkeeping instruction
+V_S_RSQ_F16		lane, register-index or bookkeeping instruction
+V_S_RSQ_F32		lane, register-index or bookkeeping instruction
+V_S_SQRT_F16		lane, register-index or bookkeeping instruction
+V_S_SQRT_F32		lane, register-index or bookkeeping instruction
+V_TRIG_PREOP_F64		64-bit float: 32 issue slots
+V_TRUNC_F16		one-lane f16 / conversion form: not tried (its packed or f32 form is in where one exists)
+V_TRUNC_F32		other f32 form (rounding, min / max / med, conversion): not tried
+V_TRUNC_F64		64-bit float: 32 issue slots
+V_WMMA_BF16_16X16X16_BF16		matrix product: the consumer, not a decode step
+V_WMMA_F16_16X16X16_F16		matrix product: the consumer, not a decode step
+V_WMMA_F32_16X16X16_BF16		matrix product: the consumer, not a decode step
+V_WMMA_F32_16X16X16_BF8_BF8		matrix product: the consumer, not a decode step
+V_WMMA_F32_16X16X16_BF8_FP8		matrix product: the consumer, not a decode step
+V_WMMA_F32_16X16X16_F16		matrix product: the consumer, not a decode step
+V_WMMA_F32_16X16X16_FP8_BF8		matrix product: the consumer, not a decode step
+V_WMMA_F32_16X16X16_FP8_FP8		matrix product: the consumer, not a decode step
+V_WMMA_I32_16X16X16_IU4		matrix product: the consumer, not a decode step
+V_WMMA_I32_16X16X16_IU8		matrix product: the consumer, not a decode step
+V_WMMA_I32_16X16X32_IU4		matrix product: the consumer, not a decode step
+V_WRITELANE_B32		lane, register-index or bookkeeping instruction
+V_XAD_U32	XAD	
+V_XNOR_B32	XOR	
+V_XOR3_B32	XOR3	
+V_XOR_B16	XOR16	
+V_XOR_B32	XOR	

@@ -1,0 +1,13 @@
+K 4 mad16    best rel 0.9779 unit-rms scale 1.10318 gain over mad16 -0.0000
+K 4 mad20    best rel 0.9617 unit-rms scale 1.08494 gain over mad16 +0.0289
+K 4 pkbL20   best rel 0.9482 unit-rms scale 1.06862 gain over mad16 +0.0392
+K 4 n8L20    best rel 0.9835 unit-rms scale 1.06214 gain over mad16 +0.0349
+SCDONE
+K4 mad16        over mad20 n 12 -0.0305 [-0.0314, -0.0297] better 0/12 err +4.33%
+K4 mad20        over mad16 n 12 +0.0305 [+0.0297, +0.0314] better 12/12 err -4.15%
+K4 n8L20        over mad16 n 12 +0.0414 [+0.0404, +0.0424] better 12/12 err -5.58%
+K4 n8L20        over mad20 n 12 +0.0108 [+0.0096, +0.0123] better 12/12 err -1.49%
+K4 pkbL20       over mad16 n 12 +0.0436 [+0.0423, +0.0447] better 12/12 err -5.86%
+K4 pkbL20       over mad20 n 12 +0.0130 [+0.0116, +0.0147] better 12/12 err -1.79%
+RCRDONE
+RCDDONE

@@ -1,0 +1,8 @@
+K3 mad16        over mad20 n 12 -0.0265 [-0.0281, -0.0249] better 0/12 err +3.73%
+K3 mad20        over mad16 n 12 +0.0265 [+0.0249, +0.0281] better 12/12 err -3.60%
+K3 n8L20        over mad16 n 12 +0.0402 [+0.0388, +0.0416] better 12/12 err -5.42%
+K3 n8L20        over mad20 n 12 +0.0137 [+0.0129, +0.0147] better 12/12 err -1.88%
+K3 pkbL20       over mad16 n 12 +0.0328 [+0.0318, +0.0338] better 12/12 err -4.45%
+K3 pkbL20       over mad20 n 12 +0.0064 [+0.0051, +0.0077] better 12/12 err -0.88%
+RCRDONE
+RCCDONE

@@ -1,0 +1,5 @@
+K	line	min	max	q8	scale_over_mad_L20	vectors u:S4
+2	n8 c=0a72b2 sg=uu d=000000 a=43aff1 b=091e48c5 mask=ff bias=454 step=1eee	-395	418	571	1.174	00000:308 00001:509 12345:335 abcde:719 80000:188 fffff:353
+2.5	n8 c=0bccaf sg=uu d=000000 a=3635a1 b=603acc17 mask=ff bias=572 step=1eee	-512	411	453	1.098	00000:381 00001:576 12345:504 abcde:894 80000:505 fffff:350
+3	n8 c=02ec5c sg=uu d=000000 a=4a138a b=540e298b mask=ff bias=564 step=1eee	-512	416	461	1.166	00000:278 00001:245 12345:344 abcde:569 80000:404 fffff:397
+4	n8 c=02ec5c sg=uu d=000000 a=4a138a b=540e298b mask=fc bias=556 step=1eee	-512	420	469	1.159	00000:272 00001:236 12345:336 abcde:560 80000:396 fffff:388

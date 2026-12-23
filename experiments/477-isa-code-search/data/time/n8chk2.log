@@ -1,0 +1,7 @@
+variant n8L20     pkb 3 A 00ffc7e5 type 0 window 20 ring 1 n 4 bias 510
+variant n8c3      pkb 3 A 004a138a type 0 window 20 ring 1 n 4 bias 564
+variant n8c3b     pkb 3 A 007c7b9f type 0 window 20 ring 1 n 4 bias 498
+variant n8c4      pkb 3 A 00497fa0 type 0 window 20 ring 1 n 4 bias 463
+variant pkb       pkb 1 A cd521f53 type 2 window 16 ring 0 n 1 bias 510
+device 0: AMD Radeon AI PRO R9700 (gfx1201)
+checks: 560 runs, 0 failed: PASS

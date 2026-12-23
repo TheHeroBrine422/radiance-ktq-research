@@ -1,0 +1,73 @@
+V_CVT_F32_FP8:ind	v_cvt_f32_fp8 v16, v1.l	invalid operand for instruction
+V_CVT_F32_FP8:dep	v_cvt_f32_fp8 v16, v1.l	invalid operand for instruction
+V_CVT_F32_BF8:ind	v_cvt_f32_bf8 v16, v1.l	invalid operand for instruction
+V_CVT_F32_BF8:dep	v_cvt_f32_bf8 v16, v1.l	invalid operand for instruction
+V_FMAMK_F32:ind	v_fmamk_f32 v16, v1, v2, v3	invalid operand for instruction
+V_FMAMK_F32:dep	v_fmamk_f32 v16, v1, v2, v3	invalid operand for instruction
+V_FMAMK_F32:sb	v_fmamk_f32 v16, v1, v5, v9	invalid operand for instruction
+V_FMAAK_F32:ind	v_fmaak_f32 v16, v1, v2, v3	invalid operand for instruction
+V_FMAAK_F32:dep	v_fmaak_f32 v16, v1, v2, v3	invalid operand for instruction
+V_FMAAK_F32:lit	v_fmaak_f32 v16, v1, 0x0305071b, v3	invalid operand for instruction
+V_FMAAK_F32:sb	v_fmaak_f32 v16, v1, v5, v9	invalid operand for instruction
+V_FMAMK_F16:ind	v_fmamk_f16 v16.l, v1.l, v2.l, v3.l	invalid operand for instruction
+V_FMAMK_F16:dep	v_fmamk_f16 v16.l, v1.l, v2.l, v3.l	invalid operand for instruction
+V_FMAMK_F16:sb	v_fmamk_f16 v16.l, v1.l, v5.l, v9.l	invalid operand for instruction
+V_FMAAK_F16:ind	v_fmaak_f16 v16.l, v1.l, v2.l, v3.l	invalid operand for instruction
+V_FMAAK_F16:dep	v_fmaak_f16 v16.l, v1.l, v2.l, v3.l	invalid operand for instruction
+V_FMAAK_F16:lit	v_fmaak_f16 v16.l, v1.l, 0x3c17, v3.l	invalid operand for instruction
+V_FMAAK_F16:sb	v_fmaak_f16 v16.l, v1.l, v5.l, v9.l	invalid operand for instruction
+V_PK_FMAC_F16:lit	v_pk_fmac_f16 v16, v1, 0x0305071b	operands are not valid for this GPU or mode
+V_CVT_SR_FP8_F32:ind	v_cvt_sr_fp8_f32 v16.l, v1, v2	invalid operand for instruction
+V_CVT_SR_FP8_F32:dep	v_cvt_sr_fp8_f32 v16.l, v1, v2	invalid operand for instruction
+V_CVT_SR_FP8_F32:lit	v_cvt_sr_fp8_f32 v16.l, v1, 0x0305071b	invalid operand for instruction
+V_CVT_SR_BF8_F32:ind	v_cvt_sr_bf8_f32 v16.l, v1, v2	invalid operand for instruction
+V_CVT_SR_BF8_F32:dep	v_cvt_sr_bf8_f32 v16.l, v1, v2	invalid operand for instruction
+V_CVT_SR_BF8_F32:lit	v_cvt_sr_bf8_f32 v16.l, v1, 0x0305071b	invalid operand for instruction
+V_FMA_MIX_F32:lit	v_fma_mix_f32 v16, v1, 0x0305071b, v3	invalid operand for instruction
+V_FMA_MIXLO_F16:ind	v_fma_mixlo_f16 v16.l, v1, v2, v3	invalid operand for instruction
+V_FMA_MIXLO_F16:dep	v_fma_mixlo_f16 v16.l, v1, v2, v3	invalid operand for instruction
+V_FMA_MIXLO_F16:lit	v_fma_mixlo_f16 v16.l, v1, 0x0305071b, v3	invalid operand for instruction
+V_FMA_MIXLO_F16:sb	v_fma_mixlo_f16 v16.l, v1, v5, v9	invalid operand for instruction
+V_FMA_MIXHI_F16:ind	v_fma_mixhi_f16 v16.l, v1, v2, v3	invalid operand for instruction
+V_FMA_MIXHI_F16:dep	v_fma_mixhi_f16 v16.l, v1, v2, v3	invalid operand for instruction
+V_FMA_MIXHI_F16:lit	v_fma_mixhi_f16 v16.l, v1, 0x0305071b, v3	invalid operand for instruction
+V_FMA_MIXHI_F16:sb	v_fma_mixhi_f16 v16.l, v1, v5, v9	invalid operand for instruction
+P:and_b32+mov_b32	v_dual_and_b32 v16, v1, v2 :: v_dual_mov_b32 v17, v4	invalid instruction
+P:and_b32+mul_f32	v_dual_and_b32 v16, v1, v2 :: v_dual_mul_f32 v17, v4, v3	invalid instruction
+P:and_b32+add_f32	v_dual_and_b32 v16, v1, v2 :: v_dual_add_f32 v17, v4, v3	invalid instruction
+P:and_b32+fmac_f32	v_dual_and_b32 v16, v1, v2 :: v_dual_fmac_f32 v17, v4, v3	invalid instruction
+P:and_b32+dot2acc_f32_f16	v_dual_and_b32 v16, v1, v2 :: v_dual_dot2acc_f32_f16 v17, v4, v3	invalid instruction
+P:and_b32+dot2acc_f32_bf16	v_dual_and_b32 v16, v1, v2 :: v_dual_dot2acc_f32_bf16 v17, v4, v3	invalid instruction
+P:and_b32+and_b32	v_dual_and_b32 v16, v1, v2 :: v_dual_and_b32 v17, v4, v3	invalid instruction
+P:and_b32+add_nc_u32	v_dual_and_b32 v16, v1, v2 :: v_dual_add_nc_u32 v17, v4, v3	invalid instruction
+P:and_b32+lshlrev_b32	v_dual_and_b32 v16, v1, v2 :: v_dual_lshlrev_b32 v17, v4, v3	invalid instruction
+P:and_b32+max_num_f32	v_dual_and_b32 v16, v1, v2 :: v_dual_max_num_f32 v17, v4, v3	invalid instruction
+P:and_b32+cndmask_b32	v_dual_and_b32 v16, v1, v2 :: v_dual_cndmask_b32 v17, v4, v3	invalid instruction
+P:and_b32+fmamk_f32	v_dual_and_b32 v16, v1, v2 :: v_dual_fmamk_f32 v17, v4, 0x3f800123, v3	invalid instruction
+P:and_b32+fmaak_f32	v_dual_and_b32 v16, v1, v2 :: v_dual_fmaak_f32 v17, v4, v3, 0x3f800123	invalid instruction
+P:add_nc_u32+mov_b32	v_dual_add_nc_u32 v16, v1, v2 :: v_dual_mov_b32 v17, v4	instruction not supported on this GPU (gfx1201): v_dual_add_nc_u32
+P:add_nc_u32+mul_f32	v_dual_add_nc_u32 v16, v1, v2 :: v_dual_mul_f32 v17, v4, v3	instruction not supported on this GPU (gfx1201): v_dual_add_nc_u32
+P:add_nc_u32+add_f32	v_dual_add_nc_u32 v16, v1, v2 :: v_dual_add_f32 v17, v4, v3	instruction not supported on this GPU (gfx1201): v_dual_add_nc_u32
+P:add_nc_u32+fmac_f32	v_dual_add_nc_u32 v16, v1, v2 :: v_dual_fmac_f32 v17, v4, v3	instruction not supported on this GPU (gfx1201): v_dual_add_nc_u32
+P:add_nc_u32+dot2acc_f32_f16	v_dual_add_nc_u32 v16, v1, v2 :: v_dual_dot2acc_f32_f16 v17, v4, v3	instruction not supported on this GPU (gfx1201): v_dual_add_nc_u32
+P:add_nc_u32+dot2acc_f32_bf16	v_dual_add_nc_u32 v16, v1, v2 :: v_dual_dot2acc_f32_bf16 v17, v4, v3	instruction not supported on this GPU (gfx1201): v_dual_add_nc_u32
+P:add_nc_u32+and_b32	v_dual_add_nc_u32 v16, v1, v2 :: v_dual_and_b32 v17, v4, v3	instruction not supported on this GPU (gfx1201): v_dual_add_nc_u32
+P:add_nc_u32+add_nc_u32	v_dual_add_nc_u32 v16, v1, v2 :: v_dual_add_nc_u32 v17, v4, v3	instruction not supported on this GPU (gfx1201): v_dual_add_nc_u32
+P:add_nc_u32+lshlrev_b32	v_dual_add_nc_u32 v16, v1, v2 :: v_dual_lshlrev_b32 v17, v4, v3	instruction not supported on this GPU (gfx1201): v_dual_add_nc_u32
+P:add_nc_u32+max_num_f32	v_dual_add_nc_u32 v16, v1, v2 :: v_dual_max_num_f32 v17, v4, v3	instruction not supported on this GPU (gfx1201): v_dual_add_nc_u32
+P:add_nc_u32+cndmask_b32	v_dual_add_nc_u32 v16, v1, v2 :: v_dual_cndmask_b32 v17, v4, v3	instruction not supported on this GPU (gfx1201): v_dual_add_nc_u32
+P:add_nc_u32+fmamk_f32	v_dual_add_nc_u32 v16, v1, v2 :: v_dual_fmamk_f32 v17, v4, 0x3f800123, v3	instruction not supported on this GPU (gfx1201): v_dual_add_nc_u32
+P:add_nc_u32+fmaak_f32	v_dual_add_nc_u32 v16, v1, v2 :: v_dual_fmaak_f32 v17, v4, v3, 0x3f800123	instruction not supported on this GPU (gfx1201): v_dual_add_nc_u32
+P:lshlrev_b32+mov_b32	v_dual_lshlrev_b32 v16, v1, v2 :: v_dual_mov_b32 v17, v4	instruction not supported on this GPU (gfx1201): v_dual_lshlrev_b32
+P:lshlrev_b32+mul_f32	v_dual_lshlrev_b32 v16, v1, v2 :: v_dual_mul_f32 v17, v4, v3	instruction not supported on this GPU (gfx1201): v_dual_lshlrev_b32
+P:lshlrev_b32+add_f32	v_dual_lshlrev_b32 v16, v1, v2 :: v_dual_add_f32 v17, v4, v3	instruction not supported on this GPU (gfx1201): v_dual_lshlrev_b32
+P:lshlrev_b32+fmac_f32	v_dual_lshlrev_b32 v16, v1, v2 :: v_dual_fmac_f32 v17, v4, v3	instruction not supported on this GPU (gfx1201): v_dual_lshlrev_b32
+P:lshlrev_b32+dot2acc_f32_f16	v_dual_lshlrev_b32 v16, v1, v2 :: v_dual_dot2acc_f32_f16 v17, v4, v3	instruction not supported on this GPU (gfx1201): v_dual_lshlrev_b32
+P:lshlrev_b32+dot2acc_f32_bf16	v_dual_lshlrev_b32 v16, v1, v2 :: v_dual_dot2acc_f32_bf16 v17, v4, v3	instruction not supported on this GPU (gfx1201): v_dual_lshlrev_b32
+P:lshlrev_b32+and_b32	v_dual_lshlrev_b32 v16, v1, v2 :: v_dual_and_b32 v17, v4, v3	instruction not supported on this GPU (gfx1201): v_dual_lshlrev_b32
+P:lshlrev_b32+add_nc_u32	v_dual_lshlrev_b32 v16, v1, v2 :: v_dual_add_nc_u32 v17, v4, v3	instruction not supported on this GPU (gfx1201): v_dual_lshlrev_b32
+P:lshlrev_b32+lshlrev_b32	v_dual_lshlrev_b32 v16, v1, v2 :: v_dual_lshlrev_b32 v17, v4, v3	instruction not supported on this GPU (gfx1201): v_dual_lshlrev_b32
+P:lshlrev_b32+max_num_f32	v_dual_lshlrev_b32 v16, v1, v2 :: v_dual_max_num_f32 v17, v4, v3	instruction not supported on this GPU (gfx1201): v_dual_lshlrev_b32
+P:lshlrev_b32+cndmask_b32	v_dual_lshlrev_b32 v16, v1, v2 :: v_dual_cndmask_b32 v17, v4, v3	instruction not supported on this GPU (gfx1201): v_dual_lshlrev_b32
+P:lshlrev_b32+fmamk_f32	v_dual_lshlrev_b32 v16, v1, v2 :: v_dual_fmamk_f32 v17, v4, 0x3f800123, v3	instruction not supported on this GPU (gfx1201): v_dual_lshlrev_b32
+P:lshlrev_b32+fmaak_f32	v_dual_lshlrev_b32 v16, v1, v2 :: v_dual_fmaak_f32 v17, v4, v3, 0x3f800123	instruction not supported on this GPU (gfx1201): v_dual_lshlrev_b32

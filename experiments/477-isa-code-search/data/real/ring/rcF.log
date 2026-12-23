@@ -1,0 +1,14 @@
+K2 n8s100       over mad16 n 10 +0.0353 [+0.0344, +0.0360] better 10/10 err -4.77%
+K2 n8s104       over mad16 n 10 +0.0367 [+0.0360, +0.0373] better 10/10 err -4.97%
+K2 n8s108       over mad16 n 10 +0.0337 [+0.0307, +0.0370] better 10/10 err -4.57%
+K2.5 n8s100       over mad16 n 10 +0.0371 [+0.0357, +0.0384] better 10/10 err -5.01%
+K2.5 n8s104       over mad16 n 10 +0.0384 [+0.0375, +0.0397] better 10/10 err -5.19%
+K2.5 n8s108       over mad16 n 10 +0.0368 [+0.0340, +0.0405] better 10/10 err -4.97%
+K3 n8s100       over mad16 n 10 +0.0368 [+0.0355, +0.0383] better 10/10 err -4.98%
+K3 n8s104       over mad16 n 10 +0.0416 [+0.0402, +0.0431] better 10/10 err -5.60%
+K3 n8s108       over mad16 n 10 +0.0402 [+0.0371, +0.0438] better 10/10 err -5.43%
+K4 n8s100       over mad16 n 10 +0.0373 [+0.0350, +0.0392] better 10/10 err -5.04%
+K4 n8s104       over mad16 n 10 +0.0442 [+0.0430, +0.0454] better 10/10 err -5.94%
+K4 n8s108       over mad16 n 10 +0.0447 [+0.0416, +0.0478] better 10/10 err -6.01%
+RCRDONE
+RCFDONE
