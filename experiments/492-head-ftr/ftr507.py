@@ -10,7 +10,9 @@ OUTDIR/steps.jsonl (one line a step), OUTDIR/docs.npz (curve-set KL per document
 CFG keys (defaults in DEF): train, curve (data507 specs), rows, batch, opt (adam | psgd), lr, sched (const | cos | lin | range), lr_lo / lr_hi
 (range test), warm_rows, shrink (pseudo-rows of a Gaussian prior around W0, curvature = mean input second moment; 0 = none), avg_half (EMA
 half-life of the averaged weights, rows), init / w0 (bf16 | shipped | w499:NAME | w476:NAME | bf16gain:SD), psgd_damp, psgd_mom, adam_b1 / b2 /
-eps, div (stop when the smoothed train KL exceeds div x its first value), ckpt, eval_train (also judge the training rows), eval_bs."""
+eps, div (stop when the smoothed train KL exceeds div x its first value), ckpt, eval_train (also judge the training rows), eval_bs,
+curve_sub_rows (> 0: the points between start and end read a fixed seeded subset of whole curve documents of about that many rows, keys
+curve_raw / curve_avg; the full curve set is read at step 0 and at the end, keys curve_full_raw / curve_full_avg; best = on the subset)."""
 import json, math, os, sys, time
 import numpy as np, torch
 
@@ -22,7 +24,7 @@ dev = torch.device("cuda:0"); BF = torch.bfloat16; F32 = torch.float32; CH = 310
 CK = "/data/q27/models/qwen38-27b-bf16"; W476 = "/hero/q27/w476"; W499 = "/hero/q27/w499"
 DEF = dict(rows=300_000, batch=1024, opt="adam", lr=1e-4, sched="const", lr_lo=None, lr_hi=None, warm_rows=10_000, shrink=0.0, avg_half=30_000,
            init="bf16", w0="bf16", psgd_damp=0.01, psgd_mom=0.9, adam_b1=0.9, adam_b2=0.99, adam_eps=1e-8, div=3.0, eval_rows=20_000, seed=507,
-           ckpt=False, eval_train=False, epochs=1, curve="w476:judge:250", train="w476:fit:250", limit_s=3000, eval_bs=2048)
+           ckpt=False, eval_train=False, epochs=1, curve="w476:judge:250", train="w476:fit:250", limit_s=3000, eval_bs=2048, curve_sub_rows=0)
 WT = None                                                                            # the teacher's head (bf16, original), set by main / users
 
 
@@ -123,7 +125,9 @@ def eval_set(W, rs, bs=2048): return eval_heads([W], rs, bs)[0]
 
 def summarize(k, rs):
     d = np.bincount(rs.doc, k.astype(np.float64), rs.ndoc); n = np.bincount(rs.doc, minlength=rs.ndoc); ty = np.array(rs.kinds); o = {"all": float(d.sum() / n.sum())}
-    for t in sorted(set(rs.kinds)): m = ty == t; o[t] = float(d[m].sum() / max(1, n[m].sum()))
+    for t in sorted(set(rs.kinds)):
+        m = ty == t
+        if n[m].sum(): o[t] = float(d[m].sum() / n[m].sum())
     return o, d
 
 
@@ -138,6 +142,15 @@ def main(cfg, out):
     tr = load(c["train"]); cv = load(c["curve"]).pin() if dev.type == "cuda" else load(c["curve"]); rng = np.random.default_rng(c["seed"])
     order = rng.permutation(len(tr)); N0 = min(c["rows"], len(tr)); order = order[:N0]; trs = tr.take(np.sort(order)) if c["eval_train"] else None
     if trs is not None and dev.type == "cuda": trs.pin()
+    cvs = cv
+    if c["curve_sub_rows"]:
+        nd = np.bincount(cv.doc, minlength=cv.ndoc); pick = []; n = 0
+        for k in np.random.default_rng(c["seed"] + 1).permutation(cv.ndoc):
+            if n >= c["curve_sub_rows"]: break
+            pick.append(k); n += nd[k]
+        cvs = cv.take(np.nonzero(np.isin(cv.doc, pick))[0])
+        if dev.type == "cuda": cvs.pin()
+        print(f"curve subset: {len(pick)} of {cv.ndoc} documents, {len(cvs)} rows", flush=True)
     total = N0 * c["epochs"]; loss = "exact" if tr.T is not None else "top512"; closs = "exact" if cv.T is not None else "top512"
     print(f"train {tr.name} {N0} rows x {c['epochs']} ({loss}), curve {cv.name} {len(cv)} rows ({closs}), {time.time() - t0:.0f} s", flush=True)
     WT = bf16_head() if dev.type == "cuda" else head("bf16").to(BF)
@@ -165,22 +178,26 @@ def main(cfg, out):
             mx = max(mx, float((e / W0[a:a + CH].float().square().sum(1).clamp_min(1e-30)).max().sqrt()))
         return [float(v) for v in (d / w0n).sqrt()], mx
 
-    def point(rows, info):
-        sync(); te = time.time(); kr, ka = eval_heads([W, E], cv, c["eval_bs"]); sr, dr = summarize(kr, cv); sa, da = summarize(ka, cv); dg, mx = dist()
-        L = dict(rows=rows, **info, curve_raw=sr, curve_avg=sa, curve_loss=closs, dist_freq_mid_rare=dg, max_row_change=mx)
+    def point(rows, info, full=False):
+        sync(); te = time.time(); kr, ka = eval_heads([W, E], cvs, c["eval_bs"]); sr, dr = summarize(kr, cvs); sa, da = summarize(ka, cvs); dg, mx = dist()
+        L = dict(rows=rows, **info, curve_raw=sr, curve_avg=sa, curve_loss=closs, curve_rows=len(cvs), dist_freq_mid_rare=dg, max_row_change=mx)
+        if full and cvs is not cv:
+            fr, fa = eval_heads([W, E], cv, c["eval_bs"]); L["curve_full_raw"], fdr = summarize(fr, cv); L["curve_full_avg"], fda = summarize(fa, cv)
+        else: fdr, fda = dr, da
+        if full and cvs is cv: L["curve_full_raw"], L["curve_full_avg"] = sr, sa
         if trs is not None: L["train_set_raw"] = summarize(eval_set(W, trs, c["eval_bs"]), trs)[0]["all"]
         sync(); tm["eval"] += time.time() - te; L.update(s=round(time.time() - t0, 1), t_train=round(tm["train"], 1), t_eval=round(tm["eval"], 1))
         cf.write(json.dumps(L) + "\n"); cf.flush()
         print(f"rows {rows:8d} lr {info.get('lr', 0):.3g} train {info.get('train_kl', float('nan')):.5f} curve raw {sr['all']:.6f} avg {sa['all']:.6f} dist {dg[0]:.2e}/{dg[1]:.2e}/{dg[2]:.2e} "
               f"{L['s']} s (train {L['t_train']}, eval {L['t_eval']})" + (f" train-set {L['train_set_raw']:.5f}" if trs is not None else ""), flush=True)
-        if rows == 0: docs["step0"] = dr
-        docs["last_raw"], docs["last_avg"] = dr, da
+        if rows == 0: docs["step0"] = fdr
+        if full: docs["last_raw"], docs["last_avg"] = fdr, fda
         for k, s_, d, w in (("raw", sr, dr, W), ("avg", sa, da, E)):
             if s_["all"] < best[0]:
-                best[:] = [s_["all"], k, rows]; docs["best"] = d
+                best[:] = [s_["all"], k, rows]; docs["best_on_curve_points"] = d
                 if c["ckpt"]: torch.save(w.to(BF).cpu(), f"{out}/best.pt.part"); os.replace(f"{out}/best.pt.part", f"{out}/best.pt")
 
-    point(0, dict(lr=0.0)); rows = 0; step = 0; acc = []; kl0 = None; sm = None; status = "done"; nan = 0; lastp = 0
+    point(0, dict(lr=0.0), True); rows = 0; step = 0; acc = []; kl0 = None; sm = None; status = "done"; nan = 0; lastp = 0
     for ep in range(c["epochs"]):
         for a in range(0, N0 - bs + 1, bs):
             ts = time.time(); lr = lr_at(rows); b = tr.batch(order[a:a + bs], dev); kl, g = kl_grad(b, W, True); x = b[0]; k = float(kl.mean())
@@ -205,12 +222,12 @@ def main(cfg, out):
                 sf.flush(); point(rows, dict(lr=lr, train_kl=float(np.mean(acc)), gnorm=float(gn.sqrt()), step_norm=float(sn.sqrt()), nan=nan, clip=0, epoch=ep)); acc = []; lastp = rows
             if time.time() - t0 > c["limit_s"]: status = "time"; break
         if status != "done": break
-    if rows != lastp:
-        try: point(rows, dict(lr=lr_at(rows), train_kl=float(np.mean(acc)) if acc else float("nan"), nan=nan, clip=0, status=status))
-        except Exception as e: print("final point failed:", e, flush=True)
+    try: point(rows, dict(lr=lr_at(rows), train_kl=float(np.mean(acc)) if acc else float("nan"), nan=nan, clip=0, status=status, final=True), True)
+    except Exception as e: print("final point failed:", e, flush=True)
     if c["ckpt"]: torch.save(W.to(BF).cpu(), f"{out}/last.pt.part"); os.replace(f"{out}/last.pt.part", f"{out}/last.pt")
     np.savez(f"{out}/docs.npz", rows_per_doc=np.bincount(cv.doc, minlength=cv.ndoc), kinds=np.array(cv.kinds), doc_ids=np.array(cv.doc_ids), **docs)
-    S = dict(status=status, rows=rows, steps=step, best=dict(kl=best[0], which=best[1], rows=best[2]), kl_step0=float(docs["step0"].sum() / len(cv)), loss=loss, curve_loss=closs,
+    S = dict(status=status, rows=rows, steps=step, best_on_curve_points=dict(kl=best[0], which=best[1], rows=best[2], rows_read=len(cvs)), kl_step0=float(docs["step0"].sum() / len(cv)),
+             final_full=dict(raw=float(docs["last_raw"].sum() / len(cv)), avg=float(docs["last_avg"].sum() / len(cv))), loss=loss, curve_loss=closs,
              alpha=alpha, Hbar=Hbar, t_train=round(tm["train"], 1), t_eval=round(tm["eval"], 1), s=round(time.time() - t0, 1))
     json.dump(S, open(f"{out}/summary.json.part", "w"), indent=1); os.replace(f"{out}/summary.json.part", f"{out}/summary.json"); print("FTR DONE", json.dumps(S), flush=True)
 

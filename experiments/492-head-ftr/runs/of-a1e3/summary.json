@@ -1,0 +1,18 @@
+{
+ "status": "diverged",
+ "rows": 2048,
+ "steps": 8,
+ "best": {
+  "kl": 0.04174500193956202,
+  "which": "avg",
+  "rows": 2048
+ },
+ "kl_step0": 0.04175644985909646,
+ "loss": "exact",
+ "curve_loss": "exact",
+ "alpha": 0.0,
+ "Hbar": 3.435209698467972,
+ "t_train": 3.8,
+ "t_eval": 53.8,
+ "s": 76.6
+}

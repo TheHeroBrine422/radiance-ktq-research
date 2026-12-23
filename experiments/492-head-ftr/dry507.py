@@ -32,8 +32,8 @@ out = sys.argv[1]; base = dict(train="tr", curve="cv", rows=6000, batch=64, eval
 R = {}
 for nm, c in {"adam": dict(opt="adam", lr=3e-3), "adam-shrink-cos": dict(opt="adam", lr=3e-3, shrink=30, sched="cos", ckpt=True), "psgd": dict(opt="psgd", lr=0.3),
               "range": dict(opt="adam", sched="range", lr_lo=1e-6, lr_hi=10.0), "overfit": dict(opt="adam", lr=3e-3, rows=256, epochs=40, eval_train=True, eval_rows=2560),
-              "exact-adam": dict(train="trx", curve="cvx", opt="adam", lr=3e-3), "exact-overfit": dict(train="trx", curve="cvx", opt="adam", lr=3e-3, rows=256, epochs=40, eval_train=True, eval_rows=2560)}.items():
-    T.main({**base, **c}, f"{out}/{nm}"); s = json.load(open(f"{out}/{nm}/summary.json")); cv = [json.loads(l) for l in open(f"{out}/{nm}/curve.jsonl")]; R[nm] = (s["status"], s["kl_step0"], s["best"]["kl"], cv[-1].get("train_set_raw"))
+              "exact-adam": dict(train="trx", curve="cvx", opt="adam", lr=3e-3, curve_sub_rows=300), "exact-overfit": dict(train="trx", curve="cvx", opt="adam", lr=3e-3, rows=256, epochs=40, eval_train=True, eval_rows=2560)}.items():
+    T.main({**base, **c}, f"{out}/{nm}"); s = json.load(open(f"{out}/{nm}/summary.json")); cv = [json.loads(l) for l in open(f"{out}/{nm}/curve.jsonl")]; R[nm] = (s["status"], s["kl_step0"], min(s["best_on_curve_points"]["kl"], s["final_full"]["raw"]), cv[-1].get("train_set_raw"))
 for k, v in R.items(): print(k, v)
 assert R["exact-adam"][2] < 0.8 * R["exact-adam"][1] and R["exact-overfit"][3] < 0.5 * R["exact-overfit"][1] and R["adam"][2] < 0.8 * R["adam"][1] and R["psgd"][2] < R["psgd"][1] and R["range"][0] == "diverged" and R["overfit"][3] < 0.5 * R["overfit"][1]
 print("DRY OK")
