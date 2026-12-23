@@ -12,8 +12,16 @@ if rng:
     a0 = ax.pop(0)
     for a in rng:
         st = [json.loads(l) for l in open(f"{R}/{a}/steps.jsonl")]; k0 = st[0]["train_kl"]
-        a0.plot([s["lr"] for s in st], [s["train_kl"] / k0 for s in st], label=f"{a} ({cfg[a]['opt']})")
-    a0.set_xscale("log"); a0.set_xlabel("LR"); a0.set_ylabel("train KL (fresh rows) / first step"); a0.set_ylim(0.5, 3.2); a0.axhline(1, color="gray", lw=.5); a0.legend(); a0.set_title(TITLE + ": LR range tests")
+        a0.plot([s["lr"] for s in st], [s["train_kl"] / k0 for s in st], label=f"{a} ({cfg[a]['opt']}) train, every step", lw=.5, alpha=.5)
+        cv = [json.loads(l) for l in open(f"{R}/{a}/curve.jsonl")]; c0 = cv[0]["curve_raw"]["all"]
+        a0.plot([p["lr"] or cfg[a]["lr_lo"] for p in cv], [p["curve_raw"]["all"] / c0 for p in cv], "o-", label=f"{a} curve set, raw")
+        a0.plot([p["lr"] or cfg[a]["lr_lo"] for p in cv], [p["curve_avg"]["all"] / c0 for p in cv], "s--", label=f"{a} curve set, averaged")
+    a0.set_xscale("log"); a0.set_xlabel("LR"); a0.set_ylabel("KL / start (inset: curve set)"); a0.set_ylim(0.5, 3.2); a0.axhline(1, color="gray", lw=.5); a0.legend(fontsize=7); a0.set_title(TITLE + ": LR range tests")
+    ins = a0.inset_axes([0.08, 0.55, 0.4, 0.3]); ins.set_xscale("log")
+    for a in rng:
+        cv = [json.loads(l) for l in open(f"{R}/{a}/curve.jsonl")]; c0 = cv[0]["curve_raw"]["all"]
+        ins.plot([p["lr"] or cfg[a]["lr_lo"] for p in cv], [p["curve_avg"]["all"] / c0 for p in cv], "s--", ms=3); ins.plot([p["lr"] or cfg[a]["lr_lo"] for p in cv], [p["curve_raw"]["all"] / c0 for p in cv], "o-", ms=3)
+    ins.set_ylim(0.99, 1.01); ins.axhline(1, color="gray", lw=.5); ins.tick_params(labelsize=6)
 if oth:
     a1 = ax.pop(0)
     for i, a in enumerate(oth):
