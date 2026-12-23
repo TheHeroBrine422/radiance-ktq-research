@@ -100,6 +100,10 @@ sweep's proposals (`rad-local/workers/out/w251.md` §1A); they are not in v4.md 
   V3.1 finals (per-tensor scale-gradient norms, per-group healing gains). Status: open.
 - → v4.md B10 (1/8-bit steps; #224 says 0.16 %; real-requant menu test TODO:86; add decode price of finer K, TODO:1264), B15 (gradient
   sensitivity; baseline to beat = #169 H_out prior β 0).
+- **Error dial (12-22, two independent idea runs):** price each tensor by dKL/dt along its own error (weight W + t (W_q - W), t = 1), one backward pass at a uniform encode for all tensors or experts; slopes sum to 2 x KL if KL is quadratic. Kill test: 2B at uniform K 2.5 against `price`'s fitted bands (#467); then one 27B pass. General and tool-call slopes from the same pass. LOG 12-22.
+- **Late-layer replay:** store the residual stream before layers 32 / 48 once and read maps that differ only later from there (exact; late-only reads cost 1/4 to 1/2).
+- **Gaussian-probe `H_out` in the encoder** instead of sampled labels (same expectation, no rare-label spikes); kill test: split-half agreement of the per-row weights.
+- **Repairs per tensor by the KL slope along the repair,** tool-call slope as a constraint (needs the user's word on "no training").
 
 ## QAD
 - **QAD cost ladder / library QAD** [V4 cand. N9] · old BACKLOG:451-455, 292-306 (user + lead 11-07, 11-06). (1) mix-independent closed-form fits
