@@ -1,0 +1,424 @@
+{
+ "id": "w509-kl2",
+ "owner": "w509",
+ "run": "79f8ed38",
+ "note": "#493 rest of the trunk-role KL reads, floors, speed",
+ "class": "normal",
+ "defaults": {
+  "cwd": "/hero/q27/w509",
+  "machine": "box2"
+ },
+ "steps": [
+  {
+   "name": "orig",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 4,
+   "limit": 20,
+   "env": {
+    "MODEL": "/hero/q27/w463/models/nemochonk-nano-95b/nemochonk-nano-95b-a7b-preview-ktq-v1-h385-g128-mtp2b-s98k.rad"
+   },
+   "outputs": [
+    "kl/orig.done"
+   ],
+   "cmd": "bash code/kl.sh orig base",
+   "inputs": [
+    {
+     "path": "code/kl.sh",
+     "file": "/workspace/forks/radiance-ktq-research-w509/experiments/493-nemo-trunk/kl.sh"
+    },
+    {
+     "path": "code/speed.sh",
+     "file": "/workspace/forks/radiance-ktq-research-w509/experiments/493-nemo-trunk/speed.sh"
+    },
+    {
+     "path": "code/radpatch.py",
+     "file": "/workspace/forks/radiance-ktq-research-w509/experiments/493-nemo-trunk/radpatch.py"
+    },
+    {
+     "path": "code/bench474s.py",
+     "file": "/workspace/forks/radiance-ktq-research-w509/experiments/493-nemo-trunk/bench474s.py"
+    }
+   ]
+  },
+  {
+   "name": "base-plug",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 4,
+   "limit": 20,
+   "env": {
+    "PLUGHOME": "/hero/q27/w509/plug/home"
+   },
+   "outputs": [
+    "kl/base-plug.done"
+   ],
+   "cmd": "bash code/kl.sh base-plug base",
+   "after": [
+    "orig"
+   ]
+  },
+  {
+   "name": "dffn",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 4,
+   "limit": 20,
+   "env": {
+    "PLUGHOME": "/hero/q27/w509/plug/home"
+   },
+   "outputs": [
+    "kl/dffn.done"
+   ],
+   "cmd": "bash code/kl.sh dffn dffn",
+   "after": [
+    "base-plug"
+   ]
+  },
+  {
+   "name": "gdp_out",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 4,
+   "limit": 20,
+   "env": {},
+   "outputs": [
+    "kl/gdp_out.done"
+   ],
+   "cmd": "bash code/kl.sh gdp_out gdp_out",
+   "after": [
+    "dffn"
+   ]
+  },
+  {
+   "name": "attn_qkv",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 4,
+   "limit": 20,
+   "env": {},
+   "outputs": [
+    "kl/attn_qkv.done"
+   ],
+   "cmd": "bash code/kl.sh attn_qkv attn_qkv",
+   "after": [
+    "gdp_out"
+   ]
+  },
+  {
+   "name": "attn_out",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 4,
+   "limit": 20,
+   "env": {},
+   "outputs": [
+    "kl/attn_out.done"
+   ],
+   "cmd": "bash code/kl.sh attn_out attn_out",
+   "after": [
+    "attn_qkv"
+   ]
+  },
+  {
+   "name": "latent",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 4,
+   "limit": 20,
+   "env": {},
+   "outputs": [
+    "kl/latent.done"
+   ],
+   "cmd": "bash code/kl.sh latent latent",
+   "after": [
+    "attn_out"
+   ]
+  },
+  {
+   "name": "floor2048n-n",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 4,
+   "limit": 20,
+   "env": {
+    "MODEL": "/hero/q27/w465/rad/ref.rad",
+    "BATCH": "2048"
+   },
+   "outputs": [
+    "kl/floor2048n-n.done"
+   ],
+   "cmd": "bash code/kl.sh floor2048n-n base",
+   "after": [
+    "latent"
+   ]
+  },
+  {
+   "name": "floor2048t-t",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 4,
+   "limit": 20,
+   "env": {
+    "BATCH": "2048"
+   },
+   "outputs": [
+    "kl/floor2048t-t.done"
+   ],
+   "cmd": "bash code/kl.sh floor2048t-t all",
+   "after": [
+    "floor2048n-n"
+   ]
+  },
+  {
+   "name": "floor512n-n",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 4,
+   "limit": 20,
+   "env": {
+    "MODEL": "/hero/q27/w465/rad/ref.rad",
+    "BATCH": "512"
+   },
+   "outputs": [
+    "kl/floor512n-n.done"
+   ],
+   "cmd": "bash code/kl.sh floor512n-n base",
+   "after": [
+    "floor2048t-t"
+   ]
+  },
+  {
+   "name": "floor512t-t",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 4,
+   "limit": 20,
+   "env": {
+    "BATCH": "512"
+   },
+   "outputs": [
+    "kl/floor512t-t.done"
+   ],
+   "cmd": "bash code/kl.sh floor512t-t all",
+   "after": [
+    "floor512n-n"
+   ]
+  },
+  {
+   "name": "base-off",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 5,
+   "limit": 20,
+   "timing": true,
+   "outputs": [
+    "speed/base-off.done",
+    "speed/base-off.jsonl"
+   ],
+   "cmd": "bash code/speed.sh base-off base off",
+   "after": [
+    "floor512t-t"
+   ]
+  },
+  {
+   "name": "allbf-off",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 5,
+   "limit": 20,
+   "timing": true,
+   "outputs": [
+    "speed/allbf-off.done",
+    "speed/allbf-off.jsonl"
+   ],
+   "cmd": "bash code/speed.sh allbf-off all off",
+   "after": [
+    "base-off"
+   ]
+  },
+  {
+   "name": "gdp_in-off",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 5,
+   "limit": 20,
+   "timing": true,
+   "outputs": [
+    "speed/gdp_in-off.done",
+    "speed/gdp_in-off.jsonl"
+   ],
+   "cmd": "bash code/speed.sh gdp_in-off gdp_in off",
+   "after": [
+    "allbf-off"
+   ]
+  },
+  {
+   "name": "head-off",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 5,
+   "limit": 20,
+   "timing": true,
+   "outputs": [
+    "speed/head-off.done",
+    "speed/head-off.jsonl"
+   ],
+   "cmd": "bash code/speed.sh head-off head off",
+   "after": [
+    "gdp_in-off"
+   ]
+  },
+  {
+   "name": "shexp-off",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 5,
+   "limit": 20,
+   "timing": true,
+   "outputs": [
+    "speed/shexp-off.done",
+    "speed/shexp-off.jsonl"
+   ],
+   "cmd": "bash code/speed.sh shexp-off shexp off",
+   "after": [
+    "head-off"
+   ]
+  },
+  {
+   "name": "base2-off",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 5,
+   "limit": 20,
+   "timing": true,
+   "outputs": [
+    "speed/base2-off.done",
+    "speed/base2-off.jsonl"
+   ],
+   "cmd": "bash code/speed.sh base2-off base off",
+   "after": [
+    "shexp-off"
+   ]
+  },
+  {
+   "name": "base-on",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 5,
+   "limit": 20,
+   "timing": true,
+   "outputs": [
+    "speed/base-on.done",
+    "speed/base-on.jsonl"
+   ],
+   "cmd": "bash code/speed.sh base-on base on",
+   "after": [
+    "base2-off"
+   ]
+  },
+  {
+   "name": "allbf-on",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 5,
+   "limit": 20,
+   "timing": true,
+   "outputs": [
+    "speed/allbf-on.done",
+    "speed/allbf-on.jsonl"
+   ],
+   "cmd": "bash code/speed.sh allbf-on all on",
+   "after": [
+    "base-on"
+   ]
+  },
+  {
+   "name": "gdp_in-on",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 5,
+   "limit": 20,
+   "timing": true,
+   "outputs": [
+    "speed/gdp_in-on.done",
+    "speed/gdp_in-on.jsonl"
+   ],
+   "cmd": "bash code/speed.sh gdp_in-on gdp_in on",
+   "after": [
+    "allbf-on"
+   ]
+  },
+  {
+   "name": "head-on",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 5,
+   "limit": 20,
+   "timing": true,
+   "outputs": [
+    "speed/head-on.done",
+    "speed/head-on.jsonl"
+   ],
+   "cmd": "bash code/speed.sh head-on head on",
+   "after": [
+    "gdp_in-on"
+   ]
+  },
+  {
+   "name": "shexp-on",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 5,
+   "limit": 20,
+   "timing": true,
+   "outputs": [
+    "speed/shexp-on.done",
+    "speed/shexp-on.jsonl"
+   ],
+   "cmd": "bash code/speed.sh shexp-on shexp on",
+   "after": [
+    "head-on"
+   ]
+  },
+  {
+   "name": "base2-on",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 5,
+   "limit": 20,
+   "timing": true,
+   "outputs": [
+    "speed/base2-on.done",
+    "speed/base2-on.jsonl"
+   ],
+   "cmd": "bash code/speed.sh base2-on base on",
+   "after": [
+    "shexp-on"
+   ]
+  }
+ ]
+}

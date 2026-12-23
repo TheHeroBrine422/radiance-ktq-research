@@ -5,8 +5,10 @@ set -eu
 W=/hero/q27/w509; K=$W/kl; A=$1 ROLES=$2
 [ -e $K/$A.done ] && exit 0
 export PATH=/opt/rocm/bin:/usr/local/bin:/usr/bin:/bin ROCM_PATH=/opt/rocm LD_LIBRARY_PATH=/opt/rocm/lib:/data/q27/ffmpeg-libs RADIANCE_HOME=/hero/q27/w463/home-main
-python3 -I $W/code/radpatch.py arm $W/arms.rad $ROLES
-rm -f $K/$A.n.json* $K/$A.t.json*
+# env: MODEL (default arms.rad, switched to ROLES; another file is read as it is), PLUGHOME (RADIANCE_HOME), BATCH (prefill chunk)
+MODEL=${MODEL:-$W/arms.rad}; export RADIANCE_HOME=${PLUGHOME:-$RADIANCE_HOME}
+[ $MODEL != $W/arms.rad ] || python3 -I $W/code/radpatch.py arm $W/arms.rad $ROLES
+rm -f $K/$A.n.json* $K/$A.t.json* $K/$A.fail
 if [ "${3:-}" = record ]; then
   rm -rf $K/ref-allbf; export RADIANCE_KLD_REF2=$K/ref240 RADIANCE_KLD_OUT2=$K/$A.n.json
   L1="kld-record: $K/ref-allbf"; L2="kld-corpus: $K/kl240.jsonl"; L3="kld-top: 512"
@@ -23,7 +25,7 @@ server:
   kernels: "libr4d_nemochonk,libr4d,libgeneric,libavx,ktqi,spechub"
 models:
   nemo:
-    model: $W/arms.rad
+    model: $MODEL
     tp: 2
     p2p: on
     tp-wire: exact
@@ -35,12 +37,14 @@ models:
     num-speculative-tokens: 0
     max-model-len: 16384
     max-num-seqs: 1
-    max-num-batched-tokens: 4096
+    max-num-batched-tokens: ${BATCH:-4096}
     $L1
     $L2
     $L3
 Y
-/hero/q27/w465/sdk2/bin/radiance --config $K/$A.yaml > $K/$A.log 2>&1 || { tail -30 $K/$A.log; exit 1; }
+/hero/q27/w465/sdk2/bin/radiance --config $K/$A.yaml >  $K/$A.log 2>&1 || { tail -30 $K/$A.log
+  # a plugin refusal is this arm's result, not a reason to drop the arms queued behind it
+  if grep -q "dtype this kernel does not serve" $K/$A.log; then touch $K/$A.fail $K/$A.done; exit 0; fi; exit 1; }
 [ -s $K/$A.n.json.rows ] || { tail -30 $K/$A.log; echo "no rows"; exit 1; }
 [ "${3:-}" = record ] || [ -s $K/$A.t.json.rows ] || { echo "no bf16-trunk rows"; exit 1; }
 touch $K/$A.done
