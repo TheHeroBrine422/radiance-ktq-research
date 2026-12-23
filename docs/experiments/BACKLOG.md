@@ -100,6 +100,7 @@ sweep's proposals (`rad-local/workers/out/w251.md` §1A); they are not in v4.md 
 
 ## Allocation & search
 - **Uncertainty-targeted probes** · old BACKLOG:757-760 (user 11-15). Bootstrap the consensus / curve model → per-tensor K band; ± probes at
+- **Eighth steps in the V2 allocation menu (user, 12-23, later):** V1's ladder has 1/8 steps up to K 5; the DW maps (#467) choose in quarter steps and compare with V1's map rounded to them. Once DW is confirmed: same measured curves, choose in eighths, judge against quarters at equal bytes. Costs only encodes of the chosen codes and one read a map. Quarter steps are the minimum (user).
   fixed size where the band is wide. Status: open, low (V4 search).
 - **QAD-aware search (V3.2 question)** · old BACKLOG:493-496. Re-price sensitivities after healing; weight QAD lr by M1 sensitivity. Inputs from the
   V3.1 finals (per-tensor scale-gradient norms, per-group healing gains). Status: open.
