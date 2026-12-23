@@ -133,7 +133,8 @@
 "answer_after_result": true,
 "turns": 6,
 "call_turns": 3,
-"sha_off": "0a574e844e6d21e6"
+"sha_off": "0a574e844e6d21e6",
+"i": 0
 },
 {
 "id": "xcorp-glaive-fc-v2-001313",
@@ -143,7 +144,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "aec36f2974c23ce5"
+"sha_off": "aec36f2974c23ce5",
+"i": 1
 },
 {
 "id": "xcorp-glaive-fc-v2-000758",
@@ -153,7 +155,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "f2040bfdc0d436ec"
+"sha_off": "f2040bfdc0d436ec",
+"i": 2
 },
 {
 "id": "xcorp-glaive-fc-v2-000578",
@@ -163,7 +166,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "3df5b350f6df5b2f"
+"sha_off": "3df5b350f6df5b2f",
+"i": 3
 },
 {
 "id": "xcorp-glaive-fc-v2-002486",
@@ -173,7 +177,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "aaa08b55b5ff89a3"
+"sha_off": "aaa08b55b5ff89a3",
+"i": 4
 },
 {
 "id": "xcorp-glaive-fc-v2-003138",
@@ -183,7 +188,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "a252dae062f251f0"
+"sha_off": "a252dae062f251f0",
+"i": 5
 },
 {
 "id": "xcorp-glaive-fc-v2-000596",
@@ -193,7 +199,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "d190ee9369360bf3"
+"sha_off": "d190ee9369360bf3",
+"i": 6
 },
 {
 "id": "xcorp-glaive-fc-v2-000843",
@@ -203,7 +210,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "cc2d11c574121d7f"
+"sha_off": "cc2d11c574121d7f",
+"i": 7
 },
 {
 "id": "xcorp-glaive-fc-v2-001606",
@@ -213,7 +221,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 0,
-"sha_off": "5d152dd1812b6c0d"
+"sha_off": "5d152dd1812b6c0d",
+"i": 8
 },
 {
 "id": "xcorp-glaive-fc-v2-003062",
@@ -223,7 +232,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "b9ac407a6719e3bb"
+"sha_off": "b9ac407a6719e3bb",
+"i": 9
 },
 {
 "id": "xcorp-glaive-fc-v2-000809",
@@ -233,7 +243,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "8fb864a19573ac64"
+"sha_off": "8fb864a19573ac64",
+"i": 10
 },
 {
 "id": "xcorp-glaive-fc-v2-000526",
@@ -243,7 +254,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "5907d71bd85b2866"
+"sha_off": "5907d71bd85b2866",
+"i": 11
 },
 {
 "id": "xcorp-glaive-fc-v2-003271",
@@ -253,7 +265,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "7386049b6b0f4083"
+"sha_off": "7386049b6b0f4083",
+"i": 12
 },
 {
 "id": "xcorp-glaive-fc-v2-002669",
@@ -263,7 +276,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "de654350ae719952"
+"sha_off": "de654350ae719952",
+"i": 13
 },
 {
 "id": "xcorp-glaive-fc-v2-003426",
@@ -273,7 +287,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "bdec8d697d2f7bbd"
+"sha_off": "bdec8d697d2f7bbd",
+"i": 14
 },
 {
 "id": "xcorp-glaive-fc-v2-000527",
@@ -283,7 +298,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "a29dd066bb7156bc"
+"sha_off": "a29dd066bb7156bc",
+"i": 15
 },
 {
 "id": "xcorp-glaive-fc-v2-002187",
@@ -293,7 +309,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "1d38f92166d81ab1"
+"sha_off": "1d38f92166d81ab1",
+"i": 16
 },
 {
 "id": "xcorp-glaive-fc-v2-003018",
@@ -303,7 +320,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "507955289b4a1527"
+"sha_off": "507955289b4a1527",
+"i": 17
 },
 {
 "id": "xcorp-glaive-fc-v2-002878",
@@ -313,7 +331,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "8f69bf3c761d1b53"
+"sha_off": "8f69bf3c761d1b53",
+"i": 18
 },
 {
 "id": "xcorp-glaive-fc-v2-002426",
@@ -323,7 +342,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "852bb695cbd34c39"
+"sha_off": "852bb695cbd34c39",
+"i": 19
 },
 {
 "id": "xcorp-glaive-fc-v2-000111",
@@ -333,7 +353,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "b7ba2dde41a78c8b"
+"sha_off": "b7ba2dde41a78c8b",
+"i": 20
 },
 {
 "id": "xcorp-glaive-fc-v2-002887",
@@ -343,7 +364,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "ec6998fc837efe31"
+"sha_off": "ec6998fc837efe31",
+"i": 21
 },
 {
 "id": "xcorp-glaive-fc-v2-001875",
@@ -353,7 +375,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 0,
-"sha_off": "e15e6557f91d21c5"
+"sha_off": "e15e6557f91d21c5",
+"i": 22
 },
 {
 "id": "xcorp-glaive-fc-v2-001065",
@@ -363,7 +386,8 @@
 "answer_after_result": true,
 "turns": 5,
 "call_turns": 2,
-"sha_off": "5bd9f0f8ce13bda8"
+"sha_off": "5bd9f0f8ce13bda8",
+"i": 23
 },
 {
 "id": "xcorp-glaive-fc-v2-002860",
@@ -373,7 +397,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "0275e1286cb1a30a"
+"sha_off": "0275e1286cb1a30a",
+"i": 24
 },
 {
 "id": "xcorp-glaive-fc-v2-001757",
@@ -383,7 +408,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "09df6b867559ce81"
+"sha_off": "09df6b867559ce81",
+"i": 25
 },
 {
 "id": "xcorp-glaive-fc-v2-000674",
@@ -393,7 +419,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "d7f384e45435b7b0"
+"sha_off": "d7f384e45435b7b0",
+"i": 26
 },
 {
 "id": "xcorp-glaive-fc-v2-000590",
@@ -403,7 +430,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "79c1569efa8b7bc6"
+"sha_off": "79c1569efa8b7bc6",
+"i": 27
 },
 {
 "id": "xcorp-glaive-fc-v2-003193",
@@ -413,7 +441,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "2ce0b0ee8d055d2f"
+"sha_off": "2ce0b0ee8d055d2f",
+"i": 28
 },
 {
 "id": "xcorp-glaive-fc-v2-003458",
@@ -423,7 +452,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 0,
-"sha_off": "8c52beb48d0db130"
+"sha_off": "8c52beb48d0db130",
+"i": 29
 },
 {
 "id": "xcorp-glaive-fc-v2-002397",
@@ -433,7 +463,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "114b9c8b27ecaf59"
+"sha_off": "114b9c8b27ecaf59",
+"i": 30
 },
 {
 "id": "xcorp-glaive-fc-v2-000736",
@@ -443,7 +474,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "380dd757b8cda513"
+"sha_off": "380dd757b8cda513",
+"i": 31
 },
 {
 "id": "xcorp-glaive-fc-v2-000223",
@@ -453,7 +485,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "bd97b4fa001eb4df"
+"sha_off": "bd97b4fa001eb4df",
+"i": 32
 },
 {
 "id": "xcorp-glaive-fc-v2-000984",
@@ -463,7 +496,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "d2c4ebbf4d1fc12c"
+"sha_off": "d2c4ebbf4d1fc12c",
+"i": 33
 },
 {
 "id": "xcorp-glaive-fc-v2-001582",
@@ -473,7 +507,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "f3236c7015fb2072"
+"sha_off": "f3236c7015fb2072",
+"i": 34
 },
 {
 "id": "xcorp-glaive-fc-v2-000632",
@@ -483,7 +518,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "86afc0aff3ce0c6d"
+"sha_off": "86afc0aff3ce0c6d",
+"i": 35
 },
 {
 "id": "xcorp-glaive-fc-v2-001256",
@@ -493,7 +529,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "cf5a8b6480062d61"
+"sha_off": "cf5a8b6480062d61",
+"i": 36
 },
 {
 "id": "xcorp-glaive-fc-v2-000155",
@@ -503,7 +540,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "6e86748aa787a13e"
+"sha_off": "6e86748aa787a13e",
+"i": 37
 },
 {
 "id": "xcorp-glaive-fc-v2-000784",
@@ -513,7 +551,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "d63c4b08fa75ca66"
+"sha_off": "d63c4b08fa75ca66",
+"i": 38
 },
 {
 "id": "xcorp-glaive-fc-v2-000927",
@@ -523,7 +562,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "2773a9623d0686d5"
+"sha_off": "2773a9623d0686d5",
+"i": 39
 },
 {
 "id": "xcorp-glaive-fc-v2-002743",
@@ -533,7 +573,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "97765ca45e6d11b8"
+"sha_off": "97765ca45e6d11b8",
+"i": 40
 },
 {
 "id": "xcorp-glaive-fc-v2-001924",
@@ -543,7 +584,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "bb5bd2cbf4bd53cc"
+"sha_off": "bb5bd2cbf4bd53cc",
+"i": 41
 },
 {
 "id": "xcorp-glaive-fc-v2-001590",
@@ -553,7 +595,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "af469bbab59e878c"
+"sha_off": "af469bbab59e878c",
+"i": 42
 },
 {
 "id": "xcorp-glaive-fc-v2-002227",
@@ -563,7 +606,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "b0a1301ef5c2694c"
+"sha_off": "b0a1301ef5c2694c",
+"i": 43
 },
 {
 "id": "xcorp-glaive-fc-v2-000722",
@@ -573,7 +617,8 @@
 "answer_after_result": true,
 "turns": 5,
 "call_turns": 2,
-"sha_off": "968f6b001b6d8d52"
+"sha_off": "968f6b001b6d8d52",
+"i": 44
 },
 {
 "id": "xcorp-glaive-fc-v2-003190",
@@ -583,7 +628,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "2125e6cef228eee3"
+"sha_off": "2125e6cef228eee3",
+"i": 45
 },
 {
 "id": "xcorp-glaive-fc-v2-001184",
@@ -593,7 +639,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "cf086485af95ed33"
+"sha_off": "cf086485af95ed33",
+"i": 46
 },
 {
 "id": "xcorp-glaive-fc-v2-002580",
@@ -603,7 +650,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "2c0b62c216b808a8"
+"sha_off": "2c0b62c216b808a8",
+"i": 47
 },
 {
 "id": "xcorp-glaive-fc-v2-001889",
@@ -613,7 +661,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "0e9ca4b30dd6cf25"
+"sha_off": "0e9ca4b30dd6cf25",
+"i": 48
 },
 {
 "id": "xcorp-glaive-fc-v2-001379",
@@ -623,7 +672,8 @@
 "answer_after_result": true,
 "turns": 6,
 "call_turns": 3,
-"sha_off": "afbad51592343557"
+"sha_off": "afbad51592343557",
+"i": 49
 },
 {
 "id": "xcorp-glaive-fc-v2-001956",
@@ -633,7 +683,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "a2f9fe1097a166bd"
+"sha_off": "a2f9fe1097a166bd",
+"i": 50
 },
 {
 "id": "xcorp-glaive-fc-v2-002065",
@@ -643,7 +694,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "9a6ae844daf78f00"
+"sha_off": "9a6ae844daf78f00",
+"i": 51
 },
 {
 "id": "xcorp-glaive-fc-v2-003320",
@@ -653,7 +705,8 @@
 "answer_after_result": true,
 "turns": 6,
 "call_turns": 2,
-"sha_off": "ab096655099f042c"
+"sha_off": "ab096655099f042c",
+"i": 52
 },
 {
 "id": "xcorp-glaive-fc-v2-002435",
@@ -663,7 +716,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "96d3fc405d9d4641"
+"sha_off": "96d3fc405d9d4641",
+"i": 53
 },
 {
 "id": "xcorp-glaive-fc-v2-000374",
@@ -673,7 +727,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "77a34fd7d4f43b2c"
+"sha_off": "77a34fd7d4f43b2c",
+"i": 54
 },
 {
 "id": "xcorp-glaive-fc-v2-000149",
@@ -683,7 +738,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "b1e4097bae1e5f77"
+"sha_off": "b1e4097bae1e5f77",
+"i": 55
 },
 {
 "id": "xcorp-glaive-fc-v2-002659",
@@ -693,7 +749,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "4218186c45664cee"
+"sha_off": "4218186c45664cee",
+"i": 56
 },
 {
 "id": "xcorp-glaive-fc-v2-003103",
@@ -703,7 +760,8 @@
 "answer_after_result": true,
 "turns": 5,
 "call_turns": 2,
-"sha_off": "ee8bd2ce9b262548"
+"sha_off": "ee8bd2ce9b262548",
+"i": 57
 },
 {
 "id": "xcorp-glaive-fc-v2-002177",
@@ -713,7 +771,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "f025594e9e542dd8"
+"sha_off": "f025594e9e542dd8",
+"i": 58
 },
 {
 "id": "xcorp-glaive-fc-v2-003371",
@@ -723,7 +782,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "bef5b7674f4f4a6e"
+"sha_off": "bef5b7674f4f4a6e",
+"i": 59
 },
 {
 "id": "xcorp-glaive-fc-v2-000911",
@@ -733,7 +793,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "b1530c7760097226"
+"sha_off": "b1530c7760097226",
+"i": 60
 },
 {
 "id": "xcorp-glaive-fc-v2-002522",
@@ -743,7 +804,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "e6d83f05a7cc9831"
+"sha_off": "e6d83f05a7cc9831",
+"i": 61
 },
 {
 "id": "xcorp-glaive-fc-v2-002076",
@@ -753,7 +815,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "01044142b143fc1c"
+"sha_off": "01044142b143fc1c",
+"i": 62
 },
 {
 "id": "xcorp-glaive-fc-v2-000482",
@@ -763,7 +826,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "e969bbc0ae8f4a85"
+"sha_off": "e969bbc0ae8f4a85",
+"i": 63
 },
 {
 "id": "xcorp-glaive-fc-v2-002752",
@@ -773,7 +837,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 1,
-"sha_off": "af1b0ac9f2751f1d"
+"sha_off": "af1b0ac9f2751f1d",
+"i": 64
 },
 {
 "id": "xcorp-glaive-fc-v2-003419",
@@ -783,7 +848,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "ce7cb315b19b7b7b"
+"sha_off": "ce7cb315b19b7b7b",
+"i": 65
 },
 {
 "id": "xcorp-glaive-fc-v2-002656",
@@ -793,7 +859,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "cd5452293e99fe5d"
+"sha_off": "cd5452293e99fe5d",
+"i": 66
 },
 {
 "id": "xcorp-glaive-fc-v2-001149",
@@ -803,7 +870,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "752497829af68f8a"
+"sha_off": "752497829af68f8a",
+"i": 67
 },
 {
 "id": "xcorp-glaive-fc-v2-003353",
@@ -813,7 +881,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "5084ec8e5b2e0de4"
+"sha_off": "5084ec8e5b2e0de4",
+"i": 68
 },
 {
 "id": "xcorp-glaive-fc-v2-000137",
@@ -823,7 +892,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "610ac84dc43602d5"
+"sha_off": "610ac84dc43602d5",
+"i": 69
 },
 {
 "id": "xcorp-glaive-fc-v2-001274",
@@ -833,7 +903,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "190f18c287a5b45f"
+"sha_off": "190f18c287a5b45f",
+"i": 70
 },
 {
 "id": "xcorp-glaive-fc-v2-002895",
@@ -843,7 +914,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "45eee7cd145a181c"
+"sha_off": "45eee7cd145a181c",
+"i": 71
 },
 {
 "id": "xcorp-glaive-fc-v2-002626",
@@ -853,7 +925,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "4c29786f1c4df76d"
+"sha_off": "4c29786f1c4df76d",
+"i": 72
 },
 {
 "id": "xcorp-glaive-fc-v2-001706",
@@ -863,7 +936,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "fe7cf279f07b5a73"
+"sha_off": "fe7cf279f07b5a73",
+"i": 73
 },
 {
 "id": "xcorp-glaive-fc-v2-002432",
@@ -873,7 +947,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "9566f5c26fb5fd88"
+"sha_off": "9566f5c26fb5fd88",
+"i": 74
 },
 {
 "id": "xcorp-glaive-fc-v2-001981",
@@ -883,7 +958,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "18ed742d0914be06"
+"sha_off": "18ed742d0914be06",
+"i": 75
 },
 {
 "id": "xcorp-glaive-fc-v2-000880",
@@ -893,7 +969,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "858e8b20ed5ea199"
+"sha_off": "858e8b20ed5ea199",
+"i": 76
 },
 {
 "id": "xcorp-glaive-fc-v2-000655",
@@ -903,7 +980,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "7d73df45bb7696ea"
+"sha_off": "7d73df45bb7696ea",
+"i": 77
 },
 {
 "id": "xcorp-glaive-fc-v2-000730",
@@ -913,7 +991,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "68401c743c5b09a5"
+"sha_off": "68401c743c5b09a5",
+"i": 78
 },
 {
 "id": "xcorp-glaive-fc-v2-001909",
@@ -923,7 +1002,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "377497c3df1ac737"
+"sha_off": "377497c3df1ac737",
+"i": 79
 },
 {
 "id": "xcorp-glaive-fc-v2-002620",
@@ -933,7 +1013,8 @@
 "answer_after_result": true,
 "turns": 5,
 "call_turns": 2,
-"sha_off": "df2da4f229a6022b"
+"sha_off": "df2da4f229a6022b",
+"i": 80
 },
 {
 "id": "xcorp-glaive-fc-v2-002629",
@@ -943,7 +1024,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "af0d3d68e9dd3fc2"
+"sha_off": "af0d3d68e9dd3fc2",
+"i": 81
 },
 {
 "id": "xcorp-glaive-fc-v2-001593",
@@ -953,7 +1035,8 @@
 "answer_after_result": true,
 "turns": 5,
 "call_turns": 2,
-"sha_off": "3c543f4e91ab79a7"
+"sha_off": "3c543f4e91ab79a7",
+"i": 82
 },
 {
 "id": "xcorp-glaive-fc-v2-001689",
@@ -963,7 +1046,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "671e687e6d74273a"
+"sha_off": "671e687e6d74273a",
+"i": 83
 },
 {
 "id": "xcorp-glaive-fc-v2-000445",
@@ -973,7 +1057,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "02b711ccd1443682"
+"sha_off": "02b711ccd1443682",
+"i": 84
 },
 {
 "id": "xcorp-glaive-fc-v2-001835",
@@ -983,7 +1068,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "cdb40d46f167dcd7"
+"sha_off": "cdb40d46f167dcd7",
+"i": 85
 },
 {
 "id": "xcorp-glaive-fc-v2-001674",
@@ -993,7 +1079,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "519e568dbbe211d8"
+"sha_off": "519e568dbbe211d8",
+"i": 86
 },
 {
 "id": "xcorp-glaive-fc-v2-001796",
@@ -1003,7 +1090,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "89248f95cae604dd"
+"sha_off": "89248f95cae604dd",
+"i": 87
 },
 {
 "id": "xcorp-glaive-fc-v2-002176",
@@ -1013,7 +1101,8 @@
 "answer_after_result": true,
 "turns": 7,
 "call_turns": 2,
-"sha_off": "18150f7fbeb42e21"
+"sha_off": "18150f7fbeb42e21",
+"i": 88
 },
 {
 "id": "xcorp-glaive-fc-v2-001842",
@@ -1023,7 +1112,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "98e28435989f48e9"
+"sha_off": "98e28435989f48e9",
+"i": 89
 },
 {
 "id": "xcorp-glaive-fc-v2-000406",
@@ -1033,7 +1123,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "c4a45163fa7b7408"
+"sha_off": "c4a45163fa7b7408",
+"i": 90
 },
 {
 "id": "xcorp-glaive-fc-v2-003352",
@@ -1043,7 +1134,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "b5b8a475fe6e6867"
+"sha_off": "b5b8a475fe6e6867",
+"i": 91
 },
 {
 "id": "xcorp-glaive-fc-v2-002338",
@@ -1053,7 +1145,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "f3f6ca8b49f0777b"
+"sha_off": "f3f6ca8b49f0777b",
+"i": 92
 },
 {
 "id": "xcorp-glaive-fc-v2-003399",
@@ -1063,7 +1156,8 @@
 "answer_after_result": true,
 "turns": 5,
 "call_turns": 2,
-"sha_off": "2d513ac2a05b0dcf"
+"sha_off": "2d513ac2a05b0dcf",
+"i": 93
 },
 {
 "id": "xcorp-glaive-fc-v2-002041",
@@ -1073,7 +1167,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "2ac61fda7095f044"
+"sha_off": "2ac61fda7095f044",
+"i": 94
 },
 {
 "id": "xcorp-glaive-fc-v2-002408",
@@ -1083,7 +1178,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "a1670e31e9610757"
+"sha_off": "a1670e31e9610757",
+"i": 95
 },
 {
 "id": "xcorp-glaive-fc-v2-001811",
@@ -1093,7 +1189,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "a395c42bf347d78b"
+"sha_off": "a395c42bf347d78b",
+"i": 96
 },
 {
 "id": "xcorp-glaive-fc-v2-002318",
@@ -1103,7 +1200,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "7b942493d39d6ced"
+"sha_off": "7b942493d39d6ced",
+"i": 97
 },
 {
 "id": "xcorp-glaive-fc-v2-000665",
@@ -1113,7 +1211,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "ddd259fd47b580ec"
+"sha_off": "ddd259fd47b580ec",
+"i": 98
 },
 {
 "id": "xcorp-glaive-fc-v2-002174",
@@ -1123,7 +1222,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "2fec289db1d8aa25"
+"sha_off": "2fec289db1d8aa25",
+"i": 99
 },
 {
 "id": "xcorp-glaive-fc-v2-000729",
@@ -1133,7 +1233,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "ded82811afaa4387"
+"sha_off": "ded82811afaa4387",
+"i": 100
 },
 {
 "id": "xcorp-glaive-fc-v2-000162",
@@ -1143,7 +1244,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "5797f132c82c8643"
+"sha_off": "5797f132c82c8643",
+"i": 101
 },
 {
 "id": "xcorp-glaive-fc-v2-001395",
@@ -1153,7 +1255,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "47efad9585e10a62"
+"sha_off": "47efad9585e10a62",
+"i": 102
 },
 {
 "id": "xcorp-glaive-fc-v2-002097",
@@ -1163,7 +1266,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "3f9589d18ca75391"
+"sha_off": "3f9589d18ca75391",
+"i": 103
 },
 {
 "id": "xcorp-glaive-fc-v2-002424",
@@ -1173,7 +1277,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "c57d4c6b16169de7"
+"sha_off": "c57d4c6b16169de7",
+"i": 104
 },
 {
 "id": "xcorp-glaive-fc-v2-002274",
@@ -1183,7 +1288,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "93ec72438ced9074"
+"sha_off": "93ec72438ced9074",
+"i": 105
 },
 {
 "id": "xcorp-glaive-fc-v2-001190",
@@ -1193,7 +1299,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "e5795544e049b303"
+"sha_off": "e5795544e049b303",
+"i": 106
 },
 {
 "id": "xcorp-glaive-fc-v2-001853",
@@ -1203,7 +1310,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "f635b42ddbcda3ac"
+"sha_off": "f635b42ddbcda3ac",
+"i": 107
 },
 {
 "id": "xcorp-glaive-fc-v2-000502",
@@ -1213,7 +1321,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "2c09a2797f664cbf"
+"sha_off": "2c09a2797f664cbf",
+"i": 108
 },
 {
 "id": "xcorp-glaive-fc-v2-002938",
@@ -1223,7 +1332,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "225e421e0c1cf527"
+"sha_off": "225e421e0c1cf527",
+"i": 109
 },
 {
 "id": "xcorp-glaive-fc-v2-002414",
@@ -1233,7 +1343,8 @@
 "answer_after_result": true,
 "turns": 5,
 "call_turns": 2,
-"sha_off": "badaa2b856a8252a"
+"sha_off": "badaa2b856a8252a",
+"i": 110
 },
 {
 "id": "xcorp-glaive-fc-v2-000954",
@@ -1243,7 +1354,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "d44bf9533ec54e10"
+"sha_off": "d44bf9533ec54e10",
+"i": 111
 },
 {
 "id": "xcorp-glaive-fc-v2-001446",
@@ -1253,7 +1365,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "7df00858a105a21e"
+"sha_off": "7df00858a105a21e",
+"i": 112
 },
 {
 "id": "xcorp-glaive-fc-v2-000853",
@@ -1263,7 +1376,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "f1184a47ca8e86f7"
+"sha_off": "f1184a47ca8e86f7",
+"i": 113
 },
 {
 "id": "xcorp-glaive-fc-v2-003329",
@@ -1273,7 +1387,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "5b9acb5e9525562f"
+"sha_off": "5b9acb5e9525562f",
+"i": 114
 },
 {
 "id": "xcorp-glaive-fc-v2-002246",
@@ -1283,7 +1398,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "e4cceb87c3bc9fb1"
+"sha_off": "e4cceb87c3bc9fb1",
+"i": 115
 },
 {
 "id": "xcorp-glaive-fc-v2-000258",
@@ -1293,7 +1409,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "0386dfd0b89bb9fa"
+"sha_off": "0386dfd0b89bb9fa",
+"i": 116
 },
 {
 "id": "xcorp-glaive-fc-v2-001865",
@@ -1303,7 +1420,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "054c1a486fa15ed9"
+"sha_off": "054c1a486fa15ed9",
+"i": 117
 },
 {
 "id": "xcorp-glaive-fc-v2-002465",
@@ -1313,7 +1431,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "97446f2fdc9ba7b3"
+"sha_off": "97446f2fdc9ba7b3",
+"i": 118
 },
 {
 "id": "xcorp-glaive-fc-v2-000037",
@@ -1323,7 +1442,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "7573a7c10c925a78"
+"sha_off": "7573a7c10c925a78",
+"i": 119
 },
 {
 "id": "xcorp-glaive-fc-v2-000691",
@@ -1333,7 +1453,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "1124de06b3dc6252"
+"sha_off": "1124de06b3dc6252",
+"i": 120
 },
 {
 "id": "xcorp-glaive-fc-v2-003422",
@@ -1343,7 +1464,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "c716d20cc00a5f7e"
+"sha_off": "c716d20cc00a5f7e",
+"i": 121
 },
 {
 "id": "xcorp-glaive-fc-v2-000832",
@@ -1353,7 +1475,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "b9583af515b01970"
+"sha_off": "b9583af515b01970",
+"i": 122
 },
 {
 "id": "xcorp-glaive-fc-v2-000772",
@@ -1363,7 +1486,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "f4d309d7dc578716"
+"sha_off": "f4d309d7dc578716",
+"i": 123
 },
 {
 "id": "xcorp-glaive-fc-v2-001602",
@@ -1373,7 +1497,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "703545a7f86531e0"
+"sha_off": "703545a7f86531e0",
+"i": 124
 },
 {
 "id": "xcorp-glaive-fc-v2-002393",
@@ -1383,7 +1508,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "f2126e31d306683e"
+"sha_off": "f2126e31d306683e",
+"i": 125
 },
 {
 "id": "xcorp-glaive-fc-v2-002742",
@@ -1393,7 +1519,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "478303ec6e458015"
+"sha_off": "478303ec6e458015",
+"i": 126
 },
 {
 "id": "xcorp-glaive-fc-v2-002531",
@@ -1403,7 +1530,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "c62b132647fe0239"
+"sha_off": "c62b132647fe0239",
+"i": 127
 },
 {
 "id": "xcorp-glaive-fc-v2-003245",
@@ -1413,7 +1541,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "f175da9ead919460"
+"sha_off": "f175da9ead919460",
+"i": 128
 },
 {
 "id": "xcorp-glaive-fc-v2-000025",
@@ -1423,7 +1552,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "5fc824418817ebd9"
+"sha_off": "5fc824418817ebd9",
+"i": 129
 },
 {
 "id": "xcorp-glaive-fc-v2-001728",
@@ -1433,7 +1563,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "aca3a90f39359e0b"
+"sha_off": "aca3a90f39359e0b",
+"i": 130
 },
 {
 "id": "xcorp-glaive-fc-v2-002736",
@@ -1443,7 +1574,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 0,
-"sha_off": "4259c1c1112b44f6"
+"sha_off": "4259c1c1112b44f6",
+"i": 131
 },
 {
 "id": "xcorp-glaive-fc-v2-002524",
@@ -1453,7 +1585,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "8116ec8a561ee954"
+"sha_off": "8116ec8a561ee954",
+"i": 132
 },
 {
 "id": "xcorp-glaive-fc-v2-001348",
@@ -1463,7 +1596,8 @@
 "answer_after_result": true,
 "turns": 5,
 "call_turns": 2,
-"sha_off": "cf54655c387325c4"
+"sha_off": "cf54655c387325c4",
+"i": 133
 },
 {
 "id": "xcorp-glaive-fc-v2-002028",
@@ -1473,7 +1607,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 0,
-"sha_off": "271b04a3b86ca96b"
+"sha_off": "271b04a3b86ca96b",
+"i": 134
 },
 {
 "id": "xcorp-glaive-fc-v2-002685",
@@ -1483,7 +1618,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "ba04cba23691d1cc"
+"sha_off": "ba04cba23691d1cc",
+"i": 135
 },
 {
 "id": "xcorp-glaive-fc-v2-001945",
@@ -1493,7 +1629,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "5e71207a3c1ed7db"
+"sha_off": "5e71207a3c1ed7db",
+"i": 136
 },
 {
 "id": "xcorp-glaive-fc-v2-000644",
@@ -1503,7 +1640,8 @@
 "answer_after_result": true,
 "turns": 5,
 "call_turns": 2,
-"sha_off": "8ee29c602b16263a"
+"sha_off": "8ee29c602b16263a",
+"i": 137
 },
 {
 "id": "xcorp-glaive-fc-v2-003186",
@@ -1513,7 +1651,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "708b1632523481e5"
+"sha_off": "708b1632523481e5",
+"i": 138
 },
 {
 "id": "xcorp-glaive-fc-v2-002803",
@@ -1523,7 +1662,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "bc97205bcdde56e5"
+"sha_off": "bc97205bcdde56e5",
+"i": 139
 },
 {
 "id": "xcorp-glaive-fc-v2-003151",
@@ -1533,7 +1673,8 @@
 "answer_after_result": true,
 "turns": 5,
 "call_turns": 2,
-"sha_off": "43983fd197391899"
+"sha_off": "43983fd197391899",
+"i": 140
 },
 {
 "id": "xcorp-glaive-fc-v2-002266",
@@ -1543,7 +1684,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "b2e62ea063d0c933"
+"sha_off": "b2e62ea063d0c933",
+"i": 141
 },
 {
 "id": "xcorp-glaive-fc-v2-000570",
@@ -1553,7 +1695,8 @@
 "answer_after_result": true,
 "turns": 6,
 "call_turns": 2,
-"sha_off": "99a2bd76110950de"
+"sha_off": "99a2bd76110950de",
+"i": 142
 },
 {
 "id": "xcorp-glaive-fc-v2-002618",
@@ -1563,7 +1706,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "d6ec344952112dae"
+"sha_off": "d6ec344952112dae",
+"i": 143
 },
 {
 "id": "xcorp-glaive-fc-v2-000750",
@@ -1573,7 +1717,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "1dddbe1982c30e45"
+"sha_off": "1dddbe1982c30e45",
+"i": 144
 },
 {
 "id": "xcorp-glaive-fc-v2-002429",
@@ -1583,7 +1728,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "5e09ddb45220f9b0"
+"sha_off": "5e09ddb45220f9b0",
+"i": 145
 },
 {
 "id": "xcorp-glaive-fc-v2-001400",
@@ -1593,7 +1739,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "45a4dc64b797d6e2"
+"sha_off": "45a4dc64b797d6e2",
+"i": 146
 },
 {
 "id": "xcorp-glaive-fc-v2-000831",
@@ -1603,7 +1750,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "8305a2cc08e6428d"
+"sha_off": "8305a2cc08e6428d",
+"i": 147
 },
 {
 "id": "xcorp-glaive-fc-v2-002555",
@@ -1613,7 +1761,8 @@
 "answer_after_result": true,
 "turns": 5,
 "call_turns": 2,
-"sha_off": "b5c144ef11884089"
+"sha_off": "b5c144ef11884089",
+"i": 148
 },
 {
 "id": "xcorp-glaive-fc-v2-002692",
@@ -1623,11 +1772,13 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "cedda16727d3edd2"
+"sha_off": "cedda16727d3edd2",
+"i": 149
 }
 ],
 "uses": [],
-"render": "enable_thinking=false"
+"render": "enable_thinking=false",
+"gold_dir": "box2:/hero/q27/w506/off491/golden"
 },
 "glaive-judge1": {
 "source": "glaive",
@@ -1641,7 +1792,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "e4b6f0ada11c0d20"
+"sha_off": "e4b6f0ada11c0d20",
+"i": 150
 },
 {
 "id": "xcorp-glaive-fc-v2-002597",
@@ -1651,7 +1803,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "f8bbcbf93fdad72f"
+"sha_off": "f8bbcbf93fdad72f",
+"i": 151
 },
 {
 "id": "xcorp-glaive-fc-v2-001975",
@@ -1661,7 +1814,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "10d67a231110314d"
+"sha_off": "10d67a231110314d",
+"i": 152
 },
 {
 "id": "xcorp-glaive-fc-v2-003239",
@@ -1671,7 +1825,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "db28e42f5b676148"
+"sha_off": "db28e42f5b676148",
+"i": 153
 },
 {
 "id": "xcorp-glaive-fc-v2-002647",
@@ -1681,7 +1836,8 @@
 "answer_after_result": true,
 "turns": 5,
 "call_turns": 2,
-"sha_off": "b5d962062f008313"
+"sha_off": "b5d962062f008313",
+"i": 154
 },
 {
 "id": "xcorp-glaive-fc-v2-000612",
@@ -1691,7 +1847,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "33569906b1aa0521"
+"sha_off": "33569906b1aa0521",
+"i": 155
 },
 {
 "id": "xcorp-glaive-fc-v2-000088",
@@ -1701,7 +1858,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "6fd459cf2716da99"
+"sha_off": "6fd459cf2716da99",
+"i": 156
 },
 {
 "id": "xcorp-glaive-fc-v2-003356",
@@ -1711,7 +1869,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "1fb80824448ad38b"
+"sha_off": "1fb80824448ad38b",
+"i": 157
 },
 {
 "id": "xcorp-glaive-fc-v2-002247",
@@ -1721,7 +1880,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "f4426ab7e6b6550a"
+"sha_off": "f4426ab7e6b6550a",
+"i": 158
 },
 {
 "id": "xcorp-glaive-fc-v2-002298",
@@ -1731,7 +1891,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "efd2ea2188dcd7f7"
+"sha_off": "efd2ea2188dcd7f7",
+"i": 159
 },
 {
 "id": "xcorp-glaive-fc-v2-002973",
@@ -1741,7 +1902,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "c634c6a2329a1fe3"
+"sha_off": "c634c6a2329a1fe3",
+"i": 160
 },
 {
 "id": "xcorp-glaive-fc-v2-000745",
@@ -1751,7 +1913,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "b7fbc65ddca6457a"
+"sha_off": "b7fbc65ddca6457a",
+"i": 161
 },
 {
 "id": "xcorp-glaive-fc-v2-002320",
@@ -1761,7 +1924,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "cefc0f7c112febf4"
+"sha_off": "cefc0f7c112febf4",
+"i": 162
 },
 {
 "id": "xcorp-glaive-fc-v2-002252",
@@ -1771,7 +1935,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "cbc750cf347352e4"
+"sha_off": "cbc750cf347352e4",
+"i": 163
 },
 {
 "id": "xcorp-glaive-fc-v2-001545",
@@ -1781,7 +1946,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "480ed449dca0caf6"
+"sha_off": "480ed449dca0caf6",
+"i": 164
 },
 {
 "id": "xcorp-glaive-fc-v2-001338",
@@ -1791,7 +1957,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "db81f9b730504203"
+"sha_off": "db81f9b730504203",
+"i": 165
 },
 {
 "id": "xcorp-glaive-fc-v2-001966",
@@ -1801,7 +1968,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "155f7687fbdf2dcd"
+"sha_off": "155f7687fbdf2dcd",
+"i": 166
 },
 {
 "id": "xcorp-glaive-fc-v2-003089",
@@ -1811,7 +1979,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "0feb3302313181b8"
+"sha_off": "0feb3302313181b8",
+"i": 167
 },
 {
 "id": "xcorp-glaive-fc-v2-003204",
@@ -1821,7 +1990,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "209fd81607d7b637"
+"sha_off": "209fd81607d7b637",
+"i": 168
 },
 {
 "id": "xcorp-glaive-fc-v2-003348",
@@ -1831,7 +2001,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "7f120484384af89b"
+"sha_off": "7f120484384af89b",
+"i": 169
 },
 {
 "id": "xcorp-glaive-fc-v2-001478",
@@ -1841,7 +2012,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "4fd9b43d9afb9cef"
+"sha_off": "4fd9b43d9afb9cef",
+"i": 170
 },
 {
 "id": "xcorp-glaive-fc-v2-001113",
@@ -1851,7 +2023,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "caac4372523f7d0f"
+"sha_off": "caac4372523f7d0f",
+"i": 171
 },
 {
 "id": "xcorp-glaive-fc-v2-001146",
@@ -1861,7 +2034,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "e8b4c453004ba27a"
+"sha_off": "e8b4c453004ba27a",
+"i": 172
 },
 {
 "id": "xcorp-glaive-fc-v2-001344",
@@ -1871,7 +2045,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "6f59185e3a6c5d1e"
+"sha_off": "6f59185e3a6c5d1e",
+"i": 173
 },
 {
 "id": "xcorp-glaive-fc-v2-000936",
@@ -1881,7 +2056,8 @@
 "answer_after_result": true,
 "turns": 5,
 "call_turns": 2,
-"sha_off": "12f3c158d5cfb7c2"
+"sha_off": "12f3c158d5cfb7c2",
+"i": 174
 },
 {
 "id": "xcorp-glaive-fc-v2-001657",
@@ -1891,7 +2067,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "a6ca0aec7b442bb2"
+"sha_off": "a6ca0aec7b442bb2",
+"i": 175
 },
 {
 "id": "xcorp-glaive-fc-v2-001018",
@@ -1901,7 +2078,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "cd5bdf1ff7d8c334"
+"sha_off": "cd5bdf1ff7d8c334",
+"i": 176
 },
 {
 "id": "xcorp-glaive-fc-v2-001133",
@@ -1911,7 +2089,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "cf5e19c96d833d93"
+"sha_off": "cf5e19c96d833d93",
+"i": 177
 },
 {
 "id": "xcorp-glaive-fc-v2-002541",
@@ -1921,7 +2100,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "b88fec9294fd58b9"
+"sha_off": "b88fec9294fd58b9",
+"i": 178
 },
 {
 "id": "xcorp-glaive-fc-v2-001507",
@@ -1931,7 +2111,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "0fb86d87dbcdd51c"
+"sha_off": "0fb86d87dbcdd51c",
+"i": 179
 },
 {
 "id": "xcorp-glaive-fc-v2-001381",
@@ -1941,7 +2122,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "9a25eab69753e499"
+"sha_off": "9a25eab69753e499",
+"i": 180
 },
 {
 "id": "xcorp-glaive-fc-v2-000459",
@@ -1951,7 +2133,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "c847e48a24e9513b"
+"sha_off": "c847e48a24e9513b",
+"i": 181
 },
 {
 "id": "xcorp-glaive-fc-v2-000247",
@@ -1961,7 +2144,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "950e53f777c29263"
+"sha_off": "950e53f777c29263",
+"i": 182
 },
 {
 "id": "xcorp-glaive-fc-v2-001785",
@@ -1971,7 +2155,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "4e6c457b19722db0"
+"sha_off": "4e6c457b19722db0",
+"i": 183
 },
 {
 "id": "xcorp-glaive-fc-v2-002950",
@@ -1981,7 +2166,8 @@
 "answer_after_result": true,
 "turns": 5,
 "call_turns": 2,
-"sha_off": "2eef7709f2f3867a"
+"sha_off": "2eef7709f2f3867a",
+"i": 184
 },
 {
 "id": "xcorp-glaive-fc-v2-003136",
@@ -1991,7 +2177,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "687cffabcf91390f"
+"sha_off": "687cffabcf91390f",
+"i": 185
 },
 {
 "id": "xcorp-glaive-fc-v2-000770",
@@ -2001,7 +2188,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "f44cab888b423d3c"
+"sha_off": "f44cab888b423d3c",
+"i": 186
 },
 {
 "id": "xcorp-glaive-fc-v2-001308",
@@ -2011,7 +2199,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "589023490de5adf2"
+"sha_off": "589023490de5adf2",
+"i": 187
 },
 {
 "id": "xcorp-glaive-fc-v2-002864",
@@ -2021,7 +2210,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "256debaef53c8c2f"
+"sha_off": "256debaef53c8c2f",
+"i": 188
 },
 {
 "id": "xcorp-glaive-fc-v2-001844",
@@ -2031,7 +2221,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "14d0d8d3d1f66bde"
+"sha_off": "14d0d8d3d1f66bde",
+"i": 189
 },
 {
 "id": "xcorp-glaive-fc-v2-002394",
@@ -2041,7 +2232,8 @@
 "answer_after_result": true,
 "turns": 5,
 "call_turns": 2,
-"sha_off": "0475902fcc6c423e"
+"sha_off": "0475902fcc6c423e",
+"i": 190
 },
 {
 "id": "xcorp-glaive-fc-v2-000437",
@@ -2051,7 +2243,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "a16ddb32e94f78e2"
+"sha_off": "a16ddb32e94f78e2",
+"i": 191
 },
 {
 "id": "xcorp-glaive-fc-v2-001957",
@@ -2061,7 +2254,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "7bdb82f1aeeab2be"
+"sha_off": "7bdb82f1aeeab2be",
+"i": 192
 },
 {
 "id": "xcorp-glaive-fc-v2-001861",
@@ -2071,7 +2265,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "afe8907a6e5ec86b"
+"sha_off": "afe8907a6e5ec86b",
+"i": 193
 },
 {
 "id": "xcorp-glaive-fc-v2-000856",
@@ -2081,7 +2276,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "db5813e4bfbcacae"
+"sha_off": "db5813e4bfbcacae",
+"i": 194
 },
 {
 "id": "xcorp-glaive-fc-v2-000524",
@@ -2091,7 +2287,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "3153ef360aa1c1a5"
+"sha_off": "3153ef360aa1c1a5",
+"i": 195
 },
 {
 "id": "xcorp-glaive-fc-v2-003375",
@@ -2101,7 +2298,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "5e8798dbc7ebca3b"
+"sha_off": "5e8798dbc7ebca3b",
+"i": 196
 },
 {
 "id": "xcorp-glaive-fc-v2-003052",
@@ -2111,7 +2309,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "6ee89f5dc217e1a0"
+"sha_off": "6ee89f5dc217e1a0",
+"i": 197
 },
 {
 "id": "xcorp-glaive-fc-v2-002921",
@@ -2121,7 +2320,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "5143b3f2cd7b66c6"
+"sha_off": "5143b3f2cd7b66c6",
+"i": 198
 },
 {
 "id": "xcorp-glaive-fc-v2-001322",
@@ -2131,7 +2331,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "873acaf32e342bc1"
+"sha_off": "873acaf32e342bc1",
+"i": 199
 },
 {
 "id": "xcorp-glaive-fc-v2-002040",
@@ -2141,7 +2342,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 0,
-"sha_off": "7ddd784130f6d301"
+"sha_off": "7ddd784130f6d301",
+"i": 200
 },
 {
 "id": "xcorp-glaive-fc-v2-000361",
@@ -2151,7 +2353,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "66b011c511062aa7"
+"sha_off": "66b011c511062aa7",
+"i": 201
 },
 {
 "id": "xcorp-glaive-fc-v2-000701",
@@ -2161,7 +2364,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "b8d3993eefeaefa6"
+"sha_off": "b8d3993eefeaefa6",
+"i": 202
 },
 {
 "id": "xcorp-glaive-fc-v2-003025",
@@ -2171,7 +2375,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "875f6fe97476c263"
+"sha_off": "875f6fe97476c263",
+"i": 203
 },
 {
 "id": "xcorp-glaive-fc-v2-001884",
@@ -2181,7 +2386,8 @@
 "answer_after_result": true,
 "turns": 5,
 "call_turns": 2,
-"sha_off": "422e1c7a132f9874"
+"sha_off": "422e1c7a132f9874",
+"i": 204
 },
 {
 "id": "xcorp-glaive-fc-v2-002971",
@@ -2191,7 +2397,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "da1c57a7c976dcab"
+"sha_off": "da1c57a7c976dcab",
+"i": 205
 },
 {
 "id": "xcorp-glaive-fc-v2-000342",
@@ -2201,7 +2408,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 0,
-"sha_off": "dea35dd41cf5b388"
+"sha_off": "dea35dd41cf5b388",
+"i": 206
 },
 {
 "id": "xcorp-glaive-fc-v2-000793",
@@ -2211,7 +2419,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 0,
-"sha_off": "370eb9bc7f808234"
+"sha_off": "370eb9bc7f808234",
+"i": 207
 },
 {
 "id": "xcorp-glaive-fc-v2-002714",
@@ -2221,7 +2430,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "5d02452f73830cb3"
+"sha_off": "5d02452f73830cb3",
+"i": 208
 },
 {
 "id": "xcorp-glaive-fc-v2-001667",
@@ -2231,7 +2441,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "521ad35d6186b5f6"
+"sha_off": "521ad35d6186b5f6",
+"i": 209
 },
 {
 "id": "xcorp-glaive-fc-v2-001611",
@@ -2241,7 +2452,8 @@
 "answer_after_result": true,
 "turns": 5,
 "call_turns": 2,
-"sha_off": "fb9e57da8bc60d68"
+"sha_off": "fb9e57da8bc60d68",
+"i": 210
 },
 {
 "id": "xcorp-glaive-fc-v2-002992",
@@ -2251,7 +2463,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "49d17938d9154e58"
+"sha_off": "49d17938d9154e58",
+"i": 211
 },
 {
 "id": "xcorp-glaive-fc-v2-001420",
@@ -2261,7 +2474,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "268f888e9e70a6e0"
+"sha_off": "268f888e9e70a6e0",
+"i": 212
 },
 {
 "id": "xcorp-glaive-fc-v2-001352",
@@ -2271,7 +2485,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "341e71b106220ae3"
+"sha_off": "341e71b106220ae3",
+"i": 213
 },
 {
 "id": "xcorp-glaive-fc-v2-002795",
@@ -2281,7 +2496,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "382362ea1118bca5"
+"sha_off": "382362ea1118bca5",
+"i": 214
 },
 {
 "id": "xcorp-glaive-fc-v2-001870",
@@ -2291,7 +2507,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "c525e243fee546a6"
+"sha_off": "c525e243fee546a6",
+"i": 215
 },
 {
 "id": "xcorp-glaive-fc-v2-002366",
@@ -2301,7 +2518,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "e2c220408ac44d96"
+"sha_off": "e2c220408ac44d96",
+"i": 216
 },
 {
 "id": "xcorp-glaive-fc-v2-002219",
@@ -2311,7 +2529,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "d3d81f3105544bb6"
+"sha_off": "d3d81f3105544bb6",
+"i": 217
 },
 {
 "id": "xcorp-glaive-fc-v2-002817",
@@ -2321,7 +2540,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "2910e55a708a11b2"
+"sha_off": "2910e55a708a11b2",
+"i": 218
 },
 {
 "id": "xcorp-glaive-fc-v2-000499",
@@ -2331,7 +2551,8 @@
 "answer_after_result": true,
 "turns": 5,
 "call_turns": 2,
-"sha_off": "73ef444b9ca52ef4"
+"sha_off": "73ef444b9ca52ef4",
+"i": 219
 },
 {
 "id": "xcorp-glaive-fc-v2-002324",
@@ -2341,7 +2562,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "c28e305d005f029f"
+"sha_off": "c28e305d005f029f",
+"i": 220
 },
 {
 "id": "xcorp-glaive-fc-v2-001010",
@@ -2351,7 +2573,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "7d052d4577b370b0"
+"sha_off": "7d052d4577b370b0",
+"i": 221
 },
 {
 "id": "xcorp-glaive-fc-v2-003402",
@@ -2361,7 +2584,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "fa808d575d7d08b8"
+"sha_off": "fa808d575d7d08b8",
+"i": 222
 },
 {
 "id": "xcorp-glaive-fc-v2-002800",
@@ -2371,7 +2595,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "76bc254c18506538"
+"sha_off": "76bc254c18506538",
+"i": 223
 },
 {
 "id": "xcorp-glaive-fc-v2-003286",
@@ -2381,7 +2606,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "b20ac30cca3e0585"
+"sha_off": "b20ac30cca3e0585",
+"i": 224
 },
 {
 "id": "xcorp-glaive-fc-v2-002876",
@@ -2391,7 +2617,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "acab80f95b78e036"
+"sha_off": "acab80f95b78e036",
+"i": 225
 },
 {
 "id": "xcorp-glaive-fc-v2-002437",
@@ -2401,7 +2628,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "1d042f1eb6637d0a"
+"sha_off": "1d042f1eb6637d0a",
+"i": 226
 },
 {
 "id": "xcorp-glaive-fc-v2-002970",
@@ -2411,7 +2639,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "c4b62882309eb7cf"
+"sha_off": "c4b62882309eb7cf",
+"i": 227
 },
 {
 "id": "xcorp-glaive-fc-v2-001632",
@@ -2421,7 +2650,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "75b9e9a1afc74da5"
+"sha_off": "75b9e9a1afc74da5",
+"i": 228
 },
 {
 "id": "xcorp-glaive-fc-v2-002051",
@@ -2431,7 +2661,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "2233ba21dcfbfc33"
+"sha_off": "2233ba21dcfbfc33",
+"i": 229
 },
 {
 "id": "xcorp-glaive-fc-v2-000347",
@@ -2441,7 +2672,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "b883fa61ed15bc3f"
+"sha_off": "b883fa61ed15bc3f",
+"i": 230
 },
 {
 "id": "xcorp-glaive-fc-v2-001415",
@@ -2451,7 +2683,8 @@
 "answer_after_result": true,
 "turns": 5,
 "call_turns": 2,
-"sha_off": "67edab04b8fe3a40"
+"sha_off": "67edab04b8fe3a40",
+"i": 231
 },
 {
 "id": "xcorp-glaive-fc-v2-002631",
@@ -2461,7 +2694,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "838830ea3e7686e9"
+"sha_off": "838830ea3e7686e9",
+"i": 232
 },
 {
 "id": "xcorp-glaive-fc-v2-003229",
@@ -2471,7 +2705,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "5d48dd17cb55a0dc"
+"sha_off": "5d48dd17cb55a0dc",
+"i": 233
 },
 {
 "id": "xcorp-glaive-fc-v2-001846",
@@ -2481,7 +2716,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "1c401d13d5cdc5e1"
+"sha_off": "1c401d13d5cdc5e1",
+"i": 234
 },
 {
 "id": "xcorp-glaive-fc-v2-000980",
@@ -2491,7 +2727,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "33ad0b9085640f92"
+"sha_off": "33ad0b9085640f92",
+"i": 235
 },
 {
 "id": "xcorp-glaive-fc-v2-001951",
@@ -2501,7 +2738,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "bfa4ec259097107d"
+"sha_off": "bfa4ec259097107d",
+"i": 236
 },
 {
 "id": "xcorp-glaive-fc-v2-001739",
@@ -2511,7 +2749,8 @@
 "answer_after_result": true,
 "turns": 5,
 "call_turns": 2,
-"sha_off": "0bdbbdfc7685beae"
+"sha_off": "0bdbbdfc7685beae",
+"i": 237
 },
 {
 "id": "xcorp-glaive-fc-v2-000403",
@@ -2521,7 +2760,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "0a885c7dbae707f5"
+"sha_off": "0a885c7dbae707f5",
+"i": 238
 },
 {
 "id": "xcorp-glaive-fc-v2-000289",
@@ -2531,7 +2771,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "a573c8a2434cb492"
+"sha_off": "a573c8a2434cb492",
+"i": 239
 },
 {
 "id": "xcorp-glaive-fc-v2-000821",
@@ -2541,7 +2782,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "188ac2b842d23990"
+"sha_off": "188ac2b842d23990",
+"i": 240
 },
 {
 "id": "xcorp-glaive-fc-v2-001298",
@@ -2551,7 +2793,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "56568d1f65b6a223"
+"sha_off": "56568d1f65b6a223",
+"i": 241
 },
 {
 "id": "xcorp-glaive-fc-v2-001880",
@@ -2561,7 +2804,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "c5ad60c94e569a7e"
+"sha_off": "c5ad60c94e569a7e",
+"i": 242
 },
 {
 "id": "xcorp-glaive-fc-v2-000235",
@@ -2571,7 +2815,8 @@
 "answer_after_result": true,
 "turns": 5,
 "call_turns": 1,
-"sha_off": "66e6d1a6a4b8dbaa"
+"sha_off": "66e6d1a6a4b8dbaa",
+"i": 243
 },
 {
 "id": "xcorp-glaive-fc-v2-001229",
@@ -2581,7 +2826,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 1,
-"sha_off": "58b5c3a3dffaf7e0"
+"sha_off": "58b5c3a3dffaf7e0",
+"i": 244
 },
 {
 "id": "xcorp-glaive-fc-v2-001633",
@@ -2591,7 +2837,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "a11cdbf09457f391"
+"sha_off": "a11cdbf09457f391",
+"i": 245
 },
 {
 "id": "xcorp-glaive-fc-v2-000130",
@@ -2601,7 +2848,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "a24d4bd09e434ad9"
+"sha_off": "a24d4bd09e434ad9",
+"i": 246
 },
 {
 "id": "xcorp-glaive-fc-v2-003158",
@@ -2611,7 +2859,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 0,
-"sha_off": "b45aef8b874806be"
+"sha_off": "b45aef8b874806be",
+"i": 247
 },
 {
 "id": "xcorp-glaive-fc-v2-002575",
@@ -2621,7 +2870,8 @@
 "answer_after_result": true,
 "turns": 6,
 "call_turns": 2,
-"sha_off": "6552359214477e75"
+"sha_off": "6552359214477e75",
+"i": 248
 },
 {
 "id": "xcorp-glaive-fc-v2-000949",
@@ -2631,7 +2881,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "cb8570f7b1b6b7d8"
+"sha_off": "cb8570f7b1b6b7d8",
+"i": 249
 },
 {
 "id": "xcorp-glaive-fc-v2-002708",
@@ -2641,7 +2892,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "a936ee190900e387"
+"sha_off": "a936ee190900e387",
+"i": 250
 },
 {
 "id": "xcorp-glaive-fc-v2-002518",
@@ -2651,7 +2903,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "dad4eb438e045f8e"
+"sha_off": "dad4eb438e045f8e",
+"i": 251
 },
 {
 "id": "xcorp-glaive-fc-v2-002258",
@@ -2661,7 +2914,8 @@
 "answer_after_result": true,
 "turns": 5,
 "call_turns": 2,
-"sha_off": "93c7d041d75e3541"
+"sha_off": "93c7d041d75e3541",
+"i": 252
 },
 {
 "id": "xcorp-glaive-fc-v2-000049",
@@ -2671,7 +2925,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 0,
-"sha_off": "dede51180e5cfb1f"
+"sha_off": "dede51180e5cfb1f",
+"i": 253
 },
 {
 "id": "xcorp-glaive-fc-v2-000517",
@@ -2681,7 +2936,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "c0497f8c52a1a908"
+"sha_off": "c0497f8c52a1a908",
+"i": 254
 },
 {
 "id": "xcorp-glaive-fc-v2-000654",
@@ -2691,7 +2947,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "b9a55fd44f9f2ece"
+"sha_off": "b9a55fd44f9f2ece",
+"i": 255
 },
 {
 "id": "xcorp-glaive-fc-v2-000370",
@@ -2701,7 +2958,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "ffff3f6da25c11cd"
+"sha_off": "ffff3f6da25c11cd",
+"i": 256
 },
 {
 "id": "xcorp-glaive-fc-v2-002751",
@@ -2711,7 +2969,8 @@
 "answer_after_result": true,
 "turns": 5,
 "call_turns": 2,
-"sha_off": "8f26ee5d17ace1ea"
+"sha_off": "8f26ee5d17ace1ea",
+"i": 257
 },
 {
 "id": "xcorp-glaive-fc-v2-001111",
@@ -2721,7 +2980,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "34b26980ab33643d"
+"sha_off": "34b26980ab33643d",
+"i": 258
 },
 {
 "id": "xcorp-glaive-fc-v2-000516",
@@ -2731,7 +2991,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 0,
-"sha_off": "eb7c881749317693"
+"sha_off": "eb7c881749317693",
+"i": 259
 },
 {
 "id": "xcorp-glaive-fc-v2-001301",
@@ -2741,7 +3002,8 @@
 "answer_after_result": true,
 "turns": 7,
 "call_turns": 2,
-"sha_off": "1395e5c4f8f8eaa0"
+"sha_off": "1395e5c4f8f8eaa0",
+"i": 260
 },
 {
 "id": "xcorp-glaive-fc-v2-000551",
@@ -2751,7 +3013,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "eb3a6aee07db2c22"
+"sha_off": "eb3a6aee07db2c22",
+"i": 261
 },
 {
 "id": "xcorp-glaive-fc-v2-000702",
@@ -2761,7 +3024,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "c975565701352b34"
+"sha_off": "c975565701352b34",
+"i": 262
 },
 {
 "id": "xcorp-glaive-fc-v2-000788",
@@ -2771,7 +3035,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 0,
-"sha_off": "a0a7e8ef932bf246"
+"sha_off": "a0a7e8ef932bf246",
+"i": 263
 },
 {
 "id": "xcorp-glaive-fc-v2-001349",
@@ -2781,7 +3046,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "930ec8ced3574645"
+"sha_off": "930ec8ced3574645",
+"i": 264
 },
 {
 "id": "xcorp-glaive-fc-v2-001628",
@@ -2791,7 +3057,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "1dae4404f6d6eccd"
+"sha_off": "1dae4404f6d6eccd",
+"i": 265
 },
 {
 "id": "xcorp-glaive-fc-v2-001456",
@@ -2801,7 +3068,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "8720fd1246c2a2ec"
+"sha_off": "8720fd1246c2a2ec",
+"i": 266
 },
 {
 "id": "xcorp-glaive-fc-v2-000535",
@@ -2811,7 +3079,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "b818be5ce5f0b4d4"
+"sha_off": "b818be5ce5f0b4d4",
+"i": 267
 },
 {
 "id": "xcorp-glaive-fc-v2-002617",
@@ -2821,7 +3090,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "80274052c369a3c1"
+"sha_off": "80274052c369a3c1",
+"i": 268
 },
 {
 "id": "xcorp-glaive-fc-v2-001268",
@@ -2831,7 +3101,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "a88453d8515c104e"
+"sha_off": "a88453d8515c104e",
+"i": 269
 },
 {
 "id": "xcorp-glaive-fc-v2-003293",
@@ -2841,7 +3112,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "06db952f35f29f71"
+"sha_off": "06db952f35f29f71",
+"i": 270
 },
 {
 "id": "xcorp-glaive-fc-v2-002275",
@@ -2851,7 +3123,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "35965eb94629b4e2"
+"sha_off": "35965eb94629b4e2",
+"i": 271
 },
 {
 "id": "xcorp-glaive-fc-v2-003251",
@@ -2861,7 +3134,8 @@
 "answer_after_result": true,
 "turns": 5,
 "call_turns": 2,
-"sha_off": "e9a34d6832e377d7"
+"sha_off": "e9a34d6832e377d7",
+"i": 272
 },
 {
 "id": "xcorp-glaive-fc-v2-001493",
@@ -2871,7 +3145,8 @@
 "answer_after_result": true,
 "turns": 5,
 "call_turns": 2,
-"sha_off": "0c6b3f5ad69f28f7"
+"sha_off": "0c6b3f5ad69f28f7",
+"i": 273
 },
 {
 "id": "xcorp-glaive-fc-v2-000369",
@@ -2881,7 +3156,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "9993860a05739502"
+"sha_off": "9993860a05739502",
+"i": 274
 },
 {
 "id": "xcorp-glaive-fc-v2-000030",
@@ -2891,7 +3167,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "8df4cdde62857768"
+"sha_off": "8df4cdde62857768",
+"i": 275
 },
 {
 "id": "xcorp-glaive-fc-v2-002165",
@@ -2901,7 +3178,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "656b7c74e76e2379"
+"sha_off": "656b7c74e76e2379",
+"i": 276
 },
 {
 "id": "xcorp-glaive-fc-v2-003244",
@@ -2911,7 +3189,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "a53a23b75723e532"
+"sha_off": "a53a23b75723e532",
+"i": 277
 },
 {
 "id": "xcorp-glaive-fc-v2-002785",
@@ -2921,7 +3200,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "8d22391e100632d5"
+"sha_off": "8d22391e100632d5",
+"i": 278
 },
 {
 "id": "xcorp-glaive-fc-v2-002934",
@@ -2931,7 +3211,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "9d5f2c976bc62b91"
+"sha_off": "9d5f2c976bc62b91",
+"i": 279
 },
 {
 "id": "xcorp-glaive-fc-v2-000625",
@@ -2941,7 +3222,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "ebfdf220ff5a9663"
+"sha_off": "ebfdf220ff5a9663",
+"i": 280
 },
 {
 "id": "xcorp-glaive-fc-v2-002511",
@@ -2951,7 +3233,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "0bb8b90d73cd0274"
+"sha_off": "0bb8b90d73cd0274",
+"i": 281
 },
 {
 "id": "xcorp-glaive-fc-v2-001085",
@@ -2961,7 +3244,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 0,
-"sha_off": "8cf33919b6742995"
+"sha_off": "8cf33919b6742995",
+"i": 282
 },
 {
 "id": "xcorp-glaive-fc-v2-000180",
@@ -2971,7 +3255,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "3e23dc322d5d4c47"
+"sha_off": "3e23dc322d5d4c47",
+"i": 283
 },
 {
 "id": "xcorp-glaive-fc-v2-000486",
@@ -2981,7 +3266,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 0,
-"sha_off": "507c92d082e8b327"
+"sha_off": "507c92d082e8b327",
+"i": 284
 },
 {
 "id": "xcorp-glaive-fc-v2-003289",
@@ -2991,7 +3277,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "6fd5021cf06eb057"
+"sha_off": "6fd5021cf06eb057",
+"i": 285
 },
 {
 "id": "xcorp-glaive-fc-v2-000839",
@@ -3001,7 +3288,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1,
-"sha_off": "30c4878ca795cb84"
+"sha_off": "30c4878ca795cb84",
+"i": 286
 },
 {
 "id": "xcorp-glaive-fc-v2-000994",
@@ -3011,7 +3299,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "e916a413d9776a39"
+"sha_off": "e916a413d9776a39",
+"i": 287
 },
 {
 "id": "xcorp-glaive-fc-v2-002980",
@@ -3021,7 +3310,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "08b6adde9f9b348f"
+"sha_off": "08b6adde9f9b348f",
+"i": 288
 },
 {
 "id": "xcorp-glaive-fc-v2-000070",
@@ -3031,7 +3321,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "44cca4168bf78190"
+"sha_off": "44cca4168bf78190",
+"i": 289
 },
 {
 "id": "xcorp-glaive-fc-v2-000511",
@@ -3041,7 +3332,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "e94ad0244fe0f727"
+"sha_off": "e94ad0244fe0f727",
+"i": 290
 },
 {
 "id": "xcorp-glaive-fc-v2-000501",
@@ -3051,7 +3343,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "fb3e12e4e093ab52"
+"sha_off": "fb3e12e4e093ab52",
+"i": 291
 },
 {
 "id": "xcorp-glaive-fc-v2-001129",
@@ -3061,7 +3354,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "7caca7daf0395f60"
+"sha_off": "7caca7daf0395f60",
+"i": 292
 },
 {
 "id": "xcorp-glaive-fc-v2-001573",
@@ -3071,7 +3365,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "22d06024bab0b050"
+"sha_off": "22d06024bab0b050",
+"i": 293
 },
 {
 "id": "xcorp-glaive-fc-v2-001138",
@@ -3081,7 +3376,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "5d8fd4130ab456d0"
+"sha_off": "5d8fd4130ab456d0",
+"i": 294
 },
 {
 "id": "xcorp-glaive-fc-v2-003395",
@@ -3091,7 +3387,8 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2,
-"sha_off": "7785603f7a08fa7f"
+"sha_off": "7785603f7a08fa7f",
+"i": 295
 },
 {
 "id": "xcorp-glaive-fc-v2-002375",
@@ -3101,7 +3398,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "76d51fd0a678f1e5"
+"sha_off": "76d51fd0a678f1e5",
+"i": 296
 },
 {
 "id": "xcorp-glaive-fc-v2-002390",
@@ -3111,7 +3409,8 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "99c20057976704d5"
+"sha_off": "99c20057976704d5",
+"i": 297
 },
 {
 "id": "xcorp-glaive-fc-v2-000192",
@@ -3121,7 +3420,8 @@
 "answer_after_result": true,
 "turns": 5,
 "call_turns": 2,
-"sha_off": "81c23ccf79094719"
+"sha_off": "81c23ccf79094719",
+"i": 298
 },
 {
 "id": "xcorp-glaive-fc-v2-001121",
@@ -3131,11 +3431,13 @@
 "answer_after_result": true,
 "turns": 3,
 "call_turns": 1,
-"sha_off": "8a462f584acd6e3b"
+"sha_off": "8a462f584acd6e3b",
+"i": 299
 }
 ],
 "uses": [],
-"render": "enable_thinking=false"
+"render": "enable_thinking=false",
+"gold_dir": "box2:/hero/q27/w506/off491/golden"
 },
 "glaive-reserve": {
 "source": "glaive",
@@ -23816,7 +24118,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "28b044777fb6d71a"
+"sha_off": "28b044777fb6d71a",
+"i": 300
 },
 {
 "id": "xcorp-hermes-fc-000122",
@@ -23826,7 +24129,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "379df08571545644"
+"sha_off": "379df08571545644",
+"i": 301
 },
 {
 "id": "xcorp-hermes-fc-000465",
@@ -23836,7 +24140,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "986e24a132e2a29d"
+"sha_off": "986e24a132e2a29d",
+"i": 302
 },
 {
 "id": "xcorp-hermes-fc-000361",
@@ -23846,7 +24151,8 @@
 "answer_after_result": true,
 "turns": 1,
 "call_turns": 0,
-"sha_off": "b6ed5a3af3f69f1a"
+"sha_off": "b6ed5a3af3f69f1a",
+"i": 303
 },
 {
 "id": "xcorp-hermes-fc-000341",
@@ -23856,7 +24162,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "d71c234b14b9c014"
+"sha_off": "d71c234b14b9c014",
+"i": 304
 },
 {
 "id": "xcorp-hermes-fc-000433",
@@ -23866,7 +24173,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 1,
-"sha_off": "eddc6d1d91afa33d"
+"sha_off": "eddc6d1d91afa33d",
+"i": 305
 },
 {
 "id": "xcorp-hermes-fc-000432",
@@ -23876,7 +24184,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 1,
-"sha_off": "5acc4b9bfc85dc05"
+"sha_off": "5acc4b9bfc85dc05",
+"i": 306
 },
 {
 "id": "xcorp-hermes-fc-000473",
@@ -23886,7 +24195,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "de0bcc999771036d"
+"sha_off": "de0bcc999771036d",
+"i": 307
 },
 {
 "id": "xcorp-hermes-fc-000330",
@@ -23896,7 +24206,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "d598e89fd5419417"
+"sha_off": "d598e89fd5419417",
+"i": 308
 },
 {
 "id": "xcorp-hermes-fc-000036",
@@ -23906,7 +24217,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "390bd9fcf11147da"
+"sha_off": "390bd9fcf11147da",
+"i": 309
 },
 {
 "id": "xcorp-hermes-fc-000472",
@@ -23916,7 +24228,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "9ff9db52e63a5ac5"
+"sha_off": "9ff9db52e63a5ac5",
+"i": 310
 },
 {
 "id": "xcorp-hermes-fc-000251",
@@ -23926,7 +24239,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "b2fab9c38d39cf12"
+"sha_off": "b2fab9c38d39cf12",
+"i": 311
 },
 {
 "id": "xcorp-hermes-fc-000358",
@@ -23936,7 +24250,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "89b19effed45ed1d"
+"sha_off": "89b19effed45ed1d",
+"i": 312
 },
 {
 "id": "xcorp-hermes-fc-000335",
@@ -23946,7 +24261,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "64ccb8eef65c4071"
+"sha_off": "64ccb8eef65c4071",
+"i": 313
 },
 {
 "id": "xcorp-hermes-fc-000019",
@@ -23956,7 +24272,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "04f3b7bc0211eb6e"
+"sha_off": "04f3b7bc0211eb6e",
+"i": 314
 },
 {
 "id": "xcorp-hermes-fc-000123",
@@ -23966,7 +24283,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "78b67ff2046c9348"
+"sha_off": "78b67ff2046c9348",
+"i": 315
 },
 {
 "id": "xcorp-hermes-fc-000229",
@@ -23976,7 +24294,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 1,
-"sha_off": "59dbd8f036ce1026"
+"sha_off": "59dbd8f036ce1026",
+"i": 316
 },
 {
 "id": "xcorp-hermes-fc-000342",
@@ -23986,7 +24305,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 1,
-"sha_off": "df0100257f303c91"
+"sha_off": "df0100257f303c91",
+"i": 317
 },
 {
 "id": "xcorp-hermes-fc-000345",
@@ -23996,7 +24316,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 1,
-"sha_off": "11d1b705a97cfb0e"
+"sha_off": "11d1b705a97cfb0e",
+"i": 318
 },
 {
 "id": "xcorp-hermes-fc-000442",
@@ -24006,7 +24327,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "692bb03e69927949"
+"sha_off": "692bb03e69927949",
+"i": 319
 },
 {
 "id": "xcorp-hermes-fc-000236",
@@ -24016,7 +24338,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "12b8e2f5efab9be4"
+"sha_off": "12b8e2f5efab9be4",
+"i": 320
 },
 {
 "id": "xcorp-hermes-fc-000381",
@@ -24026,7 +24349,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "50b33d088fd1376f"
+"sha_off": "50b33d088fd1376f",
+"i": 321
 },
 {
 "id": "xcorp-hermes-fc-000155",
@@ -24036,7 +24360,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "e4ead32d6918c992"
+"sha_off": "e4ead32d6918c992",
+"i": 322
 },
 {
 "id": "xcorp-hermes-fc-000043",
@@ -24046,7 +24371,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 1,
-"sha_off": "fa01ff92df3a2002"
+"sha_off": "fa01ff92df3a2002",
+"i": 323
 },
 {
 "id": "xcorp-hermes-fc-000067",
@@ -24056,7 +24382,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "55267018536a6301"
+"sha_off": "55267018536a6301",
+"i": 324
 },
 {
 "id": "xcorp-hermes-fc-000303",
@@ -24066,7 +24393,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "0165dd070eb9a515"
+"sha_off": "0165dd070eb9a515",
+"i": 325
 },
 {
 "id": "xcorp-hermes-fc-000246",
@@ -24076,7 +24404,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "795e921b0dcec84c"
+"sha_off": "795e921b0dcec84c",
+"i": 326
 },
 {
 "id": "xcorp-hermes-fc-000189",
@@ -24086,7 +24415,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "17bd24ba32e59d02"
+"sha_off": "17bd24ba32e59d02",
+"i": 327
 },
 {
 "id": "xcorp-hermes-fc-000119",
@@ -24096,7 +24426,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "858a03508b1544ba"
+"sha_off": "858a03508b1544ba",
+"i": 328
 },
 {
 "id": "xcorp-hermes-fc-000282",
@@ -24106,7 +24437,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "446acd56c3fc7e7e"
+"sha_off": "446acd56c3fc7e7e",
+"i": 329
 },
 {
 "id": "xcorp-hermes-fc-000417",
@@ -24116,7 +24448,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "88901252fbf3a13e"
+"sha_off": "88901252fbf3a13e",
+"i": 330
 },
 {
 "id": "xcorp-hermes-fc-000213",
@@ -24126,7 +24459,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "682f9c4675edcf0c"
+"sha_off": "682f9c4675edcf0c",
+"i": 331
 },
 {
 "id": "xcorp-hermes-fc-000072",
@@ -24136,7 +24470,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "575c7d6f6d146b09"
+"sha_off": "575c7d6f6d146b09",
+"i": 332
 },
 {
 "id": "xcorp-hermes-fc-000363",
@@ -24146,7 +24481,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "cfda80507e329249"
+"sha_off": "cfda80507e329249",
+"i": 333
 },
 {
 "id": "xcorp-hermes-fc-000145",
@@ -24156,7 +24492,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "0a0e29376d4c7787"
+"sha_off": "0a0e29376d4c7787",
+"i": 334
 },
 {
 "id": "xcorp-hermes-fc-000243",
@@ -24166,7 +24503,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "b2088ac995a4b184"
+"sha_off": "b2088ac995a4b184",
+"i": 335
 },
 {
 "id": "xcorp-hermes-fc-000096",
@@ -24176,7 +24514,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "8ddb32ac0527cce1"
+"sha_off": "8ddb32ac0527cce1",
+"i": 336
 },
 {
 "id": "xcorp-hermes-fc-000181",
@@ -24186,7 +24525,8 @@
 "answer_after_result": true,
 "turns": 1,
 "call_turns": 0,
-"sha_off": "db786323a261d271"
+"sha_off": "db786323a261d271",
+"i": 337
 },
 {
 "id": "xcorp-hermes-fc-000423",
@@ -24196,7 +24536,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "374989c2a6da71a9"
+"sha_off": "374989c2a6da71a9",
+"i": 338
 },
 {
 "id": "xcorp-hermes-fc-000223",
@@ -24206,7 +24547,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "75d1ff5723f33235"
+"sha_off": "75d1ff5723f33235",
+"i": 339
 },
 {
 "id": "xcorp-hermes-fc-000050",
@@ -24216,7 +24558,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "6e66387ffbaaba01"
+"sha_off": "6e66387ffbaaba01",
+"i": 340
 },
 {
 "id": "xcorp-hermes-fc-000197",
@@ -24226,7 +24569,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "269fb1f2ddd8b5ce"
+"sha_off": "269fb1f2ddd8b5ce",
+"i": 341
 },
 {
 "id": "xcorp-hermes-fc-000400",
@@ -24236,7 +24580,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "4c113a1e5b4f2e20"
+"sha_off": "4c113a1e5b4f2e20",
+"i": 342
 },
 {
 "id": "xcorp-hermes-fc-000133",
@@ -24246,7 +24591,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "aef2bb223ea81407"
+"sha_off": "aef2bb223ea81407",
+"i": 343
 },
 {
 "id": "xcorp-hermes-fc-000353",
@@ -24256,7 +24602,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 1,
-"sha_off": "d39980b13b0b23cc"
+"sha_off": "d39980b13b0b23cc",
+"i": 344
 },
 {
 "id": "xcorp-hermes-fc-000137",
@@ -24266,7 +24613,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "ca4cfe75fcfd4e25"
+"sha_off": "ca4cfe75fcfd4e25",
+"i": 345
 },
 {
 "id": "xcorp-hermes-fc-000408",
@@ -24276,7 +24624,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "66fd06d58373b537"
+"sha_off": "66fd06d58373b537",
+"i": 346
 },
 {
 "id": "xcorp-hermes-fc-000209",
@@ -24286,7 +24635,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "1a4830b8befc780f"
+"sha_off": "1a4830b8befc780f",
+"i": 347
 },
 {
 "id": "xcorp-hermes-fc-000445",
@@ -24296,7 +24646,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "e771237e7149f04a"
+"sha_off": "e771237e7149f04a",
+"i": 348
 },
 {
 "id": "xcorp-hermes-fc-000192",
@@ -24306,7 +24657,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 1,
-"sha_off": "6afde247e499da8b"
+"sha_off": "6afde247e499da8b",
+"i": 349
 },
 {
 "id": "xcorp-hermes-fc-000156",
@@ -24316,7 +24668,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "0b5e11dea17eaee6"
+"sha_off": "0b5e11dea17eaee6",
+"i": 350
 },
 {
 "id": "xcorp-hermes-fc-000040",
@@ -24326,7 +24679,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "8f1f663f62edd35e"
+"sha_off": "8f1f663f62edd35e",
+"i": 351
 },
 {
 "id": "xcorp-hermes-fc-000357",
@@ -24336,7 +24690,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "030e1e4271bebd81"
+"sha_off": "030e1e4271bebd81",
+"i": 352
 },
 {
 "id": "xcorp-hermes-fc-000425",
@@ -24346,7 +24701,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 1,
-"sha_off": "6b7fef393ac524e0"
+"sha_off": "6b7fef393ac524e0",
+"i": 353
 },
 {
 "id": "xcorp-hermes-fc-000224",
@@ -24356,7 +24712,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "acc31523a1e44115"
+"sha_off": "acc31523a1e44115",
+"i": 354
 },
 {
 "id": "xcorp-hermes-fc-000230",
@@ -24366,7 +24723,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "ed4bfe3101d434f0"
+"sha_off": "ed4bfe3101d434f0",
+"i": 355
 },
 {
 "id": "xcorp-hermes-fc-000161",
@@ -24376,7 +24734,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 1,
-"sha_off": "462ba8b4cc0c1e28"
+"sha_off": "462ba8b4cc0c1e28",
+"i": 356
 },
 {
 "id": "xcorp-hermes-fc-000360",
@@ -24386,7 +24745,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 1,
-"sha_off": "fc7be8149b90e7f3"
+"sha_off": "fc7be8149b90e7f3",
+"i": 357
 },
 {
 "id": "xcorp-hermes-fc-000402",
@@ -24396,7 +24756,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "3398490634ee9ba2"
+"sha_off": "3398490634ee9ba2",
+"i": 358
 },
 {
 "id": "xcorp-hermes-fc-000231",
@@ -24406,7 +24767,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "b998124b63dcd3c0"
+"sha_off": "b998124b63dcd3c0",
+"i": 359
 },
 {
 "id": "xcorp-hermes-fc-000334",
@@ -24416,7 +24778,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 1,
-"sha_off": "125f9d96beafa6e7"
+"sha_off": "125f9d96beafa6e7",
+"i": 360
 },
 {
 "id": "xcorp-hermes-fc-000382",
@@ -24426,7 +24789,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "d18d1a16fe1c21f9"
+"sha_off": "d18d1a16fe1c21f9",
+"i": 361
 },
 {
 "id": "xcorp-hermes-fc-000069",
@@ -24436,7 +24800,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "d3e229894d5b9673"
+"sha_off": "d3e229894d5b9673",
+"i": 362
 },
 {
 "id": "xcorp-hermes-fc-000087",
@@ -24446,7 +24811,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "3f4985d1c3bd7810"
+"sha_off": "3f4985d1c3bd7810",
+"i": 363
 },
 {
 "id": "xcorp-hermes-fc-000415",
@@ -24456,7 +24822,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "3491edce73a1ca08"
+"sha_off": "3491edce73a1ca08",
+"i": 364
 },
 {
 "id": "xcorp-hermes-fc-000281",
@@ -24466,7 +24833,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "9ff557fd5b7fa32a"
+"sha_off": "9ff557fd5b7fa32a",
+"i": 365
 },
 {
 "id": "xcorp-hermes-fc-000273",
@@ -24476,7 +24844,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "73535d333ca8caf0"
+"sha_off": "73535d333ca8caf0",
+"i": 366
 },
 {
 "id": "xcorp-hermes-fc-000302",
@@ -24486,7 +24855,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 1,
-"sha_off": "1c0e5536cada1bfe"
+"sha_off": "1c0e5536cada1bfe",
+"i": 367
 },
 {
 "id": "xcorp-hermes-fc-000121",
@@ -24496,7 +24866,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "f6409c0691f673e9"
+"sha_off": "f6409c0691f673e9",
+"i": 368
 },
 {
 "id": "xcorp-hermes-fc-000326",
@@ -24506,11 +24877,13 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "051a42032649e0c5"
+"sha_off": "051a42032649e0c5",
+"i": 369
 }
 ],
 "uses": [],
-"render": "enable_thinking=false"
+"render": "enable_thinking=false",
+"gold_dir": "box2:/hero/q27/w506/off491/golden"
 },
 "hermes-judge1": {
 "source": "hermes",
@@ -24524,7 +24897,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "cecb92c40bd57c87"
+"sha_off": "cecb92c40bd57c87",
+"i": 370
 },
 {
 "id": "xcorp-hermes-fc-000320",
@@ -24534,7 +24908,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "1625738852301233"
+"sha_off": "1625738852301233",
+"i": 371
 },
 {
 "id": "xcorp-hermes-fc-000305",
@@ -24544,7 +24919,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "6fe4e85cde8a48c9"
+"sha_off": "6fe4e85cde8a48c9",
+"i": 372
 },
 {
 "id": "xcorp-hermes-fc-000030",
@@ -24554,7 +24930,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "6a8a0a92798f1cf4"
+"sha_off": "6a8a0a92798f1cf4",
+"i": 373
 },
 {
 "id": "xcorp-hermes-fc-000248",
@@ -24564,7 +24941,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "ac0dd6026831f37c"
+"sha_off": "ac0dd6026831f37c",
+"i": 374
 },
 {
 "id": "xcorp-hermes-fc-000100",
@@ -24574,7 +24952,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "37cd3c200856c02a"
+"sha_off": "37cd3c200856c02a",
+"i": 375
 },
 {
 "id": "xcorp-hermes-fc-000160",
@@ -24584,7 +24963,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "9457c3d6cbc8856a"
+"sha_off": "9457c3d6cbc8856a",
+"i": 376
 },
 {
 "id": "xcorp-hermes-fc-000074",
@@ -24594,7 +24974,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "00b33282f5e76676"
+"sha_off": "00b33282f5e76676",
+"i": 377
 },
 {
 "id": "xcorp-hermes-fc-000116",
@@ -24604,7 +24985,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "526b9fb9bee1d22d"
+"sha_off": "526b9fb9bee1d22d",
+"i": 378
 },
 {
 "id": "xcorp-hermes-fc-000327",
@@ -24614,7 +24996,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "10c723491434c08a"
+"sha_off": "10c723491434c08a",
+"i": 379
 },
 {
 "id": "xcorp-hermes-fc-000396",
@@ -24624,7 +25007,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "8d54d81c1a5d586e"
+"sha_off": "8d54d81c1a5d586e",
+"i": 380
 },
 {
 "id": "xcorp-hermes-fc-000053",
@@ -24634,7 +25018,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "a10f7255a21e5892"
+"sha_off": "a10f7255a21e5892",
+"i": 381
 },
 {
 "id": "xcorp-hermes-fc-000094",
@@ -24644,7 +25029,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "ddd79f3b59282d53"
+"sha_off": "ddd79f3b59282d53",
+"i": 382
 },
 {
 "id": "xcorp-hermes-fc-000124",
@@ -24654,7 +25040,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "6a24867069180df3"
+"sha_off": "6a24867069180df3",
+"i": 383
 },
 {
 "id": "xcorp-hermes-fc-000376",
@@ -24664,7 +25051,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "7644e41200b63ebb"
+"sha_off": "7644e41200b63ebb",
+"i": 384
 },
 {
 "id": "xcorp-hermes-fc-000128",
@@ -24674,7 +25062,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "e04f0efa2049167f"
+"sha_off": "e04f0efa2049167f",
+"i": 385
 },
 {
 "id": "xcorp-hermes-fc-000225",
@@ -24684,7 +25073,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "866d62ddb5e204fc"
+"sha_off": "866d62ddb5e204fc",
+"i": 386
 },
 {
 "id": "xcorp-hermes-fc-000295",
@@ -24694,7 +25084,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "480fe01bd10e4a9c"
+"sha_off": "480fe01bd10e4a9c",
+"i": 387
 },
 {
 "id": "xcorp-hermes-fc-000387",
@@ -24704,7 +25095,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 1,
-"sha_off": "726a6d579c5167c1"
+"sha_off": "726a6d579c5167c1",
+"i": 388
 },
 {
 "id": "xcorp-hermes-fc-000127",
@@ -24714,7 +25106,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "9c8ada9cf71ed8b1"
+"sha_off": "9c8ada9cf71ed8b1",
+"i": 389
 },
 {
 "id": "xcorp-hermes-fc-000195",
@@ -24724,7 +25117,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 1,
-"sha_off": "f70f6580cc4afe09"
+"sha_off": "f70f6580cc4afe09",
+"i": 390
 },
 {
 "id": "xcorp-hermes-fc-000063",
@@ -24734,7 +25128,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 1,
-"sha_off": "66289a6f10657520"
+"sha_off": "66289a6f10657520",
+"i": 391
 },
 {
 "id": "xcorp-hermes-fc-000054",
@@ -24744,7 +25139,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 1,
-"sha_off": "1ee74760ef890763"
+"sha_off": "1ee74760ef890763",
+"i": 392
 },
 {
 "id": "xcorp-hermes-fc-000272",
@@ -24754,7 +25150,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "fefa47eb89a3ead0"
+"sha_off": "fefa47eb89a3ead0",
+"i": 393
 },
 {
 "id": "xcorp-hermes-fc-000322",
@@ -24764,7 +25161,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "48e02996986d7211"
+"sha_off": "48e02996986d7211",
+"i": 394
 },
 {
 "id": "xcorp-hermes-fc-000323",
@@ -24774,7 +25172,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "806135aff93e58c8"
+"sha_off": "806135aff93e58c8",
+"i": 395
 },
 {
 "id": "xcorp-hermes-fc-000111",
@@ -24784,7 +25183,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "098ba09c7a44dbc7"
+"sha_off": "098ba09c7a44dbc7",
+"i": 396
 },
 {
 "id": "xcorp-hermes-fc-000099",
@@ -24794,7 +25194,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "7dac26f8c61e5b92"
+"sha_off": "7dac26f8c61e5b92",
+"i": 397
 },
 {
 "id": "xcorp-hermes-fc-000002",
@@ -24804,7 +25205,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "1a6431941d4307f0"
+"sha_off": "1a6431941d4307f0",
+"i": 398
 },
 {
 "id": "xcorp-hermes-fc-000260",
@@ -24814,7 +25216,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "00d9d0482355d940"
+"sha_off": "00d9d0482355d940",
+"i": 399
 },
 {
 "id": "xcorp-hermes-fc-000477",
@@ -24824,7 +25227,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "01156fa6fd95ae3d"
+"sha_off": "01156fa6fd95ae3d",
+"i": 400
 },
 {
 "id": "xcorp-hermes-fc-000261",
@@ -24834,7 +25238,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "8962227380622b7c"
+"sha_off": "8962227380622b7c",
+"i": 401
 },
 {
 "id": "xcorp-hermes-fc-000416",
@@ -24844,7 +25249,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "7fe2ed88e1225d60"
+"sha_off": "7fe2ed88e1225d60",
+"i": 402
 },
 {
 "id": "xcorp-hermes-fc-000115",
@@ -24854,7 +25260,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "9a32a0d00b9ac310"
+"sha_off": "9a32a0d00b9ac310",
+"i": 403
 },
 {
 "id": "xcorp-hermes-fc-000349",
@@ -24864,7 +25271,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "55ebdf9a4bb40680"
+"sha_off": "55ebdf9a4bb40680",
+"i": 404
 },
 {
 "id": "xcorp-hermes-fc-000298",
@@ -24874,7 +25282,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "afc81bf8c7c2dcac"
+"sha_off": "afc81bf8c7c2dcac",
+"i": 405
 },
 {
 "id": "xcorp-hermes-fc-000158",
@@ -24884,7 +25293,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "6f832428b6128b42"
+"sha_off": "6f832428b6128b42",
+"i": 406
 },
 {
 "id": "xcorp-hermes-fc-000218",
@@ -24894,7 +25304,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 1,
-"sha_off": "78d8c00684b2cc2e"
+"sha_off": "78d8c00684b2cc2e",
+"i": 407
 },
 {
 "id": "xcorp-hermes-fc-000012",
@@ -24904,7 +25315,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 1,
-"sha_off": "69092c297da125c4"
+"sha_off": "69092c297da125c4",
+"i": 408
 },
 {
 "id": "xcorp-hermes-fc-000413",
@@ -24914,7 +25326,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 1,
-"sha_off": "ed08a3211bbf26b1"
+"sha_off": "ed08a3211bbf26b1",
+"i": 409
 },
 {
 "id": "xcorp-hermes-fc-000004",
@@ -24924,7 +25337,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "9a196cd928bf63b9"
+"sha_off": "9a196cd928bf63b9",
+"i": 410
 },
 {
 "id": "xcorp-hermes-fc-000179",
@@ -24934,7 +25348,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "33af352894694d85"
+"sha_off": "33af352894694d85",
+"i": 411
 },
 {
 "id": "xcorp-hermes-fc-000237",
@@ -24944,7 +25359,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "40c7858ddc6fe068"
+"sha_off": "40c7858ddc6fe068",
+"i": 412
 },
 {
 "id": "xcorp-hermes-fc-000055",
@@ -24954,7 +25370,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "e66889243bdc2154"
+"sha_off": "e66889243bdc2154",
+"i": 413
 },
 {
 "id": "xcorp-hermes-fc-000438",
@@ -24964,7 +25381,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "ff80965f4e43e1ed"
+"sha_off": "ff80965f4e43e1ed",
+"i": 414
 },
 {
 "id": "xcorp-hermes-fc-000034",
@@ -24974,7 +25392,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "b9df75e22a8df946"
+"sha_off": "b9df75e22a8df946",
+"i": 415
 },
 {
 "id": "xcorp-hermes-fc-000466",
@@ -24984,7 +25403,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "bd10e3635ff5b39a"
+"sha_off": "bd10e3635ff5b39a",
+"i": 416
 },
 {
 "id": "xcorp-hermes-fc-000220",
@@ -24994,7 +25414,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "9da5f01a04985f8c"
+"sha_off": "9da5f01a04985f8c",
+"i": 417
 },
 {
 "id": "xcorp-hermes-fc-000318",
@@ -25004,7 +25425,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "02b2c7027c30ba47"
+"sha_off": "02b2c7027c30ba47",
+"i": 418
 },
 {
 "id": "xcorp-hermes-fc-000059",
@@ -25014,7 +25436,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "7ab25f8fad40b21b"
+"sha_off": "7ab25f8fad40b21b",
+"i": 419
 },
 {
 "id": "xcorp-hermes-fc-000003",
@@ -25024,7 +25447,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "1997057b1c28d9df"
+"sha_off": "1997057b1c28d9df",
+"i": 420
 },
 {
 "id": "xcorp-hermes-fc-000439",
@@ -25034,7 +25458,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "88c63e46da9c7099"
+"sha_off": "88c63e46da9c7099",
+"i": 421
 },
 {
 "id": "xcorp-hermes-fc-000171",
@@ -25044,7 +25469,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 1,
-"sha_off": "5a467af679628fe6"
+"sha_off": "5a467af679628fe6",
+"i": 422
 },
 {
 "id": "xcorp-hermes-fc-000092",
@@ -25054,7 +25480,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "997b59616bfb5250"
+"sha_off": "997b59616bfb5250",
+"i": 423
 },
 {
 "id": "xcorp-hermes-fc-000419",
@@ -25064,7 +25491,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "e4c79e41d4163b04"
+"sha_off": "e4c79e41d4163b04",
+"i": 424
 },
 {
 "id": "xcorp-hermes-fc-000451",
@@ -25074,7 +25502,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "640762f07018bde7"
+"sha_off": "640762f07018bde7",
+"i": 425
 },
 {
 "id": "xcorp-hermes-fc-000205",
@@ -25084,7 +25513,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "a39b0a6df60ea4dc"
+"sha_off": "a39b0a6df60ea4dc",
+"i": 426
 },
 {
 "id": "xcorp-hermes-fc-000378",
@@ -25094,7 +25524,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 1,
-"sha_off": "084e201e71580219"
+"sha_off": "084e201e71580219",
+"i": 427
 },
 {
 "id": "xcorp-hermes-fc-000304",
@@ -25104,7 +25535,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 1,
-"sha_off": "a2e4c3bb91f5fd4e"
+"sha_off": "a2e4c3bb91f5fd4e",
+"i": 428
 },
 {
 "id": "xcorp-hermes-fc-000370",
@@ -25114,7 +25546,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "4d3379e2949aa248"
+"sha_off": "4d3379e2949aa248",
+"i": 429
 },
 {
 "id": "xcorp-hermes-fc-000079",
@@ -25124,7 +25557,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "07dc4fd41c85692e"
+"sha_off": "07dc4fd41c85692e",
+"i": 430
 },
 {
 "id": "xcorp-hermes-fc-000418",
@@ -25134,7 +25568,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 1,
-"sha_off": "85e2bc47bbd51573"
+"sha_off": "85e2bc47bbd51573",
+"i": 431
 },
 {
 "id": "xcorp-hermes-fc-000226",
@@ -25144,7 +25579,8 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 1,
-"sha_off": "b53b3b55d830f357"
+"sha_off": "b53b3b55d830f357",
+"i": 432
 },
 {
 "id": "xcorp-hermes-fc-000154",
@@ -25154,7 +25590,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "4429e19d28d85f9d"
+"sha_off": "4429e19d28d85f9d",
+"i": 433
 },
 {
 "id": "xcorp-hermes-fc-000202",
@@ -25164,7 +25601,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "30f3cc34a9a26c3a"
+"sha_off": "30f3cc34a9a26c3a",
+"i": 434
 },
 {
 "id": "xcorp-hermes-fc-000217",
@@ -25174,7 +25612,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "2988be1f25e8de45"
+"sha_off": "2988be1f25e8de45",
+"i": 435
 },
 {
 "id": "xcorp-hermes-fc-000164",
@@ -25184,7 +25623,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "830368d6ba8107bb"
+"sha_off": "830368d6ba8107bb",
+"i": 436
 },
 {
 "id": "xcorp-hermes-fc-000153",
@@ -25194,7 +25634,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "bc941f487a5a721c"
+"sha_off": "bc941f487a5a721c",
+"i": 437
 },
 {
 "id": "xcorp-hermes-fc-000060",
@@ -25204,7 +25645,8 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "f61fd951636483b5"
+"sha_off": "f61fd951636483b5",
+"i": 438
 },
 {
 "id": "xcorp-hermes-fc-000299",
@@ -25214,11 +25656,13 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1,
-"sha_off": "2563104764ebbc73"
+"sha_off": "2563104764ebbc73",
+"i": 439
 }
 ],
 "uses": [],
-"render": "enable_thinking=false"
+"render": "enable_thinking=false",
+"gold_dir": "box2:/hero/q27/w506/off491/golden"
 },
 "hermes-reserve": {
 "source": "hermes",
@@ -29246,7 +29690,14 @@
 "session": "xcorp-swe-rebench-openhands-000070"
 }
 ],
-"uses": []
+"uses": [
+{
+"who": "w506",
+"purpose": "same, first 40 turns only",
+"date": "2026-12-23"
+}
+],
+"gold_dir": "box2:/hero/q27/queue/ext/gold/tset1"
 },
 "own-agent-judge1": {
 "note": "model-written turns (IQ6R-V4), w230 teacher data: trained V1.1 and FTR runs, so invalid for levels trained on it; fine for V1 / encoder tests",
@@ -30355,7 +30806,8 @@
 "session": "xcorp-swe-smith-000055"
 }
 ],
-"uses": []
+"uses": [],
+"gold_dir": "box2:/hero/q27/queue/ext/gold/tset1"
 },
 "own-agent-judge2": {
 "note": "model-written turns (IQ6R-V4), w230 teacher data: trained V1.1 and FTR runs, so invalid for levels trained on it; fine for V1 / encoder tests",
@@ -31574,7 +32026,8 @@
 "session": "agent--thomasmustier__pine-of-glass-sessions|2026-07-12T21-26-12-964Z_019f5839-38e3-7361-a3d5-75f57519b9b3.jsonl"
 }
 ],
-"uses": []
+"uses": [],
+"gold_dir": "box2:/hero/q27/queue/ext/gold/tset1"
 },
 "own-agent-reserve": {
 "note": "model-written turns (IQ6R-V4), w230 teacher data: trained V1.1 and FTR runs, so invalid for levels trained on it; fine for V1 / encoder tests",
@@ -31770,7 +32223,8 @@
 "session": "agent--trace-commons__agent-traces|17c2cf98-e64a-43c6-932e-fa7efcade358.jsonl"
 }
 ],
-"uses": []
+"uses": [],
+"gold_dir": "box2:/hero/q27/queue/ext/gold/tset1"
 },
 "own-tools-fit1": {
 "note": "model-written turns (IQ6R-V4), w230 teacher data: trained V1.1 and FTR runs, so invalid for levels trained on it; fine for V1 / encoder tests",
@@ -32329,7 +32783,14 @@
 "session": "xcorp-when2call-000040"
 }
 ],
-"uses": []
+"uses": [
+{
+"who": "w506",
+"purpose": "class table of uniform / snap / probe_mix",
+"date": "2026-12-23"
+}
+],
+"gold_dir": "box2:/hero/q27/queue/ext/gold/tset2"
 },
 "own-tools-judge1": {
 "note": "model-written turns (IQ6R-V4), w230 teacher data: trained V1.1 and FTR runs, so invalid for levels trained on it; fine for V1 / encoder tests",
@@ -32877,7 +33338,14 @@
 "session": "xcorp-glaive-fc-v2-000968"
 }
 ],
-"uses": []
+"uses": [
+{
+"who": "w506",
+"purpose": "class table of uniform / snap / probe_mix",
+"date": "2026-12-23"
+}
+],
+"gold_dir": "box2:/hero/q27/queue/ext/gold/tset2"
 }
 },
 "when_scored": "only tokens the model writes: in a chat the assistant turns minus what the template writes (gen.u8.model); every position of a plain document"
