@@ -1,0 +1,432 @@
+{
+ "P1-1": {
+  "session": "P1",
+  "parent": "root",
+  "note": "Forward-difference Gauss-Newton: ~150+ structured gain directions (per-layer O3 / LS / scalar gains on writers, gates, dt_bias) measured by forward passes, one ridge solve of the KL quadratic, ridge picked on held-out docs; then a GN ridge for the final-norm gain.",
+  "changed": {
+   "changed_scales": 48,
+   "changed_params": 1,
+   "token_rows": 0
+  },
+  "card_s": 295.5
+ },
+ "R-1": {
+  "session": "R",
+  "parent": "root",
+  "note": "svh moments o3 strength 0.5",
+  "changed": null,
+  "card_s": 124.7
+ },
+ "P1-2": {
+  "session": "P1",
+  "parent": "P1-1",
+  "note": "Second forward-difference Gauss-Newton round on the families not measured in round 1 (scalar gains, readers, gates, dt_bias, input-side moment gains): layer-group-tied directions first, then single layers where the tied gain was largest; ridge picked on held-out docs.",
+  "changed": {
+   "changed_scales": 197,
+   "changed_params": 18,
+   "token_rows": 0
+  },
+  "card_s": 347.4
+ },
+ "R-2": {
+  "session": "R",
+  "parent": "root",
+  "note": "svh moments o3 strength 1.0",
+  "changed": null,
+  "card_s": 124.8
+ },
+ "R-3": {
+  "session": "R",
+  "parent": "root",
+  "note": "svh moments local strength 0.5",
+  "changed": null,
+  "card_s": 87.1
+ },
+ "R-4": {
+  "session": "R",
+  "parent": "root",
+  "note": "svh moments local strength 1.0",
+  "changed": null,
+  "card_s": 89.5
+ },
+ "R-5": {
+  "session": "R",
+  "parent": "root",
+  "note": "svh o3 0.5 + dt_bias",
+  "changed": null,
+  "card_s": 158.0
+ },
+ "R-6": {
+  "session": "R",
+  "parent": "root",
+  "note": "svh o3 0.5 + kept steps + norm",
+  "changed": null,
+  "card_s": 205.3
+ },
+ "R-7": {
+  "session": "R",
+  "parent": "root",
+  "note": "svh o3 0.5 + kept steps + suh_down",
+  "changed": null,
+  "card_s": 267.8
+ },
+ "R-8": {
+  "session": "R",
+  "parent": "root",
+  "note": "svh o3 0.25 + the kept steps",
+  "changed": null,
+  "card_s": 270.1
+ },
+ "F1a-1": {
+  "session": "F1a",
+  "parent": "root",
+  "note": "O3 moment alignment of svh at half strength on all quantized linears except MLP gate/up (swj owns those); probe showed -3.4% on 100 held-out docs, full strength and gate/up both hurt.",
+  "changed": {
+   "changed_scales": 102,
+   "changed_params": 0,
+   "token_rows": 0
+  },
+  "card_s": 132.6
+ },
+ "O1b-1": {
+  "session": "O1b",
+  "parent": "root",
+  "note": "Joint closed-form solve (Fisher metric at the logits) of per-tensor strengths for moment / LS patterns, gains, gate gains, dt shifts, attention temperature; responses measured by forward passes with one direction changed at a time. Layers 0-10 coefficients from the probe (held-out -3.65%), layers 10-23 measured here.",
+  "changed": {
+   "changed_scales": 290,
+   "changed_params": 24,
+   "token_rows": 0
+  },
+  "card_s": 276.3
+ },
+ "O1a-1": {
+  "session": "O1a",
+  "parent": "root",
+  "note": "Forward-difference Gauss-Newton on the real KL over closed-form candidate directions (moment, teacher LS, residual-drift, logit-lens fits of svh/suh): stage 1 one coefficient per basis and depth third, stage 2 per layer with fresh bases; every 8th document kept out.",
+  "changed": {
+   "changed_scales": 198,
+   "changed_params": 0,
+   "token_rows": 0
+  },
+  "card_s": 457.9
+ },
+ "F1a-2": {
+  "session": "F1a",
+  "parent": "F1a-1",
+  "note": "On c1: sequential half-strength moment alignment of the attention writers' input scales (suh of o_proj/out_proj), post_attention_layernorm gains at half strength, dt_bias moment shift. Probe: -2.1% vs c1 on 100 held-out docs; LS variants (per-channel LS, O4 ridge) hurt +5..9%.",
+  "changed": {
+   "changed_scales": 24,
+   "changed_params": 42,
+   "token_rows": 0
+  },
+  "card_s": 101.2
+ },
+ "O1a-2": {
+  "session": "O1a",
+  "parent": "O1a-1",
+  "note": "Second Gauss-Newton round at O1a-1: zones of 4 layers x 24 finer bases (moment and channel-noise directions split by qk / v / z / gate / up / writers, drift fits, norm gains), jittered base runs to remove the rounding bias, ridge per basis type by document-wise CV; then a ridge Gauss-Newton step on the final norm gain.",
+  "changed": {
+   "changed_scales": 198,
+   "changed_params": 49,
+   "token_rows": 0
+  },
+  "card_s": 356.1
+ },
+ "O1a-3": {
+  "session": "O1a",
+  "parent": "O1a-2",
+  "note": "Third, short Gauss-Newton round at O1a-2: 11 direction types (moment, channel correlation, channel size, uniform writer gain) on six shifted layer zones, refitted on other documents, ridge per type by document-wise CV.",
+  "changed": {
+   "changed_scales": 117,
+   "changed_params": 24,
+   "token_rows": 0
+  },
+  "card_s": 205.0
+ },
+ "F1a-3": {
+  "session": "F1a",
+  "parent": "F1a-2",
+  "note": "On c2: reduce the O3 strength of mlp.down_proj svh from 0.5 to 0.25 (per-family strength scan in probe 4: down wants less, -0.28% on held-out docs; attention writers and readers already at their optimum).",
+  "changed": {
+   "changed_scales": 24,
+   "changed_params": 0,
+   "token_rows": 0
+  },
+  "card_s": 73.4
+ },
+ "O1b-2": {
+  "session": "O1b",
+  "parent": "O1b-1",
+  "note": "Per-channel ridge steps for all scales of layers 5-23 in the logit metric, carried to each layer by a measured mean response map (one randomly perturbed forward pass per writer); strengths per layer solved on 32 documents that were not in the ridge fit.",
+  "changed": {
+   "changed_scales": 88,
+   "changed_params": 0,
+   "token_rows": 0
+  },
+  "card_s": 227.0
+ },
+ "O1b-3": {
+  "session": "O1b",
+  "parent": "O1b-2",
+  "note": "Step-length correction per layer and tensor group along the changes made so far (measured responses, with the forward pass's rounding noise removed from the curvature); then a joint ridge fit of the last MLP + final norm scales and 2,500 token rows, prior strengths chosen on held-out documents, final fit on all documents. The fit-document KL will be partly in-sample for the token rows.",
+  "changed": {
+   "changed_scales": 280,
+   "changed_params": 20,
+   "token_rows": 2500
+  },
+  "card_s": 250.3
+ },
+ "O1b-4": {
+  "session": "O1b",
+  "parent": "O1b-2",
+  "note": "The last-MLP / final-norm / token-row fit alone, on O1b-2: leaves out the step-length correction of O1b-3, which raised the KL of its own check block by 1.4 %. Prior strengths from the held-out test in O1b-3.",
+  "changed": {
+   "changed_scales": 3,
+   "changed_params": 1,
+   "token_rows": 2000
+  },
+  "card_s": 115.6
+ },
+ "F1b-1": {
+  "session": "F1b",
+  "parent": "root",
+  "note": "Round 1: one twin pass on 67 fit docs gives per-channel moment directions (centred log rms teacher/student) for writer suh (down / out+o), inner svh (qkv+attn, z), writer svh, anti-shrink (-log rho) directions, post-attn norm, gate svh, final-norm scalar. Greedy per-family line search of the strength with real KL on 67 disjoint fit docs (3 evals per family, parabola). Probe 1 showed half-strength per-channel moments help 2-3.5% each while LS shrink and per-tensor mean gains hurt.",
+  "changed": {
+   "changed_scales": 132,
+   "changed_params": 25,
+   "token_rows": 0
+  },
+  "card_s": 227.8
+ },
+ "O2a-1": {
+  "session": "O2a",
+  "parent": "O1a-2",
+  "note": "Late layers 17-23: per-channel ridge Gauss-Newton on the real KL for writers' svh/suh, MLP/GDN gates and norm gains, using a noise-injection lens (measured linear response of the final residual), ridge by document-wise CV on all non-held documents, held docs (i%8==3) as brake.",
+  "changed": {
+   "changed_scales": 18,
+   "changed_params": 12,
+   "token_rows": 0
+  },
+  "card_s": 244.2
+ },
+ "O1c-1": {
+  "session": "O1c",
+  "parent": "root",
+  "note": "Weighted ridge of writer svh/suh and gate svh toward the head's residual, through per-layer linear maps estimated by random finite perturbations; group strengths by least squares on separate documents with measured forward differences.",
+  "changed": {
+   "changed_scales": 144,
+   "changed_params": 1,
+   "token_rows": 0
+  },
+  "card_s": 204.4
+ },
+ "F1b-2": {
+  "session": "F1b",
+  "parent": "F1b-1",
+  "note": "Round 2 on F1b-1 (which hurt code +0.8% / tool calls +4.5%): fresh fit docs enriched with code/tool docs, moment directions averaged over text groups (so no group dominates a channel's gain), plus an undo direction for round 1's out/o_proj suh edit and a q_norm temperature scalar. Greedy line search on a balanced objective (half pooled KL, half mean per-document ratio) on disjoint docs enriched with code/tools, per-group ratios printed.",
+  "changed": {
+   "changed_scales": 24,
+   "changed_params": 6,
+   "token_rows": 0
+  },
+  "card_s": 249.7
+ },
+ "F1b-3": {
+  "session": "F1b",
+  "parent": "F1b-2",
+  "note": "Round 3, output side only (where least-squares shrink cannot accumulate downstream): (D1) per-channel final-norm gain from a p-weighted ridge toward the teacher's log-probs (1024 params, 150 fit docs), then (B) weighted ridge of the 128 most probable tokens' table rows toward the teacher's logits. Each step is line-searched (s=1, 0.5) and kept only if the balanced held-out objective improves by >0.1%; the KL read includes the tied input-embedding effect.",
+  "changed": {
+   "changed_scales": 0,
+   "changed_params": 0,
+   "token_rows": 128
+  },
+  "card_s": 147.6
+ },
+ "F1b-4": {
+  "session": "F1b",
+  "parent": "F1b-2",
+  "note": "Row ridge again from F1b-2 with less overfit: fit the 128 most probable tokens' rows on all ~300 non-held-out fit docs (was 150), scan ridge priors 1/3/10/30 x mean diag (was 0.3) at s=1 plus s=0.6/1.5 for the best prior, pick by the balanced objective on the 97 held-out docs; rejected if it does not beat F1b-2 by 0.2%. The 400-doc reading is mostly in-sample here, the held-out line in the output is the honest one.",
+  "changed": {
+   "changed_scales": 0,
+   "changed_params": 0,
+   "token_rows": 128
+  },
+  "card_s": 179.7
+ },
+ "L1a-1": {
+  "session": "L1a",
+  "parent": "root",
+  "note": "O3 svh moment alignment at half strength (50 docs), then Fisher-weighted closed-form LS on the logits for final norm gain + 23.mlp.down_proj suh/svh (250 docs, ridge chosen on held-out docs). Docs 7,15,.. are in no fit.",
+  "changed": {
+   "changed_scales": 151,
+   "changed_params": 1,
+   "token_rows": 0
+  },
+  "card_s": 208.8
+ },
+ "O1c-2": {
+  "session": "O1c",
+  "parent": "O1c-1",
+  "note": "Moment alignment of every family with jointly solved strengths, then a second round of head-residual ridge fits (layers 8-23, one tensor after the other, 160 documents). Rerun with less card memory.",
+  "changed": {
+   "changed_scales": 164,
+   "changed_params": 43,
+   "token_rows": 0
+  },
+  "card_s": 268.0
+ },
+ "L1a-2": {
+  "session": "L1a",
+  "parent": "L1a-1",
+  "note": "Second Gauss-Newton output fit (final norm, 23.down_proj suh/svh) from L1a-1, mostly on 100 documents not used before; ridge chosen on docs 7,15,.. which are in no fit.",
+  "changed": {
+   "changed_scales": 2,
+   "changed_params": 1,
+   "token_rows": 0
+  },
+  "card_s": 116.2
+ },
+ "O2a-2": {
+  "session": "O2a",
+  "parent": "O2a-1",
+  "note": "Token rows (tied table): per-token closed-form fit that cancels layer 0's mean error for that token (input side, measured lens) and follows the head row's own KL slope with its curvature; setting and half/full step picked on held docs (i%8==3), which are not in the fit.",
+  "changed": {
+   "changed_scales": 0,
+   "changed_params": 0,
+   "token_rows": 17263
+  },
+  "card_s": 184.2
+ },
+ "F1b-5": {
+  "session": "F1b",
+  "parent": "F1b-4",
+  "note": "Extend the token-row ridge on top of F1b-4 to the next tokens by teacher probability mass (ranks 129-1024; the 128 rows already edited are left alone), fitted on the 305 non-held-out fit docs with heavier priors (3 or 10 x mean diag). Prior, token set (ranks to 512 vs to 1024) and strength are picked on the 97 held-out docs with the balanced objective; rejected unless held-out improves by 0.2%. The 400-doc reading is mostly in-sample; the held-out line is the honest estimate.",
+  "changed": {
+   "changed_scales": 0,
+   "changed_params": 0,
+   "token_rows": 1018
+  },
+  "card_s": 180.3
+ },
+ "O1c-3": {
+  "session": "O1c",
+  "parent": "O1c-2",
+  "note": "Full-rank linear correction of the final hidden state written into the 16k most used token rows (w' = w(I+A)^T): matrix ridge in the head's Fisher metric, penalty on the tied input-embedding change, ridge picked on 40 held-out documents, reported on 40 others.",
+  "changed": {
+   "changed_scales": 0,
+   "changed_params": 0,
+   "token_rows": 16384
+  },
+  "card_s": 208.4
+ },
+ "L1b-1": {
+  "session": "L1b",
+  "parent": "root",
+  "note": "Finite-difference (forward-only) Gauss-Newton over ~200-300 block strengths: per-layer scalar gains of out/down/gate/z, dt shift, plus per-tensor moment-alignment and LS shape directions; ridge by doc-fold CV, step chosen on held-out fit docs.",
+  "changed": {
+   "changed_scales": 108,
+   "changed_params": 18,
+   "token_rows": 0
+  },
+  "card_s": 346.9
+ },
+ "O2a-3": {
+  "session": "O2a",
+  "parent": "O2a-1",
+  "note": "Token rows from layer 0's mean error per token (measured lens, penalty for the tied head), on O2a-1 instead of the overfit O2a-2; rare tokens get extra synthetic samples in random real contexts and 12k teacher-likely unseen tokens get rows. Setting picked among 6 on held docs (i%8==3), which are not in the fit.",
+  "changed": {
+   "changed_scales": 0,
+   "changed_params": 0,
+   "token_rows": 43951
+  },
+  "card_s": 189.2
+ },
+ "O1c-4": {
+  "session": "O1c",
+  "parent": "O1c-2",
+  "note": "Per-layer moment-alignment strengths (qkv, out, z) from measured forward differences, then the full-rank token-table correction refitted on longer documents (2,560 tokens) and 32k rows; ridge picked on held-out documents. Restarted from O1c-2 instead of stacking on the overfitted O1c-3.",
+  "changed": {
+   "changed_scales": 0,
+   "changed_params": 0,
+   "token_rows": 32768
+  },
+  "card_s": 282.0
+ },
+ "L1b-2": {
+  "session": "L1b",
+  "parent": "L1b-1",
+  "note": "Closed-form Fisher-weighted least squares on the output distribution for the final norm gain + last MLP input scales, then upper residual writers via the direct residual path; ridge by doc-fold CV, each block accepted only if held-out fit docs improve.",
+  "changed": {
+   "changed_scales": 4,
+   "changed_params": 1,
+   "token_rows": 0
+  },
+  "card_s": 191.8
+ },
+ "L1b-3": {
+  "session": "L1b",
+  "parent": "L1b-2",
+  "note": "Same closed-form Fisher least squares for final norm gain + last MLP input scales, now with the full-vocabulary softmax (the 16k-token subset let unseen tokens drift up and was rejected) and tail curvature; then the attention/GDN output scales of layers 23/22.",
+  "changed": {
+   "changed_scales": 3,
+   "changed_params": 1,
+   "token_rows": 0
+  },
+  "card_s": 160.3
+ },
+ "L1b-4": {
+  "session": "L1b",
+  "parent": "L1b-3",
+  "note": "Second finite-difference Gauss-Newton round on block strengths not yet used: input moment alignment of out/down, q_norm and GDN input-norm gains, gate output shapes; different fit documents, ridge by doc-fold CV, step chosen on held-out fit docs.",
+  "changed": {
+   "changed_scales": 105,
+   "changed_params": 24,
+   "token_rows": 0
+  },
+  "card_s": 267.4
+ },
+ "L1c-1": {
+  "session": "L1c",
+  "parent": "root",
+  "note": "Forward-only finite-difference Gauss-Newton on the real KL over ~200 low-dim directions (per-tensor scalars, local ridge suh/norm, moment and logit-lens svh proposals), then closed-form Gauss-Newton of final-norm gain + layer-23 down svh; step sizes checked on held-out docs.",
+  "changed": {
+   "changed_scales": 104,
+   "changed_params": 25,
+   "token_rows": 0
+  },
+  "card_s": 373.6
+ },
+ "O2b-1": {
+  "session": "O2b",
+  "parent": "O1b-4",
+  "note": "Trunk: 116 measured directions (centred least-squares reliability patterns on norm gains and on the input side of down/o/out_proj, plus a few uniform/moment gains in layers 0-3) at 0.85 strength (held-out about -1.1 %). Then token rows refit from the original table on all scored rows of all documents with a shared-across-tokens prior and an input-side term that cancels layer 0's token-wise mean error, and a small input-side correction on other common rows (held-out -2.5 % for rows alone).",
+  "changed": {
+   "changed_scales": 61,
+   "changed_params": 48,
+   "token_rows": 56433
+  },
+  "card_s": 244.1
+ },
+ "L1c-2": {
+  "session": "L1c",
+  "parent": "L1c-1",
+  "note": "Second round: svh/suh of both residual writers per layer ridge-fitted in the KL metric, propagated through a mean residual-to-final map regressed from injected noise (forward only); amplitudes set by finite-difference Gauss-Newton on separate docs, step checked on held-out docs.",
+  "changed": {
+   "changed_scales": 112,
+   "changed_params": 0,
+   "token_rows": 0
+  },
+  "card_s": 301.9
+ },
+ "O2c-1": {
+  "session": "O2c",
+  "parent": "O1c-4",
+  "note": "Token-table rows of all but the 2,048 most used tokens (as many as fit in 280 s): each row moves by a small delta that makes the student's layer 0 output match the teacher's at that token, with a penalty on the logit change of the tied head row. Needs no teacher logits, so it should carry over to unseen text (held-out probe: -3.3 to -3.5 %).",
+  "changed": {
+   "changed_scales": 0,
+   "changed_params": 0,
+   "token_rows": 54431
+  },
+  "card_s": 381.7
+ }
+}
