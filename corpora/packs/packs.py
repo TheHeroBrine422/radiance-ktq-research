@@ -13,10 +13,11 @@ def _load(path):
     with open(path) as f: return json.load(f)
 
 
-def pack(name, text_dir=None, registry=REGISTRY):
+def pack(name, text_dir=None, registry=REGISTRY, tokenizer=None):
     """-> the pack's documents; with text_dir each also carries its "prompt", checked against the stored hash.  text_dir: xcorp-v1's directory, or for the
     own-* packs w230's teach230 directory (their documents are lines of <golden>.jsonl, and documents of the bf16 golden of that name)"""
-    docs = [dict(d) for d in _load(registry)["packs"][name]["docs"]]
+    entry = _load(registry)["packs"][name]
+    docs = [dict(d) for d in entry["docs"]]
     if text_dir:
         want = {d["id"]: d for d in docs}
         for f in sorted({d.get("golden") or d["id"][len("xcorp-"):].rsplit("-", 1)[0] for d in docs}):
@@ -27,6 +28,11 @@ def pack(name, text_dir=None, registry=REGISTRY):
                         assert hashlib.sha256(r["prompt"].encode()).hexdigest()[:16] == want[key]["sha"], f"{key}: text changed"
                         want[key]["prompt"] = r["prompt"]
         assert all("prompt" in d for d in docs), f"{name}: documents missing under {text_dir}"
+        if entry.get("render"):                                        # the pack's form is a re-rendering of the stored document
+            assert tokenizer is not None, f"{name} is rendered with {entry['render']}: pass the model's tokenizer"
+            for d in docs:
+                d["prompt"] = render_thinking_off(d["prompt"], tokenizer)
+                assert hashlib.sha256(d["prompt"].encode()).hexdigest()[:16] == d["sha_off"], f"{d['id']}: rendering changed"
     return docs
 
 
@@ -54,3 +60,40 @@ def note_use(name, who, purpose, date=None, registry=REGISTRY, ledger=LEDGER):
     with open(registry + ".part", "w") as f: json.dump(z, f, indent=0)
     os.replace(registry + ".part", registry)
     return len(p["uses"])
+
+
+# Tokens the chat template writes are never scored: the model does not produce them.
+def generation_prefixes(tokenizer):
+    """-> (on_ids, off_ids): what this model's template appends as the generation prompt with thinking on / off (turn header included)"""
+    m = [{"role": "user", "content": "x"}]
+    base = tokenizer.apply_chat_template(m, tokenize=False, add_generation_prompt=False, enable_thinking=False)
+    on, off = (tokenizer.apply_chat_template(m, tokenize=False, add_generation_prompt=True, enable_thinking=t) for t in (True, False))
+    on_base = tokenizer.apply_chat_template(m, tokenize=False, add_generation_prompt=False, enable_thinking=True)
+    return tuple(tokenizer.encode(s, add_special_tokens=False) for s in (on[len(on_base):], off[len(base):]))
+
+
+def template_written(ids, on_ids, off_ids):
+    """bool per token of a rendered document: True where an assistant turn starts with text the template writes.  An empty think block (off_ids) is
+    dropped whole; otherwise only the thinking-on opening (on_ids): what follows it the model wrote."""
+    ids, on_ids, off_ids = list(ids), list(on_ids), list(off_ids)
+    out = [False] * len(ids)
+    if not on_ids: return out                                          # a template with no generation prompt (nemochonk's): the model writes all of a turn
+    for k, t in enumerate(ids):
+        if t != on_ids[0]: continue
+        for p in (off_ids, on_ids):
+            if ids[k:k + len(p)] == p: out[k:k + len(p)] = [True] * len(p); break
+    return out
+
+
+def render_thinking_off(prompt, tokenizer):
+    """a rendered thinking-on document as the same template renders it with enable_thinking=False: the effort line of the system turn goes; history turns are
+    written alike either way.  Documents already without the line are returned unchanged."""
+    mark = "\u00a7SYSTEM\u00a7"
+    m = [{"role": "system", "content": mark}, {"role": "user", "content": "u"}]
+    on, off = (tokenizer.apply_chat_template(m, tokenize=False, enable_thinking=t) for t in (True, False))
+    head = off[:off.index(mark)]
+    line = on[len(head):on.index(mark)]
+    if not line: return prompt
+    alone = head + line.rstrip("\n") + "<|im_end|>\n"                  # a system turn that held only the line
+    if prompt.startswith(alone): return prompt[len(alone):]
+    return prompt.replace(head + line, head, 1) if prompt.startswith(head + line) else prompt

@@ -128,1355 +128,1506 @@
 {
 "id": "xcorp-glaive-fc-v2-001558",
 "sha": "ab93b86f2e9b9752",
-"tokens": 825,
+"tokens": 787,
 "ref": "several",
 "answer_after_result": true,
 "turns": 6,
-"call_turns": 3
+"call_turns": 3,
+"sha_off": "0a574e844e6d21e6"
 },
 {
 "id": "xcorp-glaive-fc-v2-001313",
 "sha": "fc0aa95c6cb4288d",
-"tokens": 537,
+"tokens": 499,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "aec36f2974c23ce5"
 },
 {
 "id": "xcorp-glaive-fc-v2-000758",
 "sha": "7f8ab1d1c0070eb8",
-"tokens": 603,
+"tokens": 565,
 "ref": "call",
 "answer_after_result": true,
 "turns": 3,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "f2040bfdc0d436ec"
 },
 {
 "id": "xcorp-glaive-fc-v2-000578",
 "sha": "56bc55d39407ef81",
-"tokens": 531,
+"tokens": 493,
 "ref": "call",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "3df5b350f6df5b2f"
 },
 {
 "id": "xcorp-glaive-fc-v2-002486",
 "sha": "eb6505fa496798c4",
-"tokens": 528,
+"tokens": 490,
 "ref": "call",
 "answer_after_result": true,
 "turns": 3,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "aaa08b55b5ff89a3"
 },
 {
 "id": "xcorp-glaive-fc-v2-003138",
 "sha": "e823d3fa8ebe7775",
-"tokens": 560,
+"tokens": 522,
 "ref": "call",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "a252dae062f251f0"
 },
 {
 "id": "xcorp-glaive-fc-v2-000596",
 "sha": "0e35acb73f090098",
-"tokens": 533,
+"tokens": 495,
 "ref": "call",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "d190ee9369360bf3"
 },
 {
 "id": "xcorp-glaive-fc-v2-000843",
 "sha": "641b4f3bf4d36136",
-"tokens": 541,
+"tokens": 503,
 "ref": "several",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 2
+"call_turns": 2,
+"sha_off": "cc2d11c574121d7f"
 },
 {
 "id": "xcorp-glaive-fc-v2-001606",
 "sha": "9fd2092d1384bbc3",
-"tokens": 404,
+"tokens": 366,
 "ref": "decline",
 "answer_after_result": false,
 "turns": 1,
-"call_turns": 0
+"call_turns": 0,
+"sha_off": "5d152dd1812b6c0d"
 },
 {
 "id": "xcorp-glaive-fc-v2-003062",
 "sha": "f21d4c544536d869",
-"tokens": 617,
+"tokens": 579,
 "ref": "call",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "b9ac407a6719e3bb"
 },
 {
 "id": "xcorp-glaive-fc-v2-000809",
 "sha": "31bd87fc504c925a",
-"tokens": 671,
+"tokens": 633,
 "ref": "several",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 2
+"call_turns": 2,
+"sha_off": "8fb864a19573ac64"
 },
 {
 "id": "xcorp-glaive-fc-v2-000526",
 "sha": "f10b9f12ef596fb9",
-"tokens": 573,
+"tokens": 535,
 "ref": "call",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "5907d71bd85b2866"
 },
 {
 "id": "xcorp-glaive-fc-v2-003271",
 "sha": "4e35c015610d56e0",
-"tokens": 678,
+"tokens": 640,
 "ref": "call",
 "answer_after_result": true,
 "turns": 3,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "7386049b6b0f4083"
 },
 {
 "id": "xcorp-glaive-fc-v2-002669",
 "sha": "47e52dec53a7fb25",
-"tokens": 598,
+"tokens": 560,
 "ref": "call",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "de654350ae719952"
 },
 {
 "id": "xcorp-glaive-fc-v2-003426",
 "sha": "e70f46ff6893e9fc",
-"tokens": 612,
+"tokens": 574,
 "ref": "call",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "bdec8d697d2f7bbd"
 },
 {
 "id": "xcorp-glaive-fc-v2-000527",
 "sha": "00565c786e6a37b2",
-"tokens": 574,
+"tokens": 536,
 "ref": "several",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 2
+"call_turns": 2,
+"sha_off": "a29dd066bb7156bc"
 },
 {
 "id": "xcorp-glaive-fc-v2-002187",
 "sha": "e9f222b95406974b",
-"tokens": 482,
+"tokens": 444,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "1d38f92166d81ab1"
 },
 {
 "id": "xcorp-glaive-fc-v2-003018",
 "sha": "39e86c3ada6a6a52",
-"tokens": 560,
+"tokens": 522,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "507955289b4a1527"
 },
 {
 "id": "xcorp-glaive-fc-v2-002878",
 "sha": "4ca1452b3fe8728a",
-"tokens": 552,
+"tokens": 514,
 "ref": "several",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 2
+"call_turns": 2,
+"sha_off": "8f69bf3c761d1b53"
 },
 {
 "id": "xcorp-glaive-fc-v2-002426",
 "sha": "8a18b503a5131793",
-"tokens": 557,
+"tokens": 519,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "852bb695cbd34c39"
 },
 {
 "id": "xcorp-glaive-fc-v2-000111",
 "sha": "e42c05090ea32461",
-"tokens": 964,
+"tokens": 926,
 "ref": "several",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 2
+"call_turns": 2,
+"sha_off": "b7ba2dde41a78c8b"
 },
 {
 "id": "xcorp-glaive-fc-v2-002887",
 "sha": "fcf98ae6fc9882e9",
-"tokens": 747,
+"tokens": 709,
 "ref": "call",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "ec6998fc837efe31"
 },
 {
 "id": "xcorp-glaive-fc-v2-001875",
 "sha": "64e6e1a9880030fd",
-"tokens": 419,
+"tokens": 381,
 "ref": "decline",
 "answer_after_result": false,
 "turns": 1,
-"call_turns": 0
+"call_turns": 0,
+"sha_off": "e15e6557f91d21c5"
 },
 {
 "id": "xcorp-glaive-fc-v2-001065",
 "sha": "59e7f63d929cf799",
-"tokens": 705,
+"tokens": 667,
 "ref": "several",
 "answer_after_result": true,
 "turns": 5,
-"call_turns": 2
+"call_turns": 2,
+"sha_off": "5bd9f0f8ce13bda8"
 },
 {
 "id": "xcorp-glaive-fc-v2-002860",
 "sha": "9cccf40d0c103a77",
-"tokens": 661,
+"tokens": 623,
 "ref": "call",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "0275e1286cb1a30a"
 },
 {
 "id": "xcorp-glaive-fc-v2-001757",
 "sha": "b14c812ec4b27979",
-"tokens": 607,
+"tokens": 569,
 "ref": "call",
 "answer_after_result": true,
 "turns": 3,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "09df6b867559ce81"
 },
 {
 "id": "xcorp-glaive-fc-v2-000674",
 "sha": "88a59298b954c8a2",
-"tokens": 1381,
+"tokens": 1343,
 "ref": "several",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 2
+"call_turns": 2,
+"sha_off": "d7f384e45435b7b0"
 },
 {
 "id": "xcorp-glaive-fc-v2-000590",
 "sha": "3794b33e3599db03",
-"tokens": 564,
+"tokens": 526,
 "ref": "several",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 2
+"call_turns": 2,
+"sha_off": "79c1569efa8b7bc6"
 },
 {
 "id": "xcorp-glaive-fc-v2-003193",
 "sha": "33b1d5047f288607",
-"tokens": 536,
+"tokens": 498,
 "ref": "call",
 "answer_after_result": true,
 "turns": 3,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "2ce0b0ee8d055d2f"
 },
 {
 "id": "xcorp-glaive-fc-v2-003458",
 "sha": "f500a16e58164a3c",
-"tokens": 387,
+"tokens": 349,
 "ref": "decline",
 "answer_after_result": false,
 "turns": 1,
-"call_turns": 0
+"call_turns": 0,
+"sha_off": "8c52beb48d0db130"
 },
 {
 "id": "xcorp-glaive-fc-v2-002397",
 "sha": "be50c313a5e86f08",
-"tokens": 693,
+"tokens": 655,
 "ref": "several",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 2
+"call_turns": 2,
+"sha_off": "114b9c8b27ecaf59"
 },
 {
 "id": "xcorp-glaive-fc-v2-000736",
 "sha": "745c64869243bed0",
-"tokens": 612,
+"tokens": 574,
 "ref": "call",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "380dd757b8cda513"
 },
 {
 "id": "xcorp-glaive-fc-v2-000223",
 "sha": "d667d689238c66af",
-"tokens": 782,
+"tokens": 744,
 "ref": "call",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "bd97b4fa001eb4df"
 },
 {
 "id": "xcorp-glaive-fc-v2-000984",
 "sha": "cbe62bb2ac67cf47",
-"tokens": 701,
+"tokens": 663,
 "ref": "call",
 "answer_after_result": true,
 "turns": 3,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "d2c4ebbf4d1fc12c"
 },
 {
 "id": "xcorp-glaive-fc-v2-001582",
 "sha": "99ffeb54971e3259",
-"tokens": 618,
+"tokens": 580,
 "ref": "call",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "f3236c7015fb2072"
 },
 {
 "id": "xcorp-glaive-fc-v2-000632",
 "sha": "f3b31e83f63497a8",
-"tokens": 657,
+"tokens": 619,
 "ref": "call",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "86afc0aff3ce0c6d"
 },
 {
 "id": "xcorp-glaive-fc-v2-001256",
 "sha": "9210e8ae5f8fccb6",
-"tokens": 485,
+"tokens": 447,
 "ref": "call",
 "answer_after_result": true,
 "turns": 3,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "cf5a8b6480062d61"
 },
 {
 "id": "xcorp-glaive-fc-v2-000155",
 "sha": "e89cdf819875da58",
-"tokens": 467,
+"tokens": 429,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "6e86748aa787a13e"
 },
 {
 "id": "xcorp-glaive-fc-v2-000784",
 "sha": "136633fb5fa976d7",
-"tokens": 535,
+"tokens": 497,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "d63c4b08fa75ca66"
 },
 {
 "id": "xcorp-glaive-fc-v2-000927",
 "sha": "3506e25da8a78936",
-"tokens": 597,
+"tokens": 559,
 "ref": "several",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 2
+"call_turns": 2,
+"sha_off": "2773a9623d0686d5"
 },
 {
 "id": "xcorp-glaive-fc-v2-002743",
 "sha": "1852894b7c7358f0",
-"tokens": 455,
+"tokens": 417,
 "ref": "call",
 "answer_after_result": true,
 "turns": 3,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "97765ca45e6d11b8"
 },
 {
 "id": "xcorp-glaive-fc-v2-001924",
 "sha": "d2941845c975ce0e",
-"tokens": 579,
+"tokens": 541,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "bb5bd2cbf4bd53cc"
 },
 {
 "id": "xcorp-glaive-fc-v2-001590",
 "sha": "24f1cbe152ac7abf",
-"tokens": 478,
+"tokens": 440,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "af469bbab59e878c"
 },
 {
 "id": "xcorp-glaive-fc-v2-002227",
 "sha": "3bd475230ca97e18",
-"tokens": 699,
+"tokens": 661,
 "ref": "several",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 2
+"call_turns": 2,
+"sha_off": "b0a1301ef5c2694c"
 },
 {
 "id": "xcorp-glaive-fc-v2-000722",
 "sha": "0025a7519067557d",
-"tokens": 627,
+"tokens": 589,
 "ref": "several",
 "answer_after_result": true,
 "turns": 5,
-"call_turns": 2
+"call_turns": 2,
+"sha_off": "968f6b001b6d8d52"
 },
 {
 "id": "xcorp-glaive-fc-v2-003190",
 "sha": "b16e0ec9feed9c4d",
-"tokens": 733,
+"tokens": 695,
 "ref": "call",
 "answer_after_result": true,
 "turns": 3,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "2125e6cef228eee3"
 },
 {
 "id": "xcorp-glaive-fc-v2-001184",
 "sha": "8036ef5b166f03b6",
-"tokens": 630,
-"ref": "call",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002580",
-"sha": "895462a3daee3f5e",
-"tokens": 766,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001889",
-"sha": "9a30e4a4341ea758",
-"tokens": 677,
-"ref": "call",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001379",
-"sha": "615101c59ecdee42",
-"tokens": 791,
-"ref": "several",
-"answer_after_result": true,
-"turns": 6,
-"call_turns": 3
-},
-{
-"id": "xcorp-glaive-fc-v2-001956",
-"sha": "682b6aa1d5012651",
-"tokens": 386,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002065",
-"sha": "32cb3be01a3092a5",
-"tokens": 682,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-003320",
-"sha": "8907173e246e7c7a",
-"tokens": 715,
-"ref": "several",
-"answer_after_result": true,
-"turns": 6,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-002435",
-"sha": "0018d7c738f48c43",
-"tokens": 679,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-000374",
-"sha": "9a746a6208278d66",
-"tokens": 625,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-000149",
-"sha": "ac07fb0b00659716",
-"tokens": 582,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002659",
-"sha": "759fd7ea0adfd3c5",
-"tokens": 666,
-"ref": "call",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-003103",
-"sha": "37667bf6461709b4",
-"tokens": 698,
-"ref": "several",
-"answer_after_result": true,
-"turns": 5,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-002177",
-"sha": "d7502576aafec2db",
-"tokens": 772,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-003371",
-"sha": "5c4da3f390dfb3ea",
-"tokens": 710,
-"ref": "several",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-000911",
-"sha": "e6ecda6001b8de98",
-"tokens": 510,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002522",
-"sha": "0aa20770a4daa814",
-"tokens": 635,
-"ref": "call",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002076",
-"sha": "a88a62063b541567",
-"tokens": 457,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-000482",
-"sha": "9f746a972225b49c",
-"tokens": 558,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002752",
-"sha": "9c212a704f0b6839",
-"tokens": 501,
-"ref": "call",
-"answer_after_result": false,
-"turns": 1,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-003419",
-"sha": "c03246e8e9b3eddd",
-"tokens": 588,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002656",
-"sha": "85aff21de985bb67",
-"tokens": 648,
-"ref": "several",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-001149",
-"sha": "e2c40123b4125e7f",
-"tokens": 638,
-"ref": "several",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-003353",
-"sha": "f80c4abab3aa6022",
-"tokens": 567,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-000137",
-"sha": "21d67ec98cee450b",
-"tokens": 568,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001274",
-"sha": "db9e1960ac7ea264",
-"tokens": 582,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002895",
-"sha": "49b126f99742725b",
-"tokens": 541,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002626",
-"sha": "5687b55045a8dce9",
-"tokens": 546,
-"ref": "call",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001706",
-"sha": "062202a836be823c",
-"tokens": 608,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002432",
-"sha": "dad5f42a46d35846",
-"tokens": 505,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001981",
-"sha": "4ca8b1e3d459348d",
-"tokens": 604,
-"ref": "several",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-000880",
-"sha": "9d54b1032db6fbc3",
-"tokens": 768,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-000655",
-"sha": "d38928545fc494ef",
-"tokens": 559,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-000730",
-"sha": "ac2e8207a4915692",
-"tokens": 546,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001909",
-"sha": "897e968e1bee5ae3",
-"tokens": 440,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002620",
-"sha": "46a9e67f5c62c46f",
-"tokens": 542,
-"ref": "several",
-"answer_after_result": true,
-"turns": 5,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-002629",
-"sha": "3b0fe6095deb4452",
-"tokens": 591,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001593",
-"sha": "63c274b6f18907e0",
-"tokens": 639,
-"ref": "several",
-"answer_after_result": true,
-"turns": 5,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-001689",
-"sha": "55d440f65b7a9a5b",
-"tokens": 709,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-000445",
-"sha": "7a441fcdb6c5cf12",
-"tokens": 512,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001835",
-"sha": "466c120293059642",
-"tokens": 541,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001674",
-"sha": "57a02edca08ba902",
-"tokens": 483,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001796",
-"sha": "bdc4f6b7682da6b2",
-"tokens": 678,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002176",
-"sha": "fae1db407f8a2227",
-"tokens": 583,
-"ref": "several",
-"answer_after_result": true,
-"turns": 7,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-001842",
-"sha": "46b9ed863ce2ec04",
-"tokens": 733,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-000406",
-"sha": "cfca064583ef8521",
-"tokens": 694,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-003352",
-"sha": "b232aa05fcbf77ab",
-"tokens": 624,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002338",
-"sha": "9805318c78ddfef6",
-"tokens": 580,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-003399",
-"sha": "ff8101e7130b3b08",
-"tokens": 786,
-"ref": "several",
-"answer_after_result": true,
-"turns": 5,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-002041",
-"sha": "7c41574050259bc0",
-"tokens": 935,
-"ref": "several",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-002408",
-"sha": "b65997462745a190",
-"tokens": 509,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001811",
-"sha": "065311cb4b928416",
-"tokens": 509,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002318",
-"sha": "496167b26755f818",
-"tokens": 700,
-"ref": "call",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-000665",
-"sha": "de66f35e519529e6",
-"tokens": 616,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002174",
-"sha": "ba4d1c1f4aa55e02",
-"tokens": 460,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-000729",
-"sha": "15d9c2f9d1b977fb",
-"tokens": 615,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-000162",
-"sha": "f6b8dc03b3cd0b26",
-"tokens": 721,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001395",
-"sha": "8e110862af453652",
-"tokens": 621,
-"ref": "call",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002097",
-"sha": "1a114109155ee430",
 "tokens": 592,
 "ref": "call",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "cf086485af95ed33"
 },
 {
-"id": "xcorp-glaive-fc-v2-002424",
-"sha": "e7ee5c9160116d39",
-"tokens": 483,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002274",
-"sha": "fcfa92b3b5e9b5d3",
-"tokens": 561,
+"id": "xcorp-glaive-fc-v2-002580",
+"sha": "895462a3daee3f5e",
+"tokens": 728,
 "ref": "call",
 "answer_after_result": true,
 "turns": 3,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "2c0b62c216b808a8"
 },
 {
-"id": "xcorp-glaive-fc-v2-001190",
-"sha": "a2683b2ce6311dfd",
-"tokens": 625,
+"id": "xcorp-glaive-fc-v2-001889",
+"sha": "9a30e4a4341ea758",
+"tokens": 639,
 "ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001853",
-"sha": "86571144fc403d81",
-"tokens": 543,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-000502",
-"sha": "9d94b5f8abe0aa0e",
-"tokens": 676,
-"ref": "several",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 2
+"call_turns": 1,
+"sha_off": "0e9ca4b30dd6cf25"
 },
 {
-"id": "xcorp-glaive-fc-v2-002938",
-"sha": "607e67028378ced8",
-"tokens": 645,
+"id": "xcorp-glaive-fc-v2-001379",
+"sha": "615101c59ecdee42",
+"tokens": 753,
+"ref": "several",
+"answer_after_result": true,
+"turns": 6,
+"call_turns": 3,
+"sha_off": "afbad51592343557"
+},
+{
+"id": "xcorp-glaive-fc-v2-001956",
+"sha": "682b6aa1d5012651",
+"tokens": 348,
 "ref": "call",
 "answer_after_result": true,
 "turns": 3,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "a2f9fe1097a166bd"
 },
 {
-"id": "xcorp-glaive-fc-v2-002414",
-"sha": "58b3f15ab343a696",
-"tokens": 552,
+"id": "xcorp-glaive-fc-v2-002065",
+"sha": "32cb3be01a3092a5",
+"tokens": 644,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "9a6ae844daf78f00"
+},
+{
+"id": "xcorp-glaive-fc-v2-003320",
+"sha": "8907173e246e7c7a",
+"tokens": 677,
+"ref": "several",
+"answer_after_result": true,
+"turns": 6,
+"call_turns": 2,
+"sha_off": "ab096655099f042c"
+},
+{
+"id": "xcorp-glaive-fc-v2-002435",
+"sha": "0018d7c738f48c43",
+"tokens": 641,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "96d3fc405d9d4641"
+},
+{
+"id": "xcorp-glaive-fc-v2-000374",
+"sha": "9a746a6208278d66",
+"tokens": 587,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "77a34fd7d4f43b2c"
+},
+{
+"id": "xcorp-glaive-fc-v2-000149",
+"sha": "ac07fb0b00659716",
+"tokens": 544,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "b1e4097bae1e5f77"
+},
+{
+"id": "xcorp-glaive-fc-v2-002659",
+"sha": "759fd7ea0adfd3c5",
+"tokens": 628,
+"ref": "call",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 1,
+"sha_off": "4218186c45664cee"
+},
+{
+"id": "xcorp-glaive-fc-v2-003103",
+"sha": "37667bf6461709b4",
+"tokens": 660,
 "ref": "several",
 "answer_after_result": true,
 "turns": 5,
-"call_turns": 2
+"call_turns": 2,
+"sha_off": "ee8bd2ce9b262548"
 },
 {
-"id": "xcorp-glaive-fc-v2-000954",
-"sha": "373b7bf8e3039a99",
-"tokens": 538,
+"id": "xcorp-glaive-fc-v2-002177",
+"sha": "d7502576aafec2db",
+"tokens": 734,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "f025594e9e542dd8"
 },
 {
-"id": "xcorp-glaive-fc-v2-001446",
-"sha": "394f62ffbd141c34",
-"tokens": 453,
+"id": "xcorp-glaive-fc-v2-003371",
+"sha": "5c4da3f390dfb3ea",
+"tokens": 672,
+"ref": "several",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 2,
+"sha_off": "bef5b7674f4f4a6e"
+},
+{
+"id": "xcorp-glaive-fc-v2-000911",
+"sha": "e6ecda6001b8de98",
+"tokens": 472,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "b1530c7760097226"
+},
+{
+"id": "xcorp-glaive-fc-v2-002522",
+"sha": "0aa20770a4daa814",
+"tokens": 597,
+"ref": "call",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 1,
+"sha_off": "e6d83f05a7cc9831"
+},
+{
+"id": "xcorp-glaive-fc-v2-002076",
+"sha": "a88a62063b541567",
+"tokens": 419,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "01044142b143fc1c"
 },
 {
-"id": "xcorp-glaive-fc-v2-000853",
-"sha": "93bbe319052a971d",
+"id": "xcorp-glaive-fc-v2-000482",
+"sha": "9f746a972225b49c",
+"tokens": 520,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "e969bbc0ae8f4a85"
+},
+{
+"id": "xcorp-glaive-fc-v2-002752",
+"sha": "9c212a704f0b6839",
+"tokens": 463,
+"ref": "call",
+"answer_after_result": false,
+"turns": 1,
+"call_turns": 1,
+"sha_off": "af1b0ac9f2751f1d"
+},
+{
+"id": "xcorp-glaive-fc-v2-003419",
+"sha": "c03246e8e9b3eddd",
+"tokens": 550,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "ce7cb315b19b7b7b"
+},
+{
+"id": "xcorp-glaive-fc-v2-002656",
+"sha": "85aff21de985bb67",
+"tokens": 610,
+"ref": "several",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 2,
+"sha_off": "cd5452293e99fe5d"
+},
+{
+"id": "xcorp-glaive-fc-v2-001149",
+"sha": "e2c40123b4125e7f",
 "tokens": 600,
-"ref": "call",
+"ref": "several",
 "answer_after_result": true,
-"turns": 2,
-"call_turns": 1
+"turns": 4,
+"call_turns": 2,
+"sha_off": "752497829af68f8a"
 },
 {
-"id": "xcorp-glaive-fc-v2-003329",
-"sha": "d85563d3502e7571",
-"tokens": 657,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002246",
-"sha": "531ab3d23ed9b760",
-"tokens": 554,
+"id": "xcorp-glaive-fc-v2-003353",
+"sha": "f80c4abab3aa6022",
+"tokens": 529,
 "ref": "call",
 "answer_after_result": true,
 "turns": 3,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "5084ec8e5b2e0de4"
 },
 {
-"id": "xcorp-glaive-fc-v2-000258",
-"sha": "908a179af1241fdd",
-"tokens": 583,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001865",
-"sha": "30180771f0b4ebe5",
-"tokens": 602,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002465",
-"sha": "fa0a1ae2f0eb4efb",
-"tokens": 511,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-000037",
-"sha": "b9a42b4c8b6dfa4b",
+"id": "xcorp-glaive-fc-v2-000137",
+"sha": "21d67ec98cee450b",
 "tokens": 530,
 "ref": "call",
 "answer_after_result": true,
-"turns": 4,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-000691",
-"sha": "bb9e4c2ce67650e0",
-"tokens": 515,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-003422",
-"sha": "fb9450ef5fffbad3",
-"tokens": 713,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-000832",
-"sha": "48868eee7fd61c2c",
-"tokens": 606,
-"ref": "call",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-000772",
-"sha": "d97c4e60d7bba938",
-"tokens": 508,
-"ref": "call",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001602",
-"sha": "55ce23bbed949d29",
-"tokens": 486,
-"ref": "call",
-"answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "610ac84dc43602d5"
 },
 {
-"id": "xcorp-glaive-fc-v2-002393",
-"sha": "1f069b62c96cda23",
-"tokens": 570,
-"ref": "call",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002742",
-"sha": "fadc976ab0ddac12",
-"tokens": 547,
-"ref": "call",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002531",
-"sha": "e313089072c0a5d5",
-"tokens": 556,
-"ref": "call",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-003245",
-"sha": "353f456263ac45c7",
-"tokens": 601,
+"id": "xcorp-glaive-fc-v2-001274",
+"sha": "db9e1960ac7ea264",
+"tokens": 544,
 "ref": "call",
 "answer_after_result": true,
 "turns": 3,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "190f18c287a5b45f"
 },
 {
-"id": "xcorp-glaive-fc-v2-000025",
-"sha": "6599344144f90dcf",
+"id": "xcorp-glaive-fc-v2-002895",
+"sha": "49b126f99742725b",
 "tokens": 503,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "45eee7cd145a181c"
+},
+{
+"id": "xcorp-glaive-fc-v2-002626",
+"sha": "5687b55045a8dce9",
+"tokens": 508,
+"ref": "call",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 1,
+"sha_off": "4c29786f1c4df76d"
+},
+{
+"id": "xcorp-glaive-fc-v2-001706",
+"sha": "062202a836be823c",
+"tokens": 570,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "fe7cf279f07b5a73"
+},
+{
+"id": "xcorp-glaive-fc-v2-002432",
+"sha": "dad5f42a46d35846",
+"tokens": 467,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "9566f5c26fb5fd88"
+},
+{
+"id": "xcorp-glaive-fc-v2-001981",
+"sha": "4ca8b1e3d459348d",
+"tokens": 566,
+"ref": "several",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 2,
+"sha_off": "18ed742d0914be06"
+},
+{
+"id": "xcorp-glaive-fc-v2-000880",
+"sha": "9d54b1032db6fbc3",
+"tokens": 730,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "858e8b20ed5ea199"
+},
+{
+"id": "xcorp-glaive-fc-v2-000655",
+"sha": "d38928545fc494ef",
+"tokens": 521,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "7d73df45bb7696ea"
+},
+{
+"id": "xcorp-glaive-fc-v2-000730",
+"sha": "ac2e8207a4915692",
+"tokens": 508,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "68401c743c5b09a5"
+},
+{
+"id": "xcorp-glaive-fc-v2-001909",
+"sha": "897e968e1bee5ae3",
+"tokens": 402,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "377497c3df1ac737"
+},
+{
+"id": "xcorp-glaive-fc-v2-002620",
+"sha": "46a9e67f5c62c46f",
+"tokens": 504,
+"ref": "several",
+"answer_after_result": true,
+"turns": 5,
+"call_turns": 2,
+"sha_off": "df2da4f229a6022b"
+},
+{
+"id": "xcorp-glaive-fc-v2-002629",
+"sha": "3b0fe6095deb4452",
+"tokens": 553,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "af0d3d68e9dd3fc2"
+},
+{
+"id": "xcorp-glaive-fc-v2-001593",
+"sha": "63c274b6f18907e0",
+"tokens": 601,
+"ref": "several",
+"answer_after_result": true,
+"turns": 5,
+"call_turns": 2,
+"sha_off": "3c543f4e91ab79a7"
+},
+{
+"id": "xcorp-glaive-fc-v2-001689",
+"sha": "55d440f65b7a9a5b",
+"tokens": 671,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "671e687e6d74273a"
+},
+{
+"id": "xcorp-glaive-fc-v2-000445",
+"sha": "7a441fcdb6c5cf12",
+"tokens": 474,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "02b711ccd1443682"
+},
+{
+"id": "xcorp-glaive-fc-v2-001835",
+"sha": "466c120293059642",
+"tokens": 503,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "cdb40d46f167dcd7"
+},
+{
+"id": "xcorp-glaive-fc-v2-001674",
+"sha": "57a02edca08ba902",
+"tokens": 445,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "519e568dbbe211d8"
+},
+{
+"id": "xcorp-glaive-fc-v2-001796",
+"sha": "bdc4f6b7682da6b2",
+"tokens": 640,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "89248f95cae604dd"
+},
+{
+"id": "xcorp-glaive-fc-v2-002176",
+"sha": "fae1db407f8a2227",
+"tokens": 545,
+"ref": "several",
+"answer_after_result": true,
+"turns": 7,
+"call_turns": 2,
+"sha_off": "18150f7fbeb42e21"
+},
+{
+"id": "xcorp-glaive-fc-v2-001842",
+"sha": "46b9ed863ce2ec04",
+"tokens": 695,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "98e28435989f48e9"
+},
+{
+"id": "xcorp-glaive-fc-v2-000406",
+"sha": "cfca064583ef8521",
+"tokens": 656,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "c4a45163fa7b7408"
+},
+{
+"id": "xcorp-glaive-fc-v2-003352",
+"sha": "b232aa05fcbf77ab",
+"tokens": 586,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "b5b8a475fe6e6867"
+},
+{
+"id": "xcorp-glaive-fc-v2-002338",
+"sha": "9805318c78ddfef6",
+"tokens": 542,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "f3f6ca8b49f0777b"
+},
+{
+"id": "xcorp-glaive-fc-v2-003399",
+"sha": "ff8101e7130b3b08",
+"tokens": 748,
+"ref": "several",
+"answer_after_result": true,
+"turns": 5,
+"call_turns": 2,
+"sha_off": "2d513ac2a05b0dcf"
+},
+{
+"id": "xcorp-glaive-fc-v2-002041",
+"sha": "7c41574050259bc0",
+"tokens": 897,
+"ref": "several",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 2,
+"sha_off": "2ac61fda7095f044"
+},
+{
+"id": "xcorp-glaive-fc-v2-002408",
+"sha": "b65997462745a190",
+"tokens": 471,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "a1670e31e9610757"
+},
+{
+"id": "xcorp-glaive-fc-v2-001811",
+"sha": "065311cb4b928416",
+"tokens": 471,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "a395c42bf347d78b"
+},
+{
+"id": "xcorp-glaive-fc-v2-002318",
+"sha": "496167b26755f818",
+"tokens": 662,
+"ref": "call",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 1,
+"sha_off": "7b942493d39d6ced"
+},
+{
+"id": "xcorp-glaive-fc-v2-000665",
+"sha": "de66f35e519529e6",
+"tokens": 578,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "ddd259fd47b580ec"
+},
+{
+"id": "xcorp-glaive-fc-v2-002174",
+"sha": "ba4d1c1f4aa55e02",
+"tokens": 422,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "2fec289db1d8aa25"
+},
+{
+"id": "xcorp-glaive-fc-v2-000729",
+"sha": "15d9c2f9d1b977fb",
+"tokens": 577,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "ded82811afaa4387"
+},
+{
+"id": "xcorp-glaive-fc-v2-000162",
+"sha": "f6b8dc03b3cd0b26",
+"tokens": 683,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "5797f132c82c8643"
+},
+{
+"id": "xcorp-glaive-fc-v2-001395",
+"sha": "8e110862af453652",
+"tokens": 583,
+"ref": "call",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 1,
+"sha_off": "47efad9585e10a62"
+},
+{
+"id": "xcorp-glaive-fc-v2-002097",
+"sha": "1a114109155ee430",
+"tokens": 554,
+"ref": "call",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 1,
+"sha_off": "3f9589d18ca75391"
+},
+{
+"id": "xcorp-glaive-fc-v2-002424",
+"sha": "e7ee5c9160116d39",
+"tokens": 445,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "c57d4c6b16169de7"
+},
+{
+"id": "xcorp-glaive-fc-v2-002274",
+"sha": "fcfa92b3b5e9b5d3",
+"tokens": 523,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "93ec72438ced9074"
+},
+{
+"id": "xcorp-glaive-fc-v2-001190",
+"sha": "a2683b2ce6311dfd",
+"tokens": 587,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "e5795544e049b303"
+},
+{
+"id": "xcorp-glaive-fc-v2-001853",
+"sha": "86571144fc403d81",
+"tokens": 505,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "f635b42ddbcda3ac"
+},
+{
+"id": "xcorp-glaive-fc-v2-000502",
+"sha": "9d94b5f8abe0aa0e",
+"tokens": 638,
+"ref": "several",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 2,
+"sha_off": "2c09a2797f664cbf"
+},
+{
+"id": "xcorp-glaive-fc-v2-002938",
+"sha": "607e67028378ced8",
+"tokens": 607,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "225e421e0c1cf527"
+},
+{
+"id": "xcorp-glaive-fc-v2-002414",
+"sha": "58b3f15ab343a696",
+"tokens": 514,
+"ref": "several",
+"answer_after_result": true,
+"turns": 5,
+"call_turns": 2,
+"sha_off": "badaa2b856a8252a"
+},
+{
+"id": "xcorp-glaive-fc-v2-000954",
+"sha": "373b7bf8e3039a99",
+"tokens": 500,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "d44bf9533ec54e10"
+},
+{
+"id": "xcorp-glaive-fc-v2-001446",
+"sha": "394f62ffbd141c34",
+"tokens": 415,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "7df00858a105a21e"
+},
+{
+"id": "xcorp-glaive-fc-v2-000853",
+"sha": "93bbe319052a971d",
+"tokens": 562,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "f1184a47ca8e86f7"
+},
+{
+"id": "xcorp-glaive-fc-v2-003329",
+"sha": "d85563d3502e7571",
+"tokens": 619,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "5b9acb5e9525562f"
+},
+{
+"id": "xcorp-glaive-fc-v2-002246",
+"sha": "531ab3d23ed9b760",
+"tokens": 516,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "e4cceb87c3bc9fb1"
+},
+{
+"id": "xcorp-glaive-fc-v2-000258",
+"sha": "908a179af1241fdd",
+"tokens": 545,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "0386dfd0b89bb9fa"
+},
+{
+"id": "xcorp-glaive-fc-v2-001865",
+"sha": "30180771f0b4ebe5",
+"tokens": 564,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "054c1a486fa15ed9"
+},
+{
+"id": "xcorp-glaive-fc-v2-002465",
+"sha": "fa0a1ae2f0eb4efb",
+"tokens": 473,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "97446f2fdc9ba7b3"
+},
+{
+"id": "xcorp-glaive-fc-v2-000037",
+"sha": "b9a42b4c8b6dfa4b",
+"tokens": 492,
+"ref": "call",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 1,
+"sha_off": "7573a7c10c925a78"
+},
+{
+"id": "xcorp-glaive-fc-v2-000691",
+"sha": "bb9e4c2ce67650e0",
+"tokens": 477,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "1124de06b3dc6252"
+},
+{
+"id": "xcorp-glaive-fc-v2-003422",
+"sha": "fb9450ef5fffbad3",
+"tokens": 675,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "c716d20cc00a5f7e"
+},
+{
+"id": "xcorp-glaive-fc-v2-000832",
+"sha": "48868eee7fd61c2c",
+"tokens": 568,
+"ref": "call",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 1,
+"sha_off": "b9583af515b01970"
+},
+{
+"id": "xcorp-glaive-fc-v2-000772",
+"sha": "d97c4e60d7bba938",
+"tokens": 470,
+"ref": "call",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 1,
+"sha_off": "f4d309d7dc578716"
+},
+{
+"id": "xcorp-glaive-fc-v2-001602",
+"sha": "55ce23bbed949d29",
+"tokens": 448,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "703545a7f86531e0"
+},
+{
+"id": "xcorp-glaive-fc-v2-002393",
+"sha": "1f069b62c96cda23",
+"tokens": 532,
+"ref": "call",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 1,
+"sha_off": "f2126e31d306683e"
+},
+{
+"id": "xcorp-glaive-fc-v2-002742",
+"sha": "fadc976ab0ddac12",
+"tokens": 509,
+"ref": "call",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 1,
+"sha_off": "478303ec6e458015"
+},
+{
+"id": "xcorp-glaive-fc-v2-002531",
+"sha": "e313089072c0a5d5",
+"tokens": 518,
+"ref": "call",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 1,
+"sha_off": "c62b132647fe0239"
+},
+{
+"id": "xcorp-glaive-fc-v2-003245",
+"sha": "353f456263ac45c7",
+"tokens": 563,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "f175da9ead919460"
+},
+{
+"id": "xcorp-glaive-fc-v2-000025",
+"sha": "6599344144f90dcf",
+"tokens": 465,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "5fc824418817ebd9"
 },
 {
 "id": "xcorp-glaive-fc-v2-001728",
 "sha": "04073793e359a2d1",
-"tokens": 452,
+"tokens": 414,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "aca3a90f39359e0b"
 },
 {
 "id": "xcorp-glaive-fc-v2-002736",
 "sha": "4df69efe00e63b21",
-"tokens": 377,
+"tokens": 339,
 "ref": "decline",
 "answer_after_result": false,
 "turns": 1,
-"call_turns": 0
+"call_turns": 0,
+"sha_off": "4259c1c1112b44f6"
 },
 {
 "id": "xcorp-glaive-fc-v2-002524",
 "sha": "73bd18eca49060b9",
-"tokens": 583,
+"tokens": 545,
 "ref": "call",
 "answer_after_result": true,
 "turns": 3,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "8116ec8a561ee954"
 },
 {
 "id": "xcorp-glaive-fc-v2-001348",
 "sha": "d4fecf9c1d7f2013",
-"tokens": 516,
+"tokens": 478,
 "ref": "several",
 "answer_after_result": true,
 "turns": 5,
-"call_turns": 2
+"call_turns": 2,
+"sha_off": "cf54655c387325c4"
 },
 {
 "id": "xcorp-glaive-fc-v2-002028",
 "sha": "0deada1d5fe12c87",
-"tokens": 393,
+"tokens": 355,
 "ref": "decline",
 "answer_after_result": false,
 "turns": 1,
-"call_turns": 0
+"call_turns": 0,
+"sha_off": "271b04a3b86ca96b"
 },
 {
 "id": "xcorp-glaive-fc-v2-002685",
 "sha": "3b60696a7c244673",
-"tokens": 603,
+"tokens": 565,
 "ref": "call",
 "answer_after_result": true,
 "turns": 3,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "ba04cba23691d1cc"
 },
 {
 "id": "xcorp-glaive-fc-v2-001945",
 "sha": "80b8bca2b2e093ab",
-"tokens": 513,
+"tokens": 475,
 "ref": "call",
 "answer_after_result": true,
 "turns": 3,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "5e71207a3c1ed7db"
 },
 {
 "id": "xcorp-glaive-fc-v2-000644",
 "sha": "e90ab023cfcabe40",
-"tokens": 612,
+"tokens": 574,
 "ref": "several",
 "answer_after_result": true,
 "turns": 5,
-"call_turns": 2
+"call_turns": 2,
+"sha_off": "8ee29c602b16263a"
 },
 {
 "id": "xcorp-glaive-fc-v2-003186",
 "sha": "027877e3751a272a",
-"tokens": 643,
+"tokens": 605,
 "ref": "call",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "708b1632523481e5"
 },
 {
 "id": "xcorp-glaive-fc-v2-002803",
 "sha": "7f864099d43f51f0",
-"tokens": 531,
+"tokens": 493,
 "ref": "call",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "bc97205bcdde56e5"
 },
 {
 "id": "xcorp-glaive-fc-v2-003151",
 "sha": "5f2e91723a964944",
-"tokens": 730,
+"tokens": 692,
 "ref": "several",
 "answer_after_result": true,
 "turns": 5,
-"call_turns": 2
+"call_turns": 2,
+"sha_off": "43983fd197391899"
 },
 {
 "id": "xcorp-glaive-fc-v2-002266",
 "sha": "196e32d0e4092211",
-"tokens": 897,
+"tokens": 859,
 "ref": "call",
 "answer_after_result": true,
 "turns": 3,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "b2e62ea063d0c933"
 },
 {
 "id": "xcorp-glaive-fc-v2-000570",
 "sha": "6db10e30449e22f8",
-"tokens": 749,
+"tokens": 711,
 "ref": "several",
 "answer_after_result": true,
 "turns": 6,
-"call_turns": 2
+"call_turns": 2,
+"sha_off": "99a2bd76110950de"
 },
 {
 "id": "xcorp-glaive-fc-v2-002618",
 "sha": "98d8f62a3efe1986",
-"tokens": 931,
+"tokens": 893,
 "ref": "several",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 2
+"call_turns": 2,
+"sha_off": "d6ec344952112dae"
 },
 {
 "id": "xcorp-glaive-fc-v2-000750",
 "sha": "ba8dbd910d631769",
-"tokens": 533,
+"tokens": 495,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "1dddbe1982c30e45"
 },
 {
 "id": "xcorp-glaive-fc-v2-002429",
 "sha": "8609495cca51c873",
-"tokens": 457,
+"tokens": 419,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "5e09ddb45220f9b0"
 },
 {
 "id": "xcorp-glaive-fc-v2-001400",
 "sha": "7a936d4178cd0352",
-"tokens": 583,
+"tokens": 545,
 "ref": "call",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "45a4dc64b797d6e2"
 },
 {
 "id": "xcorp-glaive-fc-v2-000831",
 "sha": "87f3aa7f1fa8bfd5",
-"tokens": 733,
+"tokens": 695,
 "ref": "several",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 2
+"call_turns": 2,
+"sha_off": "8305a2cc08e6428d"
 },
 {
 "id": "xcorp-glaive-fc-v2-002555",
 "sha": "c50a0d3a022c8634",
-"tokens": 704,
+"tokens": 666,
 "ref": "several",
 "answer_after_result": true,
 "turns": 5,
-"call_turns": 2
+"call_turns": 2,
+"sha_off": "b5c144ef11884089"
 },
 {
 "id": "xcorp-glaive-fc-v2-002692",
 "sha": "0b18f00dfdcde52d",
-"tokens": 788,
+"tokens": 750,
 "ref": "several",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 2
+"call_turns": 2,
+"sha_off": "cedda16727d3edd2"
 }
 ],
-"uses": []
+"uses": [],
+"render": "enable_thinking=false"
 },
 "glaive-judge1": {
 "source": "glaive",
@@ -1485,1355 +1636,1506 @@
 {
 "id": "xcorp-glaive-fc-v2-003016",
 "sha": "47f803f26cff5ef8",
-"tokens": 726,
+"tokens": 688,
 "ref": "call",
 "answer_after_result": true,
 "turns": 3,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "e4b6f0ada11c0d20"
 },
 {
 "id": "xcorp-glaive-fc-v2-002597",
 "sha": "d0579560d0363439",
-"tokens": 578,
+"tokens": 540,
 "ref": "call",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "f8bbcbf93fdad72f"
 },
 {
 "id": "xcorp-glaive-fc-v2-001975",
 "sha": "db28cc23ada66cbf",
-"tokens": 577,
+"tokens": 539,
 "ref": "call",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "10d67a231110314d"
 },
 {
 "id": "xcorp-glaive-fc-v2-003239",
 "sha": "79820bbd7d21ae0e",
-"tokens": 568,
+"tokens": 530,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "db28e42f5b676148"
 },
 {
 "id": "xcorp-glaive-fc-v2-002647",
 "sha": "0c689c06694945c0",
-"tokens": 655,
+"tokens": 617,
 "ref": "several",
 "answer_after_result": true,
 "turns": 5,
-"call_turns": 2
+"call_turns": 2,
+"sha_off": "b5d962062f008313"
 },
 {
 "id": "xcorp-glaive-fc-v2-000612",
 "sha": "f145c20fdee35923",
-"tokens": 623,
+"tokens": 585,
 "ref": "call",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "33569906b1aa0521"
 },
 {
 "id": "xcorp-glaive-fc-v2-000088",
 "sha": "cd56f8a089b45bc5",
-"tokens": 608,
+"tokens": 570,
 "ref": "several",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 2
+"call_turns": 2,
+"sha_off": "6fd459cf2716da99"
 },
 {
 "id": "xcorp-glaive-fc-v2-003356",
 "sha": "01bf6d432c49fc08",
-"tokens": 682,
+"tokens": 644,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "1fb80824448ad38b"
 },
 {
 "id": "xcorp-glaive-fc-v2-002247",
 "sha": "67461594bec14f87",
-"tokens": 645,
+"tokens": 607,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "f4426ab7e6b6550a"
 },
 {
 "id": "xcorp-glaive-fc-v2-002298",
 "sha": "366f44c2220ddf6e",
-"tokens": 740,
+"tokens": 702,
 "ref": "call",
 "answer_after_result": true,
 "turns": 3,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "efd2ea2188dcd7f7"
 },
 {
 "id": "xcorp-glaive-fc-v2-002973",
 "sha": "6926432a76054d09",
-"tokens": 818,
+"tokens": 780,
 "ref": "several",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 2
+"call_turns": 2,
+"sha_off": "c634c6a2329a1fe3"
 },
 {
 "id": "xcorp-glaive-fc-v2-000745",
 "sha": "f50c6591cc6398b7",
-"tokens": 634,
+"tokens": 596,
 "ref": "call",
 "answer_after_result": true,
 "turns": 3,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "b7fbc65ddca6457a"
 },
 {
 "id": "xcorp-glaive-fc-v2-002320",
 "sha": "9f4927792d6d2497",
-"tokens": 678,
+"tokens": 640,
 "ref": "call",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "cefc0f7c112febf4"
 },
 {
 "id": "xcorp-glaive-fc-v2-002252",
 "sha": "daee209c0f925355",
-"tokens": 436,
+"tokens": 398,
 "ref": "call",
 "answer_after_result": true,
 "turns": 3,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "cbc750cf347352e4"
 },
 {
 "id": "xcorp-glaive-fc-v2-001545",
 "sha": "c76a6092a020cce7",
-"tokens": 467,
+"tokens": 429,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "480ed449dca0caf6"
 },
 {
 "id": "xcorp-glaive-fc-v2-001338",
 "sha": "a9c4a979f8a6ed5f",
-"tokens": 466,
+"tokens": 428,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "db81f9b730504203"
 },
 {
 "id": "xcorp-glaive-fc-v2-001966",
 "sha": "665374fa3f909ad2",
-"tokens": 600,
+"tokens": 562,
 "ref": "call",
 "answer_after_result": true,
 "turns": 3,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "155f7687fbdf2dcd"
 },
 {
 "id": "xcorp-glaive-fc-v2-003089",
 "sha": "c8498d8de3be91ef",
-"tokens": 612,
-"ref": "call",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-003204",
-"sha": "f848e84bfa76e38a",
-"tokens": 803,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-003348",
-"sha": "1421189d6b67874e",
-"tokens": 485,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001478",
-"sha": "2240a5a2ce6a5121",
-"tokens": 635,
-"ref": "several",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-001113",
-"sha": "58956424b6e162fa",
-"tokens": 346,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001146",
-"sha": "a1c08090484ff502",
-"tokens": 416,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001344",
-"sha": "521d01782b3c01dc",
-"tokens": 546,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-000936",
-"sha": "fbab29f4749c3484",
-"tokens": 756,
-"ref": "several",
-"answer_after_result": true,
-"turns": 5,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-001657",
-"sha": "e45d7e388966b64c",
-"tokens": 728,
-"ref": "several",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-001018",
-"sha": "a1ff31e72f86e9cb",
-"tokens": 650,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001133",
-"sha": "94af8c17be7b3b5e",
-"tokens": 710,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002541",
-"sha": "a5c9ba8ef915f997",
-"tokens": 808,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001507",
-"sha": "0c58cd09ba978d2c",
-"tokens": 786,
-"ref": "call",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001381",
-"sha": "52885f5b7e54b679",
-"tokens": 530,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-000459",
-"sha": "d0de261931379b9b",
-"tokens": 597,
-"ref": "several",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-000247",
-"sha": "7ecb1ab14d24343f",
-"tokens": 699,
-"ref": "several",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-001785",
-"sha": "ba7b7e6a84d0ede5",
-"tokens": 670,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002950",
-"sha": "92599187185486fd",
-"tokens": 535,
-"ref": "several",
-"answer_after_result": true,
-"turns": 5,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-003136",
-"sha": "7904d6485f41cce5",
-"tokens": 729,
-"ref": "several",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-000770",
-"sha": "5240dfa5fb52ed7a",
-"tokens": 561,
-"ref": "call",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001308",
-"sha": "4c6f3d2762695394",
-"tokens": 432,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002864",
-"sha": "9f73bff70cebaed7",
-"tokens": 512,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001844",
-"sha": "afeffde15af6f2c2",
-"tokens": 715,
-"ref": "several",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-002394",
-"sha": "26982941927d7867",
-"tokens": 550,
-"ref": "several",
-"answer_after_result": true,
-"turns": 5,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-000437",
-"sha": "2958cc2541f9aaec",
-"tokens": 561,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001957",
-"sha": "b07ed9c73e6f8d23",
-"tokens": 500,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001861",
-"sha": "df37396dfcd93c72",
-"tokens": 855,
-"ref": "several",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-000856",
-"sha": "516855a1c0e4f09b",
-"tokens": 578,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-000524",
-"sha": "2bd468989fc9b350",
-"tokens": 608,
-"ref": "several",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-003375",
-"sha": "546522f3128a4f81",
-"tokens": 749,
-"ref": "several",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-003052",
-"sha": "4025bb9f94b7e15e",
-"tokens": 541,
-"ref": "call",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002921",
-"sha": "664abe283d48226e",
-"tokens": 449,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001322",
-"sha": "6caadf2587947ca7",
-"tokens": 577,
-"ref": "several",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-002040",
-"sha": "d15e7251f5a56ed6",
-"tokens": 378,
-"ref": "decline",
-"answer_after_result": false,
-"turns": 1,
-"call_turns": 0
-},
-{
-"id": "xcorp-glaive-fc-v2-000361",
-"sha": "07b2386df1e26ef0",
-"tokens": 580,
-"ref": "several",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-000701",
-"sha": "768e94e2879d6a19",
-"tokens": 658,
-"ref": "call",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-003025",
-"sha": "4ae6eb31374ab1c8",
-"tokens": 567,
-"ref": "call",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001884",
-"sha": "d95991d336a9649d",
-"tokens": 657,
-"ref": "several",
-"answer_after_result": true,
-"turns": 5,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-002971",
-"sha": "fce1a0e482124b16",
-"tokens": 678,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-000342",
-"sha": "81f367fc38a5ee14",
-"tokens": 333,
-"ref": "decline",
-"answer_after_result": false,
-"turns": 1,
-"call_turns": 0
-},
-{
-"id": "xcorp-glaive-fc-v2-000793",
-"sha": "ed6c76e1b5b94a76",
-"tokens": 345,
-"ref": "decline",
-"answer_after_result": false,
-"turns": 1,
-"call_turns": 0
-},
-{
-"id": "xcorp-glaive-fc-v2-002714",
-"sha": "cc2b7c9035b507db",
-"tokens": 601,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001667",
-"sha": "0b13e21c2ed9a6a0",
-"tokens": 671,
-"ref": "call",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001611",
-"sha": "2fe9fcc8d03eb7fa",
-"tokens": 606,
-"ref": "several",
-"answer_after_result": true,
-"turns": 5,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-002992",
-"sha": "7179dadb38979a28",
-"tokens": 623,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001420",
-"sha": "edc71b485e1ffbcd",
-"tokens": 543,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001352",
-"sha": "3d45e3d39dc9f410",
-"tokens": 482,
-"ref": "call",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002795",
-"sha": "a73c7f54816c07df",
-"tokens": 454,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001870",
-"sha": "0a36e22dc2d894e1",
-"tokens": 583,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002366",
-"sha": "a1ae5d982c5a2f10",
-"tokens": 719,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002219",
-"sha": "809f497f1242e227",
-"tokens": 604,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002817",
-"sha": "b5c57049da76fbfb",
-"tokens": 638,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-000499",
-"sha": "ea950cd38a015bbf",
-"tokens": 549,
-"ref": "several",
-"answer_after_result": true,
-"turns": 5,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-002324",
-"sha": "f1c3cdeebb260a15",
-"tokens": 562,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001010",
-"sha": "ad369ed715943278",
-"tokens": 480,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-003402",
-"sha": "184015fb81011127",
-"tokens": 520,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002800",
-"sha": "f7a88c4bab11e2fd",
 "tokens": 574,
 "ref": "call",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "0feb3302313181b8"
 },
 {
-"id": "xcorp-glaive-fc-v2-003286",
-"sha": "9e272e5703342e7a",
-"tokens": 558,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002876",
-"sha": "3d51cbff6a605822",
-"tokens": 578,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002437",
-"sha": "2da86655f3ace954",
-"tokens": 599,
-"ref": "call",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002970",
-"sha": "46db3115d92f6569",
-"tokens": 487,
+"id": "xcorp-glaive-fc-v2-003204",
+"sha": "f848e84bfa76e38a",
+"tokens": 765,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "209fd81607d7b637"
 },
 {
-"id": "xcorp-glaive-fc-v2-001632",
-"sha": "195b9a584a408aed",
-"tokens": 678,
+"id": "xcorp-glaive-fc-v2-003348",
+"sha": "1421189d6b67874e",
+"tokens": 447,
 "ref": "call",
 "answer_after_result": true,
-"turns": 3,
-"call_turns": 1
+"turns": 2,
+"call_turns": 1,
+"sha_off": "7f120484384af89b"
 },
 {
-"id": "xcorp-glaive-fc-v2-002051",
-"sha": "ea5f07f66219e36b",
-"tokens": 630,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-000347",
-"sha": "c9150702ad125d4d",
-"tokens": 609,
-"ref": "call",
+"id": "xcorp-glaive-fc-v2-001478",
+"sha": "2240a5a2ce6a5121",
+"tokens": 597,
+"ref": "several",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 1
+"call_turns": 2,
+"sha_off": "4fd9b43d9afb9cef"
 },
 {
-"id": "xcorp-glaive-fc-v2-001415",
-"sha": "eea2227b2bbfd005",
-"tokens": 654,
+"id": "xcorp-glaive-fc-v2-001113",
+"sha": "58956424b6e162fa",
+"tokens": 308,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "caac4372523f7d0f"
+},
+{
+"id": "xcorp-glaive-fc-v2-001146",
+"sha": "a1c08090484ff502",
+"tokens": 378,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "e8b4c453004ba27a"
+},
+{
+"id": "xcorp-glaive-fc-v2-001344",
+"sha": "521d01782b3c01dc",
+"tokens": 508,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "6f59185e3a6c5d1e"
+},
+{
+"id": "xcorp-glaive-fc-v2-000936",
+"sha": "fbab29f4749c3484",
+"tokens": 718,
 "ref": "several",
 "answer_after_result": true,
 "turns": 5,
-"call_turns": 2
+"call_turns": 2,
+"sha_off": "12f3c158d5cfb7c2"
 },
 {
-"id": "xcorp-glaive-fc-v2-002631",
-"sha": "4c385c2a96eed624",
-"tokens": 550,
+"id": "xcorp-glaive-fc-v2-001657",
+"sha": "e45d7e388966b64c",
+"tokens": 690,
+"ref": "several",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 2,
+"sha_off": "a6ca0aec7b442bb2"
+},
+{
+"id": "xcorp-glaive-fc-v2-001018",
+"sha": "a1ff31e72f86e9cb",
+"tokens": 612,
 "ref": "call",
 "answer_after_result": true,
 "turns": 3,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "cd5bdf1ff7d8c334"
 },
 {
-"id": "xcorp-glaive-fc-v2-003229",
-"sha": "dfb1122f51ab8b9e",
-"tokens": 559,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001846",
-"sha": "063536766cdd302c",
-"tokens": 706,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-000980",
-"sha": "46aeb0614a0055d7",
-"tokens": 592,
-"ref": "call",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001951",
-"sha": "23734d3c5f2256bd",
-"tokens": 560,
-"ref": "call",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001739",
-"sha": "a67d0e4549a4dc23",
-"tokens": 745,
-"ref": "several",
-"answer_after_result": true,
-"turns": 5,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-000403",
-"sha": "dd56d6f2af0f6f25",
-"tokens": 530,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-000289",
-"sha": "422d998470e98e63",
-"tokens": 465,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-000821",
-"sha": "30ba4e2777eda1a1",
-"tokens": 491,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001298",
-"sha": "998369fde5122f6f",
-"tokens": 649,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001880",
-"sha": "38f6b3fd91f27adf",
-"tokens": 547,
-"ref": "call",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-000235",
-"sha": "1c4dc39c9b362a65",
-"tokens": 856,
-"ref": "call",
-"answer_after_result": true,
-"turns": 5,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001229",
-"sha": "92288ea7bbeccf63",
-"tokens": 492,
-"ref": "call",
-"answer_after_result": false,
-"turns": 1,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001633",
-"sha": "c641c8c2f6d9f065",
-"tokens": 870,
-"ref": "several",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-000130",
-"sha": "26a74228cfd4980a",
-"tokens": 636,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-003158",
-"sha": "f0b31d5ec0f8d5eb",
-"tokens": 628,
-"ref": "decline",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 0
-},
-{
-"id": "xcorp-glaive-fc-v2-002575",
-"sha": "75f9cbe0b922402b",
-"tokens": 812,
-"ref": "several",
-"answer_after_result": true,
-"turns": 6,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-000949",
-"sha": "cd3e8f0aedcbd792",
-"tokens": 575,
-"ref": "call",
-"answer_after_result": true,
-"turns": 3,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002708",
-"sha": "a88a32e462c11d86",
-"tokens": 637,
-"ref": "call",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002518",
-"sha": "fa5c5c240f6e0672",
-"tokens": 660,
-"ref": "call",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002258",
-"sha": "c77cdf74fc1fc9e7",
-"tokens": 773,
-"ref": "several",
-"answer_after_result": true,
-"turns": 5,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-000049",
-"sha": "05a8cd5e1e555c42",
-"tokens": 385,
-"ref": "decline",
-"answer_after_result": false,
-"turns": 1,
-"call_turns": 0
-},
-{
-"id": "xcorp-glaive-fc-v2-000517",
-"sha": "580378662e50ac8b",
-"tokens": 684,
-"ref": "call",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-000654",
-"sha": "ff2a7eba21a66989",
-"tokens": 488,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-000370",
-"sha": "549ceefad14a9f0e",
-"tokens": 692,
-"ref": "several",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-002751",
-"sha": "1a500716e21bacf0",
-"tokens": 610,
-"ref": "several",
-"answer_after_result": true,
-"turns": 5,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-001111",
-"sha": "664ce84324d98dda",
-"tokens": 635,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-000516",
-"sha": "dd8b84048fa1faf7",
-"tokens": 404,
-"ref": "decline",
-"answer_after_result": false,
-"turns": 1,
-"call_turns": 0
-},
-{
-"id": "xcorp-glaive-fc-v2-001301",
-"sha": "aeb5c3eaa04a03e5",
-"tokens": 665,
-"ref": "several",
-"answer_after_result": true,
-"turns": 7,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-000551",
-"sha": "d1db98cac1b318d0",
+"id": "xcorp-glaive-fc-v2-001133",
+"sha": "94af8c17be7b3b5e",
 "tokens": 672,
 "ref": "call",
 "answer_after_result": true,
-"turns": 2,
-"call_turns": 1
+"turns": 3,
+"call_turns": 1,
+"sha_off": "cf5e19c96d833d93"
 },
 {
-"id": "xcorp-glaive-fc-v2-000702",
-"sha": "6e3944de2949873c",
-"tokens": 554,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-000788",
-"sha": "16ec6ffce4ba4c25",
-"tokens": 338,
-"ref": "decline",
-"answer_after_result": false,
-"turns": 1,
-"call_turns": 0
-},
-{
-"id": "xcorp-glaive-fc-v2-001349",
-"sha": "b4e47fd4fccabb84",
-"tokens": 655,
-"ref": "call",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-001628",
-"sha": "7befbe1f674a552e",
-"tokens": 734,
-"ref": "several",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-001456",
-"sha": "ac0cc81efdc6f69a",
-"tokens": 700,
-"ref": "several",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-000535",
-"sha": "bdc7a2b70f72fe1d",
-"tokens": 551,
-"ref": "call",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002617",
-"sha": "cbf677e0792391af",
-"tokens": 867,
-"ref": "several",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-001268",
-"sha": "95ba4842b5bb27b4",
-"tokens": 398,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-003293",
-"sha": "796618d1eb2734cc",
-"tokens": 526,
-"ref": "call",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002275",
-"sha": "3c084cc6b42274f6",
-"tokens": 600,
-"ref": "several",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-003251",
-"sha": "a837a030c14264ae",
-"tokens": 625,
-"ref": "several",
-"answer_after_result": true,
-"turns": 5,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-001493",
-"sha": "095817e0b11652d5",
-"tokens": 576,
-"ref": "several",
-"answer_after_result": true,
-"turns": 5,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-000369",
-"sha": "bec1672e4e623693",
-"tokens": 693,
-"ref": "several",
-"answer_after_result": true,
-"turns": 4,
-"call_turns": 2
-},
-{
-"id": "xcorp-glaive-fc-v2-000030",
-"sha": "95d1c5f332d12907",
-"tokens": 603,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002165",
-"sha": "c0062885f921e7f6",
-"tokens": 711,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-003244",
-"sha": "bf57837307883caf",
-"tokens": 465,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002785",
-"sha": "58b0b9413b11d698",
-"tokens": 477,
+"id": "xcorp-glaive-fc-v2-002541",
+"sha": "a5c9ba8ef915f997",
+"tokens": 770,
 "ref": "call",
 "answer_after_result": true,
 "turns": 3,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "b88fec9294fd58b9"
 },
 {
-"id": "xcorp-glaive-fc-v2-002934",
-"sha": "ce447dd0c9892657",
-"tokens": 770,
+"id": "xcorp-glaive-fc-v2-001507",
+"sha": "0c58cd09ba978d2c",
+"tokens": 748,
+"ref": "call",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 1,
+"sha_off": "0fb86d87dbcdd51c"
+},
+{
+"id": "xcorp-glaive-fc-v2-001381",
+"sha": "52885f5b7e54b679",
+"tokens": 492,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "9a25eab69753e499"
+},
+{
+"id": "xcorp-glaive-fc-v2-000459",
+"sha": "d0de261931379b9b",
+"tokens": 559,
 "ref": "several",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 2
+"call_turns": 2,
+"sha_off": "c847e48a24e9513b"
 },
 {
-"id": "xcorp-glaive-fc-v2-000625",
-"sha": "90c3ba681c3b8ebd",
-"tokens": 744,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-glaive-fc-v2-002511",
-"sha": "8acb2e6c349b722d",
-"tokens": 670,
+"id": "xcorp-glaive-fc-v2-000247",
+"sha": "7ecb1ab14d24343f",
+"tokens": 661,
 "ref": "several",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 2
+"call_turns": 2,
+"sha_off": "950e53f777c29263"
 },
 {
-"id": "xcorp-glaive-fc-v2-001085",
-"sha": "41574c9193ed3e07",
-"tokens": 334,
-"ref": "decline",
-"answer_after_result": false,
-"turns": 1,
-"call_turns": 0
-},
-{
-"id": "xcorp-glaive-fc-v2-000180",
-"sha": "1e7d456bf48d6758",
-"tokens": 588,
+"id": "xcorp-glaive-fc-v2-001785",
+"sha": "ba7b7e6a84d0ede5",
+"tokens": 632,
 "ref": "call",
 "answer_after_result": true,
-"turns": 2,
-"call_turns": 1
+"turns": 3,
+"call_turns": 1,
+"sha_off": "4e6c457b19722db0"
 },
 {
-"id": "xcorp-glaive-fc-v2-000486",
-"sha": "63bdd7188aa00bc8",
-"tokens": 430,
-"ref": "decline",
-"answer_after_result": false,
-"turns": 1,
-"call_turns": 0
-},
-{
-"id": "xcorp-glaive-fc-v2-003289",
-"sha": "4bb1ce5bf3b5f92e",
-"tokens": 524,
-"ref": "call",
+"id": "xcorp-glaive-fc-v2-002950",
+"sha": "92599187185486fd",
+"tokens": 497,
+"ref": "several",
 "answer_after_result": true,
-"turns": 2,
-"call_turns": 1
+"turns": 5,
+"call_turns": 2,
+"sha_off": "2eef7709f2f3867a"
 },
 {
-"id": "xcorp-glaive-fc-v2-000839",
-"sha": "4b9d6296e1408706",
-"tokens": 674,
+"id": "xcorp-glaive-fc-v2-003136",
+"sha": "7904d6485f41cce5",
+"tokens": 691,
+"ref": "several",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 2,
+"sha_off": "687cffabcf91390f"
+},
+{
+"id": "xcorp-glaive-fc-v2-000770",
+"sha": "5240dfa5fb52ed7a",
+"tokens": 523,
 "ref": "call",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "f44cab888b423d3c"
 },
 {
-"id": "xcorp-glaive-fc-v2-000994",
-"sha": "fb7a22b79267c5bd",
+"id": "xcorp-glaive-fc-v2-001308",
+"sha": "4c6f3d2762695394",
+"tokens": 394,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "589023490de5adf2"
+},
+{
+"id": "xcorp-glaive-fc-v2-002864",
+"sha": "9f73bff70cebaed7",
+"tokens": 474,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "256debaef53c8c2f"
+},
+{
+"id": "xcorp-glaive-fc-v2-001844",
+"sha": "afeffde15af6f2c2",
+"tokens": 677,
+"ref": "several",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 2,
+"sha_off": "14d0d8d3d1f66bde"
+},
+{
+"id": "xcorp-glaive-fc-v2-002394",
+"sha": "26982941927d7867",
+"tokens": 512,
+"ref": "several",
+"answer_after_result": true,
+"turns": 5,
+"call_turns": 2,
+"sha_off": "0475902fcc6c423e"
+},
+{
+"id": "xcorp-glaive-fc-v2-000437",
+"sha": "2958cc2541f9aaec",
+"tokens": 523,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "a16ddb32e94f78e2"
+},
+{
+"id": "xcorp-glaive-fc-v2-001957",
+"sha": "b07ed9c73e6f8d23",
+"tokens": 462,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "7bdb82f1aeeab2be"
+},
+{
+"id": "xcorp-glaive-fc-v2-001861",
+"sha": "df37396dfcd93c72",
+"tokens": 817,
+"ref": "several",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 2,
+"sha_off": "afe8907a6e5ec86b"
+},
+{
+"id": "xcorp-glaive-fc-v2-000856",
+"sha": "516855a1c0e4f09b",
+"tokens": 540,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "db5813e4bfbcacae"
+},
+{
+"id": "xcorp-glaive-fc-v2-000524",
+"sha": "2bd468989fc9b350",
+"tokens": 570,
+"ref": "several",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 2,
+"sha_off": "3153ef360aa1c1a5"
+},
+{
+"id": "xcorp-glaive-fc-v2-003375",
+"sha": "546522f3128a4f81",
+"tokens": 711,
+"ref": "several",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 2,
+"sha_off": "5e8798dbc7ebca3b"
+},
+{
+"id": "xcorp-glaive-fc-v2-003052",
+"sha": "4025bb9f94b7e15e",
+"tokens": 503,
+"ref": "call",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 1,
+"sha_off": "6ee89f5dc217e1a0"
+},
+{
+"id": "xcorp-glaive-fc-v2-002921",
+"sha": "664abe283d48226e",
+"tokens": 411,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "5143b3f2cd7b66c6"
+},
+{
+"id": "xcorp-glaive-fc-v2-001322",
+"sha": "6caadf2587947ca7",
+"tokens": 539,
+"ref": "several",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 2,
+"sha_off": "873acaf32e342bc1"
+},
+{
+"id": "xcorp-glaive-fc-v2-002040",
+"sha": "d15e7251f5a56ed6",
+"tokens": 340,
+"ref": "decline",
+"answer_after_result": false,
+"turns": 1,
+"call_turns": 0,
+"sha_off": "7ddd784130f6d301"
+},
+{
+"id": "xcorp-glaive-fc-v2-000361",
+"sha": "07b2386df1e26ef0",
+"tokens": 542,
+"ref": "several",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 2,
+"sha_off": "66b011c511062aa7"
+},
+{
+"id": "xcorp-glaive-fc-v2-000701",
+"sha": "768e94e2879d6a19",
+"tokens": 620,
+"ref": "call",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 1,
+"sha_off": "b8d3993eefeaefa6"
+},
+{
+"id": "xcorp-glaive-fc-v2-003025",
+"sha": "4ae6eb31374ab1c8",
+"tokens": 529,
+"ref": "call",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 1,
+"sha_off": "875f6fe97476c263"
+},
+{
+"id": "xcorp-glaive-fc-v2-001884",
+"sha": "d95991d336a9649d",
+"tokens": 619,
+"ref": "several",
+"answer_after_result": true,
+"turns": 5,
+"call_turns": 2,
+"sha_off": "422e1c7a132f9874"
+},
+{
+"id": "xcorp-glaive-fc-v2-002971",
+"sha": "fce1a0e482124b16",
+"tokens": 640,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "da1c57a7c976dcab"
+},
+{
+"id": "xcorp-glaive-fc-v2-000342",
+"sha": "81f367fc38a5ee14",
+"tokens": 295,
+"ref": "decline",
+"answer_after_result": false,
+"turns": 1,
+"call_turns": 0,
+"sha_off": "dea35dd41cf5b388"
+},
+{
+"id": "xcorp-glaive-fc-v2-000793",
+"sha": "ed6c76e1b5b94a76",
+"tokens": 307,
+"ref": "decline",
+"answer_after_result": false,
+"turns": 1,
+"call_turns": 0,
+"sha_off": "370eb9bc7f808234"
+},
+{
+"id": "xcorp-glaive-fc-v2-002714",
+"sha": "cc2b7c9035b507db",
+"tokens": 563,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "5d02452f73830cb3"
+},
+{
+"id": "xcorp-glaive-fc-v2-001667",
+"sha": "0b13e21c2ed9a6a0",
+"tokens": 633,
+"ref": "call",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 1,
+"sha_off": "521ad35d6186b5f6"
+},
+{
+"id": "xcorp-glaive-fc-v2-001611",
+"sha": "2fe9fcc8d03eb7fa",
+"tokens": 568,
+"ref": "several",
+"answer_after_result": true,
+"turns": 5,
+"call_turns": 2,
+"sha_off": "fb9e57da8bc60d68"
+},
+{
+"id": "xcorp-glaive-fc-v2-002992",
+"sha": "7179dadb38979a28",
+"tokens": 585,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "49d17938d9154e58"
+},
+{
+"id": "xcorp-glaive-fc-v2-001420",
+"sha": "edc71b485e1ffbcd",
 "tokens": 505,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "268f888e9e70a6e0"
+},
+{
+"id": "xcorp-glaive-fc-v2-001352",
+"sha": "3d45e3d39dc9f410",
+"tokens": 444,
+"ref": "call",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 1,
+"sha_off": "341e71b106220ae3"
+},
+{
+"id": "xcorp-glaive-fc-v2-002795",
+"sha": "a73c7f54816c07df",
+"tokens": 416,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "382362ea1118bca5"
+},
+{
+"id": "xcorp-glaive-fc-v2-001870",
+"sha": "0a36e22dc2d894e1",
+"tokens": 545,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "c525e243fee546a6"
+},
+{
+"id": "xcorp-glaive-fc-v2-002366",
+"sha": "a1ae5d982c5a2f10",
+"tokens": 681,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "e2c220408ac44d96"
+},
+{
+"id": "xcorp-glaive-fc-v2-002219",
+"sha": "809f497f1242e227",
+"tokens": 566,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "d3d81f3105544bb6"
+},
+{
+"id": "xcorp-glaive-fc-v2-002817",
+"sha": "b5c57049da76fbfb",
+"tokens": 600,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "2910e55a708a11b2"
+},
+{
+"id": "xcorp-glaive-fc-v2-000499",
+"sha": "ea950cd38a015bbf",
+"tokens": 511,
+"ref": "several",
+"answer_after_result": true,
+"turns": 5,
+"call_turns": 2,
+"sha_off": "73ef444b9ca52ef4"
+},
+{
+"id": "xcorp-glaive-fc-v2-002324",
+"sha": "f1c3cdeebb260a15",
+"tokens": 524,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "c28e305d005f029f"
+},
+{
+"id": "xcorp-glaive-fc-v2-001010",
+"sha": "ad369ed715943278",
+"tokens": 442,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "7d052d4577b370b0"
+},
+{
+"id": "xcorp-glaive-fc-v2-003402",
+"sha": "184015fb81011127",
+"tokens": 482,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "fa808d575d7d08b8"
+},
+{
+"id": "xcorp-glaive-fc-v2-002800",
+"sha": "f7a88c4bab11e2fd",
+"tokens": 536,
+"ref": "call",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 1,
+"sha_off": "76bc254c18506538"
+},
+{
+"id": "xcorp-glaive-fc-v2-003286",
+"sha": "9e272e5703342e7a",
+"tokens": 520,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "b20ac30cca3e0585"
+},
+{
+"id": "xcorp-glaive-fc-v2-002876",
+"sha": "3d51cbff6a605822",
+"tokens": 540,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "acab80f95b78e036"
+},
+{
+"id": "xcorp-glaive-fc-v2-002437",
+"sha": "2da86655f3ace954",
+"tokens": 561,
+"ref": "call",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 1,
+"sha_off": "1d042f1eb6637d0a"
+},
+{
+"id": "xcorp-glaive-fc-v2-002970",
+"sha": "46db3115d92f6569",
+"tokens": 449,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "c4b62882309eb7cf"
+},
+{
+"id": "xcorp-glaive-fc-v2-001632",
+"sha": "195b9a584a408aed",
+"tokens": 640,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "75b9e9a1afc74da5"
+},
+{
+"id": "xcorp-glaive-fc-v2-002051",
+"sha": "ea5f07f66219e36b",
+"tokens": 592,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "2233ba21dcfbfc33"
+},
+{
+"id": "xcorp-glaive-fc-v2-000347",
+"sha": "c9150702ad125d4d",
+"tokens": 571,
+"ref": "call",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 1,
+"sha_off": "b883fa61ed15bc3f"
+},
+{
+"id": "xcorp-glaive-fc-v2-001415",
+"sha": "eea2227b2bbfd005",
+"tokens": 616,
+"ref": "several",
+"answer_after_result": true,
+"turns": 5,
+"call_turns": 2,
+"sha_off": "67edab04b8fe3a40"
+},
+{
+"id": "xcorp-glaive-fc-v2-002631",
+"sha": "4c385c2a96eed624",
+"tokens": 512,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "838830ea3e7686e9"
+},
+{
+"id": "xcorp-glaive-fc-v2-003229",
+"sha": "dfb1122f51ab8b9e",
+"tokens": 521,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "5d48dd17cb55a0dc"
+},
+{
+"id": "xcorp-glaive-fc-v2-001846",
+"sha": "063536766cdd302c",
+"tokens": 668,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "1c401d13d5cdc5e1"
+},
+{
+"id": "xcorp-glaive-fc-v2-000980",
+"sha": "46aeb0614a0055d7",
+"tokens": 554,
+"ref": "call",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 1,
+"sha_off": "33ad0b9085640f92"
+},
+{
+"id": "xcorp-glaive-fc-v2-001951",
+"sha": "23734d3c5f2256bd",
+"tokens": 522,
+"ref": "call",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 1,
+"sha_off": "bfa4ec259097107d"
+},
+{
+"id": "xcorp-glaive-fc-v2-001739",
+"sha": "a67d0e4549a4dc23",
+"tokens": 707,
+"ref": "several",
+"answer_after_result": true,
+"turns": 5,
+"call_turns": 2,
+"sha_off": "0bdbbdfc7685beae"
+},
+{
+"id": "xcorp-glaive-fc-v2-000403",
+"sha": "dd56d6f2af0f6f25",
+"tokens": 492,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "0a885c7dbae707f5"
+},
+{
+"id": "xcorp-glaive-fc-v2-000289",
+"sha": "422d998470e98e63",
+"tokens": 427,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "a573c8a2434cb492"
+},
+{
+"id": "xcorp-glaive-fc-v2-000821",
+"sha": "30ba4e2777eda1a1",
+"tokens": 453,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "188ac2b842d23990"
+},
+{
+"id": "xcorp-glaive-fc-v2-001298",
+"sha": "998369fde5122f6f",
+"tokens": 611,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "56568d1f65b6a223"
+},
+{
+"id": "xcorp-glaive-fc-v2-001880",
+"sha": "38f6b3fd91f27adf",
+"tokens": 509,
+"ref": "call",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 1,
+"sha_off": "c5ad60c94e569a7e"
+},
+{
+"id": "xcorp-glaive-fc-v2-000235",
+"sha": "1c4dc39c9b362a65",
+"tokens": 818,
+"ref": "call",
+"answer_after_result": true,
+"turns": 5,
+"call_turns": 1,
+"sha_off": "66e6d1a6a4b8dbaa"
+},
+{
+"id": "xcorp-glaive-fc-v2-001229",
+"sha": "92288ea7bbeccf63",
+"tokens": 454,
+"ref": "call",
+"answer_after_result": false,
+"turns": 1,
+"call_turns": 1,
+"sha_off": "58b5c3a3dffaf7e0"
+},
+{
+"id": "xcorp-glaive-fc-v2-001633",
+"sha": "c641c8c2f6d9f065",
+"tokens": 832,
+"ref": "several",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 2,
+"sha_off": "a11cdbf09457f391"
+},
+{
+"id": "xcorp-glaive-fc-v2-000130",
+"sha": "26a74228cfd4980a",
+"tokens": 598,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "a24d4bd09e434ad9"
+},
+{
+"id": "xcorp-glaive-fc-v2-003158",
+"sha": "f0b31d5ec0f8d5eb",
+"tokens": 590,
+"ref": "decline",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 0,
+"sha_off": "b45aef8b874806be"
+},
+{
+"id": "xcorp-glaive-fc-v2-002575",
+"sha": "75f9cbe0b922402b",
+"tokens": 774,
+"ref": "several",
+"answer_after_result": true,
+"turns": 6,
+"call_turns": 2,
+"sha_off": "6552359214477e75"
+},
+{
+"id": "xcorp-glaive-fc-v2-000949",
+"sha": "cd3e8f0aedcbd792",
+"tokens": 537,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "cb8570f7b1b6b7d8"
+},
+{
+"id": "xcorp-glaive-fc-v2-002708",
+"sha": "a88a32e462c11d86",
+"tokens": 599,
+"ref": "call",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 1,
+"sha_off": "a936ee190900e387"
+},
+{
+"id": "xcorp-glaive-fc-v2-002518",
+"sha": "fa5c5c240f6e0672",
+"tokens": 622,
+"ref": "call",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 1,
+"sha_off": "dad4eb438e045f8e"
+},
+{
+"id": "xcorp-glaive-fc-v2-002258",
+"sha": "c77cdf74fc1fc9e7",
+"tokens": 735,
+"ref": "several",
+"answer_after_result": true,
+"turns": 5,
+"call_turns": 2,
+"sha_off": "93c7d041d75e3541"
+},
+{
+"id": "xcorp-glaive-fc-v2-000049",
+"sha": "05a8cd5e1e555c42",
+"tokens": 347,
+"ref": "decline",
+"answer_after_result": false,
+"turns": 1,
+"call_turns": 0,
+"sha_off": "dede51180e5cfb1f"
+},
+{
+"id": "xcorp-glaive-fc-v2-000517",
+"sha": "580378662e50ac8b",
+"tokens": 646,
+"ref": "call",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 1,
+"sha_off": "c0497f8c52a1a908"
+},
+{
+"id": "xcorp-glaive-fc-v2-000654",
+"sha": "ff2a7eba21a66989",
+"tokens": 450,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "b9a55fd44f9f2ece"
+},
+{
+"id": "xcorp-glaive-fc-v2-000370",
+"sha": "549ceefad14a9f0e",
+"tokens": 654,
+"ref": "several",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 2,
+"sha_off": "ffff3f6da25c11cd"
+},
+{
+"id": "xcorp-glaive-fc-v2-002751",
+"sha": "1a500716e21bacf0",
+"tokens": 572,
+"ref": "several",
+"answer_after_result": true,
+"turns": 5,
+"call_turns": 2,
+"sha_off": "8f26ee5d17ace1ea"
+},
+{
+"id": "xcorp-glaive-fc-v2-001111",
+"sha": "664ce84324d98dda",
+"tokens": 597,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "34b26980ab33643d"
+},
+{
+"id": "xcorp-glaive-fc-v2-000516",
+"sha": "dd8b84048fa1faf7",
+"tokens": 366,
+"ref": "decline",
+"answer_after_result": false,
+"turns": 1,
+"call_turns": 0,
+"sha_off": "eb7c881749317693"
+},
+{
+"id": "xcorp-glaive-fc-v2-001301",
+"sha": "aeb5c3eaa04a03e5",
+"tokens": 627,
+"ref": "several",
+"answer_after_result": true,
+"turns": 7,
+"call_turns": 2,
+"sha_off": "1395e5c4f8f8eaa0"
+},
+{
+"id": "xcorp-glaive-fc-v2-000551",
+"sha": "d1db98cac1b318d0",
+"tokens": 634,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "eb3a6aee07db2c22"
+},
+{
+"id": "xcorp-glaive-fc-v2-000702",
+"sha": "6e3944de2949873c",
+"tokens": 516,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "c975565701352b34"
+},
+{
+"id": "xcorp-glaive-fc-v2-000788",
+"sha": "16ec6ffce4ba4c25",
+"tokens": 300,
+"ref": "decline",
+"answer_after_result": false,
+"turns": 1,
+"call_turns": 0,
+"sha_off": "a0a7e8ef932bf246"
+},
+{
+"id": "xcorp-glaive-fc-v2-001349",
+"sha": "b4e47fd4fccabb84",
+"tokens": 617,
+"ref": "call",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 1,
+"sha_off": "930ec8ced3574645"
+},
+{
+"id": "xcorp-glaive-fc-v2-001628",
+"sha": "7befbe1f674a552e",
+"tokens": 696,
+"ref": "several",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 2,
+"sha_off": "1dae4404f6d6eccd"
+},
+{
+"id": "xcorp-glaive-fc-v2-001456",
+"sha": "ac0cc81efdc6f69a",
+"tokens": 662,
+"ref": "several",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 2,
+"sha_off": "8720fd1246c2a2ec"
+},
+{
+"id": "xcorp-glaive-fc-v2-000535",
+"sha": "bdc7a2b70f72fe1d",
+"tokens": 513,
+"ref": "call",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 1,
+"sha_off": "b818be5ce5f0b4d4"
+},
+{
+"id": "xcorp-glaive-fc-v2-002617",
+"sha": "cbf677e0792391af",
+"tokens": 829,
+"ref": "several",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 2,
+"sha_off": "80274052c369a3c1"
+},
+{
+"id": "xcorp-glaive-fc-v2-001268",
+"sha": "95ba4842b5bb27b4",
+"tokens": 360,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "a88453d8515c104e"
+},
+{
+"id": "xcorp-glaive-fc-v2-003293",
+"sha": "796618d1eb2734cc",
+"tokens": 488,
+"ref": "call",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 1,
+"sha_off": "06db952f35f29f71"
+},
+{
+"id": "xcorp-glaive-fc-v2-002275",
+"sha": "3c084cc6b42274f6",
+"tokens": 562,
+"ref": "several",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 2,
+"sha_off": "35965eb94629b4e2"
+},
+{
+"id": "xcorp-glaive-fc-v2-003251",
+"sha": "a837a030c14264ae",
+"tokens": 587,
+"ref": "several",
+"answer_after_result": true,
+"turns": 5,
+"call_turns": 2,
+"sha_off": "e9a34d6832e377d7"
+},
+{
+"id": "xcorp-glaive-fc-v2-001493",
+"sha": "095817e0b11652d5",
+"tokens": 538,
+"ref": "several",
+"answer_after_result": true,
+"turns": 5,
+"call_turns": 2,
+"sha_off": "0c6b3f5ad69f28f7"
+},
+{
+"id": "xcorp-glaive-fc-v2-000369",
+"sha": "bec1672e4e623693",
+"tokens": 655,
+"ref": "several",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 2,
+"sha_off": "9993860a05739502"
+},
+{
+"id": "xcorp-glaive-fc-v2-000030",
+"sha": "95d1c5f332d12907",
+"tokens": 565,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "8df4cdde62857768"
+},
+{
+"id": "xcorp-glaive-fc-v2-002165",
+"sha": "c0062885f921e7f6",
+"tokens": 673,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "656b7c74e76e2379"
+},
+{
+"id": "xcorp-glaive-fc-v2-003244",
+"sha": "bf57837307883caf",
+"tokens": 427,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "a53a23b75723e532"
+},
+{
+"id": "xcorp-glaive-fc-v2-002785",
+"sha": "58b0b9413b11d698",
+"tokens": 439,
+"ref": "call",
+"answer_after_result": true,
+"turns": 3,
+"call_turns": 1,
+"sha_off": "8d22391e100632d5"
+},
+{
+"id": "xcorp-glaive-fc-v2-002934",
+"sha": "ce447dd0c9892657",
+"tokens": 732,
+"ref": "several",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 2,
+"sha_off": "9d5f2c976bc62b91"
+},
+{
+"id": "xcorp-glaive-fc-v2-000625",
+"sha": "90c3ba681c3b8ebd",
+"tokens": 706,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "ebfdf220ff5a9663"
+},
+{
+"id": "xcorp-glaive-fc-v2-002511",
+"sha": "8acb2e6c349b722d",
+"tokens": 632,
+"ref": "several",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 2,
+"sha_off": "0bb8b90d73cd0274"
+},
+{
+"id": "xcorp-glaive-fc-v2-001085",
+"sha": "41574c9193ed3e07",
+"tokens": 296,
+"ref": "decline",
+"answer_after_result": false,
+"turns": 1,
+"call_turns": 0,
+"sha_off": "8cf33919b6742995"
+},
+{
+"id": "xcorp-glaive-fc-v2-000180",
+"sha": "1e7d456bf48d6758",
+"tokens": 550,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "3e23dc322d5d4c47"
+},
+{
+"id": "xcorp-glaive-fc-v2-000486",
+"sha": "63bdd7188aa00bc8",
+"tokens": 392,
+"ref": "decline",
+"answer_after_result": false,
+"turns": 1,
+"call_turns": 0,
+"sha_off": "507c92d082e8b327"
+},
+{
+"id": "xcorp-glaive-fc-v2-003289",
+"sha": "4bb1ce5bf3b5f92e",
+"tokens": 486,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "6fd5021cf06eb057"
+},
+{
+"id": "xcorp-glaive-fc-v2-000839",
+"sha": "4b9d6296e1408706",
+"tokens": 636,
+"ref": "call",
+"answer_after_result": true,
+"turns": 4,
+"call_turns": 1,
+"sha_off": "30c4878ca795cb84"
+},
+{
+"id": "xcorp-glaive-fc-v2-000994",
+"sha": "fb7a22b79267c5bd",
+"tokens": 467,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "e916a413d9776a39"
 },
 {
 "id": "xcorp-glaive-fc-v2-002980",
 "sha": "f39209e093290929",
-"tokens": 577,
+"tokens": 539,
 "ref": "call",
 "answer_after_result": true,
 "turns": 3,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "08b6adde9f9b348f"
 },
 {
 "id": "xcorp-glaive-fc-v2-000070",
 "sha": "d0461fa25659de27",
-"tokens": 766,
+"tokens": 728,
 "ref": "several",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 2
+"call_turns": 2,
+"sha_off": "44cca4168bf78190"
 },
 {
 "id": "xcorp-glaive-fc-v2-000511",
 "sha": "41d3c856551118c8",
-"tokens": 647,
+"tokens": 609,
 "ref": "call",
 "answer_after_result": true,
 "turns": 3,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "e94ad0244fe0f727"
 },
 {
 "id": "xcorp-glaive-fc-v2-000501",
 "sha": "f7f4bc07af45b6bd",
-"tokens": 577,
+"tokens": 539,
 "ref": "call",
 "answer_after_result": true,
 "turns": 3,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "fb3e12e4e093ab52"
 },
 {
 "id": "xcorp-glaive-fc-v2-001129",
 "sha": "692f705d069d8723",
-"tokens": 480,
+"tokens": 442,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "7caca7daf0395f60"
 },
 {
 "id": "xcorp-glaive-fc-v2-001573",
 "sha": "77c9c7932f8c1484",
-"tokens": 538,
+"tokens": 500,
 "ref": "several",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 2
+"call_turns": 2,
+"sha_off": "22d06024bab0b050"
 },
 {
 "id": "xcorp-glaive-fc-v2-001138",
 "sha": "f091c42b8eca3c07",
-"tokens": 635,
+"tokens": 597,
 "ref": "several",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 2
+"call_turns": 2,
+"sha_off": "5d8fd4130ab456d0"
 },
 {
 "id": "xcorp-glaive-fc-v2-003395",
 "sha": "3ba2e4c212c1525e",
-"tokens": 596,
+"tokens": 558,
 "ref": "several",
 "answer_after_result": true,
 "turns": 4,
-"call_turns": 2
+"call_turns": 2,
+"sha_off": "7785603f7a08fa7f"
 },
 {
 "id": "xcorp-glaive-fc-v2-002375",
 "sha": "0899dd61cecb7de4",
-"tokens": 575,
+"tokens": 537,
 "ref": "call",
 "answer_after_result": true,
 "turns": 3,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "76d51fd0a678f1e5"
 },
 {
 "id": "xcorp-glaive-fc-v2-002390",
 "sha": "bedb52c233e43e00",
-"tokens": 575,
+"tokens": 537,
 "ref": "call",
 "answer_after_result": true,
 "turns": 3,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "99c20057976704d5"
 },
 {
 "id": "xcorp-glaive-fc-v2-000192",
 "sha": "566d36ecb645bce5",
-"tokens": 686,
+"tokens": 648,
 "ref": "several",
 "answer_after_result": true,
 "turns": 5,
-"call_turns": 2
+"call_turns": 2,
+"sha_off": "81c23ccf79094719"
 },
 {
 "id": "xcorp-glaive-fc-v2-001121",
 "sha": "511ee1ad7439b6ce",
-"tokens": 691,
+"tokens": 653,
 "ref": "call",
 "answer_after_result": true,
 "turns": 3,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "8a462f584acd6e3b"
 }
 ],
-"uses": []
+"uses": [],
+"render": "enable_thinking=false"
 },
 "glaive-reserve": {
 "source": "glaive",
@@ -23509,635 +23811,706 @@
 {
 "id": "xcorp-hermes-fc-000301",
 "sha": "80e3cd5b0d93e1a9",
-"tokens": 1536,
+"tokens": 1498,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "28b044777fb6d71a"
 },
 {
 "id": "xcorp-hermes-fc-000122",
 "sha": "6a4109f818230910",
-"tokens": 2295,
+"tokens": 2257,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "379df08571545644"
 },
 {
 "id": "xcorp-hermes-fc-000465",
 "sha": "2e1d150016f0fd3a",
-"tokens": 2723,
+"tokens": 2685,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "986e24a132e2a29d"
 },
 {
 "id": "xcorp-hermes-fc-000361",
 "sha": "df7fee1045f4a260",
-"tokens": 974,
+"tokens": 936,
 "ref": "decline",
 "answer_after_result": true,
 "turns": 1,
-"call_turns": 0
+"call_turns": 0,
+"sha_off": "b6ed5a3af3f69f1a"
 },
 {
 "id": "xcorp-hermes-fc-000341",
 "sha": "50276dd44732f5ba",
-"tokens": 1389,
+"tokens": 1351,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "d71c234b14b9c014"
 },
 {
 "id": "xcorp-hermes-fc-000433",
 "sha": "086a13b6f8eb244c",
-"tokens": 820,
+"tokens": 782,
 "ref": "call",
 "answer_after_result": false,
 "turns": 1,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "eddc6d1d91afa33d"
 },
 {
 "id": "xcorp-hermes-fc-000432",
 "sha": "eb150fdc170e1af0",
-"tokens": 1125,
+"tokens": 1087,
 "ref": "call",
 "answer_after_result": false,
 "turns": 1,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "5acc4b9bfc85dc05"
 },
 {
 "id": "xcorp-hermes-fc-000473",
 "sha": "46d5ae2c35cd869f",
-"tokens": 1341,
+"tokens": 1303,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "de0bcc999771036d"
 },
 {
 "id": "xcorp-hermes-fc-000330",
 "sha": "aefd979138fdb948",
-"tokens": 912,
+"tokens": 874,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "d598e89fd5419417"
 },
 {
 "id": "xcorp-hermes-fc-000036",
 "sha": "701d464c7eb7d0ef",
-"tokens": 2471,
+"tokens": 2433,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "390bd9fcf11147da"
 },
 {
 "id": "xcorp-hermes-fc-000472",
 "sha": "d7188e64465aa03e",
-"tokens": 1756,
+"tokens": 1718,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "9ff9db52e63a5ac5"
 },
 {
 "id": "xcorp-hermes-fc-000251",
 "sha": "ca633d00a22f34cd",
-"tokens": 1120,
+"tokens": 1082,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "b2fab9c38d39cf12"
 },
 {
 "id": "xcorp-hermes-fc-000358",
 "sha": "b2fb05b7325a7c58",
-"tokens": 2213,
+"tokens": 2175,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "89b19effed45ed1d"
 },
 {
 "id": "xcorp-hermes-fc-000335",
 "sha": "d391a4083aca0bff",
-"tokens": 960,
+"tokens": 922,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "64ccb8eef65c4071"
 },
 {
 "id": "xcorp-hermes-fc-000019",
 "sha": "3a543c0aba4f132c",
-"tokens": 2434,
+"tokens": 2396,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "04f3b7bc0211eb6e"
 },
 {
 "id": "xcorp-hermes-fc-000123",
 "sha": "ec943e4e51e139e0",
-"tokens": 2314,
+"tokens": 2276,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "78b67ff2046c9348"
 },
 {
 "id": "xcorp-hermes-fc-000229",
 "sha": "864a4c760b5b68c4",
-"tokens": 2063,
+"tokens": 2025,
 "ref": "call",
 "answer_after_result": false,
 "turns": 1,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "59dbd8f036ce1026"
 },
 {
 "id": "xcorp-hermes-fc-000342",
 "sha": "cda0bfe1df2bea11",
-"tokens": 1635,
+"tokens": 1597,
 "ref": "call",
 "answer_after_result": false,
 "turns": 1,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "df0100257f303c91"
 },
 {
 "id": "xcorp-hermes-fc-000345",
 "sha": "607d82a84917cb77",
-"tokens": 1416,
+"tokens": 1378,
 "ref": "call",
 "answer_after_result": false,
 "turns": 1,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "11d1b705a97cfb0e"
 },
 {
 "id": "xcorp-hermes-fc-000442",
 "sha": "3458a0ce780c988a",
-"tokens": 1050,
-"ref": "several",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-hermes-fc-000236",
-"sha": "dae632b818fea55f",
-"tokens": 1345,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-hermes-fc-000381",
-"sha": "fd8b33f7d8bd1903",
-"tokens": 3350,
-"ref": "several",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-hermes-fc-000155",
-"sha": "10831e8e6d63bc87",
-"tokens": 1020,
-"ref": "several",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-hermes-fc-000043",
-"sha": "744e7e67d4fcdbe7",
-"tokens": 1828,
-"ref": "call",
-"answer_after_result": false,
-"turns": 1,
-"call_turns": 1
-},
-{
-"id": "xcorp-hermes-fc-000067",
-"sha": "d738e17c6d36236e",
-"tokens": 2066,
-"ref": "several",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-hermes-fc-000303",
-"sha": "48c912089cb65c04",
-"tokens": 1622,
-"ref": "several",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-hermes-fc-000246",
-"sha": "a00306c5bf756ff9",
-"tokens": 1512,
-"ref": "several",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-hermes-fc-000189",
-"sha": "ccadd7aa76fc9711",
-"tokens": 1694,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-hermes-fc-000119",
-"sha": "45e1eb79997fd633",
-"tokens": 1898,
-"ref": "several",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-hermes-fc-000282",
-"sha": "197972c3dfc7895b",
-"tokens": 2051,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-hermes-fc-000417",
-"sha": "ed25d73622f69319",
-"tokens": 1419,
-"ref": "several",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-hermes-fc-000213",
-"sha": "c0879a1f60b3050b",
-"tokens": 2372,
-"ref": "several",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-hermes-fc-000072",
-"sha": "48ee6c1e0f2cf90c",
-"tokens": 3344,
-"ref": "several",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-hermes-fc-000363",
-"sha": "01f24dab56c24fb4",
-"tokens": 1168,
-"ref": "several",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-hermes-fc-000145",
-"sha": "011289dabd0dca11",
-"tokens": 1509,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-hermes-fc-000243",
-"sha": "f1f35ae021a94fb5",
-"tokens": 1412,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-hermes-fc-000096",
-"sha": "cf28bffda171e6c5",
-"tokens": 1609,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-hermes-fc-000181",
-"sha": "48741c214766dbcc",
-"tokens": 2170,
-"ref": "decline",
-"answer_after_result": true,
-"turns": 1,
-"call_turns": 0
-},
-{
-"id": "xcorp-hermes-fc-000423",
-"sha": "17d5402036f9163d",
-"tokens": 1382,
-"ref": "several",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-hermes-fc-000223",
-"sha": "3b77a9dc99d6b7e3",
-"tokens": 3266,
-"ref": "several",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-hermes-fc-000050",
-"sha": "e81b7ed2afd49b2a",
-"tokens": 2781,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-hermes-fc-000197",
-"sha": "bdd6710af08c72a2",
-"tokens": 1386,
-"ref": "several",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-hermes-fc-000400",
-"sha": "8f247cbbcb5aab25",
-"tokens": 2030,
-"ref": "several",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-hermes-fc-000133",
-"sha": "89c472fe7efc4191",
-"tokens": 1256,
-"ref": "call",
-"answer_after_result": true,
-"turns": 2,
-"call_turns": 1
-},
-{
-"id": "xcorp-hermes-fc-000353",
-"sha": "ae084f70283d3bc6",
-"tokens": 1062,
-"ref": "call",
-"answer_after_result": false,
-"turns": 1,
-"call_turns": 1
-},
-{
-"id": "xcorp-hermes-fc-000137",
-"sha": "b5acbacdd396e653",
 "tokens": 1012,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "692bb03e69927949"
+},
+{
+"id": "xcorp-hermes-fc-000236",
+"sha": "dae632b818fea55f",
+"tokens": 1307,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "12b8e2f5efab9be4"
+},
+{
+"id": "xcorp-hermes-fc-000381",
+"sha": "fd8b33f7d8bd1903",
+"tokens": 3312,
+"ref": "several",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "50b33d088fd1376f"
+},
+{
+"id": "xcorp-hermes-fc-000155",
+"sha": "10831e8e6d63bc87",
+"tokens": 982,
+"ref": "several",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "e4ead32d6918c992"
+},
+{
+"id": "xcorp-hermes-fc-000043",
+"sha": "744e7e67d4fcdbe7",
+"tokens": 1790,
+"ref": "call",
+"answer_after_result": false,
+"turns": 1,
+"call_turns": 1,
+"sha_off": "fa01ff92df3a2002"
+},
+{
+"id": "xcorp-hermes-fc-000067",
+"sha": "d738e17c6d36236e",
+"tokens": 2028,
+"ref": "several",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "55267018536a6301"
+},
+{
+"id": "xcorp-hermes-fc-000303",
+"sha": "48c912089cb65c04",
+"tokens": 1584,
+"ref": "several",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "0165dd070eb9a515"
+},
+{
+"id": "xcorp-hermes-fc-000246",
+"sha": "a00306c5bf756ff9",
+"tokens": 1474,
+"ref": "several",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "795e921b0dcec84c"
+},
+{
+"id": "xcorp-hermes-fc-000189",
+"sha": "ccadd7aa76fc9711",
+"tokens": 1656,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "17bd24ba32e59d02"
+},
+{
+"id": "xcorp-hermes-fc-000119",
+"sha": "45e1eb79997fd633",
+"tokens": 1860,
+"ref": "several",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "858a03508b1544ba"
+},
+{
+"id": "xcorp-hermes-fc-000282",
+"sha": "197972c3dfc7895b",
+"tokens": 2013,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "446acd56c3fc7e7e"
+},
+{
+"id": "xcorp-hermes-fc-000417",
+"sha": "ed25d73622f69319",
+"tokens": 1381,
+"ref": "several",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "88901252fbf3a13e"
+},
+{
+"id": "xcorp-hermes-fc-000213",
+"sha": "c0879a1f60b3050b",
+"tokens": 2334,
+"ref": "several",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "682f9c4675edcf0c"
+},
+{
+"id": "xcorp-hermes-fc-000072",
+"sha": "48ee6c1e0f2cf90c",
+"tokens": 3306,
+"ref": "several",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "575c7d6f6d146b09"
+},
+{
+"id": "xcorp-hermes-fc-000363",
+"sha": "01f24dab56c24fb4",
+"tokens": 1130,
+"ref": "several",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "cfda80507e329249"
+},
+{
+"id": "xcorp-hermes-fc-000145",
+"sha": "011289dabd0dca11",
+"tokens": 1471,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "0a0e29376d4c7787"
+},
+{
+"id": "xcorp-hermes-fc-000243",
+"sha": "f1f35ae021a94fb5",
+"tokens": 1374,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "b2088ac995a4b184"
+},
+{
+"id": "xcorp-hermes-fc-000096",
+"sha": "cf28bffda171e6c5",
+"tokens": 1571,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "8ddb32ac0527cce1"
+},
+{
+"id": "xcorp-hermes-fc-000181",
+"sha": "48741c214766dbcc",
+"tokens": 2132,
+"ref": "decline",
+"answer_after_result": true,
+"turns": 1,
+"call_turns": 0,
+"sha_off": "db786323a261d271"
+},
+{
+"id": "xcorp-hermes-fc-000423",
+"sha": "17d5402036f9163d",
+"tokens": 1344,
+"ref": "several",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "374989c2a6da71a9"
+},
+{
+"id": "xcorp-hermes-fc-000223",
+"sha": "3b77a9dc99d6b7e3",
+"tokens": 3228,
+"ref": "several",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "75d1ff5723f33235"
+},
+{
+"id": "xcorp-hermes-fc-000050",
+"sha": "e81b7ed2afd49b2a",
+"tokens": 2743,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "6e66387ffbaaba01"
+},
+{
+"id": "xcorp-hermes-fc-000197",
+"sha": "bdd6710af08c72a2",
+"tokens": 1348,
+"ref": "several",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "269fb1f2ddd8b5ce"
+},
+{
+"id": "xcorp-hermes-fc-000400",
+"sha": "8f247cbbcb5aab25",
+"tokens": 1992,
+"ref": "several",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "4c113a1e5b4f2e20"
+},
+{
+"id": "xcorp-hermes-fc-000133",
+"sha": "89c472fe7efc4191",
+"tokens": 1218,
+"ref": "call",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "aef2bb223ea81407"
+},
+{
+"id": "xcorp-hermes-fc-000353",
+"sha": "ae084f70283d3bc6",
+"tokens": 1024,
+"ref": "call",
+"answer_after_result": false,
+"turns": 1,
+"call_turns": 1,
+"sha_off": "d39980b13b0b23cc"
+},
+{
+"id": "xcorp-hermes-fc-000137",
+"sha": "b5acbacdd396e653",
+"tokens": 974,
+"ref": "several",
+"answer_after_result": true,
+"turns": 2,
+"call_turns": 1,
+"sha_off": "ca4cfe75fcfd4e25"
 },
 {
 "id": "xcorp-hermes-fc-000408",
 "sha": "7dff9940bd8bd305",
-"tokens": 1433,
+"tokens": 1395,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "66fd06d58373b537"
 },
 {
 "id": "xcorp-hermes-fc-000209",
 "sha": "9acb60ee90ef47f0",
-"tokens": 1883,
+"tokens": 1845,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "1a4830b8befc780f"
 },
 {
 "id": "xcorp-hermes-fc-000445",
 "sha": "3ecdf4dcf61423f8",
-"tokens": 1228,
+"tokens": 1190,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "e771237e7149f04a"
 },
 {
 "id": "xcorp-hermes-fc-000192",
 "sha": "ecefa58e74f904af",
-"tokens": 1627,
+"tokens": 1589,
 "ref": "call",
 "answer_after_result": false,
 "turns": 1,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "6afde247e499da8b"
 },
 {
 "id": "xcorp-hermes-fc-000156",
 "sha": "fa3cd6a1a02335b7",
-"tokens": 1115,
+"tokens": 1077,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "0b5e11dea17eaee6"
 },
 {
 "id": "xcorp-hermes-fc-000040",
 "sha": "5342302a00516a09",
-"tokens": 1535,
+"tokens": 1497,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "8f1f663f62edd35e"
 },
 {
 "id": "xcorp-hermes-fc-000357",
 "sha": "4d8801c7d98bed64",
-"tokens": 1783,
+"tokens": 1745,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "030e1e4271bebd81"
 },
 {
 "id": "xcorp-hermes-fc-000425",
 "sha": "70d5e4bda40f7028",
-"tokens": 1109,
+"tokens": 1071,
 "ref": "call",
 "answer_after_result": false,
 "turns": 1,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "6b7fef393ac524e0"
 },
 {
 "id": "xcorp-hermes-fc-000224",
 "sha": "ff6c5ecad7b4f891",
-"tokens": 2253,
+"tokens": 2215,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "acc31523a1e44115"
 },
 {
 "id": "xcorp-hermes-fc-000230",
 "sha": "f013508a67cd4909",
-"tokens": 2108,
+"tokens": 2070,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "ed4bfe3101d434f0"
 },
 {
 "id": "xcorp-hermes-fc-000161",
 "sha": "fe8fc64f1a122804",
-"tokens": 958,
+"tokens": 920,
 "ref": "call",
 "answer_after_result": false,
 "turns": 1,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "462ba8b4cc0c1e28"
 },
 {
 "id": "xcorp-hermes-fc-000360",
 "sha": "b81bb00782181fa1",
-"tokens": 1244,
+"tokens": 1206,
 "ref": "call",
 "answer_after_result": false,
 "turns": 1,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "fc7be8149b90e7f3"
 },
 {
 "id": "xcorp-hermes-fc-000402",
 "sha": "7075cd73de563e8a",
-"tokens": 1785,
+"tokens": 1747,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "3398490634ee9ba2"
 },
 {
 "id": "xcorp-hermes-fc-000231",
 "sha": "d8a14ec7afac6dd0",
-"tokens": 2113,
+"tokens": 2075,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "b998124b63dcd3c0"
 },
 {
 "id": "xcorp-hermes-fc-000334",
 "sha": "10d02c5d4db06a05",
-"tokens": 939,
+"tokens": 901,
 "ref": "call",
 "answer_after_result": false,
 "turns": 1,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "125f9d96beafa6e7"
 },
 {
 "id": "xcorp-hermes-fc-000382",
 "sha": "5bafa0a4745f5070",
-"tokens": 2337,
+"tokens": 2299,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "d18d1a16fe1c21f9"
 },
 {
 "id": "xcorp-hermes-fc-000069",
 "sha": "204672f6fc3ad4e9",
-"tokens": 2604,
+"tokens": 2566,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "d3e229894d5b9673"
 },
 {
 "id": "xcorp-hermes-fc-000087",
 "sha": "94975c1038a3311b",
-"tokens": 2477,
+"tokens": 2439,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "3f4985d1c3bd7810"
 },
 {
 "id": "xcorp-hermes-fc-000415",
 "sha": "b7986c5e7c048710",
-"tokens": 1814,
+"tokens": 1776,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "3491edce73a1ca08"
 },
 {
 "id": "xcorp-hermes-fc-000281",
 "sha": "6429a65c8371c14d",
-"tokens": 2012,
+"tokens": 1974,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "9ff557fd5b7fa32a"
 },
 {
 "id": "xcorp-hermes-fc-000273",
 "sha": "1c085e1355b48a99",
-"tokens": 1168,
+"tokens": 1130,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "73535d333ca8caf0"
 },
 {
 "id": "xcorp-hermes-fc-000302",
 "sha": "03d9206cef4e2016",
-"tokens": 826,
+"tokens": 788,
 "ref": "call",
 "answer_after_result": false,
 "turns": 1,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "1c0e5536cada1bfe"
 },
 {
 "id": "xcorp-hermes-fc-000121",
 "sha": "f2de24f6f5da23c3",
-"tokens": 2897,
+"tokens": 2859,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "f6409c0691f673e9"
 },
 {
 "id": "xcorp-hermes-fc-000326",
 "sha": "492a111c8b208159",
-"tokens": 1182,
+"tokens": 1144,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "051a42032649e0c5"
 }
 ],
-"uses": []
+"uses": [],
+"render": "enable_thinking=false"
 },
 "hermes-judge1": {
 "source": "hermes",
@@ -24146,635 +24519,706 @@
 {
 "id": "xcorp-hermes-fc-000136",
 "sha": "6e792b01e2cdde0d",
-"tokens": 1141,
+"tokens": 1103,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "cecb92c40bd57c87"
 },
 {
 "id": "xcorp-hermes-fc-000320",
 "sha": "178b95499ea20f1f",
-"tokens": 1227,
+"tokens": 1189,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "1625738852301233"
 },
 {
 "id": "xcorp-hermes-fc-000305",
 "sha": "f754826bff73b601",
-"tokens": 2258,
+"tokens": 2220,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "6fe4e85cde8a48c9"
 },
 {
 "id": "xcorp-hermes-fc-000030",
 "sha": "90297a2cfd07d4c1",
-"tokens": 3457,
+"tokens": 3419,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "6a8a0a92798f1cf4"
 },
 {
 "id": "xcorp-hermes-fc-000248",
 "sha": "5fbc6b5930d3fc8e",
-"tokens": 819,
+"tokens": 781,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "ac0dd6026831f37c"
 },
 {
 "id": "xcorp-hermes-fc-000100",
 "sha": "b4db2037fe8617bd",
-"tokens": 1746,
+"tokens": 1708,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "37cd3c200856c02a"
 },
 {
 "id": "xcorp-hermes-fc-000160",
 "sha": "36b6617e90ea9c2e",
-"tokens": 882,
+"tokens": 844,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "9457c3d6cbc8856a"
 },
 {
 "id": "xcorp-hermes-fc-000074",
 "sha": "379b39ad0aa456bb",
-"tokens": 3203,
+"tokens": 3165,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "00b33282f5e76676"
 },
 {
 "id": "xcorp-hermes-fc-000116",
 "sha": "281812be945b7302",
-"tokens": 2460,
+"tokens": 2422,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "526b9fb9bee1d22d"
 },
 {
 "id": "xcorp-hermes-fc-000327",
 "sha": "80f5ce9bfc54a29d",
-"tokens": 685,
+"tokens": 647,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "10c723491434c08a"
 },
 {
 "id": "xcorp-hermes-fc-000396",
 "sha": "a44e3f7a0133e1c9",
-"tokens": 2544,
+"tokens": 2506,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "8d54d81c1a5d586e"
 },
 {
 "id": "xcorp-hermes-fc-000053",
 "sha": "56746136274d705e",
-"tokens": 2144,
+"tokens": 2106,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "a10f7255a21e5892"
 },
 {
 "id": "xcorp-hermes-fc-000094",
 "sha": "3329f31e49fa4263",
-"tokens": 1756,
+"tokens": 1718,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "ddd79f3b59282d53"
 },
 {
 "id": "xcorp-hermes-fc-000124",
 "sha": "b9d34571a4316413",
-"tokens": 1623,
+"tokens": 1585,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "6a24867069180df3"
 },
 {
 "id": "xcorp-hermes-fc-000376",
 "sha": "02d2fd34b50e8d05",
-"tokens": 2613,
+"tokens": 2575,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "7644e41200b63ebb"
 },
 {
 "id": "xcorp-hermes-fc-000128",
 "sha": "354c727da150893d",
-"tokens": 2409,
+"tokens": 2371,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "e04f0efa2049167f"
 },
 {
 "id": "xcorp-hermes-fc-000225",
 "sha": "77fae82d2aff163f",
-"tokens": 1479,
+"tokens": 1441,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "866d62ddb5e204fc"
 },
 {
 "id": "xcorp-hermes-fc-000295",
 "sha": "31e2e4a6b1ca5704",
-"tokens": 792,
+"tokens": 754,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "480fe01bd10e4a9c"
 },
 {
 "id": "xcorp-hermes-fc-000387",
 "sha": "54734862df9f685f",
-"tokens": 1595,
+"tokens": 1557,
 "ref": "call",
 "answer_after_result": false,
 "turns": 1,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "726a6d579c5167c1"
 },
 {
 "id": "xcorp-hermes-fc-000127",
 "sha": "a800645ab2949d1f",
-"tokens": 2879,
+"tokens": 2841,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "9c8ada9cf71ed8b1"
 },
 {
 "id": "xcorp-hermes-fc-000195",
 "sha": "60aa2cceb98c931d",
-"tokens": 1338,
+"tokens": 1300,
 "ref": "call",
 "answer_after_result": false,
 "turns": 1,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "f70f6580cc4afe09"
 },
 {
 "id": "xcorp-hermes-fc-000063",
 "sha": "c7aca927c933745e",
-"tokens": 1331,
+"tokens": 1293,
 "ref": "call",
 "answer_after_result": false,
 "turns": 1,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "66289a6f10657520"
 },
 {
 "id": "xcorp-hermes-fc-000054",
 "sha": "008db4f8a7d78fce",
-"tokens": 3170,
+"tokens": 3132,
 "ref": "call",
 "answer_after_result": false,
 "turns": 1,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "1ee74760ef890763"
 },
 {
 "id": "xcorp-hermes-fc-000272",
 "sha": "4908e38358965cd6",
-"tokens": 1056,
+"tokens": 1018,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "fefa47eb89a3ead0"
 },
 {
 "id": "xcorp-hermes-fc-000322",
 "sha": "3f7089f1521089ca",
-"tokens": 1505,
+"tokens": 1467,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "48e02996986d7211"
 },
 {
 "id": "xcorp-hermes-fc-000323",
 "sha": "b7abe32e279d0a95",
-"tokens": 1270,
+"tokens": 1232,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "806135aff93e58c8"
 },
 {
 "id": "xcorp-hermes-fc-000111",
 "sha": "27376803c38f2811",
-"tokens": 1919,
+"tokens": 1881,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "098ba09c7a44dbc7"
 },
 {
 "id": "xcorp-hermes-fc-000099",
 "sha": "5635bb55d48979dc",
-"tokens": 1965,
+"tokens": 1927,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "7dac26f8c61e5b92"
 },
 {
 "id": "xcorp-hermes-fc-000002",
 "sha": "ad9960a7186f5d4f",
-"tokens": 1749,
+"tokens": 1711,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "1a6431941d4307f0"
 },
 {
 "id": "xcorp-hermes-fc-000260",
 "sha": "1f582ae43e5af92e",
-"tokens": 947,
+"tokens": 909,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "00d9d0482355d940"
 },
 {
 "id": "xcorp-hermes-fc-000477",
 "sha": "10c957629efc70fd",
-"tokens": 2030,
+"tokens": 1992,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "01156fa6fd95ae3d"
 },
 {
 "id": "xcorp-hermes-fc-000261",
 "sha": "ec5575916e1c6375",
-"tokens": 899,
+"tokens": 861,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "8962227380622b7c"
 },
 {
 "id": "xcorp-hermes-fc-000416",
 "sha": "0ad0faa1f90db522",
-"tokens": 1867,
+"tokens": 1829,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "7fe2ed88e1225d60"
 },
 {
 "id": "xcorp-hermes-fc-000115",
 "sha": "ecf4afbb8a7c986f",
-"tokens": 2382,
+"tokens": 2344,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "9a32a0d00b9ac310"
 },
 {
 "id": "xcorp-hermes-fc-000349",
 "sha": "ad162068995f0c89",
-"tokens": 2211,
+"tokens": 2173,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "55ebdf9a4bb40680"
 },
 {
 "id": "xcorp-hermes-fc-000298",
 "sha": "70e7a7be74940445",
-"tokens": 2195,
+"tokens": 2157,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "afc81bf8c7c2dcac"
 },
 {
 "id": "xcorp-hermes-fc-000158",
 "sha": "855e2a581f624b5f",
-"tokens": 1088,
+"tokens": 1050,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "6f832428b6128b42"
 },
 {
 "id": "xcorp-hermes-fc-000218",
 "sha": "76589f47758e4614",
-"tokens": 1757,
+"tokens": 1719,
 "ref": "call",
 "answer_after_result": false,
 "turns": 1,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "78d8c00684b2cc2e"
 },
 {
 "id": "xcorp-hermes-fc-000012",
 "sha": "ca256c5f4bc0e082",
-"tokens": 1591,
+"tokens": 1553,
 "ref": "several",
 "answer_after_result": false,
 "turns": 1,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "69092c297da125c4"
 },
 {
 "id": "xcorp-hermes-fc-000413",
 "sha": "528819b540138f2c",
-"tokens": 1450,
+"tokens": 1412,
 "ref": "several",
 "answer_after_result": false,
 "turns": 1,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "ed08a3211bbf26b1"
 },
 {
 "id": "xcorp-hermes-fc-000004",
 "sha": "962c9e7bdb478ef1",
-"tokens": 2387,
+"tokens": 2349,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "9a196cd928bf63b9"
 },
 {
 "id": "xcorp-hermes-fc-000179",
 "sha": "1ded555e8f6ac981",
-"tokens": 1571,
+"tokens": 1533,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "33af352894694d85"
 },
 {
 "id": "xcorp-hermes-fc-000237",
 "sha": "14cc62d4bc7f8750",
-"tokens": 1506,
+"tokens": 1468,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "40c7858ddc6fe068"
 },
 {
 "id": "xcorp-hermes-fc-000055",
 "sha": "4536d3e4b557a105",
-"tokens": 3025,
+"tokens": 2987,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "e66889243bdc2154"
 },
 {
 "id": "xcorp-hermes-fc-000438",
 "sha": "c133337bb08ccc06",
-"tokens": 1175,
+"tokens": 1137,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "ff80965f4e43e1ed"
 },
 {
 "id": "xcorp-hermes-fc-000034",
 "sha": "5c4a7a17daaa64b4",
-"tokens": 2219,
+"tokens": 2181,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "b9df75e22a8df946"
 },
 {
 "id": "xcorp-hermes-fc-000466",
 "sha": "8a50268c806df46a",
-"tokens": 1972,
+"tokens": 1934,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "bd10e3635ff5b39a"
 },
 {
 "id": "xcorp-hermes-fc-000220",
 "sha": "9d014e677eddb3ed",
-"tokens": 1758,
+"tokens": 1720,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "9da5f01a04985f8c"
 },
 {
 "id": "xcorp-hermes-fc-000318",
 "sha": "7aeec0dee45db162",
-"tokens": 740,
+"tokens": 702,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "02b2c7027c30ba47"
 },
 {
 "id": "xcorp-hermes-fc-000059",
 "sha": "73fe34edb73f18d2",
-"tokens": 2065,
+"tokens": 2027,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "7ab25f8fad40b21b"
 },
 {
 "id": "xcorp-hermes-fc-000003",
 "sha": "f5bf49234841a431",
-"tokens": 1782,
+"tokens": 1744,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "1997057b1c28d9df"
 },
 {
 "id": "xcorp-hermes-fc-000439",
 "sha": "9e2a1fb08c365f7c",
-"tokens": 1030,
+"tokens": 992,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "88c63e46da9c7099"
 },
 {
 "id": "xcorp-hermes-fc-000171",
 "sha": "b91d448569230b88",
-"tokens": 1499,
+"tokens": 1461,
 "ref": "call",
 "answer_after_result": false,
 "turns": 1,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "5a467af679628fe6"
 },
 {
 "id": "xcorp-hermes-fc-000092",
 "sha": "e188395a7fbb8ee6",
-"tokens": 1790,
+"tokens": 1752,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "997b59616bfb5250"
 },
 {
 "id": "xcorp-hermes-fc-000419",
 "sha": "14314fb7d537e4c1",
-"tokens": 1020,
+"tokens": 982,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "e4c79e41d4163b04"
 },
 {
 "id": "xcorp-hermes-fc-000451",
 "sha": "70e9187e451bb231",
-"tokens": 1521,
+"tokens": 1483,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "640762f07018bde7"
 },
 {
 "id": "xcorp-hermes-fc-000205",
 "sha": "de39570b72668c31",
-"tokens": 2311,
+"tokens": 2273,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "a39b0a6df60ea4dc"
 },
 {
 "id": "xcorp-hermes-fc-000378",
 "sha": "725e8befe2d623df",
-"tokens": 1706,
+"tokens": 1668,
 "ref": "call",
 "answer_after_result": false,
 "turns": 1,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "084e201e71580219"
 },
 {
 "id": "xcorp-hermes-fc-000304",
 "sha": "d2ef77c4c77fe33e",
-"tokens": 1337,
+"tokens": 1299,
 "ref": "call",
 "answer_after_result": false,
 "turns": 1,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "a2e4c3bb91f5fd4e"
 },
 {
 "id": "xcorp-hermes-fc-000370",
 "sha": "3aaf104dd8479a50",
-"tokens": 1293,
+"tokens": 1255,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "4d3379e2949aa248"
 },
 {
 "id": "xcorp-hermes-fc-000079",
 "sha": "34fd1a96a3c3772b",
-"tokens": 1317,
+"tokens": 1279,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "07dc4fd41c85692e"
 },
 {
 "id": "xcorp-hermes-fc-000418",
 "sha": "67a0b516903be39c",
-"tokens": 936,
+"tokens": 898,
 "ref": "call",
 "answer_after_result": false,
 "turns": 1,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "85e2bc47bbd51573"
 },
 {
 "id": "xcorp-hermes-fc-000226",
 "sha": "03623e994a89269d",
-"tokens": 1824,
+"tokens": 1786,
 "ref": "call",
 "answer_after_result": false,
 "turns": 1,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "b53b3b55d830f357"
 },
 {
 "id": "xcorp-hermes-fc-000154",
 "sha": "35159781892a3d49",
-"tokens": 1231,
+"tokens": 1193,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "4429e19d28d85f9d"
 },
 {
 "id": "xcorp-hermes-fc-000202",
 "sha": "190994d16defee41",
-"tokens": 1701,
+"tokens": 1663,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "30f3cc34a9a26c3a"
 },
 {
 "id": "xcorp-hermes-fc-000217",
 "sha": "677e0004d2eb8acd",
-"tokens": 2025,
+"tokens": 1987,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "2988be1f25e8de45"
 },
 {
 "id": "xcorp-hermes-fc-000164",
 "sha": "a7dc2aaa3f254e75",
-"tokens": 1245,
+"tokens": 1207,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "830368d6ba8107bb"
 },
 {
 "id": "xcorp-hermes-fc-000153",
 "sha": "d9862d4f1b57c843",
-"tokens": 1106,
+"tokens": 1068,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "bc941f487a5a721c"
 },
 {
 "id": "xcorp-hermes-fc-000060",
 "sha": "671357150d056f02",
-"tokens": 1738,
+"tokens": 1700,
 "ref": "call",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "f61fd951636483b5"
 },
 {
 "id": "xcorp-hermes-fc-000299",
 "sha": "47a6b503e40a9bcf",
-"tokens": 1627,
+"tokens": 1589,
 "ref": "several",
 "answer_after_result": true,
 "turns": 2,
-"call_turns": 1
+"call_turns": 1,
+"sha_off": "2563104764ebbc73"
 }
 ],
-"uses": []
+"uses": [],
+"render": "enable_thinking=false"
 },
 "hermes-reserve": {
 "source": "hermes",
@@ -32435,5 +32879,6 @@
 ],
 "uses": []
 }
-}
+},
+"when_scored": "only tokens the model writes: in a chat the assistant turns minus what the template writes (gen.u8.model); every position of a plain document"
 }
