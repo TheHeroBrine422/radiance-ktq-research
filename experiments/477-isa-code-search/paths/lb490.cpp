@@ -19,11 +19,11 @@ static const u32 MA = 0xD0474Bu, MB = 0x2545F491u;
 static int SH15 = 12;   // ty 15: S = b1 | (the window's oldest 8 bits) << 8: = ty 13 at L 20, ty 6 at L 24, bits 14 .. 21 at L 22
 static u32 PMA = MA, PMB = MB, PA = 0xCD521F53u, PM = 0xFFFFFFFFu; static int OFS = 510;
 // ty 20 (w490): n8. t = sum over nibbles j of (nibble j of the window) x CW[j]; h = (t mod 2^24) NA + NB; the byte sum. SX 8: the window's nibbles are signed (two's complement).
-static int CW[6] = {0}, SX = 0; static bool I8 = false; static u32 NA = 0, NBC = 0;
+static int CW[6] = {0}, SX = 0; static bool I8 = false; static u32 NA = 0, NBC = 0, ND = 0, NEG = 0;   // ND: v_dot8's own addend; NEG: FF in a byte that is subtracted (255 - byte = |byte - 255|, v_sad_u8 with that word)
 static inline int madq(u32 s) {
 #if TY == 20
-  int t = 0; for (int j = 0; j < 6; j++) t += ((int)((s >> 4 * j & 15) ^ SX) - SX) * CW[j];
-  const u32 h = (((u32)t & 0xFFFFFFu) * NA + NBC) & PM, e = (h & 0x00FF00FFu) + (h >> 8 & 0x00FF00FFu); const int S4 = (int)((e & 0xFFFF) + (e >> 16));
+  int t = (int)ND; for (int j = 0; j < 6; j++) t += ((int)((s >> 4 * j & 15) ^ SX) - SX) * CW[j];
+  const u32 h = (((u32)t & 0xFFFFFFu) * NA + NBC ^ NEG) & PM, e = (h & 0x00FF00FFu) + (h >> 8 & 0x00FF00FFu); const int S4 = (int)((e & 0xFFFF) + (e >> 16));
   return I8 ? (S4 - OFS + 2) >> 2 << 2 : S4 - OFS;   // OFS: the code's bias (its rounded mean; a constant of the kernel like 510). i8=1: the int8 value rounded to its grid; mask=1: h & FCFCFCFC, exact in int8
 #elif TY < 0
   const u32 h = (s * PMA + PMB) & 0x3F3F3F3Fu; return (int)((h * 0x01010101u) >> 24) - 126;
@@ -356,7 +356,7 @@ int main(int argc, char **argv) {
   vector<double> rs; { string s = rel; size_t p = 0; while (p < s.size()) { rs.push_back(atof(s.c_str() + p)); p = s.find(',', p); if (p == string::npos) break; p++; } }
   PA = (u32)strtoul(arg(argc, argv, "A", "cd521f53"), 0, 16); PMA = (u32)strtoul(arg(argc, argv, "MA", "d0474b"), 0, 16); if (atoi(arg(argc, argv, "mask", "0"))) { PM = 0xFCFCFCFCu; OFS = 504; }
   I8 = atoi(arg(argc, argv, "i8", "0"));
-  if (TY == 20) { unsigned c = 0, su = 0, sw = 0; if (sscanf(arg(argc, argv, "n8", ""), "%x,%u,%u,%x,%x", &c, &su, &sw, &NA, &NBC) != 5) return 3; NA &= 0xFFFFFF; SX = su ? 8 : 0; for (int j = 0; j < 6; j++) { CW[j] = c >> 4 * j & 15; if (sw && CW[j] > 7) CW[j] -= 16; } }
+  if (TY == 20) { unsigned c = 0, su = 0, sw = 0; if (sscanf(arg(argc, argv, "n8", ""), "%x,%u,%u,%x,%x,%x,%x", &c, &su, &sw, &NA, &NBC, &ND, &NEG) < 5) return 3; NA &= 0xFFFFFF; SX = su ? 8 : 0; for (int j = 0; j < 6; j++) { CW[j] = c >> 4 * j & 15; if (sw && CW[j] > 7) CW[j] -= 16; } }
   const double qs = (TY < 0 ? 4.0 : 1.0) * (1 + (0x1EEE & 1023) / 1024.0) / 256;   // 4 K_INV (fp16 0x1EEE)
   if (TY == 20) {   // rel is in units of the code's own rms: scale = rel x c0(K) / rms (c0: mad's usual normalised scale)
     double a = 0, b = 0; const u32 n = 1u << L; { double m = 0; const bool i8 = I8; I8 = false; for (u32 u = 0; u < n; u++) m += madq(u); I8 = i8; m = m / n + OFS; OFS = PM == 0xFFFFFFFFu ? (int)lround(m) : 4 * (int)lround(m / 4); }

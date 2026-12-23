@@ -12,7 +12,7 @@
 #include <atomic>
 using std::vector; using std::string;
 static int LB = 16;   // state bits
-static bool PLAIN = getenv("PLAIN") != nullptr;   // PLAIN=1: only the form the n8 kernel takes as it is: state in place, no reversed stream, all four bytes, unsigned, no third constant in the first step
+static bool PLAIN = getenv("PLAIN") != nullptr;   // PLAIN=1: only the form the n8 kernel takes as it is: state in place, no reversed stream, all four bytes, unsigned
 // terminals: value(t) and what it costs in instructions a weight besides the ops. D4/D4S: byte dot product (each byte +-1 or 0). D8: eight nibbles, two dot products
 // (x is split in two 4-bit parts). F2 / B2: dot2 on halves read as f16 / bf16. E8 / G8: dot4 on bytes read as fp8 (e4m3) / bf8 (e5m2), two dot products.
 // I16 / F16 / B16H: one half as int16 / f16 (a multiply-add). I24: low 24 bits, signed. F32: the word as f32.
@@ -38,7 +38,7 @@ static inline bool sel16(int op) { return OI[op].t == T16 || OI[op].t == TPK || 
 static void randstep(Step &s, u64 &g) { const OpInfo &I = OI[s.op]; for (int i = 0; i < I.ar; i++) { s.k[i] = kconst(I.role[i], g); if (sel16(s.op)) { const u32 q = rng32(g) & 7; s.sel[i] = s.w[i] == WC ? 2 : s.w[i] == WS ? (q & 1) * 3 : q < 3 ? 0 : q < 5 ? 2 : q == 5 ? 1 : 3; } } s.dsel = rng32(g) & 1; if (s.op == O_PERM && s.w[2] == WC) s.k[2] = kconst('p', g); }
 static const u8 UP[] = {0, 0, 0, 0, 0, 0, 16, 16};   // a clean window at bit 0 or 16 costs one shift / bit-field extract; other places would cost a second instruction (stage 0 of 12-22 still allowed 4, 8, 12: s1climb repairs those)
 static bool usesU32(const Prog &p) { for (int i = 0; i < p.n; i++) for (int j = 0; j < OI[p.s[i].op].ar; j++) if (p.s[i].w[j] == WU) return true; return false; }
-static void plainfix(Prog &p) { p.up = p.rev = 0; p.tw = 15; p.ts = 0; p.term = D4; p.sty = 0; p.s[0].k[2] = 0; if (LB < 32) for (int j = 0; j < 2; j++) if (p.s[0].w[j] == WC) p.s[0].k[j] &= (1u << (LB + 3) / 4 * 4) - 1; }
+static void plainfix(Prog &p) { p.up = p.rev = 0; p.tw = 15; p.ts = 0; p.term = D4; p.sty = 0; if (LB < 32) for (int j = 0; j < 2; j++) if (p.s[0].w[j] == WC) p.s[0].k[j] &= (1u << (LB + 3) / 4 * 4) - 1; }
 static void randmisc(Prog &p, u64 &g) { if (PLAIN) { plainfix(p); return; } p.up = UP[rng32(g) & 7]; p.rev = rng32(g) & 1; p.tw = 15; p.ts = 0; if (rng32(g) % 4 == 0) p.ts = rng32(g) & 15; if (rng32(g) % 12 == 0) p.tw = rng32(g) & 15; if (!p.tw) p.tw = 15; p.sty = rng32(g) % (LB > 16 ? 9 : 5); }
 static void randprog(Prog &p, u64 &g) { for (int i = 0; i < p.n; i++) randstep(p.s[i], g); randmisc(p, g); }
 static u32 mutk(char r, u32 k, u64 &g) {
