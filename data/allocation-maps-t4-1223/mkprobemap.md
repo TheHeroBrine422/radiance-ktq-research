@@ -1,0 +1,3 @@
+- probe_band: bits vs shipped +0.000 %, K2 / 2.5 / 3 units [65, 195, 76], equal to snap on 52% of units; probe-sum prediction vs uniform (in sample for probe_*) −top3: j217 -17.9 %, jc228 -3.7 %; snap j217 -22.7 %, jc228 -0.4 %
+- probe_mix: bits vs shipped +0.000 %, K2 / 2.5 / 3 units [69, 187, 80], equal to snap on 59% of units; probe-sum prediction vs uniform (in sample for probe_*) −top3: j217 -26.1 %, jc228 -8.8 %; snap j217 -22.7 %, jc228 -0.4 %
+- ship_band: bits vs shipped +0.009 %, K2 / 2.5 / 3 units [69, 135, 132], equal to snap on 59% of units; probe-sum prediction vs uniform (in sample for probe_*) −top3: j217 -17.3 %, jc228 +1.2 %; snap j217 -22.7 %, jc228 -0.4 %
