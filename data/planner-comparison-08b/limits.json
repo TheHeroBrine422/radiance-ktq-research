@@ -1,0 +1,1 @@
+{"max_scores": 8, "card_min": 20, "max_turns": 60, "max_out": 160, "job_s": 480, "score_s": 75, "kl_s": "about 70 s for all 400 documents, 20 s for every fourth one", "noise": 0.3, "parallel": 3}
