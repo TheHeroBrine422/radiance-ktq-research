@@ -1,0 +1,96 @@
+{
+ "id": "w485-27b",
+ "owner": "w485",
+ "run": "526fa0be",
+ "class": "normal",
+ "note": "27B with single IQ8R / bf16-activation tensors: control KL read, speed",
+ "defaults": {
+  "cwd": "/hero/q27/w485",
+  "machine": "box2",
+  "vram_gb": 24,
+  "ram_gb": 12
+ },
+ "steps": [
+  {
+   "name": "build",
+   "cmd": "bash /hero/q27/w485/job485.sh build",
+   "minutes": 8,
+   "cards": 0,
+   "cores": 4,
+   "vram_gb": 0,
+   "ram_gb": 6,
+   "outputs": [
+    "home0/architectures/qwen35_ktq.so"
+   ]
+  },
+  {
+   "name": "start",
+   "cmd": "bash /hero/q27/w485/job485.sh start",
+   "minutes": 6,
+   "after": [
+    "build"
+   ],
+   "outputs": [
+    "res2/start.ok"
+   ]
+  },
+  {
+   "name": "digest",
+   "cmd": "bash /hero/q27/w485/job485.sh digest",
+   "minutes": 4,
+   "vram_gb": 8,
+   "ram_gb": 4,
+   "outputs": [
+    "res2/digest.txt"
+   ]
+  },
+  {
+   "name": "read0",
+   "cmd": "bash /hero/q27/w485/job485.sh read0",
+   "minutes": 9,
+   "after": [
+    "start"
+   ],
+   "outputs": [
+    "res/kl-base0.json",
+    "res2/base0-base.json"
+   ]
+  },
+  {
+   "name": "pass1",
+   "cmd": "bash /hero/q27/w485/job485.sh pass 1",
+   "minutes": 10,
+   "after": [
+    "start"
+   ],
+   "timing": true,
+   "outputs": [
+    "res2/pass1.ok"
+   ]
+  },
+  {
+   "name": "pass2",
+   "cmd": "bash /hero/q27/w485/job485.sh pass 2",
+   "minutes": 10,
+   "after": [
+    "start"
+   ],
+   "timing": true,
+   "outputs": [
+    "res2/pass2.ok"
+   ]
+  },
+  {
+   "name": "pass3",
+   "cmd": "bash /hero/q27/w485/job485.sh pass 3",
+   "minutes": 10,
+   "after": [
+    "start"
+   ],
+   "timing": true,
+   "outputs": [
+    "res2/pass3.ok"
+   ]
+  }
+ ]
+}
