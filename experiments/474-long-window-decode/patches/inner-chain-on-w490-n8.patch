@@ -1,0 +1,311 @@
+From ec2e69ba2a5690aa252b467494179bfaf6809a50 Mon Sep 17 00:00:00 2001
+From: Hero <caleb@calebgj.io>
+Date: Wed, 23 Dec 2026 02:15:40 +0000
+Subject: [PATCH] research(ktqi): KTQI_RING 3, the chain inside a 128-row block
+ (tile c after c - 1), with its reference
+
+---
+ plugins/ktqi/ktqi_a8_prep.hip |  4 ++++
+ plugins/ktqi/ktqi_mad.hip.h   |  8 ++++++--
+ plugins/ktqi/ktqi_moe.hip.h   |  3 +++
+ plugins/ktqi/ktqi_nt.hip.h    | 35 +++++++++++++++++++++++------------
+ plugins/ktqi/ktqi_rate.hip.h  |  3 +++
+ plugins/ktqi/ktqi_ring.hip.h  | 29 +++++++++++++++++++++++++++++
+ plugins/ktqi/nt.c             |  2 +-
+ plugins/ktqi/tests/w487_ref.h |  3 ++-
+ 8 files changed, 71 insertions(+), 16 deletions(-)
+
+diff --git a/plugins/ktqi/ktqi_a8_prep.hip b/plugins/ktqi/ktqi_a8_prep.hip
+index 7640f8b..1dd623b 100644
+--- a/plugins/ktqi/ktqi_a8_prep.hip
++++ b/plugins/ktqi/ktqi_a8_prep.hip
+@@ -642,6 +642,10 @@ static __device__ __forceinline__ void wdec8_super(const KtqiA8Args& a, const R&
+ #if KTQI_RING == 1
+   R plan = plan0;
+   const size_t tn = (size_t)a.c0 / 16 + rt - ktqi_ring_start(plan, a.c0 / 16 + rt, a.ring_q, a.ring_n, a.m);
++#elif KTQI_RING == 3
++  R plan = plan0;
++  unsigned ring_gb[2][NW];
++  const size_t tn = (size_t)a.c0 / 16 + rt - ktqi_ring_inner(plan, (a.c0 / 16 + rt) % 8, a.m, ring_gb);
+ #else
+   const R& plan = plan0;
+   const size_t tn = (size_t)a.c0 / 16 + rt;
+diff --git a/plugins/ktqi/ktqi_mad.hip.h b/plugins/ktqi/ktqi_mad.hip.h
+index 8d92665..40ee54c 100644
+--- a/plugins/ktqi/ktqi_mad.hip.h
++++ b/plugins/ktqi/ktqi_mad.hip.h
+@@ -80,6 +80,10 @@ static __device__ __forceinline__ void ktqi_mad_gemv_body(const KtqiGemm& q, flo
+ #if KTQI_RING == 1
+   R plan(lane, q.m);
+   const int nt0 = cb * 8 + wave * NPW - ktqi_ring_start(plan, cb * 8, q.ring_q, q.ring_n, q.m);
++#elif KTQI_RING == 3
++  R plan(lane, q.m);
++  unsigned ring_gb[2][NW];
++  const int nt0 = cb * 8 + wave * NPW - ktqi_ring_inner(plan, wave * NPW, q.m, ring_gb);
+ #else
+   const R plan(lane, q.m);
+   const int nt0 = cb * 8 + wave * NPW;
+@@ -101,7 +105,7 @@ static __device__ __forceinline__ void ktqi_mad_gemv_body(const KtqiGemm& q, flo
+ #pragma unroll
+     for (int j = 0; j < NPW; j++) {
+       if constexpr (R::K4) {
+-        const unsigned m_ = __builtin_amdgcn_raw_buffer_load_b32(wrs, bwm + j * jbytes KTQI_RING_AT(0, 0, ks, nt0 + j), so, kAux);
++        const unsigned m_ = __builtin_amdgcn_raw_buffer_load_b32(wrs, KTQI_RING_J(bwm + j * jbytes KTQI_RING_AT(0, 0, ks, nt0 + j), 0, 0, j, jbytes), so, kAux);
+         const unsigned z_ = __builtin_amdgcn_raw_buffer_load_b32(wrs, bw0 + j * jbytes KTQI_RING_AT(0, 1, ks, nt0 + j), so, kAux);
+         const unsigned q_ = __builtin_amdgcn_raw_buffer_load_b32(wrs, bwp + j * jbytes KTQI_RING_AT(1, NW - 1, ks, nt0 + j), so, kAux);
+         W[j][0][0] = m_; W[j][0][1] = z_; W[j][1][0] = z_; W[j][1][1] = q_;
+@@ -116,7 +120,7 @@ static __device__ __forceinline__ void ktqi_mad_gemv_body(const KtqiGemm& q, flo
+             if constexpr (R::JOIN3) {  // run 0's third word is one of run 1's: five loads, not six
+               if (r == 0 && x == 2) { W[j][0][2] = 0u; continue; }
+             }
+-            W[j][r][x] = __builtin_amdgcn_raw_buffer_load_b32(wrs, 4u * (unsigned)plan.woff[r][x] + j * jbytes KTQI_RING_AT(r, x, ks, nt0 + j), so, kAux);
++            W[j][r][x] = __builtin_amdgcn_raw_buffer_load_b32(wrs, KTQI_RING_J(4u * (unsigned)plan.woff[r][x] + j * jbytes KTQI_RING_AT(r, x, ks, nt0 + j), r, x, j, jbytes), so, kAux);
+           }
+       }
+     }
+diff --git a/plugins/ktqi/ktqi_moe.hip.h b/plugins/ktqi/ktqi_moe.hip.h
+index bf915d9..1ad6448 100644
+--- a/plugins/ktqi/ktqi_moe.hip.h
++++ b/plugins/ktqi/ktqi_moe.hip.h
+@@ -45,6 +45,9 @@
+ 
+ #include "ktqr4d_common.hip.h"
+ #include "ktqi_rate.hip.h"
++#if KTQI_RING == 3
++#error "the chain inside a block is not in the MoE kernels"
++#endif
+ #include "ktqi_a8q.hip.h"
+ #include "ktqi_moe_dev.h"
+ #include "ktqi_chain.hip.h"
+diff --git a/plugins/ktqi/ktqi_nt.hip.h b/plugins/ktqi/ktqi_nt.hip.h
+index b10d805..808fa0c 100644
+--- a/plugins/ktqi/ktqi_nt.hip.h
++++ b/plugins/ktqi/ktqi_nt.hip.h
+@@ -179,7 +179,7 @@ static __device__ __forceinline__ void nt_pass(const Ktqr4dDenseGemm& p, const P
+   const int ntiles = cnt > 0 ? cnt : width / 16, ksteps = w.cols / 16;   // cnt: a row span's record stride
+   // The seam (above): this workgroup's half of the region, and its scale vector.
+   const int mat_a = (w.suh1 != w.suh && cb * 128 >= width / 2) ? 1 : 0;
+-#if KTQI_RING == 1
++#if KTQI_RING == 1 || KTQI_RING == 3
+   R plan(lane, m);
+ #else
+   const R plan(lane, m);
+@@ -201,6 +201,9 @@ static __device__ __forceinline__ void nt_pass(const Ktqr4dDenseGemm& p, const P
+   const int vl = col_local * NPW;
+ #if KTQI_RING == 1
+   const int nt0 = cb * 8 + vl % 8 - ktqi_ring_start(plan, cb * 8, ring_q, ring_n, m);
++#elif KTQI_RING == 3
++  unsigned ring_gb[2][NW];
++  const int nt0 = cb * 8 + vl % 8 - ktqi_ring_inner(plan, vl % 8, m, ring_gb);
+ #else
+   const int nt0 = cb * 8 + vl % 8;
+ #endif
+@@ -290,7 +293,7 @@ static __device__ __forceinline__ void nt_pass(const Ktqr4dDenseGemm& p, const P
+       _Pragma("unroll") for (int j = 0; j < NPW; j++) {                                \
+         if constexpr (R::K4) {                                                       \
+           unsigned m_, z_, q_;                                                       \
+-          m_ = __builtin_amdgcn_raw_buffer_load_b32(wrs, bwm + j * WORDS * 4 KTQI_RING_AT(0, 0, ks, nt0 + j), so_, kAux); \
++          m_ = __builtin_amdgcn_raw_buffer_load_b32(wrs, KTQI_RING_J(bwm + j * WORDS * 4 KTQI_RING_AT(0, 0, ks, nt0 + j), 0, 0, j, WORDS * 4), so_, kAux); \
+           z_ = __builtin_amdgcn_raw_buffer_load_b32(wrs, bw0 + j * WORDS * 4 KTQI_RING_AT(0, 1, ks, nt0 + j), so_, kAux); \
+           q_ = __builtin_amdgcn_raw_buffer_load_b32(wrs, bwp + j * WORDS * 4 KTQI_RING_AT(1, NW - 1, ks, nt0 + j), so_, kAux); \
+           W_[j][0][0] = m_; W_[j][0][1] = z_; W_[j][1][0] = z_; W_[j][1][1] = q_;   \
+@@ -303,7 +306,7 @@ static __device__ __forceinline__ void nt_pass(const Ktqr4dDenseGemm& p, const P
+             if constexpr (R::JOIN3) {                                                \
+               if (r == 0 && x == 2) { W_[j][0][2] = 0u; continue; }                  \
+             }                                                                        \
+-            W_[j][r][x] = __builtin_amdgcn_raw_buffer_load_b32(wrs, 4u * (unsigned)plan.woff[r][x] + j * WORDS * 4 KTQI_RING_AT(r, x, ks, nt0 + j), so_, kAux); \
++            W_[j][r][x] = __builtin_amdgcn_raw_buffer_load_b32(wrs, KTQI_RING_J(4u * (unsigned)plan.woff[r][x] + j * WORDS * 4 KTQI_RING_AT(r, x, ks, nt0 + j), r, x, j, WORDS * 4), so_, kAux); \
+           }                                                                          \
+         }                                                                            \
+       }                                                                              \
+@@ -324,8 +327,8 @@ static __device__ __forceinline__ void nt_pass(const Ktqr4dDenseGemm& p, const P
+           if constexpr (R::JOIN3) {                                                  \
+             if (r == 0 && x == 2) { W_[j][0][2] = 0u; continue; }                    \
+           }                                                                          \
+-          W_[j][r][x] = kAux ? __builtin_nontemporal_load((gu32)(tb_ + 4u * (unsigned)plan.woff[r][x])) \
+-                                   : *(gu32)(tb_ + 4u * (unsigned)plan.woff[r][x]);  \
++          W_[j][r][x] = kAux ? __builtin_nontemporal_load((gu32)(tb_ + KTQI_RING_J(4u * (unsigned)plan.woff[r][x], r, x, j, 0))) \
++                                   : *(gu32)(tb_ + KTQI_RING_J(4u * (unsigned)plan.woff[r][x], r, x, j, 0));  \
+         }                                                                            \
+       }                                                                              \
+       _Pragma("unroll") for (int t = 0; t < MT; t++) {                                 \
+@@ -383,7 +386,7 @@ static __device__ __forceinline__ void nt_pass(const Ktqr4dDenseGemm& p, const P
+       _Pragma("unroll") for (int j = 0; j < NPW; j++) {                                \
+         if constexpr (kBuf && R::K4) {                                               \
+           unsigned m_, z_, q_;                                                       \
+-          m_ = __builtin_amdgcn_raw_buffer_load_b32(wrs, bwm + j * WORDS * 4, so_, kAux); \
++          m_ = __builtin_amdgcn_raw_buffer_load_b32(wrs, KTQI_RING_J(bwm + j * WORDS * 4, 0, 0, j, WORDS * 4), so_, kAux); \
+           z_ = __builtin_amdgcn_raw_buffer_load_b32(wrs, bw0 + j * WORDS * 4, so_, kAux); \
+           q_ = __builtin_amdgcn_raw_buffer_load_b32(wrs, bwp + j * WORDS * 4, so_, kAux); \
+           W_[j][0][0] = m_; W_[j][0][1] = z_; W_[j][1][0] = z_; W_[j][1][1] = q_;   \
+@@ -396,7 +399,7 @@ static __device__ __forceinline__ void nt_pass(const Ktqr4dDenseGemm& p, const P
+             if constexpr (R::JOIN3) {                                                \
+               if (r == 0 && x == 2) { W_[j][0][2] = 0u; continue; }                  \
+             }                                                                        \
+-            W_[j][r][x] = __builtin_amdgcn_raw_buffer_load_b32(wrs, 4u * (unsigned)plan.woff[r][x] + j * WORDS * 4, so_, kAux); \
++            W_[j][r][x] = __builtin_amdgcn_raw_buffer_load_b32(wrs, KTQI_RING_J(4u * (unsigned)plan.woff[r][x] + j * WORDS * 4, r, x, j, WORDS * 4), so_, kAux); \
+           }                                                                          \
+         } else {                                                                     \
+           const gu8 tb_ = wt[j] + (size_t)(ks) * kbytes;                             \
+@@ -408,7 +411,7 @@ static __device__ __forceinline__ void nt_pass(const Ktqr4dDenseGemm& p, const P
+             if constexpr (R::JOIN3) {                                                \
+               if (r == 0 && x == 2) { W_[j][0][2] = 0u; continue; }                  \
+             }                                                                        \
+-            W_[j][r][x] = *(gu32)(tb_ + 4u * (unsigned)plan.woff[r][x]);             \
++            W_[j][r][x] = *(gu32)(tb_ + KTQI_RING_J(4u * (unsigned)plan.woff[r][x], r, x, j, 0));             \
+           }                                                                          \
+         }                                                                            \
+       }                                                                              \
+@@ -627,6 +630,10 @@ static __device__ __forceinline__ void nt_pass_i8(const KtqiGemm& q, const Plane
+ #if KTQI_RING == 1
+   R plan(lane, m);
+   const int nt0 = cb * 8 + wave * NPW - ktqi_ring_start(plan, cb * 8, q.ring_q, q.ring_n, m);
++#elif KTQI_RING == 3
++  R plan(lane, m);
++  unsigned ring_gb[2][NW];
++  const int nt0 = cb * 8 + wave * NPW - ktqi_ring_inner(plan, wave * NPW, m, ring_gb);
+ #else
+   const R plan(lane, m);
+   const int nt0 = cb * 8 + wave * NPW;
+@@ -657,7 +664,7 @@ static __device__ __forceinline__ void nt_pass_i8(const KtqiGemm& q, const Plane
+ #pragma unroll
+       for (int j = 0; j < NPW; j++) {
+         if constexpr (R::K4) {
+-          const unsigned m_ = __builtin_amdgcn_raw_buffer_load_b32(wrs, bwm + j * jbytes, so, kAux);
++          const unsigned m_ = __builtin_amdgcn_raw_buffer_load_b32(wrs, KTQI_RING_J(bwm + j * jbytes, 0, 0, j, jbytes), so, kAux);
+           const unsigned z_ = __builtin_amdgcn_raw_buffer_load_b32(wrs, bw0 + j * jbytes, so, kAux);
+           const unsigned q_ = __builtin_amdgcn_raw_buffer_load_b32(wrs, bwp + j * jbytes, so, kAux);
+           W[j][0][0] = m_; W[j][0][1] = z_; W[j][1][0] = z_; W[j][1][1] = q_;
+@@ -672,7 +679,7 @@ static __device__ __forceinline__ void nt_pass_i8(const KtqiGemm& q, const Plane
+               if constexpr (R::JOIN3) {
+                 if (r == 0 && x == 2) { W[j][0][2] = 0u; continue; }
+               }
+-              W[j][r][x] = __builtin_amdgcn_raw_buffer_load_b32(wrs, 4u * (unsigned)plan.woff[r][x] + j * jbytes, so, kAux);
++              W[j][r][x] = __builtin_amdgcn_raw_buffer_load_b32(wrs, KTQI_RING_J(4u * (unsigned)plan.woff[r][x] + j * jbytes, r, x, j, jbytes), so, kAux);
+             }
+         }
+       }
+@@ -787,7 +794,7 @@ static __device__ __forceinline__ void nt_pass_i8(const KtqiGemm& q, const Plane
+     auto loadw = [&](int kstep, int j, unsigned (&W)[2][NW]) {
+       const unsigned so = bso + (unsigned)kstep * kbytes;
+       if constexpr (R::K4) {
+-        const unsigned m_ = __builtin_amdgcn_raw_buffer_load_b32(wrs, bwm + j * jbytes, so, kAux);
++        const unsigned m_ = __builtin_amdgcn_raw_buffer_load_b32(wrs, KTQI_RING_J(bwm + j * jbytes, 0, 0, j, jbytes), so, kAux);
+         const unsigned z_ = __builtin_amdgcn_raw_buffer_load_b32(wrs, bw0 + j * jbytes, so, kAux);
+         const unsigned q_ = __builtin_amdgcn_raw_buffer_load_b32(wrs, bwp + j * jbytes, so, kAux);
+         W[0][0] = m_; W[0][1] = z_; W[1][0] = z_; W[1][1] = q_;
+@@ -802,7 +809,7 @@ static __device__ __forceinline__ void nt_pass_i8(const KtqiGemm& q, const Plane
+             if constexpr (R::JOIN3) {
+               if (r == 0 && x == 2) { W[0][2] = 0u; continue; }
+             }
+-            W[r][x] = __builtin_amdgcn_raw_buffer_load_b32(wrs, 4u * (unsigned)plan.woff[r][x] + j * jbytes, so, kAux);
++            W[r][x] = __builtin_amdgcn_raw_buffer_load_b32(wrs, KTQI_RING_J(4u * (unsigned)plan.woff[r][x] + j * jbytes, r, x, j, jbytes), so, kAux);
+           }
+       }
+     };
+@@ -1163,6 +1170,10 @@ __global__ void __launch_bounds__(256) ktqi_wdec_kernel(KtqiGemm q) {
+ #if KTQI_RING == 1
+   R plan(lane, q.m);
+   const gu8 tb = (gu8)(const unsigned char*)w.codes + (ks * ntiles + n0 / 16 + nt - ktqi_ring_start(plan, n0 / 16 + (int)nt, q.ring_q, q.ring_n, q.m)) * WORDS * 4;
++#elif KTQI_RING == 3
++  R plan(lane, q.m);
++  unsigned ring_gb[2][NW];
++  const gu8 tb = (gu8)(const unsigned char*)w.codes + (ks * ntiles + n0 / 16 + nt - ktqi_ring_inner(plan, (int)(nt % 8), q.m, ring_gb)) * WORDS * 4;   // chunks start at a block
+ #else
+   const R plan(lane, q.m);
+   const gu8 tb = (gu8)(const unsigned char*)w.codes + (ks * ntiles + n0 / 16 + nt) * WORDS * 4;
+diff --git a/plugins/ktqi/ktqi_rate.hip.h b/plugins/ktqi/ktqi_rate.hip.h
+index d17a095..b6bc8bd 100644
+--- a/plugins/ktqi/ktqi_rate.hip.h
++++ b/plugins/ktqi/ktqi_rate.hip.h
+@@ -44,6 +44,9 @@ enum { KTQI_DEV_CB_MAD = 0 };
+ #ifndef KTQI_RING
+ #define KTQI_RING 0
+ #endif
++#if KTQI_RING == 3 && !defined(KTQI_RING_N)
++#define KTQI_RING_N 8
++#endif
+ static_assert(KTQI_LONG >= 16 && KTQI_LONG <= 24, "mad's u24 multiply takes 24 bits of state");
+ 
+ // mad (ktqi_decode.h): one 16-bit state's masked hash, ((s A + B) mod 2^32) & 0x3F3F3F3F, A = 0xD0474B < 2^24. Plain C:
+diff --git a/plugins/ktqi/ktqi_ring.hip.h b/plugins/ktqi/ktqi_ring.hip.h
+index abce1c6..c5d4b07 100644
+--- a/plugins/ktqi/ktqi_ring.hip.h
++++ b/plugins/ktqi/ktqi_ring.hip.h
+@@ -7,6 +7,10 @@
+ //                The previous tile is a constant distance away for a whole workgroup, so the lane's word offsets take it once, before the K loop.
+ //   KTQI_RING 2  the ring runs along the anti-diagonal of a 128 x 128 block (w361's order): (ks, c) continues from (ks - 1, c + 1). The distance changes
+ //                with the k step, so the loads of a wrapped word pay for it in the loop. The byte-sum GEMV and nt_pass's decode form only.
++//   KTQI_RING 3  the ring runs along the output rows INSIDE a 128-row block (w487): tile c continues from tile c - 1 of the same k step, the first of every
++//                KTQI_RING_N (8, 4, 2) tiles from the last of them. One workgroup reads all eight tiles anyway, so no word is read that it did not read before.
++//                A tile's distance is fixed for the K loop: a wave's first tile may be a ring's first and has its own offsets, its other tiles share a second set.
++//                No part, no shard rule: a split of the output rows at 128 never cuts a ring. Not in the MoE kernels.
+ #pragma once
+ #if KTQI_RING == 1
+ // The part's ring of block g: [h - first, + len), the longer runs first. Returns the 16-row tiles to take off the launch's tile base, and moves plan's word offsets:
+@@ -26,6 +30,25 @@ static __device__ __forceinline__ int ktqi_ring_start(R& plan, int c, int ring_q
+   }
+   return back;
+ }
++#elif KTQI_RING == 3
++static_assert(KTQI_RING_N == 2 || KTQI_RING_N == 4 || KTQI_RING_N == 8, "a ring divides a block's eight tiles");
++// c: the wave's first tile (from its block's first). Moves plan's word offsets to that tile's (and to tile j's, j a multiple of KTQI_RING_N) and returns the tiles to take
++// off the launch's tile base. gb: the byte offsets of the wave's other tiles j, from tile j - 1 (never negative: a buffer offset is unsigned).
++template <class R>
++static __device__ __forceinline__ int ktqi_ring_inner(R& plan, int c, int m, unsigned (&gb)[2][R::NW]) {
++  const int first = c % KTQI_RING_N == 0, back = R::RING ? 1 - first : 0, W = R::words(m);
++#pragma unroll
++  for (int r = 0; r < 2; r++) {
++    const int de = plan.woff[r][R::NW - 1];
++#pragma unroll
++    for (int x = 0; x < R::NW; x++) {
++      const int w = plan.woff[r][x]; const bool wr = R::RING && w > de;
++      plan.woff[r][x] = w + (wr ? first * (KTQI_RING_N - 1) : back) * W;
++      gb[r][x] = 4u * (unsigned)(w + (back + (wr ? 0 : 1)) * W);
++    }
++  }
++  return back;
++}
+ #elif KTQI_RING == 2
+ // The previous tile's distance in tiles from (ks, c), a k step of nt tiles.
+ static __device__ __forceinline__ int ktqi_ring_diag(int ks, int c, int nt) {
+@@ -50,3 +73,9 @@ static __device__ __forceinline__ int ktqi_ring_diag(int ks, int c, int nt) {
+ #define KTQI_RING_LANE(p)
+ #define KTQI_RING_AT(r, x, ks, c)
+ #endif
++// Tile j's byte offset of word (r, x): `off`, or RING 3's for a tile that is not its ring's first (the last word of a run never wraps).
++#if KTQI_RING == 3
++#define KTQI_RING_J(off, r, x, j, jb) ((x) < NW - 1 && (j) % KTQI_RING_N ? ring_gb[r][x] + ((j) - 1) * (unsigned)(jb) : (unsigned)(off))
++#else
++#define KTQI_RING_J(off, r, x, j, jb) (off)
++#endif
+diff --git a/plugins/ktqi/nt.c b/plugins/ktqi/nt.c
+index cffddff..f07d341 100644
+--- a/plugins/ktqi/nt.c
++++ b/plugins/ktqi/nt.c
+@@ -278,7 +278,7 @@ static int fill(const RadArgs* a, KtqiGemm* q, int* cb) {
+     q->r16 = tr->dtype == KTQI_DT_TILES_R16;
+     q->chain = rad_param_geti(a->p, a->n_p, "chain", 0) != 0;
+ #if defined(KTQI_RING) && KTQI_RING
+-    if (row0 || q->cnt) return RAD_E_UNSUPPORTED;   /* a row span: its first block's place in the ring is not passed */
++    if (KTQI_RING == 3 ? row0 % 128 != 0 : row0 || q->cnt) return RAD_E_UNSUPPORTED;   /* a row span: its first block's place in the ring is not passed (3: rings inside a block) */
+     q->ring_q = ktqi_ring_part((int)(ts1 ? g.N / 2 : g.N));
+     q->ring_n = KTQI_RING_N;
+ #endif
+diff --git a/plugins/ktqi/tests/w487_ref.h b/plugins/ktqi/tests/w487_ref.h
+index cb331af..1d0e1a9 100644
+--- a/plugins/ktqi/tests/w487_ref.h
++++ b/plugins/ktqi/tests/w487_ref.h
+@@ -16,7 +16,8 @@ struct Ref487 {
+       const int g = c / 8, h = g % ring_q, nr = (ring_q + ring_n - 1) / ring_n, len = ring_q / nr, big = ring_q % nr;
+       const int i = h < big * (len + 1) ? h / (len + 1) : big + (h - big * (len + 1)) / len, first = g - h + i * len + (i < big ? i : big), n = len + (i < big);
+       *pc = (first + (g - first + n - 1) % n) * 8 + c % 8;
+-    } else if (v.ring == 2) {   /* the anti-diagonal of a 128 x 128 block, a closed ring */
++    } else if (v.ring == 3) *pc = c % ring_n ? c - 1 : c + ring_n - 1;   /* inside the 128-row block */
++    else if (v.ring == 2) {   /* the anti-diagonal of a 128 x 128 block, a closed ring */
+       if (ks % 8 && c % 8 != 7) { *pk = ks - 1; *pc = c + 1; }
+       else while (*pk % 8 != 7 && *pc % 8) { ++*pk; --*pc; }
+     }
+-- 
+2.56.1
+

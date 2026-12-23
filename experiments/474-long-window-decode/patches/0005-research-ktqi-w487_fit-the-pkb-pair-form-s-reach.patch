@@ -1,0 +1,38 @@
+From fb02e820d3af5ebcd6c892a3f732bbd8ed8b2c09 Mon Sep 17 00:00:00 2001
+From: Hero <caleb@calebgj.io>
+Date: Tue, 22 Dec 2026 20:34:46 +0000
+Subject: [PATCH 5/5] research(ktqi): w487_fit: the pkb pair form's reach
+
+---
+ plugins/ktqi/tests/w487_fit.py | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/plugins/ktqi/tests/w487_fit.py b/plugins/ktqi/tests/w487_fit.py
+index a8986d7..aeebd76 100644
+--- a/plugins/ktqi/tests/w487_fit.py
++++ b/plugins/ktqi/tests/w487_fit.py
+@@ -4,16 +4,16 @@
+ def plan(m):
+     ka, n = m // 16, m % 16; d = [ka + ((i + 1) * n // 16 - i * n // 16) for i in range(16)]; S = [0]
+     for q in range(256): S.append(S[-1] + d[q % 16])
+-    nw = 3 if (86 <= m and m % 16) or m == 112 else 2; L = 99; off = [0, 0, 0]
++    nw = 3 if (86 <= m and m % 16) or m == 112 else 2; L = 99; off = [0, 0, 0]; pair = 99
+     for lane in range(32):
+         base = 32 * (lane & 7) + 4 * ((lane & 15) >> 3) + 16 * (lane >> 4)
+         for r in range(2):
+             q = base + 8 * r; e3 = S[q + 4]; sh = 32 * ((e3 - 1) // 32 + 1) - e3
+-            o = [e3 - S[q + i + 1] for i in range(3)]; off = [max(a, b) for a, b in zip(off, o)]; L = min(L, 32 * nw - sh - o[0])
+-    return nw, L, off
++            o = [e3 - S[q + i + 1] for i in range(3)]; off = [max(a, b) for a, b in zip(off, o)]; L = min(L, 32 * nw - sh - o[0]); pair = min(pair, 32 * nw - sh - max(o[0] + 16, o[1] + 24, o[2] + 16, 24))
++    return nw, L, off, pair
+ top = {}
+ for m in range(16, 129, 2):
+-    nw, L, off = plan(m); mode = None if m % 16 == 0 else 0 if m < 64 else 1 if m < 86 else 2
++    nw, L, off, pair = plan(m); mode = None if m % 16 == 0 else 0 if m < 64 else 1 if m < 86 else 2
+     if mode is not None: top[mode] = [max(a, b) for a, b in zip(top.get(mode, [0, 0, 0]), off)]
+-    print(f"K {m / 16:<6g} words a run {nw}  longest window {L}{'' if L >= 24 else '   < 24'}")
++    print(f"K {m / 16:<6g} words a run {nw}  longest window {L}{'' if L >= 24 else ' (< 24)'}   pkb pair form {'fits' if pair >= 0 else f'short by {-pair}'}")
+ print("largest off by mode:", top); assert all(a <= b for k, t in {0: (12, 8, 4), 1: (16, 11, 6), 2: (24, 16, 8)}.items() for a, b in zip(top[k], t))
+-- 
+2.56.1
+

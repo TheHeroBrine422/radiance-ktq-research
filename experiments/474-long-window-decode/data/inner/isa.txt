@@ -1,0 +1,286 @@
+kernels / with spills or scratch: {'mad20': (686, 0), 'mad20r': (686, 0), 'mad20i8': (686, 0), 'mad20i4': (686, 0)}
+ktqi_aq_actq_kernel<0, > | mad20 144v 1m / 219v r35 | mad20r 144v 1m / 219v r35 | mad20i8 144v 1m / 219v r35 | mad20i4 144v 1m / 219v r35
+ktqi_aq_actq_kernel<2, > | mad20 151v 2m / 355v r35 | mad20r 151v 2m / 355v r35 | mad20i8 151v 2m / 355v r35 | mad20i4 151v 2m / 355v r35
+ktqi_aq_actq_kernel<3, > | mad20 144v 1m / 255v r35 | mad20r 144v 1m / 255v r35 | mad20i8 144v 1m / 255v r35 | mad20i4 144v 1m / 255v r35
+ktqi_aq_actq_kernel<4, > | mad20 144v 1m / 391v r35 | mad20r 144v 1m / 391v r35 | mad20i8 144v 1m / 391v r35 | mad20i4 144v 1m / 391v r35
+ktqi_aq_actq_kernel<5, > | mad20 175v 2m / 379v r35 | mad20r 175v 2m / 379v r35 | mad20i8 175v 2m / 379v r35 | mad20i4 175v 2m / 379v r35
+ktqi_aq_actq_kernel<6, > | mad20 169v 2m / 373v r35 | mad20r 169v 2m / 373v r35 | mad20i8 169v 2m / 373v r35 | mad20i4 169v 2m / 373v r35
+ktqi_aq_rmsnorm_kernel<false, > | mad20 146v 1m / 1697v r79 | mad20r 146v 1m / 1697v r79 | mad20i8 146v 1m / 1697v r79 | mad20i4 146v 1m / 1697v r79
+ktqi_aq_rmsnorm_kernel<true, > | mad20 146v 1m / 2480v r67 | mad20r 146v 1m / 2480v r67 | mad20i8 146v 1m / 2480v r67 | mad20i4 146v 1m / 2480v r67
+ktqi_gemm_nt_i8_kernel<RateFrac<0, 0, false>, 1, 8, false, true, > | mad20 368v 0m / 3328v r164 | mad20r 368v 0m / 3341v r164 | mad20i8 368v 0m / 3335v r164 | mad20i4 368v 0m / 3335v r164
+ktqi_gemm_nt_i8_kernel<RateFrac<0, 0, false>, 1, 8, true, true, > | mad20 368v 0m / 3733v r166 | mad20r 368v 0m / 3746v r166 | mad20i8 368v 0m / 3740v r166 | mad20i4 368v 0m / 3740v r166
+ktqi_gemm_nt_i8_kernel<RateFrac<0, 0, false>, 2, 2, false, false, > | mad20 197v 0m / 1913v r148 | mad20r 197v 0m / 1926v r148 | mad20i8 197v 0m / 1924v r148 | mad20i4 197v 0m / 1924v r148
+ktqi_gemm_nt_i8_kernel<RateFrac<0, 0, false>, 2, 2, false, true, > | mad20 196v 0m / 1928v r146 | mad20r 196v 0m / 1941v r146 | mad20i8 196v 0m / 1939v r146 | mad20i4 196v 0m / 1939v r146
+ktqi_gemm_nt_i8_kernel<RateFrac<0, 0, false>, 2, 2, true, false, > | mad20 196v 0m / 2119v r152 | mad20r 196v 0m / 2132v r152 | mad20i8 196v 0m / 2130v r152 | mad20i4 196v 0m / 2130v r152
+ktqi_gemm_nt_i8_kernel<RateFrac<0, 0, false>, 2, 2, true, true, > | mad20 196v 0m / 2135v r149 | mad20r 196v 0m / 2148v r149 | mad20i8 196v 0m / 2146v r149 | mad20i4 196v 0m / 2146v r149
+ktqi_gemm_nt_i8_kernel<RateFrac<0, 0, false>, 2, 3, false, true, > | mad20 196v 0m / 2527v r191 | mad20r 196v 0m / 2540v r191 | mad20i8 196v 0m / 2538v r191 | mad20i4 196v 0m / 2538v r191
+ktqi_gemm_nt_i8_kernel<RateFrac<0, 0, false>, 2, 3, true, true, > | mad20 196v 0m / 2831v r195 | mad20r 196v 0m / 2844v r195 | mad20i8 196v 0m / 2842v r195 | mad20i4 196v 0m / 2842v r195
+ktqi_gemm_nt_i8_kernel<RateFrac<0, 0, false>, 2, 4, false, true, > | mad20 203v 37m / 3126v r236 | mad20r 197v 36m / 3139v r236 | mad20i8 214v 37m / 3137v r236 | mad20i4 214v 37m / 3137v r236
+ktqi_gemm_nt_i8_kernel<RateFrac<0, 0, false>, 2, 4, true, true, > | mad20 196v 0m / 3527v r240 | mad20r 196v 0m / 3540v r240 | mad20i8 196v 0m / 3538v r240 | mad20i4 196v 0m / 3538v r240
+ktqi_gemm_nt_i8_kernel<RateFrac<0, 0, true>, 1, 8, false, true, > | mad20 344v 0m / 3303v r161 | mad20r 344v 0m / 3316v r161 | mad20i8 344v 0m / 3311v r161 | mad20i4 344v 0m / 3311v r161
+ktqi_gemm_nt_i8_kernel<RateFrac<0, 0, true>, 1, 8, true, true, > | mad20 344v 0m / 3708v r163 | mad20r 344v 0m / 3721v r163 | mad20i8 344v 0m / 3716v r163 | mad20i4 344v 0m / 3716v r163
+ktqi_gemm_nt_i8_kernel<RateFrac<0, 0, true>, 2, 2, false, false, > | mad20 197v 0m / 1867v r138 | mad20r 197v 0m / 1880v r138 | mad20i8 197v 0m / 1879v r138 | mad20i4 197v 0m / 1879v r138
+ktqi_gemm_nt_i8_kernel<RateFrac<0, 0, true>, 2, 2, false, true, > | mad20 196v 0m / 1882v r137 | mad20r 196v 0m / 1895v r137 | mad20i8 196v 0m / 1894v r137 | mad20i4 196v 0m / 1894v r137
+ktqi_gemm_nt_i8_kernel<RateFrac<0, 0, true>, 2, 2, true, false, > | mad20 196v 0m / 2073v r142 | mad20r 196v 0m / 2086v r142 | mad20i8 196v 0m / 2085v r142 | mad20i4 196v 0m / 2085v r142
+ktqi_gemm_nt_i8_kernel<RateFrac<0, 0, true>, 2, 2, true, true, > | mad20 196v 0m / 2089v r140 | mad20r 196v 0m / 2102v r140 | mad20i8 196v 0m / 2101v r140 | mad20i4 196v 0m / 2101v r140
+ktqi_gemm_nt_i8_kernel<RateFrac<0, 0, true>, 2, 3, false, true, > | mad20 196v 0m / 2481v r182 | mad20r 196v 0m / 2494v r182 | mad20i8 196v 0m / 2493v r182 | mad20i4 196v 0m / 2493v r182
+ktqi_gemm_nt_i8_kernel<RateFrac<0, 0, true>, 2, 3, true, true, > | mad20 196v 0m / 2785v r186 | mad20r 196v 0m / 2798v r186 | mad20i8 196v 0m / 2798v r186 | mad20i4 196v 0m / 2797v r186
+ktqi_gemm_nt_i8_kernel<RateFrac<0, 0, true>, 2, 4, false, true, > | mad20 205v 31m / 3080v r227 | mad20r 200v 30m / 3093v r227 | mad20i8 217v 31m / 3092v r227 | mad20i4 217v 31m / 3093v r227
+ktqi_gemm_nt_i8_kernel<RateFrac<0, 0, true>, 2, 4, true, true, > | mad20 196v 0m / 3481v r232 | mad20r 196v 0m / 3494v r232 | mad20i8 196v 0m / 3493v r232 | mad20i4 196v 0m / 3493v r232
+ktqi_gemm_nt_i8_kernel<RateInt<2, 0>, 1, 8, false, true, > | mad20 336v 0m / 3281v r153 | mad20r 336v 0m / 3292v r153 | mad20i8 336v 0m / 3288v r153 | mad20i4 336v 0m / 3288v r153
+ktqi_gemm_nt_i8_kernel<RateInt<2, 0>, 1, 8, true, true, > | mad20 336v 0m / 3686v r154 | mad20r 336v 0m / 3689v r155 | mad20i8 336v 0m / 3693v r154 | mad20i4 336v 0m / 3693v r154
+ktqi_gemm_nt_i8_kernel<RateInt<2, 0>, 2, 2, false, false, > | mad20 198v 0m / 1842v r123 | mad20r 197v 0m / 1852v r123 | mad20i8 197v 0m / 1850v r123 | mad20i4 197v 0m / 1849v r123
+ktqi_gemm_nt_i8_kernel<RateInt<2, 0>, 2, 2, false, true, > | mad20 197v 0m / 1857v r122 | mad20r 196v 0m / 1867v r122 | mad20i8 196v 0m / 1865v r122 | mad20i4 196v 0m / 1864v r122
+ktqi_gemm_nt_i8_kernel<RateInt<2, 0>, 2, 2, true, false, > | mad20 196v 0m / 2047v r126 | mad20r 196v 0m / 2054v r127 | mad20i8 196v 0m / 2056v r126 | mad20i4 196v 0m / 2055v r126
+ktqi_gemm_nt_i8_kernel<RateInt<2, 0>, 2, 2, true, true, > | mad20 196v 0m / 2059v r126 | mad20r 196v 0m / 2070v r126 | mad20i8 196v 0m / 2068v r126 | mad20i4 196v 0m / 2067v r126
+ktqi_gemm_nt_i8_kernel<RateInt<2, 0>, 2, 3, false, true, > | mad20 197v 0m / 2456v r167 | mad20r 196v 0m / 2466v r167 | mad20i8 196v 0m / 2464v r167 | mad20i4 196v 0m / 2463v r167
+ktqi_gemm_nt_i8_kernel<RateInt<2, 0>, 2, 3, true, true, > | mad20 196v 0m / 2753v r172 | mad20r 196v 0m / 2764v r172 | mad20i8 196v 0m / 2762v r172 | mad20i4 196v 0m / 2761v r172
+ktqi_gemm_nt_i8_kernel<RateInt<2, 0>, 2, 4, false, true, > | mad20 197v 0m / 3055v r212 | mad20r 196v 0m / 3065v r212 | mad20i8 204v 24m / 3063v r212 | mad20i4 203v 24m / 3062v r212
+ktqi_gemm_nt_i8_kernel<RateInt<2, 0>, 2, 4, true, true, > | mad20 196v 0m / 3447v r218 | mad20r 196v 0m / 3458v r218 | mad20i8 196v 0m / 3456v r218 | mad20i4 196v 0m / 3455v r218
+ktqi_gemm_nt_i8_kernel<RateInt<3, 0>, 1, 8, false, true, > | mad20 344v 0m / 3303v r156 | mad20r 344v 0m / 3315v r156 | mad20i8 344v 0m / 3307v r156 | mad20i4 344v 0m / 3307v r156
+ktqi_gemm_nt_i8_kernel<RateInt<3, 0>, 1, 8, true, true, > | mad20 344v 0m / 3709v r157 | mad20r 344v 0m / 3713v r158 | mad20i8 344v 0m / 3705v r158 | mad20i4 344v 0m / 3705v r158
+ktqi_gemm_nt_i8_kernel<RateInt<3, 0>, 2, 2, false, false, > | mad20 197v 0m / 1868v r133 | mad20r 197v 0m / 1881v r133 | mad20i8 197v 0m / 1877v r133 | mad20i4 197v 0m / 1875v r133
+ktqi_gemm_nt_i8_kernel<RateInt<3, 0>, 2, 2, false, true, > | mad20 196v 0m / 1883v r131 | mad20r 196v 0m / 1896v r131 | mad20i8 196v 0m / 1892v r131 | mad20i4 196v 0m / 1890v r131
+ktqi_gemm_nt_i8_kernel<RateInt<3, 0>, 2, 2, true, false, > | mad20 196v 0m / 2074v r136 | mad20r 196v 0m / 2083v r137 | mad20i8 196v 0m / 2083v r136 | mad20i4 196v 0m / 2081v r136
+ktqi_gemm_nt_i8_kernel<RateInt<3, 0>, 2, 2, true, true, > | mad20 196v 0m / 2086v r135 | mad20r 196v 0m / 2099v r135 | mad20i8 196v 0m / 2095v r135 | mad20i4 196v 0m / 2093v r135
+ktqi_gemm_nt_i8_kernel<RateInt<3, 0>, 2, 3, false, true, > | mad20 196v 0m / 2482v r176 | mad20r 196v 0m / 2495v r176 | mad20i8 196v 0m / 2491v r176 | mad20i4 196v 0m / 2489v r176
+ktqi_gemm_nt_i8_kernel<RateInt<3, 0>, 2, 3, true, true, > | mad20 196v 0m / 2780v r181 | mad20r 196v 0m / 2793v r181 | mad20i8 196v 0m / 2789v r181 | mad20i4 196v 0m / 2787v r181
+ktqi_gemm_nt_i8_kernel<RateInt<3, 0>, 2, 4, false, true, > | mad20 206v 27m / 3081v r221 | mad20r 196v 0m / 3094v r221 | mad20i8 215v 30m / 3090v r221 | mad20i4 213v 27m / 3088v r221
+ktqi_gemm_nt_i8_kernel<RateInt<3, 0>, 2, 4, true, true, > | mad20 196v 0m / 3474v r227 | mad20r 196v 0m / 3487v r227 | mad20i8 196v 0m / 3483v r227 | mad20i4 196v 0m / 3481v r227
+ktqi_gemm_nt_i8_kernel<RateInt<4, 0>, 1, 8, false, true, > | mad20 336v 0m / 3287v r155 | mad20r 336v 0m / 3299v r155 | mad20i8 336v 0m / 3293v r155 | mad20i4 336v 0m / 3293v r155
+ktqi_gemm_nt_i8_kernel<RateInt<4, 0>, 1, 8, true, true, > | mad20 336v 0m / 3691v r156 | mad20r 336v 0m / 3696v r157 | mad20i8 336v 0m / 3698v r156 | mad20i4 336v 0m / 3698v r156
+ktqi_gemm_nt_i8_kernel<RateInt<4, 0>, 2, 2, false, false, > | mad20 198v 0m / 1844v r131 | mad20r 197v 0m / 1856v r132 | mad20i8 197v 0m / 1852v r131 | mad20i4 197v 0m / 1851v r131
+ktqi_gemm_nt_i8_kernel<RateInt<4, 0>, 2, 2, false, true, > | mad20 197v 0m / 1859v r130 | mad20r 196v 0m / 1871v r130 | mad20i8 196v 0m / 1867v r130 | mad20i4 196v 0m / 1866v r130
+ktqi_gemm_nt_i8_kernel<RateInt<4, 0>, 2, 2, true, false, > | mad20 196v 0m / 2049v r134 | mad20r 196v 0m / 2058v r136 | mad20i8 196v 0m / 2058v r134 | mad20i4 196v 0m / 2057v r134
+ktqi_gemm_nt_i8_kernel<RateInt<4, 0>, 2, 2, true, true, > | mad20 196v 0m / 2061v r134 | mad20r 196v 0m / 2074v r134 | mad20i8 196v 0m / 2070v r134 | mad20i4 196v 0m / 2069v r134
+ktqi_gemm_nt_i8_kernel<RateInt<4, 0>, 2, 3, false, true, > | mad20 197v 0m / 2458v r176 | mad20r 196v 0m / 2470v r175 | mad20i8 196v 0m / 2466v r176 | mad20i4 196v 0m / 2465v r175
+ktqi_gemm_nt_i8_kernel<RateInt<4, 0>, 2, 3, true, true, > | mad20 196v 0m / 2755v r181 | mad20r 196v 0m / 2768v r180 | mad20i8 196v 0m / 2764v r180 | mad20i4 196v 0m / 2763v r181
+ktqi_gemm_nt_i8_kernel<RateInt<4, 0>, 2, 4, false, true, > | mad20 197v 24m / 3057v r220 | mad20r 196v 0m / 3069v r220 | mad20i8 206v 24m / 3065v r220 | mad20i4 205v 24m / 3064v r220
+ktqi_gemm_nt_i8_kernel<RateInt<4, 0>, 2, 4, true, true, > | mad20 196v 0m / 3449v r226 | mad20r 196v 0m / 3462v r226 | mad20i8 196v 0m / 3458v r226 | mad20i4 196v 0m / 3457v r226
+ktqi_gemm_nt_i8_kernel<RateInt<5, 0>, 1, 8, false, true, > | mad20 368v 0m / 3329v r156 | mad20r 368v 0m / 3340v r156 | mad20i8 368v 0m / 3334v r156 | mad20i4 368v 0m / 3334v r156
+ktqi_gemm_nt_i8_kernel<RateInt<5, 0>, 1, 8, true, true, > | mad20 368v 0m / 3735v r157 | mad20r 368v 0m / 3738v r158 | mad20i8 368v 0m / 3740v r157 | mad20i4 368v 0m / 3740v r157
+ktqi_gemm_nt_i8_kernel<RateInt<5, 0>, 2, 2, false, false, > | mad20 197v 0m / 1919v r133 | mad20r 197v 0m / 1930v r133 | mad20i8 197v 0m / 1927v r133 | mad20i4 197v 0m / 1926v r133
+ktqi_gemm_nt_i8_kernel<RateInt<5, 0>, 2, 2, false, true, > | mad20 196v 0m / 1934v r131 | mad20r 196v 0m / 1945v r131 | mad20i8 196v 0m / 1942v r131 | mad20i4 196v 0m / 1941v r131
+ktqi_gemm_nt_i8_kernel<RateInt<5, 0>, 2, 2, true, false, > | mad20 196v 0m / 2125v r136 | mad20r 196v 0m / 2132v r137 | mad20i8 196v 0m / 2133v r136 | mad20i4 196v 0m / 2132v r136
+ktqi_gemm_nt_i8_kernel<RateInt<5, 0>, 2, 2, true, true, > | mad20 196v 0m / 2137v r135 | mad20r 196v 0m / 2148v r135 | mad20i8 196v 0m / 2145v r135 | mad20i4 196v 0m / 2144v r135
+ktqi_gemm_nt_i8_kernel<RateInt<5, 0>, 2, 3, false, true, > | mad20 196v 0m / 2533v r176 | mad20r 196v 0m / 2544v r176 | mad20i8 196v 0m / 2541v r176 | mad20i4 196v 0m / 2540v r176
+ktqi_gemm_nt_i8_kernel<RateInt<5, 0>, 2, 3, true, true, > | mad20 196v 0m / 2831v r181 | mad20r 196v 0m / 2842v r181 | mad20i8 196v 0m / 2839v r181 | mad20i4 196v 0m / 2838v r181
+ktqi_gemm_nt_i8_kernel<RateInt<5, 0>, 2, 4, false, true, > | mad20 209v 30m / 3132v r221 | mad20r 196v 30m / 3143v r221 | mad20i8 217v 30m / 3140v r221 | mad20i4 216v 30m / 3139v r221
+ktqi_gemm_nt_i8_kernel<RateInt<5, 0>, 2, 4, true, true, > | mad20 196v 0m / 3525v r227 | mad20r 196v 0m / 3536v r227 | mad20i8 196v 0m / 3533v r227 | mad20i4 196v 0m / 3532v r227
+ktqi_gemm_nt_kernel<RateFrac<0, 0, false>, 2, 1, false, 1, false, false, , false> | mad20 258v 30m / 1413v r128 | mad20r 258v 30m / 1426v r128 | mad20i8 258v 30m / 1426v r128 | mad20i4 258v 30m / 1426v r128
+ktqi_gemm_nt_kernel<RateFrac<0, 0, false>, 2, 1, false, 1, false, false, , true> | mad20 258v 30m / 1413v r128 | mad20r 258v 30m / 1426v r128 | mad20i8 258v 30m / 1426v r128 | mad20i4 258v 30m / 1426v r128
+ktqi_gemm_nt_kernel<RateFrac<0, 0, false>, 2, 1, false, 1, false, true, , false> | mad20 276v 30m / 1423v r116 | mad20r 276v 30m / 1436v r116 | mad20i8 276v 30m / 1436v r116 | mad20i4 276v 30m / 1436v r116
+ktqi_gemm_nt_kernel<RateFrac<0, 0, false>, 2, 1, false, 1, false, true, , true> | mad20 276v 30m / 1423v r116 | mad20r 276v 30m / 1436v r116 | mad20i8 276v 30m / 1436v r116 | mad20i4 276v 30m / 1436v r116
+ktqi_gemm_nt_kernel<RateFrac<0, 0, false>, 2, 1, false, 1, true, false, , false> | mad20 262v 30m / 1520v r130 | mad20r 262v 30m / 1533v r130 | mad20i8 262v 30m / 1533v r130 | mad20i4 262v 30m / 1533v r130
+ktqi_gemm_nt_kernel<RateFrac<0, 0, false>, 2, 1, false, 1, true, false, , true> | mad20 262v 30m / 1520v r130 | mad20r 262v 30m / 1533v r130 | mad20i8 262v 30m / 1533v r130 | mad20i4 262v 30m / 1533v r130
+ktqi_gemm_nt_kernel<RateFrac<0, 0, false>, 2, 1, false, 1, true, true, , false> | mad20 280v 30m / 1531v r111 | mad20r 280v 30m / 1544v r111 | mad20i8 280v 30m / 1545v r111 | mad20i4 280v 30m / 1545v r111
+ktqi_gemm_nt_kernel<RateFrac<0, 0, false>, 2, 1, false, 1, true, true, , true> | mad20 280v 30m / 1531v r111 | mad20r 280v 30m / 1544v r111 | mad20i8 280v 30m / 1545v r111 | mad20i4 280v 30m / 1545v r111
+ktqi_gemm_nt_kernel<RateFrac<0, 0, false>, 2, 1, true, 1, false, false, , false> | mad20 258v 30m / 1071v r128 | mad20r 258v 30m / 1084v r128 | mad20i8 258v 30m / 1084v r128 | mad20i4 258v 30m / 1084v r128
+ktqi_gemm_nt_kernel<RateFrac<0, 0, false>, 2, 1, true, 1, false, false, , true> | mad20 258v 30m / 1071v r128 | mad20r 258v 30m / 1084v r128 | mad20i8 258v 30m / 1084v r128 | mad20i4 258v 30m / 1084v r128
+ktqi_gemm_nt_kernel<RateFrac<0, 0, false>, 2, 1, true, 1, false, true, , false> | mad20 276v 30m / 1081v r116 | mad20r 276v 30m / 1094v r116 | mad20i8 276v 30m / 1094v r116 | mad20i4 276v 30m / 1094v r116
+ktqi_gemm_nt_kernel<RateFrac<0, 0, false>, 2, 1, true, 1, false, true, , true> | mad20 276v 30m / 1081v r116 | mad20r 276v 30m / 1094v r116 | mad20i8 276v 30m / 1094v r116 | mad20i4 276v 30m / 1094v r116
+ktqi_gemm_nt_kernel<RateFrac<0, 0, false>, 2, 1, true, 1, true, false, , false> | mad20 262v 30m / 1179v r129 | mad20r 262v 30m / 1192v r129 | mad20i8 262v 30m / 1192v r129 | mad20i4 262v 30m / 1192v r129
+ktqi_gemm_nt_kernel<RateFrac<0, 0, false>, 2, 1, true, 1, true, false, , true> | mad20 262v 30m / 1179v r129 | mad20r 262v 30m / 1192v r129 | mad20i8 262v 30m / 1192v r129 | mad20i4 262v 30m / 1192v r129
+ktqi_gemm_nt_kernel<RateFrac<0, 0, false>, 2, 1, true, 1, true, true, , false> | mad20 280v 30m / 1190v r110 | mad20r 280v 30m / 1203v r110 | mad20i8 280v 30m / 1203v r110 | mad20i4 280v 30m / 1203v r110
+ktqi_gemm_nt_kernel<RateFrac<0, 0, false>, 2, 1, true, 1, true, true, , true> | mad20 280v 30m / 1190v r110 | mad20r 280v 30m / 1203v r110 | mad20i8 280v 30m / 1203v r110 | mad20i4 280v 30m / 1203v r110
+ktqi_gemm_nt_kernel<RateFrac<0, 0, false>, 2, 2, true, 1, false, false, , false> | mad20 387v 32m / 1553v r142 | mad20r 387v 32m / 1566v r142 | mad20i8 387v 32m / 1566v r142 | mad20i4 387v 32m / 1566v r142
+ktqi_gemm_nt_kernel<RateFrac<0, 0, false>, 2, 2, true, 1, false, false, , true> | mad20 387v 32m / 1553v r142 | mad20r 387v 32m / 1566v r142 | mad20i8 387v 32m / 1566v r142 | mad20i4 387v 32m / 1566v r142
+ktqi_gemm_nt_kernel<RateFrac<0, 0, false>, 2, 2, true, 1, true, false, , false> | mad20 355v 32m / 1757v r148 | mad20r 355v 32m / 1770v r148 | mad20i8 355v 32m / 1770v r148 | mad20i4 355v 32m / 1770v r148
+ktqi_gemm_nt_kernel<RateFrac<0, 0, false>, 2, 2, true, 1, true, false, , true> | mad20 355v 32m / 1757v r148 | mad20r 355v 32m / 1770v r148 | mad20i8 355v 32m / 1770v r148 | mad20i4 355v 32m / 1770v r148
+ktqi_gemm_nt_kernel<RateFrac<0, 0, false>, 2, 3, true, 1, false, false, , false> | mad20 396v 32m / 2108v r181 | mad20r 396v 32m / 2121v r181 | mad20i8 396v 32m / 2121v r181 | mad20i4 396v 32m / 2121v r181
+ktqi_gemm_nt_kernel<RateFrac<0, 0, false>, 2, 3, true, 1, false, false, , true> | mad20 396v 32m / 2108v r181 | mad20r 396v 32m / 2121v r181 | mad20i8 396v 32m / 2121v r181 | mad20i4 396v 32m / 2121v r181
+ktqi_gemm_nt_kernel<RateFrac<0, 0, false>, 2, 3, true, 1, true, false, , false> | mad20 364v 32m / 2419v r184 | mad20r 364v 32m / 2432v r184 | mad20i8 364v 32m / 2432v r184 | mad20i4 364v 32m / 2432v r184
+ktqi_gemm_nt_kernel<RateFrac<0, 0, false>, 2, 3, true, 1, true, false, , true> | mad20 364v 32m / 2419v r184 | mad20r 364v 32m / 2432v r184 | mad20i8 364v 32m / 2432v r184 | mad20i4 364v 32m / 2432v r184
+ktqi_gemm_nt_kernel<RateFrac<0, 0, false>, 2, 4, true, 1, false, false, , false> | mad20 405v 32m / 2670v r222 | mad20r 405v 32m / 2683v r222 | mad20i8 405v 32m / 2683v r222 | mad20i4 405v 32m / 2683v r222
+ktqi_gemm_nt_kernel<RateFrac<0, 0, false>, 2, 4, true, 1, false, false, , true> | mad20 405v 32m / 2670v r222 | mad20r 405v 32m / 2683v r222 | mad20i8 405v 32m / 2683v r222 | mad20i4 405v 32m / 2683v r222
+ktqi_gemm_nt_kernel<RateFrac<0, 0, false>, 2, 4, true, 1, true, false, , false> | mad20 373v 32m / 3088v r225 | mad20r 373v 32m / 3101v r225 | mad20i8 373v 32m / 3101v r225 | mad20i4 373v 32m / 3101v r225
+ktqi_gemm_nt_kernel<RateFrac<0, 0, false>, 2, 4, true, 1, true, false, , true> | mad20 373v 32m / 3088v r225 | mad20r 373v 32m / 3101v r225 | mad20i8 373v 32m / 3101v r225 | mad20i4 373v 32m / 3101v r225
+ktqi_gemm_nt_kernel<RateFrac<0, 0, true>, 2, 1, false, 1, false, false, , false> | mad20 240v 24m / 1377v r116 | mad20r 240v 24m / 1390v r116 | mad20i8 240v 24m / 1390v r116 | mad20i4 240v 24m / 1390v r116
+ktqi_gemm_nt_kernel<RateFrac<0, 0, true>, 2, 1, false, 1, false, false, , true> | mad20 240v 24m / 1377v r116 | mad20r 240v 24m / 1390v r116 | mad20i8 240v 24m / 1390v r116 | mad20i4 240v 24m / 1390v r116
+ktqi_gemm_nt_kernel<RateFrac<0, 0, true>, 2, 1, false, 1, false, true, , false> | mad20 258v 24m / 1387v r104 | mad20r 258v 24m / 1400v r104 | mad20i8 258v 24m / 1400v r104 | mad20i4 258v 24m / 1401v r104
+ktqi_gemm_nt_kernel<RateFrac<0, 0, true>, 2, 1, false, 1, false, true, , true> | mad20 258v 24m / 1387v r104 | mad20r 258v 24m / 1400v r104 | mad20i8 258v 24m / 1400v r104 | mad20i4 258v 24m / 1401v r104
+ktqi_gemm_nt_kernel<RateFrac<0, 0, true>, 2, 1, false, 1, true, false, , false> | mad20 244v 24m / 1484v r116 | mad20r 244v 24m / 1497v r116 | mad20i8 244v 24m / 1497v r116 | mad20i4 244v 24m / 1497v r116
+ktqi_gemm_nt_kernel<RateFrac<0, 0, true>, 2, 1, false, 1, true, false, , true> | mad20 244v 24m / 1484v r116 | mad20r 244v 24m / 1497v r116 | mad20i8 244v 24m / 1497v r116 | mad20i4 244v 24m / 1497v r116
+ktqi_gemm_nt_kernel<RateFrac<0, 0, true>, 2, 1, false, 1, true, true, , false> | mad20 262v 24m / 1496v r102 | mad20r 262v 24m / 1509v r102 | mad20i8 262v 24m / 1509v r102 | mad20i4 262v 24m / 1509v r102
+ktqi_gemm_nt_kernel<RateFrac<0, 0, true>, 2, 1, false, 1, true, true, , true> | mad20 262v 24m / 1496v r102 | mad20r 262v 24m / 1509v r102 | mad20i8 262v 24m / 1509v r102 | mad20i4 262v 24m / 1509v r102
+ktqi_gemm_nt_kernel<RateFrac<0, 0, true>, 2, 1, true, 1, false, false, , false> | mad20 240v 24m / 1035v r116 | mad20r 240v 24m / 1048v r116 | mad20i8 240v 24m / 1048v r116 | mad20i4 240v 24m / 1048v r116
+ktqi_gemm_nt_kernel<RateFrac<0, 0, true>, 2, 1, true, 1, false, false, , true> | mad20 240v 24m / 1035v r116 | mad20r 240v 24m / 1048v r116 | mad20i8 240v 24m / 1048v r116 | mad20i4 240v 24m / 1048v r116
+ktqi_gemm_nt_kernel<RateFrac<0, 0, true>, 2, 1, true, 1, false, true, , false> | mad20 258v 24m / 1045v r104 | mad20r 258v 24m / 1058v r104 | mad20i8 258v 24m / 1058v r104 | mad20i4 258v 24m / 1058v r104
+ktqi_gemm_nt_kernel<RateFrac<0, 0, true>, 2, 1, true, 1, false, true, , true> | mad20 258v 24m / 1045v r104 | mad20r 258v 24m / 1058v r104 | mad20i8 258v 24m / 1058v r104 | mad20i4 258v 24m / 1058v r104
+ktqi_gemm_nt_kernel<RateFrac<0, 0, true>, 2, 1, true, 1, true, false, , false> | mad20 244v 24m / 1143v r115 | mad20r 244v 24m / 1156v r115 | mad20i8 244v 24m / 1156v r115 | mad20i4 244v 24m / 1156v r115
+ktqi_gemm_nt_kernel<RateFrac<0, 0, true>, 2, 1, true, 1, true, false, , true> | mad20 244v 24m / 1143v r115 | mad20r 244v 24m / 1156v r115 | mad20i8 244v 24m / 1156v r115 | mad20i4 244v 24m / 1156v r115
+ktqi_gemm_nt_kernel<RateFrac<0, 0, true>, 2, 1, true, 1, true, true, , false> | mad20 262v 24m / 1154v r101 | mad20r 262v 24m / 1167v r101 | mad20i8 262v 24m / 1167v r101 | mad20i4 262v 24m / 1167v r101
+ktqi_gemm_nt_kernel<RateFrac<0, 0, true>, 2, 1, true, 1, true, true, , true> | mad20 262v 24m / 1154v r101 | mad20r 262v 24m / 1167v r101 | mad20i8 262v 24m / 1167v r101 | mad20i4 262v 24m / 1167v r101
+ktqi_gemm_nt_kernel<RateFrac<0, 0, true>, 2, 2, true, 1, false, false, , false> | mad20 363v 24m / 1531v r142 | mad20r 363v 24m / 1544v r142 | mad20i8 363v 24m / 1544v r142 | mad20i4 363v 24m / 1544v r142
+ktqi_gemm_nt_kernel<RateFrac<0, 0, true>, 2, 2, true, 1, false, false, , true> | mad20 363v 24m / 1531v r142 | mad20r 363v 24m / 1544v r142 | mad20i8 363v 24m / 1544v r142 | mad20i4 363v 24m / 1544v r142
+ktqi_gemm_nt_kernel<RateFrac<0, 0, true>, 2, 2, true, 1, true, false, , false> | mad20 331v 24m / 1735v r144 | mad20r 331v 24m / 1748v r144 | mad20i8 331v 24m / 1748v r144 | mad20i4 331v 24m / 1748v r144
+ktqi_gemm_nt_kernel<RateFrac<0, 0, true>, 2, 2, true, 1, true, false, , true> | mad20 331v 24m / 1735v r144 | mad20r 331v 24m / 1748v r144 | mad20i8 331v 24m / 1748v r144 | mad20i4 331v 24m / 1748v r144
+ktqi_gemm_nt_kernel<RateFrac<0, 0, true>, 2, 3, true, 1, false, false, , false> | mad20 372v 24m / 2086v r174 | mad20r 372v 24m / 2099v r174 | mad20i8 372v 24m / 2099v r174 | mad20i4 372v 24m / 2099v r174
+ktqi_gemm_nt_kernel<RateFrac<0, 0, true>, 2, 3, true, 1, false, false, , true> | mad20 372v 24m / 2086v r174 | mad20r 372v 24m / 2099v r174 | mad20i8 372v 24m / 2099v r174 | mad20i4 372v 24m / 2099v r174
+ktqi_gemm_nt_kernel<RateFrac<0, 0, true>, 2, 3, true, 1, true, false, , false> | mad20 340v 24m / 2397v r180 | mad20r 340v 24m / 2410v r180 | mad20i8 340v 24m / 2410v r180 | mad20i4 340v 24m / 2410v r180
+ktqi_gemm_nt_kernel<RateFrac<0, 0, true>, 2, 3, true, 1, true, false, , true> | mad20 340v 24m / 2397v r180 | mad20r 340v 24m / 2410v r180 | mad20i8 340v 24m / 2410v r180 | mad20i4 340v 24m / 2410v r180
+ktqi_gemm_nt_kernel<RateFrac<0, 0, true>, 2, 4, true, 1, false, false, , false> | mad20 381v 24m / 2648v r212 | mad20r 381v 24m / 2661v r212 | mad20i8 381v 24m / 2661v r212 | mad20i4 381v 24m / 2661v r212
+ktqi_gemm_nt_kernel<RateFrac<0, 0, true>, 2, 4, true, 1, false, false, , true> | mad20 381v 24m / 2648v r212 | mad20r 381v 24m / 2661v r212 | mad20i8 381v 24m / 2661v r212 | mad20i4 381v 24m / 2661v r212
+ktqi_gemm_nt_kernel<RateFrac<0, 0, true>, 2, 4, true, 1, true, false, , false> | mad20 349v 24m / 3066v r215 | mad20r 349v 24m / 3079v r215 | mad20i8 349v 24m / 3079v r215 | mad20i4 349v 24m / 3079v r215
+ktqi_gemm_nt_kernel<RateFrac<0, 0, true>, 2, 4, true, 1, true, false, , true> | mad20 349v 24m / 3066v r215 | mad20r 349v 24m / 3079v r215 | mad20i8 349v 24m / 3079v r215 | mad20i4 349v 24m / 3079v r215
+ktqi_gemm_nt_kernel<RateInt<2, 0>, 2, 1, false, 1, false, false, , false> | mad20 234v 18m / 1346v r99 | mad20r 234v 18m / 1357v r99 | mad20i8 234v 18m / 1355v r99 | mad20i4 234v 18m / 1354v r99
+ktqi_gemm_nt_kernel<RateInt<2, 0>, 2, 1, false, 1, false, true, , false> | mad20 252v 18m / 1356v r86 | mad20r 252v 18m / 1367v r86 | mad20i8 252v 18m / 1365v r86 | mad20i4 252v 18m / 1364v r86
+ktqi_gemm_nt_kernel<RateInt<2, 0>, 2, 1, false, 1, true, false, , false> | mad20 238v 18m / 1453v r99 | mad20r 238v 18m / 1465v r99 | mad20i8 238v 18m / 1462v r99 | mad20i4 238v 18m / 1461v r99
+ktqi_gemm_nt_kernel<RateInt<2, 0>, 2, 1, false, 1, true, true, , false> | mad20 256v 18m / 1464v r85 | mad20r 256v 18m / 1475v r85 | mad20i8 256v 18m / 1474v r85 | mad20i4 256v 18m / 1473v r85
+ktqi_gemm_nt_kernel<RateInt<2, 0>, 2, 1, true, 1, false, false, , false> | mad20 234v 18m / 1006v r99 | mad20r 234v 18m / 1017v r99 | mad20i8 234v 18m / 1015v r99 | mad20i4 234v 18m / 1014v r99
+ktqi_gemm_nt_kernel<RateInt<2, 0>, 2, 1, true, 1, false, true, , false> | mad20 252v 18m / 1016v r86 | mad20r 252v 18m / 1027v r86 | mad20i8 252v 18m / 1025v r86 | mad20i4 252v 18m / 1024v r86
+ktqi_gemm_nt_kernel<RateInt<2, 0>, 2, 1, true, 1, true, false, , false> | mad20 238v 18m / 1113v r99 | mad20r 238v 18m / 1124v r99 | mad20i8 238v 18m / 1122v r99 | mad20i4 238v 18m / 1121v r99
+ktqi_gemm_nt_kernel<RateInt<2, 0>, 2, 1, true, 1, true, true, , false> | mad20 256v 18m / 1124v r85 | mad20r 256v 18m / 1135v r85 | mad20i8 256v 18m / 1133v r85 | mad20i4 256v 18m / 1132v r85
+ktqi_gemm_nt_kernel<RateInt<2, 0>, 2, 2, true, 1, false, false, , false> | mad20 355v 16m / 1512v r134 | mad20r 355v 16m / 1523v r134 | mad20i8 355v 16m / 1521v r134 | mad20i4 355v 16m / 1520v r134
+ktqi_gemm_nt_kernel<RateInt<2, 0>, 2, 2, true, 1, true, false, , false> | mad20 323v 16m / 1715v r135 | mad20r 323v 16m / 1726v r135 | mad20i8 323v 16m / 1724v r135 | mad20i4 323v 16m / 1723v r135
+ktqi_gemm_nt_kernel<RateInt<2, 0>, 2, 3, true, 1, false, false, , false> | mad20 364v 16m / 2067v r169 | mad20r 364v 16m / 2078v r169 | mad20i8 364v 16m / 2076v r169 | mad20i4 364v 16m / 2075v r169
+ktqi_gemm_nt_kernel<RateInt<2, 0>, 2, 3, true, 1, true, false, , false> | mad20 332v 16m / 2377v r170 | mad20r 332v 16m / 2388v r170 | mad20i8 332v 16m / 2386v r170 | mad20i4 332v 16m / 2385v r170
+ktqi_gemm_nt_kernel<RateInt<2, 0>, 2, 4, true, 1, false, false, , false> | mad20 373v 16m / 2629v r200 | mad20r 373v 16m / 2640v r200 | mad20i8 373v 16m / 2638v r200 | mad20i4 373v 16m / 2637v r200
+ktqi_gemm_nt_kernel<RateInt<2, 0>, 2, 4, true, 1, true, false, , false> | mad20 341v 16m / 3047v r206 | mad20r 341v 16m / 3057v r206 | mad20i8 341v 16m / 3055v r206 | mad20i4 341v 16m / 3054v r206
+ktqi_gemm_nt_kernel<RateInt<3, 0>, 2, 1, false, 1, false, false, , false> | mad20 240v 24m / 1376v r111 | mad20r 240v 24m / 1389v r111 | mad20i8 240v 24m / 1385v r111 | mad20i4 240v 24m / 1383v r111
+ktqi_gemm_nt_kernel<RateInt<3, 0>, 2, 1, false, 1, false, true, , false> | mad20 258v 24m / 1386v r98 | mad20r 258v 24m / 1399v r98 | mad20i8 258v 24m / 1395v r98 | mad20i4 258v 24m / 1393v r98
+ktqi_gemm_nt_kernel<RateInt<3, 0>, 2, 1, false, 1, true, false, , false> | mad20 244v 24m / 1483v r110 | mad20r 244v 24m / 1496v r110 | mad20i8 244v 24m / 1492v r110 | mad20i4 244v 24m / 1490v r110
+ktqi_gemm_nt_kernel<RateInt<3, 0>, 2, 1, false, 1, true, true, , false> | mad20 262v 24m / 1495v r96 | mad20r 262v 24m / 1508v r96 | mad20i8 262v 24m / 1504v r96 | mad20i4 262v 24m / 1502v r96
+ktqi_gemm_nt_kernel<RateInt<3, 0>, 2, 1, true, 1, false, false, , false> | mad20 240v 24m / 1035v r111 | mad20r 240v 24m / 1048v r111 | mad20i8 240v 24m / 1044v r111 | mad20i4 240v 24m / 1042v r111
+ktqi_gemm_nt_kernel<RateInt<3, 0>, 2, 1, true, 1, false, true, , false> | mad20 258v 24m / 1045v r98 | mad20r 258v 24m / 1058v r98 | mad20i8 258v 24m / 1054v r98 | mad20i4 258v 24m / 1052v r98
+ktqi_gemm_nt_kernel<RateInt<3, 0>, 2, 1, true, 1, true, false, , false> | mad20 244v 24m / 1142v r110 | mad20r 244v 24m / 1155v r110 | mad20i8 244v 24m / 1151v r110 | mad20i4 244v 24m / 1149v r110
+ktqi_gemm_nt_kernel<RateInt<3, 0>, 2, 1, true, 1, true, true, , false> | mad20 262v 24m / 1153v r96 | mad20r 262v 24m / 1166v r96 | mad20i8 262v 24m / 1162v r96 | mad20i4 262v 24m / 1160v r96
+ktqi_gemm_nt_kernel<RateInt<3, 0>, 2, 2, true, 1, false, false, , false> | mad20 363v 24m / 1530v r137 | mad20r 363v 24m / 1543v r137 | mad20i8 363v 24m / 1539v r137 | mad20i4 363v 24m / 1537v r137
+ktqi_gemm_nt_kernel<RateInt<3, 0>, 2, 2, true, 1, true, false, , false> | mad20 331v 24m / 1734v r139 | mad20r 331v 24m / 1747v r139 | mad20i8 331v 24m / 1743v r139 | mad20i4 331v 24m / 1741v r139
+ktqi_gemm_nt_kernel<RateInt<3, 0>, 2, 3, true, 1, false, false, , false> | mad20 372v 24m / 2085v r169 | mad20r 372v 24m / 2098v r169 | mad20i8 372v 24m / 2094v r169 | mad20i4 372v 24m / 2092v r169
+ktqi_gemm_nt_kernel<RateInt<3, 0>, 2, 3, true, 1, true, false, , false> | mad20 340v 24m / 2396v r175 | mad20r 340v 24m / 2409v r175 | mad20i8 340v 24m / 2405v r175 | mad20i4 340v 24m / 2403v r175
+ktqi_gemm_nt_kernel<RateInt<3, 0>, 2, 4, true, 1, false, false, , false> | mad20 381v 24m / 2647v r207 | mad20r 381v 24m / 2660v r207 | mad20i8 381v 24m / 2656v r207 | mad20i4 381v 24m / 2654v r207
+ktqi_gemm_nt_kernel<RateInt<3, 0>, 2, 4, true, 1, true, false, , false> | mad20 349v 24m / 3065v r210 | mad20r 349v 24m / 3078v r210 | mad20i8 349v 24m / 3074v r210 | mad20i4 349v 24m / 3072v r210
+ktqi_gemm_nt_kernel<RateInt<4, 0>, 2, 1, false, 1, false, false, , false> | mad20 234v 24m / 1357v r110 | mad20r 234v 24m / 1370v r110 | mad20i8 234v 24m / 1366v r110 | mad20i4 234v 24m / 1365v r110
+ktqi_gemm_nt_kernel<RateInt<4, 0>, 2, 1, false, 1, false, true, , false> | mad20 252v 24m / 1367v r97 | mad20r 252v 24m / 1380v r97 | mad20i8 252v 24m / 1376v r97 | mad20i4 252v 24m / 1375v r97
+ktqi_gemm_nt_kernel<RateInt<4, 0>, 2, 1, false, 1, true, false, , false> | mad20 238v 24m / 1464v r112 | mad20r 238v 24m / 1477v r112 | mad20i8 238v 24m / 1473v r112 | mad20i4 238v 24m / 1472v r112
+ktqi_gemm_nt_kernel<RateInt<4, 0>, 2, 1, false, 1, true, true, , false> | mad20 256v 24m / 1475v r95 | mad20r 256v 24m / 1488v r95 | mad20i8 256v 24m / 1484v r95 | mad20i4 256v 24m / 1483v r95
+ktqi_gemm_nt_kernel<RateInt<4, 0>, 2, 1, true, 1, false, false, , false> | mad20 234v 24m / 1016v r110 | mad20r 234v 24m / 1029v r110 | mad20i8 234v 24m / 1025v r110 | mad20i4 234v 24m / 1024v r110
+ktqi_gemm_nt_kernel<RateInt<4, 0>, 2, 1, true, 1, false, true, , false> | mad20 252v 24m / 1026v r97 | mad20r 252v 24m / 1039v r97 | mad20i8 252v 24m / 1035v r97 | mad20i4 252v 24m / 1034v r97
+ktqi_gemm_nt_kernel<RateInt<4, 0>, 2, 1, true, 1, true, false, , false> | mad20 238v 24m / 1123v r112 | mad20r 238v 24m / 1136v r112 | mad20i8 238v 24m / 1132v r112 | mad20i4 238v 24m / 1131v r112
+ktqi_gemm_nt_kernel<RateInt<4, 0>, 2, 1, true, 1, true, true, , false> | mad20 256v 24m / 1134v r95 | mad20r 256v 24m / 1147v r95 | mad20i8 256v 24m / 1143v r95 | mad20i4 256v 24m / 1142v r95
+ktqi_gemm_nt_kernel<RateInt<4, 0>, 2, 2, true, 1, false, false, , false> | mad20 355v 24m / 1514v r136 | mad20r 355v 24m / 1527v r136 | mad20i8 355v 24m / 1523v r136 | mad20i4 355v 24m / 1522v r136
+ktqi_gemm_nt_kernel<RateInt<4, 0>, 2, 2, true, 1, true, false, , false> | mad20 323v 24m / 1717v r138 | mad20r 323v 24m / 1730v r138 | mad20i8 323v 24m / 1726v r138 | mad20i4 323v 24m / 1725v r138
+ktqi_gemm_nt_kernel<RateInt<4, 0>, 2, 3, true, 1, false, false, , false> | mad20 364v 24m / 2069v r168 | mad20r 364v 24m / 2082v r168 | mad20i8 364v 24m / 2078v r168 | mad20i4 364v 24m / 2077v r168
+ktqi_gemm_nt_kernel<RateInt<4, 0>, 2, 3, true, 1, true, false, , false> | mad20 332v 24m / 2379v r174 | mad20r 332v 24m / 2392v r174 | mad20i8 332v 24m / 2388v r174 | mad20i4 332v 24m / 2387v r174
+ktqi_gemm_nt_kernel<RateInt<4, 0>, 2, 4, true, 1, false, false, , false> | mad20 373v 24m / 2631v r206 | mad20r 373v 24m / 2644v r206 | mad20i8 373v 24m / 2640v r206 | mad20i4 373v 24m / 2639v r206
+ktqi_gemm_nt_kernel<RateInt<4, 0>, 2, 4, true, 1, true, false, , false> | mad20 341v 24m / 3048v r208 | mad20r 341v 24m / 3061v r208 | mad20i8 341v 24m / 3057v r208 | mad20i4 341v 24m / 3056v r208
+ktqi_gemm_nt_kernel<RateInt<5, 0>, 2, 1, false, 1, false, false, , false> | mad20 258v 24m / 1410v r111 | mad20r 258v 24m / 1420v r111 | mad20i8 258v 24m / 1417v r111 | mad20i4 258v 24m / 1416v r111
+ktqi_gemm_nt_kernel<RateInt<5, 0>, 2, 1, false, 1, false, true, , false> | mad20 276v 24m / 1420v r98 | mad20r 276v 24m / 1430v r98 | mad20i8 276v 24m / 1427v r98 | mad20i4 276v 24m / 1426v r98
+ktqi_gemm_nt_kernel<RateInt<5, 0>, 2, 1, false, 1, true, false, , false> | mad20 262v 24m / 1517v r112 | mad20r 262v 24m / 1527v r112 | mad20i8 262v 24m / 1524v r112 | mad20i4 262v 24m / 1523v r112
+ktqi_gemm_nt_kernel<RateInt<5, 0>, 2, 1, false, 1, true, true, , false> | mad20 280v 24m / 1528v r95 | mad20r 280v 24m / 1538v r95 | mad20i8 280v 24m / 1535v r95 | mad20i4 280v 24m / 1534v r95
+ktqi_gemm_nt_kernel<RateInt<5, 0>, 2, 1, true, 1, false, false, , false> | mad20 258v 24m / 1069v r111 | mad20r 258v 24m / 1079v r111 | mad20i8 258v 24m / 1076v r111 | mad20i4 258v 24m / 1075v r111
+ktqi_gemm_nt_kernel<RateInt<5, 0>, 2, 1, true, 1, false, true, , false> | mad20 276v 24m / 1079v r98 | mad20r 276v 24m / 1089v r98 | mad20i8 276v 24m / 1086v r98 | mad20i4 276v 24m / 1085v r98
+ktqi_gemm_nt_kernel<RateInt<5, 0>, 2, 1, true, 1, true, false, , false> | mad20 262v 24m / 1176v r112 | mad20r 262v 24m / 1186v r112 | mad20i8 262v 24m / 1183v r112 | mad20i4 262v 24m / 1182v r112
+ktqi_gemm_nt_kernel<RateInt<5, 0>, 2, 1, true, 1, true, true, , false> | mad20 280v 24m / 1187v r95 | mad20r 280v 24m / 1197v r95 | mad20i8 280v 24m / 1194v r95 | mad20i4 280v 24m / 1193v r95
+ktqi_gemm_nt_kernel<RateInt<5, 0>, 2, 2, true, 1, false, false, , false> | mad20 387v 24m / 1558v r132 | mad20r 387v 24m / 1568v r132 | mad20i8 387v 24m / 1565v r132 | mad20i4 387v 24m / 1564v r132
+ktqi_gemm_nt_kernel<RateInt<5, 0>, 2, 2, true, 1, true, false, , false> | mad20 355v 24m / 1762v r141 | mad20r 355v 24m / 1772v r141 | mad20i8 355v 24m / 1769v r141 | mad20i4 355v 24m / 1768v r141
+ktqi_gemm_nt_kernel<RateInt<5, 0>, 2, 3, true, 1, false, false, , false> | mad20 396v 24m / 2113v r167 | mad20r 396v 24m / 2123v r167 | mad20i8 396v 24m / 2120v r167 | mad20i4 396v 24m / 2119v r167
+ktqi_gemm_nt_kernel<RateInt<5, 0>, 2, 3, true, 1, true, false, , false> | mad20 364v 24m / 2424v r173 | mad20r 364v 24m / 2434v r173 | mad20i8 364v 24m / 2431v r173 | mad20i4 364v 24m / 2430v r173
+ktqi_gemm_nt_kernel<RateInt<5, 0>, 2, 4, true, 1, false, false, , false> | mad20 405v 24m / 2675v r207 | mad20r 405v 24m / 2685v r207 | mad20i8 405v 24m / 2682v r207 | mad20i4 405v 24m / 2681v r207
+ktqi_gemm_nt_kernel<RateInt<5, 0>, 2, 4, true, 1, true, false, , false> | mad20 373v 24m / 3093v r210 | mad20r 373v 24m / 3103v r210 | mad20i8 373v 24m / 3100v r210 | mad20i4 373v 24m / 3099v r210
+ktqi_mad_gemv_kernel<RateFrac<0, 0, false>, 2, 1, false, > | mad20 618v 81m / 1146v r154 | mad20r 618v 81m / 1159v r154 | mad20i8 618v 81m / 1157v r154 | mad20i4 618v 81m / 1157v r154
+ktqi_mad_gemv_kernel<RateFrac<0, 0, false>, 2, 1, true, > | mad20 616v 81m / 1261v r154 | mad20r 616v 81m / 1274v r154 | mad20i8 616v 81m / 1272v r154 | mad20i4 616v 81m / 1272v r154
+ktqi_mad_gemv_kernel<RateFrac<0, 0, false>, 2, 2, false, > | mad20 752v 98m / 1298v r225 | mad20r 752v 98m / 1311v r225 | mad20i8 752v 98m / 1309v r225 | mad20i4 752v 98m / 1309v r225
+ktqi_mad_gemv_kernel<RateFrac<0, 0, false>, 2, 2, true, > | mad20 752v 98m / 1413v r223 | mad20r 752v 98m / 1426v r223 | mad20i8 752v 98m / 1423v r223 | mad20i4 752v 98m / 1423v r223
+ktqi_mad_gemv_kernel<RateFrac<0, 0, false>, 2, 4, false, > | mad20 1024v 132m / 1602v r171 | mad20r 1024v 132m / 1615v r171 | mad20i8 1024v 132m / 1613v r171 | mad20i4 1024v 132m / 1613v r171
+ktqi_mad_gemv_kernel<RateFrac<0, 0, false>, 2, 4, true, > | mad20 1024v 132m / 1713v r165 | mad20r 1024v 132m / 1725v r165 | mad20i8 1024v 132m / 1723v r165 | mad20i4 1024v 132m / 1723v r165
+ktqi_mad_gemv_kernel<RateFrac<0, 0, false>, 2, 8, false, > | mad20 1568v 200m / 2196v r185 | mad20r 1568v 200m / 2209v r185 | mad20i8 1568v 200m / 2207v r185 | mad20i4 1568v 200m / 2207v r185
+ktqi_mad_gemv_kernel<RateFrac<0, 0, false>, 2, 8, true, > | mad20 1568v 200m / 2312v r183 | mad20r 1568v 200m / 2325v r183 | mad20i8 1568v 200m / 2323v r183 | mad20i4 1568v 200m / 2323v r183
+ktqi_mad_gemv_kernel<RateFrac<0, 0, true>, 2, 1, false, > | mad20 570v 65m / 1100v r136 | mad20r 570v 65m / 1113v r136 | mad20i8 570v 65m / 1112v r136 | mad20i4 570v 65m / 1112v r136
+ktqi_mad_gemv_kernel<RateFrac<0, 0, true>, 2, 1, true, > | mad20 568v 65m / 1215v r136 | mad20r 568v 65m / 1228v r136 | mad20i8 568v 65m / 1227v r136 | mad20i4 568v 65m / 1227v r136
+ktqi_mad_gemv_kernel<RateFrac<0, 0, true>, 2, 2, false, > | mad20 704v 82m / 1252v r207 | mad20r 704v 82m / 1265v r207 | mad20i8 704v 82m / 1264v r207 | mad20i4 704v 82m / 1264v r207
+ktqi_mad_gemv_kernel<RateFrac<0, 0, true>, 2, 2, true, > | mad20 704v 82m / 1366v r205 | mad20r 704v 82m / 1379v r205 | mad20i8 704v 82m / 1378v r205 | mad20i4 704v 82m / 1378v r205
+ktqi_mad_gemv_kernel<RateFrac<0, 0, true>, 2, 4, false, > | mad20 976v 116m / 1556v r159 | mad20r 976v 116m / 1569v r159 | mad20i8 976v 116m / 1568v r159 | mad20i4 976v 116m / 1568v r159
+ktqi_mad_gemv_kernel<RateFrac<0, 0, true>, 2, 4, true, > | mad20 976v 116m / 1666v r151 | mad20r 976v 116m / 1679v r151 | mad20i8 976v 116m / 1678v r153 | mad20i4 976v 116m / 1678v r153
+ktqi_mad_gemv_kernel<RateFrac<0, 0, true>, 2, 8, false, > | mad20 1520v 184m / 2150v r256 | mad20r 1520v 184m / 2163v r174 | mad20i8 1520v 184m / 2162v r174 | mad20i4 1520v 184m / 2162v r174
+ktqi_mad_gemv_kernel<RateFrac<0, 0, true>, 2, 8, true, > | mad20 1520v 184m / 2266v r171 | mad20r 1520v 184m / 2279v r171 | mad20i8 1520v 184m / 2278v r171 | mad20i4 1520v 184m / 2278v r171
+ktqi_mad_gemv_kernel<RateFrac<0, 1, false>, 2, 1, false, > | mad20 778v 81m / 1308v r158 | mad20r 778v 81m / 1321v r158 | mad20i8 778v 81m / 1319v r158 | mad20i4 778v 81m / 1319v r158
+ktqi_mad_gemv_kernel<RateFrac<0, 1, false>, 2, 1, true, > | mad20 776v 81m / 1423v r158 | mad20r 776v 81m / 1436v r158 | mad20i8 776v 81m / 1434v r158 | mad20i4 776v 81m / 1434v r158
+ktqi_mad_gemv_kernel<RateFrac<0, 1, false>, 2, 2, false, > | mad20 912v 98m / 1460v r229 | mad20r 912v 98m / 1473v r229 | mad20i8 912v 98m / 1471v r229 | mad20i4 912v 98m / 1471v r229
+ktqi_mad_gemv_kernel<RateFrac<0, 1, false>, 2, 2, true, > | mad20 912v 98m / 1574v r227 | mad20r 912v 98m / 1587v r227 | mad20i8 912v 98m / 1585v r227 | mad20i4 912v 98m / 1585v r227
+ktqi_mad_gemv_kernel<RateFrac<0, 1, false>, 2, 4, false, > | mad20 1184v 132m / 1764v r175 | mad20r 1184v 132m / 1777v r175 | mad20i8 1184v 132m / 1775v r175 | mad20i4 1184v 132m / 1775v r175
+ktqi_mad_gemv_kernel<RateFrac<0, 1, false>, 2, 4, true, > | mad20 1184v 132m / 1874v r169 | mad20r 1184v 132m / 1887v r169 | mad20i8 1184v 132m / 1885v r169 | mad20i4 1184v 132m / 1885v r169
+ktqi_mad_gemv_kernel<RateFrac<0, 1, false>, 2, 8, false, > | mad20 1728v 200m / 2358v r205 | mad20r 1728v 200m / 2371v r205 | mad20i8 1728v 200m / 2369v r205 | mad20i4 1728v 200m / 2369v r205
+ktqi_mad_gemv_kernel<RateFrac<0, 1, false>, 2, 8, true, > | mad20 1728v 200m / 2474v r220 | mad20r 1728v 200m / 2487v r220 | mad20i8 1728v 200m / 2485v r220 | mad20i4 1728v 200m / 2485v r220
+ktqi_mad_gemv_kernel<RateFrac<0, 2, true>, 2, 1, false, > | mad20 664v 97m / 1200v r97 | mad20r 664v 97m / 1219v r97 | mad20i8 664v 97m / 1221v r97 | mad20i4 664v 97m / 1221v r97
+ktqi_mad_gemv_kernel<RateFrac<0, 2, true>, 2, 1, true, > | mad20 664v 97m / 1315v r98 | mad20r 664v 97m / 1334v r98 | mad20i8 664v 97m / 1336v r98 | mad20i4 664v 97m / 1336v r98
+ktqi_mad_gemv_kernel<RateFrac<0, 2, true>, 2, 2, false, > | mad20 800v 114m / 1352v r131 | mad20r 800v 114m / 1371v r131 | mad20i8 800v 114m / 1373v r131 | mad20i4 800v 114m / 1373v r131
+ktqi_mad_gemv_kernel<RateFrac<0, 2, true>, 2, 2, true, > | mad20 800v 114m / 1466v r129 | mad20r 800v 114m / 1485v r129 | mad20i8 800v 114m / 1487v r129 | mad20i4 800v 114m / 1487v r129
+ktqi_mad_gemv_kernel<RateFrac<0, 2, true>, 2, 4, false, > | mad20 1072v 148m / 1656v r156 | mad20r 1072v 148m / 1675v r156 | mad20i8 1072v 148m / 1677v r155 | mad20i4 1072v 148m / 1677v r155
+ktqi_mad_gemv_kernel<RateFrac<0, 2, true>, 2, 4, true, > | mad20 1072v 148m / 1766v r151 | mad20r 1072v 148m / 1785v r151 | mad20i8 1072v 148m / 1787v r150 | mad20i4 1072v 148m / 1787v r150
+ktqi_mad_gemv_kernel<RateFrac<0, 2, true>, 2, 8, false, > | mad20 1616v 216m / 2250v r174 | mad20r 1616v 216m / 2269v r174 | mad20i8 1616v 216m / 2271v r174 | mad20i4 1616v 216m / 2271v r174
+ktqi_mad_gemv_kernel<RateFrac<0, 2, true>, 2, 8, true, > | mad20 1616v 216m / 2366v r171 | mad20r 1616v 216m / 2385v r171 | mad20i8 1616v 216m / 2387v r171 | mad20i4 1616v 216m / 2387v r171
+ktqi_mad_gemv_kernel<RateInt<1, 0>, 2, 1, false, > | mad20 552v 49m / 1073v r99 | mad20r 552v 49m / 1083v r99 | mad20i8 552v 49m / 1081v r99 | mad20i4 552v 49m / 1080v r99
+ktqi_mad_gemv_kernel<RateInt<1, 0>, 2, 1, true, > | mad20 552v 49m / 1188v r104 | mad20r 552v 49m / 1198v r104 | mad20i8 552v 49m / 1196v r104 | mad20i4 552v 49m / 1195v r104
+ktqi_mad_gemv_kernel<RateInt<1, 0>, 2, 2, false, > | mad20 688v 66m / 1225v r110 | mad20r 688v 66m / 1235v r110 | mad20i8 688v 66m / 1233v r110 | mad20i4 688v 66m / 1232v r110
+ktqi_mad_gemv_kernel<RateInt<1, 0>, 2, 2, true, > | mad20 688v 66m / 1340v r109 | mad20r 688v 66m / 1350v r109 | mad20i8 688v 66m / 1348v r109 | mad20i4 688v 66m / 1347v r109
+ktqi_mad_gemv_kernel<RateInt<1, 0>, 2, 4, false, > | mad20 961v 100m / 1529v r125 | mad20r 961v 100m / 1539v r125 | mad20i8 961v 100m / 1537v r126 | mad20i4 961v 100m / 1536v r126
+ktqi_mad_gemv_kernel<RateInt<1, 0>, 2, 4, true, > | mad20 960v 100m / 1640v r106 | mad20r 960v 100m / 1650v r106 | mad20i8 960v 100m / 1648v r106 | mad20i4 960v 100m / 1647v r106
+ktqi_mad_gemv_kernel<RateInt<1, 0>, 2, 8, false, > | mad20 1504v 168m / 2123v r162 | mad20r 1504v 168m / 2133v r145 | mad20i8 1504v 168m / 2131v r162 | mad20i4 1504v 168m / 2130v r162
+ktqi_mad_gemv_kernel<RateInt<1, 0>, 2, 8, true, > | mad20 1504v 168m / 2240v r154 | mad20r 1504v 168m / 2250v r154 | mad20i8 1504v 168m / 2248v r153 | mad20i4 1504v 168m / 2247v r153
+ktqi_mad_gemv_kernel<RateInt<2, 0>, 2, 1, false, > | mad20 552v 49m / 1073v r101 | mad20r 552v 49m / 1084v r101 | mad20i8 552v 49m / 1082v r101 | mad20i4 552v 49m / 1081v r101
+ktqi_mad_gemv_kernel<RateInt<2, 0>, 2, 1, true, > | mad20 552v 49m / 1188v r105 | mad20r 552v 49m / 1197v r103 | mad20i8 552v 49m / 1197v r105 | mad20i4 552v 49m / 1196v r105
+ktqi_mad_gemv_kernel<RateInt<2, 0>, 2, 2, false, > | mad20 688v 66m / 1225v r111 | mad20r 688v 66m / 1236v r111 | mad20i8 688v 66m / 1234v r111 | mad20i4 688v 66m / 1233v r111
+ktqi_mad_gemv_kernel<RateInt<2, 0>, 2, 2, true, > | mad20 688v 66m / 1340v r110 | mad20r 688v 66m / 1349v r114 | mad20i8 688v 66m / 1349v r110 | mad20i4 688v 66m / 1348v r110
+ktqi_mad_gemv_kernel<RateInt<2, 0>, 2, 4, false, > | mad20 960v 100m / 1529v r125 | mad20r 962v 100m / 1540v r126 | mad20i8 960v 100m / 1538v r125 | mad20i4 960v 100m / 1537v r125
+ktqi_mad_gemv_kernel<RateInt<2, 0>, 2, 4, true, > | mad20 960v 100m / 1640v r107 | mad20r 960v 100m / 1649v r108 | mad20i8 960v 100m / 1649v r107 | mad20i4 960v 100m / 1648v r107
+ktqi_mad_gemv_kernel<RateInt<2, 0>, 2, 8, false, > | mad20 1504v 168m / 2123v r163 | mad20r 1504v 168m / 2134v r146 | mad20i8 1504v 168m / 2132v r163 | mad20i4 1504v 168m / 2131v r163
+ktqi_mad_gemv_kernel<RateInt<2, 0>, 2, 8, true, > | mad20 1504v 168m / 2240v r154 | mad20r 1504v 168m / 2249v r156 | mad20i8 1504v 168m / 2249v r154 | mad20i4 1504v 168m / 2248v r154
+ktqi_mad_gemv_kernel<RateInt<3, 0>, 2, 1, false, > | mad20 568v 65m / 1100v r101 | mad20r 568v 65m / 1113v r101 | mad20i8 568v 65m / 1109v r101 | mad20i4 568v 65m / 1107v r101
+ktqi_mad_gemv_kernel<RateInt<3, 0>, 2, 1, true, > | mad20 568v 65m / 1215v r100 | mad20r 568v 65m / 1226v r105 | mad20i8 568v 65m / 1224v r100 | mad20i4 568v 65m / 1222v r100
+ktqi_mad_gemv_kernel<RateInt<3, 0>, 2, 2, false, > | mad20 704v 82m / 1252v r107 | mad20r 704v 82m / 1265v r111 | mad20i8 704v 82m / 1261v r107 | mad20i4 704v 82m / 1259v r113
+ktqi_mad_gemv_kernel<RateInt<3, 0>, 2, 2, true, > | mad20 704v 82m / 1367v r106 | mad20r 704v 82m / 1378v r111 | mad20i8 704v 82m / 1377v r102 | mad20i4 704v 82m / 1374v r106
+ktqi_mad_gemv_kernel<RateInt<3, 0>, 2, 4, false, > | mad20 976v 116m / 1556v r137 | mad20r 976v 116m / 1569v r137 | mad20i8 976v 116m / 1565v r137 | mad20i4 976v 116m / 1563v r137
+ktqi_mad_gemv_kernel<RateInt<3, 0>, 2, 4, true, > | mad20 976v 116m / 1667v r133 | mad20r 976v 116m / 1678v r134 | mad20i8 976v 116m / 1676v r136 | mad20i4 976v 116m / 1674v r139
+ktqi_mad_gemv_kernel<RateInt<3, 0>, 2, 8, false, > | mad20 1520v 184m / 2150v r180 | mad20r 1520v 184m / 2163v r146 | mad20i8 1520v 184m / 2159v r179 | mad20i4 1520v 184m / 2157v r179
+ktqi_mad_gemv_kernel<RateInt<3, 0>, 2, 8, true, > | mad20 1520v 184m / 2267v r150 | mad20r 1520v 184m / 2279v r151 | mad20i8 1520v 184m / 2276v r150 | mad20i4 1520v 184m / 2274v r150
+ktqi_mad_gemv_kernel<RateInt<4, 0>, 2, 1, false, > | mad20 552v 65m / 1075v r106 | mad20r 552v 65m / 1088v r107 | mad20i8 552v 65m / 1084v r106 | mad20i4 552v 65m / 1083v r106
+ktqi_mad_gemv_kernel<RateInt<4, 0>, 2, 1, true, > | mad20 552v 65m / 1190v r107 | mad20r 552v 65m / 1201v r108 | mad20i8 552v 65m / 1199v r107 | mad20i4 552v 65m / 1198v r107
+ktqi_mad_gemv_kernel<RateInt<4, 0>, 2, 2, false, > | mad20 691v 82m / 1227v r104 | mad20r 691v 82m / 1240v r106 | mad20i8 691v 82m / 1236v r104 | mad20i4 691v 82m / 1235v r104
+ktqi_mad_gemv_kernel<RateInt<4, 0>, 2, 2, true, > | mad20 688v 82m / 1342v r109 | mad20r 688v 82m / 1353v r111 | mad20i8 688v 82m / 1351v r109 | mad20i4 688v 82m / 1350v r109
+ktqi_mad_gemv_kernel<RateInt<4, 0>, 2, 4, false, > | mad20 960v 116m / 1531v r136 | mad20r 960v 116m / 1544v r136 | mad20i8 960v 116m / 1540v r136 | mad20i4 960v 116m / 1539v r136
+ktqi_mad_gemv_kernel<RateInt<4, 0>, 2, 4, true, > | mad20 960v 116m / 1642v r135 | mad20r 960v 116m / 1653v r137 | mad20i8 960v 116m / 1651v r135 | mad20i4 960v 116m / 1650v r135
+ktqi_mad_gemv_kernel<RateInt<4, 0>, 2, 8, false, > | mad20 1504v 184m / 2125v r180 | mad20r 1504v 184m / 2138v r150 | mad20i8 1504v 184m / 2134v r180 | mad20i4 1504v 184m / 2133v r180
+ktqi_mad_gemv_kernel<RateInt<4, 0>, 2, 8, true, > | mad20 1504v 184m / 2242v r156 | mad20r 1504v 184m / 2253v r153 | mad20i8 1504v 184m / 2251v r156 | mad20i4 1504v 184m / 2250v r156
+ktqi_mad_gemv_kernel<RateInt<5, 0>, 2, 1, false, > | mad20 616v 65m / 1151v r110 | mad20r 616v 65m / 1162v r110 | mad20i8 616v 65m / 1159v r110 | mad20i4 616v 65m / 1158v r110
+ktqi_mad_gemv_kernel<RateInt<5, 0>, 2, 1, true, > | mad20 616v 65m / 1266v r108 | mad20r 616v 65m / 1275v r107 | mad20i8 616v 65m / 1274v r108 | mad20i4 616v 65m / 1273v r108
+ktqi_mad_gemv_kernel<RateInt<5, 0>, 2, 2, false, > | mad20 752v 82m / 1303v r107 | mad20r 752v 82m / 1314v r107 | mad20i8 752v 82m / 1311v r107 | mad20i4 752v 82m / 1310v r107
+ktqi_mad_gemv_kernel<RateInt<5, 0>, 2, 2, true, > | mad20 753v 82m / 1418v r111 | mad20r 757v 82m / 1427v r106 | mad20i8 753v 82m / 1426v r111 | mad20i4 753v 82m / 1425v r111
+ktqi_mad_gemv_kernel<RateInt<5, 0>, 2, 4, false, > | mad20 1024v 116m / 1607v r137 | mad20r 1024v 116m / 1618v r137 | mad20i8 1024v 116m / 1615v r137 | mad20i4 1024v 116m / 1614v r137
+ktqi_mad_gemv_kernel<RateInt<5, 0>, 2, 4, true, > | mad20 1024v 116m / 1718v r137 | mad20r 1024v 116m / 1727v r138 | mad20i8 1024v 116m / 1726v r132 | mad20i4 1024v 116m / 1725v r132
+ktqi_mad_gemv_kernel<RateInt<5, 0>, 2, 8, false, > | mad20 1568v 184m / 2201v r179 | mad20r 1568v 184m / 2212v r154 | mad20i8 1568v 184m / 2209v r180 | mad20i4 1568v 184m / 2208v r180
+ktqi_mad_gemv_kernel<RateInt<5, 0>, 2, 8, true, > | mad20 1568v 184m / 2318v r155 | mad20r 1568v 184m / 2327v r156 | mad20i8 1568v 184m / 2326v r155 | mad20i4 1568v 184m / 2325v r155
+ktqi_mad_gemv_kernel<RateInt<6, 0>, 2, 1, false, > | mad20 616v 81m / 1153v r111 | mad20r 616v 81m / 1166v r111 | mad20i8 616v 81m / 1162v r111 | mad20i4 616v 81m / 1160v r111
+ktqi_mad_gemv_kernel<RateInt<6, 0>, 2, 1, true, > | mad20 616v 81m / 1268v r112 | mad20r 616v 81m / 1279v r106 | mad20i8 616v 81m / 1277v r113 | mad20i4 616v 81m / 1275v r112
+ktqi_mad_gemv_kernel<RateInt<6, 0>, 2, 2, false, > | mad20 752v 98m / 1305v r117 | mad20r 752v 98m / 1318v r117 | mad20i8 752v 98m / 1314v r117 | mad20i4 752v 98m / 1312v r117
+ktqi_mad_gemv_kernel<RateInt<6, 0>, 2, 2, true, > | mad20 752v 98m / 1420v r104 | mad20r 752v 98m / 1431v r105 | mad20i8 752v 98m / 1429v r104 | mad20i4 752v 98m / 1427v r104
+ktqi_mad_gemv_kernel<RateInt<6, 0>, 2, 4, false, > | mad20 1024v 132m / 1609v r153 | mad20r 1024v 132m / 1622v r153 | mad20i8 1024v 132m / 1618v r155 | mad20i4 1024v 132m / 1616v r160
+ktqi_mad_gemv_kernel<RateInt<6, 0>, 2, 4, true, > | mad20 1024v 132m / 1720v r137 | mad20r 1024v 132m / 1731v r138 | mad20i8 1024v 132m / 1729v r137 | mad20i4 1024v 132m / 1727v r137
+ktqi_mad_gemv_kernel<RateInt<6, 0>, 2, 8, false, > | mad20 1572v 200m / 2203v r204 | mad20r 1568v 200m / 2216v r152 | mad20i8 1568v 200m / 2212v r206 | mad20i4 1568v 200m / 2210v r207
+ktqi_mad_gemv_kernel<RateInt<6, 0>, 2, 8, true, > | mad20 1568v 200m / 2320v r159 | mad20r 1568v 200m / 2331v r160 | mad20i8 1568v 200m / 2329v r159 | mad20i4 1568v 200m / 2327v r159
+ktqi_mad_gemv_kernel<RateInt<7, 0>, 2, 1, false, > | mad20 664v 97m / 1203v r112 | mad20r 664v 97m / 1221v r113 | mad20i8 664v 97m / 1219v r113 | mad20i4 664v 97m / 1217v r113
+ktqi_mad_gemv_kernel<RateInt<7, 0>, 2, 1, true, > | mad20 664v 97m / 1318v r103 | mad20r 664v 97m / 1334v r104 | mad20i8 664v 97m / 1334v r103 | mad20i4 664v 97m / 1332v r103
+ktqi_mad_gemv_kernel<RateInt<7, 0>, 2, 2, false, > | mad20 800v 114m / 1355v r133 | mad20r 800v 114m / 1373v r137 | mad20i8 800v 114m / 1371v r139 | mad20i4 800v 114m / 1369v r139
+ktqi_mad_gemv_kernel<RateInt<7, 0>, 2, 2, true, > | mad20 800v 114m / 1470v r138 | mad20r 800v 114m / 1486v r140 | mad20i8 800v 114m / 1486v r138 | mad20i4 800v 114m / 1484v r138
+ktqi_mad_gemv_kernel<RateInt<7, 0>, 2, 4, false, > | mad20 1072v 148m / 1659v r194 | mad20r 1072v 148m / 1677v r194 | mad20i8 1072v 148m / 1675v r198 | mad20i4 1072v 148m / 1673v r198
+ktqi_mad_gemv_kernel<RateInt<7, 0>, 2, 4, true, > | mad20 1072v 148m / 1770v r178 | mad20r 1072v 148m / 1786v r177 | mad20i8 1072v 148m / 1786v r172 | mad20i4 1072v 148m / 1784v r172
+ktqi_mad_gemv_kernel<RateInt<7, 0>, 2, 8, false, > | mad20 1616v 216m / 2253v r154 | mad20r 1616v 216m / 2272v r154 | mad20i8 1616v 216m / 2269v r158 | mad20i4 1616v 216m / 2267v r158
+ktqi_mad_gemv_kernel<RateInt<7, 0>, 2, 8, true, > | mad20 1616v 216m / 2370v r153 | mad20r 1616v 216m / 2386v r154 | mad20i8 1616v 216m / 2386v r153 | mad20i4 1616v 216m / 2384v r153
+ktqi_mad_gemv_kernel<RateInt<8, 0>, 2, 1, false, > | mad20 584v 81m / 1108v r109 | mad20r 584v 81m / 1124v r109 | mad20i8 584v 81m / 1120v r109 | mad20i4 584v 81m / 1119v r109
+ktqi_mad_gemv_kernel<RateInt<8, 0>, 2, 1, true, > | mad20 584v 81m / 1223v r107 | mad20r 584v 81m / 1237v r116 | mad20i8 584v 81m / 1235v r107 | mad20i4 584v 81m / 1234v r107
+ktqi_mad_gemv_kernel<RateInt<8, 0>, 2, 2, false, > | mad20 720v 98m / 1260v r115 | mad20r 720v 98m / 1276v r115 | mad20i8 720v 98m / 1272v r115 | mad20i4 720v 98m / 1271v r115
+ktqi_mad_gemv_kernel<RateInt<8, 0>, 2, 2, true, > | mad20 720v 98m / 1375v r109 | mad20r 720v 98m / 1389v r110 | mad20i8 720v 98m / 1387v r109 | mad20i4 720v 98m / 1386v r109
+ktqi_mad_gemv_kernel<RateInt<8, 0>, 2, 4, false, > | mad20 992v 132m / 1564v r155 | mad20r 992v 132m / 1580v r166 | mad20i8 992v 132m / 1576v r164 | mad20i4 992v 132m / 1575v r164
+ktqi_mad_gemv_kernel<RateInt<8, 0>, 2, 4, true, > | mad20 992v 132m / 1675v r140 | mad20r 992v 132m / 1689v r137 | mad20i8 992v 132m / 1687v r138 | mad20i4 992v 132m / 1686v r138
+ktqi_mad_gemv_kernel<RateInt<8, 0>, 2, 8, false, > | mad20 1538v 200m / 2158v r204 | mad20r 1536v 200m / 2174v r151 | mad20i8 1538v 200m / 2170v r205 | mad20i4 1538v 200m / 2169v r205
+ktqi_mad_gemv_kernel<RateInt<8, 0>, 2, 8, true, > | mad20 1536v 200m / 2275v r161 | mad20r 1536v 200m / 2289v r162 | mad20i8 1536v 200m / 2287v r162 | mad20i4 1536v 200m / 2286v r162
+ktqi_mad_rows_kernel<> | mad20 190v 0m / 394v r19 | mad20r 190v 0m / 394v r19 | mad20i8 190v 0m / 394v r19 | mad20i4 190v 0m / 394v r19
+ktqi_nt_prep8_kernel<> | mad20 175v 0m / 228v r19 | mad20r 175v 0m / 228v r19 | mad20i8 175v 0m / 228v r19 | mad20i4 175v 0m / 228v r19
+ktqi_nt_prep_kernel<0, > | mad20 93v 0m / 145v r18 | mad20r 93v 0m / 145v r18 | mad20i8 93v 0m / 145v r18 | mad20i4 93v 0m / 145v r18
+ktqi_nt_prep_multi_kernel<1, > | mad20 86v 2m / 105v r18 | mad20r 86v 2m / 105v r18 | mad20i8 86v 2m / 105v r18 | mad20i4 86v 2m / 105v r18
+ktqi_nt_prep_multi_kernel<2, > | mad20 150v 3m / 174v r27 | mad20r 150v 3m / 174v r27 | mad20i8 150v 3m / 174v r27 | mad20i4 150v 3m / 174v r27
+ktqi_nt_prep_multi_kernel<3, > | mad20 214v 4m / 238v r29 | mad20r 214v 4m / 238v r29 | mad20i8 214v 4m / 238v r29 | mad20i4 214v 4m / 238v r29
+ktqi_nt_prep_multi_kernel<4, > | mad20 278v 5m / 302v r31 | mad20r 278v 5m / 302v r31 | mad20i8 278v 5m / 302v r31 | mad20i4 278v 5m / 302v r31
+ktqi_nt_prep_multi_kernel<5, > | mad20 342v 6m / 366v r31 | mad20r 342v 6m / 366v r31 | mad20i8 342v 6m / 366v r31 | mad20i4 342v 6m / 366v r31
+ktqi_nt_prep_multi_kernel<6, > | mad20 406v 7m / 430v r31 | mad20r 406v 7m / 430v r31 | mad20i8 406v 7m / 430v r31 | mad20i4 406v 7m / 430v r31

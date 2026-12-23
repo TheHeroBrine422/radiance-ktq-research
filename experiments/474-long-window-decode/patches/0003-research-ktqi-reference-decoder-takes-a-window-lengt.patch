@@ -1,0 +1,98 @@
+From 6c0c4aa00b30569e67328a0e414f5cdfc1b1df22 Mon Sep 17 00:00:00 2001
+From: Hero <caleb@calebgj.io>
+Date: Tue, 22 Dec 2026 19:54:37 +0000
+Subject: [PATCH 3/5] research(ktqi): reference decoder takes a window length
+ and a chained start; branch-free diagonal ring
+
+---
+ common/ktqimport/common/ktqi_decode.c | 29 +++++++++++++++++++++++++++
+ common/ktqimport/common/ktqi_decode.h |  4 ++++
+ plugins/ktqi/ktqi_ring.hip.h          |  6 +++---
+ 3 files changed, 36 insertions(+), 3 deletions(-)
+
+diff --git a/common/ktqimport/common/ktqi_decode.c b/common/ktqimport/common/ktqi_decode.c
+index d92f8b2..67118ec 100644
+--- a/common/ktqimport/common/ktqi_decode.c
++++ b/common/ktqimport/common/ktqi_decode.c
+@@ -80,10 +80,39 @@ uint16_t ktqi_codebook_value(uint32_t state, int cb) {
+     }
+ }
+ 
++/* The state window's bits (research, w487; 16 in every released format), 16 .. 24. Rates below 1 keep 16 (their salts are 16-bit). */
++#ifndef KTQI_LONG
++#define KTQI_LONG 16
++#endif
++
++int ktqi_decode_tile_window(const uint32_t* words, const uint32_t* prev, int m, int cb, int window, uint16_t values[256], uint32_t* states) {
++    const int ka = m / 16, mask = ktqi_mask(m % 16), nw = m / 2;
++    int i, S = 0;
++    if (!words || !prev || !values || !ktqi_rate_ok(m) || !ktqi_codebook_name(cb) || window < 16 || window > 24) return -1;
++    if (32 * nw < window) return -1;
++    if (m < 16) window = 16;
++    for (i = 0; i < 256; ++i) {
++        const int d = ka + ((mask >> (i & 15)) & 1);
++        int start, wi, o;
++        uint64_t w2;
++        uint32_t st;
++        S += d;
++        start = S - window;   /* may be negative: the last bits of prev */
++        wi = start >= 0 ? start >> 5 : -1;
++        o = start - 32 * wi;
++        w2 = ((uint64_t)(wi < 0 ? prev[nw - 1] : words[wi]) << 32) | (uint64_t)(wi + 1 < nw ? words[wi + 1] : 0u);
++        st = (uint32_t)(w2 >> (64 - window - o)) & ((1u << window) - 1u);
++        if (states) states[i] = st;
++        values[i] = ktqi_codebook_value(d ? st : (st ^ salt16(i)), cb);
++    }
++    return 0;
++}
++
+ int ktqi_decode_tile(const uint32_t* words, int m, int cb, uint16_t values[256], uint16_t* states) {
+     const int ka = m / 16, mask = ktqi_mask(m % 16), nw = m / 2, R = 32 * nw;
+     int i, S = 0;
+     if (!words || !values || !ktqi_rate_ok(m) || !ktqi_codebook_name(cb)) return -1;
++    if (KTQI_LONG > 16 && m >= 16) return states ? -1 : ktqi_decode_tile_window(words, words, m, cb, KTQI_LONG, values, 0);
+     if (cb == KTQI_CB_MAD) ktqi_init_luts();
+     for (i = 0; i < 256; ++i) {
+         const int d = ka + ((mask >> (i & 15)) & 1);
+diff --git a/common/ktqimport/common/ktqi_decode.h b/common/ktqimport/common/ktqi_decode.h
+index 3854804..c2e2098 100644
+--- a/common/ktqimport/common/ktqi_decode.h
++++ b/common/ktqimport/common/ktqi_decode.h
+@@ -82,6 +82,10 @@ int ktqi_codebook_q(uint32_t state, int cb);
+  * too when `states` is not null. -1 for a bad rate or codebook. */
+ int ktqi_decode_tile(const uint32_t* words, int m, int cb, uint16_t values[256], uint16_t* states);
+ 
++/* The same with a state window of `window` bits (16 .. 24) and the bits before the tile's own bit 0 read from the end of `prev`, the tile before it in its
++ * tail-biting ring (prev = words: today's rule). Research (w487), no released format uses it. */
++int ktqi_decode_tile_window(const uint32_t* words, const uint32_t* prev, int m, int cb, int window, uint16_t values[256], uint32_t* states);
++
+ /* One weight, or a 16-row-aligned row slice of one, as the planes hold it. */
+ typedef struct KtqiView {
+     int64_t         rows, cols;   /* n, k */
+diff --git a/plugins/ktqi/ktqi_ring.hip.h b/plugins/ktqi/ktqi_ring.hip.h
+index 0818b90..abce1c6 100644
+--- a/plugins/ktqi/ktqi_ring.hip.h
++++ b/plugins/ktqi/ktqi_ring.hip.h
+@@ -30,7 +30,7 @@ static __device__ __forceinline__ int ktqi_ring_start(R& plan, int c, int ring_q
+ // The previous tile's distance in tiles from (ks, c), a k step of nt tiles.
+ static __device__ __forceinline__ int ktqi_ring_diag(int ks, int c, int nt) {
+   const int k8 = ks & 7, c8 = c & 7, t = c8 < 7 - k8 ? c8 : 7 - k8;
+-  return k8 == 0 || c8 == 7 ? t * (nt - 1) : -(nt - 1);
++  return (k8 == 0) | (c8 == 7) ? t * (nt - 1) : -(nt - 1);   // no short circuit: a branch here split the K loop's block
+ }
+ #endif
+ // The kernels' hooks. BASE: the record's address a k step early (RING 2: the distances below are then never negative). LANE / AT: RING 2's per-load distance.
+@@ -43,8 +43,8 @@ static __device__ __forceinline__ int ktqi_ring_diag(int ks, int c, int nt) {
+ #endif
+ #if KTQI_RING == 2
+ #define KTQI_RING_BASE(W) - (size_t)(R::RING ? (W) : 0)
+-#define KTQI_RING_LANE(p) const bool ring_w_[2] = {p.woff[0][0] > p.woff[0][NW - 1], p.woff[1][0] > p.woff[1][NW - 1]};
+-#define KTQI_RING_AT(r, x, ks, c) + (R::RING ? (unsigned)(((x) < NW - 1 && ring_w_[r] ? ktqi_ring_diag((int)(ks), (c), ntiles) : 0) + ntiles) * (unsigned)WORDS * 4u : 0u)
++#define KTQI_RING_LANE(p) const int ring_w_[2] = {-(int)(p.woff[0][0] > p.woff[0][NW - 1]), -(int)(p.woff[1][0] > p.woff[1][NW - 1])};
++#define KTQI_RING_AT(r, x, ks, c) + (R::RING ? (unsigned)(((x) < NW - 1 ? ring_w_[r] & ktqi_ring_diag((int)(ks), (c), ntiles) : 0) + ntiles) * (unsigned)WORDS * 4u : 0u)
+ #else
+ #define KTQI_RING_BASE(W)
+ #define KTQI_RING_LANE(p)
+-- 
+2.56.1
+

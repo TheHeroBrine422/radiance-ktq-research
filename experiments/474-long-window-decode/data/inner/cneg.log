@@ -1,0 +1,32 @@
+variant mad20i8   pkb 0 A 00000000 type 0 window 20 ring 3 n 8 bias 126
+device 0: AMD Radeon AI PRO R9700 (gfx1201)
+mad20i8   K3    gemv    plain T   1: rc 0 / 0, 1929 of 2304 bytes differ (2297 nonzero) FAIL
+mad20i8   K3    gemv    plain T   2: rc 0 / 0, 3868 of 4608 bytes differ (4598 nonzero) FAIL
+mad20i8   K3    gemv    plain T   4: rc 0 / 0, 7760 of 9216 bytes differ (9197 nonzero) FAIL
+mad20i8   K3    gemv    plain T   8: rc 0 / 0, 15541 of 18432 bytes differ (18382 nonzero) FAIL
+mad20i8   K3    nt      plain T   1: rc 0 / 0, 1925 of 2304 bytes differ (2296 nonzero) FAIL
+mad20i8   K3    nt      plain T   4: rc 0 / 0, 7790 of 9216 bytes differ (9195 nonzero) FAIL
+mad20i8   K3    nt      plain T   8: rc 0 / 0, 15584 of 18432 bytes differ (18394 nonzero) FAIL
+mad20i8   K3    nt      plain T  16: rc 0 / 0, 31210 of 36864 bytes differ (36797 nonzero) FAIL
+mad20i8   K3    i8      plain T  24: rc 0 / 0, 46678 of 55296 bytes differ (55188 nonzero) FAIL
+mad20i8   K3    i8      plain T  32: rc 0 / 0, 62198 of 73728 bytes differ (73581 nonzero) FAIL
+mad20i8   K3    i8      plain T  64: rc 0 / 0, 124381 of 147456 bytes differ (147179 nonzero) FAIL
+mad20i8   K3    i8      plain T 128: rc 0 / 0, 248658 of 294912 bytes differ (294331 nonzero) FAIL
+mad20i8   K3    wdec8   plain T   0: rc 0 / 0, 1024433 of 1179648 bytes differ (1167909 nonzero) FAIL
+mad20i8   K3    prefill plain T 200: rc 0 / 0, 388597 of 460800 bytes differ (459851 nonzero) FAIL
+mad20i8   K3    gemv    stacked T   1: rc 0 / 0, 4311 of 5120 bytes differ (5110 nonzero) FAIL
+mad20i8   K3    gemv    stacked T   2: rc 0 / 0, 8630 of 10240 bytes differ (10216 nonzero) FAIL
+mad20i8   K3    gemv    stacked T   4: rc 0 / 0, 17300 of 20480 bytes differ (20434 nonzero) FAIL
+mad20i8   K3    gemv    stacked T   8: rc 0 / 0, 34556 of 40960 bytes differ (40871 nonzero) FAIL
+mad20i8   K3    nt      stacked T   1: rc 0 / 0, 4318 of 5120 bytes differ (5107 nonzero) FAIL
+mad20i8   K3    nt      stacked T   4: rc 0 / 0, 17300 of 20480 bytes differ (20440 nonzero) FAIL
+mad20i8   K3    nt      stacked T   8: rc 0 / 0, 34600 of 40960 bytes differ (40883 nonzero) FAIL
+mad20i8   K3    nt      stacked T  16: rc 0 / 0, 69377 of 81920 bytes differ (81757 nonzero) FAIL
+mad20i8   K3    i8      stacked T  24: rc 0 / 0, 103562 of 122880 bytes differ (122640 nonzero) FAIL
+mad20i8   K3    i8      stacked T  32: rc 0 / 0, 138132 of 163840 bytes differ (163512 nonzero) FAIL
+mad20i8   K3    i8      stacked T  64: rc 0 / 0, 276349 of 327680 bytes differ (326977 nonzero) FAIL
+mad20i8   K3    i8      stacked T 128: rc 0 / 0, 552698 of 655360 bytes differ (653925 nonzero) FAIL
+mad20i8   K3    wdec8   stacked T   0: rc 0 / 0, 2275805 of 2621440 bytes differ (2594799 nonzero) FAIL
+mad20i8   K3    prefill stacked T 200: rc 0 / 0, 863611 of 1024000 bytes differ (1021747 nonzero) FAIL
+checks: 28 runs, 28 failed: FAIL
+EXIT 1
