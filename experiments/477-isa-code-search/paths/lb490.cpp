@@ -24,7 +24,7 @@ static inline int madq(u32 s) {
 #if TY == 20
   int t = (int)ND; for (int j = 0; j < 6; j++) t += ((int)((s >> 4 * j & 15) ^ SX) - SX) * CW[j];
   const u32 h = (((u32)t & 0xFFFFFFu) * NA + NBC ^ NEG) & PM, e = (h & 0x00FF00FFu) + (h >> 8 & 0x00FF00FFu); const int S4 = (int)((e & 0xFFFF) + (e >> 16));
-  return I8 ? (S4 - OFS + 2) >> 2 << 2 : S4 - OFS;   // OFS: the code's bias (its rounded mean; a constant of the kernel like 510). i8=1: the int8 value rounded to its grid; mask=1: h & FCFCFCFC, exact in int8
+  return I8 ? (S4 - OFS + 1) >> 2 << 2 : S4 - OFS;   // OFS: the code's bias (its rounded mean; a constant of the kernel like 510). i8=1: the int8 value rounded to its grid; mask=1: h & FCFCFCFC, exact in int8
 #elif TY < 0
   const u32 h = (s * PMA + PMB) & 0x3F3F3F3Fu; return (int)((h * 0x01010101u) >> 24) - 126;
 #else

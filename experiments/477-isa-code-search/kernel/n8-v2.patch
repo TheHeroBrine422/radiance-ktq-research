@@ -1,7 +1,7 @@
 From 66abfa63fb3d95e1df24cf6216760f8444e4d5b2 Mon Sep 17 00:00:00 2001
 From: Hero <caleb@calebgj.io>
 Date: Tue, 22 Dec 2026 20:34:01 +0000
-Subject: [PATCH 1/5] research(ktqi): n8 hash (dot8 of the state's nibbles)
+Subject: [PATCH 1/6] research(ktqi): n8 hash (dot8 of the state's nibbles)
  behind KTQI_PKB=3
 
 ---
@@ -117,7 +117,7 @@ index 6a47fc2..3c83e19 100644
 From 117b4e206b6c1078a77d78c945f09a472661c1d1 Mon Sep 17 00:00:00 2001
 From: Hero <caleb@calebgj.io>
 Date: Tue, 22 Dec 2026 21:35:48 +0000
-Subject: [PATCH 2/5] test(ktqi): n8 in the reference decoder of w487's bench
+Subject: [PATCH 2/6] test(ktqi): n8 in the reference decoder of w487's bench
 
 ---
  plugins/ktqi/tests/w487_api.h       | 2 +-
@@ -184,7 +184,7 @@ index 0b50447..078165a 100644
 From eab30eb0ee65fa3cf4a03d3a1ff0f74dd690f844 Mon Sep 17 00:00:00 2001
 From: Hero <caleb@calebgj.io>
 Date: Tue, 22 Dec 2026 23:31:02 +0000
-Subject: [PATCH 3/5] research(ktqi): V = 2, one 20-bit state and two hashes
+Subject: [PATCH 3/6] research(ktqi): V = 2, one 20-bit state and two hashes
  for two weights (KTQI_PKB 4: of the state; 5: of its nibble dot), with its
  reference
 
@@ -372,7 +372,7 @@ index 078165a..aea2e9a 100644
 From 27f30950d4f75ffcb84f0b92dc692dec60b0b517 Mon Sep 17 00:00:00 2001
 From: Hero <caleb@calebgj.io>
 Date: Wed, 23 Dec 2026 00:52:35 +0000
-Subject: [PATCH 4/5] research(ktqi): V = 2 forms with a first step (dot4 of
+Subject: [PATCH 4/6] research(ktqi): V = 2 forms with a first step (dot4 of
  the state, pk_sub of its halves), signed multiply, reversed stream; reference
  to match
 
@@ -547,7 +547,7 @@ index aea2e9a..a4c91a3 100644
 From 2cb284dff5b37295f532fd3a9dbad5b08a10e56c Mon Sep 17 00:00:00 2001
 From: Hero <caleb@calebgj.io>
 Date: Wed, 23 Dec 2026 01:11:52 +0000
-Subject: [PATCH 5/5] research(ktqi): n8 with its own dot8 addend and bias
+Subject: [PATCH 5/6] research(ktqi): n8 with its own dot8 addend and bias
  (constants of the code), in the kernels and the reference
 
 ---
@@ -661,6 +661,33 @@ index a4c91a3..8ca3603 100644
  #endif
  }
  extern "C" __attribute__((visibility("default"))) int w487_launch(const W487Launch* a, void* st) {
+-- 
+2.56.1
+
+
+From c231733eb1b30b0adf3956be83d5d89fc67a833d Mon Sep 17 00:00:00 2001
+From: Hero <caleb@calebgj.io>
+Date: Wed, 23 Dec 2026 02:02:21 +0000
+Subject: [PATCH 6/6] test(ktqi): the int8 reference rounds at the code's own
+ bias
+
+---
+ plugins/ktqi/tests/w487_variant.hip | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/plugins/ktqi/tests/w487_variant.hip b/plugins/ktqi/tests/w487_variant.hip
+index 8ca3603..2f56bb9 100644
+--- a/plugins/ktqi/tests/w487_variant.hip
++++ b/plugins/ktqi/tests/w487_variant.hip
+@@ -34,7 +34,7 @@ struct RateRef487 {
+     d[0] = d[1] = 0;
+ #pragma unroll
+     for (int e = 0; e < 8; e++) {
+-      const int s = s4(w, e), q = KTQI_PKB == 0 ? s - 126 : KTQI_PKB == 2 ? s / 4 - 126 : ((s + 3) >> 2) - 128;
++      const int s = s4(w, e), q = KTQI_PKB == 0 ? s - 126 : KTQI_PKB == 2 ? s / 4 - 126 : (s - KTQI_RBIAS + 1) >> 2;   // the code's own bias (510: (s + 3) / 4 - 128, as before)
+       d[e >> 2] |= ((unsigned)q & 255u) << (8 * (e & 3));
+     }
+   }
 -- 
 2.56.1
 

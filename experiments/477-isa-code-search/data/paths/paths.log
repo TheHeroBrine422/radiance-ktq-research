@@ -1,0 +1,52 @@
+01:38:51   2ec5c,0,0,4a138a,556a70a1,81a2f1 rel 0.9875 over mad +0.0145 (confirmed table)
+01:38:51   67504,0,1,7c7b9f,20302,150000 rel 0.9848 over mad +0.0137 (confirmed table)
+01:38:51   340d6,0,0,78a6a6,5140e4d3 rel 0.9941 over mad +0.0119
+01:38:51   48818,0,1,a3efff,c7583ef4 rel 0.9958 over mad +0.0118
+01:38:51   d76de,0,0,4b3c83,4b763d02 rel 0.9700 over mad +0.0118
+01:38:51   48818,0,1,a3efff,cf583af4 rel 0.9971 over mad +0.0118
+01:38:51 pick K 3 L 20: 2ec5c,0,0,4a138a,556a70a1,81a2f1 rel 0.9875; over mad (its scale 1) +0.0145; gain of a refitted scale: mad +0.0000 (x0.9987) 13 +0.0001 (x0.9927)
+01:41:54   37db1f,0,0,fec0d7,b69d2657 rel 0.9943 over mad +0.0125
+01:41:54   af4dbf,0,0,5b69c1,f99ed855 rel 1.0227 over mad +0.0092
+01:41:54   fa1c18,0,1,d5d4b1,a0a15e8 rel 0.9933 over mad +0.0085
+01:41:54   94199e,0,0,283e4e,b25a55f8 rel 0.9700 over mad +0.0073
+01:41:54   ed0a94,0,1,9b99e7,ef271c31 rel 1.0300 over mad +0.0073
+01:41:54 pick K 3 L 22: 37db1f,0,0,fec0d7,b69d2657 rel 0.9943; over mad (its scale 1) +0.0125; gain of a refitted scale: mad -0.0000 (x1.0021)
+01:44:35   2ec5c,0,0,4a138a,556a70a1,81a2f1 rel 1.0300 over mad +0.0014 (confirmed table)
+01:44:35   b4c03d,1,0,3118d6,7db28735,559286 rel 0.9820 over mad -0.0023
+01:44:35   5c548b,1,1,ffdde8,41d268d,ca8170 rel 1.0093 over mad -0.0036
+01:44:35   5c448b,1,1,ffdde8,41d268d,ca8170 rel 0.9700 over mad -0.0097
+01:44:35 pick K 3 L 24: 2ec5c,0,0,4a138a,556a70a1,81a2f1 rel 1.0300; over mad (its scale 1) +0.0014; gain of a refitted scale: mad +0.0001 (x1.0037)
+01:44:44 read K 3 L20 2^14: K_eff 2.9546, over mad same window and paths +0.0123
+01:44:54 read K 3 L22 2^14: K_eff 2.9478, over mad same window and paths +0.0005
+01:45:07 read K 3 L24 2^14: K_eff 2.9502, over mad same window and paths +0.0056
+01:45:24 read K 3 L20 2^15: K_eff 2.9581, over mad same window and paths +0.0139
+01:45:44 read K 3 L22 2^15: K_eff 2.9533, over mad same window and paths +0.0018
+01:46:12 read K 3 L24 2^15: K_eff 2.9532, over mad same window and paths +0.0026
+01:46:45 read K 3 L20 2^16: K_eff 2.9603, over mad same window and paths +0.0159
+01:47:32 read K 3 L22 2^16: K_eff 2.9581, over mad same window and paths +0.0049
+01:48:33 read K 3 L24 2^16: K_eff 2.9553, over mad same window and paths +0.0011
+01:49:11 read K 3 L20 2^17: K_eff 2.9638, over mad same window and paths +0.0153
+01:50:09 read K 3 L22 2^17: K_eff 2.9636, over mad same window and paths +0.0072
+01:51:20 read K 3 L24 2^17: K_eff 2.9577, over mad same window and paths -0.0029
+01:52:27 read K 3 L20 2^18: K_eff 2.9638, over mad same window and paths +0.0154
+01:54:14 read K 3 L22 2^18: K_eff 2.9649, over mad same window and paths +0.0084
+01:56:29 read K 3 L24 2^18: K_eff 2.9577, over mad same window and paths -0.0038
+01:56:29 PATHS K 3 complete
+01:56:29 PATHS DONE
+01:58:37 read K 3 L20 2^14: K_eff 2.9546, over mad same window and paths +0.0123
+01:58:37 read K 3 L22 2^14: K_eff 2.9478, over mad same window and paths +0.0005
+01:58:37 read K 3 L24 2^14: K_eff 2.9502, over mad same window and paths +0.0056
+01:58:37 read K 3 L20 2^15: K_eff 2.9581, over mad same window and paths +0.0139
+01:58:37 read K 3 L22 2^15: K_eff 2.9533, over mad same window and paths +0.0018
+01:58:37 read K 3 L24 2^15: K_eff 2.9532, over mad same window and paths +0.0026
+01:58:37 read K 3 L20 2^16: K_eff 2.9603, over mad same window and paths +0.0159
+01:58:37 read K 3 L22 2^16: K_eff 2.9581, over mad same window and paths +0.0049
+01:58:38 read K 3 L24 2^16: K_eff 2.9553, over mad same window and paths +0.0011
+01:58:38 read K 3 L20 2^17: K_eff 2.9638, over mad same window and paths +0.0153
+01:58:38 read K 3 L22 2^17: K_eff 2.9636, over mad same window and paths +0.0072
+01:58:38 read K 3 L24 2^17: K_eff 2.9577, over mad same window and paths -0.0029
+01:58:38 read K 3 L20 2^18: K_eff 2.9638, over mad same window and paths +0.0154
+01:58:38 read K 3 L22 2^18: K_eff 2.9649, over mad same window and paths +0.0084
+01:58:38 read K 3 L24 2^18: K_eff 2.9577, over mad same window and paths -0.0038
+01:58:38 PATHS K 3 complete
+01:58:38 PATHS DONE

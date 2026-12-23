@@ -1,0 +1,45 @@
+mad      RateInt<2, 0>          c1 4.31 c8 11.75 fp16 5.33 int8 5.12
+mad      RateInt<3, 0>          c1 4.44 c8 11.88 fp16 5.45 int8 5.25
+mad      RateInt<4, 0>          c1 4.31 c8 11.75 fp16 5.33 int8 5.12
+mad      RateFrac<0, 0, true>   c1 4.44 c8 11.88 fp16 5.45 int8 5.25
+mad      RateFrac<0, 0, false>  c1 4.31 c8 11.75 fp16 5.33 int8 5.12
+mad20    RateInt<2, 0>          c1 4.31 c8 11.75 fp16 5.33 int8 5.12
+mad20    RateInt<3, 0>          c1 4.44 c8 11.88 fp16 5.45 int8 5.25
+mad20    RateInt<4, 0>          c1 4.31 c8 11.75 fp16 5.33 int8 5.12
+mad20    RateFrac<0, 0, true>   c1 4.44 c8 11.88 fp16 5.45 int8 5.25
+mad20    RateFrac<0, 0, false>  c1 4.81 c8 12.25 fp16 5.83 int8 5.62
+pkbL20   RateInt<2, 0>          c1 3.56 c8 11.00 fp16 4.58 int8 4.88
+pkbL20   RateInt<3, 0>          c1 3.69 c8 11.12 fp16 4.70 int8 5.00
+pkbL20   RateInt<4, 0>          c1 3.56 c8 11.00 fp16 4.58 int8 4.88
+pkbL20   RateFrac<0, 0, true>   c1 3.69 c8 11.12 fp16 4.70 int8 5.00
+pkbL20   RateFrac<0, 0, false>  c1 3.81 c8 11.25 fp16 4.83 int8 5.12
+n8       RateInt<2, 0>          c1 3.56 c8 11.00 fp16 4.58 int8 4.88
+n8       RateInt<3, 0>          c1 4.19 c8 11.62 fp16 5.20 int8 5.50
+n8       RateInt<4, 0>          c1 3.31 c8 10.75 fp16 4.33 int8 4.62
+n8       RateFrac<0, 0, true>   c1 4.19 c8 11.62 fp16 5.20 int8 5.50
+n8       RateFrac<0, 0, false>  c1 4.06 c8 11.50 fp16 5.08 int8 5.38
+n8L20    RateInt<2, 0>          c1 3.56 c8 11.00 fp16 4.58 int8 4.88
+n8L20    RateInt<3, 0>          c1 4.19 c8 11.62 fp16 5.20 int8 5.50
+n8L20    RateInt<4, 0>          c1 3.31 c8 10.75 fp16 4.33 int8 4.62
+n8L20    RateFrac<0, 0, true>   c1 4.19 c8 11.62 fp16 5.20 int8 5.50
+n8L20    RateFrac<0, 0, false>  c1 4.31 c8 11.75 fp16 5.33 int8 5.62
+n8L24    RateInt<2, 0>          c1 3.56 c8 11.00 fp16 4.58 int8 4.88
+n8L24    RateInt<3, 0>          c1 4.44 c8 11.88 fp16 5.45 int8 5.75
+n8L24    RateInt<4, 0>          c1 3.81 c8 11.25 fp16 4.83 int8 5.12
+n8L24    RateFrac<0, 0, true>   c1 4.44 c8 11.88 fp16 5.45 int8 5.75
+n8L24    RateFrac<0, 0, false>  c1 4.31 c8 11.75 fp16 5.33 int8 5.62
+v2mad    RateInt<2, 0>          c1 2.81 c8 10.25 fp16 3.83 int8 4.12
+v2mad    RateInt<3, 0>          c1 2.94 c8 10.38 fp16 3.95 int8 4.25
+v2mad    RateInt<4, 0>          c1 2.81 c8 10.25 fp16 3.83 int8 4.12
+v2mad    RateFrac<0, 0, true>   c1 2.94 c8 10.38 fp16 3.95 int8 4.25
+v2mad    RateFrac<0, 0, false>  c1 2.81 c8 10.25 fp16 3.83 int8 4.12
+v2dot    RateInt<2, 0>          c1 3.56 c8 11.00 fp16 4.58 int8 4.88
+v2dot    RateInt<3, 0>          c1 3.69 c8 11.12 fp16 4.95 int8 5.00
+v2dot    RateInt<4, 0>          c1 3.56 c8 11.00 fp16 4.58 int8 4.88
+v2dot    RateFrac<0, 0, true>   c1 3.69 c8 11.12 fp16 4.70 int8 5.00
+v2dot    RateFrac<0, 0, false>  c1 3.56 c8 11.00 fp16 4.58 int8 4.88
+v2sub    RateInt<2, 0>          c1 4.06 c8 11.50 fp16 5.08 int8 5.38
+v2sub    RateInt<3, 0>          c1 4.19 c8 11.62 fp16 5.20 int8 5.50
+v2sub    RateInt<4, 0>          c1 4.06 c8 11.50 fp16 5.08 int8 5.38
+v2sub    RateFrac<0, 0, true>   c1 4.19 c8 11.62 fp16 5.20 int8 5.50
+v2sub    RateFrac<0, 0, false>  c1 4.06 c8 11.50 fp16 5.08 int8 5.38

@@ -8,7 +8,7 @@ Rule fixed before any run (12-22 7:10 PM CT):
   control: mad and pkb at the same three scales on the pick's 24 rings (their part-3 reads use scale 1)."""
 import subprocess, json, os, sys, math, time
 from concurrent.futures import ThreadPoolExecutor
-NP = int(os.environ.get("NP", "22")); PKB = {("2.5", 20): "13 cd521f53", ("3", 20): "13 9b267725", ("4", 20): "13 932a6929"}
+TAG = os.environ.get("TAG", ""); NP = int(os.environ.get("NP", "22")); PKB = {("2.5", 20): "13 cd521f53", ("3", 20): "13 9b267725", ("4", 20): "13 932a6929"}
 def say(*a): print(time.strftime("%H:%M:%S", time.gmtime()), *a, flush=True)
 def ring(job):
     b, K, L, M, seed, first, rel, extra, out = job
@@ -37,6 +37,8 @@ def cands(K, L):
         if len(r) == 48: break
     r += [c for c in OLD.get(K, []) if c not in r]
     if L > 20 and os.path.exists(f"pick.L20.K{K}.json"): r.append(json.load(open(f"pick.L20.K{K}.json"))["pick"])
+    if L > 20:   # added after K 3 was read (its L24 constants search was weak): the 3 best L20 codes with every weight for the sixth nibble
+        for x in json.load(open(f"pick.L20.K{K}.json"))["final"][:3]: c = x[2].split(","); r += [",".join([f"{int(c[0], 16) & 0xFFFFF | n << 20:x}"] + c[1:]) for n in range(1, 16)]
     return r
 def stage(ex, cs, K, L, a, b, rel="1", form="n8", key="n8="):
     dd = "dd=1" if L == 20 else "dd=0"; J = [(form, K, L, 65536, 556, 8 * r, rel, f"{dd} {key}{c}", f"sel/{L}.{form}.{c}@{K}@{r}.{rel}") for c in cs for r in range(a, b)]; d = list(ex.map(ring, J)); n = b - a; m = len(d[0])
@@ -44,7 +46,7 @@ def stage(ex, cs, K, L, a, b, rel="1", form="n8", key="n8="):
 REL = (.98, 1., 1.02)
 def para(e): u = (e[0] - e[2]) / 2 / (e[0] - 2 * e[1] + e[2]); u = min(1.5, max(-1.5, u)); return 1 + .02 * u, e[1] - (e[0] - e[2]) * u / 4   # best scale, error there
 def pick(ex, K, L):
-    fn = f"pick.L{L}.K{K}.json"
+    fn = f"pick.L{L}.K{K}{TAG}.json"
     if os.path.exists(fn): return json.load(open(fn))
     cs = cands(K, L); a = stage(ex, cs, K, L, 0, 2); k1 = sorted(cs, key=lambda c: a[c][0])[:16]; b = stage(ex, k1, K, L, 0, 8); k2 = sorted(k1, key=lambda c: b[c][0])[:5]; k2 += [c for c in OLD.get(K, []) + [NEGB.get(K)] if L == 20 and c and c not in k2]; c = stage(ex, k2, K, L, 8, 32, ".98,1,1.02")
     al = sorted((para(e)[1], para(e)[0], x) for x, e in c.items()); r = [x for x in al if not x[2].endswith(",ff000000")]; ref = {}
@@ -52,17 +54,17 @@ def pick(ex, K, L):
     rec = dict(pick=r[0][2], rel=r[0][1], final=r, all=al, ref=ref, a=sorted((v[0], c) for c, v in a.items()), b=sorted((v[0], c) for c, v in b.items())); json.dump(rec, open(fn + ".part", "w"), indent=0); os.rename(fn + ".part", fn)
     [say(f"  {x} rel {b:.4f} over mad {-math.log(a / ref['mad'][0], 4):+.4f}" + (' (confirmed table)' if x in OLD.get(K, []) else ' (one byte subtracted)' if x.endswith(',ff000000') else '')) for a, b, x in al]; say(f"pick K {K} L {L}: {r[0][2]} rel {r[0][1]:.4f}; over mad (its scale 1) {-math.log(r[0][0] / ref['mad'][0], 4):+.4f}; gain of a refitted scale: " + " ".join(f"{f} {-math.log(e[2] / e[0], 4):+.4f} (x{e[1]:.4f})" for f, e in ref.items())); return rec
 def read(ex, K, L, lm):
-    P = pick(ex, K, L); J = [("n8", K, L, 1 << lm, 2024, i, f"{P['rel']:.5f}", f"dd=1 n8={P['pick']}", f"r/p3.L{L}M{lm}-n8@{K}@{i}") for i in range(0, 768 if lm <= 16 else 384, 8)]
+    P = pick(ex, K, L); arm = "n8" + ("x" if TAG and L > 20 else ""); J = [("n8", K, L, 1 << lm, 2024, i, f"{P['rel']:.5f}", f"dd=1 n8={P['pick']}", f"r/p3.L{L}M{lm}-{arm}@{K}@{i}") for i in range(0, 768 if lm <= 16 else 384, 8)]
     d = [x[0] for x in ex.map(ring, J)]; q = [json.load(open(f"r/p3.L{L}M{lm}-mad@{K}@{i}"))["res"][0]["D"][0] for i in range(0, 8 * len(d), 8) if os.path.exists(f"r/p3.L{L}M{lm}-mad@{K}@{i}")]
     say(f"read K {K} L{L} 2^{lm}: K_eff {-math.log(sum(d) / len(d), 4):.4f}" + (f", over mad same window and paths {-math.log(sum(d) / sum(q), 4):+.4f}" if len(q) == len(d) else ""))
 if __name__ == "__main__":
     os.makedirs("sel", exist_ok=True)
     with ThreadPoolExecutor(NP) as ex:
         for K in (sys.argv[1:] or ["3", "2.5", "2", "4"]):
-            for L in (20, 22, 24):
+            for L in (20, 22, 24) if not TAG else (22, 24):   # TAG=x: K 3 again with the extended candidates
                 while not os.path.exists(f"c/L{L}_K{K}.txt"): time.sleep(20)
                 pick(ex, K, L)
             for lm in (14, 15, 16, 17, 18):
-                for L in (20, 22, 24): read(ex, K, L, lm)
+                for L in (20, 22, 24) if not TAG else (22, 24): read(ex, K, L, lm)
             say(f"PATHS K {K} complete")
     say("PATHS DONE")
