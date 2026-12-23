@@ -1,7 +1,7 @@
 {
- "id": "w475-auto27",
+ "id": "w475-auto27b",
  "owner": "w475",
- "run": "816209b1",
+ "run": "72828e52",
  "note": "AUTO coarse stage on the 27B from r13g05 (user OK, limit 1.5 card-h), then the judge reads",
  "class": "normal",
  "defaults": {
@@ -12,17 +12,14 @@
  },
  "steps": [
   {
-   "name": "same08",
-   "machine": "dad1",
-   "cwd": "/data/w475/auto27",
-   "vram_gb": 13,
-   "ram_gb": 8,
-   "minutes": 6,
-   "limit": 20,
-   "cmd": ". ./env.sh; python3 -W ignore tools/run_auto27.py dirs tools/test08.json && python3 -W ignore tools/run_auto27.py measure tools/test08.json && python3 tools/same08.py /data/w475/auto/out/fd0.json out08.json",
+   "name": "same2b",
+   "minutes": 10,
+   "limit": 13,
+   "vram_gb": 20,
    "outputs": [
-    "out08.json"
-   ]
+    "chk/same2b.json"
+   ],
+   "cmd": ". code/env.sh; mkdir -p chk; (PYTHONPATH=$W/old:/data/w395/pylib python3 -W ignore old/tools/run_auto.py /hero/q27/w464/root /hero/q27/w250/models/qwen35-2b slices/FIT2B chk/old --method fd --seed 0 --vram 24 --mask gen.u8 --set 'zones=[3]' --set dir_docs=24 --set lens_docs=12 --set fd_windows=16) && for s in new set27; do python3 -W ignore code/run_auto27.py dirs code/chk-$s.json && python3 -W ignore code/run_auto27.py measure code/chk-$s.json || exit 1; done && python3 code/same2b.py chk/old chk/new /hero/q27/w250/models/qwen35-2b/config.json /data/q27/models/qwen38-27b-bf16/config.json chk/new-w/card.jsonl chk/set27-w/card.jsonl chk/same2b.json /hero/q27/w464/root/model.safetensors"
   },
   {
    "name": "dirs",
@@ -32,7 +29,7 @@
    "resume": true,
    "tries": 1,
    "after": [
-    "same08"
+    "same2b"
    ]
   },
   {

@@ -27,3 +27,16 @@
 - **Pass:** typical JUDGE document below 0 with its 95 % interval below 0, and at least 0.4 % (one swj refit alone moves the 27B by ~0.2 %); p99.9 of the per-token KL not clearly worse (interval above 0); tools not worse: own-tools and own-agent, equal weight, ratio above 1.05 with the lower end above 1 = fail.
 - Below 0 but under 0.4 %: positive, too small to separate from the noise of a scale refit.
 - Reported next to it: pooled KL, top-1 agreement, p99, by text type, both tool packs apart, card time against the plan. One encode: a pass says nothing about other encodes yet.
+
+## Amendment, 12-23, before any 27B card time and before the check ran (lead's order)
+**Reason:** dad1 has been off the network since ~1:28 PM CT, so the 0.8B check (`same08`) can't run. It is replaced by a check on box2 with the 2B (`same2b`). Documents, arms, stop rules and verdict above stay; the 90 card-min count for the 27B steps only.
+
+**The check:** Qwen3.5-2B, w464's K 2.5 root; 100 documents of the stopped 2B loop's slice L (first 1,024 tokens, corrected mask), 24 for directions, 16 windows, 25 held back; no judge document of any slice. AUTO's coarse round, seed 0, three times:
+1. `old`: the whole-model code as committed for the 0.8B's runs (`2045ca2`);
+2. `new`: the layer-by-layer path with the same settings;
+3. `set27`: the new path with the 27B's settings (batches of 4,096, smaller head blocks, typical document). It must finish; its strengths are not compared, because the head blocks change the sampled curvature.
+
+**`old` and `new` agree when** the same ridge factor and step are chosen, every held-back KL is within 2e-5 relative, every slope within 0.1 % of the largest one, the written scales differ by at most 1 % of the edit (RMS) and none by more than 0.2 % (about two f16 steps), and the norm gains by at most one bf16 step (2^-7).
+**Memory:** what lies on the card is counted for the 2B and the 27B at the tightest points of a layer; if the 2B measures more than counted, the 27B's solve is scaled up by that factor. Limit 30.0 GiB for the direction pass and for the measuring. A broken limit stops the group before the 27B.
+
+**Changed in the tool with it (memory only, no result changes):** the taps of a layer are joined one linear at a time, and 16 instead of 9 GiB stay free for the solves on the 27B. My count for the plan was too low: a layer's taps are 7.4 GiB for each of the two models, so the first version could have reached about 32 GiB.
