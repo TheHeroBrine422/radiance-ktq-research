@@ -9,6 +9,7 @@ def test_registry_and_use():
     assert len(ids) == len(dict.fromkeys(ids)), "a document in two packs"
     with tempfile.TemporaryDirectory() as t:
         r, l = os.path.join(t, "r.json"), os.path.join(t, "l.jsonl")
+        reg["packs"]["own-tools-judge1"]["uses"] = []                 # the copy starts unread
         json.dump(reg, open(r, "w"))
         assert packs.note_use("own-tools-judge1", "w", "p", registry=r, ledger=l) == 1
         assert packs.note_use("own-tools-judge1", "w", "p", registry=r, ledger=l) == 2
