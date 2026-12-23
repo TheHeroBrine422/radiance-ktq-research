@@ -5,5 +5,5 @@
 4. After a read call `packs.note_use(NAME, who, purpose)` (first read writes the ledger lines); own-* packs are invalid for levels trained on w230's data (V1.1, FTR).
 5. Text: `packs.pack(NAME, text_dir, tokenizer=tk)` (xcorp-v1 dir, or w230's `teach230` dir for own-*); tests: `test_packs.py`, `test_template_mask.py`.
 
-**nemochonk (INDEX #494):** `nemo-tools-fit1` / `judge1` / `judge2` (50 / 50 / 31 turns written by nemochonk, one golden `box2:/hero/q27/w510/golden`, `d["i"]` = document index in it, every row scored; nemochonk only, never for the 27B).
-Read a container against it with `experiments/494-nemo-tool-packs/read510.sh RAD OUT.json` (2 cards, under labq; needs max-model-len 32768), then `floor510.py /hero/q27/w510 OUT.json.rows`.
+**nemochonk (INDEX #494):** `nemo-tools-fit1` (50, fit) / `judge1` (50) / `judge2` (31): turns written by nemochonk, one golden `box2:/hero/q27/w510/golden` (`gen.u8.model`: every row scored; `d["i"]` = document index). Nemochonk only, never for the 27B.
+Read with `experiments/494-nemo-tool-packs/read510.sh RAD OUT.json` (2 cards, under labq), then `floor510.py /hero/q27/w510 BASE.json.rows ARM.json.rows`; decide on judge1 + judge2. The noise floor is two weight perturbations (`pert510.sh`), not another chunk size.
