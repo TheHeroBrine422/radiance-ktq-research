@@ -1,0 +1,60 @@
+root old mask vs phase 1 read 0.0 KL new mask 0.204899925684688
+fd 0 new mask typ -8.06 [-8.40,-7.69] pooled -9.38 better 572/600 >1.5x 0 ex 0.00 pooled CI [-10.07,-8.71] | old typ -8.05 [-8.40,-7.68] pooled -9.38 better 572/600 >1.5x 1 ex 0.00 pooled CI [-10.07,-8.70]
+fd 1 new mask typ -7.67 [-8.03,-7.31] pooled -9.02 better 567/600 >1.5x 0 ex 0.00 pooled CI [-9.64,-8.39] | old typ -7.66 [-8.02,-7.30] pooled -9.01 better 567/600 >1.5x 1 ex 0.00 pooled CI [-9.64,-8.38]
+fd 2 new mask typ -7.77 [-8.15,-7.43] pooled -8.83 better 574/600 >1.5x 0 ex 0.00 pooled CI [-9.40,-8.24] | old typ -7.75 [-8.13,-7.42] pooled -8.82 better 575/600 >1.5x 0 ex 0.00 pooled CI [-9.39,-8.23]
+fd mean of 3 typ -7.82 [-8.19,-7.46] pooled -9.08 better 573/600 >1.5x 0 ex 0.00 old typ -7.81 [-8.17,-7.44] pooled -9.07 better 573/600 >1.5x 0 ex 0.00
+grad 0 new mask typ -7.01 [-7.33,-6.71] pooled -8.02 better 578/600 >1.5x 1 ex 0.00 pooled CI [-8.52,-7.51] | old typ -7.00 [-7.32,-6.71] pooled -8.02 better 579/600 >1.5x 1 ex 0.00 pooled CI [-8.51,-7.51]
+grad 1 new mask typ -6.90 [-7.22,-6.56] pooled -8.18 better 566/600 >1.5x 0 ex 0.00 pooled CI [-8.79,-7.57] | old typ -6.87 [-7.21,-6.54] pooled -8.17 better 564/600 >1.5x 0 ex 0.00 pooled CI [-8.78,-7.56]
+grad 2 new mask typ -7.37 [-7.72,-7.09] pooled -8.44 better 576/600 >1.5x 0 ex 0.00 pooled CI [-9.04,-7.86] | old typ -7.39 [-7.73,-7.10] pooled -8.44 better 576/600 >1.5x 0 ex 0.00 pooled CI [-9.04,-7.86]
+grad mean of 3 typ -7.09 [-7.40,-6.79] pooled -8.21 better 576/600 >1.5x 0 ex 0.00 old typ -7.07 [-7.38,-6.77] pooled -8.21 better 578/600 >1.5x 0 ex 0.00
+grad vs fd typ +0.83 [+0.75,+0.92] pooled +0.95 better 117/600 >1.5x 0 ex 0.00
+O1a-2 old mask vs root typ -8.80 [-9.14,-8.47] pooled -10.04 better 586/600 >1.5x 0 ex 0.00
+O1b-4 old mask vs root typ -9.20 [-9.54,-8.92] pooled -10.03 better 591/600 >1.5x 0 ex 0.00
+O1c-4 old mask vs root typ -8.42 [-8.72,-8.20] pooled -8.93 better 594/600 >1.5x 0 ex 0.00
+G-1 old mask vs root typ -4.40 [-4.69,-4.08] pooled -5.44 better 529/600 >1.5x 0 ex 0.00
+R-8 old mask vs root typ -2.94 [-3.12,-2.77] pooled -3.60 better 539/600 >1.5x 0 ex 0.00
+P1-2 old mask vs root typ -7.41 [-7.70,-7.10] pooled -8.57 better 574/600 >1.5x 0 ex 0.00
+L1b-4 old mask vs root typ -7.50 [-7.83,-7.19] pooled -8.64 better 580/600 >1.5x 0 ex 0.00
+F1b-5 old mask vs root typ -5.72 [-5.99,-5.44] pooled -6.19 better 568/600 >1.5x 0 ex 0.00
+O2b-1 old mask vs root typ -11.13 [-11.57,-10.72] pooled -12.30 better 581/600 >1.5x 0 ex 0.00
+O1 mean typ -8.80 [-9.08,-8.55] pooled -9.67 better 595/600 >1.5x 0 ex 0.00
+fd 0 vs G-1 typ -3.84 [-4.09,-3.61] pooled -4.16 better 548/600 >1.5x 0 ex 0.00 pooled CI [-4.50,-3.82]
+fd 1 vs G-1 typ -3.45 [-3.66,-3.24] pooled -3.78 better 536/600 >1.5x 0 ex 0.00 pooled CI [-4.08,-3.48]
+fd 2 vs G-1 typ -3.57 [-3.80,-3.37] pooled -3.57 better 542/600 >1.5x 0 ex 0.00 pooled CI [-3.85,-3.31]
+fd mean vs G-1 typ -3.62 [-3.86,-3.43] pooled -3.84 better 551/600 >1.5x 0 ex 0.00
+grad 0 vs G-1 typ -2.75 [-2.95,-2.55] pooled -2.73 better 518/600 >1.5x 0 ex 0.00 pooled CI [-2.99,-2.47]
+grad 1 vs G-1 typ -2.65 [-2.85,-2.43] pooled -2.89 better 516/600 >1.5x 0 ex 0.00 pooled CI [-3.17,-2.60]
+grad 2 vs G-1 typ -3.11 [-3.32,-2.92] pooled -3.18 better 534/600 >1.5x 0 ex 0.00 pooled CI [-3.45,-2.90]
+grad mean vs G-1 typ -2.84 [-3.04,-2.64] pooled -2.93 better 535/600 >1.5x 0 ex 0.00
+fd 0 vs O1a-2 typ +0.86 [+0.71,+1.04] pooled +0.74 better 196/600 >1.5x 0 ex 0.00 pooled CI [+0.54,+0.95]
+fd 1 vs O1a-2 typ +1.24 [+1.08,+1.40] pooled +1.15 better 151/600 >1.5x 0 ex 0.00 pooled CI [+0.86,+1.44]
+fd 2 vs O1a-2 typ +1.20 [+1.04,+1.35] pooled +1.36 better 149/600 >1.5x 0 ex 0.00 pooled CI [+1.10,+1.63]
+fd mean vs O1a-2 typ +1.11 [+0.98,+1.26] pooled +1.08 better 153/600 >1.5x 0 ex 0.00
+grad 0 vs O1a-2 typ +2.03 [+1.86,+2.17] pooled +2.25 better 79/600 >1.5x 0 ex 0.00 pooled CI [+1.94,+2.64]
+grad 1 vs O1a-2 typ +2.08 [+1.91,+2.25] pooled +2.08 better 85/600 >1.5x 0 ex 0.00 pooled CI [+1.82,+2.34]
+grad 2 vs O1a-2 typ +1.65 [+1.53,+1.82] pooled +1.78 better 102/600 >1.5x 0 ex 0.00 pooled CI [+1.57,+1.99]
+grad mean vs O1a-2 typ +1.93 [+1.80,+2.07] pooled +2.04 better 75/600 >1.5x 0 ex 0.00
+fd 0 vs P1-2 typ -0.73 [-0.87,-0.55] pooled -0.89 better 398/600 >1.5x 0 ex 0.00 pooled CI [-1.07,-0.69]
+fd 1 vs P1-2 typ -0.33 [-0.48,-0.17] pooled -0.49 better 354/600 >1.5x 0 ex 0.00 pooled CI [-0.73,-0.25]
+fd 2 vs P1-2 typ -0.43 [-0.60,-0.27] pooled -0.28 better 356/600 >1.5x 0 ex 0.00 pooled CI [-0.48,-0.06]
+fd mean vs P1-2 typ -0.48 [-0.63,-0.33] pooled -0.55 better 375/600 >1.5x 0 ex 0.00
+grad 0 vs P1-2 typ +0.41 [+0.26,+0.55] pooled +0.60 better 242/600 >1.5x 0 ex 0.00 pooled CI [+0.35,+0.93]
+grad 1 vs P1-2 typ +0.48 [+0.31,+0.64] pooled +0.43 better 254/600 >1.5x 0 ex 0.00 pooled CI [+0.23,+0.63]
+grad 2 vs P1-2 typ +0.06 [-0.11,+0.22] pooled +0.13 better 290/600 >1.5x 0 ex 0.00 pooled CI [-0.03,+0.30]
+grad mean vs P1-2 typ +0.33 [+0.18,+0.47] pooled +0.39 better 255/600 >1.5x 0 ex 0.00
+fd 0 vs L1b-4 typ -0.62 [-0.82,-0.40] pooled -0.81 better 362/600 >1.5x 0 ex 0.00 pooled CI [-1.11,-0.52]
+fd 1 vs L1b-4 typ -0.24 [-0.44,-0.04] pooled -0.41 better 334/600 >1.5x 1 ex 0.00 pooled CI [-0.75,-0.09]
+fd 2 vs L1b-4 typ -0.32 [-0.53,-0.14] pooled -0.20 better 337/600 >1.5x 0 ex 0.00 pooled CI [-0.51,+0.08]
+fd mean vs L1b-4 typ -0.40 [-0.60,-0.21] pooled -0.48 better 357/600 >1.5x 1 ex 0.00
+grad 0 vs L1b-4 typ +0.46 [+0.25,+0.66] pooled +0.67 better 262/600 >1.5x 1 ex 0.00 pooled CI [+0.35,+1.02]
+grad 1 vs L1b-4 typ +0.55 [+0.34,+0.76] pooled +0.51 better 251/600 >1.5x 1 ex 0.00 pooled CI [+0.22,+0.79]
+grad 2 vs L1b-4 typ +0.05 [-0.15,+0.22] pooled +0.21 better 299/600 >1.5x 0 ex 0.00 pooled CI [-0.05,+0.46]
+grad mean vs L1b-4 typ +0.35 [+0.16,+0.53] pooled +0.46 better 262/600 >1.5x 1 ex 0.00
+fd vs O1 arm typ +1.12 [+0.93,+1.33] pooled +0.66 better 187/600 >1.5x 0 ex 0.00
+Counter({np.str_('code'): 170, np.str_('web'): 133, np.str_('multilingual'): 83, np.str_('math'): 47, np.str_('chat'): 46, np.str_('qa'): 42, np.str_('encyclopedic'): 38, np.str_('tools'): 21, np.str_('books'): 11, np.str_('reasoning'): 4, np.str_('science'): 3, np.str_('legal'): 2})
+chat 46 fd typ -8.65 [-9.54,-7.63] pooled -8.32 better 45/46 >1.5x 0 ex 0.00 | grad typ -7.53 [-8.31,-6.70] pooled -7.37 better 45/46 >1.5x 0 ex 0.00 | O1a typ -9.13 [-10.17,-7.93] pooled -8.90 better 44/46 >1.5x 0 ex 0.00
+code 170 fd typ -5.37 [-5.92,-4.66] pooled -5.02 better 155/170 >1.5x 0 ex 0.00 | grad typ -4.74 [-5.21,-4.12] pooled -4.39 better 153/170 >1.5x 0 ex 0.00 | O1a typ -7.23 [-7.70,-6.53] pooled -6.65 better 164/170 >1.5x 0 ex 0.00
+general 229 fd typ -7.93 [-8.34,-7.44] pooled -8.34 better 226/229 >1.5x 0 ex 0.00 | grad typ -7.27 [-7.65,-6.85] pooled -7.58 better 229/229 >1.5x 0 ex 0.00 | O1a typ -8.72 [-9.09,-8.30] pooled -9.12 better 229/229 >1.5x 0 ex 0.00
+math 51 fd typ -9.02 [-9.94,-8.01] pooled -8.43 better 50/51 >1.5x 0 ex 0.00 | grad typ -8.13 [-8.98,-7.25] pooled -7.63 better 50/51 >1.5x 0 ex 0.00 | O1a typ -9.54 [-10.42,-8.67] pooled -9.16 better 51/51 >1.5x 0 ex 0.00
+multilingual 83 fd typ -12.01 [-12.72,-11.12] pooled -12.62 better 83/83 >1.5x 0 ex 0.00 | grad typ -10.90 [-11.51,-10.19] pooled -11.51 better 83/83 >1.5x 0 ex 0.00 | O1a typ -12.80 [-13.58,-11.87] pooled -13.68 better 83/83 >1.5x 0 ex 0.00
+tools 21 fd typ -4.64 [-7.75,+1.48] pooled -4.69 better 14/21 >1.5x 0 ex 0.00 | grad typ -5.37 [-7.98,-0.88] pooled -4.95 better 16/21 >1.5x 0 ex 0.00 | O1a typ -3.72 [-6.98,+0.56] pooled -4.39 better 15/21 >1.5x 0 ex 0.00
