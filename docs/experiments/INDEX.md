@@ -597,3 +597,4 @@ Next free number: **459**.
 | 489 | w504 HEPH mode of ktqar: the same loop, patches, lineages and database as for ktquant, with the HEPH encoder as target; w489's winners as first candidates | encoder / MoE / autoresearch | none | planned (after the usage reset 12-23) | 12-23 | — | — | — |
 | 490 | w505 one job queue for every GPU job of every worker: groups with one event at the end, several machines, outages, two-card steps | infrastructure | none | planned (after the usage reset 12-23) | 12-23 | — | — | — |
 | 491 | w506 where the tool-call KL sits by token class (27B, three maps) + first corpus packs: real tool calls per source with fixed roles | evaluation / corpora | none | running | 12-23 | — | — | — |
+| 492 | w507 27B LM head trained (KL, gradient only in the head) on the quantized 2.50 trunk's final states, then encoded; LR grids, curves, shrinkage, positive control | head / healing | none | running | 12-23 | — | — | — |
