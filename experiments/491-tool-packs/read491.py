@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""read491.py ARM (box2, card lock held by the caller, card = CARD): w460's t4read.py load path over klF + kl460T through pos491_inner.py -> reads/<ARM>/{eval-*.json,pos.npz}."""
+"""read491.py ARM [own] (box2, card held by the caller, card = CARD): w460's t4read.py load path through pos491_inner.py, over klF + kl460T -> reads/<ARM>, or with "own" over
+w230's model-written turns (own-tools.json / own-agent.json: golden document indices) -> reads-own/<ARM>; each gets eval-*.json and pos.npz."""
 import os, subprocess, sys, time
 Q = "/data/q27"; IN = f"{Q}/w214"; LV = f"{IN}/lv/2.50"; T = "/hero/q27/w506"; W = "/hero/q27/w460/w27"; CAL = f"{Q}/challenge/golden/calib"
 SETS = {"klF": f"{CAL}@{W}/slices/kl438F.json", "klT": f"{CAL}@{W}/slices/kl460T.json"}
-arm, card = sys.argv[1], os.environ["CARD"]; out = f"{T}/reads/{arm}"; level = f"{T}/arms/{arm}/trunk"; os.makedirs(out, exist_ok=True)
+arm, card = sys.argv[1], os.environ["CARD"]; own = sys.argv[2:] == ["own"]; out = f"{T}/reads{'-own' if own else ''}/{arm}"
+if own: SETS = {n: f"/hero/q27/queue/ext/gold/{g}@{T}/own-{n}.json" for n, g in (("tools", "tset2"), ("agent", "tset1"))}; level = f"{T}/arms{'-own' if own else ''}/{arm}/trunk"; os.makedirs(out, exist_ok=True)
 assert os.path.exists(f"{level}/q-L63.safetensors"), level
 cmd = [f"{Q}/venv/bin/python", f"{T}/pos491_inner.py", out, "--model", f"{Q}/models/qwen38-27b-bf16", "--level", level,
        "--chunks", f"@{IN}/chunks214.txt", "--calib", CAL, "--pools", f"{IN}/pools214.json", "--pool", "train214", "--genmask", f"{IN}/genmask",

@@ -17,10 +17,7 @@
 },
 "tokens": {
 "fit1": 90992,
-"judge1": 90151,
-"fit2": 90515,
-"judge2": 91182,
-"audit": 95438
+"judge1": 90151
 }
 },
 "when2call": {
@@ -33,29 +30,22 @@
 "decline": 1143
 },
 "tokens": {
-"fit1": 105495,
-"judge1": 105287,
-"fit2": 97506,
-"judge2": 103032,
-"audit": 103979
+"foreign": 105495
 }
 },
 "hermes": {
 "total": 479,
 "used": 302,
 "kept": 177,
-"pack_size": 35,
+"pack_size": 70,
 "labels": {
 "several": 93,
 "decline": 3,
 "call": 81
 },
 "tokens": {
-"fit1": 60745,
-"judge1": 59796,
-"fit2": 63351,
-"judge2": 56538,
-"audit": 52697
+"fit1": 120541,
+"judge1": 119889
 }
 },
 "agentic": {
@@ -73,6 +63,61 @@
 "judge2": 1563820,
 "audit": 1539068
 }
+},
+"own-agent": {
+"candidates": 641,
+"near-copies": 265,
+"session groups": 122
+},
+"own-tools": {
+"candidates": 229,
+"near-copies or repeats": 130,
+"labels": {
+"decline": 42,
+"call": 57
+}
+},
+"own-agent-fit1": {
+"turns": 149,
+"sessions": 67,
+"tokens": 1667379,
+"scored": 34267,
+"calls": 149
+},
+"own-agent-judge1": {
+"turns": 100,
+"sessions": 54,
+"tokens": 1087962,
+"scored": 28313,
+"calls": 99
+},
+"own-agent-judge2": {
+"turns": 110,
+"sessions": 47,
+"tokens": 1197885,
+"scored": 27757,
+"calls": 110
+},
+"own-agent-reserve": {
+"turns": 17,
+"sessions": 9,
+"tokens": 172190,
+"scored": 8253,
+"calls": 16
+},
+"own-tools-fit1": {
+"turns": 50,
+"sessions": 50,
+"tokens": 41962,
+"scored": 11256,
+"calls": 29
+},
+"own-tools-judge1": {
+"turns": 49,
+"sessions": 49,
+"tokens": 41353,
+"scored": 11197,
+"calls": 28
 }
 },
 "packs": {
@@ -2790,9 +2835,9 @@
 ],
 "uses": []
 },
-"glaive-fit2": {
+"glaive-reserve": {
 "source": "glaive",
-"role": "fit",
+"role": "reserve",
 "docs": [
 {
 "id": "xcorp-glaive-fc-v2-002721",
@@ -4143,14 +4188,7 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 2
-}
-],
-"uses": []
 },
-"glaive-judge2": {
-"source": "glaive",
-"role": "judge",
-"docs": [
 {
 "id": "xcorp-glaive-fc-v2-001264",
 "sha": "723d69874bf9c946",
@@ -5500,14 +5538,7 @@
 "answer_after_result": true,
 "turns": 4,
 "call_turns": 1
-}
-],
-"uses": []
 },
-"glaive-audit": {
-"source": "glaive",
-"role": "audit",
-"docs": [
 {
 "id": "xcorp-glaive-fc-v2-001687",
 "sha": "26b428ccadb6548e",
@@ -6857,14 +6888,7 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 0
-}
-],
-"uses": []
 },
-"glaive-reserve": {
-"source": "glaive",
-"role": "reserve",
-"docs": [
 {
 "id": "xcorp-glaive-fc-v2-000236",
 "sha": "a90ff1f42fbcb83d",
@@ -13177,9 +13201,9 @@
 ],
 "uses": []
 },
-"when2call-fit1": {
+"when2call-foreign": {
 "source": "when2call",
-"role": "fit",
+"role": "foreign",
 "docs": [
 {
 "id": "xcorp-when2call-000959",
@@ -14534,9 +14558,9 @@
 ],
 "uses": []
 },
-"when2call-judge1": {
+"when2call-reserve": {
 "source": "when2call",
-"role": "judge",
+"role": "foreign",
 "docs": [
 {
 "id": "xcorp-when2call-000656",
@@ -15887,14 +15911,7 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 0
-}
-],
-"uses": []
 },
-"when2call-fit2": {
-"source": "when2call",
-"role": "fit",
-"docs": [
 {
 "id": "xcorp-when2call-000780",
 "sha": "2f9a7b51e3b3c4e3",
@@ -17244,14 +17261,7 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 0
-}
-],
-"uses": []
 },
-"when2call-judge2": {
-"source": "when2call",
-"role": "judge",
-"docs": [
 {
 "id": "xcorp-when2call-001547",
 "sha": "0f66566cac573dc8",
@@ -18601,14 +18611,7 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 0
-}
-],
-"uses": []
 },
-"when2call-audit": {
-"source": "when2call",
-"role": "audit",
-"docs": [
 {
 "id": "xcorp-when2call-000829",
 "sha": "570e0127537240d7",
@@ -19958,14 +19961,7 @@
 "answer_after_result": false,
 "turns": 1,
 "call_turns": 0
-}
-],
-"uses": []
 },
-"when2call-reserve": {
-"source": "when2call",
-"role": "reserve",
-"docs": [
 {
 "id": "xcorp-when2call-001214",
 "sha": "9ddacae3112ba224",
@@ -23824,14 +23820,7 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1
-}
-],
-"uses": []
 },
-"hermes-judge1": {
-"source": "hermes",
-"role": "judge",
-"docs": [
 {
 "id": "xcorp-hermes-fc-000243",
 "sha": "f1f35ae021a94fb5",
@@ -24150,9 +24139,9 @@
 ],
 "uses": []
 },
-"hermes-fit2": {
+"hermes-judge1": {
 "source": "hermes",
-"role": "fit",
+"role": "judge",
 "docs": [
 {
 "id": "xcorp-hermes-fc-000136",
@@ -24468,14 +24457,7 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1
-}
-],
-"uses": []
 },
-"hermes-judge2": {
-"source": "hermes",
-"role": "judge",
-"docs": [
 {
 "id": "xcorp-hermes-fc-000298",
 "sha": "70e7a7be74940445",
@@ -24794,9 +24776,9 @@
 ],
 "uses": []
 },
-"hermes-audit": {
+"hermes-reserve": {
 "source": "hermes",
-"role": "audit",
+"role": "reserve",
 "docs": [
 {
 "id": "xcorp-hermes-fc-000065",
@@ -25112,14 +25094,7 @@
 "answer_after_result": true,
 "turns": 2,
 "call_turns": 1
-}
-],
-"uses": []
 },
-"hermes-reserve": {
-"source": "hermes",
-"role": "reserve",
-"docs": [
 {
 "id": "xcorp-hermes-fc-000343",
 "sha": "c220cbf6437bb15b",
@@ -27177,6 +27152,5285 @@
 "answer_after_result": false,
 "turns": 49,
 "call_turns": 49
+}
+],
+"uses": []
+},
+"own-agent-fit1": {
+"note": "model-written turns (IQ6R-V4), w230 teacher data: trained V1.1 and FTR runs, so invalid for levels trained on it; fine for V1 / encoder tests",
+"source": "own-agent",
+"role": "fit",
+"corpus": "w230-tset1",
+"docs": [
+{
+"id": "tset1:1209",
+"golden": "tset1",
+"i": 1209,
+"sha": "acfd5ffe438397b6",
+"tokens": 12206,
+"rows": 97,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000062"
+},
+{
+"id": "tset1:1333",
+"golden": "tset1",
+"i": 1333,
+"sha": "5827a0ad7fdf80ae",
+"tokens": 7673,
+"rows": 73,
+"ref": "call",
+"setting": "off",
+"session": "agent--armand0e__claude-fable-5-claude-code|32c96eea-ab6f-4268-9f48-60fb2c8838e7.jsonl"
+},
+{
+"id": "tset1:1292",
+"golden": "tset1",
+"i": 1292,
+"sha": "5c0c57f93b454a3b",
+"tokens": 8772,
+"rows": 182,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000062"
+},
+{
+"id": "tset1:1344",
+"golden": "tset1",
+"i": 1344,
+"sha": "1cc5797b252a7d69",
+"tokens": 10256,
+"rows": 137,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000037"
+},
+{
+"id": "tset1:1299",
+"golden": "tset1",
+"i": 1299,
+"sha": "f79d175083b51136",
+"tokens": 7817,
+"rows": 191,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-rebench-openhands|None"
+},
+{
+"id": "tset1:1442",
+"golden": "tset1",
+"i": 1442,
+"sha": "19ecc6a05d4de99d",
+"tokens": 9404,
+"rows": 50,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-rebench-openhands|None"
+},
+{
+"id": "tset1:1288",
+"golden": "tset1",
+"i": 1288,
+"sha": "af37f05be052b821",
+"tokens": 10597,
+"rows": 141,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000064"
+},
+{
+"id": "tset1:1010",
+"golden": "tset1",
+"i": 1010,
+"sha": "4aa494872d53f8d0",
+"tokens": 14921,
+"rows": 133,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000009"
+},
+{
+"id": "tset1:1295",
+"golden": "tset1",
+"i": 1295,
+"sha": "17940f1f6900605c",
+"tokens": 11589,
+"rows": 90,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000052"
+},
+{
+"id": "tset1:1296",
+"golden": "tset1",
+"i": 1296,
+"sha": "303a18280cb5b72a",
+"tokens": 11762,
+"rows": 104,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000052"
+},
+{
+"id": "tset1:933",
+"golden": "tset1",
+"i": 933,
+"sha": "3dc0e0664ed8665e",
+"tokens": 15362,
+"rows": 94,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-rebench-openhands|None"
+},
+{
+"id": "tset1:1612",
+"golden": "tset1",
+"i": 1612,
+"sha": "a71cd0f0a7a29932",
+"tokens": 8328,
+"rows": 105,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000096"
+},
+{
+"id": "tset1:1161",
+"golden": "tset1",
+"i": 1161,
+"sha": "c290383a425a8f6e",
+"tokens": 7793,
+"rows": 124,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000081"
+},
+{
+"id": "tset1:1374",
+"golden": "tset1",
+"i": 1374,
+"sha": "ec9b6b3a0b95e2c5",
+"tokens": 4973,
+"rows": 114,
+"ref": "call",
+"setting": "off",
+"session": "agent--AlinCiocan__fable-5-claude-code-traces|c060ab18-7eac-4c01-8942-9a8384f47470.jsonl"
+},
+{
+"id": "tset1:1575",
+"golden": "tset1",
+"i": 1575,
+"sha": "b9d83cff44adab26",
+"tokens": 13259,
+"rows": 84,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-rebench-openhands|None"
+},
+{
+"id": "tset1:907",
+"golden": "tset1",
+"i": 907,
+"sha": "e11d7631a2abc0a4",
+"tokens": 15685,
+"rows": 73,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-rebench-openhands|None"
+},
+{
+"id": "tset1:928",
+"golden": "tset1",
+"i": 928,
+"sha": "6ac7179827a3c95e",
+"tokens": 13751,
+"rows": 112,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pinet-sessions|2026-05-18T19-58-10-074Z_019e3caa-d89a-7ae7-b748-b06e8914411e.jsonl"
+},
+{
+"id": "tset1:1250",
+"golden": "tset1",
+"i": 1250,
+"sha": "aee5db5ee18d4312",
+"tokens": 13085,
+"rows": 290,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000035"
+},
+{
+"id": "tset1:1130",
+"golden": "tset1",
+"i": 1130,
+"sha": "ec5009382045ebe9",
+"tokens": 14955,
+"rows": 70,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000005"
+},
+{
+"id": "tset1:1017",
+"golden": "tset1",
+"i": 1017,
+"sha": "f3b4c8c1e8fa77a7",
+"tokens": 15345,
+"rows": 116,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000097"
+},
+{
+"id": "tset1:904",
+"golden": "tset1",
+"i": 904,
+"sha": "9b76a03620b23ba4",
+"tokens": 13680,
+"rows": 94,
+"ref": "call",
+"setting": "off",
+"session": "agent--championswimmer__pi-coding-sessions|2026-04-01T01-47-11-916Z_b4444486-6c05-4648-80fd-666b2138fe3a.jsonl"
+},
+{
+"id": "tset1:1184",
+"golden": "tset1",
+"i": 1184,
+"sha": "9dbff585b10df83d",
+"tokens": 11292,
+"rows": 95,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000050"
+},
+{
+"id": "tset1:1232",
+"golden": "tset1",
+"i": 1232,
+"sha": "266b606d290a61ec",
+"tokens": 11544,
+"rows": 53,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-rebench-openhands|None"
+},
+{
+"id": "tset1:1265",
+"golden": "tset1",
+"i": 1265,
+"sha": "8176950ea1c60150",
+"tokens": 7930,
+"rows": 594,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000070"
+},
+{
+"id": "tset1:1213",
+"golden": "tset1",
+"i": 1213,
+"sha": "bb4959d8bd3f472e",
+"tokens": 8833,
+"rows": 76,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000107"
+},
+{
+"id": "tset1:1356",
+"golden": "tset1",
+"i": 1356,
+"sha": "a2d64a36ed2d498a",
+"tokens": 8970,
+"rows": 73,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000011"
+},
+{
+"id": "tset1:1241",
+"golden": "tset1",
+"i": 1241,
+"sha": "82e1db2fd8d35f5f",
+"tokens": 12827,
+"rows": 66,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-rebench-openhands|None"
+},
+{
+"id": "tset1:1260",
+"golden": "tset1",
+"i": 1260,
+"sha": "33bcd89679494bab",
+"tokens": 8500,
+"rows": 80,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000099"
+},
+{
+"id": "tset1:875",
+"golden": "tset1",
+"i": 875,
+"sha": "0155798a66e684c6",
+"tokens": 14289,
+"rows": 127,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000071"
+},
+{
+"id": "tset1:1128",
+"golden": "tset1",
+"i": 1128,
+"sha": "b2a444252af25cea",
+"tokens": 15962,
+"rows": 77,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000092"
+},
+{
+"id": "tset1:1366",
+"golden": "tset1",
+"i": 1366,
+"sha": "1809e7f1bf7f2ff5",
+"tokens": 9124,
+"rows": 51,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-rebench-openhands|None"
+},
+{
+"id": "tset1:906",
+"golden": "tset1",
+"i": 906,
+"sha": "b5fd0a3139c76c0f",
+"tokens": 15546,
+"rows": 65,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-rebench-openhands|None"
+},
+{
+"id": "tset1:1420",
+"golden": "tset1",
+"i": 1420,
+"sha": "a1da4f92a13c9b50",
+"tokens": 7879,
+"rows": 69,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000007"
+},
+{
+"id": "tset1:1221",
+"golden": "tset1",
+"i": 1221,
+"sha": "2f9292f809b07750",
+"tokens": 7971,
+"rows": 282,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000014"
+},
+{
+"id": "tset1:1303",
+"golden": "tset1",
+"i": 1303,
+"sha": "f75835cf59bbff72",
+"tokens": 9436,
+"rows": 71,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000040"
+},
+{
+"id": "tset1:1544",
+"golden": "tset1",
+"i": 1544,
+"sha": "2ef5d3ebaba4f81a",
+"tokens": 7440,
+"rows": 117,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-mono-sessions|2026-07-25T12-13-53-269Z_019f9932-38f5-7cb9-835c-5511f7e8a937.jsonl"
+},
+{
+"id": "tset1:1171",
+"golden": "tset1",
+"i": 1171,
+"sha": "551d26fb374d42f4",
+"tokens": 10048,
+"rows": 65,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000033"
+},
+{
+"id": "tset1:1081",
+"golden": "tset1",
+"i": 1081,
+"sha": "0dfeba2d75348353",
+"tokens": 14018,
+"rows": 111,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000085"
+},
+{
+"id": "tset1:1458",
+"golden": "tset1",
+"i": 1458,
+"sha": "58f66f5d0fa489b8",
+"tokens": 5875,
+"rows": 186,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000011"
+},
+{
+"id": "tset1:1424",
+"golden": "tset1",
+"i": 1424,
+"sha": "5dd1e5841f7c125f",
+"tokens": 10871,
+"rows": 142,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000003"
+},
+{
+"id": "tset1:1225",
+"golden": "tset1",
+"i": 1225,
+"sha": "967af9e68ae303e9",
+"tokens": 11880,
+"rows": 314,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pinet-sessions|2026-05-18T19-58-10-074Z_019e3caa-d89a-7ae7-b748-b06e8914411e.jsonl"
+},
+{
+"id": "tset1:1256",
+"golden": "tset1",
+"i": 1256,
+"sha": "9f62c280c4dcfccb",
+"tokens": 9125,
+"rows": 116,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000047"
+},
+{
+"id": "tset1:1606",
+"golden": "tset1",
+"i": 1606,
+"sha": "1e4814e63946fef2",
+"tokens": 8625,
+"rows": 117,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000045"
+},
+{
+"id": "tset1:1423",
+"golden": "tset1",
+"i": 1423,
+"sha": "7eb9dc074f7a8458",
+"tokens": 9583,
+"rows": 125,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000003"
+},
+{
+"id": "tset1:1222",
+"golden": "tset1",
+"i": 1222,
+"sha": "345807b19b42cf8b",
+"tokens": 8210,
+"rows": 79,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000014"
+},
+{
+"id": "tset1:1432",
+"golden": "tset1",
+"i": 1432,
+"sha": "5a8acd562f2e69ff",
+"tokens": 7782,
+"rows": 111,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-rebench-openhands|None"
+},
+{
+"id": "tset1:1172",
+"golden": "tset1",
+"i": 1172,
+"sha": "84327753ffcc53c1",
+"tokens": 10696,
+"rows": 105,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000033"
+},
+{
+"id": "tset1:970",
+"golden": "tset1",
+"i": 970,
+"sha": "dc2f5fe4b3a1b1ba",
+"tokens": 14915,
+"rows": 97,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000018"
+},
+{
+"id": "tset1:884",
+"golden": "tset1",
+"i": 884,
+"sha": "c9660e5874e0ad0e",
+"tokens": 15193,
+"rows": 185,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-nemotron-swe-000043"
+},
+{
+"id": "tset1:1214",
+"golden": "tset1",
+"i": 1214,
+"sha": "038297eee2f10976",
+"tokens": 10039,
+"rows": 103,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000107"
+},
+{
+"id": "tset1:1185",
+"golden": "tset1",
+"i": 1185,
+"sha": "5fa43b16e42facf4",
+"tokens": 11518,
+"rows": 91,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000050"
+},
+{
+"id": "tset1:1069",
+"golden": "tset1",
+"i": 1069,
+"sha": "83cecd67358c9dd6",
+"tokens": 16494,
+"rows": 116,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000049"
+},
+{
+"id": "tset1:1607",
+"golden": "tset1",
+"i": 1607,
+"sha": "bf927c46d1c5707b",
+"tokens": 9451,
+"rows": 89,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000045"
+},
+{
+"id": "tset1:1106",
+"golden": "tset1",
+"i": 1106,
+"sha": "cf9b7cb26b992ba2",
+"tokens": 13970,
+"rows": 62,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-rebench-openhands|None"
+},
+{
+"id": "tset1:1457",
+"golden": "tset1",
+"i": 1457,
+"sha": "620a60d832fbdc97",
+"tokens": 4364,
+"rows": 117,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000011"
+},
+{
+"id": "tset1:1548",
+"golden": "tset1",
+"i": 1548,
+"sha": "0a069d6603120e8e",
+"tokens": 8460,
+"rows": 146,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000077"
+},
+{
+"id": "tset1:1230",
+"golden": "tset1",
+"i": 1230,
+"sha": "1bf048b12a029ce6",
+"tokens": 12701,
+"rows": 109,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000105"
+},
+{
+"id": "tset1:1169",
+"golden": "tset1",
+"i": 1169,
+"sha": "d73f81872b0e47f7",
+"tokens": 8791,
+"rows": 64,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000087"
+},
+{
+"id": "tset1:1367",
+"golden": "tset1",
+"i": 1367,
+"sha": "3a5e5aacf4c4c2c3",
+"tokens": 9253,
+"rows": 51,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-rebench-openhands|None"
+},
+{
+"id": "tset1:1477",
+"golden": "tset1",
+"i": 1477,
+"sha": "ed1df98c178dced8",
+"tokens": 4431,
+"rows": 131,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000101"
+},
+{
+"id": "tset1:1588",
+"golden": "tset1",
+"i": 1588,
+"sha": "e018a75cc93476ac",
+"tokens": 9442,
+"rows": 143,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000054"
+},
+{
+"id": "tset1:1286",
+"golden": "tset1",
+"i": 1286,
+"sha": "c949602169d8f3e2",
+"tokens": 8200,
+"rows": 61,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000008"
+},
+{
+"id": "tset1:1131",
+"golden": "tset1",
+"i": 1131,
+"sha": "770a7551cd73ca5f",
+"tokens": 15210,
+"rows": 98,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000005"
+},
+{
+"id": "tset1:897",
+"golden": "tset1",
+"i": 897,
+"sha": "8bc5583516795dd8",
+"tokens": 14730,
+"rows": 56,
+"ref": "call",
+"setting": "off",
+"session": "agent--trace-commons__agent-traces|860618e1-0cf6-43c6-81cf-fe67123082ba.jsonl"
+},
+{
+"id": "tset1:939",
+"golden": "tset1",
+"i": 939,
+"sha": "58173e7d0a1c730a",
+"tokens": 13732,
+"rows": 186,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000035"
+},
+{
+"id": "tset1:1453",
+"golden": "tset1",
+"i": 1453,
+"sha": "3d4947ae496b7288",
+"tokens": 12249,
+"rows": 91,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000002"
+},
+{
+"id": "tset1:1129",
+"golden": "tset1",
+"i": 1129,
+"sha": "f5229865aeba6d0c",
+"tokens": 16132,
+"rows": 72,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000092"
+},
+{
+"id": "tset1:1538",
+"golden": "tset1",
+"i": 1538,
+"sha": "31e574a959e65d43",
+"tokens": 4619,
+"rows": 163,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000100"
+},
+{
+"id": "tset1:1508",
+"golden": "tset1",
+"i": 1508,
+"sha": "8f5d1535a7097dd7",
+"tokens": 8310,
+"rows": 560,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-rebench-openhands|None"
+},
+{
+"id": "tset1:1207",
+"golden": "tset1",
+"i": 1207,
+"sha": "5b3f14ca64d91475",
+"tokens": 11217,
+"rows": 115,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000100"
+},
+{
+"id": "tset1:964",
+"golden": "tset1",
+"i": 964,
+"sha": "b9e15a79e9418d16",
+"tokens": 14228,
+"rows": 154,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000040"
+},
+{
+"id": "tset1:1613",
+"golden": "tset1",
+"i": 1613,
+"sha": "9692fac7eed83421",
+"tokens": 9052,
+"rows": 75,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000096"
+},
+{
+"id": "tset1:1539",
+"golden": "tset1",
+"i": 1539,
+"sha": "a4bf609daa760018",
+"tokens": 10328,
+"rows": 96,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000100"
+},
+{
+"id": "tset1:1102",
+"golden": "tset1",
+"i": 1102,
+"sha": "61b4cf77b0548f25",
+"tokens": 15581,
+"rows": 89,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000111"
+},
+{
+"id": "tset1:1320",
+"golden": "tset1",
+"i": 1320,
+"sha": "bb559fea26cb1aa8",
+"tokens": 13074,
+"rows": 325,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000063"
+},
+{
+"id": "tset1:1045",
+"golden": "tset1",
+"i": 1045,
+"sha": "b936b1b92cbb5310",
+"tokens": 15227,
+"rows": 99,
+"ref": "call",
+"setting": "off",
+"session": "agent--armand0e__claude-fable-5-claude-code|539c47c6-0b8c-40ff-8947-bf3ebb30900a.jsonl"
+},
+{
+"id": "tset1:1134",
+"golden": "tset1",
+"i": 1134,
+"sha": "d8224b72cd7504f6",
+"tokens": 14757,
+"rows": 94,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000091"
+},
+{
+"id": "tset1:1240",
+"golden": "tset1",
+"i": 1240,
+"sha": "86807429e6e719d2",
+"tokens": 9212,
+"rows": 73,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-rebench-openhands|None"
+},
+{
+"id": "tset1:1431",
+"golden": "tset1",
+"i": 1431,
+"sha": "7ef39db406e03d2c",
+"tokens": 7323,
+"rows": 131,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-rebench-openhands|None"
+},
+{
+"id": "tset1:1283",
+"golden": "tset1",
+"i": 1283,
+"sha": "553353aee555d515",
+"tokens": 7755,
+"rows": 64,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000106"
+},
+{
+"id": "tset1:1368",
+"golden": "tset1",
+"i": 1368,
+"sha": "e8f50c6fe8163ca7",
+"tokens": 8476,
+"rows": 86,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000075"
+},
+{
+"id": "tset1:1345",
+"golden": "tset1",
+"i": 1345,
+"sha": "f0f09633b924f47e",
+"tokens": 10407,
+"rows": 117,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000037"
+},
+{
+"id": "tset1:1170",
+"golden": "tset1",
+"i": 1170,
+"sha": "cba6922e120c6d28",
+"tokens": 9511,
+"rows": 134,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000087"
+},
+{
+"id": "tset1:1018",
+"golden": "tset1",
+"i": 1018,
+"sha": "258a77cce269bc25",
+"tokens": 16170,
+"rows": 79,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000097"
+},
+{
+"id": "tset1:1501",
+"golden": "tset1",
+"i": 1501,
+"sha": "8e1bde3d3d01ed5b",
+"tokens": 7796,
+"rows": 116,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000088"
+},
+{
+"id": "tset1:1029",
+"golden": "tset1",
+"i": 1029,
+"sha": "6503f77c7be6197d",
+"tokens": 16884,
+"rows": 1237,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-nemotron-swe-000026"
+},
+{
+"id": "tset1:1419",
+"golden": "tset1",
+"i": 1419,
+"sha": "2a003e6514507141",
+"tokens": 7707,
+"rows": 343,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000007"
+},
+{
+"id": "tset1:1068",
+"golden": "tset1",
+"i": 1068,
+"sha": "cd363569ebe23b4d",
+"tokens": 16259,
+"rows": 93,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000049"
+},
+{
+"id": "tset1:1351",
+"golden": "tset1",
+"i": 1351,
+"sha": "dda75401ebcf4b30",
+"tokens": 7844,
+"rows": 146,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000103"
+},
+{
+"id": "tset1:1369",
+"golden": "tset1",
+"i": 1369,
+"sha": "c1002229f1ce1beb",
+"tokens": 10860,
+"rows": 81,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000075"
+},
+{
+"id": "tset1:1300",
+"golden": "tset1",
+"i": 1300,
+"sha": "a3e27fc60b9b3e75",
+"tokens": 8311,
+"rows": 51,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-rebench-openhands|None"
+},
+{
+"id": "tset1:1285",
+"golden": "tset1",
+"i": 1285,
+"sha": "e63b0fee017991af",
+"tokens": 7944,
+"rows": 292,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000008"
+},
+{
+"id": "tset1:1183",
+"golden": "tset1",
+"i": 1183,
+"sha": "8a7449af2509c566",
+"tokens": 9284,
+"rows": 151,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000059"
+},
+{
+"id": "tset1:1545",
+"golden": "tset1",
+"i": 1545,
+"sha": "71baa221ced243b8",
+"tokens": 9140,
+"rows": 112,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-mono-sessions|2026-07-25T12-13-53-269Z_019f9932-38f5-7cb9-835c-5511f7e8a937.jsonl"
+},
+{
+"id": "tset1:1350",
+"golden": "tset1",
+"i": 1350,
+"sha": "a6cfe74988841cf7",
+"tokens": 7543,
+"rows": 167,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000103"
+},
+{
+"id": "tset1:1141",
+"golden": "tset1",
+"i": 1141,
+"sha": "e3826f8af27061ee",
+"tokens": 14640,
+"rows": 144,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000039"
+},
+{
+"id": "tset1:1021",
+"golden": "tset1",
+"i": 1021,
+"sha": "a9ccbdc12a1b29a6",
+"tokens": 14026,
+"rows": 156,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000010"
+},
+{
+"id": "tset1:1602",
+"golden": "tset1",
+"i": 1602,
+"sha": "af77565a87d8f5ba",
+"tokens": 7903,
+"rows": 72,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000031"
+},
+{
+"id": "tset1:1383",
+"golden": "tset1",
+"i": 1383,
+"sha": "071cfe40dc1de5b1",
+"tokens": 13527,
+"rows": 70,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000010"
+},
+{
+"id": "tset1:1133",
+"golden": "tset1",
+"i": 1133,
+"sha": "4b1f6cfd377713d7",
+"tokens": 14323,
+"rows": 70,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000091"
+},
+{
+"id": "tset1:1499",
+"golden": "tset1",
+"i": 1499,
+"sha": "4728ef800c8aeede",
+"tokens": 13392,
+"rows": 168,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000085"
+},
+{
+"id": "tset1:1229",
+"golden": "tset1",
+"i": 1229,
+"sha": "eeb45d19d3325293",
+"tokens": 12529,
+"rows": 87,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000105"
+},
+{
+"id": "tset1:1049",
+"golden": "tset1",
+"i": 1049,
+"sha": "0b89bea6f72e7af1",
+"tokens": 14601,
+"rows": 74,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000041"
+},
+{
+"id": "tset1:1103",
+"golden": "tset1",
+"i": 1103,
+"sha": "95ac2a54798280ca",
+"tokens": 15886,
+"rows": 125,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000111"
+},
+{
+"id": "tset1:903",
+"golden": "tset1",
+"i": 903,
+"sha": "a6b5956221b39dbb",
+"tokens": 13633,
+"rows": 92,
+"ref": "call",
+"setting": "off",
+"session": "agent--championswimmer__pi-coding-sessions|2026-04-01T01-47-11-916Z_b4444486-6c05-4648-80fd-666b2138fe3a.jsonl"
+},
+{
+"id": "tset1:1107",
+"golden": "tset1",
+"i": 1107,
+"sha": "d92e266593c32d76",
+"tokens": 15217,
+"rows": 54,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-rebench-openhands|None"
+},
+{
+"id": "tset1:874",
+"golden": "tset1",
+"i": 874,
+"sha": "c91a2faf9782db62",
+"tokens": 14120,
+"rows": 97,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000071"
+},
+{
+"id": "tset1:1332",
+"golden": "tset1",
+"i": 1332,
+"sha": "d1e4a57f367d3c8d",
+"tokens": 7381,
+"rows": 30,
+"ref": "call",
+"setting": "off",
+"session": "agent--armand0e__claude-fable-5-claude-code|32c96eea-ab6f-4268-9f48-60fb2c8838e7.jsonl"
+},
+{
+"id": "tset1:1293",
+"golden": "tset1",
+"i": 1293,
+"sha": "690c10197ed0d8d8",
+"tokens": 6799,
+"rows": 103,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000013"
+},
+{
+"id": "tset1:1382",
+"golden": "tset1",
+"i": 1382,
+"sha": "ec68d161311e9dfd",
+"tokens": 6806,
+"rows": 43,
+"ref": "call",
+"setting": "off",
+"session": "agent--trace-commons__agent-traces|3be5ba0c-62b2-4645-8589-9216be0c10d8.jsonl"
+},
+{
+"id": "tset1:980",
+"golden": "tset1",
+"i": 980,
+"sha": "73786519f2db991d",
+"tokens": 15934,
+"rows": 63,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-rebench-openhands|None"
+},
+{
+"id": "tset1:1603",
+"golden": "tset1",
+"i": 1603,
+"sha": "fabe60b0b3728a48",
+"tokens": 8690,
+"rows": 121,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000031"
+},
+{
+"id": "tset1:1589",
+"golden": "tset1",
+"i": 1589,
+"sha": "0bef4e16f7c7f5d4",
+"tokens": 10688,
+"rows": 98,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000054"
+},
+{
+"id": "tset1:1319",
+"golden": "tset1",
+"i": 1319,
+"sha": "8206be2326c5ccfc",
+"tokens": 12030,
+"rows": 45,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-rebench-openhands|None"
+},
+{
+"id": "tset1:1088",
+"golden": "tset1",
+"i": 1088,
+"sha": "e040d9d4a4c74a45",
+"tokens": 16149,
+"rows": 74,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000113"
+},
+{
+"id": "tset1:1182",
+"golden": "tset1",
+"i": 1182,
+"sha": "aade91096a563a77",
+"tokens": 7973,
+"rows": 89,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000059"
+},
+{
+"id": "tset1:1381",
+"golden": "tset1",
+"i": 1381,
+"sha": "f6a295c995aac2be",
+"tokens": 6350,
+"rows": 43,
+"ref": "call",
+"setting": "off",
+"session": "agent--trace-commons__agent-traces|3be5ba0c-62b2-4645-8589-9216be0c10d8.jsonl"
+},
+{
+"id": "tset1:1452",
+"golden": "tset1",
+"i": 1452,
+"sha": "d9753ebeb30947e7",
+"tokens": 11628,
+"rows": 84,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000002"
+},
+{
+"id": "tset1:1208",
+"golden": "tset1",
+"i": 1208,
+"sha": "2c9799bab935bd54",
+"tokens": 11894,
+"rows": 108,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000062"
+},
+{
+"id": "tset1:1478",
+"golden": "tset1",
+"i": 1478,
+"sha": "9523d22ff93fbec6",
+"tokens": 7348,
+"rows": 142,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000101"
+},
+{
+"id": "tset1:1287",
+"golden": "tset1",
+"i": 1287,
+"sha": "03db72a2c0b525bd",
+"tokens": 8669,
+"rows": 84,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000064"
+},
+{
+"id": "tset1:1044",
+"golden": "tset1",
+"i": 1044,
+"sha": "31c1cb9953349c10",
+"tokens": 14972,
+"rows": 67,
+"ref": "call",
+"setting": "off",
+"session": "agent--armand0e__claude-fable-5-claude-code|539c47c6-0b8c-40ff-8947-bf3ebb30900a.jsonl"
+},
+{
+"id": "tset1:1318",
+"golden": "tset1",
+"i": 1318,
+"sha": "dba04a4c29e7179d",
+"tokens": 11342,
+"rows": 53,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-rebench-openhands|None"
+},
+{
+"id": "tset1:1321",
+"golden": "tset1",
+"i": 1321,
+"sha": "f0fc5bc43ba7a17c",
+"tokens": 13178,
+"rows": 143,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000063"
+},
+{
+"id": "tset1:712",
+"golden": "tset1",
+"i": 712,
+"sha": "7ec45040f0325b6a",
+"tokens": 19447,
+"rows": 14993,
+"ref": "call",
+"setting": "off",
+"session": "agent--armand0e__claude-fable-5-claude-code|f8b99555-306c-482a-923f-395b40aadff3.jsonl"
+},
+{
+"id": "tset1:1357",
+"golden": "tset1",
+"i": 1357,
+"sha": "62fea80c5c357fb5",
+"tokens": 9080,
+"rows": 80,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000011"
+},
+{
+"id": "tset1:1206",
+"golden": "tset1",
+"i": 1206,
+"sha": "3be0aeec8b787c0b",
+"tokens": 9884,
+"rows": 178,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000100"
+},
+{
+"id": "tset1:1016",
+"golden": "tset1",
+"i": 1016,
+"sha": "27f15531f8288797",
+"tokens": 15121,
+"rows": 154,
+"ref": "call",
+"setting": "off",
+"session": "agent--AlinCiocan__fable-5-claude-code-traces|c060ab18-7eac-4c01-8942-9a8384f47470.jsonl"
+},
+{
+"id": "tset1:1048",
+"golden": "tset1",
+"i": 1048,
+"sha": "34501a19c260bdd1",
+"tokens": 14472,
+"rows": 124,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000041"
+},
+{
+"id": "tset1:1284",
+"golden": "tset1",
+"i": 1284,
+"sha": "74cbdd450ab67ab4",
+"tokens": 8756,
+"rows": 70,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000106"
+},
+{
+"id": "tset1:1291",
+"golden": "tset1",
+"i": 1291,
+"sha": "cd9a358db8ae41b4",
+"tokens": 8624,
+"rows": 165,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000062"
+},
+{
+"id": "tset1:971",
+"golden": "tset1",
+"i": 971,
+"sha": "6da8ba530403cdb2",
+"tokens": 15026,
+"rows": 84,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000018"
+},
+{
+"id": "tset1:885",
+"golden": "tset1",
+"i": 885,
+"sha": "b144daf813622b2c",
+"tokens": 15938,
+"rows": 76,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-nemotron-swe-000043"
+},
+{
+"id": "tset1:1140",
+"golden": "tset1",
+"i": 1140,
+"sha": "7268e8d505ca637c",
+"tokens": 14448,
+"rows": 141,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000039"
+},
+{
+"id": "tset1:1576",
+"golden": "tset1",
+"i": 1576,
+"sha": "34482b53b5d2c639",
+"tokens": 13527,
+"rows": 72,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-rebench-openhands|None"
+},
+{
+"id": "tset1:1070",
+"golden": "tset1",
+"i": 1070,
+"sha": "ff938ec4eb2c8679",
+"tokens": 15554,
+"rows": 135,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000034"
+},
+{
+"id": "tset1:1011",
+"golden": "tset1",
+"i": 1011,
+"sha": "73e812825ecf2537",
+"tokens": 15782,
+"rows": 112,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000009"
+},
+{
+"id": "tset1:1162",
+"golden": "tset1",
+"i": 1162,
+"sha": "dfaf37768735417a",
+"tokens": 8732,
+"rows": 68,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000081"
+},
+{
+"id": "tset1:1500",
+"golden": "tset1",
+"i": 1500,
+"sha": "dd9c43babe4ce2b2",
+"tokens": 7626,
+"rows": 325,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000088"
+},
+{
+"id": "tset1:1567",
+"golden": "tset1",
+"i": 1567,
+"sha": "80c715f01b6cde67",
+"tokens": 10785,
+"rows": 398,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-for-excel-sessions|2026-08-05T16-50-14-120Z_019fd2d5-2de8-75e4-acac-7846001d8a26.jsonl"
+},
+{
+"id": "tset1:1294",
+"golden": "tset1",
+"i": 1294,
+"sha": "ac2acfc8e8dcde66",
+"tokens": 7846,
+"rows": 533,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000013"
+},
+{
+"id": "tset1:1255",
+"golden": "tset1",
+"i": 1255,
+"sha": "98be8e8e8a7e7a7a",
+"tokens": 8447,
+"rows": 72,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000047"
+},
+{
+"id": "tset1:1509",
+"golden": "tset1",
+"i": 1509,
+"sha": "1f2d2f61993a03b4",
+"tokens": 8270,
+"rows": 63,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-rebench-openhands|None"
+},
+{
+"id": "tset1:922",
+"golden": "tset1",
+"i": 922,
+"sha": "2dff2d04e21dc421",
+"tokens": 16357,
+"rows": 112,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000063"
+},
+{
+"id": "tset1:1259",
+"golden": "tset1",
+"i": 1259,
+"sha": "713fc139362a2070",
+"tokens": 7981,
+"rows": 124,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000099"
+},
+{
+"id": "tset1:1443",
+"golden": "tset1",
+"i": 1443,
+"sha": "e301960a02126dbf",
+"tokens": 13069,
+"rows": 53,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-rebench-openhands|None"
+},
+{
+"id": "tset1:979",
+"golden": "tset1",
+"i": 979,
+"sha": "6928a3f6eaf9eb21",
+"tokens": 15787,
+"rows": 72,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-rebench-openhands|None"
+},
+{
+"id": "tset1:1547",
+"golden": "tset1",
+"i": 1547,
+"sha": "e8405e8c33d4f4e5",
+"tokens": 7749,
+"rows": 175,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000077"
+},
+{
+"id": "tset1:1266",
+"golden": "tset1",
+"i": 1266,
+"sha": "d20d18a864cf0c3a",
+"tokens": 7880,
+"rows": 137,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000070"
+}
+],
+"uses": []
+},
+"own-agent-judge1": {
+"note": "model-written turns (IQ6R-V4), w230 teacher data: trained V1.1 and FTR runs, so invalid for levels trained on it; fine for V1 / encoder tests",
+"source": "own-agent",
+"role": "judge",
+"corpus": "w230-tset1",
+"docs": [
+{
+"id": "tset1:1123",
+"golden": "tset1",
+"i": 1123,
+"sha": "92aba4774dbb24c7",
+"tokens": 14609,
+"rows": 435,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000078"
+},
+{
+"id": "tset1:1582",
+"golden": "tset1",
+"i": 1582,
+"sha": "8bfda3663a3d1105",
+"tokens": 9548,
+"rows": 261,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000039"
+},
+{
+"id": "tset1:1136",
+"golden": "tset1",
+"i": 1136,
+"sha": "6c3d40eb96549573",
+"tokens": 15206,
+"rows": 98,
+"ref": "call",
+"setting": "off",
+"session": "agent--armand0e__claude-fable-5-claude-code|90a22dda-0de2-4658-89f8-f55f7facd6bc.jsonl"
+},
+{
+"id": "tset1:1262",
+"golden": "tset1",
+"i": 1262,
+"sha": "d0a3f9f7ac9d2259",
+"tokens": 6724,
+"rows": 96,
+"ref": "call",
+"setting": "off",
+"session": "agent--armand0e__claude-fable-5-claude-code|e8b69c49-ad36-49d0-8998-c50a1e83e457.jsonl"
+},
+{
+"id": "tset1:1570",
+"golden": "tset1",
+"i": 1570,
+"sha": "f0a93233ba2d3983",
+"tokens": 12434,
+"rows": 128,
+"ref": "call",
+"setting": "off",
+"session": "agent--AlinCiocan__fable-5-claude-code-traces|77208e92-a8fb-4d62-bdf4-042517063012.jsonl"
+},
+{
+"id": "tset1:1583",
+"golden": "tset1",
+"i": 1583,
+"sha": "1ea13c9b2655a4dc",
+"tokens": 10722,
+"rows": 89,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-mono-sessions|2026-07-12T12-41-32-121Z_019f5658-dcd9-7cfe-bedb-7fbf6c1a808c.jsonl"
+},
+{
+"id": "tset1:1565",
+"golden": "tset1",
+"i": 1565,
+"sha": "056bbc89cdfdbe9f",
+"tokens": 4327,
+"rows": 121,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000067"
+},
+{
+"id": "tset1:1411",
+"golden": "tset1",
+"i": 1411,
+"sha": "e37d5f4c20b52357",
+"tokens": 11924,
+"rows": 92,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-nemotron-swe-000009"
+},
+{
+"id": "tset1:1195",
+"golden": "tset1",
+"i": 1195,
+"sha": "45441061951a399c",
+"tokens": 11417,
+"rows": 154,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000109"
+},
+{
+"id": "tset1:1057",
+"golden": "tset1",
+"i": 1057,
+"sha": "e219bcc770f64a27",
+"tokens": 15000,
+"rows": 103,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000073"
+},
+{
+"id": "tset1:1391",
+"golden": "tset1",
+"i": 1391,
+"sha": "eab97e2af9f8df3c",
+"tokens": 12993,
+"rows": 314,
+"ref": "call",
+"setting": "off",
+"session": "agent--armand0e__claude-fable-5-claude-code|6917f657-870f-48a6-84fa-a774d4699ccf.jsonl"
+},
+{
+"id": "tset1:1244",
+"golden": "tset1",
+"i": 1244,
+"sha": "81503ca31d1c50dd",
+"tokens": 4975,
+"rows": 171,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-mono-sessions|2026-01-11T00-50-32-170Z_0f660045-209f-4aa9-9960-386eb3316d62.jsonl"
+},
+{
+"id": "tset1:1462",
+"golden": "tset1",
+"i": 1462,
+"sha": "a91ce1d5a5640c4a",
+"tokens": 5758,
+"rows": 118,
+"ref": "call",
+"setting": "off",
+"session": "agent--armand0e__claude-fable-5-claude-code|f956721a-0af7-4bdc-8678-3a493d8fcd39.jsonl"
+},
+{
+"id": "tset1:1056",
+"golden": "tset1",
+"i": 1056,
+"sha": "e3255ebfd845cce5",
+"tokens": 14378,
+"rows": 114,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000073"
+},
+{
+"id": "tset1:1146",
+"golden": "tset1",
+"i": 1146,
+"sha": "c133a05dbc443921",
+"tokens": 12789,
+"rows": 64,
+"ref": "call",
+"setting": "off",
+"session": "agent--armand0e__claude-fable-5-claude-code|7758cfa4-f4c8-4cb9-8ea3-30697ba1dfad.jsonl"
+},
+{
+"id": "tset1:1028",
+"golden": "tset1",
+"i": 1028,
+"sha": "0228b9674e958b2d",
+"tokens": 15715,
+"rows": 600,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-extensions-sessions|2026-07-12T13-43-18-579Z_019f5691-6b33-7da3-8ea5-b543fb4fe8d6.jsonl"
+},
+{
+"id": "tset1:911",
+"golden": "tset1",
+"i": 911,
+"sha": "5a0a25fd884da5bb",
+"tokens": 16228,
+"rows": 126,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-for-excel-sessions|2026-02-21T23-08-02-762Z_55a8db41-3156-4870-be54-1c8ca47740ab.jsonl"
+},
+{
+"id": "tset1:1410",
+"golden": "tset1",
+"i": 1410,
+"sha": "253a560399c5f3ec",
+"tokens": 10895,
+"rows": 155,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-nemotron-swe-000009"
+},
+{
+"id": "tset1:1512",
+"golden": "tset1",
+"i": 1512,
+"sha": "edc3b9b6a988ec0e",
+"tokens": 10394,
+"rows": 203,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000001"
+},
+{
+"id": "tset1:1461",
+"golden": "tset1",
+"i": 1461,
+"sha": "f02758236f4e6357",
+"tokens": 5601,
+"rows": 139,
+"ref": "call",
+"setting": "off",
+"session": "agent--armand0e__claude-fable-5-claude-code|f956721a-0af7-4bdc-8678-3a493d8fcd39.jsonl"
+},
+{
+"id": "tset1:1480",
+"golden": "tset1",
+"i": 1480,
+"sha": "8d75fa4e5da8190e",
+"tokens": 12437,
+"rows": 289,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--Infatoshi__kernelbench-hard-traces|20260803_214703_or-fable_qwen_qwen3.8-max_03_paged_attention.jsonl"
+},
+{
+"id": "tset1:1515",
+"golden": "tset1",
+"i": 1515,
+"sha": "2f34fcc5c8f41ae6",
+"tokens": 8415,
+"rows": 123,
+"ref": "call",
+"setting": "off",
+"session": "agent--trace-commons__agent-traces|da5d32d6-547f-45ae-a5b5-4747ed06542f.jsonl"
+},
+{
+"id": "tset1:1488",
+"golden": "tset1",
+"i": 1488,
+"sha": "c2a5978cd24ce079",
+"tokens": 8770,
+"rows": 111,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000032"
+},
+{
+"id": "tset1:1261",
+"golden": "tset1",
+"i": 1261,
+"sha": "a880317f3869b5fc",
+"tokens": 6398,
+"rows": 64,
+"ref": "call",
+"setting": "off",
+"session": "agent--armand0e__claude-fable-5-claude-code|e8b69c49-ad36-49d0-8998-c50a1e83e457.jsonl"
+},
+{
+"id": "tset1:1002",
+"golden": "tset1",
+"i": 1002,
+"sha": "273d486e070e6481",
+"tokens": 15279,
+"rows": 1196,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-extensions-sessions|2026-01-07T14-06-50-105Z_9f94ae34-974d-4c62-a56f-47c058199a9c.jsonl"
+},
+{
+"id": "tset1:1360",
+"golden": "tset1",
+"i": 1360,
+"sha": "9feb46052458763c",
+"tokens": 8416,
+"rows": 287,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-nemotron-swe-000069"
+},
+{
+"id": "tset1:968",
+"golden": "tset1",
+"i": 968,
+"sha": "9ce01ca9e3ac8d48",
+"tokens": 15860,
+"rows": 87,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000102"
+},
+{
+"id": "tset1:1272",
+"golden": "tset1",
+"i": 1272,
+"sha": "da83addb4b561e3e",
+"tokens": 13517,
+"rows": 59,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-mono-sessions|2026-06-15T15-39-53-410Z_019ecbf0-72c2-7ebf-8bad-63a37435d046.jsonl"
+},
+{
+"id": "tset1:1203",
+"golden": "tset1",
+"i": 1203,
+"sha": "a45bec395a19373e",
+"tokens": 5334,
+"rows": 98,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000027"
+},
+{
+"id": "tset1:1247",
+"golden": "tset1",
+"i": 1247,
+"sha": "9295d0dd31865a06",
+"tokens": 5716,
+"rows": 76,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-nemotron-swe-000074"
+},
+{
+"id": "tset1:878",
+"golden": "tset1",
+"i": 878,
+"sha": "93eac17c9609da57",
+"tokens": 13980,
+"rows": 94,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--Infatoshi__kernelbench-mega-traces|20260618_211450_minimax-claude_MiniMax-M3_02_kimi_linear_decode.jsonl"
+},
+{
+"id": "tset1:1198",
+"golden": "tset1",
+"i": 1198,
+"sha": "fd4f25746c3ce48a",
+"tokens": 5912,
+"rows": 58,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000069"
+},
+{
+"id": "tset1:1223",
+"golden": "tset1",
+"i": 1223,
+"sha": "5a348ed3cec82597",
+"tokens": 9800,
+"rows": 112,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000055"
+},
+{
+"id": "tset1:1550",
+"golden": "tset1",
+"i": 1550,
+"sha": "8cf8e48d704e336c",
+"tokens": 7574,
+"rows": 142,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000083"
+},
+{
+"id": "tset1:1257",
+"golden": "tset1",
+"i": 1257,
+"sha": "0d57e85b03b20705",
+"tokens": 7190,
+"rows": 535,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pine-of-glass-sessions|2026-10-16T16-49-06-646Z_01a1459e-0655-7361-83cd-02f5afae9545.jsonl"
+},
+{
+"id": "tset1:1414",
+"golden": "tset1",
+"i": 1414,
+"sha": "d543fc4a374985c9",
+"tokens": 4750,
+"rows": 169,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-extensions-sessions|2026-07-12T13-43-18-579Z_019f5691-6b33-7da3-8ea5-b543fb4fe8d6.jsonl"
+},
+{
+"id": "tset1:1614",
+"golden": "tset1",
+"i": 1614,
+"sha": "65ee89fadd46ac91",
+"tokens": 9806,
+"rows": 85,
+"ref": "call",
+"setting": "off",
+"session": "agent--thomasmustier__pi-extensions-sessions|2026-01-08T21-46-59-017Z_ffe85f37-529d-4377-97e6-28414837b7b0.jsonl"
+},
+{
+"id": "tset1:888",
+"golden": "tset1",
+"i": 888,
+"sha": "77799bc94301d0e2",
+"tokens": 14604,
+"rows": 169,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000053"
+},
+{
+"id": "tset1:1082",
+"golden": "tset1",
+"i": 1082,
+"sha": "7e258d8163d89912",
+"tokens": 13777,
+"rows": 722,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-mono-sessions|2026-04-07T12-49-06-430Z_75ad7930-ab4a-4b11-99bd-54e0ad74f1cf.jsonl"
+},
+{
+"id": "tset1:1615",
+"golden": "tset1",
+"i": 1615,
+"sha": "be4d3793cc8fb384",
+"tokens": 10976,
+"rows": 81,
+"ref": "call",
+"setting": "off",
+"session": "agent--thomasmustier__pi-extensions-sessions|2026-01-08T21-46-59-017Z_ffe85f37-529d-4377-97e6-28414837b7b0.jsonl"
+},
+{
+"id": "tset1:1271",
+"golden": "tset1",
+"i": 1271,
+"sha": "9ffffa295411d497",
+"tokens": 7906,
+"rows": 83,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000061"
+},
+{
+"id": "tset1:1454",
+"golden": "tset1",
+"i": 1454,
+"sha": "d895a073a9c3f323",
+"tokens": 11843,
+"rows": 146,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-extensions-sessions|2026-07-11T05-29-12-595Z_019f4fa6-b292-7b11-b0a8-0fa5ffd36302.jsonl"
+},
+{
+"id": "tset1:1138",
+"golden": "tset1",
+"i": 1138,
+"sha": "c9cd45f372dcf7f1",
+"tokens": 14234,
+"rows": 84,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pinet-sessions|2026-05-18T18-12-27-729Z_019e3c4a-11d1-7289-9164-58fdbb0dee8b.jsonl"
+},
+{
+"id": "tset1:1479",
+"golden": "tset1",
+"i": 1479,
+"sha": "4c207ee7286c6d09",
+"tokens": 12032,
+"rows": 183,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--Infatoshi__kernelbench-hard-traces|20260803_214703_or-fable_qwen_qwen3.8-max_03_paged_attention.jsonl"
+},
+{
+"id": "tset1:1032",
+"golden": "tset1",
+"i": 1032,
+"sha": "4190d646bbbc04aa",
+"tokens": 13886,
+"rows": 99,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000047"
+},
+{
+"id": "tset1:1194",
+"golden": "tset1",
+"i": 1194,
+"sha": "0246287054c6f7f5",
+"tokens": 8599,
+"rows": 116,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000109"
+},
+{
+"id": "tset1:879",
+"golden": "tset1",
+"i": 879,
+"sha": "19e6724aef47320c",
+"tokens": 14492,
+"rows": 179,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--Infatoshi__kernelbench-mega-traces|20260618_211450_minimax-claude_MiniMax-M3_02_kimi_linear_decode.jsonl"
+},
+{
+"id": "tset1:1328",
+"golden": "tset1",
+"i": 1328,
+"sha": "7407558d792fb365",
+"tokens": 5778,
+"rows": 482,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-nemotron-swe-000060"
+},
+{
+"id": "tset1:1566",
+"golden": "tset1",
+"i": 1566,
+"sha": "7adb99239a290068",
+"tokens": 6266,
+"rows": 214,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000067"
+},
+{
+"id": "tset1:1137",
+"golden": "tset1",
+"i": 1137,
+"sha": "9a6d08a7c3a0bd71",
+"tokens": 15710,
+"rows": 222,
+"ref": "call",
+"setting": "off",
+"session": "agent--armand0e__claude-fable-5-claude-code|90a22dda-0de2-4658-89f8-f55f7facd6bc.jsonl"
+},
+{
+"id": "tset1:1416",
+"golden": "tset1",
+"i": 1416,
+"sha": "00ff9988ceacad31",
+"tokens": 6117,
+"rows": 65,
+"ref": "call",
+"setting": "off",
+"session": "agent--armand0e__claude-fable-5-claude-code|bd2f5aa9-a725-436b-b4ef-c1e05496c7cb.jsonl"
+},
+{
+"id": "tset1:1487",
+"golden": "tset1",
+"i": 1487,
+"sha": "6de9bcd37f4b27a8",
+"tokens": 8631,
+"rows": 604,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000032"
+},
+{
+"id": "tset1:1491",
+"golden": "tset1",
+"i": 1491,
+"sha": "7e972d613beeff81",
+"tokens": 11616,
+"rows": 90,
+"ref": "call",
+"setting": "off",
+"session": "agent--Infatoshi__kernelbench-mega-traces|20260701_172617_claude_claude-fable-5_01_rl_grid_ppo.jsonl"
+},
+{
+"id": "tset1:1519",
+"golden": "tset1",
+"i": 1519,
+"sha": "fdccf660761e4fad",
+"tokens": 11174,
+"rows": 125,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000031"
+},
+{
+"id": "tset1:1258",
+"golden": "tset1",
+"i": 1258,
+"sha": "e35d1645447513da",
+"tokens": 8798,
+"rows": 201,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pine-of-glass-sessions|2026-10-16T16-49-06-646Z_01a1459e-0655-7361-83cd-02f5afae9545.jsonl"
+},
+{
+"id": "tset1:1246",
+"golden": "tset1",
+"i": 1246,
+"sha": "c3fcb0458e2a547e",
+"tokens": 7961,
+"rows": 2719,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-nemotron-swe-000074"
+},
+{
+"id": "tset1:1033",
+"golden": "tset1",
+"i": 1033,
+"sha": "06f196dd132c91ce",
+"tokens": 16012,
+"rows": 992,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000047"
+},
+{
+"id": "tset1:1584",
+"golden": "tset1",
+"i": 1584,
+"sha": "d10192433a18e641",
+"tokens": 13247,
+"rows": 95,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-mono-sessions|2026-07-12T12-41-32-121Z_019f5658-dcd9-7cfe-bedb-7fbf6c1a808c.jsonl"
+},
+{
+"id": "tset1:1001",
+"golden": "tset1",
+"i": 1001,
+"sha": "f088ea422bc2d063",
+"tokens": 14018,
+"rows": 408,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-extensions-sessions|2026-01-07T14-06-50-105Z_9f94ae34-974d-4c62-a56f-47c058199a9c.jsonl"
+},
+{
+"id": "tset1:1305",
+"golden": "tset1",
+"i": 1305,
+"sha": "dcabb5be44a34946",
+"tokens": 12177,
+"rows": 108,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000114"
+},
+{
+"id": "tset1:1355",
+"golden": "tset1",
+"i": 1355,
+"sha": "c11c5f05c9c336c9",
+"tokens": 7292,
+"rows": 143,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-nes-sessions|2026-04-07T13-24-32-201Z_abcdaa36-4ffe-4c24-8384-96eeee5db003.jsonl"
+},
+{
+"id": "tset1:1354",
+"golden": "tset1",
+"i": 1354,
+"sha": "76fa57c205914d89",
+"tokens": 6777,
+"rows": 143,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-nes-sessions|2026-04-07T13-24-32-201Z_abcdaa36-4ffe-4c24-8384-96eeee5db003.jsonl"
+},
+{
+"id": "tset1:1549",
+"golden": "tset1",
+"i": 1549,
+"sha": "2642d3c6c5dd9098",
+"tokens": 6430,
+"rows": 255,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000083"
+},
+{
+"id": "tset1:1188",
+"golden": "tset1",
+"i": 1188,
+"sha": "ab6b184a3f8f8bda",
+"tokens": 10829,
+"rows": 979,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pine-of-glass-sessions|2026-06-04T23-56-44-355Z_019e9511-5fc3-7f85-a8bd-bd1cd61146ac.jsonl"
+},
+{
+"id": "tset1:1084",
+"golden": "tset1",
+"i": 1084,
+"sha": "50de1dd6ac3ff0bd",
+"tokens": 14625,
+"rows": 215,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000065"
+},
+{
+"id": "tset1:1552",
+"golden": "tset1",
+"i": 1552,
+"sha": "5923975077126957",
+"tokens": 10347,
+"rows": 252,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-nemotron-swe-000036"
+},
+{
+"id": "tset1:1109",
+"golden": "tset1",
+"i": 1109,
+"sha": "ec053856f477239e",
+"tokens": 15808,
+"rows": 223,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000038"
+},
+{
+"id": "tset1:1327",
+"golden": "tset1",
+"i": 1327,
+"sha": "f5553a60efcfc07a",
+"tokens": 7848,
+"rows": 80,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-nemotron-swe-000076"
+},
+{
+"id": "tset1:1091",
+"golden": "tset1",
+"i": 1091,
+"sha": "d4c11cd3167a3d7c",
+"tokens": 15483,
+"rows": 98,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000001"
+},
+{
+"id": "tset1:1199",
+"golden": "tset1",
+"i": 1199,
+"sha": "43fe4318a872bc80",
+"tokens": 11327,
+"rows": 97,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000069"
+},
+{
+"id": "tset1:1581",
+"golden": "tset1",
+"i": 1581,
+"sha": "a15b07e0c0a31615",
+"tokens": 10138,
+"rows": 1033,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000039"
+},
+{
+"id": "tset1:1108",
+"golden": "tset1",
+"i": 1108,
+"sha": "17e78104bcbda096",
+"tokens": 15528,
+"rows": 87,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000038"
+},
+{
+"id": "tset1:975",
+"golden": "tset1",
+"i": 975,
+"sha": "2a3912fe4100fe50",
+"tokens": 17105,
+"rows": 4728,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-for-excel-sessions|2026-02-10T16-38-30-564Z_e9b175ec-31bd-4bc1-bac9-c853106f6c45.jsonl"
+},
+{
+"id": "tset1:1415",
+"golden": "tset1",
+"i": 1415,
+"sha": "846e76905262ec41",
+"tokens": 5009,
+"rows": 38,
+"ref": "call",
+"setting": "off",
+"session": "agent--armand0e__claude-fable-5-claude-code|bd2f5aa9-a725-436b-b4ef-c1e05496c7cb.jsonl"
+},
+{
+"id": "tset1:892",
+"golden": "tset1",
+"i": 892,
+"sha": "e0a92086c82741d2",
+"tokens": 16086,
+"rows": 198,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000030"
+},
+{
+"id": "tset1:1492",
+"golden": "tset1",
+"i": 1492,
+"sha": "074df53dc55a8ac8",
+"tokens": 11929,
+"rows": 194,
+"ref": "call",
+"setting": "off",
+"session": "agent--Infatoshi__kernelbench-mega-traces|20260701_172617_claude_claude-fable-5_01_rl_grid_ppo.jsonl"
+},
+{
+"id": "tset1:1270",
+"golden": "tset1",
+"i": 1270,
+"sha": "4a5045b1104a1215",
+"tokens": 7541,
+"rows": 74,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000061"
+},
+{
+"id": "tset1:1518",
+"golden": "tset1",
+"i": 1518,
+"sha": "181f149b445e6d28",
+"tokens": 11197,
+"rows": 296,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000031"
+},
+{
+"id": "tset1:1516",
+"golden": "tset1",
+"i": 1516,
+"sha": "f51b91ef5b262a06",
+"tokens": 9037,
+"rows": 153,
+"ref": "call",
+"setting": "off",
+"session": "agent--trace-commons__agent-traces|da5d32d6-547f-45ae-a5b5-4747ed06542f.jsonl"
+},
+{
+"id": "tset1:1329",
+"golden": "tset1",
+"i": 1329,
+"sha": "ed18e228ddac39c6",
+"tokens": 5817,
+"rows": 149,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-nemotron-swe-000060"
+},
+{
+"id": "tset1:969",
+"golden": "tset1",
+"i": 969,
+"sha": "24d436790f0899ff",
+"tokens": 16235,
+"rows": 112,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000102"
+},
+{
+"id": "tset1:1306",
+"golden": "tset1",
+"i": 1306,
+"sha": "31b72844ab493f7b",
+"tokens": 12410,
+"rows": 83,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000114"
+},
+{
+"id": "tset1:1326",
+"golden": "tset1",
+"i": 1326,
+"sha": "fab81148fbcab565",
+"tokens": 6572,
+"rows": 153,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-nemotron-swe-000076"
+},
+{
+"id": "tset1:1083",
+"golden": "tset1",
+"i": 1083,
+"sha": "cb262e0af1132448",
+"tokens": 13999,
+"rows": 137,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000065"
+},
+{
+"id": "tset1:912",
+"golden": "tset1",
+"i": 912,
+"sha": "f746f4eb1677d8a6",
+"tokens": 16245,
+"rows": 50,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-for-excel-sessions|2026-02-21T23-08-02-762Z_55a8db41-3156-4870-be54-1c8ca47740ab.jsonl"
+},
+{
+"id": "tset1:1245",
+"golden": "tset1",
+"i": 1245,
+"sha": "ced90e70c65c187e",
+"tokens": 4934,
+"rows": 54,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-mono-sessions|2026-01-11T00-50-32-170Z_0f660045-209f-4aa9-9960-386eb3316d62.jsonl"
+},
+{
+"id": "tset1:1571",
+"golden": "tset1",
+"i": 1571,
+"sha": "3514f982b193a98d",
+"tokens": 12890,
+"rows": 380,
+"ref": "call",
+"setting": "off",
+"session": "agent--AlinCiocan__fable-5-claude-code-traces|77208e92-a8fb-4d62-bdf4-042517063012.jsonl"
+},
+{
+"id": "tset1:1361",
+"golden": "tset1",
+"i": 1361,
+"sha": "504046f392b6071b",
+"tokens": 9170,
+"rows": 501,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-nemotron-swe-000069"
+},
+{
+"id": "tset1:916",
+"golden": "tset1",
+"i": 916,
+"sha": "0ef36674b4934d07",
+"tokens": 14161,
+"rows": 180,
+"ref": "call",
+"setting": "off",
+"session": "agent--Infatoshi__kernelbench-hard-traces|20260618_191422_codex_gpt-5.5_02_kda_cutlass.jsonl"
+},
+{
+"id": "tset1:1124",
+"golden": "tset1",
+"i": 1124,
+"sha": "640027695da63623",
+"tokens": 15035,
+"rows": 295,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000078"
+},
+{
+"id": "tset1:1310",
+"golden": "tset1",
+"i": 1310,
+"sha": "0e9e1b8a28603016",
+"tokens": 12455,
+"rows": 385,
+"ref": "no call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-for-excel-sessions|2026-02-10T16-38-30-564Z_e9b175ec-31bd-4bc1-bac9-c853106f6c45.jsonl"
+},
+{
+"id": "tset1:1380",
+"golden": "tset1",
+"i": 1380,
+"sha": "3feedc591fd27c7e",
+"tokens": 9128,
+"rows": 131,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000053"
+},
+{
+"id": "tset1:1504",
+"golden": "tset1",
+"i": 1504,
+"sha": "972d98384317c2cb",
+"tokens": 11654,
+"rows": 195,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-mono-sessions|2026-04-07T12-49-06-430Z_75ad7930-ab4a-4b11-99bd-54e0ad74f1cf.jsonl"
+},
+{
+"id": "tset1:937",
+"golden": "tset1",
+"i": 937,
+"sha": "95c188f2a694159e",
+"tokens": 15396,
+"rows": 89,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000060"
+},
+{
+"id": "tset1:1379",
+"golden": "tset1",
+"i": 1379,
+"sha": "e8af05f600609feb",
+"tokens": 8584,
+"rows": 111,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000053"
+},
+{
+"id": "tset1:936",
+"golden": "tset1",
+"i": 936,
+"sha": "0fc21376092faa18",
+"tokens": 15171,
+"rows": 108,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000060"
+},
+{
+"id": "tset1:1551",
+"golden": "tset1",
+"i": 1551,
+"sha": "4b8788a1b7859ba3",
+"tokens": 10178,
+"rows": 284,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-nemotron-swe-000036"
+},
+{
+"id": "tset1:1202",
+"golden": "tset1",
+"i": 1202,
+"sha": "5a9d243c00ca89fa",
+"tokens": 4565,
+"rows": 126,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000027"
+},
+{
+"id": "tset1:1390",
+"golden": "tset1",
+"i": 1390,
+"sha": "4b3f5816a0137c00",
+"tokens": 12498,
+"rows": 64,
+"ref": "call",
+"setting": "off",
+"session": "agent--armand0e__claude-fable-5-claude-code|6917f657-870f-48a6-84fa-a774d4699ccf.jsonl"
+},
+{
+"id": "tset1:1224",
+"golden": "tset1",
+"i": 1224,
+"sha": "a35633ec177f0beb",
+"tokens": 9884,
+"rows": 87,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000055"
+}
+],
+"uses": []
+},
+"own-agent-judge2": {
+"note": "model-written turns (IQ6R-V4), w230 teacher data: trained V1.1 and FTR runs, so invalid for levels trained on it; fine for V1 / encoder tests",
+"source": "own-agent",
+"role": "judge",
+"corpus": "w230-tset1",
+"docs": [
+{
+"id": "tset1:1392",
+"golden": "tset1",
+"i": 1392,
+"sha": "0f55bf911a0f92e1",
+"tokens": 7927,
+"rows": 103,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-nemotron-swe-000066"
+},
+{
+"id": "tset1:978",
+"golden": "tset1",
+"i": 978,
+"sha": "3f1051f8c1612877",
+"tokens": 14765,
+"rows": 106,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-for-excel-sessions|2026-04-24T11-36-36-142Z_019dbf47-062d-745f-b7d4-fa6441f32657.jsonl"
+},
+{
+"id": "tset1:1364",
+"golden": "tset1",
+"i": 1364,
+"sha": "e5d98e269ea1dfcd",
+"tokens": 6762,
+"rows": 336,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-smith|None"
+},
+{
+"id": "tset1:1394",
+"golden": "tset1",
+"i": 1394,
+"sha": "d5120cdbc89c8570",
+"tokens": 11404,
+"rows": 69,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-smith|None"
+},
+{
+"id": "tset1:1059",
+"golden": "tset1",
+"i": 1059,
+"sha": "b9432863a1065b91",
+"tokens": 15090,
+"rows": 103,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000090"
+},
+{
+"id": "tset1:1365",
+"golden": "tset1",
+"i": 1365,
+"sha": "823a22fe778d24ab",
+"tokens": 6739,
+"rows": 37,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-smith|None"
+},
+{
+"id": "tset1:966",
+"golden": "tset1",
+"i": 966,
+"sha": "dee626eca31d6c40",
+"tokens": 15564,
+"rows": 75,
+"ref": "call",
+"setting": "off",
+"session": "agent--championswimmer__pi-coding-sessions|2026-04-01T02-35-47-251Z_6517405f-42c9-4adf-880a-430707bd153b.jsonl"
+},
+{
+"id": "tset1:1166",
+"golden": "tset1",
+"i": 1166,
+"sha": "3b73cf0d4da0b4ce",
+"tokens": 11645,
+"rows": 445,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-extensions-sessions|2026-06-18T13-50-53-570Z_019edaff-bc82-7956-8a79-9ec4442ebd89.jsonl"
+},
+{
+"id": "tset1:1314",
+"golden": "tset1",
+"i": 1314,
+"sha": "16c63c3694301f9d",
+"tokens": 5370,
+"rows": 117,
+"ref": "call",
+"setting": "off",
+"session": "agent--nemotron-swe|None"
+},
+{
+"id": "tset1:1269",
+"golden": "tset1",
+"i": 1269,
+"sha": "09b3d90efbaf2ab1",
+"tokens": 9313,
+"rows": 120,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000066"
+},
+{
+"id": "tset1:1220",
+"golden": "tset1",
+"i": 1220,
+"sha": "0af5f72caaf8ac6e",
+"tokens": 13319,
+"rows": 179,
+"ref": "call",
+"setting": "off",
+"session": "agent--armand0e__claude-fable-5-claude-code|a13efdaa-96ed-4ab0-a4c4-240692be0f10.jsonl"
+},
+{
+"id": "tset1:932",
+"golden": "tset1",
+"i": 932,
+"sha": "ef1aaf1a9565f663",
+"tokens": 15356,
+"rows": 370,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-extensions-sessions|2026-07-04T14-55-19-946Z_019f2da0-7b8a-7f1a-ae52-21b59c6bdc39.jsonl"
+},
+{
+"id": "tset1:1439",
+"golden": "tset1",
+"i": 1439,
+"sha": "c67a420f70bb3db9",
+"tokens": 11740,
+"rows": 125,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-nemotron-swe-000078"
+},
+{
+"id": "tset1:931",
+"golden": "tset1",
+"i": 931,
+"sha": "b8508edd851833ee",
+"tokens": 14893,
+"rows": 70,
+"ref": "call",
+"setting": "off",
+"session": "agent--nemotron-swe|None"
+},
+{
+"id": "tset1:947",
+"golden": "tset1",
+"i": 947,
+"sha": "826b8803ce752ccc",
+"tokens": 14683,
+"rows": 88,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-for-excel-sessions|2026-02-12T17-30-45-607Z_7dfcf2c7-118f-4699-a03c-f3a94f9f1e9a.jsonl"
+},
+{
+"id": "tset1:983",
+"golden": "tset1",
+"i": 983,
+"sha": "b0f77089526855d7",
+"tokens": 14711,
+"rows": 442,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000029"
+},
+{
+"id": "tset1:917",
+"golden": "tset1",
+"i": 917,
+"sha": "64bcbed9a57945a1",
+"tokens": 13729,
+"rows": 1811,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000077"
+},
+{
+"id": "tset1:1586",
+"golden": "tset1",
+"i": 1586,
+"sha": "b54ff6f2a91c133b",
+"tokens": 8649,
+"rows": 122,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000065"
+},
+{
+"id": "tset1:1610",
+"golden": "tset1",
+"i": 1610,
+"sha": "f9a70e1dfb69adef",
+"tokens": 5376,
+"rows": 189,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-nemotron-swe-000062"
+},
+{
+"id": "tset1:1363",
+"golden": "tset1",
+"i": 1363,
+"sha": "1cf37dc0671d28f2",
+"tokens": 12395,
+"rows": 83,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-smith|None"
+},
+{
+"id": "tset1:1205",
+"golden": "tset1",
+"i": 1205,
+"sha": "e3083e184a60aded",
+"tokens": 8991,
+"rows": 66,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000108"
+},
+{
+"id": "tset1:1201",
+"golden": "tset1",
+"i": 1201,
+"sha": "55f7e168a06e3ae7",
+"tokens": 6072,
+"rows": 193,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--Infatoshi__kernelbench-hard-traces|20260803_200826_or-fable_qwen_qwen3.8-max_01_fp8_gemm.jsonl"
+},
+{
+"id": "tset1:921",
+"golden": "tset1",
+"i": 921,
+"sha": "bd80d1c05767d197",
+"tokens": 15424,
+"rows": 126,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-nemotron-swe-000037"
+},
+{
+"id": "tset1:1592",
+"golden": "tset1",
+"i": 1592,
+"sha": "bff2c9d74bf2ca2d",
+"tokens": 6065,
+"rows": 1347,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-smith|None"
+},
+{
+"id": "tset1:1502",
+"golden": "tset1",
+"i": 1502,
+"sha": "035ce409e85efbad",
+"tokens": 7201,
+"rows": 356,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-smith|None"
+},
+{
+"id": "tset1:1331",
+"golden": "tset1",
+"i": 1331,
+"sha": "860d65543ef2231e",
+"tokens": 8012,
+"rows": 1614,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000023"
+},
+{
+"id": "tset1:920",
+"golden": "tset1",
+"i": 920,
+"sha": "21b5c265fffef1ea",
+"tokens": 14468,
+"rows": 171,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-nemotron-swe-000037"
+},
+{
+"id": "tset1:1388",
+"golden": "tset1",
+"i": 1388,
+"sha": "75de605f17746fd8",
+"tokens": 4475,
+"rows": 55,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-smith|None"
+},
+{
+"id": "tset1:1546",
+"golden": "tset1",
+"i": 1546,
+"sha": "ed7ac4a9ddbd1438",
+"tokens": 5854,
+"rows": 43,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-for-excel-sessions|2026-02-12T01-13-08-454Z_58abbcba-5abd-4bad-8644-4db0ec1f984b.jsonl"
+},
+{
+"id": "tset1:1395",
+"golden": "tset1",
+"i": 1395,
+"sha": "e86100d42febff6b",
+"tokens": 11490,
+"rows": 69,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-smith|None"
+},
+{
+"id": "tset1:1204",
+"golden": "tset1",
+"i": 1204,
+"sha": "7265511270ac5d78",
+"tokens": 8902,
+"rows": 121,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000108"
+},
+{
+"id": "tset1:1058",
+"golden": "tset1",
+"i": 1058,
+"sha": "4b2348bef695fcde",
+"tokens": 14985,
+"rows": 98,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000090"
+},
+{
+"id": "tset1:1405",
+"golden": "tset1",
+"i": 1405,
+"sha": "1ed5b3a62838c1a0",
+"tokens": 5748,
+"rows": 76,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-nemotron-swe-000013"
+},
+{
+"id": "tset1:1334",
+"golden": "tset1",
+"i": 1334,
+"sha": "5e3a36ec36bde1ef",
+"tokens": 13380,
+"rows": 63,
+"ref": "call",
+"setting": "off",
+"session": "agent--trace-commons__agent-traces|ba1b4916-b581-4e05-9a5c-c1d8ffc9b50a.jsonl"
+},
+{
+"id": "tset1:1554",
+"golden": "tset1",
+"i": 1554,
+"sha": "e987f073d454e0a4",
+"tokens": 11551,
+"rows": 83,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-smith|None"
+},
+{
+"id": "tset1:1573",
+"golden": "tset1",
+"i": 1573,
+"sha": "b2bac6292302a127",
+"tokens": 10180,
+"rows": 88,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-nemotron-swe-000007"
+},
+{
+"id": "tset1:930",
+"golden": "tset1",
+"i": 930,
+"sha": "aee6fcba1eafd25d",
+"tokens": 14782,
+"rows": 84,
+"ref": "call",
+"setting": "off",
+"session": "agent--nemotron-swe|None"
+},
+{
+"id": "tset1:1590",
+"golden": "tset1",
+"i": 1590,
+"sha": "d98434205e4ba049",
+"tokens": 11910,
+"rows": 186,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--Infatoshi__kernelbench-hard-traces|20261017_215407_or-fable_deepseek_deepseek-v4.1-flash-1017_06_sonic_moe_swiglu.jsonl"
+},
+{
+"id": "tset1:1067",
+"golden": "tset1",
+"i": 1067,
+"sha": "c90c76ee1c6e90a2",
+"tokens": 16039,
+"rows": 68,
+"ref": "call",
+"setting": "off",
+"session": "agent--trace-commons__agent-traces|6a7964ed-6f92-4eee-ae5e-3f91a6445833.jsonl"
+},
+{
+"id": "tset1:1274",
+"golden": "tset1",
+"i": 1274,
+"sha": "8ede765a66f2d4e8",
+"tokens": 12567,
+"rows": 131,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-mono-sessions|2026-06-15T15-46-47-215Z_019ecbf6-c32e-7829-a9d1-95ca43c520e4.jsonl"
+},
+{
+"id": "tset1:1440",
+"golden": "tset1",
+"i": 1440,
+"sha": "236961b5edb65c83",
+"tokens": 8569,
+"rows": 67,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-smith|None"
+},
+{
+"id": "tset1:1397",
+"golden": "tset1",
+"i": 1397,
+"sha": "65c720ae4a5438db",
+"tokens": 12298,
+"rows": 99,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000058"
+},
+{
+"id": "tset1:1116",
+"golden": "tset1",
+"i": 1116,
+"sha": "d94623c3eaae2eb8",
+"tokens": 16045,
+"rows": 301,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-mono-sessions|2026-01-07T22-44-47-426Z_48551191-6b02-4329-b84c-3b52fa3bce15.jsonl"
+},
+{
+"id": "tset1:1180",
+"golden": "tset1",
+"i": 1180,
+"sha": "2a0a0eb6002d0d06",
+"tokens": 11889,
+"rows": 76,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-nemotron-swe-000050"
+},
+{
+"id": "tset1:1521",
+"golden": "tset1",
+"i": 1521,
+"sha": "204d67aa302c2969",
+"tokens": 13494,
+"rows": 562,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-smith|None"
+},
+{
+"id": "tset1:1493",
+"golden": "tset1",
+"i": 1493,
+"sha": "2727d0c756fb09b8",
+"tokens": 4686,
+"rows": 310,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pine-of-glass-sessions|2026-09-10T12-08-17-117Z_01a08b37-fbdd-76db-83dc-e8c92a46d8d2.jsonl"
+},
+{
+"id": "tset1:1154",
+"golden": "tset1",
+"i": 1154,
+"sha": "38e352e38abb9a5a",
+"tokens": 12316,
+"rows": 117,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pine-of-glass-sessions|2026-07-12T21-26-12-964Z_019f5839-38e3-7361-a3d5-75f57519b9b3.jsonl"
+},
+{
+"id": "tset1:1008",
+"golden": "tset1",
+"i": 1008,
+"sha": "1c35ec3f7d0bca20",
+"tokens": 13889,
+"rows": 63,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-smith|None"
+},
+{
+"id": "tset1:1200",
+"golden": "tset1",
+"i": 1200,
+"sha": "e297d6b0051b854b",
+"tokens": 4984,
+"rows": 161,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--Infatoshi__kernelbench-hard-traces|20260803_200826_or-fable_qwen_qwen3.8-max_01_fp8_gemm.jsonl"
+},
+{
+"id": "tset1:1503",
+"golden": "tset1",
+"i": 1503,
+"sha": "51ecc9f974f72e95",
+"tokens": 7434,
+"rows": 115,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-smith|None"
+},
+{
+"id": "tset1:1572",
+"golden": "tset1",
+"i": 1572,
+"sha": "44532d047a26b114",
+"tokens": 10024,
+"rows": 78,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-nemotron-swe-000007"
+},
+{
+"id": "tset1:1608",
+"golden": "tset1",
+"i": 1608,
+"sha": "7dbe1a2fcef9ebc6",
+"tokens": 5300,
+"rows": 85,
+"ref": "call",
+"setting": "off",
+"session": "agent--trace-commons__agent-traces|39082932-131c-40a9-872d-1d3ac8ed1fd6.jsonl"
+},
+{
+"id": "tset1:1520",
+"golden": "tset1",
+"i": 1520,
+"sha": "a99faa7dc45843d4",
+"tokens": 12285,
+"rows": 70,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-smith|None"
+},
+{
+"id": "tset1:1587",
+"golden": "tset1",
+"i": 1587,
+"sha": "5a67862948d68fa7",
+"tokens": 9771,
+"rows": 122,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000065"
+},
+{
+"id": "tset1:943",
+"golden": "tset1",
+"i": 943,
+"sha": "4be6e1c93d1b2069",
+"tokens": 15512,
+"rows": 230,
+"ref": "call",
+"setting": "off",
+"session": "agent--championswimmer__pi-coding-sessions|2026-04-03T16-48-08-862Z_f5b561a5-e7ab-474a-b8e6-e51f3a165754.jsonl"
+},
+{
+"id": "tset1:1335",
+"golden": "tset1",
+"i": 1335,
+"sha": "8e34e848b8679ce6",
+"tokens": 13534,
+"rows": 85,
+"ref": "call",
+"setting": "off",
+"session": "agent--trace-commons__agent-traces|ba1b4916-b581-4e05-9a5c-c1d8ffc9b50a.jsonl"
+},
+{
+"id": "tset1:1435",
+"golden": "tset1",
+"i": 1435,
+"sha": "d3ebe1e711ee570a",
+"tokens": 7197,
+"rows": 146,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000034"
+},
+{
+"id": "tset1:1409",
+"golden": "tset1",
+"i": 1409,
+"sha": "0ea5a3762c09a02f",
+"tokens": 10816,
+"rows": 57,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-smith|None"
+},
+{
+"id": "tset1:1237",
+"golden": "tset1",
+"i": 1237,
+"sha": "0b97b5ba711ac6ac",
+"tokens": 8446,
+"rows": 98,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-nemotron-swe-000061"
+},
+{
+"id": "tset1:1393",
+"golden": "tset1",
+"i": 1393,
+"sha": "1c7e5ec9e6137b1b",
+"tokens": 8221,
+"rows": 83,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-nemotron-swe-000066"
+},
+{
+"id": "tset1:1330",
+"golden": "tset1",
+"i": 1330,
+"sha": "0a79a846d61c3bb9",
+"tokens": 6467,
+"rows": 190,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000023"
+},
+{
+"id": "tset1:1215",
+"golden": "tset1",
+"i": 1215,
+"sha": "84e19c4001ce7c2e",
+"tokens": 8273,
+"rows": 109,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-smith|None"
+},
+{
+"id": "tset1:1495",
+"golden": "tset1",
+"i": 1495,
+"sha": "a9ad85c6bdfac0fb",
+"tokens": 10110,
+"rows": 126,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-smith|None"
+},
+{
+"id": "tset1:1142",
+"golden": "tset1",
+"i": 1142,
+"sha": "2465b74ea6cbca76",
+"tokens": 14381,
+"rows": 68,
+"ref": "call",
+"setting": "off",
+"session": "agent--nemotron-swe|None"
+},
+{
+"id": "tset1:1595",
+"golden": "tset1",
+"i": 1595,
+"sha": "3eb7987273005bb6",
+"tokens": 11666,
+"rows": 186,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-nemotron-swe-000006"
+},
+{
+"id": "tset1:1609",
+"golden": "tset1",
+"i": 1609,
+"sha": "4de6578ae2f03ef9",
+"tokens": 6324,
+"rows": 893,
+"ref": "call",
+"setting": "off",
+"session": "agent--trace-commons__agent-traces|39082932-131c-40a9-872d-1d3ac8ed1fd6.jsonl"
+},
+{
+"id": "tset1:1313",
+"golden": "tset1",
+"i": 1313,
+"sha": "12e7a84d50b0ca01",
+"tokens": 12586,
+"rows": 195,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-for-excel-sessions|2026-04-24T11-36-36-142Z_019dbf47-062d-745f-b7d4-fa6441f32657.jsonl"
+},
+{
+"id": "tset1:1418",
+"golden": "tset1",
+"i": 1418,
+"sha": "b380d45e3818f11f",
+"tokens": 6541,
+"rows": 119,
+"ref": "call",
+"setting": "off",
+"session": "agent--armand0e__claude-fable-5-claude-code|68396a0d-8585-4d00-9321-54b2b00c07f4.jsonl"
+},
+{
+"id": "tset1:881",
+"golden": "tset1",
+"i": 881,
+"sha": "daf0e483c1303d4f",
+"tokens": 16654,
+"rows": 325,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-smith|None"
+},
+{
+"id": "tset1:1553",
+"golden": "tset1",
+"i": 1553,
+"sha": "442ca618712386b6",
+"tokens": 10450,
+"rows": 72,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-smith|None"
+},
+{
+"id": "tset1:1132",
+"golden": "tset1",
+"i": 1132,
+"sha": "4c09bcb996a57699",
+"tokens": 16463,
+"rows": 140,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--Infatoshi__kernelbench-hard-traces|20261017_215407_or-fable_deepseek_deepseek-v4.1-flash-1017_06_sonic_moe_swiglu.jsonl"
+},
+{
+"id": "tset1:1268",
+"golden": "tset1",
+"i": 1268,
+"sha": "8f08c9984a7ab16f",
+"tokens": 8832,
+"rows": 78,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000066"
+},
+{
+"id": "tset1:984",
+"golden": "tset1",
+"i": 984,
+"sha": "97062fbd4a1b1e29",
+"tokens": 14877,
+"rows": 50,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000029"
+},
+{
+"id": "tset1:1578",
+"golden": "tset1",
+"i": 1578,
+"sha": "78bb3057cc2e862b",
+"tokens": 10504,
+"rows": 54,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-smith|None"
+},
+{
+"id": "tset1:1436",
+"golden": "tset1",
+"i": 1436,
+"sha": "96397576a21f5d59",
+"tokens": 7658,
+"rows": 158,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000034"
+},
+{
+"id": "tset1:1155",
+"golden": "tset1",
+"i": 1155,
+"sha": "63e31fe4ce9b7be7",
+"tokens": 13404,
+"rows": 100,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000036"
+},
+{
+"id": "tset1:942",
+"golden": "tset1",
+"i": 942,
+"sha": "f956fc467a458c1f",
+"tokens": 15182,
+"rows": 127,
+"ref": "call",
+"setting": "off",
+"session": "agent--championswimmer__pi-coding-sessions|2026-04-03T16-48-08-862Z_f5b561a5-e7ab-474a-b8e6-e51f3a165754.jsonl"
+},
+{
+"id": "tset1:1338",
+"golden": "tset1",
+"i": 1338,
+"sha": "d36eab23f0f19f7b",
+"tokens": 9395,
+"rows": 441,
+"ref": "call",
+"setting": "off",
+"session": "agent--armand0e__claude-fable-5-claude-code|1afc3cc3-792e-49a2-83c4-19ddb66ba008.jsonl"
+},
+{
+"id": "tset1:1522",
+"golden": "tset1",
+"i": 1522,
+"sha": "e090dc51691a9a6c",
+"tokens": 12163,
+"rows": 68,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-for-excel-sessions|2026-02-18T22-26-12-872Z_8b71e852-2334-4201-9335-945b58c56ad5.jsonl"
+},
+{
+"id": "tset1:1236",
+"golden": "tset1",
+"i": 1236,
+"sha": "8f41ea3061041e79",
+"tokens": 7724,
+"rows": 88,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-nemotron-swe-000061"
+},
+{
+"id": "tset1:1396",
+"golden": "tset1",
+"i": 1396,
+"sha": "5f884e0908b93679",
+"tokens": 11372,
+"rows": 88,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000058"
+},
+{
+"id": "tset1:1476",
+"golden": "tset1",
+"i": 1476,
+"sha": "597436502b77b8a0",
+"tokens": 13024,
+"rows": 225,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-mono-sessions|2026-07-25T13-36-14-917Z_019f997d-a045-75a6-9cd1-b42e8e9ae470.jsonl"
+},
+{
+"id": "tset1:919",
+"golden": "tset1",
+"i": 919,
+"sha": "24ee631ded43ee3a",
+"tokens": 16409,
+"rows": 414,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000087"
+},
+{
+"id": "tset1:1596",
+"golden": "tset1",
+"i": 1596,
+"sha": "9b1b787c9b45f0a5",
+"tokens": 11842,
+"rows": 124,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-nemotron-swe-000006"
+},
+{
+"id": "tset1:1315",
+"golden": "tset1",
+"i": 1315,
+"sha": "6f143afa308c4b11",
+"tokens": 5985,
+"rows": 303,
+"ref": "call",
+"setting": "off",
+"session": "agent--nemotron-swe|None"
+},
+{
+"id": "tset1:1417",
+"golden": "tset1",
+"i": 1417,
+"sha": "f806542d4858b4ee",
+"tokens": 5710,
+"rows": 107,
+"ref": "call",
+"setting": "off",
+"session": "agent--armand0e__claude-fable-5-claude-code|68396a0d-8585-4d00-9321-54b2b00c07f4.jsonl"
+},
+{
+"id": "tset1:1218",
+"golden": "tset1",
+"i": 1218,
+"sha": "a8a89db7b7ce5d46",
+"tokens": 12562,
+"rows": 1255,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000077"
+},
+{
+"id": "tset1:1441",
+"golden": "tset1",
+"i": 1441,
+"sha": "9fe1590bebdacf2a",
+"tokens": 9006,
+"rows": 67,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-smith|None"
+},
+{
+"id": "tset1:1273",
+"golden": "tset1",
+"i": 1273,
+"sha": "2967db7ccab7ad28",
+"tokens": 11936,
+"rows": 160,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-mono-sessions|2026-06-15T15-46-47-215Z_019ecbf6-c32e-7829-a9d1-95ca43c520e4.jsonl"
+},
+{
+"id": "tset1:1611",
+"golden": "tset1",
+"i": 1611,
+"sha": "03cc936452b0caeb",
+"tokens": 5760,
+"rows": 138,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-nemotron-swe-000062"
+},
+{
+"id": "tset1:1281",
+"golden": "tset1",
+"i": 1281,
+"sha": "7d68e1c17aaf774e",
+"tokens": 12447,
+"rows": 161,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000095"
+},
+{
+"id": "tset1:1404",
+"golden": "tset1",
+"i": 1404,
+"sha": "4b571a3ef52eb88b",
+"tokens": 9508,
+"rows": 4222,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-nemotron-swe-000013"
+},
+{
+"id": "tset1:1066",
+"golden": "tset1",
+"i": 1066,
+"sha": "f643f92c76262f68",
+"tokens": 13697,
+"rows": 202,
+"ref": "call",
+"setting": "off",
+"session": "agent--trace-commons__agent-traces|6a7964ed-6f92-4eee-ae5e-3f91a6445833.jsonl"
+},
+{
+"id": "tset1:1389",
+"golden": "tset1",
+"i": 1389,
+"sha": "b3096831ebcc054a",
+"tokens": 7158,
+"rows": 56,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-smith|None"
+},
+{
+"id": "tset1:1577",
+"golden": "tset1",
+"i": 1577,
+"sha": "2d20c02f97de42a4",
+"tokens": 10388,
+"rows": 855,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-smith|None"
+},
+{
+"id": "tset1:1143",
+"golden": "tset1",
+"i": 1143,
+"sha": "1649d1f8758769be",
+"tokens": 14535,
+"rows": 66,
+"ref": "call",
+"setting": "off",
+"session": "agent--nemotron-swe|None"
+},
+{
+"id": "tset1:1165",
+"golden": "tset1",
+"i": 1165,
+"sha": "c2a9e59588bb7137",
+"tokens": 10924,
+"rows": 206,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-extensions-sessions|2026-06-18T13-50-53-570Z_019edaff-bc82-7956-8a79-9ec4442ebd89.jsonl"
+},
+{
+"id": "tset1:1282",
+"golden": "tset1",
+"i": 1282,
+"sha": "dce7e2406ad6c1f9",
+"tokens": 12609,
+"rows": 101,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000095"
+},
+{
+"id": "tset1:1591",
+"golden": "tset1",
+"i": 1591,
+"sha": "b7c7c8cf18d45931",
+"tokens": 4611,
+"rows": 34,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-smith|None"
+},
+{
+"id": "tset1:1181",
+"golden": "tset1",
+"i": 1181,
+"sha": "de9763d343188ca3",
+"tokens": 12682,
+"rows": 90,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-nemotron-swe-000050"
+},
+{
+"id": "tset1:1494",
+"golden": "tset1",
+"i": 1494,
+"sha": "afccd1f481f64baf",
+"tokens": 8922,
+"rows": 66,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-smith|None"
+},
+{
+"id": "tset1:905",
+"golden": "tset1",
+"i": 905,
+"sha": "428ad6d889db444a",
+"tokens": 16164,
+"rows": 913,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pine-of-glass-sessions|2026-08-07T18-06-49-981Z_019fdd68-067d-7a20-915d-b7864887aef5.jsonl"
+},
+{
+"id": "tset1:1402",
+"golden": "tset1",
+"i": 1402,
+"sha": "576794db4cc6d0e3",
+"tokens": 11039,
+"rows": 99,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000025"
+},
+{
+"id": "tset1:1104",
+"golden": "tset1",
+"i": 1104,
+"sha": "0bb90555e8ea1e4b",
+"tokens": 14833,
+"rows": 57,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-for-excel-sessions|2026-02-10T22-41-17-103Z_469e864c-e144-4d4d-8f3e-7356062bcd44.jsonl"
+},
+{
+"id": "tset1:1231",
+"golden": "tset1",
+"i": 1231,
+"sha": "b7d3082f31451d65",
+"tokens": 10291,
+"rows": 517,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-extensions-sessions|2026-07-04T14-55-19-946Z_019f2da0-7b8a-7f1a-ae52-21b59c6bdc39.jsonl"
+},
+{
+"id": "tset1:1403",
+"golden": "tset1",
+"i": 1403,
+"sha": "2014ef1e8c315c10",
+"tokens": 12973,
+"rows": 149,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-rebench-openhands-000025"
+},
+{
+"id": "tset1:1219",
+"golden": "tset1",
+"i": 1219,
+"sha": "eb9dc0b36b3648e5",
+"tokens": 13087,
+"rows": 190,
+"ref": "call",
+"setting": "off",
+"session": "agent--armand0e__claude-fable-5-claude-code|a13efdaa-96ed-4ab0-a4c4-240692be0f10.jsonl"
+},
+{
+"id": "tset1:1475",
+"golden": "tset1",
+"i": 1475,
+"sha": "8634ca856c7f8b8d",
+"tokens": 12489,
+"rows": 161,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pi-mono-sessions|2026-07-25T13-36-14-917Z_019f997d-a045-75a6-9cd1-b42e8e9ae470.jsonl"
+},
+{
+"id": "tset1:1408",
+"golden": "tset1",
+"i": 1408,
+"sha": "24fd3f32b66a1044",
+"tokens": 9964,
+"rows": 49,
+"ref": "call",
+"setting": "off",
+"session": "agent--swe-smith|None"
+},
+{
+"id": "tset1:1153",
+"golden": "tset1",
+"i": 1153,
+"sha": "0da2e9f2dc3ea992",
+"tokens": 12068,
+"rows": 142,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--thomasmustier__pine-of-glass-sessions|2026-07-12T21-26-12-964Z_019f5839-38e3-7361-a3d5-75f57519b9b3.jsonl"
+}
+],
+"uses": []
+},
+"own-agent-reserve": {
+"note": "model-written turns (IQ6R-V4), w230 teacher data: trained V1.1 and FTR runs, so invalid for levels trained on it; fine for V1 / encoder tests",
+"source": "own-agent",
+"role": "reserve",
+"corpus": "w230-tset1",
+"docs": [
+{
+"id": "tset1:1560",
+"golden": "tset1",
+"i": 1560,
+"sha": "70a58b1d04f330c8",
+"tokens": 7934,
+"rows": 2352,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000041"
+},
+{
+"id": "tset1:1347",
+"golden": "tset1",
+"i": 1347,
+"sha": "1fa3a85582690178",
+"tokens": 12964,
+"rows": 80,
+"ref": "call",
+"setting": "off",
+"session": "agent--armand0e__claude-fable-5-claude-code|5eeb7e10-99a4-4d7d-a505-3ef47dcab480.jsonl"
+},
+{
+"id": "tset1:1168",
+"golden": "tset1",
+"i": 1168,
+"sha": "f8892c9682de8a98",
+"tokens": 6077,
+"rows": 1337,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000037"
+},
+{
+"id": "tset1:1425",
+"golden": "tset1",
+"i": 1425,
+"sha": "c22d7cad7463676e",
+"tokens": 9872,
+"rows": 58,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--championswimmer__pi-coding-sessions|2026-03-11T21-58-06-326Z_a0be7cf9-959e-4cd7-93b8-59d178b60bbe.jsonl"
+},
+{
+"id": "tset1:1559",
+"golden": "tset1",
+"i": 1559,
+"sha": "485f0f6f1b8f79bd",
+"tokens": 6647,
+"rows": 1181,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000041"
+},
+{
+"id": "tset1:1191",
+"golden": "tset1",
+"i": 1191,
+"sha": "9753d93cb09df9cb",
+"tokens": 4476,
+"rows": 106,
+"ref": "call",
+"setting": "off",
+"session": "agent--armand0e__claude-fable-5-claude-code|32bd3eac-d079-4d7f-8f49-b34180656abd.jsonl"
+},
+{
+"id": "tset1:1167",
+"golden": "tset1",
+"i": 1167,
+"sha": "5e82b89b64d3587a",
+"tokens": 4298,
+"rows": 118,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000037"
+},
+{
+"id": "tset1:1022",
+"golden": "tset1",
+"i": 1022,
+"sha": "9bfaa65db93517f4",
+"tokens": 16616,
+"rows": 329,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000010"
+},
+{
+"id": "tset1:960",
+"golden": "tset1",
+"i": 960,
+"sha": "ddf716f06db19063",
+"tokens": 13944,
+"rows": 122,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000005"
+},
+{
+"id": "tset1:961",
+"golden": "tset1",
+"i": 961,
+"sha": "3b50f9d332f265be",
+"tokens": 16840,
+"rows": 1885,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "xcorp-swe-smith-000005"
+},
+{
+"id": "tset1:1426",
+"golden": "tset1",
+"i": 1426,
+"sha": "e84c62357437ccfb",
+"tokens": 10634,
+"rows": 94,
+"ref": "call",
+"setting": "xhigh_on",
+"session": "agent--championswimmer__pi-coding-sessions|2026-03-11T21-58-06-326Z_a0be7cf9-959e-4cd7-93b8-59d178b60bbe.jsonl"
+},
+{
+"id": "tset1:965",
+"golden": "tset1",
+"i": 965,
+"sha": "0cddf9935a239093",
+"tokens": 15232,
+"rows": 55,
+"ref": "call",
+"setting": "off",
+"session": "agent--trace-commons__agent-traces|17c2cf98-e64a-43c6-932e-fa7efcade358.jsonl"
+},
+{
+"id": "tset1:1481",
+"golden": "tset1",
+"i": 1481,
+"sha": "25d6aab8054096ba",
+"tokens": 7973,
+"rows": 130,
+"ref": "call",
+"setting": "off",
+"session": "agent--AlinCiocan__fable-5-claude-code-traces|effd1989-fe68-4223-b938-bff80d1181d2.jsonl"
+},
+{
+"id": "tset1:1192",
+"golden": "tset1",
+"i": 1192,
+"sha": "4c8d91afd07a0361",
+"tokens": 4716,
+"rows": 79,
+"ref": "call",
+"setting": "off",
+"session": "agent--armand0e__claude-fable-5-claude-code|32bd3eac-d079-4d7f-8f49-b34180656abd.jsonl"
+},
+{
+"id": "tset1:1482",
+"golden": "tset1",
+"i": 1482,
+"sha": "c3cf6facae5d214f",
+"tokens": 9326,
+"rows": 120,
+"ref": "call",
+"setting": "off",
+"session": "agent--AlinCiocan__fable-5-claude-code-traces|effd1989-fe68-4223-b938-bff80d1181d2.jsonl"
+},
+{
+"id": "tset1:1346",
+"golden": "tset1",
+"i": 1346,
+"sha": "b89ccf893b7ecbd8",
+"tokens": 12796,
+"rows": 111,
+"ref": "no call",
+"setting": "off",
+"session": "agent--armand0e__claude-fable-5-claude-code|5eeb7e10-99a4-4d7d-a505-3ef47dcab480.jsonl"
+},
+{
+"id": "tset1:1304",
+"golden": "tset1",
+"i": 1304,
+"sha": "63567327ca8e56e1",
+"tokens": 11845,
+"rows": 96,
+"ref": "call",
+"setting": "off",
+"session": "agent--trace-commons__agent-traces|17c2cf98-e64a-43c6-932e-fa7efcade358.jsonl"
+}
+],
+"uses": []
+},
+"own-tools-fit1": {
+"note": "model-written turns (IQ6R-V4), w230 teacher data: trained V1.1 and FTR runs, so invalid for levels trained on it; fine for V1 / encoder tests",
+"source": "own-tools",
+"role": "fit",
+"corpus": "w230-tset2",
+"docs": [
+{
+"id": "tset2:863",
+"golden": "tset2",
+"i": 863,
+"sha": "b86cf6a879987017",
+"tokens": 773,
+"rows": 223,
+"ref": "decline",
+"setting": "xhigh",
+"session": "xcorp-glaive-fc-v2-000410"
+},
+{
+"id": "tset2:410",
+"golden": "tset2",
+"i": 410,
+"sha": "ae629c3aad55c11e",
+"tokens": 1275,
+"rows": 439,
+"ref": "call",
+"setting": "medium",
+"session": "xg-eb95bb0f1dfb4f"
+},
+{
+"id": "tset2:397",
+"golden": "tset2",
+"i": 397,
+"sha": "859c01074b1c9573",
+"tokens": 794,
+"rows": 280,
+"ref": "decline",
+"setting": "xhigh",
+"session": "xg-e8292297b7c950"
+},
+{
+"id": "tset2:738",
+"golden": "tset2",
+"i": 738,
+"sha": "56ded097b605c922",
+"tokens": 1519,
+"rows": 206,
+"ref": "call",
+"setting": "xhigh",
+"session": "xcorp-when2call-001168"
+},
+{
+"id": "tset2:367",
+"golden": "tset2",
+"i": 367,
+"sha": "84055d60e64a30cf",
+"tokens": 662,
+"rows": 27,
+"ref": "call",
+"setting": "off",
+"session": "xcorp-when2call-000445"
+},
+{
+"id": "tset2:114",
+"golden": "tset2",
+"i": 114,
+"sha": "277f392691d4df14",
+"tokens": 480,
+"rows": 74,
+"ref": "decline",
+"setting": "medium",
+"session": "xcorp-glaive-fc-v2-001511"
+},
+{
+"id": "tset2:685",
+"golden": "tset2",
+"i": 685,
+"sha": "4dd6ba13b04fcd2c",
+"tokens": 1040,
+"rows": 464,
+"ref": "decline",
+"setting": "xhigh",
+"session": "xcorp-when2call-000869"
+},
+{
+"id": "tset2:971",
+"golden": "tset2",
+"i": 971,
+"sha": "bdcc0b22bc8678e9",
+"tokens": 424,
+"rows": 100,
+"ref": "decline",
+"setting": "off",
+"session": "xcorp-glaive-fc-v2-002269"
+},
+{
+"id": "tset2:663",
+"golden": "tset2",
+"i": 663,
+"sha": "689e241da37f26d6",
+"tokens": 1312,
+"rows": 458,
+"ref": "decline",
+"setting": "xhigh",
+"session": "xcorp-when2call-001129"
+},
+{
+"id": "tset2:792",
+"golden": "tset2",
+"i": 792,
+"sha": "de4ecf7c78cd6166",
+"tokens": 1883,
+"rows": 681,
+"ref": "call",
+"setting": "low",
+"session": "xg-34ef3cea803b9f"
+},
+{
+"id": "tset2:512",
+"golden": "tset2",
+"i": 512,
+"sha": "ff41045f39bc91c1",
+"tokens": 692,
+"rows": 47,
+"ref": "decline",
+"setting": "xhigh",
+"session": "xcorp-glaive-fc-v2-000646"
+},
+{
+"id": "tset2:563",
+"golden": "tset2",
+"i": 563,
+"sha": "7ed212103f654eb8",
+"tokens": 766,
+"rows": 80,
+"ref": "decline",
+"setting": "medium",
+"session": "xg-e06873add623c5"
+},
+{
+"id": "tset2:937",
+"golden": "tset2",
+"i": 937,
+"sha": "b3573bdade60044b",
+"tokens": 450,
+"rows": 138,
+"ref": "call",
+"setting": "medium",
+"session": "xg-f38ef288057ecd"
+},
+{
+"id": "tset2:240",
+"golden": "tset2",
+"i": 240,
+"sha": "dacb9f0840a85fb5",
+"tokens": 634,
+"rows": 177,
+"ref": "call",
+"setting": "xhigh",
+"session": "xg-06e3ad19235cfe"
+},
+{
+"id": "tset2:667",
+"golden": "tset2",
+"i": 667,
+"sha": "6300419cc105d7e5",
+"tokens": 578,
+"rows": 168,
+"ref": "call",
+"setting": "low",
+"session": "xg-37b83b9d0a7c77"
+},
+{
+"id": "tset2:569",
+"golden": "tset2",
+"i": 569,
+"sha": "2a75991d94172219",
+"tokens": 883,
+"rows": 119,
+"ref": "decline",
+"setting": "low",
+"session": "xg-1963d6450c283c"
+},
+{
+"id": "tset2:216",
+"golden": "tset2",
+"i": 216,
+"sha": "3c99761b0614b16b",
+"tokens": 458,
+"rows": 120,
+"ref": "call",
+"setting": "xhigh",
+"session": "xg-195cd86acfcc2e"
+},
+{
+"id": "tset2:518",
+"golden": "tset2",
+"i": 518,
+"sha": "3bb554ccae98c119",
+"tokens": 1095,
+"rows": 95,
+"ref": "call",
+"setting": "off",
+"session": "xcorp-when2call-000401"
+},
+{
+"id": "tset2:341",
+"golden": "tset2",
+"i": 341,
+"sha": "7cec90a84a5be091",
+"tokens": 470,
+"rows": 51,
+"ref": "call",
+"setting": "off",
+"session": "xcorp-glaive-fc-v2-002091"
+},
+{
+"id": "tset2:477",
+"golden": "tset2",
+"i": 477,
+"sha": "d132684d0b04b54e",
+"tokens": 599,
+"rows": 145,
+"ref": "decline",
+"setting": "medium",
+"session": "xcorp-glaive-fc-v2-000331"
+},
+{
+"id": "tset2:669",
+"golden": "tset2",
+"i": 669,
+"sha": "da21849d88d11867",
+"tokens": 431,
+"rows": 16,
+"ref": "call",
+"setting": "off",
+"session": "xcorp-when2call-000663"
+},
+{
+"id": "tset2:607",
+"golden": "tset2",
+"i": 607,
+"sha": "4a77b3c367c616ab",
+"tokens": 644,
+"rows": 84,
+"ref": "decline",
+"setting": "low",
+"session": "xcorp-glaive-fc-v2-003104"
+},
+{
+"id": "tset2:818",
+"golden": "tset2",
+"i": 818,
+"sha": "ecfb0b2c882df9a2",
+"tokens": 336,
+"rows": 29,
+"ref": "call",
+"setting": "off",
+"session": "xcorp-glaive-fc-v2-002252"
+},
+{
+"id": "tset2:939",
+"golden": "tset2",
+"i": 939,
+"sha": "a7aa4f773bf5ad8e",
+"tokens": 2002,
+"rows": 880,
+"ref": "call",
+"setting": "xhigh",
+"session": "xcorp-when2call-000686"
+},
+{
+"id": "tset2:777",
+"golden": "tset2",
+"i": 777,
+"sha": "4015ef4e607399cd",
+"tokens": 2543,
+"rows": 440,
+"ref": "decline",
+"setting": "medium",
+"session": "xcorp-hermes-fc-000087"
+},
+{
+"id": "tset2:267",
+"golden": "tset2",
+"i": 267,
+"sha": "162dadad79f95342",
+"tokens": 980,
+"rows": 458,
+"ref": "decline",
+"setting": "medium",
+"session": "xcorp-when2call-000488"
+},
+{
+"id": "tset2:565",
+"golden": "tset2",
+"i": 565,
+"sha": "1ef7e44f2cdcad7f",
+"tokens": 1454,
+"rows": 923,
+"ref": "decline",
+"setting": "xhigh",
+"session": "xcorp-when2call-001303"
+},
+{
+"id": "tset2:758",
+"golden": "tset2",
+"i": 758,
+"sha": "c493342bf4710745",
+"tokens": 866,
+"rows": 440,
+"ref": "call",
+"setting": "low",
+"session": "xcorp-when2call-001388"
+},
+{
+"id": "tset2:497",
+"golden": "tset2",
+"i": 497,
+"sha": "7202005820118a8a",
+"tokens": 373,
+"rows": 42,
+"ref": "call",
+"setting": "off",
+"session": "xcorp-glaive-fc-v2-000340"
+},
+{
+"id": "tset2:490",
+"golden": "tset2",
+"i": 490,
+"sha": "573a5373a6c28983",
+"tokens": 879,
+"rows": 212,
+"ref": "call",
+"setting": "xhigh",
+"session": "xcorp-when2call-000136"
+},
+{
+"id": "tset2:1030",
+"golden": "tset2",
+"i": 1030,
+"sha": "ee148bf532c9c9c4",
+"tokens": 634,
+"rows": 135,
+"ref": "call",
+"setting": "medium",
+"session": "xcorp-when2call-001369"
+},
+{
+"id": "tset2:524",
+"golden": "tset2",
+"i": 524,
+"sha": "9bbfabd9099d7863",
+"tokens": 600,
+"rows": 73,
+"ref": "decline",
+"setting": "medium",
+"session": "xcorp-glaive-fc-v2-001724"
+},
+{
+"id": "tset2:584",
+"golden": "tset2",
+"i": 584,
+"sha": "371924d06dad0d7a",
+"tokens": 682,
+"rows": 183,
+"ref": "decline",
+"setting": "low",
+"session": "xcorp-glaive-fc-v2-000123"
+},
+{
+"id": "tset2:416",
+"golden": "tset2",
+"i": 416,
+"sha": "7d3e7f58ab3bf551",
+"tokens": 551,
+"rows": 142,
+"ref": "call",
+"setting": "low",
+"session": "xg-3b240a109a26b9"
+},
+{
+"id": "tset2:200",
+"golden": "tset2",
+"i": 200,
+"sha": "7e7f9206a6e618a3",
+"tokens": 765,
+"rows": 193,
+"ref": "decline",
+"setting": "low",
+"session": "xcorp-glaive-fc-v2-000845"
+},
+{
+"id": "tset2:1017",
+"golden": "tset2",
+"i": 1017,
+"sha": "acebb057da8baf89",
+"tokens": 457,
+"rows": 89,
+"ref": "call",
+"setting": "xhigh",
+"session": "xcorp-when2call-001010"
+},
+{
+"id": "tset2:716",
+"golden": "tset2",
+"i": 716,
+"sha": "764e931b65354bbc",
+"tokens": 1597,
+"rows": 488,
+"ref": "decline",
+"setting": "low",
+"session": "xg-a0a0ebf6146775"
+},
+{
+"id": "tset2:697",
+"golden": "tset2",
+"i": 697,
+"sha": "95a48165fe154fa1",
+"tokens": 928,
+"rows": 379,
+"ref": "decline",
+"setting": "xhigh",
+"session": "xg-bcbb8807e751da"
+},
+{
+"id": "tset2:825",
+"golden": "tset2",
+"i": 825,
+"sha": "f4cf28d47b5b3cfb",
+"tokens": 1253,
+"rows": 400,
+"ref": "call",
+"setting": "medium",
+"session": "xcorp-hermes-fc-000038"
+},
+{
+"id": "tset2:249",
+"golden": "tset2",
+"i": 249,
+"sha": "707fab120de1210e",
+"tokens": 468,
+"rows": 57,
+"ref": "decline",
+"setting": "low",
+"session": "xcorp-glaive-fc-v2-001909"
+},
+{
+"id": "tset2:332",
+"golden": "tset2",
+"i": 332,
+"sha": "44ba0347aa8d1d4d",
+"tokens": 463,
+"rows": 135,
+"ref": "decline",
+"setting": "medium",
+"session": "xg-29546cec1c9bfe"
+},
+{
+"id": "tset2:300",
+"golden": "tset2",
+"i": 300,
+"sha": "3519dded6a66c257",
+"tokens": 417,
+"rows": 87,
+"ref": "call",
+"setting": "low",
+"session": "xcorp-glaive-fc-v2-002798"
+},
+{
+"id": "tset2:327",
+"golden": "tset2",
+"i": 327,
+"sha": "7a67157327254363",
+"tokens": 584,
+"rows": 140,
+"ref": "call",
+"setting": "low",
+"session": "xcorp-when2call-000096"
+},
+{
+"id": "tset2:181",
+"golden": "tset2",
+"i": 181,
+"sha": "4e391b8928997166",
+"tokens": 745,
+"rows": 205,
+"ref": "call",
+"setting": "xhigh",
+"session": "xcorp-when2call-000414"
+},
+{
+"id": "tset2:990",
+"golden": "tset2",
+"i": 990,
+"sha": "0f05c04c8ef76f59",
+"tokens": 824,
+"rows": 214,
+"ref": "call",
+"setting": "xhigh",
+"session": "xcorp-when2call-000994"
+},
+{
+"id": "tset2:339",
+"golden": "tset2",
+"i": 339,
+"sha": "73392fa5a5dc954e",
+"tokens": 1001,
+"rows": 149,
+"ref": "call",
+"setting": "low",
+"session": "xg-10bff53123bab5"
+},
+{
+"id": "tset2:673",
+"golden": "tset2",
+"i": 673,
+"sha": "02884490e879c00f",
+"tokens": 759,
+"rows": 158,
+"ref": "call",
+"setting": "xhigh",
+"session": "xg-3dff6fee1fb389"
+},
+{
+"id": "tset2:637",
+"golden": "tset2",
+"i": 637,
+"sha": "48a28e7f1117c99c",
+"tokens": 409,
+"rows": 99,
+"ref": "call",
+"setting": "medium",
+"session": "xg-be42d4a393cb3e"
+},
+{
+"id": "tset2:787",
+"golden": "tset2",
+"i": 787,
+"sha": "aff8574fb159c6aa",
+"tokens": 810,
+"rows": 198,
+"ref": "call",
+"setting": "medium",
+"session": "xg-75d3d973d3a411"
+},
+{
+"id": "tset2:425",
+"golden": "tset2",
+"i": 425,
+"sha": "5d59c2c6173ff75e",
+"tokens": 720,
+"rows": 116,
+"ref": "call",
+"setting": "medium",
+"session": "xcorp-when2call-000040"
+}
+],
+"uses": []
+},
+"own-tools-judge1": {
+"note": "model-written turns (IQ6R-V4), w230 teacher data: trained V1.1 and FTR runs, so invalid for levels trained on it; fine for V1 / encoder tests",
+"source": "own-tools",
+"role": "judge",
+"corpus": "w230-tset2",
+"docs": [
+{
+"id": "tset2:194",
+"golden": "tset2",
+"i": 194,
+"sha": "3b15411af3695f93",
+"tokens": 750,
+"rows": 232,
+"ref": "decline",
+"setting": "medium",
+"session": "xcorp-when2call-001178"
+},
+{
+"id": "tset2:153",
+"golden": "tset2",
+"i": 153,
+"sha": "e6f1c17763b47679",
+"tokens": 534,
+"rows": 225,
+"ref": "decline",
+"setting": "medium",
+"session": "xg-73e233f9286c8e"
+},
+{
+"id": "tset2:912",
+"golden": "tset2",
+"i": 912,
+"sha": "9d451be1e8e6a876",
+"tokens": 665,
+"rows": 231,
+"ref": "call",
+"setting": "xhigh",
+"session": "xcorp-when2call-000178"
+},
+{
+"id": "tset2:378",
+"golden": "tset2",
+"i": 378,
+"sha": "3fbcdc02c4bb2044",
+"tokens": 425,
+"rows": 14,
+"ref": "call",
+"setting": "off",
+"session": "xg-476e320b083698"
+},
+{
+"id": "tset2:380",
+"golden": "tset2",
+"i": 380,
+"sha": "0dc298bcfb44e993",
+"tokens": 898,
+"rows": 162,
+"ref": "call",
+"setting": "low",
+"session": "xcorp-hermes-fc-000418"
+},
+{
+"id": "tset2:842",
+"golden": "tset2",
+"i": 842,
+"sha": "ee5d94730ae71476",
+"tokens": 529,
+"rows": 171,
+"ref": "decline",
+"setting": "low",
+"session": "xg-d34178f6c3d5bf"
+},
+{
+"id": "tset2:744",
+"golden": "tset2",
+"i": 744,
+"sha": "e8df43e5e75b3cb8",
+"tokens": 758,
+"rows": 126,
+"ref": "call",
+"setting": "off",
+"session": "xcorp-when2call-000498"
+},
+{
+"id": "tset2:633",
+"golden": "tset2",
+"i": 633,
+"sha": "b29e2a1c6913bc7a",
+"tokens": 916,
+"rows": 330,
+"ref": "decline",
+"setting": "low",
+"session": "xcorp-when2call-000094"
+},
+{
+"id": "tset2:844",
+"golden": "tset2",
+"i": 844,
+"sha": "f16f3c009c406b24",
+"tokens": 391,
+"rows": 38,
+"ref": "call",
+"setting": "off",
+"session": "xcorp-glaive-fc-v2-001896"
+},
+{
+"id": "tset2:639",
+"golden": "tset2",
+"i": 639,
+"sha": "a62a6407339529ed",
+"tokens": 1328,
+"rows": 455,
+"ref": "decline",
+"setting": "xhigh",
+"session": "xcorp-when2call-000896"
+},
+{
+"id": "tset2:869",
+"golden": "tset2",
+"i": 869,
+"sha": "f82dff9598b76c7e",
+"tokens": 823,
+"rows": 53,
+"ref": "call",
+"setting": "off",
+"session": "xcorp-when2call-000679"
+},
+{
+"id": "tset2:538",
+"golden": "tset2",
+"i": 538,
+"sha": "7f1cd63b2646a8a5",
+"tokens": 2065,
+"rows": 1113,
+"ref": "decline",
+"setting": "xhigh",
+"session": "xcorp-when2call-001077"
+},
+{
+"id": "tset2:438",
+"golden": "tset2",
+"i": 438,
+"sha": "cdbfa718ae733e03",
+"tokens": 508,
+"rows": 119,
+"ref": "call",
+"setting": "xhigh",
+"session": "xcorp-glaive-fc-v2-001369"
+},
+{
+"id": "tset2:651",
+"golden": "tset2",
+"i": 651,
+"sha": "8337ce825a28ac12",
+"tokens": 486,
+"rows": 101,
+"ref": "call",
+"setting": "medium",
+"session": "xcorp-glaive-fc-v2-002708"
+},
+{
+"id": "tset2:926",
+"golden": "tset2",
+"i": 926,
+"sha": "ea41445ef22bcb29",
+"tokens": 570,
+"rows": 123,
+"ref": "call",
+"setting": "medium",
+"session": "xcorp-glaive-fc-v2-001604"
+},
+{
+"id": "tset2:799",
+"golden": "tset2",
+"i": 799,
+"sha": "402f904c8a971782",
+"tokens": 413,
+"rows": 38,
+"ref": "decline",
+"setting": "medium",
+"session": "xcorp-glaive-fc-v2-000156"
+},
+{
+"id": "tset2:872",
+"golden": "tset2",
+"i": 872,
+"sha": "2dda0eb5a7d3d621",
+"tokens": 1413,
+"rows": 314,
+"ref": "call",
+"setting": "xhigh",
+"session": "xg-0e6eacbc26dd27"
+},
+{
+"id": "tset2:1004",
+"golden": "tset2",
+"i": 1004,
+"sha": "3aeff7cb1a26ba60",
+"tokens": 838,
+"rows": 80,
+"ref": "decline",
+"setting": "medium",
+"session": "xcorp-when2call-001545"
+},
+{
+"id": "tset2:953",
+"golden": "tset2",
+"i": 953,
+"sha": "365b44f8772521b8",
+"tokens": 653,
+"rows": 337,
+"ref": "decline",
+"setting": "medium",
+"session": "xcorp-glaive-fc-v2-001729"
+},
+{
+"id": "tset2:418",
+"golden": "tset2",
+"i": 418,
+"sha": "18bc4db4791e3c31",
+"tokens": 370,
+"rows": 40,
+"ref": "call",
+"setting": "off",
+"session": "xcorp-glaive-fc-v2-002507"
+},
+{
+"id": "tset2:298",
+"golden": "tset2",
+"i": 298,
+"sha": "c580788da2f7566e",
+"tokens": 1005,
+"rows": 61,
+"ref": "call",
+"setting": "off",
+"session": "xg-34b5e8b1120dff"
+},
+{
+"id": "tset2:281",
+"golden": "tset2",
+"i": 281,
+"sha": "41c4d6d4fbed1bea",
+"tokens": 430,
+"rows": 53,
+"ref": "call",
+"setting": "xhigh",
+"session": "xcorp-glaive-fc-v2-002932"
+},
+{
+"id": "tset2:294",
+"golden": "tset2",
+"i": 294,
+"sha": "5f4992f68a1df333",
+"tokens": 790,
+"rows": 284,
+"ref": "call",
+"setting": "medium",
+"session": "xcorp-when2call-000928"
+},
+{
+"id": "tset2:924",
+"golden": "tset2",
+"i": 924,
+"sha": "f7055ddea6321eb7",
+"tokens": 1488,
+"rows": 257,
+"ref": "call",
+"setting": "xhigh",
+"session": "xg-2714f74f557a5b"
+},
+{
+"id": "tset2:544",
+"golden": "tset2",
+"i": 544,
+"sha": "300519f04cc582ba",
+"tokens": 1170,
+"rows": 110,
+"ref": "call",
+"setting": "off",
+"session": "xcorp-hermes-fc-000163"
+},
+{
+"id": "tset2:231",
+"golden": "tset2",
+"i": 231,
+"sha": "11e8bc745033662d",
+"tokens": 1420,
+"rows": 613,
+"ref": "decline",
+"setting": "xhigh",
+"session": "xcorp-when2call-000093"
+},
+{
+"id": "tset2:139",
+"golden": "tset2",
+"i": 139,
+"sha": "640302ad8f456de2",
+"tokens": 560,
+"rows": 168,
+"ref": "decline",
+"setting": "xhigh",
+"session": "xg-0ca2b1f35c344d"
+},
+{
+"id": "tset2:1033",
+"golden": "tset2",
+"i": 1033,
+"sha": "b395b0555879b56d",
+"tokens": 420,
+"rows": 27,
+"ref": "decline",
+"setting": "off",
+"session": "xg-57ae7253a6667a"
+},
+{
+"id": "tset2:254",
+"golden": "tset2",
+"i": 254,
+"sha": "7c1d95520fd3be51",
+"tokens": 565,
+"rows": 121,
+"ref": "call",
+"setting": "xhigh",
+"session": "xcorp-when2call-000665"
+},
+{
+"id": "tset2:488",
+"golden": "tset2",
+"i": 488,
+"sha": "527953426dac0091",
+"tokens": 844,
+"rows": 220,
+"ref": "call",
+"setting": "medium",
+"session": "xg-c1a4332dbea50e"
+},
+{
+"id": "tset2:765",
+"golden": "tset2",
+"i": 765,
+"sha": "2100511c5f2af1c1",
+"tokens": 1324,
+"rows": 615,
+"ref": "call",
+"setting": "xhigh",
+"session": "xcorp-when2call-000118"
+},
+{
+"id": "tset2:1034",
+"golden": "tset2",
+"i": 1034,
+"sha": "fd620a4ada15446b",
+"tokens": 2420,
+"rows": 647,
+"ref": "decline",
+"setting": "low",
+"session": "xcorp-hermes-fc-000224"
+},
+{
+"id": "tset2:558",
+"golden": "tset2",
+"i": 558,
+"sha": "92bfadfddb3eaff2",
+"tokens": 1428,
+"rows": 447,
+"ref": "call",
+"setting": "low",
+"session": "xcorp-hermes-fc-000195"
+},
+{
+"id": "tset2:392",
+"golden": "tset2",
+"i": 392,
+"sha": "2761d2b1b02768d7",
+"tokens": 477,
+"rows": 154,
+"ref": "decline",
+"setting": "off",
+"session": "xcorp-when2call-000992"
+},
+{
+"id": "tset2:412",
+"golden": "tset2",
+"i": 412,
+"sha": "bfa325e3c97c1534",
+"tokens": 589,
+"rows": 233,
+"ref": "call",
+"setting": "xhigh",
+"session": "xcorp-when2call-001217"
+},
+{
+"id": "tset2:975",
+"golden": "tset2",
+"i": 975,
+"sha": "a7a575f8702172b8",
+"tokens": 857,
+"rows": 153,
+"ref": "call",
+"setting": "xhigh",
+"session": "xg-2a983bed97666d"
+},
+{
+"id": "tset2:589",
+"golden": "tset2",
+"i": 589,
+"sha": "7d6f1fb8fe64d1da",
+"tokens": 909,
+"rows": 248,
+"ref": "decline",
+"setting": "xhigh",
+"session": "xcorp-when2call-001425"
+},
+{
+"id": "tset2:614",
+"golden": "tset2",
+"i": 614,
+"sha": "f4efbd13639197c7",
+"tokens": 655,
+"rows": 80,
+"ref": "call",
+"setting": "xhigh",
+"session": "xcorp-glaive-fc-v2-000790"
+},
+{
+"id": "tset2:988",
+"golden": "tset2",
+"i": 988,
+"sha": "867d84db1475ce30",
+"tokens": 1064,
+"rows": 168,
+"ref": "call",
+"setting": "medium",
+"session": "xg-544b85e88afc9c"
+},
+{
+"id": "tset2:128",
+"golden": "tset2",
+"i": 128,
+"sha": "d700f3dea2ee0fb5",
+"tokens": 444,
+"rows": 85,
+"ref": "call",
+"setting": "xhigh",
+"session": "xcorp-glaive-fc-v2-002661"
+},
+{
+"id": "tset2:959",
+"golden": "tset2",
+"i": 959,
+"sha": "1f40787b5542db20",
+"tokens": 739,
+"rows": 68,
+"ref": "call",
+"setting": "low",
+"session": "xcorp-when2call-001329"
+},
+{
+"id": "tset2:206",
+"golden": "tset2",
+"i": 206,
+"sha": "31b252c8e477c5b0",
+"tokens": 985,
+"rows": 575,
+"ref": "decline",
+"setting": "xhigh",
+"session": "xcorp-when2call-000643"
+},
+{
+"id": "tset2:657",
+"golden": "tset2",
+"i": 657,
+"sha": "aeaf8034e10e71ad",
+"tokens": 621,
+"rows": 88,
+"ref": "call",
+"setting": "low",
+"session": "xcorp-when2call-001025"
+},
+{
+"id": "tset2:643",
+"golden": "tset2",
+"i": 643,
+"sha": "6835aa69decc2652",
+"tokens": 953,
+"rows": 425,
+"ref": "decline",
+"setting": "low",
+"session": "xg-6a5385c6d0c043"
+},
+{
+"id": "tset2:452",
+"golden": "tset2",
+"i": 452,
+"sha": "29a0f06f27ac6790",
+"tokens": 878,
+"rows": 350,
+"ref": "decline",
+"setting": "medium",
+"session": "xcorp-when2call-001537"
+},
+{
+"id": "tset2:794",
+"golden": "tset2",
+"i": 794,
+"sha": "21f2ef1803cc0639",
+"tokens": 502,
+"rows": 22,
+"ref": "decline",
+"setting": "off",
+"session": "xcorp-glaive-fc-v2-000611"
+},
+{
+"id": "tset2:259",
+"golden": "tset2",
+"i": 259,
+"sha": "60380ff2b9f065b4",
+"tokens": 425,
+"rows": 78,
+"ref": "decline",
+"setting": "low",
+"session": "xg-87befce6788a02"
+},
+{
+"id": "tset2:288",
+"golden": "tset2",
+"i": 288,
+"sha": "958f27491ffa1d14",
+"tokens": 1611,
+"rows": 485,
+"ref": "decline",
+"setting": "off",
+"session": "xcorp-when2call-001020"
+},
+{
+"id": "tset2:224",
+"golden": "tset2",
+"i": 224,
+"sha": "146a280d30098c47",
+"tokens": 447,
+"rows": 60,
+"ref": "call",
+"setting": "low",
+"session": "xcorp-glaive-fc-v2-000968"
 }
 ],
 "uses": []

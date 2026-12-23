@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""build_packs.py XCORP_DIR CALIB.jsonl OUT_REGISTRY.json USED_FILE... (colo, CPU; INDEX #491): the tool-call / agentic packs from unused xcorp-v1 documents.
+"""build_packs.py XCORP_DIR CALIB.jsonl OWN.json OUT_REGISTRY.json USED_FILE... (colo, CPU; INDEX #491): the tool-call / agentic packs from unused xcorp-v1 documents,
+plus build_own.py's model-written packs (OWN.json), which are the ones to judge on.  when2call is foreign text (its references never call, bf16 would): never in a verdict.
 USED_FILE: any ledger / slice / judge list; every xcorp id in it is excluded.  Near-duplicates (same tool names and >= 60 % of the user text's word 5-shingles,
 or the same user text) against calib, the used documents and earlier picks are dropped.  Only ids, hashes and labels are written, no text.  Seed 491."""
 import collections, hashlib, json, random, re, sys
@@ -33,7 +34,7 @@ def words(t):
 
 
 def main():
-    xdir, calib, out, used_files = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4:]
+    xdir, calib, own, out, used_files = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5:]
     used = set()
     for f in used_files: used |= set(ID.findall(open(f, errors="ignore").read()))
     seen_user, by_tools = set(), collections.defaultdict(list)
@@ -67,11 +68,13 @@ def main():
                 remember(tools, user)
             keep.append({"id": d["id"], "sha": hashlib.sha256(d["prompt"].encode()).hexdigest()[:16], "tokens": d["tokens"], **lab})
         n["kept"] = len(keep)
-        size = min(SIZE[src], len(keep) // len(ROLES))
-        for k, role in enumerate(ROLES):
+        roles = {"glaive": ROLES[:2], "hermes": ROLES[:2], "when2call": ("foreign",)}.get(src, ROLES)
+        size = min(SIZE[src], len(keep) // len(roles))
+        for k, role in enumerate(roles):
             packs[f"{src}-{role}"] = {"source": src, "role": role.rstrip("12"), "docs": keep[k * size:(k + 1) * size], "uses": []}
-        packs[f"{src}-reserve"] = {"source": src, "role": "reserve", "docs": keep[len(ROLES) * size:], "uses": []}
-        stats[src] = dict(n, pack_size=size, labels=dict(collections.Counter(d["ref"] for d in keep)), tokens={r: sum(d["tokens"] for d in packs[f"{src}-{r}"]["docs"]) for r in ROLES})
+        packs[f"{src}-reserve"] = {"source": src, "role": "foreign" if src == "when2call" else "reserve", "docs": keep[len(roles) * size:], "uses": []}
+        stats[src] = dict(n, pack_size=size, labels=dict(collections.Counter(d["ref"] for d in keep)), tokens={r: sum(d["tokens"] for d in packs[f"{src}-{r}"]["docs"]) for r in roles})
+    o = json.load(open(own)); packs.update(o["packs"]); stats.update(o["stats"])
     json.dump({"version": 1, "corpus": "xcorp-v1", "seed": 491, "built_by": "experiments/491-tool-packs/build_packs.py", "stats": stats, "packs": packs}, open(out, "w"), indent=0)
     print(json.dumps(stats, indent=1))
 

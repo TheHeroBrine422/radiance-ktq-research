@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""qad323.py --eval-only with a per-position record: qad323's argv; OUT/pos.npz gets, per document, the scored positions, their KL and the student's top-1 token."""
+"""qad323.py --eval-only with a per-position record: qad323's argv; OUT/pos.npz gets, per document (key <doc> for calib, else <golden>:<doc>), the scored positions,
+their KL and the student's top-1 token."""
 import os, sys
 import numpy as np
 import torch
@@ -28,7 +29,7 @@ def seg_pos(stu, g, it, a, b, prev):
         v = torch.arange(len(stu.v2row), device=stu.v2row.device)
         row2v = torch.zeros(int(stu.v2row.max()) + 1, dtype=torch.long, device=v.device); row2v[stu.v2row] = v
         top = row2v[top]
-    REC.setdefault(i, []).append((j, kl.double().cpu().numpy(), top.cpu().numpy()))
+    REC.setdefault(str(i) if gold.name == "calib" else f"{gold.name}:{i}", []).append((j, kl.double().cpu().numpy(), top.cpu().numpy()))
     return kl.sum(), len(j), nxt
 
 
