@@ -40,3 +40,9 @@
 **Memory:** what lies on the card is counted for the 2B and the 27B at the tightest points of a layer; if the 2B measures more than counted, the 27B's solve is scaled up by that factor. Limit 30.0 GiB for the direction pass and for the measuring. A broken limit stops the group before the 27B.
 
 **Changed in the tool with it (memory only, no result changes):** the taps of a layer are joined one linear at a time, and 16 instead of 9 GiB stay free for the solves on the 27B. My count for the plan was too low: a layer's taps are 7.4 GiB for each of the two models, so the first version could have reached about 32 GiB.
+
+## Amendment 2, 12-23, after `same2b`'s first result and before any 27B card time
+**What failed:** old and new code differ in the held-back KL by up to 0.156 % (limit 2e-5). Everything else passed: same choice, slopes identical, 5 of 976,896 written scales and 2 of 100,352 norm gains differ by one storage step, memory 25.7 / 28.9 GiB. The unedited KL is bit-identical in both, so the whole difference sits in the edited reads. All four edited settings read lower with the new code (-0.04 to -0.16 %).
+**Suspected cause:** the solve's sums run in another order (host instead of card), so the strengths differ in about the 7th digit. The live f32 scales then differ in their last bits, and bf16 rounding inside the model falls differently.
+**Test that decides (`noise2b.py`), written before it runs:** (a) the same strengths in the whole and the layer-by-layer model read the same KL within 2e-5 in every setting; (b) 16 redraws of the strengths' 7th digit show the KL's own scatter, and the old / new difference is at most 3 sqrt(2) of its standard deviations. If either fails, the group stops before the 27B.
+**This replaces the 2e-5 limit on the KL between old and new, after seeing that result.** The other limits stay.

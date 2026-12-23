@@ -1,7 +1,7 @@
 {
- "id": "w475-auto27b",
+ "id": "w475-auto27c",
  "owner": "w475",
- "run": "72828e52",
+ "run": "cb83d490",
  "note": "AUTO coarse stage on the 27B from r13g05 (user OK, limit 1.5 card-h), then the judge reads",
  "class": "normal",
  "defaults": {
@@ -13,13 +13,13 @@
  "steps": [
   {
    "name": "same2b",
-   "minutes": 10,
-   "limit": 13,
+   "minutes": 3,
+   "limit": 8,
    "vram_gb": 20,
    "outputs": [
     "chk/same2b.json"
    ],
-   "cmd": ". code/env.sh; mkdir -p chk; (PYTHONPATH=$W/old:/data/w395/pylib python3 -W ignore old/tools/run_auto.py /hero/q27/w464/root /hero/q27/w250/models/qwen35-2b slices/FIT2B chk/old --method fd --seed 0 --vram 24 --mask gen.u8 --set 'zones=[3]' --set dir_docs=24 --set lens_docs=12 --set fd_windows=16) && for s in new set27; do python3 -W ignore code/run_auto27.py dirs code/chk-$s.json && python3 -W ignore code/run_auto27.py measure code/chk-$s.json || exit 1; done && python3 code/same2b.py chk/old chk/new /hero/q27/w250/models/qwen35-2b/config.json /data/q27/models/qwen38-27b-bf16/config.json chk/new-w/card.jsonl chk/set27-w/card.jsonl chk/same2b.json /hero/q27/w464/root/model.safetensors"
+   "cmd": ". code/env.sh; python3 -W ignore code/noise2b.py code/chk-new.json chk/new.json chk/old.json chk/noise2b.json && python3 code/same2b.py chk/old chk/new /hero/q27/w250/models/qwen35-2b/config.json /data/q27/models/qwen38-27b-bf16/config.json chk/new-w/card.jsonl chk/set27-w/card.jsonl chk/same2b.json /hero/q27/w464/root/model.safetensors chk/noise2b.json"
   },
   {
    "name": "dirs",
