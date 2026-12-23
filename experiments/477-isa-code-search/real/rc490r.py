@@ -25,6 +25,13 @@ def job(layer, tensor, K, out):
     S2.search_scale = scale; S2.C0 = {(n, float(K)): a["iid"] for n, a in zip(names, arms)}; os.environ["S2_ARMS"] = ",".join(names); sys.argv = ["step2.py", str(layer), tensor, "0", f"{K:g}", f + ".tmp"]; S2.main()
     with open(f + ".part", "w") as g: [g.write(json.dumps({**{k: v for k, v in json.loads(l).items() if k not in ("search", "blocks")}, "spec": arms[int(json.loads(l)["arm"][1:])]["name"]}) + "\n") for l in open(f + ".tmp")]
     os.replace(f + ".part", f); os.remove(f + ".tmp")
+def table(p, L, f):
+    """"n8:c,0,0,a,b[,d][:m]" and "pkb:A[:m]" (form 13, L 20): byte sums straight from the definition, m = byte mask fc; anything else is a search program"""
+    x = p.split(":"); s = np.arange(1 << L, dtype=np.uint64); U = np.uint64; m = U(0xFCFCFCFC if x[-1] == "m" else 0xFFFFFFFF)
+    if x[0] == "n8": q = x[1].split(","); assert q[1:3] == ["0", "0"]; c, a, b = (int(q[i], 16) for i in (0, 3, 4)); t = sum(((s >> U(4 * j) & U(15)) * U(c >> 4 * j & 15) for j in range(6)), np.zeros(1 << L, U)) + U(int(q[5], 16) if len(q) > 5 else 0); h = (t & U(0xFFFFFF)) * U(a) + U(b) & U(0xFFFFFFFF)
+    elif x[0] == "pkb": a = int(x[1], 16); assert L == 20; u = s & U(65535); S = (s >> U(8) & U(255)) | (s >> U(12) & U(255)) << U(8); h = (u * U(a & 65535) + S & U(65535)) | (u * U(a >> 16) + S & U(65535)) << U(16)
+    else: subprocess.run(["/data/work/w490/search/isearch_x", "xdump", f"L={L}", "out=" + f], input=p + "\n", text=True, check=True); return np.fromfile(f, np.float32)
+    h &= m; return sum((h >> U(8 * j) & U(255)) for j in range(4)).astype(np.float32)
 def report(out):
     import glob; from math import log; R = {}
     for f in glob.glob(out + "/*.jsonl"):
@@ -43,7 +50,7 @@ if __name__ == "__main__":
             A.append(dict(K=K, name="mad16", L=16, V=1, ring=1, tab=out + "/mad16.f32", iid=iid[f"{K:g}|mad16"]))
             for i, (k, name, l, p) in enumerate(L):
                 if float(k) != K: continue
-                f = f"{out}/{name}-K{K:g}.f32"; V = 2 if ";" in p else 1; subprocess.run(["/data/work/w490/search/isearch_x", "xdump", "L=" + l, "out=" + f], input=p + "\n", text=True, check=True); v = np.fromfile(f, np.float32); assert len(v) == V << int(l) and v.std() > 0; v = v.reshape(V, -1); v = (v - v.mean(1, keepdims=True)); v = v / v.std(); v.astype(np.float32).tofile(f)
+                f = f"{out}/{name}-K{K:g}.f32"; V = 2 if ";" in p else 1; v = table(p, int(l), f); assert len(v) == V << int(l) and v.std() > 0; v = v.reshape(V, -1); v = (v - v.mean(1, keepdims=True)); v = v / v.std(); v.astype(np.float32).tofile(f)
                 A.append(dict(K=K, name=name, L=int(l), V=V, ring=8, tab=f, iid=iid[f"{K:g}|{name}"]))
         json.dump(A, open(out + "/arms.json", "w"))
         def one(a): subprocess.run([sys.executable, __file__, "job", str(a[0]), a[1], str(a[2]), out], stdout=subprocess.DEVNULL, stderr=open(out + "/err", "a"))

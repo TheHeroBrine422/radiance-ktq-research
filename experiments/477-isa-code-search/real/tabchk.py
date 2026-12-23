@@ -1,0 +1,3 @@
+import subprocess, numpy as np; from rc490r import table
+v = table("n8:2ec5c,0,0,4a138a,540e298b", 20, ""); print([int(v[i]) for i in (0, 1, 0x12345, 0xabcde, 0x80000, 0xfffff)], "want 278 245 344 569 404 397"); v = table("n8:c2fe1,0,0,497fa0,ea9b3857:m", 20, ""); print([int(v[i]) for i in (0, 1, 0x12345, 0xabcde, 0x80000, 0xfffff)], "want 524 884 328 340 148 468")
+for a, p in (("cd521f53", "1,0,0,0,15,0,5,0/88,0,1,2,0,0,2,0,0,cd521f53,0,0"), ("932a6929", "1,0,0,0,15,0,5,0/88,0,1,2,0,0,2,0,0,932a6929,0,0")): x = table("pkb:" + a, 20, ""); y = table(p, 20, "/data/work/w490/real/t.f32"); print("pkb", a, "corr", np.corrcoef(x, y)[0, 1], "max diff", np.abs((x - x.mean()) - (y - y.mean())).max())
