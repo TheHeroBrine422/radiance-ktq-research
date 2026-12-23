@@ -1,0 +1,45 @@
+{
+ "id": "w475-auto27",
+ "owner": "w475",
+ "run": "816209b1",
+ "note": "AUTO coarse stage on the 27B from r13g05 (user OK, limit 1.5 card-h), then the judge reads",
+ "class": "normal",
+ "defaults": {
+  "cwd": "/hero/q27/w475",
+  "machine": "box2",
+  "vram_gb": 29,
+  "ram_gb": 18
+ },
+ "steps": [
+  {
+   "name": "dirs",
+   "cmd": ". code/env.sh; python3 -W ignore code/run_auto27.py dirs code/auto27.json",
+   "minutes": 22,
+   "limit": 45,
+   "resume": true,
+   "tries": 1
+  },
+  {
+   "name": "measure",
+   "cmd": ". code/env.sh; python3 -W ignore code/run_auto27.py measure code/auto27.json && { [ -e auto27/STOP.json ] || [ -e lv/auto.json ]; }",
+   "minutes": 30,
+   "limit": 55,
+   "resume": true,
+   "after": [
+    "dirs"
+   ]
+  },
+  {
+   "name": "judge",
+   "cmd": ". code/env.sh; python3 -W ignore code/judge475.py code/judge27.json",
+   "minutes": 29,
+   "limit": 45,
+   "after": [
+    "measure"
+   ],
+   "outputs": [
+    "reads/VERDICT-GATE.json"
+   ]
+  }
+ ]
+}

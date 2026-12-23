@@ -1,0 +1,2 @@
+{"level": "/hero/q27/w475/lv/r13g05", "model": "/data/q27/models/qwen38-27b-bf16", "fit": "/hero/q27/w475/slices/FIT", "work": "/hero/q27/w475/auto27", "out": "/hero/q27/w475/lv/auto", "seed": 0, "zones": 3,
+ "cfg": {"offload": true, "tok_batch": 4096, "head_rows": 128, "kl_rows": 256, "choose": "typical"}, "head_dir": "/data/q27/w214/lv/2.50/head", "head_perm": "/data/q27/w214/lv/2.50/R16.npy", "ab": "/data/q27/w214/lv/2.50/ab.safetensors", "limit_min": 90, "rest_min": 60}
