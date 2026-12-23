@@ -1,0 +1,1 @@
+{"train": "cache:/hero/q27/w507/cache:s0", "curve": "cache:/hero/q27/w507/cache:curve", "rows": 300000, "eval_rows": 40000, "curve_sub_rows": 30000, "warm_rows": 10000, "sched": "const", "opt": "adam", "lr": 1e-05, "shrink": 3000000.0}

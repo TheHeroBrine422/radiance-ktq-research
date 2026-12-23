@@ -32,8 +32,19 @@ out = sys.argv[1]; base = dict(train="tr", curve="cv", rows=6000, batch=64, eval
 R = {}
 for nm, c in {"adam": dict(opt="adam", lr=3e-3), "adam-shrink-cos": dict(opt="adam", lr=3e-3, shrink=30, sched="cos", ckpt=True), "psgd": dict(opt="psgd", lr=0.3),
               "range": dict(opt="adam", sched="range", lr_lo=1e-6, lr_hi=10.0), "overfit": dict(opt="adam", lr=3e-3, rows=256, epochs=40, eval_train=True, eval_rows=2560),
-              "exact-adam": dict(train="trx", curve="cvx", opt="adam", lr=3e-3, curve_sub_rows=300), "exact-overfit": dict(train="trx", curve="cvx", opt="adam", lr=3e-3, rows=256, epochs=40, eval_train=True, eval_rows=2560)}.items():
+              "exact-adam": dict(train="trx", curve="cvx", opt="adam", lr=3e-3, curve_sub_rows=300), "exact-overfit": dict(train="trx", curve="cvx", opt="adam", lr=3e-3, rows=256, epochs=40, eval_train=True, eval_rows=2560),
+              "gainbias": dict(train="trx", curve="cvx", opt="adam", lr=1e-2, param="gainbias", rows=6000), "gainbias-shrink": dict(train="trx", curve="cvx", opt="adam", lr=1e-2, param="gainbias", shrink=3000, rows=6000),
+              "shrink-full": dict(train="trx", curve="cvx", opt="adam", lr=3e-3, shrink=3000, rows=6000)}.items():
     T.main({**base, **c}, f"{out}/{nm}"); s = json.load(open(f"{out}/{nm}/summary.json")); cv = [json.loads(l) for l in open(f"{out}/{nm}/curve.jsonl")]; R[nm] = (s["status"], s["kl_step0"], min(s["best_on_curve_points"]["kl"], s["final_full"]["raw"]), cv[-1].get("train_set_raw"))
 for k, v in R.items(): print(k, v)
 assert R["exact-adam"][2] < 0.8 * R["exact-adam"][1] and R["exact-overfit"][3] < 0.5 * R["exact-overfit"][1] and R["adam"][2] < 0.8 * R["adam"][1] and R["psgd"][2] < R["psgd"][1] and R["range"][0] == "diverged" and R["overfit"][3] < 0.5 * R["overfit"][1]
+# gain + bias gradient vs f64 finite differences
+gam = 0.05 * torch.randn(V, generator=g); bia = 0.05 * torch.randn(V, generator=g); x, _, _, _, xt = SETS["trx"].batch(np.arange(16), T.dev)
+_, dgm, dbs = T.kl_grad_gb(x, xt, W0, gam, bia); ug = torch.randn(V, generator=g, dtype=torch.float64); ub = torch.randn(V, generator=g, dtype=torch.float64)
+z0 = (x.to(torch.bfloat16).float() @ W0.float().T).double()
+def LG(gm, bb): lq = torch.log_softmax(z0 * gm.exp() + bb, -1); return float((lpt.exp() * (lpt - lq)).sum(1).mean())
+e = 1e-5; fd = (LG(gam.double() + e * ug, bia.double() + e * ub) - LG(gam.double() - e * ug, bia.double() - e * ub)) / (2 * e); an = float((dgm.double() * ug).sum() + (dbs.double() * ub).sum())
+print("gainbias fd", fd, "analytic", an); assert abs(fd - an) / abs(fd) < 2e-2
+for nm in ("gainbias", "gainbias-shrink", "shrink-full"): s = json.load(open(f"{out}/{nm}/summary.json")); print(nm, s["kl_step0"], s["final_full"], s["rule_s4"]); assert os.path.exists(f"{out}/{nm}/rows.npz")
+assert R["gainbias"][2] < R["gainbias"][1]
 print("DRY OK")
