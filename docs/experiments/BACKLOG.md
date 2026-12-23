@@ -149,6 +149,7 @@ sweep's proposals (`rad-local/workers/out/w251.md` §1A); they are not in v4.md 
 
 ## Kernels & speed
 Candidates for v4 §1 "one combined set of kernels" [V4 cand. N8]; status open for all unless noted.
+- (#477, 12-23) Wave64 decode from double-rate instructions only (`v_dot4` / `v_dot8`, then the one-lane `v_mad_u16`): at L16 +.0156 / +.0161 / +.0228 bit over mad L16 at K 2 / 3 / 4 (i.i.d.), and a decode-and-multiply loop without memory reads takes x0.65 of mad's issue cycles (hand-written, 64 lanes). Untested in a real GEMV, where memory may be the limit; L20 not read.
 - **Decode at batch 4–8** · old BACKLOG:765-770 (user 11-19, BetterBench): the int8-mad path flips compute-bound (371 tok/s at conc 8, ×2.7 from conc 1;
   MXFP4→FP8 ~600). Kernel work, Opus / Fable-tier.
 - **Decode kernels after radiance 1.17** · old BACKLOG:216-220: block-per-tile GEMV with K-split waves + biased-int fold; barrier-free 16-token tile;
