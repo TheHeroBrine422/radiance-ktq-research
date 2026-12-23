@@ -12,12 +12,28 @@
  },
  "steps": [
   {
+   "name": "same08",
+   "machine": "dad1",
+   "cwd": "/data/w475/auto27",
+   "vram_gb": 13,
+   "ram_gb": 8,
+   "minutes": 6,
+   "limit": 20,
+   "cmd": ". ./env.sh; python3 -W ignore tools/run_auto27.py dirs tools/test08.json && python3 -W ignore tools/run_auto27.py measure tools/test08.json && python3 tools/same08.py /data/w475/auto/out/fd0.json out08.json",
+   "outputs": [
+    "out08.json"
+   ]
+  },
+  {
    "name": "dirs",
    "cmd": ". code/env.sh; python3 -W ignore code/run_auto27.py dirs code/auto27.json",
    "minutes": 22,
    "limit": 45,
    "resume": true,
-   "tries": 1
+   "tries": 1,
+   "after": [
+    "same08"
+   ]
   },
   {
    "name": "measure",
