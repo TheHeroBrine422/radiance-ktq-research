@@ -1,5 +1,7 @@
 # KTQ-V2: things to test that need a format or kernel change
 
+- **Fixed requirement (user, 12-23): every V2 file must split over 4 cards (TP4).** Chain rings stay inside a quarter of the rows (`parts=4`).
+
 Started 12-22 from the user's list. **The user plans a format change for KTQ-V2 (12-22), so needing one is not a point against an idea.** Judge each by KL, speed, live VRAM and encode time. What goes into the one new record is picked once, at the end, by the user and keptn. Gains are KL or error at equal size unless noted.
 
 | change | what changes in the file | expected gain (what we know) | decode cost | state / next step |
