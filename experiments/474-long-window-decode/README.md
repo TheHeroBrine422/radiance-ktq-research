@@ -16,3 +16,5 @@ Switches (all compile-time, defaults = today's code objects byte for byte): `KTQ
 - Encoder: `src/seq.cpp` (needs `../470-long-window/src` and `../355-code-search/src`; `g++ -O3 -march=native -std=c++17`; `./seq K=3 L=20 first=0 nr=4 [B=32] [D=64,128] [rho=0.02,0.07]`), read with `seqagg.py`.
 - `rho2.py HOUT_DIR MODEL_DIR N`: size of the output feedback between neighbouring tiles.
 - `data/box2/`: round 1 of pkb (A), windows and chains (B), layouts (C) on box2.
+- `data/inner/`: two timing rounds of the inner chain (`tE_*`), bit check, negative control, instruction counts. `data/seq/`: simulation (`run1` first settings, `run2` final, `run3` with a second pass over a tile's last 32 positions), `tables.txt` = `seqagg.py` of each; job lists `scripts/seq-jobs*.txt`.
+- **Outcome (12-23): not adopted.** Faster than the ring across blocks at 1 row and at K 4, but still 6 / 16 % over no ring at 1 row at K 3 / 4, and it loses part of the ring's gain.

@@ -1,0 +1,11 @@
+16 gpu rc=0 fails=4 KTQI GPU TEST PASS
+16 twopass rc=0 fails=6 TWOPASS GPU TEST PASS (2219 checks)
+16 moe_auto rc=0 fails=0 PASS
+16 moe_dot rc=0 fails=0 PASS
+16 moe_i8 rc=0 fails=0 PASS
+16 ks rc=0 fails=1 TEST_KS PASS (0 failures)
+24 gpu rc=1 fails=79 KTQI GPU TEST FAIL (74)
+24 twopass rc=1 fails=218 TWOPASS GPU TEST FAIL (2219 checks, 211 failed)
+24 moe_auto rc=1 fails=44 FAIL (43)
+24 moe_dot rc=1 fails=44 FAIL (43)
+24 moe_i8 rc=1 fails=44 FAIL (43)
