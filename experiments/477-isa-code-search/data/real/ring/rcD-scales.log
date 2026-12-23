@@ -1,0 +1,5 @@
+K 4 mad16    best rel 0.9779 unit-rms scale 1.10318 gain over mad16 -0.0000
+K 4 mad20    best rel 0.9617 unit-rms scale 1.08494 gain over mad16 +0.0289
+K 4 pkbL20   best rel 0.9482 unit-rms scale 1.06862 gain over mad16 +0.0392
+K 4 n8L20    best rel 0.9835 unit-rms scale 1.06214 gain over mad16 +0.0349
+SCDONE

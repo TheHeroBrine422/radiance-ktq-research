@@ -7,12 +7,13 @@ Rule fixed before any run (12-22 10:35 PM CT):
   candidates at L24: the u/u climb at L24 (top 24), and the 3 best u/u L20 codes of the rate with each weight 0 .. 15 for the sixth nibble.
   pick (seed 556, 2^16 paths): 2 rings -> 20 -> 8 rings -> 7 -> rings 8 .. 31 at 3 scales -> the best at its parabola scale. K 4 and K 3 keep the handed-off code unless the best beats it there by more than .001 bit (no churn for noise).
   read (seed 2024): 2^16 and 2^18 paths (L24: 2^14 .. 2^18), against w484's mad / pkb arms on the same rings.
+  second round (ROUND=b, added 10:40 PM CT after K 2.5 read .0026 below the best signed code): a new climb with 120 restarts (seed 2601), its best 40 plus the first round's 7 finalists, same ladder; it replaces the first pick only if it beats it on rings 8 .. 31 by more than .001 bit.
   cover: pool = the 7 finalists of each rate plus the u/u finalists of climbs at K 1, 1.5, 5, 6 (best 3 restarts each); selection on seed 556 rings 32 .. 55, 2^15 paths, scale 1; choice of 1, 2, 3 sets by mean loss over K 1 .. 6; read on seed 3031 (tiles read before for other codes, they picked nothing here)."""
 from paths490 import *
 import itertools, random
 import numpy as np
 KN = {"3": "2ec5c,0,0,4a138a,540e298b", "4": "c2fe1,0,0,497fa0,ea9b3857"}; EXTRA = ["2ec5c,0,0,4a138a,540e298b", "c2fe1,0,0,497fa0,ea9b3857", "d3ed3,0,0,497fa0,aababa75,448009", "d76de,0,0,4b3c83,4b763d02", "bccaf,0,0,3635a1,9211e492,7f5f65", "340d6,0,0,78a6a6,5140e4d3", "bfdfb,0,0,36344e,132dba5b,8082"]
-msk = lambda K: float(K) > 3; g = lambda a, b: -math.log(a / b, 4)
+RB = os.environ.get("ROUND", ""); msk = lambda K: float(K) > 3; g = lambda a, b: -math.log(a / b, 4)
 def fold(c):
     """D into B: with both signs off t = D + sum < 2^24 + small; B += D*A holds when no window wraps, checked here"""
     p = c.split(","); 
@@ -34,23 +35,24 @@ def top(f, n, per=2):
         if len(r) == n: break
     return r
 def cand(K, L):
-    if L == 20: r = top(f"c/UU20_K{K}.txt", 28) + top(f"c/L20_K{K}.txt", 12) + [fold(c) for c in EXTRA]
+    if L == 20 and RB: r = top(f"c/UU20{RB}_K{K}.txt", 40) + [x[2] for x in json.load(open(f"pick.UU20.K{K}.json"))["final"]]
+    elif L == 20: r = top(f"c/UU20_K{K}.txt", 28) + top(f"c/L20_K{K}.txt", 12) + [fold(c) for c in EXTRA]
     else: r = top(f"c/UU24_K{K}.txt", 24) + [",".join([f"{int(x[2].split(',')[0], 16) & 0xFFFFF | n << 20:x}"] + x[2].split(",")[1:]) for x in json.load(open(f"pick.UU20.K{K}.json"))["final"][:3] for n in range(16)]
     return [c for c in dict.fromkeys(r) if ok(c, L, K)]
 def st(ex, cs, K, L, a, b, rel="1"): m = " mask=1" if msk(K) else ""; d = stage(ex, [c + m for c in cs], K, L, a, b, rel); return {c: d[c + m] for c in cs}
 def pickuu(ex, K, L):
-    fn = f"pick.UU{L}.K{K}.json"
+    fn = f"pick.UU{L}{RB}.K{K}.json"; KEEP = [json.load(open(f"pick.UU20.K{K}.json"))["pick"]] if RB else [KN.get(K)]
     if os.path.exists(fn): return json.load(open(fn))
     cs = cand(K, L); a = st(ex, cs, K, L, 0, 2); k1 = sorted(cs, key=lambda c: a[c][0])[:20]; b = st(ex, k1, K, L, 0, 8); k2 = sorted(k1, key=lambda c: b[c][0])[:7]
-    if L == 20: k2 += [c for c in [KN.get(K)] if c and c not in k2]
+    if L == 20: k2 += [c for c in KEEP if c and c not in k2]
     e = st(ex, k2, K, L, 8, 32, ".98,1,1.02"); f = sorted((para(v)[1], para(v)[0], c) for c, v in e.items()); mad = stage(ex, [""], K, L, 8, 32, ".98,1,1.02", "mad", "MA=d0474b")[""]; w = f[0]
-    if L == 20 and K in KN: k = next(x for x in f if x[2] == KN[K]); w = f[0] if g(f[0][0], k[0]) > .001 else k
+    if L == 20 and KEEP[0]: k = next(x for x in f if x[2] == KEEP[0]); w = f[0] if g(f[0][0], k[0]) > .001 else k
     say(f"uu pick K {K} L{L}{' masked' if msk(K) else ''}: {len(cs)} candidates"); [say(f"  {c} rel {r:.4f} over mad {g(d, para(mad)[1]):+.4f} bias, range {s4(c, L, msk(K))}" + (" <- pick" if c == w[2] else "")) for d, r, c in f]
     rec = dict(pick=w[2], rel=w[1], final=f, mad=mad, bias=s4(w[2], L, msk(K))); json.dump(rec, open(fn + ".part", "w"), indent=0); os.rename(fn + ".part", fn); return rec
 def readuu(ex, K, L, lm):
     P = pickuu(ex, K, L); m = " mask=1" if msk(K) else ""; n = 768 if lm <= 16 else 384
-    d = [x[0] for x in ex.map(ring, [("n8", K, L, 1 << lm, 2024, i, f"{P['rel']:.5f}", f"dd=1 n8={P['pick']}{m}", f"r/p3.L{L}M{lm}-uu@{K}@{i}") for i in range(0, n, 8)])]; o = []
-    for c in ("mad", "pkb", "n8"):
+    d = [x[0] for x in ex.map(ring, [("n8", K, L, 1 << lm, 2024, i, f"{P['rel']:.5f}", f"dd=1 n8={P['pick']}{m}", f"r/p3.L{L}M{lm}-uu{RB}@{K}@{i}") for i in range(0, n, 8)])]; o = []
+    for c in ("mad", "pkb", "n8") + (("uu",) if RB else ()):
         f = [f"r/p3.L{L}M{lm}-{c}@{K}@{i}" for i in range(0, n, 8)]
         if all(map(os.path.exists, f)): o.append(f"over {c} {ci([(x, json.load(open(p))['res'][0]['D'][0]) for x, p in zip(d, f)])}")
     f = [f"r/p3.L20M{lm}-uu@{K}@{i}" for i in range(0, n, 8)]
