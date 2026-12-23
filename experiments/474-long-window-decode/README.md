@@ -9,3 +9,10 @@ Switches (all compile-time, defaults = today's code objects byte for byte): `KTQ
 3. `scripts/q3.sh`: timings (`bench time`), variants interleaved launch by launch, weights cold, two rounds; `agg.py FILES` makes the tables, `isa.py DIR base v...` the instruction counts.
 4. Host checks: `scripts/ref_test.cpp` (mad and pkb against ktqi_decode.c and w484's vectors), `ring_test.cpp` (chained windows against ktquant-w483's own definition; its first lines are cut out of that tree's headers), `ref2.cpp` (`ktqi_decode_tile_window`), `plugins/ktqi/tests/w487_fit.py` (longest window a rate).
 5. Whole plugin: `scripts/bx.sh`, `bx2.sh` (builds with the oracle at the same window / ring), `pt.sh` (keptn's own GPU tests), `ident.sh` (default flags against keptn main), `moeb.sh` (routed MoE bench).
+
+## The chain inside a 128-row block (12-22)
+- `patches/inner-chain-on-w490-n8.patch`: `KTQI_RING 3`, on `wip/w490-n8` (c231733).
+- Kernels and timing (box2): `scripts/bc.sh` builds the variants, `scripts/qe.sh CARD` runs the bit check, the negative control and two timing rounds; `agg.py tE_*.jsonl`.
+- Encoder: `src/seq.cpp` (needs `../470-long-window/src` and `../355-code-search/src`; `g++ -O3 -march=native -std=c++17`; `./seq K=3 L=20 first=0 nr=4 [B=32] [D=64,128] [rho=0.02,0.07]`), read with `seqagg.py`.
+- `rho2.py HOUT_DIR MODEL_DIR N`: size of the output feedback between neighbouring tiles.
+- `data/box2/`: round 1 of pkb (A), windows and chains (B), layouts (C) on box2.

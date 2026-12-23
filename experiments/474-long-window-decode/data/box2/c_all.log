@@ -1,0 +1,15 @@
+variant mad       pkb 0 A 00000000 type 0 window 16 ring 0 n 1 bias 126
+variant pkb       pkb 1 A cd521f53 type 2 window 16 ring 0 n 1 bias 510
+variant pkbm      pkb 2 A 39548c16 type 1 window 16 ring 0 n 1 bias 504
+variant mad24     pkb 0 A 00000000 type 0 window 24 ring 0 n 1 bias 126
+variant mad16r    pkb 0 A 00000000 type 0 window 16 ring 1 n 8 bias 126
+variant mad24r    pkb 0 A 00000000 type 0 window 24 ring 1 n 8 bias 126
+variant mad24d    pkb 0 A 00000000 type 0 window 24 ring 2 n 8 bias 126
+variant mad20r    pkb 0 A 00000000 type 0 window 20 ring 1 n 4 bias 126
+variant mad22r    pkb 0 A 00000000 type 0 window 22 ring 1 n 4 bias 126
+variant pkbpr     pkb 1 A cd521f53 type 4 window 16 ring 1 n 4 bias 510
+variant pkbpmr    pkb 2 A cd521f53 type 4 window 16 ring 1 n 4 bias 504
+variant pkb24r    pkb 1 A cd521f53 type 5 window 16 ring 1 n 8 bias 510
+device 0: AMD Radeon AI PRO R9700 (gfx1201)
+checks: 1296 runs, 0 failed: PASS
+EXIT 0
