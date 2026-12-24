@@ -1,0 +1,43 @@
+{
+ "id": "w509-mix",
+ "owner": "w509",
+ "run": "79f8ed38",
+ "note": "#493 two cumulative mixes of bf16 trunk roles",
+ "class": "normal",
+ "defaults": {
+  "cwd": "/hero/q27/w509",
+  "machine": "box2"
+ },
+ "steps": [
+  {
+   "name": "mix-nogdpin",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 4,
+   "limit": 20,
+   "env": {
+    "PLUGHOME": "/hero/q27/w509/plug/home"
+   },
+   "outputs": [
+    "kl/mix-nogdpin.done"
+   ],
+   "cmd": "bash code/kl.sh mix-nogdpin gdp_out,attn_qkv,attn_out,dffn,shexp,latent,head"
+  },
+  {
+   "name": "mix-gains",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 4,
+   "limit": 20,
+   "env": {
+    "PLUGHOME": "/hero/q27/w509/plug/home"
+   },
+   "outputs": [
+    "kl/mix-gains.done"
+   ],
+   "cmd": "bash code/kl.sh mix-gains gdp_out,shexp,head"
+  }
+ ]
+}
