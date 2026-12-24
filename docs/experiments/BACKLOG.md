@@ -116,6 +116,7 @@ sweep's proposals (`rad-local/workers/out/w251.md` §1A); they are not in v4.md 
 - **Repairs per tensor by the KL slope along the repair,** tool-call slope as a constraint (needs the user's word on "no training").
 
 ## QAD
+- **Head training against the trunk's error, with real data (#492 follow-up; user, 12-24):** #492 stopped at 0.3M rows with the curve still falling. (1) 1.5M rows: full head (Adam 1e-6, SGD 3e-3) and a 5,120 x 5,120 correction in front of it (26M parameters, folded into the head afterwards; the squared-error version overfitted at 335k rows, #463), plus low rank; does the gain keep growing? ~1.5 to 2 card-h (guess). (2) 15M rows only if it does; the states must be streamed (307 GB stored). K 2.0 has more to correct than 2.5.
 - **QAD cost ladder / library QAD** [V4 cand. N9] · old BACKLOG:451-455, 292-306 (user + lead 11-07, 11-06). (1) mix-independent closed-form fits
   (library, donor-computable), (2) per-level healing, (3) per-mix end-to-end; push as much as possible into (1)–(2) so QAD amortises over sizes.
   0.8B checks: additivity of healed pieces. Status: open, low-med.
