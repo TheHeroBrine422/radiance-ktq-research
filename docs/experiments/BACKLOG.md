@@ -160,6 +160,7 @@ sweep's proposals (`rad-local/workers/out/w251.md` §1A); they are not in v4.md 
   BACKLOG:456-463).
 
 ## Kernels & speed
+- **Two-stage LM head for speed (12-24, user's question about a K 6 head):** a 2 to 3 bit head picks ~100 candidates, the exact rows (int8 / K 6+) rescore only those, as nemochonk's draft head already does. The head is bandwidth-bound: ~60 % of its time saved = about 6 % of nemochonk's c1 step without the draft, 3 to 4 % with it, 2 % at c8. To show first: how much probability outside the candidates sampling needs (min-p, top-p, logprobs), and KL of the resulting distribution.
 Candidates for v4 §1 "one combined set of kernels" [V4 cand. N8]; status open for all unless noted.
 - Wave64 decode from double-rate instructions only: running as #485 (12-23).
 - **Decode at batch 4–8** · old BACKLOG:765-770 (user 11-19, BetterBench): the int8-mad path flips compute-bound (371 tok/s at conc 8, ×2.7 from conc 1;
