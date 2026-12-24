@@ -281,3 +281,10 @@ the sensitivity top bucket.
    per-layer DP data (k_down ≥ k_gu) would make a good first per-expert cost source.
 7. Host pool / prefetch ring with experts of different sizes in one layer: is that a core (Deadcode) change, and is it on anyone's list?
 8. Would per-bucket rates need a new container stamp, or is a per-tensor encoding mismatch refused cleanly enough by V1 runtimes?
+
+## A width per expert (dead neurons), 12-24
+- **It exists for KTQ-V1:** keptn's `Ragged-KTQ-v1` (main, `common/ktqimport/include/ktqi_ragged_abi.h`, ops `moe_ktq_up_ragged`, `moe_ktq_down_ragged[_gather]`): 8 chunks of 64 experts, one rate a chunk, width in steps of 128, whole experts a card (not the width split of our HEPH kernels).
+- **What there is to save on nemochonk Nano** (scan of the release, steps of 128): width split over two cards .46 / .54 / .65 GB at 3 / 3.5 / 4.25 bits, whole experts .58 / .68 / .82 GB; 95 % of it in the first eight expert layers. keptn measured .34 GiB for layers 5 + 12 alone; our count gives .354. **On the 422B it is 30+ GiB (keptn).**
+- **keptn's experience on Nano:** taking layers 5 and 12 off native MXFP4 into KTQ-V1 improved wikitext-2 but hurt several agentic / tool slices and decode speed, so both stay native in his files. Check for HEPH: prices of the early layers in w515's map, on agent and tool documents apart.
+- **Catch for HEPH in `down`:** 32 neighbouring input neurons share one MXFP4 exponent, no such group is dead as a whole, and closing the gaps mixes groups with different exponents. So `down` can't be compacted on the grid without a change to the exponent layout; `up` (one row a neuron, exponents along the inputs) can. That leaves about half of the numbers above, exact.
+- In `down` the dead inputs already cost nothing in the Hessian, so the encoder may use their codes freely; how much that helps isn't measured.
