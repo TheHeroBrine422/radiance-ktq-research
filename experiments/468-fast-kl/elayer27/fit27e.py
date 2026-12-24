@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""fit27e.py METRICS_DIR KLF_DIR OUT.md [ELAYER_OUT_DIR] (no card): PREREG.md's comparison.  METRICS_DIR = w450's res/ (<arm>/metrics-x.json, other documents' Hessians, and metrics.json, the encoder's own); KLF_DIR = klF reads (never klH).  Without ELAYER_OUT_DIR: only E_in + E_out, refit with one kind left out."""
+import glob, json, os, sys
+import numpy as np
+from scipy.optimize import nnls
+M, KD, om = sys.argv[1:4]; EL = sys.argv[4] if len(sys.argv) > 4 else None; out = open(om, "w"); w = lambda s="": print(s, file=out); ND, ENC = 10000, 1.16
+ROOT = ["root", "root-s1", "root-s2"]; KIND = {**{a: "root seeds" for a in ROOT}, **{a: "old loop" for a in ("p0122", "p0205-s0", "p0205-s1")}, **{a: "no psp" for a in ("root-nopsp", "root2-s0", "root2-s1")}, **{a: "dials" for a in ("dial-attn", "dial-gdn", "dial-gu", "dial-down")}, "onesided": "one-sided", "eactA": "SwiGLU H_out", "eactC": "SwiGLU H_out"}
+A = list(KIND); ALL = A + ["p0107"]; kind = np.array([KIND[a] for a in A]); worse = ~np.isin(kind, ["root seeds", "old loop"]); kd = {a: {d["i"]: d["kl_sum"] for d in json.load(open(f"{KD}/{a}.json"))["docs"]} for a in ALL}; ids = sorted(kd["root"]); K = np.array([[kd[a][i] for i in ids] for a in ALL]); base = K[:3].mean(0); Y = 100 * (K.sum(1) / base.sum() - 1); y = Y[:len(A)]
+def tot(a, f, c): return sum(t[c] for t in json.load(open(f"{M}/{a}/{f}")) if t["key"] != "eact")
+def rel(v): v = np.asarray(v, float); return 100 * (v / v[:3].mean() - 1)
+F = {("E_in", f): rel([tot(a, f, "e_in") for a in ALL]) for f in ("metrics-x.json", "metrics.json")}; F.update({("E_out", f): rel([tot(a, f, "e_out_bn") for a in ALL]) for f in ("metrics-x.json", "metrics.json")})
+X = {"E_in + E_out": np.stack([F["E_in", "metrics-x.json"], F["E_out", "metrics-x.json"]], 1), "E_in + E_out, encoder's own documents": np.stack([F["E_in", "metrics.json"], F["E_out", "metrics.json"]], 1), "E_out": F["E_out", "metrics-x.json"][:, None]}
+if EL:
+    L = [json.load(open(p)) for p in sorted(glob.glob(f"{EL}/L*.json"))]; assert len(L) == 64; G = {k: rel([sum(l["levels"][a][q] / l["U"] for l in L) for a in ALL]) for k, q in (("full", "E"), ("sys", "sys"), ("rand", "rand"))}; r0 = [sum(l["levels"]["root"][q] / l["U"] for l in L) for q in ("E", "sys", "rand")]
+    s0 = r0[1] / r0[0]; X.update({"LL": G["full"][:, None], "LL-sr": np.stack([s0 * G["sys"], (1 - s0) * G["rand"]], 1), "E + LL": np.column_stack([X["E_in + E_out"], G["full"]])})
+def rk(v): _, i, c = np.unique(v, return_inverse=True, return_counts=True); return (np.cumsum(c) - (c - 1) / 2)[i]
+rho = lambda a, b: float(np.corrcoef(rk(a), rk(b))[0, 1]) if np.ptp(a) and np.ptp(b) else 0.0; auc = lambda s: float(np.mean([(p > q) + .5 * (p == q) for p in s[worse] for q in s[~worse]]))
+def loko(x, t): p = np.zeros(len(t)); [p.__setitem__(kind == k, x[kind == k] @ nnls(x[kind != k], t[kind != k])[0]) for k in dict.fromkeys(kind)]; return p
+rng = np.random.default_rng(468); n = len(A); sm = kind != "root seeds"; D = []
+for _ in range(ND): b = rng.integers(0, len(ids), len(ids)); q = K[:, b].sum(1); t = 100 * (q / q[:3].mean() - 1)[:n] + rng.normal(0, ENC, n); D.append(t - t[:3].mean())
+P = {m: loko(x[:n], y) for m, x in X.items()}; fx = X["E_in + E_out"] @ [.288, 1.091]; P["0.288 / 1.091, not refitted"] = fx[:n]; T = {m: [loko(X[m][:n], t) if m in X else P[m] for t in D] for m in P}; st = {m: np.array([[rho(p, t), rho(p[sm], t[sm]), np.sqrt(((p - t) ** 2).mean())] for p, t in zip(T[m], D)]) for m in P}; B = st["E_in + E_out"]; B2 = st["0.288 / 1.091, not refitted"]
+w("## The levels\n\n| arm | kind | KL % | E_in % | E_out % |" + (" LL % | sys % | rand % |" if EL else "") + "\n|---|---|---|---|---|" + ("---|---|---|" if EL else "")); [w(f"| {a} | {KIND.get(a, 'broken')} | {Y[i]:+.2f} | {F['E_in', 'metrics-x.json'][i]:+.2f} | {F['E_out', 'metrics-x.json'][i]:+.2f} |" + (f" {G['full'][i]:+.2f} | {G['sys'][i]:+.2f} | {G['rand'][i]:+.2f} |" if EL else "")) for i, a in enumerate(ALL)]
+w(f"\n## Left-out predictions against KL ({n} arms; 'no change' has RMSE {np.sqrt((y ** 2).mean()):.2f} %)\n\n| score | area under the curve, worse / not | Spearman, all | Spearman without root seeds | RMSE % | draws in which it beats the refitted E_in + E_out: Spearman / without seeds / RMSE | ... beats the fixed 0.288 / 1.091 |\n|---|---|---|---|---|---|---|")
+for m, p in P.items():
+    raw = X[m][:n] @ nnls(X[m][:n], y)[0] if m in X else fx[:n]; c, c2 = ([np.mean(st[m][:, 0] > b[:, 0]), np.mean(st[m][:, 1] > b[:, 1]), np.mean(st[m][:, 2] < b[:, 2])] for b in (B, B2)); w(f"| {m} | {auc(raw):.2f} | {rho(p, y):.2f} | {rho(p[sm], y[sm]):.2f} | {np.sqrt(((p - y) ** 2).mean()):.2f} | " + ("-" if m == "E_in + E_out" else " / ".join(f"{100 * v:.0f} %" for v in c)) + " | " + ("-" if m not in X else " / ".join(f"{100 * v:.0f} %" for v in c2)) + " |")
+if EL: w("\nRank agreement over the 15 arms: " + "; ".join(f"LL with {q} {rho(G['full'][:n], F[q, 'metrics-x.json'][:n]):.2f}" for q in ("E_in", "E_out")) + f"; without root seeds LL with E_out {rho(G['full'][:n][sm], F['E_out', 'metrics-x.json'][:n][sm]):.2f}. Systematic share of the root's error {100 * s0:.1f} %.")
+w("\n## c_in / c_out for E_in + E_out (other documents), one kind left out\n\n| left out | c_in | c_out | predicted for the left-out arms (real KL) |\n|---|---|---|---|"); x = X["E_in + E_out"]; c = nnls(x[:n], y)[0]; Cb = np.array([nnls(x[:n], t)[0] for t in D[:3000]]); q = np.percentile(Cb, [5, 95], axis=0)
+w(f"| nothing | {c[0]:.2f} [{q[0, 0]:.2f}, {q[1, 0]:.2f}] | {c[1]:.2f} [{q[0, 1]:.2f}, {q[1, 1]:.2f}] | p0107 {x[-1] @ c:+.0f} ({Y[-1]:+.0f}) |")
+for k in dict.fromkeys(kind): c = nnls(x[:n][kind != k], y[kind != k])[0]; w(f"| {k} | {c[0]:.2f} | {c[1]:.2f} | " + "; ".join(f"{A[i]} {x[i] @ c:+.2f} ({y[i]:+.2f})" for i in np.nonzero(kind == k)[0]) + " |")
+w("| today (2B) | 0.29 | 1.09 | " + "; ".join(f"{A[i]} {fx[i]:+.2f} ({y[i]:+.2f})" for i in range(1, 6)) + f"; p0107 {fx[-1]:+.0f} ({Y[-1]:+.0f}) |"); out.close(); print(open(om).read())

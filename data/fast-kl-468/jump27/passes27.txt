@@ -1,0 +1,13 @@
+jump map: moved from DW 33 %, bits a weight 0.098
+variant | gain of its map by the full model, without / with cost | weights that differ from the jump map | LOO-free
+both passes, 58 reads (the jump) | -3.61 / -2.73 | 0 % | cost 2.8
+DW pass, 58 reads | -3.35 / -2.39 | 14 % | cost 2.8
+uniform pass, 58 reads | -3.32 / -2.39 | 11 % | cost 2.7
+both passes, round 1 reads only | -3.76 / -2.44 | 18 % | cost 0.2
+DW pass, round 1 reads only | -3.53 / -2.22 | 21 % | cost 0.3
+uniform pass, round 1 reads only | -3.34 / -2.01 | 24 % | cost 0.2
+both passes, no reads | -3.32 / -2.36 | 18 % | cost 2.8
+DW pass, no reads | -2.91 / -1.97 | 23 % | cost 2.8
+no pass, 58 reads (DW2-like, own cost) | +1.13 / +1.47 | 37 % | cost 3.2
+left after the jump by the same prices: -0.27 % (no cost), whole optimum -3.87 vs DW; weights 20 %
+units jump != 2.5: 267 (81 % w), DW != 2.5: 269 (81 %), J != DW units 148 (33 %), union distinct (unit,K) of DW and J weights: 1.33 x trunk

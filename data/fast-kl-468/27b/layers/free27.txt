@@ -1,0 +1,6 @@
+29 mixes, real log ratio to uniform: sd 0.105
+weights only                 rank correlation 0.07  linear 0.07  RMSE 0.106  after removing the mean 0.105
+gradient by layer            rank correlation 0.81  linear 0.87  RMSE 0.064  after removing the mean 0.052
+gradient by depth quarter    rank correlation 0.81  linear 0.87  RMSE 0.064  after removing the mean 0.052
+DW's own fit (in sample)     rank correlation 0.99  linear 1.00  RMSE 0.007  after removing the mean 0.007
+documents resampled: gradient by layer [0.58 0.88]  minus weights only [0.55 0.85]

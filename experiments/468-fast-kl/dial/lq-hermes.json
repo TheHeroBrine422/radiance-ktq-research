@@ -1,0 +1,5 @@
+{"id": "w498-hermes", "owner": "w498", "run": "9e30d65c", "note": "#468 hermes loss of the dial maps: luck or allocation, which tokens, which family (2B, KL per token)", "class": "normal",
+ "defaults": {"cwd": "/hero/q27/w481", "machine": "box2", "vram_gb": 16, "ram_gb": 24, "disk_gb": 1},
+ "steps": [{"name": "base", "cmd": "bash code/lq-hermes.sh base", "minutes": 13, "limit": 35, "resume": true, "outputs": ["ts/pos/base/DONE", "ts/pos/base/C2-b.npz"]},
+           {"name": "swap", "cmd": "bash code/lq-hermes.sh swap", "minutes": 14, "limit": 35, "resume": true, "after": ["base"], "outputs": ["ts/pos/swap/DONE", "ts/pos/swap/DT-b.gdn-in.npz"]},
+           {"name": "table", "cmd": "python3 code/hermes481.py ts/pos ts ts/hermes.md", "cards": 0, "cores": 2, "vram_gb": 0, "ram_gb": 4, "minutes": 3, "after": ["swap"], "outputs": ["ts/hermes.md"]}]}

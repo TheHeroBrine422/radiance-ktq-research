@@ -1,0 +1,285 @@
+{
+ "format": "ktquant-kl-read/1",
+ "slice": "tset1",
+ "model": "/hero/q27/w481/jump/J.rad",
+ "target_sha256": "dafe09c95627f3ab66070983544e66b001c12e24e31c5ed9ff24d127eee45841",
+ "reader": {
+  "backend": "radiance",
+  "kv_dtype": "bf16",
+  "tp": 1,
+  "max_num_seqs": 4,
+  "settings": {
+   "memory.host-headroom-mib": "8192",
+   "num-speculative-tokens": "0"
+  }
+ },
+ "serving": {
+  "kv_dtype": "bf16"
+ },
+ "input": {
+  "golden": "/hero/q27/queue/ext/gold/tset1",
+  "manifest_sha256": "fb55e41948faf271f0441cf9260647373df1df9ec77de7649dadf67daf7c1341",
+  "genmask": "/hero/q27/queue/ext/gold/tset1/gen.u8.model",
+  "documents": 27,
+  "tokens_sha256": "b5cd367cccff6f355f0d4f308edd6f9726b5bf96ad8eaf98ce386b51d0cc56b3",
+  "mask_sha256": "5f993a37dfecd42b19bd5bb90f12eaaf6af053014e3deb75b352b5389755d6e9",
+  "reference_sha256": "baf579be9bcac3c4f8eaba733358d2e4f2256959202f156dd64b40322f85ade6"
+ },
+ "ref_dir": "/hero/q27/queue/ext/gold/tset1",
+ "corpus": "/data/q27/queue/ext/teach230/tset1.jsonl",
+ "reference": "/data/q27/models/qwen38-27b-bf16",
+ "rows": 6565,
+ "kl_sum": 173.79044751171008,
+ "kl_row": 0.026472269232552945,
+ "all": {
+  "positions": 6565,
+  "kld": {
+   "mean": 0.026472269232552942,
+   "median": 0.0020619649440050125,
+   "p90": 0.0734707444906235,
+   "p95": 0.11792734414339062,
+   "p99": 0.27723799467086735,
+   "p99_9": 0.9829565289020373,
+   "p99_99": 1.9437985378742801,
+   "max": 2.1969032287597656
+  },
+  "top1_agreement": 0.9366336464881897,
+  "ppl": {
+   "candidate": 1.7375129857351939,
+   "reference": 1.6901352111294021,
+   "ratio": 1.028031943417197
+  }
+ },
+ "timing": {
+  "golden_s": 0.0,
+  "engine_s": 103.08,
+  "read_s": 99.0,
+  "load_s": 4.08,
+  "total_s": 103.081,
+  "tokens_per_s": 1687.6
+ },
+ "created": "2026-12-23T22:31:22Z",
+ "docs": [
+  {
+   "i": 1262,
+   "id": "a96ef65c5c0fed6f",
+   "source": "t1-armand0e/claude-fable-5-claude-code",
+   "tokens": 6724,
+   "rows": 96,
+   "kl_sum": 0.7563170052804724
+  },
+  {
+   "i": 1565,
+   "id": "03512e25bd1af192",
+   "source": "t1-swe-smith",
+   "tokens": 4327,
+   "rows": 121,
+   "kl_sum": 3.3890721269559707
+  },
+  {
+   "i": 1244,
+   "id": "f181bc811dc47d68",
+   "source": "t1-thomasmustier/pi-mono-sessions",
+   "tokens": 4975,
+   "rows": 171,
+   "kl_sum": 3.5128498378088353
+  },
+  {
+   "i": 1462,
+   "id": "8940ce88aed7d5cd",
+   "source": "t1-armand0e/claude-fable-5-claude-code",
+   "tokens": 5758,
+   "rows": 118,
+   "kl_sum": 9.28091754289352
+  },
+  {
+   "i": 1461,
+   "id": "dd31b80d640e20ff",
+   "source": "t1-armand0e/claude-fable-5-claude-code",
+   "tokens": 5601,
+   "rows": 139,
+   "kl_sum": 6.316287628924351
+  },
+  {
+   "i": 1261,
+   "id": "8e74afac1cbca06a",
+   "source": "t1-armand0e/claude-fable-5-claude-code",
+   "tokens": 6398,
+   "rows": 64,
+   "kl_sum": 0.41188178885952964
+  },
+  {
+   "i": 1203,
+   "id": "79435c0a867c8d74",
+   "source": "t1-swe-smith",
+   "tokens": 5334,
+   "rows": 98,
+   "kl_sum": 3.037150886177817
+  },
+  {
+   "i": 1247,
+   "id": "a7ac8d0f43eb1cba",
+   "source": "t1-nemotron-swe",
+   "tokens": 5716,
+   "rows": 76,
+   "kl_sum": 1.921949453779125
+  },
+  {
+   "i": 1198,
+   "id": "71cee438eeefb6ea",
+   "source": "t1-swe-smith",
+   "tokens": 5912,
+   "rows": 58,
+   "kl_sum": 2.0965308864094427
+  },
+  {
+   "i": 1550,
+   "id": "3b2a43d0ce9bac73",
+   "source": "t1-swe-smith",
+   "tokens": 7574,
+   "rows": 142,
+   "kl_sum": 3.293552381800621
+  },
+  {
+   "i": 1257,
+   "id": "f5197af241d935f7",
+   "source": "t1-thomasmustier/pine-of-glass-sessions",
+   "tokens": 7190,
+   "rows": 535,
+   "kl_sum": 20.195717941815715
+  },
+  {
+   "i": 1414,
+   "id": "bcf9c2e4c4b5d5ff",
+   "source": "t1-thomasmustier/pi-extensions-sessions",
+   "tokens": 4750,
+   "rows": 169,
+   "kl_sum": 4.007917631839411
+  },
+  {
+   "i": 1271,
+   "id": "e7ae5431ec07327c",
+   "source": "t1-swe-rebench-openhands",
+   "tokens": 7906,
+   "rows": 83,
+   "kl_sum": 0.8355420835325305
+  },
+  {
+   "i": 1328,
+   "id": "b44720c9d980a6a3",
+   "source": "t1-nemotron-swe",
+   "tokens": 5778,
+   "rows": 482,
+   "kl_sum": 14.863803436978024
+  },
+  {
+   "i": 1566,
+   "id": "6e0cf0cc6f8d9d51",
+   "source": "t1-swe-smith",
+   "tokens": 6266,
+   "rows": 214,
+   "kl_sum": 4.032962017719623
+  },
+  {
+   "i": 1416,
+   "id": "3c8c1e8544047049",
+   "source": "t1-armand0e/claude-fable-5-claude-code",
+   "tokens": 6117,
+   "rows": 65,
+   "kl_sum": 0.5718951075453519
+  },
+  {
+   "i": 1246,
+   "id": "8dc53e37e2663ae5",
+   "source": "t1-nemotron-swe",
+   "tokens": 7961,
+   "rows": 2719,
+   "kl_sum": 69.82703076308522
+  },
+  {
+   "i": 1355,
+   "id": "97d38cdbedcbfb5e",
+   "source": "t1-thomasmustier/pi-nes-sessions",
+   "tokens": 7292,
+   "rows": 143,
+   "kl_sum": 5.068535794445168
+  },
+  {
+   "i": 1354,
+   "id": "d36508d1fd2c68c2",
+   "source": "t1-thomasmustier/pi-nes-sessions",
+   "tokens": 6777,
+   "rows": 143,
+   "kl_sum": 4.515878305969631
+  },
+  {
+   "i": 1549,
+   "id": "97d08774954df88d",
+   "source": "t1-swe-smith",
+   "tokens": 6430,
+   "rows": 255,
+   "kl_sum": 5.160659593027939
+  },
+  {
+   "i": 1327,
+   "id": "b1ee39105906529f",
+   "source": "t1-nemotron-swe",
+   "tokens": 7848,
+   "rows": 80,
+   "kl_sum": 0.48198910987553234
+  },
+  {
+   "i": 1415,
+   "id": "8ab5d29bd9202162",
+   "source": "t1-armand0e/claude-fable-5-claude-code",
+   "tokens": 5009,
+   "rows": 38,
+   "kl_sum": 0.02611260323714487
+  },
+  {
+   "i": 1270,
+   "id": "3591c42630694232",
+   "source": "t1-swe-rebench-openhands",
+   "tokens": 7541,
+   "rows": 74,
+   "kl_sum": 0.6940970327187138
+  },
+  {
+   "i": 1329,
+   "id": "9aea1163b0f50730",
+   "source": "t1-nemotron-swe",
+   "tokens": 5817,
+   "rows": 149,
+   "kl_sum": 1.7888344932341154
+  },
+  {
+   "i": 1326,
+   "id": "a26f8eee7718b803",
+   "source": "t1-nemotron-swe",
+   "tokens": 6572,
+   "rows": 153,
+   "kl_sum": 1.664554991222038
+  },
+  {
+   "i": 1245,
+   "id": "1ff79fbb65c50488",
+   "source": "t1-thomasmustier/pi-mono-sessions",
+   "tokens": 4934,
+   "rows": 54,
+   "kl_sum": 0.8312146064707876
+  },
+  {
+   "i": 1202,
+   "id": "58abd7f8a275f107",
+   "source": "t1-swe-smith",
+   "tokens": 4565,
+   "rows": 126,
+   "kl_sum": 5.207192460103447
+  }
+ ],
+ "mix": "J-2.5-own",
+ "reference_model": "/data/q27/models/qwen38-27b-bf16",
+ "ref_form": "top-512 + tail",
+ "all_positions_mean": 0.029074728234612185,
+ "rates_sha256": "a7222ea43b13988c567cd5d85dbe0d3e354c34cce2f17152f3d4471cafa6e606"
+}

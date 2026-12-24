@@ -1,0 +1,26 @@
+# Hermes question and equalizing loop, 2B (w498, #468): rules (12-23, ~7:15 AM CT), before any of these reads
+
+**Known:** the dial maps' judge reads (`dial-judge.md`), all of w480's reads, and that re-encoding the SAME map with another seed moves hermes on J by -19 % (uniform), -4 % (M2), -21 % (C2).
+
+## A. Why does hermes get worse under the dial maps?
+KL per scored position (`pos481.py`) for uniform, DM, DT, M2, C2, each with two draws of the codes: **a** = the judged one, **b** = w480's seed-1 codes wherever they exist (100 % of the weights for uniform, M2, C2; 92 % DM, 81 % DT).
+Documents: J's 47 hermes + 18 glaive (to describe the loss that was read) and fit documents (53 hermes, 38 glaive, 49 `own` = turns our near-lossless 27B wrote). J's positions decide nothing in part B, whose rules are fixed here.
+1. **Allocation or luck?** hermes, map against uniform, both draws paired a / a and b / b. *Allocation* = worse in both draws on the fit documents, and the mean of the two log ratios has its 95 % document interval above 0. *Luck* = the two draws disagree in sign, or the mean is smaller than the spread between draws. Else open.
+2. **Where?** share of the change by token class (w506's classifier): empty think block (written by the template), first decision, call markup / names / values, text, end of turn.
+3. **Which matrices?** DM and DT with one family put back to K 2.5 (attention, down, gate + up, GDN out, GDN in), both draws, hermes + glaive fit documents. A family is *a cause* if putting it back lowers hermes in both draws and the mean's interval is below 0. A swap also redraws luck, so one draw alone proves nothing.
+
+## B. The loop
+- **Start** L0 = uniform K 2.5; same trunk bytes in every mix; w480's stored levels, menu 2 / 2.5 / 3 / 3.5 / 4. **The store has no quarter steps on the 2B, so a step is half a bit a unit, and at most 25 % of the weights move in a round** (instead of the 1/4 bit of the brief).
+- **Price:** the per-tensor dial at the current mix (exact KL, scored rows). Shares 60 % text, 30 % tools, 10 % agentic; **the tool share is split evenly over hermes, glaive and own, 10 % each. when2call is out** (w506: none of its documents holds a call where the model would call). Tool documents count without the empty think block. Each source's damage is in units of its KL at uniform.
+  Unit price = half its own damage per weight (not below 0), half its family x depth group's, as in DM. A half step changes a unit's damage by the measured rate curve.
+- **Moves:** up only if the 5 % bound of the gain per weight lies above the balancing price, down only if the 95 % bound of the loss lies below it (500 draws of the documents). Then the exact-byte choice with the least sum.
+- **Real KL after each round** on the loop's own documents (it comes with the next pass). **Stop** and keep the round before if hermes or glaive is more than 10 % above uniform (the lead's limit, taken literally on the point estimate, although one draw's luck is of the same size), or if the score does not fall; also when no move is clear, or after 3 rounds.
+- **Documents:** text 148 (the dial's), hermes 53, glaive 38, own 49, agentic 16. **14 documents were taken out before any read (`dup481.py`, `ts/drop.json`): near-copies of J documents** (own 8, agentic 5, glaive 1; same public prompts, up to 100 % of the shared text). Two of them, agentic 3266 (31 % shared) and glaive 193 (42 %), were in the pass that made DM and DT; too few to explain a gain, stated all the same. None from J, `price`'s slices or kl464B. `own` and 13 agentic ones come from w230's jt2 / jt1: judges of V1.1 on the 27B, used here only to fit a 2B map. The V1.1 mix trained on tset1 / tset2, the 2B did not.
+- **Judge, once, on J:** the final mix, and draw b of it, of DM and of DT (uniform, M2 and C2 have theirs). Text decides: final against DM, DT and M2, pooled ratio, mean of the two draws' log ratios, 95 % document interval. *Better than the jump* = interval below 0 against DM (same price shares, one jump); *as good* = upper end <= +2 %; else *worse*. Tool calls: glaive and hermes apart, two draws, no verdict from one draw.
+- Reported per round: spread of the marginals (log2 damage per weight), promised against measured, weights moved.
+- **Limit 1.5 card-h** for part B with its judge reads; part A about 0.4.
+
+## Amendment (12-23, ~8 AM CT; no read of part A or B exists yet: every card try so far died before its first number)
+- **The +10 % stop needs two encodes (lead).** If hermes or glaive is above +10 % in the first encode, the round's mix gets a real second encode (`draw481.py`: all 150 tensors with seed 1) and is read against uniform's second encode. The loop stops only if the mean of the two log ratios is above +10 % too; otherwise it goes on from this mix, on the first encode's codes. Both values are reported.
+  This check is one-sided: a round that stays below +10 % by luck is not read twice. The judge read of the final mix with two draws covers that.
+- **Technical only:** `pos481.py` makes the full-vocabulary tables for 192 rows at a time (it held them for all documents at once, hence the crashes); longest document first as a memory probe; both jobs run as `labq` steps (`lq-hermes.sh`, `lq-loop.sh`). Order inside a round: agentic, tools, text.

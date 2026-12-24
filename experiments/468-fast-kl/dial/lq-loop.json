@@ -1,0 +1,7 @@
+{"id": "w498-loop", "owner": "w498", "run": "9e30d65c", "note": "#468 equalizing loop on the 2B: <= 3 rounds, <= 1.5 card-h, +10 % hermes / glaive stop on two encodes, then one judge read", "class": "normal",
+ "defaults": {"cwd": "/hero/q27/w481", "machine": "box2", "vram_gb": 24, "ram_gb": 24, "disk_gb": 3, "limit": 35, "resume": true},
+ "steps": [{"name": "r0", "cmd": "bash code/lq-loop.sh 0", "minutes": 15, "outputs": ["eq/step0.done"]},
+           {"name": "r1", "cmd": "bash code/lq-loop.sh 1", "minutes": 17, "after": ["r0"], "outputs": ["eq/step1.done"]},
+           {"name": "r2", "cmd": "bash code/lq-loop.sh 2", "minutes": 17, "after": ["r1"], "outputs": ["eq/step2.done"]},
+           {"name": "r3", "cmd": "bash code/lq-loop.sh 3", "minutes": 8, "after": ["r2"], "outputs": ["eq/step3.done"]},
+           {"name": "judge", "cmd": "bash code/lq-loop.sh judge", "minutes": 13, "after": ["r3"], "outputs": ["eq/DONE"]}]}

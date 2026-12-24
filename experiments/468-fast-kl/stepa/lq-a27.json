@@ -1,0 +1,5 @@
+{"id": "w498-a27", "owner": "w498", "run": "w498", "note": "#468 step A, 27B go / no-go: pricing passes at uniform and at w480's DW map (limit 1.0 card-h)", "class": "normal",
+ "defaults": {"cwd": "/hero/q27/w481", "machine": "box2", "ram_gb": 24, "limit": 35, "resume": true, "tries": 1},
+ "steps": [{"name": "test", "cmd": "bash code/lq-a27.sh test", "minutes": 3, "vram_gb": 12, "disk_gb": 1, "outputs": ["a27/TEST.ok"]},
+           {"name": "uniform", "cmd": "bash code/lq-a27.sh U", "minutes": 18, "vram_gb": 26, "disk_gb": 12, "after": ["test"], "outputs": ["a27/U.npz"]},
+           {"name": "dw", "cmd": "bash code/lq-a27.sh DW", "minutes": 17, "vram_gb": 26, "disk_gb": 12, "after": ["uniform"], "outputs": ["a27/DW.npz"]}]}

@@ -1,0 +1,11 @@
+W1223 09:44:46.728025 2064063 agent.cpp:151] Attempt to enable hip visibility for agent-6 which is not visible to HSA (ROCR)
+[W1223 09:44:48.643524655 HIPCachingAllocator.cpp:624] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 12756975616, total: 34208743424).
+[W1223 09:44:48.644857089 HIPCachingAllocator.cpp:624] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 12738101248, total: 34208743424).
+[W1223 09:44:48.644912643 HIPCachingAllocator.cpp:624] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 12738101248, total: 34208743424).
+limit 1024, PYTORCH_ALLOC_CONF expandable_segments:True: 19.8 GB, open files 13 -> cannot list them (Too many open files); driver says free 11.9 GB; FAILED: CUDA out of memory. Tried to allocate 64.00 MiB. GPU 0 has a total capacity of 31.86 GiB of which 11.86 GiB is free. Of the allocated memory 19.75 GiB
+W1223 09:44:50.100560 2064279 agent.cpp:151] Attempt to enable hip visibility for agent-6 which is not visible to HSA (ROCR)
+limit 4096, PYTORCH_ALLOC_CONF expandable_segments:True: 26.0 GB, open files 13 -> 1345 [('/dmabuf', 1333), ('/hero/q27/w481/dial/', 3)]; driver says free 5.6 GB; reached 26 GB
+W1223 09:44:53.508818 2064587 agent.cpp:151] Attempt to enable hip visibility for agent-6 which is not visible to HSA (ROCR)
+limit 65536, PYTORCH_ALLOC_CONF expandable_segments:True: 26.0 GB, open files 13 -> 1345 [('/dmabuf', 1333), ('/hero/q27/w481/dial/', 3)]; driver says free 5.6 GB; reached 26 GB
+W1223 09:44:57.328051 2064924 agent.cpp:151] Attempt to enable hip visibility for agent-6 which is not visible to HSA (ROCR)
+limit 1024, PYTORCH_ALLOC_CONF unset: 26.0 GB, open files 12 -> 12 [('/hero/q27/w481/dial/', 3), ('/dev/null', 1)]; driver says free 5.6 GB; reached 26 GB

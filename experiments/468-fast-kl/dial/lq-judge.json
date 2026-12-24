@@ -1,0 +1,2 @@
+{"id": "w498-judgemask", "owner": "w498", "run": "w498", "note": "#468 2B judge table of the loop with the corrected mask (81 J documents, 10 maps, per position; no new map)", "class": "normal",
+ "steps": [{"name": "pos", "cmd": "bash code/lq-judge.sh", "cwd": "/hero/q27/w481", "machine": "box2", "vram_gb": 16, "ram_gb": 24, "disk_gb": 1, "minutes": 9, "limit": 30, "resume": true, "outputs": ["ts/pos/judge/DONE", "ts/pos/judge/M2-b.npz"]}]}

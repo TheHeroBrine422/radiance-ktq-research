@@ -1,0 +1,4 @@
+{"id": "w498-jump27", "owner": "w498", "run": "w498", "note": "#468: one jump map from step A's prices against DW on the 27B, dx 600 texts + own-* packs (limit 0.4 card-h)", "class": "normal",
+ "defaults": {"cwd": "/hero/q27/w481/jump", "machine": "box2", "env": {"LD_LIBRARY_PATH": "/opt/rocm/lib:/data/q27/ffmpeg-libs", "PYTHONDONTWRITEBYTECODE": "1", "OMP_NUM_THREADS": "4", "PYTHONPATH": "/data/w395/pylib"}},
+ "steps": [{"name": "pack", "cmd": "python3 -W ignore jump27.py pack", "cards": 0, "cores": 1, "ram_gb": 6, "disk_gb": 50, "minutes": 6, "limit": 40, "outputs": ["PACKED"]},
+           {"name": "read", "cmd": "python3 -W ignore jump27.py read", "after": ["pack"], "vram_gb": 28, "ram_gb": 18, "disk_gb": 5, "minutes": 20, "limit": 30, "resume": true, "outputs": ["DONE", "rows-J-dx.npz", "rows-DW-dx.npz"]}]}

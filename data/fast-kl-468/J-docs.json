@@ -1,0 +1,3380 @@
+{
+"docs": [
+{
+"id": "xcorp-stackv2-edu-004199",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 1011
+},
+{
+"id": "xg-cb1e570c8087c2",
+"category": "tools",
+"source": "hermes-fc/func_calling",
+"part": "tools",
+"pool": "fresh",
+"tokens": 1760
+},
+{
+"id": 915,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 140
+},
+{
+"id": "xcorp-finemath-4plus-001842",
+"category": "math",
+"source": "finemath-4plus",
+"part": "text:math",
+"pool": "fresh",
+"tokens": 1039
+},
+{
+"id": "xcorp-stackexchange-001611",
+"category": "qa",
+"source": "stackexchange",
+"part": "text:qa",
+"pool": "fresh",
+"tokens": 1231
+},
+{
+"id": 397,
+"category": "qa",
+"source": "stackexchange",
+"part": "search-pool",
+"pool": "search",
+"tokens": 833
+},
+{
+"id": "xcorp-fineweb-edu-005227",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 649
+},
+{
+"id": "xcorp-wikimedia-001030",
+"category": "encyclopedic",
+"source": "wikimedia",
+"part": "text:encyclopedic",
+"pool": "fresh",
+"tokens": 915
+},
+{
+"id": "xcorp-fineweb-edu-009004",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 614
+},
+{
+"id": "xcorp-fineweb-edu-001659",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 2089
+},
+{
+"id": 3265,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 234
+},
+{
+"id": 3650,
+"category": "code",
+"source": "stackv2-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 550
+},
+{
+"id": "xcorp-stackv2-edu-000859",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 2721
+},
+{
+"id": 4013,
+"category": "code",
+"source": "stackv2-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 524
+},
+{
+"id": "xg-8042e614460249",
+"category": "tools",
+"source": "hermes-fc/func_calling_singleturn",
+"part": "tools",
+"pool": "fresh",
+"tokens": 680
+},
+{
+"id": "xcorp-finemath-4plus-000538",
+"category": "math",
+"source": "finemath-4plus",
+"part": "text:math",
+"pool": "fresh",
+"tokens": 159
+},
+{
+"id": 822,
+"category": "code",
+"source": "the-stack-smol-xl",
+"part": "search-pool",
+"pool": "search",
+"tokens": 298
+},
+{
+"id": "xcorp-fineweb2-hq__nld_Latn-000286",
+"category": "multilingual",
+"source": "fineweb2-hq/nld_Latn",
+"part": "text:multilingual",
+"pool": "fresh",
+"tokens": 605
+},
+{
+"id": "xg-460508c101c4c6",
+"category": "tools",
+"source": "hermes-fc/json_mode_singleturn",
+"part": "tools",
+"pool": "fresh",
+"tokens": 391
+},
+{
+"id": 4599,
+"category": "tools",
+"source": "when2call",
+"part": "search-pool",
+"pool": "search",
+"tokens": 1026
+},
+{
+"id": "xcorp-caselaw-000007",
+"category": "legal",
+"source": "caselaw",
+"part": "text:legal",
+"pool": "fresh",
+"tokens": 3637
+},
+{
+"id": "xcorp-fineweb-edu-003769",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 810
+},
+{
+"id": "xcorp-pubmed-000067",
+"category": "science",
+"source": "pubmed",
+"part": "text:science",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": "xcorp-stackexchange-002384",
+"category": "qa",
+"source": "stackexchange",
+"part": "text:qa",
+"pool": "fresh",
+"tokens": 724
+},
+{
+"id": "xcorp-finemath-4plus-000267",
+"category": "math",
+"source": "finemath-4plus",
+"part": "text:math",
+"pool": "fresh",
+"tokens": 700
+},
+{
+"id": "xcorp-swe-smith-000093",
+"category": "agentic",
+"source": "swe-smith",
+"part": "agentic",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": "xcorp-fineweb-edu-001824",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 200
+},
+{
+"id": 3782,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 1376
+},
+{
+"id": "xcorp-fineweb-edu-002924",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 725
+},
+{
+"id": 4584,
+"category": "books",
+"source": "doab",
+"part": "search-pool",
+"pool": "search",
+"tokens": 4096
+},
+{
+"id": "xcorp-wildchat-002262",
+"category": "chat",
+"source": "wildchat",
+"part": "text:chat",
+"pool": "fresh",
+"tokens": 335
+},
+{
+"id": "xg-d6b6cc0afd2008",
+"category": "tools",
+"source": "hermes-fc/json_mode_agentic",
+"part": "tools",
+"pool": "fresh",
+"tokens": 498
+},
+{
+"id": "xg-6ceaf34639c49e",
+"category": "tools",
+"source": "hermes-fc/json_mode_singleturn",
+"part": "tools",
+"pool": "fresh",
+"tokens": 331
+},
+{
+"id": "xcorp-fineweb-edu-004868",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 632
+},
+{
+"id": "xcorp-the-stack-smol-xl-000620",
+"category": "code",
+"source": "the-stack-smol-xl",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 228
+},
+{
+"id": "xg-ee4b34da9805b3",
+"category": "tools",
+"source": "hermes-fc/json_mode_singleturn",
+"part": "tools",
+"pool": "fresh",
+"tokens": 541
+},
+{
+"id": "xcorp-finemath-4plus-001742",
+"category": "math",
+"source": "finemath-4plus",
+"part": "text:math",
+"pool": "fresh",
+"tokens": 750
+},
+{
+"id": 4554,
+"category": "qa",
+"source": "stackexchange",
+"part": "search-pool",
+"pool": "search",
+"tokens": 975
+},
+{
+"id": "xcorp-wikimedia-001326",
+"category": "encyclopedic",
+"source": "wikimedia",
+"part": "text:encyclopedic",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": "xcorp-stackexchange-001189",
+"category": "qa",
+"source": "stackexchange",
+"part": "text:qa",
+"pool": "fresh",
+"tokens": 485
+},
+{
+"id": "xcorp-stackv2-edu-003785",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 423
+},
+{
+"id": 1044,
+"category": "chat",
+"source": "smoltalk2/systemchats",
+"part": "search-pool",
+"pool": "search",
+"tokens": 766
+},
+{
+"id": "xg-7ee05589d2842f",
+"category": "tools",
+"source": "glaive-fc-v2",
+"part": "tools",
+"pool": "fresh",
+"tokens": 1152
+},
+{
+"id": "xcorp-wildchat-001261",
+"category": "chat",
+"source": "wildchat",
+"part": "text:chat",
+"pool": "fresh",
+"tokens": 1417
+},
+{
+"id": 3939,
+"category": "code",
+"source": "stackv2-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 343
+},
+{
+"id": 3755,
+"category": "multilingual",
+"source": "fineweb2-hq/ind_Latn",
+"part": "search-pool",
+"pool": "search",
+"tokens": 816
+},
+{
+"id": "xcorp-stackv2-edu-001358",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 1670
+},
+{
+"id": 2713,
+"category": "tools",
+"source": "when2call",
+"part": "search-pool",
+"pool": "search",
+"tokens": 663
+},
+{
+"id": "xg-91821ae09ac60f",
+"category": "tools",
+"source": "when2call",
+"part": "tools",
+"pool": "fresh",
+"tokens": 349
+},
+{
+"id": 3378,
+"category": "reasoning",
+"source": "openthoughts3",
+"part": "search-pool",
+"pool": "search",
+"tokens": 4096
+},
+{
+"id": 4423,
+"category": "encyclopedic",
+"source": "wikimedia",
+"part": "search-pool",
+"pool": "search",
+"tokens": 702
+},
+{
+"id": "xg-3aa7ed3491bc8b",
+"category": "tools",
+"source": "hermes-fc/json_mode_singleturn",
+"part": "tools",
+"pool": "fresh",
+"tokens": 272
+},
+{
+"id": 3736,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 452
+},
+{
+"id": "xcorp-fineweb-edu-008703",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 630
+},
+{
+"id": "xcorp-stackv2-edu-002326",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": "xcorp-stackv2-edu-001099",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 3592
+},
+{
+"id": 125,
+"category": "code",
+"source": "stackv2-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 4096
+},
+{
+"id": "xcorp-stackv2-edu-000332",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 731
+},
+{
+"id": 1820,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 141
+},
+{
+"id": "xcorp-stackv2-edu-000805",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 2625
+},
+{
+"id": "xcorp-fineweb-edu-000602",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 1130
+},
+{
+"id": 88,
+"category": "qa",
+"source": "stackexchange",
+"part": "search-pool",
+"pool": "search",
+"tokens": 289
+},
+{
+"id": "xcorp-swe-smith-000060",
+"category": "agentic",
+"source": "swe-smith",
+"part": "agentic",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": 1936,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 774
+},
+{
+"id": "xcorp-stackv2-edu-000442",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 677
+},
+{
+"id": 3305,
+"category": "math",
+"source": "finemath-4plus",
+"part": "search-pool",
+"pool": "search",
+"tokens": 1661
+},
+{
+"id": "xg-56a7e24758d638",
+"category": "tools",
+"source": "hermes-fc/func_calling_singleturn",
+"part": "tools",
+"pool": "fresh",
+"tokens": 1056
+},
+{
+"id": "xg-45447b96ca8f48",
+"category": "tools",
+"source": "glaive-fc-v2",
+"part": "tools",
+"pool": "fresh",
+"tokens": 534
+},
+{
+"id": "xcorp-gutenberg-000101",
+"category": "books",
+"source": "gutenberg",
+"part": "text:books",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": "xg-be9075ae99c192",
+"category": "tools",
+"source": "when2call",
+"part": "tools",
+"pool": "fresh",
+"tokens": 620
+},
+{
+"id": "xcorp-the-stack-smol-xl-000147",
+"category": "code",
+"source": "the-stack-smol-xl",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 920
+},
+{
+"id": "xcorp-stackv2-edu-003671",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 2371
+},
+{
+"id": "xcorp-stackv2-edu-005121",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 414
+},
+{
+"id": "xcorp-peS2o-000194",
+"category": "science",
+"source": "peS2o",
+"part": "text:science",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": "xcorp-swe-smith-000058",
+"category": "agentic",
+"source": "swe-smith",
+"part": "agentic",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": "xcorp-finemath-4plus-000054",
+"category": "math",
+"source": "finemath-4plus",
+"part": "text:math",
+"pool": "fresh",
+"tokens": 329
+},
+{
+"id": "xcorp-stackexchange-003257",
+"category": "qa",
+"source": "stackexchange",
+"part": "text:qa",
+"pool": "fresh",
+"tokens": 962
+},
+{
+"id": 44,
+"category": "code",
+"source": "stackv2-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 511
+},
+{
+"id": "xcorp-stackv2-edu-001521",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 1674
+},
+{
+"id": "xcorp-swe-smith-000003",
+"category": "agentic",
+"source": "swe-smith",
+"part": "agentic",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": 2224,
+"category": "qa",
+"source": "stackexchange",
+"part": "search-pool",
+"pool": "search",
+"tokens": 324
+},
+{
+"id": "xcorp-pg19-000042",
+"category": "books",
+"source": "pg19",
+"part": "text:books",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": "xcorp-the-stack-smol-xl-001443",
+"category": "code",
+"source": "the-stack-smol-xl",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 392
+},
+{
+"id": "xcorp-wikimedia-001256",
+"category": "encyclopedic",
+"source": "wikimedia",
+"part": "text:encyclopedic",
+"pool": "fresh",
+"tokens": 1216
+},
+{
+"id": 1631,
+"category": "agentic",
+"source": "swe-smith",
+"part": "search-pool",
+"pool": "search",
+"tokens": 4096
+},
+{
+"id": "xcorp-stackexchange-001799",
+"category": "qa",
+"source": "stackexchange",
+"part": "text:qa",
+"pool": "fresh",
+"tokens": 258
+},
+{
+"id": "xcorp-wikipedia__ko-000081",
+"category": "multilingual",
+"source": "wikipedia/ko",
+"part": "text:multilingual",
+"pool": "fresh",
+"tokens": 531
+},
+{
+"id": "xcorp-swe-smith-000081",
+"category": "agentic",
+"source": "swe-smith",
+"part": "agentic",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": "xg-4ff59dbef600b4",
+"category": "tools",
+"source": "hermes-fc/json_mode_agentic",
+"part": "tools",
+"pool": "fresh",
+"tokens": 549
+},
+{
+"id": "xcorp-fineweb-edu-007893",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 1083
+},
+{
+"id": "xcorp-finemath-4plus-001672",
+"category": "math",
+"source": "finemath-4plus",
+"part": "text:math",
+"pool": "fresh",
+"tokens": 206
+},
+{
+"id": "xcorp-fineweb-edu-008362",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 512
+},
+{
+"id": "xcorp-fineweb2-hq__ces_Latn-000103",
+"category": "multilingual",
+"source": "fineweb2-hq/ces_Latn",
+"part": "text:multilingual",
+"pool": "fresh",
+"tokens": 405
+},
+{
+"id": "xg-0e2021f15b1dba",
+"category": "tools",
+"source": "glaive-fc-v2",
+"part": "tools",
+"pool": "fresh",
+"tokens": 912
+},
+{
+"id": "xcorp-fineweb-edu-001620",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 644
+},
+{
+"id": 1976,
+"category": "books",
+"source": "doab",
+"part": "search-pool",
+"pool": "search",
+"tokens": 981
+},
+{
+"id": "xcorp-wikipedia__fi-000018",
+"category": "multilingual",
+"source": "wikipedia/fi",
+"part": "text:multilingual",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": "xcorp-fineweb-edu-003039",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 330
+},
+{
+"id": "xg-8a9c2679733c62",
+"category": "tools",
+"source": "when2call",
+"part": "tools",
+"pool": "fresh",
+"tokens": 568
+},
+{
+"id": 1584,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 557
+},
+{
+"id": "xcorp-fineweb-edu-001446",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 1930
+},
+{
+"id": 1353,
+"category": "books",
+"source": "pg19",
+"part": "search-pool",
+"pool": "search",
+"tokens": 4096
+},
+{
+"id": "xg-75c76cbd683b29",
+"category": "tools",
+"source": "when2call",
+"part": "tools",
+"pool": "fresh",
+"tokens": 348
+},
+{
+"id": "xcorp-wikipedia__fi-000029",
+"category": "multilingual",
+"source": "wikipedia/fi",
+"part": "text:multilingual",
+"pool": "fresh",
+"tokens": 349
+},
+{
+"id": "xcorp-stackv2-edu-005094",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 889
+},
+{
+"id": 3624,
+"category": "qa",
+"source": "stackexchange",
+"part": "search-pool",
+"pool": "search",
+"tokens": 345
+},
+{
+"id": "xcorp-stackv2-edu-002608",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 313
+},
+{
+"id": "xcorp-fineweb-edu-006587",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 680
+},
+{
+"id": "xg-ed2a47aeb770ae",
+"category": "tools",
+"source": "when2call",
+"part": "tools",
+"pool": "fresh",
+"tokens": 471
+},
+{
+"id": "xcorp-swe-smith-000051",
+"category": "agentic",
+"source": "swe-smith",
+"part": "agentic",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": 4176,
+"category": "legal",
+"source": "caselaw",
+"part": "search-pool",
+"pool": "search",
+"tokens": 989
+},
+{
+"id": "xcorp-swe-smith-000056",
+"category": "agentic",
+"source": "swe-smith",
+"part": "agentic",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": "xcorp-finemath-4plus-000781",
+"category": "math",
+"source": "finemath-4plus",
+"part": "text:math",
+"pool": "fresh",
+"tokens": 717
+},
+{
+"id": "xcorp-fineweb-edu-005851",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 879
+},
+{
+"id": "xg-ec08f773dd2e6a",
+"category": "tools",
+"source": "hermes-fc/json_mode_singleturn",
+"part": "tools",
+"pool": "fresh",
+"tokens": 318
+},
+{
+"id": "xcorp-stackv2-edu-003566",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 809
+},
+{
+"id": 2404,
+"category": "encyclopedic",
+"source": "wikimedia",
+"part": "search-pool",
+"pool": "search",
+"tokens": 2016
+},
+{
+"id": 2590,
+"category": "multilingual",
+"source": "fineweb2-hq/dan_Latn",
+"part": "search-pool",
+"pool": "search",
+"tokens": 173
+},
+{
+"id": 4366,
+"category": "qa",
+"source": "stackexchange",
+"part": "search-pool",
+"pool": "search",
+"tokens": 660
+},
+{
+"id": "xg-aa2cf7850c4ed1",
+"category": "tools",
+"source": "when2call",
+"part": "tools",
+"pool": "fresh",
+"tokens": 349
+},
+{
+"id": "xcorp-stackexchange-002388",
+"category": "qa",
+"source": "stackexchange",
+"part": "text:qa",
+"pool": "fresh",
+"tokens": 1031
+},
+{
+"id": "xcorp-stackv2-edu-004893",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 367
+},
+{
+"id": 1906,
+"category": "math",
+"source": "finemath-4plus",
+"part": "search-pool",
+"pool": "search",
+"tokens": 362
+},
+{
+"id": "xcorp-wikimedia-000467",
+"category": "encyclopedic",
+"source": "wikimedia",
+"part": "text:encyclopedic",
+"pool": "fresh",
+"tokens": 738
+},
+{
+"id": 994,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 473
+},
+{
+"id": 4384,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 324
+},
+{
+"id": "xcorp-fineweb-edu-000231",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 1244
+},
+{
+"id": "xg-97f7f4cae25bcc",
+"category": "tools",
+"source": "hermes-fc/json_mode_singleturn",
+"part": "tools",
+"pool": "fresh",
+"tokens": 309
+},
+{
+"id": "xcorp-wikimedia-002128",
+"category": "encyclopedic",
+"source": "wikimedia",
+"part": "text:encyclopedic",
+"pool": "fresh",
+"tokens": 1551
+},
+{
+"id": "xg-f2dd40415bc513",
+"category": "tools",
+"source": "when2call",
+"part": "tools",
+"pool": "fresh",
+"tokens": 674
+},
+{
+"id": "xcorp-fineweb-edu-006384",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 1023
+},
+{
+"id": "xcorp-wildchat-001977",
+"category": "chat",
+"source": "wildchat",
+"part": "text:chat",
+"pool": "fresh",
+"tokens": 1244
+},
+{
+"id": "xcorp-fineweb-edu-001310",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 623
+},
+{
+"id": "xcorp-fineweb2-hq__por_Latn-000046",
+"category": "multilingual",
+"source": "fineweb2-hq/por_Latn",
+"part": "text:multilingual",
+"pool": "fresh",
+"tokens": 1468
+},
+{
+"id": "xcorp-stackexchange-003118",
+"category": "qa",
+"source": "stackexchange",
+"part": "text:qa",
+"pool": "fresh",
+"tokens": 163
+},
+{
+"id": "xcorp-finemath-4plus-000228",
+"category": "math",
+"source": "finemath-4plus",
+"part": "text:math",
+"pool": "fresh",
+"tokens": 624
+},
+{
+"id": "xcorp-stackv2-edu-002737",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 2619
+},
+{
+"id": "xcorp-stackexchange-000447",
+"category": "qa",
+"source": "stackexchange",
+"part": "text:qa",
+"pool": "fresh",
+"tokens": 458
+},
+{
+"id": "xcorp-fineweb-edu-005438",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 1531
+},
+{
+"id": "xcorp-fineweb-edu-005701",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 606
+},
+{
+"id": "xcorp-fineweb-edu-006186",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 1757
+},
+{
+"id": "xcorp-wikimedia-001013",
+"category": "encyclopedic",
+"source": "wikimedia",
+"part": "text:encyclopedic",
+"pool": "fresh",
+"tokens": 167
+},
+{
+"id": "xg-763d3d4be15264",
+"category": "tools",
+"source": "hermes-fc/json_mode_singleturn",
+"part": "tools",
+"pool": "fresh",
+"tokens": 295
+},
+{
+"id": "xcorp-wildchat-003457",
+"category": "chat",
+"source": "wildchat",
+"part": "text:chat",
+"pool": "fresh",
+"tokens": 2194
+},
+{
+"id": "xg-4fce1cb27b6cd4",
+"category": "tools",
+"source": "when2call",
+"part": "tools",
+"pool": "fresh",
+"tokens": 463
+},
+{
+"id": 3167,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 1238
+},
+{
+"id": "xcorp-wildchat-000906",
+"category": "chat",
+"source": "wildchat",
+"part": "text:chat",
+"pool": "fresh",
+"tokens": 1007
+},
+{
+"id": "xcorp-wikimedia-000552",
+"category": "encyclopedic",
+"source": "wikimedia",
+"part": "text:encyclopedic",
+"pool": "fresh",
+"tokens": 291
+},
+{
+"id": 313,
+"category": "encyclopedic",
+"source": "wikimedia",
+"part": "search-pool",
+"pool": "search",
+"tokens": 1911
+},
+{
+"id": 652,
+"category": "encyclopedic",
+"source": "wikimedia",
+"part": "search-pool",
+"pool": "search",
+"tokens": 377
+},
+{
+"id": 412,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 1544
+},
+{
+"id": "xg-8bfeca783cc772",
+"category": "tools",
+"source": "when2call",
+"part": "tools",
+"pool": "fresh",
+"tokens": 922
+},
+{
+"id": "xg-97ce3081dc8462",
+"category": "tools",
+"source": "hermes-fc/json_mode_singleturn",
+"part": "tools",
+"pool": "fresh",
+"tokens": 485
+},
+{
+"id": 2,
+"category": "tools",
+"source": "when2call",
+"part": "search-pool",
+"pool": "search",
+"tokens": 497
+},
+{
+"id": "xg-f5383cdf060114",
+"category": "tools",
+"source": "glaive-fc-v2",
+"part": "tools",
+"pool": "fresh",
+"tokens": 690
+},
+{
+"id": "xg-24249b07dd1610",
+"category": "tools",
+"source": "hermes-fc/json_mode_agentic",
+"part": "tools",
+"pool": "fresh",
+"tokens": 789
+},
+{
+"id": "xcorp-wikipedia__th-000117",
+"category": "multilingual",
+"source": "wikipedia/th",
+"part": "text:multilingual",
+"pool": "fresh",
+"tokens": 608
+},
+{
+"id": "xcorp-fineweb-edu-008817",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 2245
+},
+{
+"id": "xcorp-wikimedia-001599",
+"category": "encyclopedic",
+"source": "wikimedia",
+"part": "text:encyclopedic",
+"pool": "fresh",
+"tokens": 174
+},
+{
+"id": "xcorp-smoltalk2__multi-turn-reasoning-000194",
+"category": "reasoning",
+"source": "smoltalk2/multi-turn-reasoning",
+"part": "text:reasoning",
+"pool": "fresh",
+"tokens": 2847
+},
+{
+"id": "xcorp-finemath-4plus-001902",
+"category": "math",
+"source": "finemath-4plus",
+"part": "text:math",
+"pool": "fresh",
+"tokens": 533
+},
+{
+"id": "xcorp-stackexchange-002963",
+"category": "qa",
+"source": "stackexchange",
+"part": "text:qa",
+"pool": "fresh",
+"tokens": 429
+},
+{
+"id": 2984,
+"category": "chat",
+"source": "wildchat",
+"part": "search-pool",
+"pool": "search",
+"tokens": 290
+},
+{
+"id": "xcorp-wildchat-003589",
+"category": "chat",
+"source": "wildchat",
+"part": "text:chat",
+"pool": "fresh",
+"tokens": 1294
+},
+{
+"id": "xcorp-wildchat-002061",
+"category": "chat",
+"source": "wildchat",
+"part": "text:chat",
+"pool": "fresh",
+"tokens": 1511
+},
+{
+"id": "xcorp-fineweb-edu-008056",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 731
+},
+{
+"id": "xg-cb21ba58c229a4",
+"category": "tools",
+"source": "when2call",
+"part": "tools",
+"pool": "fresh",
+"tokens": 357
+},
+{
+"id": "xcorp-swe-smith-000064",
+"category": "agentic",
+"source": "swe-smith",
+"part": "agentic",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": 987,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 320
+},
+{
+"id": "xcorp-wikimedia-000166",
+"category": "encyclopedic",
+"source": "wikimedia",
+"part": "text:encyclopedic",
+"pool": "fresh",
+"tokens": 732
+},
+{
+"id": 4351,
+"category": "encyclopedic",
+"source": "wikimedia",
+"part": "search-pool",
+"pool": "search",
+"tokens": 916
+},
+{
+"id": 4735,
+"category": "code",
+"source": "stackv2-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 254
+},
+{
+"id": "xg-f4dbeb57bbf3b8",
+"category": "tools",
+"source": "glaive-fc-v2",
+"part": "tools",
+"pool": "fresh",
+"tokens": 363
+},
+{
+"id": 3463,
+"category": "books",
+"source": "doab",
+"part": "search-pool",
+"pool": "search",
+"tokens": 1080
+},
+{
+"id": "xg-cdd2e3bb9fff40",
+"category": "tools",
+"source": "hermes-fc/json_mode_singleturn",
+"part": "tools",
+"pool": "fresh",
+"tokens": 281
+},
+{
+"id": "xcorp-finemath-4plus-002385",
+"category": "math",
+"source": "finemath-4plus",
+"part": "text:math",
+"pool": "fresh",
+"tokens": 456
+},
+{
+"id": 4684,
+"category": "books",
+"source": "doab",
+"part": "search-pool",
+"pool": "search",
+"tokens": 1049
+},
+{
+"id": "xcorp-fineweb2-hq__fas_Arab-000083",
+"category": "multilingual",
+"source": "fineweb2-hq/fas_Arab",
+"part": "text:multilingual",
+"pool": "fresh",
+"tokens": 1213
+},
+{
+"id": "xcorp-fineweb2-hq__ita_Latn-000184",
+"category": "multilingual",
+"source": "fineweb2-hq/ita_Latn",
+"part": "text:multilingual",
+"pool": "fresh",
+"tokens": 421
+},
+{
+"id": "xcorp-fineweb2-hq__jpn_Jpan-000064",
+"category": "multilingual",
+"source": "fineweb2-hq/jpn_Jpan",
+"part": "text:multilingual",
+"pool": "fresh",
+"tokens": 766
+},
+{
+"id": "xg-b9bd84d9e90395",
+"category": "tools",
+"source": "glaive-fc-v2",
+"part": "tools",
+"pool": "fresh",
+"tokens": 1237
+},
+{
+"id": "xg-96d578a3bac535",
+"category": "tools",
+"source": "hermes-fc/json_mode_singleturn",
+"part": "tools",
+"pool": "fresh",
+"tokens": 388
+},
+{
+"id": "xcorp-stackv2-edu-003284",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 3933
+},
+{
+"id": 3061,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 471
+},
+{
+"id": 1581,
+"category": "tools",
+"source": "when2call",
+"part": "search-pool",
+"pool": "search",
+"tokens": 1361
+},
+{
+"id": "xcorp-fineweb-edu-006525",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 1521
+},
+{
+"id": 3795,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 2481
+},
+{
+"id": "xcorp-stackv2-edu-003692",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 207
+},
+{
+"id": "xg-bd7a2f117fee7b",
+"category": "tools",
+"source": "hermes-fc/func_calling_singleturn",
+"part": "tools",
+"pool": "fresh",
+"tokens": 1572
+},
+{
+"id": "xg-eb651f8bbc8913",
+"category": "tools",
+"source": "glaive-fc-v2",
+"part": "tools",
+"pool": "fresh",
+"tokens": 1052
+},
+{
+"id": "xg-c1941574d4b3ed",
+"category": "tools",
+"source": "glaive-fc-v2",
+"part": "tools",
+"pool": "fresh",
+"tokens": 480
+},
+{
+"id": 2921,
+"category": "qa",
+"source": "stackexchange",
+"part": "search-pool",
+"pool": "search",
+"tokens": 1177
+},
+{
+"id": "xcorp-stackv2-edu-001446",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 2421
+},
+{
+"id": 2274,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 325
+},
+{
+"id": "xcorp-fineweb-edu-006522",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 1698
+},
+{
+"id": 3507,
+"category": "multilingual",
+"source": "fineweb2-hq/nld_Latn",
+"part": "search-pool",
+"pool": "search",
+"tokens": 321
+},
+{
+"id": "xcorp-fineweb2-hq__spa_Latn-000100",
+"category": "multilingual",
+"source": "fineweb2-hq/spa_Latn",
+"part": "text:multilingual",
+"pool": "fresh",
+"tokens": 2503
+},
+{
+"id": 3863,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 943
+},
+{
+"id": "xcorp-stackv2-edu-000641",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 364
+},
+{
+"id": 2438,
+"category": "math",
+"source": "finemath-4plus",
+"part": "search-pool",
+"pool": "search",
+"tokens": 1168
+},
+{
+"id": "xcorp-stackv2-edu-003377",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 590
+},
+{
+"id": 1691,
+"category": "books",
+"source": "doab",
+"part": "search-pool",
+"pool": "search",
+"tokens": 797
+},
+{
+"id": 1673,
+"category": "tools",
+"source": "when2call",
+"part": "search-pool",
+"pool": "search",
+"tokens": 909
+},
+{
+"id": "xcorp-finemath-4plus-000475",
+"category": "math",
+"source": "finemath-4plus",
+"part": "text:math",
+"pool": "fresh",
+"tokens": 1799
+},
+{
+"id": "xcorp-the-stack-smol-xl-000601",
+"category": "code",
+"source": "the-stack-smol-xl",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 1326
+},
+{
+"id": "xcorp-gutenberg-000208",
+"category": "books",
+"source": "gutenberg",
+"part": "text:books",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": "xcorp-fineweb-edu-001725",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 1031
+},
+{
+"id": "xg-7808c75c12aa82",
+"category": "tools",
+"source": "hermes-fc/func_calling",
+"part": "tools",
+"pool": "fresh",
+"tokens": 2327
+},
+{
+"id": 1266,
+"category": "legal",
+"source": "caselaw",
+"part": "search-pool",
+"pool": "search",
+"tokens": 1715
+},
+{
+"id": "xg-d18a403bd85b8c",
+"category": "tools",
+"source": "hermes-fc/func_calling_singleturn",
+"part": "tools",
+"pool": "fresh",
+"tokens": 1069
+},
+{
+"id": "xg-b5f8ddec37d29e",
+"category": "tools",
+"source": "glaive-fc-v2",
+"part": "tools",
+"pool": "fresh",
+"tokens": 621
+},
+{
+"id": "xcorp-fineweb-edu-005132",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 3141
+},
+{
+"id": "xcorp-stackv2-edu-000909",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 1558
+},
+{
+"id": "xg-077439ee92fb55",
+"category": "tools",
+"source": "hermes-fc/func_calling",
+"part": "tools",
+"pool": "fresh",
+"tokens": 1655
+},
+{
+"id": "xg-b1b06ebb0b8da2",
+"category": "tools",
+"source": "hermes-fc/json_mode_singleturn",
+"part": "tools",
+"pool": "fresh",
+"tokens": 356
+},
+{
+"id": 4668,
+"category": "tools",
+"source": "when2call",
+"part": "search-pool",
+"pool": "search",
+"tokens": 665
+},
+{
+"id": "xcorp-the-stack-smol-xl-000141",
+"category": "code",
+"source": "the-stack-smol-xl",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 186
+},
+{
+"id": "xg-e3392e4be27cc2",
+"category": "tools",
+"source": "when2call",
+"part": "tools",
+"pool": "fresh",
+"tokens": 354
+},
+{
+"id": "xg-bb3ffb8c432928",
+"category": "tools",
+"source": "when2call",
+"part": "tools",
+"pool": "fresh",
+"tokens": 796
+},
+{
+"id": "xcorp-swe-smith-000035",
+"category": "agentic",
+"source": "swe-smith",
+"part": "agentic",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": 1800,
+"category": "qa",
+"source": "stackexchange",
+"part": "search-pool",
+"pool": "search",
+"tokens": 156
+},
+{
+"id": 1744,
+"category": "code",
+"source": "stackv2-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 399
+},
+{
+"id": "xg-92e4d315815960",
+"category": "tools",
+"source": "when2call",
+"part": "tools",
+"pool": "fresh",
+"tokens": 499
+},
+{
+"id": 2350,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 958
+},
+{
+"id": "xcorp-stackv2-edu-002615",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 452
+},
+{
+"id": "xcorp-doab-000186",
+"category": "books",
+"source": "doab",
+"part": "text:books",
+"pool": "fresh",
+"tokens": 473
+},
+{
+"id": "xcorp-the-stack-smol-xl-001059",
+"category": "code",
+"source": "the-stack-smol-xl",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 384
+},
+{
+"id": "xcorp-stackv2-edu-001476",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 2489
+},
+{
+"id": "xcorp-swe-smith-000074",
+"category": "agentic",
+"source": "swe-smith",
+"part": "agentic",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": "xcorp-stackv2-edu-005342",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 799
+},
+{
+"id": "xg-fdf00a3836a0ac",
+"category": "tools",
+"source": "hermes-fc/json_mode_singleturn",
+"part": "tools",
+"pool": "fresh",
+"tokens": 411
+},
+{
+"id": "xg-06fe00bc44a2d8",
+"category": "tools",
+"source": "when2call",
+"part": "tools",
+"pool": "fresh",
+"tokens": 480
+},
+{
+"id": 610,
+"category": "qa",
+"source": "stackexchange",
+"part": "search-pool",
+"pool": "search",
+"tokens": 412
+},
+{
+"id": "xcorp-stackv2-edu-001509",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 1641
+},
+{
+"id": "xcorp-fineweb2-hq__jpn_Jpan-000262",
+"category": "multilingual",
+"source": "fineweb2-hq/jpn_Jpan",
+"part": "text:multilingual",
+"pool": "fresh",
+"tokens": 260
+},
+{
+"id": "xcorp-caselaw-000019",
+"category": "legal",
+"source": "caselaw",
+"part": "text:legal",
+"pool": "fresh",
+"tokens": 2049
+},
+{
+"id": "xg-dd985c12a2b9b4",
+"category": "tools",
+"source": "hermes-fc/func_calling_singleturn",
+"part": "tools",
+"pool": "fresh",
+"tokens": 1426
+},
+{
+"id": 3862,
+"category": "qa",
+"source": "stackexchange",
+"part": "search-pool",
+"pool": "search",
+"tokens": 603
+},
+{
+"id": "xg-dc80d93c8c9c59",
+"category": "tools",
+"source": "when2call",
+"part": "tools",
+"pool": "fresh",
+"tokens": 569
+},
+{
+"id": "xcorp-fineweb-edu-008681",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 229
+},
+{
+"id": "xcorp-openthoughts3-000067",
+"category": "reasoning",
+"source": "openthoughts3",
+"part": "text:reasoning",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": "xcorp-peS2o-000264",
+"category": "science",
+"source": "peS2o",
+"part": "text:science",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": "xcorp-finemath-4plus-000563",
+"category": "math",
+"source": "finemath-4plus",
+"part": "text:math",
+"pool": "fresh",
+"tokens": 423
+},
+{
+"id": 2593,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 488
+},
+{
+"id": "xcorp-stackv2-edu-004116",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 2754
+},
+{
+"id": "xg-c124248d0cac6c",
+"category": "tools",
+"source": "glaive-fc-v2",
+"part": "tools",
+"pool": "fresh",
+"tokens": 633
+},
+{
+"id": "xcorp-stackv2-edu-004360",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 933
+},
+{
+"id": "xg-3e513e4b8dedc6",
+"category": "tools",
+"source": "when2call",
+"part": "tools",
+"pool": "fresh",
+"tokens": 341
+},
+{
+"id": 1360,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 2097
+},
+{
+"id": "xcorp-swe-smith-000054",
+"category": "agentic",
+"source": "swe-smith",
+"part": "agentic",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": "xg-8c9fc90f66ec59",
+"category": "tools",
+"source": "hermes-fc/func_calling_singleturn",
+"part": "tools",
+"pool": "fresh",
+"tokens": 1235
+},
+{
+"id": "xcorp-stackexchange-001463",
+"category": "qa",
+"source": "stackexchange",
+"part": "text:qa",
+"pool": "fresh",
+"tokens": 1074
+},
+{
+"id": "xcorp-stackv2-edu-002310",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": "xcorp-peS2o-000196",
+"category": "science",
+"source": "peS2o",
+"part": "text:science",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": "xcorp-the-stack-smol-xl-001073",
+"category": "code",
+"source": "the-stack-smol-xl",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": "xcorp-wildchat-000121",
+"category": "chat",
+"source": "wildchat",
+"part": "text:chat",
+"pool": "fresh",
+"tokens": 136
+},
+{
+"id": "xcorp-smoltalk2__multilingual-000362",
+"category": "chat",
+"source": "smoltalk2/multilingual",
+"part": "text:chat",
+"pool": "fresh",
+"tokens": 1120
+},
+{
+"id": "xcorp-swe-smith-000097",
+"category": "agentic",
+"source": "swe-smith",
+"part": "agentic",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": "xcorp-fineweb2-hq__por_Latn-000435",
+"category": "multilingual",
+"source": "fineweb2-hq/por_Latn",
+"part": "text:multilingual",
+"pool": "fresh",
+"tokens": 138
+},
+{
+"id": "xcorp-the-stack-smol-xl-000413",
+"category": "code",
+"source": "the-stack-smol-xl",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 1447
+},
+{
+"id": "xcorp-finemath-4plus-000274",
+"category": "math",
+"source": "finemath-4plus",
+"part": "text:math",
+"pool": "fresh",
+"tokens": 1967
+},
+{
+"id": "xg-af28e4d751c26b",
+"category": "tools",
+"source": "glaive-fc-v2",
+"part": "tools",
+"pool": "fresh",
+"tokens": 568
+},
+{
+"id": "xcorp-doab-000412",
+"category": "books",
+"source": "doab",
+"part": "text:books",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": 4572,
+"category": "code",
+"source": "stackv2-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 1108
+},
+{
+"id": "xcorp-the-stack-smol-xl-000716",
+"category": "code",
+"source": "the-stack-smol-xl",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": 2624,
+"category": "qa",
+"source": "stackexchange",
+"part": "search-pool",
+"pool": "search",
+"tokens": 832
+},
+{
+"id": "xcorp-wildchat-003674",
+"category": "chat",
+"source": "wildchat",
+"part": "text:chat",
+"pool": "fresh",
+"tokens": 1220
+},
+{
+"id": "xg-d842eacb3b7ece",
+"category": "tools",
+"source": "hermes-fc/json_mode_agentic",
+"part": "tools",
+"pool": "fresh",
+"tokens": 669
+},
+{
+"id": "xcorp-openthoughts3-000268",
+"category": "reasoning",
+"source": "openthoughts3",
+"part": "text:reasoning",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": "xcorp-fineweb-edu-002928",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 912
+},
+{
+"id": "xcorp-stackexchange-003811",
+"category": "qa",
+"source": "stackexchange",
+"part": "text:qa",
+"pool": "fresh",
+"tokens": 312
+},
+{
+"id": "xcorp-fineweb-edu-002842",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 631
+},
+{
+"id": 2493,
+"category": "chat",
+"source": "smoltalk2/multilingual",
+"part": "search-pool",
+"pool": "search",
+"tokens": 2099
+},
+{
+"id": "xg-15cd0209bdc513",
+"category": "tools",
+"source": "when2call",
+"part": "tools",
+"pool": "fresh",
+"tokens": 576
+},
+{
+"id": "xcorp-finemath-4plus-000104",
+"category": "math",
+"source": "finemath-4plus",
+"part": "text:math",
+"pool": "fresh",
+"tokens": 972
+},
+{
+"id": "xg-274d0403d64333",
+"category": "tools",
+"source": "hermes-fc/json_mode_singleturn",
+"part": "tools",
+"pool": "fresh",
+"tokens": 398
+},
+{
+"id": "xcorp-gutenberg-000019",
+"category": "books",
+"source": "gutenberg",
+"part": "text:books",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": "xg-2535e265cd756a",
+"category": "tools",
+"source": "when2call",
+"part": "tools",
+"pool": "fresh",
+"tokens": 812
+},
+{
+"id": "xg-ac5eb03d94f677",
+"category": "tools",
+"source": "hermes-fc/func_calling_singleturn",
+"part": "tools",
+"pool": "fresh",
+"tokens": 685
+},
+{
+"id": "xg-12b49dbe31d683",
+"category": "tools",
+"source": "hermes-fc/func_calling_singleturn",
+"part": "tools",
+"pool": "fresh",
+"tokens": 904
+},
+{
+"id": "xcorp-stackv2-edu-004709",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 1740
+},
+{
+"id": "xcorp-fineweb2-hq__swe_Latn-000310",
+"category": "multilingual",
+"source": "fineweb2-hq/swe_Latn",
+"part": "text:multilingual",
+"pool": "fresh",
+"tokens": 1244
+},
+{
+"id": "xcorp-stackv2-edu-001723",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 286
+},
+{
+"id": "xg-47dbf15ddd2b3b",
+"category": "tools",
+"source": "when2call",
+"part": "tools",
+"pool": "fresh",
+"tokens": 661
+},
+{
+"id": 1431,
+"category": "tools",
+"source": "when2call",
+"part": "search-pool",
+"pool": "search",
+"tokens": 724
+},
+{
+"id": "xcorp-stackv2-edu-003985",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": "xcorp-stackv2-edu-001583",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 861
+},
+{
+"id": "xcorp-fineweb-edu-000149",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 642
+},
+{
+"id": "xcorp-fineweb-edu-004695",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 1106
+},
+{
+"id": 4499,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 784
+},
+{
+"id": "xcorp-finemath-4plus-001861",
+"category": "math",
+"source": "finemath-4plus",
+"part": "text:math",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": "xg-440f55fc11f654",
+"category": "tools",
+"source": "glaive-fc-v2",
+"part": "tools",
+"pool": "fresh",
+"tokens": 1352
+},
+{
+"id": "xg-80952bfd8600ae",
+"category": "tools",
+"source": "glaive-fc-v2",
+"part": "tools",
+"pool": "fresh",
+"tokens": 837
+},
+{
+"id": 778,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 539
+},
+{
+"id": 665,
+"category": "chat",
+"source": "wildchat",
+"part": "search-pool",
+"pool": "search",
+"tokens": 2129
+},
+{
+"id": "xg-01790ba7c5ea08",
+"category": "tools",
+"source": "hermes-fc/json_mode_agentic",
+"part": "tools",
+"pool": "fresh",
+"tokens": 578
+},
+{
+"id": "xcorp-fineweb2-hq__ell_Grek-000147",
+"category": "multilingual",
+"source": "fineweb2-hq/ell_Grek",
+"part": "text:multilingual",
+"pool": "fresh",
+"tokens": 214
+},
+{
+"id": "xg-e039a7e1e4a5c6",
+"category": "tools",
+"source": "when2call",
+"part": "tools",
+"pool": "fresh",
+"tokens": 759
+},
+{
+"id": "xg-04927533200cd4",
+"category": "tools",
+"source": "hermes-fc/json_mode_singleturn",
+"part": "tools",
+"pool": "fresh",
+"tokens": 293
+},
+{
+"id": 1671,
+"category": "encyclopedic",
+"source": "wikimedia",
+"part": "search-pool",
+"pool": "search",
+"tokens": 724
+},
+{
+"id": 601,
+"category": "books",
+"source": "gutenberg",
+"part": "search-pool",
+"pool": "search",
+"tokens": 4096
+},
+{
+"id": "xg-1645a7fa5d02fa",
+"category": "tools",
+"source": "hermes-fc/json_mode_singleturn",
+"part": "tools",
+"pool": "fresh",
+"tokens": 406
+},
+{
+"id": "xg-038cea4cb7e2a2",
+"category": "tools",
+"source": "glaive-fc-v2",
+"part": "tools",
+"pool": "fresh",
+"tokens": 835
+},
+{
+"id": 3352,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 231
+},
+{
+"id": "xcorp-stackexchange-003299",
+"category": "qa",
+"source": "stackexchange",
+"part": "text:qa",
+"pool": "fresh",
+"tokens": 3683
+},
+{
+"id": "xcorp-fineweb2-hq__fas_Arab-000202",
+"category": "multilingual",
+"source": "fineweb2-hq/fas_Arab",
+"part": "text:multilingual",
+"pool": "fresh",
+"tokens": 1121
+},
+{
+"id": 2824,
+"category": "tools",
+"source": "when2call",
+"part": "search-pool",
+"pool": "search",
+"tokens": 691
+},
+{
+"id": 503,
+"category": "code",
+"source": "the-stack-smol-xl",
+"part": "search-pool",
+"pool": "search",
+"tokens": 4096
+},
+{
+"id": "xcorp-wildchat-000345",
+"category": "chat",
+"source": "wildchat",
+"part": "text:chat",
+"pool": "fresh",
+"tokens": 961
+},
+{
+"id": "xcorp-stackv2-edu-003810",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 723
+},
+{
+"id": "xcorp-fineweb-edu-008593",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 727
+},
+{
+"id": "xcorp-swe-smith-000044",
+"category": "agentic",
+"source": "swe-smith",
+"part": "agentic",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": 3575,
+"category": "encyclopedic",
+"source": "wikimedia",
+"part": "search-pool",
+"pool": "search",
+"tokens": 1277
+},
+{
+"id": "xg-b26b4ab9a5e1e6",
+"category": "tools",
+"source": "hermes-fc/json_mode_agentic",
+"part": "tools",
+"pool": "fresh",
+"tokens": 372
+},
+{
+"id": "xcorp-stackv2-edu-002880",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 485
+},
+{
+"id": "xg-d84c6cba9c8f37",
+"category": "tools",
+"source": "hermes-fc/json_mode_singleturn",
+"part": "tools",
+"pool": "fresh",
+"tokens": 510
+},
+{
+"id": "xg-48d14b1981637d",
+"category": "tools",
+"source": "hermes-fc/func_calling",
+"part": "tools",
+"pool": "fresh",
+"tokens": 1998
+},
+{
+"id": "xcorp-swe-smith-000036",
+"category": "agentic",
+"source": "swe-smith",
+"part": "agentic",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": "xcorp-doab-000132",
+"category": "books",
+"source": "doab",
+"part": "text:books",
+"pool": "fresh",
+"tokens": 644
+},
+{
+"id": 681,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 1191
+},
+{
+"id": "xcorp-smoltalk2__multi-turn-reasoning-000128",
+"category": "reasoning",
+"source": "smoltalk2/multi-turn-reasoning",
+"part": "text:reasoning",
+"pool": "fresh",
+"tokens": 1694
+},
+{
+"id": "xcorp-fineweb-edu-005984",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 176
+},
+{
+"id": "xg-6d439f9829406b",
+"category": "tools",
+"source": "when2call",
+"part": "tools",
+"pool": "fresh",
+"tokens": 645
+},
+{
+"id": "xcorp-fineweb2-hq__nld_Latn-000104",
+"category": "multilingual",
+"source": "fineweb2-hq/nld_Latn",
+"part": "text:multilingual",
+"pool": "fresh",
+"tokens": 255
+},
+{
+"id": "xcorp-finemath-4plus-001872",
+"category": "math",
+"source": "finemath-4plus",
+"part": "text:math",
+"pool": "fresh",
+"tokens": 1008
+},
+{
+"id": "xcorp-wildchat-001227",
+"category": "chat",
+"source": "wildchat",
+"part": "text:chat",
+"pool": "fresh",
+"tokens": 1259
+},
+{
+"id": 2638,
+"category": "books",
+"source": "pg19",
+"part": "search-pool",
+"pool": "search",
+"tokens": 3608
+},
+{
+"id": 134,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 229
+},
+{
+"id": "xg-3a18e75518efc1",
+"category": "tools",
+"source": "hermes-fc/json_mode_singleturn",
+"part": "tools",
+"pool": "fresh",
+"tokens": 283
+},
+{
+"id": 3844,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 130
+},
+{
+"id": 3460,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 889
+},
+{
+"id": 3951,
+"category": "science",
+"source": "pubmed",
+"part": "search-pool",
+"pool": "search",
+"tokens": 4096
+},
+{
+"id": "xcorp-peS2o-000244",
+"category": "science",
+"source": "peS2o",
+"part": "text:science",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": 1553,
+"category": "tools",
+"source": "when2call",
+"part": "search-pool",
+"pool": "search",
+"tokens": 586
+},
+{
+"id": "xcorp-smoltalk2__multilingual-000413",
+"category": "chat",
+"source": "smoltalk2/multilingual",
+"part": "text:chat",
+"pool": "fresh",
+"tokens": 1580
+},
+{
+"id": 1777,
+"category": "tools",
+"source": "when2call",
+"part": "search-pool",
+"pool": "search",
+"tokens": 436
+},
+{
+"id": 2489,
+"category": "books",
+"source": "pg19",
+"part": "search-pool",
+"pool": "search",
+"tokens": 4010
+},
+{
+"id": 539,
+"category": "books",
+"source": "doab",
+"part": "search-pool",
+"pool": "search",
+"tokens": 776
+},
+{
+"id": 2786,
+"category": "code",
+"source": "stackv2-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 208
+},
+{
+"id": "xcorp-fineweb-edu-008329",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 277
+},
+{
+"id": "xcorp-stackexchange-003490",
+"category": "qa",
+"source": "stackexchange",
+"part": "text:qa",
+"pool": "fresh",
+"tokens": 799
+},
+{
+"id": "xcorp-fineweb2-hq__ell_Grek-000014",
+"category": "multilingual",
+"source": "fineweb2-hq/ell_Grek",
+"part": "text:multilingual",
+"pool": "fresh",
+"tokens": 711
+},
+{
+"id": 264,
+"category": "qa",
+"source": "stackexchange",
+"part": "search-pool",
+"pool": "search",
+"tokens": 1817
+},
+{
+"id": "xg-60278d778d176c",
+"category": "tools",
+"source": "hermes-fc/json_mode_singleturn",
+"part": "tools",
+"pool": "fresh",
+"tokens": 384
+},
+{
+"id": 3957,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 400
+},
+{
+"id": "xcorp-stackv2-edu-002463",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 804
+},
+{
+"id": "xcorp-wikipedia__he-000141",
+"category": "multilingual",
+"source": "wikipedia/he",
+"part": "text:multilingual",
+"pool": "fresh",
+"tokens": 1125
+},
+{
+"id": 4005,
+"category": "encyclopedic",
+"source": "wikimedia",
+"part": "search-pool",
+"pool": "search",
+"tokens": 1105
+},
+{
+"id": 734,
+"category": "multilingual",
+"source": "fineweb2-hq/jpn_Jpan",
+"part": "search-pool",
+"pool": "search",
+"tokens": 872
+},
+{
+"id": "xg-37c34596f9aa98",
+"category": "tools",
+"source": "hermes-fc/json_mode_singleturn",
+"part": "tools",
+"pool": "fresh",
+"tokens": 249
+},
+{
+"id": "xcorp-stackv2-edu-001442",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 581
+},
+{
+"id": "xcorp-fineweb2-hq__nld_Latn-000049",
+"category": "multilingual",
+"source": "fineweb2-hq/nld_Latn",
+"part": "text:multilingual",
+"pool": "fresh",
+"tokens": 505
+},
+{
+"id": "xcorp-stackexchange-000797",
+"category": "qa",
+"source": "stackexchange",
+"part": "text:qa",
+"pool": "fresh",
+"tokens": 2251
+},
+{
+"id": "xcorp-finemath-4plus-000843",
+"category": "math",
+"source": "finemath-4plus",
+"part": "text:math",
+"pool": "fresh",
+"tokens": 2350
+},
+{
+"id": "xcorp-stackv2-edu-002500",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 249
+},
+{
+"id": "xcorp-fineweb2-hq__spa_Latn-000225",
+"category": "multilingual",
+"source": "fineweb2-hq/spa_Latn",
+"part": "text:multilingual",
+"pool": "fresh",
+"tokens": 263
+},
+{
+"id": "xg-7ea5d440abb1b6",
+"category": "tools",
+"source": "hermes-fc/json_mode_agentic",
+"part": "tools",
+"pool": "fresh",
+"tokens": 529
+},
+{
+"id": 4147,
+"category": "reasoning",
+"source": "smoltalk2/s1k",
+"part": "search-pool",
+"pool": "search",
+"tokens": 1705
+},
+{
+"id": "xcorp-fineweb2-hq__fas_Arab-000003",
+"category": "multilingual",
+"source": "fineweb2-hq/fas_Arab",
+"part": "text:multilingual",
+"pool": "fresh",
+"tokens": 687
+},
+{
+"id": "xcorp-finemath-4plus-001378",
+"category": "math",
+"source": "finemath-4plus",
+"part": "text:math",
+"pool": "fresh",
+"tokens": 480
+},
+{
+"id": "xg-74cf0953867277",
+"category": "tools",
+"source": "when2call",
+"part": "tools",
+"pool": "fresh",
+"tokens": 636
+},
+{
+"id": "xg-7c4d7ce9ac2f43",
+"category": "tools",
+"source": "hermes-fc/json_mode_agentic",
+"part": "tools",
+"pool": "fresh",
+"tokens": 628
+},
+{
+"id": "xcorp-fineweb2-hq__ces_Latn-000281",
+"category": "multilingual",
+"source": "fineweb2-hq/ces_Latn",
+"part": "text:multilingual",
+"pool": "fresh",
+"tokens": 277
+},
+{
+"id": "xg-f5102298aaa415",
+"category": "tools",
+"source": "when2call",
+"part": "tools",
+"pool": "fresh",
+"tokens": 563
+},
+{
+"id": "xg-5463a0647d7401",
+"category": "tools",
+"source": "hermes-fc/json_mode_singleturn",
+"part": "tools",
+"pool": "fresh",
+"tokens": 297
+},
+{
+"id": 2181,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 504
+},
+{
+"id": 1945,
+"category": "encyclopedic",
+"source": "wikimedia",
+"part": "search-pool",
+"pool": "search",
+"tokens": 4096
+},
+{
+"id": "xg-210706b8e18ce1",
+"category": "tools",
+"source": "glaive-fc-v2",
+"part": "tools",
+"pool": "fresh",
+"tokens": 674
+},
+{
+"id": "xcorp-fineweb-edu-004979",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 1714
+},
+{
+"id": 4700,
+"category": "tools",
+"source": "glaive-fc-v2",
+"part": "search-pool",
+"pool": "search",
+"tokens": 402
+},
+{
+"id": "xcorp-stackv2-edu-005137",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 3713
+},
+{
+"id": 3697,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 629
+},
+{
+"id": 1262,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 817
+},
+{
+"id": "xg-f79695588e61c1",
+"category": "tools",
+"source": "hermes-fc/json_mode_singleturn",
+"part": "tools",
+"pool": "fresh",
+"tokens": 382
+},
+{
+"id": "xcorp-stackv2-edu-000301",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 139
+},
+{
+"id": "xcorp-fineweb-edu-007666",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 904
+},
+{
+"id": "xg-4077b799b65cd7",
+"category": "tools",
+"source": "hermes-fc/json_mode_agentic",
+"part": "tools",
+"pool": "fresh",
+"tokens": 1465
+},
+{
+"id": "xcorp-fineweb-edu-008791",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 302
+},
+{
+"id": "xcorp-stackexchange-002820",
+"category": "qa",
+"source": "stackexchange",
+"part": "text:qa",
+"pool": "fresh",
+"tokens": 1078
+},
+{
+"id": 1418,
+"category": "science",
+"source": "peS2o",
+"part": "search-pool",
+"pool": "search",
+"tokens": 4096
+},
+{
+"id": 2283,
+"category": "code",
+"source": "stackv2-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 690
+},
+{
+"id": "xcorp-swe-smith-000000",
+"category": "agentic",
+"source": "swe-smith",
+"part": "agentic",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": "xg-ede12893bb65c3",
+"category": "tools",
+"source": "glaive-fc-v2",
+"part": "tools",
+"pool": "fresh",
+"tokens": 468
+},
+{
+"id": 1023,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 1352
+},
+{
+"id": "xg-f92ba4d1b82168",
+"category": "tools",
+"source": "hermes-fc/json_mode_singleturn",
+"part": "tools",
+"pool": "fresh",
+"tokens": 312
+},
+{
+"id": "xg-8edd251d4a311f",
+"category": "tools",
+"source": "hermes-fc/func_calling",
+"part": "tools",
+"pool": "fresh",
+"tokens": 2033
+},
+{
+"id": "xg-a58bf7d41c6111",
+"category": "tools",
+"source": "hermes-fc/json_mode_agentic",
+"part": "tools",
+"pool": "fresh",
+"tokens": 750
+},
+{
+"id": "xg-b5283e56da032e",
+"category": "tools",
+"source": "hermes-fc/func_calling_singleturn",
+"part": "tools",
+"pool": "fresh",
+"tokens": 576
+},
+{
+"id": 3714,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 844
+},
+{
+"id": "xcorp-stackexchange-003129",
+"category": "qa",
+"source": "stackexchange",
+"part": "text:qa",
+"pool": "fresh",
+"tokens": 1942
+},
+{
+"id": "xg-45a90a0f3b31c3",
+"category": "tools",
+"source": "hermes-fc/json_mode_singleturn",
+"part": "tools",
+"pool": "fresh",
+"tokens": 360
+},
+{
+"id": 3389,
+"category": "qa",
+"source": "stackexchange",
+"part": "search-pool",
+"pool": "search",
+"tokens": 809
+},
+{
+"id": 4632,
+"category": "encyclopedic",
+"source": "wikimedia",
+"part": "search-pool",
+"pool": "search",
+"tokens": 1065
+},
+{
+"id": 867,
+"category": "qa",
+"source": "stackexchange",
+"part": "search-pool",
+"pool": "search",
+"tokens": 1767
+},
+{
+"id": "xg-c3ffceb43e0629",
+"category": "tools",
+"source": "when2call",
+"part": "tools",
+"pool": "fresh",
+"tokens": 817
+},
+{
+"id": "xcorp-fineweb2-hq__ind_Latn-000172",
+"category": "multilingual",
+"source": "fineweb2-hq/ind_Latn",
+"part": "text:multilingual",
+"pool": "fresh",
+"tokens": 771
+},
+{
+"id": "xcorp-finemath-4plus-000798",
+"category": "math",
+"source": "finemath-4plus",
+"part": "text:math",
+"pool": "fresh",
+"tokens": 1651
+},
+{
+"id": "xcorp-fineweb2-hq__jpn_Jpan-000042",
+"category": "multilingual",
+"source": "fineweb2-hq/jpn_Jpan",
+"part": "text:multilingual",
+"pool": "fresh",
+"tokens": 256
+},
+{
+"id": 4519,
+"category": "code",
+"source": "stackv2-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 689
+},
+{
+"id": "xcorp-stackexchange-001959",
+"category": "qa",
+"source": "stackexchange",
+"part": "text:qa",
+"pool": "fresh",
+"tokens": 602
+},
+{
+"id": "xcorp-finemath-4plus-001895",
+"category": "math",
+"source": "finemath-4plus",
+"part": "text:math",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": "xcorp-fineweb-edu-003450",
+"category": "web",
+"source": "fineweb-edu",
+"part": "text:web",
+"pool": "fresh",
+"tokens": 593
+},
+{
+"id": 1813,
+"category": "qa",
+"source": "stackexchange",
+"part": "search-pool",
+"pool": "search",
+"tokens": 1632
+},
+{
+"id": "xcorp-wikimedia-002469",
+"category": "encyclopedic",
+"source": "wikimedia",
+"part": "text:encyclopedic",
+"pool": "fresh",
+"tokens": 1216
+},
+{
+"id": "xcorp-wildchat-000895",
+"category": "chat",
+"source": "wildchat",
+"part": "text:chat",
+"pool": "fresh",
+"tokens": 983
+},
+{
+"id": "xcorp-stackv2-edu-002694",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 975
+},
+{
+"id": "xcorp-stackv2-edu-001773",
+"category": "code",
+"source": "stackv2-edu",
+"part": "text:code",
+"pool": "fresh",
+"tokens": 1390
+},
+{
+"id": 2413,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 356
+},
+{
+"id": 387,
+"category": "qa",
+"source": "stackexchange",
+"part": "search-pool",
+"pool": "search",
+"tokens": 291
+},
+{
+"id": 3682,
+"category": "encyclopedic",
+"source": "wikimedia",
+"part": "search-pool",
+"pool": "search",
+"tokens": 292
+},
+{
+"id": 1470,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 464
+},
+{
+"id": 6,
+"category": "tools",
+"source": "when2call",
+"part": "search-pool",
+"pool": "search",
+"tokens": 382
+},
+{
+"id": 241,
+"category": "books",
+"source": "doab",
+"part": "search-pool",
+"pool": "search",
+"tokens": 2268
+},
+{
+"id": 1848,
+"category": "web",
+"source": "fineweb-edu",
+"part": "search-pool",
+"pool": "search",
+"tokens": 461
+},
+{
+"id": "xcorp-fineweb2-hq__pol_Latn-000034",
+"category": "multilingual",
+"source": "fineweb2-hq/pol_Latn",
+"part": "text:multilingual",
+"pool": "fresh",
+"tokens": 349
+},
+{
+"id": "xcorp-arxiv-000121",
+"category": "science",
+"source": "arxiv",
+"part": "text:science",
+"pool": "fresh",
+"tokens": 4096
+},
+{
+"id": "xg-a4c1807fa25deb",
+"category": "tools",
+"source": "when2call",
+"part": "tools",
+"pool": "fresh",
+"tokens": 841
+},
+{
+"id": "xg-93649f1eefc460",
+"category": "tools",
+"source": "when2call",
+"part": "tools",
+"pool": "fresh",
+"tokens": 653
+},
+{
+"id": 3656,
+"category": "chat",
+"source": "smoltalk2/systemchats",
+"part": "search-pool",
+"pool": "search",
+"tokens": 818
+},
+{
+"id": "xcorp-smoltalk2__multi-turn-reasoning-000045",
+"category": "reasoning",
+"source": "smoltalk2/multi-turn-reasoning",
+"part": "text:reasoning",
+"pool": "fresh",
+"tokens": 2811
+},
+{
+"id": "xcorp-stackexchange-002577",
+"category": "qa",
+"source": "stackexchange",
+"part": "text:qa",
+"pool": "fresh",
+"tokens": 149
+},
+{
+"id": "xg-2f00812de5c947",
+"category": "tools",
+"source": "glaive-fc-v2",
+"part": "tools",
+"pool": "fresh",
+"tokens": 525
+}
+]
+}

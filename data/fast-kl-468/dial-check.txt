@@ -1,0 +1,9 @@
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+KL 145.1319 from the pass, 145.1319 read; sum of s_i / 2 KL = 0.965
+layers.5.mlp.up_proj: s +7.8496, finite difference +11.2120
+layers.0.linear_attn.out_proj: s +6.2037, finite difference +6.7127
+layers.0.linear_attn.in_proj_qkv: s +4.4741, finite difference +5.9705
+layers.6.mlp.gate_proj: s +2.6767, finite difference +3.2658
+layers.13.mlp.gate_proj: s +1.9151, finite difference +2.1613
+layers.0.mlp.gate_proj: s +1.1031, finite difference -0.7432
+all tensors together: sum s +279.9627, finite difference +275.7948; peak 7.8 GB
