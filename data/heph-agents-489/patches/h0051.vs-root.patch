@@ -1,0 +1,229 @@
+diff --git a/heph/encoder.py b/heph/encoder.py
+index 075e446..f129e8e 100644
+--- a/heph/encoder.py
++++ b/heph/encoder.py
+@@ -1,10 +1,16 @@
+ """encoder.py -- the recipe: one batch of experts in, their codes out. The harness calls encode(); its arguments and result are the contract, everything between is yours."""
+ import torch
+ from . import format as fmt, stats
+-from .feedback import ldlq, storable
++from .feedback import dequantize, ldlq, storable
+ RECIPE = {}          # one line an entry and a comment between them: git can then merge two ideas that change neighbours
+ # which tokens w1's statistics count, and how much: pool | own | gate (stats.py)
+ RECIPE["w1_stats"] = "gate"
++# error feedback between w1's blocks with a metric for each of this many groups of rows that open on similar tokens (stats.row_metrics); 0: the expert's metric for all rows
++RECIPE["w1_row_metrics"] = 8
++# the rows of a ring of w1 weigh against each other by what their errors cost in the output (stats.row_metrics)
++RECIPE["w1_row_weights"] = True
++# w1's last blocks of 64 inputs (this many) take their targets from each row's own slope-weighted tokens, not its group's metric (stats.OwnRows); 0: off
++RECIPE["w1_own_blocks"] = 2
+ # search with the 64-block's full metric (psp) instead of its diagonal
+ RECIPE["w1_block_metric"] = True
+ # the same for w2
+@@ -13,6 +19,17 @@ RECIPE["w2_block_metric"] = False
+ RECIPE["damp1"] = .01
+ # the same for w2
+ RECIPE["damp2"] = .01
++# w2's statistics and least-squares target from the quantized w1's activations; the ridge towards W2 (shares of the mean diagonal) is chosen for each expert by two-fold test on its fit tokens; () = off
++RECIPE["w2_refit"] = (.01, .1, 1.)
++# w2's statistics and refit: powers of RW a token may count by, chosen for each expert on its own fit tokens (stats.rw_power); (0,) = every token the same, one entry = fixed
++RECIPE["w2_rw_powers"] = (0, .5, 1)
++
++
++def w2_problem(b, i, q1, e1, R):
++    """-> H, target of expert i's w2. The power of RW is chosen on the activations H is made of: the quantized w1's with w2_refit, else w1's"""
++    X, W1, W2, RW, P = b["X"][i], b["W1"][i], b["W2"][i], b["RW"][i], R["w2_rw_powers"]; Q1 = dequantize(q1[i], e1[i]) if R["w2_refit"] else W1
++    a = stats.rw_power(X, Q1, b["H2"], RW, P, R["damp2"]) if len(P) > 1 else P[0]
++    return stats.refit_w2(X, W1, Q1, W2, b["H2"], R["w2_refit"], RW, a) if R["w2_refit"] else (stats.h_w2_rw(X, W1, b["H2"], RW, a), W2)
+ 
+ 
+ def encode(b, K, seed=0, R=RECIPE):
+@@ -21,7 +38,13 @@ def encode(b, K, seed=0, R=RECIPE):
+     seed 0 | 1: two equally good solutions, for noise. -> {q1, e1, q2, e2}: atoms x 2 (i8; every ring of 64 columns x rows a codeword of format.table(K)) and exponents as stored; optional g1 / g2 [B, rows] = one f16 gain an output row, paid for in bytes"""
+     B = len(b["X"]); e1, e2 = storable(b["E1"], False), storable(b["E2"], True)
+     H1 = b["H1"][None] if R["w1_stats"] == "pool" else torch.stack([stats.h_w1(b["X"][i], b["W1"][i], b["W2"][i], b["H1"], R["w1_stats"]) for i in range(B)])
+-    q1 = ldlq(b["W1"], e1, H1, K, fmt.ROWS1, seed, R["damp1"], R["w1_block_metric"]); del H1
+-    H2 = torch.stack([stats.h_w2(b["X"][i], b["W1"][i], b["H2"]) for i in range(B)])
+-    q2 = ldlq(b["W2"], e2, H2, K, fmt.ROWS2, seed, R["damp2"], R["w2_block_metric"])
++    by_row = {}
++    if R["w1_row_metrics"] or R["w1_row_weights"]:
++        Hg, which, weight = (torch.stack(x) for x in zip(*[stats.row_metrics(b["X"][i], b["W1"][i], b["W2"][i], H1[i % len(H1)], max(1, R["w1_row_metrics"]), R["damp1"]) for i in range(B)]))
++        if R["w1_row_metrics"]: by_row["row_metrics"] = Hg, which
++        if R["w1_row_weights"]: by_row["row_weight"] = weight
++        del Hg
++    q1 = ldlq(b["W1"], e1, H1, K, fmt.ROWS1, seed, R["damp1"], R["w1_block_metric"], own_rows=(b["X"], R["w1_own_blocks"]) if R["w1_own_blocks"] else None, **by_row); del H1, by_row
++    H2, W2 = map(torch.stack, zip(*[w2_problem(b, i, q1, e1, R) for i in range(B)]))
++    q2 = ldlq(W2, e2, H2, K, fmt.ROWS2, seed, R["damp2"], R["w2_block_metric"])
+     return {"q1": q1, "e1": e1, "q2": q2, "e2": e2}
+diff --git a/heph/feedback.py b/heph/feedback.py
+index c96018a..ed5ed6f 100644
+--- a/heph/feedback.py
++++ b/heph/feedback.py
+@@ -2,6 +2,7 @@
+ its target is W_b + sum E_a A_ab, its metric R_bb R_bb^T. Columns are first put into the code's trellis order. Rows are independent but for the ring, which spans 2 or 4 of them."""
+ import torch
+ from .search import DEV, plain, psp, tables
++from .stats import OwnRows
+ F64 = torch.float64
+ 
+ 
+@@ -11,6 +12,9 @@ def upper(G): return torch.linalg.cholesky(G.flip(-1, -2)).flip(-1, -2)
+ def group_scales(E): return torch.ldexp(torch.ones(E.shape, device=E.device, dtype=F64), E.int() - 127)
+ 
+ 
++def dequantize(q, e): return q.float() * .5 * group_scales(e).float().repeat_interleave(32, -1)          # atoms x 2 and exponents of one matrix -> f32 weights
++
++
+ def storable(E, halves):
+     """exponents the format can hold: at most 3 steps below the row's largest (halves: w2, each half row has its own largest); smaller ones are raised"""
+     E = E.int(); f = lambda x: torch.maximum(x, x.amax(2, keepdim=True) - 3); g = E.shape[2] // 2; return (torch.cat([f(E[:, :, :g]), f(E[:, :, g:])], 2) if halves else f(E)).to(torch.uint8)
+@@ -34,16 +38,37 @@ def rings(x, half):
+     return (x.roll(x.shape[1] // 2, 1) if half else x).reshape(len(x), -1).contiguous()
+ 
+ 
+-def ldlq(W, E, H, K, rows, seed=0, damp=.01, block_metric=False):
+-    """W [B, n, k] f32 weights, E [B, n, k / 32] u8 storable exponents, H [B or 1, k, k] f64 -> atoms x 2 [B, n, k] i8. block_metric: psp with each block's full metric, else its diagonal"""
++def feeds(H, damp):
++    """factor()'s A alone, for a stack H [m, k, k] f64 in one go"""
++    k = H.shape[-1]; h = H.clone(); d = h.diagonal(dim1=1, dim2=2); d += damp * d.mean(1, keepdim=True); R = upper(h); A = torch.zeros_like(R)
++    for c in range(64, k, 64): A[:, :c, c:c + 64] = torch.linalg.solve_triangular(R[:, c:c + 64, c:c + 64], R[:, :c, c:c + 64], upper=True, left=False)
++    return A
++
++
++def ldlq(W, E, H, K, rows, seed=0, damp=.01, block_metric=False, row_metrics=None, row_weight=None, own_rows=None):
++    """W [B, n, k] f32 weights, E [B, n, k / 32] u8 storable exponents, H [B or 1, k, k] f64 -> atoms x 2 [B, n, k] i8. block_metric: psp with each block's full metric, else its diagonal.
++    row_metrics (Hg [B, G, k, k] f64, which [B, n]): the feedback between blocks takes Hg[i, which[i, j]] for row j, the search inside a block stays with H, which a ring's rows share; row_weight [B, n]: what a row's squared error counts against the others of its ring.
++    own_rows (X, blocks): rows are relu^2 units with tokens X[i]; the targets of the last `blocks` blocks come from each row's own statistics (stats.OwnRows)"""
+     B, n, k = W.shape; pm = (torch.arange(k // 64, device=DEV)[:, None] * 64 + tables(K)["column"]).flatten(); A, M = factor(H[:, pm][:, :, pm], damp, block_metric); assert n % rows == 0
+     if len(H) == 1: A, M = A.expand(B, -1, -1), M.expand(B, *[-1] * (M.dim() - 1))
+-    W = W[:, :, pm].double(); gs = group_scales(E); sc = gs.repeat_interleave(32, 2)[:, :, pm]; Q = torch.empty((B, n, k), dtype=torch.int8, device=DEV); err = torch.empty((B, n, k), device=DEV, dtype=F64)
++    if row_metrics: Hg, which = row_metrics; G = Hg.shape[1]; Ag = torch.stack([feeds(h[:, pm][:, :, pm], damp) for h in Hg]); members = [[(w == g).nonzero()[:, 0] for g in range(G)] for w in which]
++    W_in = W; W = W[:, :, pm].double(); gs = group_scales(E); sc = gs.repeat_interleave(32, 2)[:, :, pm]; Q = torch.empty((B, n, k), dtype=torch.int8, device=DEV); err = torch.empty((B, n, k), device=DEV, dtype=F64)
+     largest = lambda x: x.reshape(B, n // rows, -1).amax(2).repeat_interleave(rows, 1)[:, :, None]; ring = lambda x: rings(x.float().reshape(-1, rows, x.shape[-1]), seed % 2)
++    if row_weight is not None: rw = row_weight[:, :, None].double(); rw = (rw / largest(rw)).sqrt()
++    first = k - 64 * min(own_rows[1], k // 64 - 1) if own_rows else k; own = {}
+     for c in range(0, k, 64):
+         s = sc[:, :, c:c + 64]; t = W[:, :, c:c + 64]
+-        if c: t = t + torch.matmul(err[:, :, :c], A[:, :c, c:c + 64])
++        if c and row_metrics:
++            t = t.clone()
++            for i in range(B):
++                for g, m in enumerate(members[i]): t[i, m] += err[i, m, :c] @ Ag[i, g, :c, c:c + 64]
++        elif c: t = t + torch.matmul(err[:, :, :c], A[:, :c, c:c + 64])
++        for i in range(B) if c >= first else ():
++            if len(own_rows[0][i]) < 2: continue
++            if c == first: P = (row_metrics[0][i] if row_metrics else H[i % len(H)][None])[:, pm][:, :, pm]; own[i] = OwnRows(own_rows[0][i], W_in[i], P, row_metrics[1][i] if row_metrics else torch.zeros(n, dtype=torch.long, device=DEV), pm, damp, k - first)
++            t[i] = W[i, :, c:c + 64] + own[i].shift(err[i, :, :c])
+         big = largest(s); z = ring(t / s)
++        if row_weight is not None: big = big / rw          # below, big only scales the cost
+         if block_metric: g = M[:, c // 64]; g = g / g.diagonal(dim1=1, dim2=2).mean(1)[:, None, None]; mid = torch.arange(B, device=DEV, dtype=torch.int32).repeat_interleave(n // rows); q, _ = psp(z, ring(gs[:, :, c // 32:c // 32 + 2] / big), mid, upper(g).float().contiguous(), K)
+         else: w = M[:, None, c:c + 64] * (s / big) ** 2; q = plain(z, ring(w / largest(w)), K)
+         q = rings(q.reshape(-1, rows, 64), seed % 2).reshape(B, n, 64); Q[:, :, c:c + 64] = q; err[:, :, c:c + 64] = W[:, :, c:c + 64] - q.double() * .5 * s
+diff --git a/heph/stats.py b/heph/stats.py
+index 8b97c55..f580629 100644
+--- a/heph/stats.py
++++ b/heph/stats.py
+@@ -26,3 +26,103 @@ def h_w2(X, W1, pool):
+     n = len(X); h = torch.zeros(pool.shape, device=pool.device)
+     for a in range(0, n, CHUNK): y = act(X[a:a + CHUNK].float() @ W1.T); h.addmm_(y.T, y)
+     p = pool_share(n); h = pool * p + (h.double() * ((1 - p) / n) if n else 0); return (h + h.T) / 2
++
++
++def refit_w2(X, W1, Q1, W2, pool, ridges, RW, power=0):
++    """w2's problem behind the quantized w1: h = act(W1 x), h_q = act(Q1 x). -> G [hidden, hidden] f64, the statistics of h_q blended with the pool as in h_w2, and the target T [outputs, hidden] f32 that minimises
++    (1 - p) mean |T h_q - W2 h|^2 + p |T - W2|^2_pool + ridge |T - W2|^2 = W2 + C (G + ridge)^-1 with C = (1 - p) mean W2 (h - h_q) h_q^T. Quantizing T in the metric G then minimises the expert's error itself.
++    The ridge: fitted on each half of the tokens (in order, so that neighbours stay together), scored on the other; if none beats T = W2 there, T = W2. Sums are never rescaled to a half, so a ridge means the same for half and all tokens.
++    Every token counts by RW^power in all of these sums, the ridge test included; the pool's share follows the effective number of tokens, as in h_w2_rw"""
++    n = len(X); k = len(pool)
++    if not n: return pool, W2
++    w, ne = token_weights(RW, power); u = (w * n).sqrt().float(); p = pool_share(ne); S, C = [], []
++    for part, v in ((X[:n // 2], u[:n // 2]), (X[n // 2:], u[n // 2:])):
++        s = torch.zeros((k, k), device=pool.device); c = torch.zeros_like(W2)
++        for a in range(0, len(part), CHUNK): x = part[a:a + CHUNK].float(); z = v[a:a + CHUNK, None]; y = act(x @ Q1.T) * z; s.addmm_(y.T, y); c.addmm_(W2 @ (act(x @ W1.T) * z - y).T, y)
++        S.append(s.mul_((1 - p) / n)); C.append(c.mul_((1 - p) / n))
++    G = S[0].double() + S[1].double() + pool * p; G = (G + G.T) / 2; m = float(G.diagonal().mean()); prior = (pool * p).float()
++
++    def step(s, c, ridge):          # f32: only a correction to W2 is solved for
++        g = s + prior; g.diagonal().add_(ridge * m); L, bad = torch.linalg.cholesky_ex(g); return None if int(bad) else torch.cholesky_solve(c.T, L).T
++
++    best, use = 0., None
++    for ridge in ridges:
++        score = 0.
++        for f in (0, 1):
++            d = step(S[f], C[f], ridge); score += float("inf") if d is None else float(((d @ S[1 - f]) * d).sum(dtype=F64) - 2 * (d * C[1 - f]).sum(dtype=F64))
++        if score < best: best, use = score, ridge
++    d = None if use is None else step(S[0] + S[1], C[0] + C[1], use); return G, W2 if d is None else W2 + d
++
++
++def token_weights(rw, a): w = rw.double().clamp_min(0) ** a; s = w.sum(); return (w / s, float(s * s / (w * w).sum())) if s > 0 else (torch.ones_like(w) / max(len(w), 1), float(len(w)))          # -> weights of sum 1, effective number of tokens
++
++
++def h_w2_rw(X, W1, pool, RW, a):
++    """h_w2 with every token weighted by RW^a; the pool's share follows the effective number of tokens. a = 0: h_w2"""
++    n = len(X); h = torch.zeros(pool.shape, device=pool.device)
++    if not n: return (pool + pool.T) / 2
++    w, ne = token_weights(RW, a); u = (w * n).sqrt().float()
++    for i in range(0, n, CHUNK): y = act(X[i:i + CHUNK].float() @ W1.T) * u[i:i + CHUNK, None]; h.addmm_(y.T, y)
++    p = pool_share(ne); h = pool * p + h.double() * ((1 - p) / n); return (h + h.T) / 2
++
++
++def rw_power(X, W1, pool, RW, powers, damp, part=4, folds=2):
++    """the power of RW that serves this expert best. The score wants 2, but that leaves few effective tokens for 4096 inputs and the noise of H costs more than the right weights give. Tried on a copy `part` times smaller in both hidden
++    units and tokens (the same tokens an input, so the same noise): H from one stretch of tokens, H = L D L^T, and what error feedback would leave on the other tokens, counted as the score does: tr(L^-1 H_other L^-T)"""
++    n = len(X); m = n // part
++    if m < 64: return 0
++    cost = torch.zeros(len(powers), device=pool.device, dtype=F64)
++    for f in range(folds):
++        j = torch.arange(f, len(pool), part, device=pool.device); y = act(X.float() @ W1[j].T); fit = slice(f * m, (f + 1) * m); v = y * RW.float()[:, None]; o = torch.cat([v[:fit.start], v[fit.stop:]]); o = o.T @ o; P = pool[j][:, j]; hs = []
++        for a in powers: w, ne = token_weights(RW[fit], a); u = y[fit] * w.sqrt().float()[:, None]; p = pool_share(part * ne); h = (u.T @ u).double() * (1 - p) + P * p; h.diagonal().add_(damp * h.diagonal().mean()); hs.append(h / h.diagonal().mean())
++        R = torch.linalg.cholesky(torch.stack(hs).float().flip(-1, -2)).flip(-1, -2); L = R / R.diagonal(dim1=1, dim2=2)[:, None]; Li = torch.linalg.solve_triangular(L, torch.eye(len(j), device=L.device).expand_as(L), upper=True); c = ((Li @ o) * Li).double().sum((1, 2)); cost += c / c[0].clamp_min(1e-300)
++    return powers[int(cost.argmin())]
++
++
++def row_groups(m, a, G):
++    """[rows] group of each row: k-means on m [rows, d], weights a, from evenly spaced rows (no random numbers)"""
++    ids = torch.arange(G, device=m.device); c = m[ids * len(m) // G].clone()
++    for _ in range(10): l = ((c * c).sum(1) - 2 * m @ c.T).argmin(1); o = (l[:, None] == ids).float() * a[:, None]; s = o.sum(0); c = torch.where(s[:, None] > 0, o.T @ m / s.clamp_min(1e-30)[:, None], c)
++    return l
++
++
++def row_metrics(X, W1, W2, H, G, damp):
++    """An error e of row j of W1 costs sum_t act'(y_tj)^2 |W2[:, j]|^2 (e x_t)^2: a metric and a weight for every row. -> [G, inputs, inputs] f64 metrics, [rows] which one a row has, [rows] f32 weights (blended with their mean by pool_share).
++    Rows with a similar mean input under those token weights (whitened by H, the expert's metric) form a group. Its metric is (1 - a) H + a own; a = <D1, D2> / |D|^2, D = own - all rows' together, whitened, D1 and D2 the same from the first and the second half
++    of the tokens: noise is not shared by the halves, so a is the part of D that is real"""
++    n, k = X.shape; which = torch.zeros(len(W1), dtype=torch.long, device=H.device); out = H.expand(G, -1, -1).clone(); flat = torch.ones(len(W1), device=H.device); c = (W2 ** 2).sum(0)
++    if n < 2: return out, which, flat
++    if G > 1:
++        h = H.clone(); h.diagonal().add_(damp * h.diagonal().mean()); inv = torch.linalg.solve_triangular(torch.linalg.cholesky(h), torch.eye(k, device=H.device, dtype=F64), upper=False)
++        x = X[::-(-n // CHUNK)].float(); s = slope2(x @ W1.T); a = s.sum(0); which = row_groups((s.T @ x) @ inv.T.float() / a.clamp_min(1e-30)[:, None], a * c, G); del s
++    share = (which[:, None] == torch.arange(G, device=H.device)).float() * c[:, None]; S = torch.zeros((2, G, k, k), device=H.device, dtype=F64); open_ = torch.zeros(len(W1), device=H.device, dtype=F64)
++    for half, lo, hi in ((0, 0, n // 2), (1, n // 2, n)):
++        for i in range(lo, hi, CHUNK):
++            x = X[i:min(i + CHUNK, hi)].float(); s = slope2(x @ W1.T); open_ += s.sum(0).double()
++            if G > 1: w = s @ share; S[half] += torch.stack([x.T @ (x * w[:, g:g + 1]) for g in range(G)]).double()
++    r = open_ * c; mean = r.mean()
++    if not float(mean) > 0: return out, which, flat
++    p = pool_share(n); weight = (r / mean * (1 - p) + p).float()
++    if G == 1: return out, which, weight
++    size = lambda s: s.diagonal(dim1=-2, dim2=-1).sum(-1)[..., None, None].clamp_min(1e-300)
++    def differs(s): v = inv @ s @ inv.T; u = v.sum(0); return v * (k / size(v)) - u * (k / size(u))
++    D1, D2, D = differs(S[0]), differs(S[1]), differs(S.sum(0)); a = ((D1 * D2).sum((1, 2)) / (D * D).sum((1, 2)).clamp_min(1e-30)).clamp(0, 1)[:, None, None]
++    own = S.sum(0); own = own * (size(inv @ H @ inv.T) / size(inv @ own @ inv.T)); a = torch.where(size(own) > 1e-200, a, torch.zeros_like(a)); own = H * (1 - a) + own * a; return (own + own.mT) / 2, which, weight
++
++
++class OwnRows:
++    """w1's last `width` inputs (in trellis order pm) with every row's OWN feedback metric, instead of its group's: N_j = sum_t act'(y_tj)^2 x x^T over the expert's tokens (at most `most`, evenly spaced). Only those inputs need a matrix a row.
++    prior [G, inputs, inputs] f64 in trellis order and which [rows]: the metrics the feedback has anyway; a row trusts its own statistics by its effective tokens against 4 a free input, and with no tokens gets exactly the feedback of its prior"""
++    def __init__(self, X, W1, prior, which, pm, damp, width, most=8192):
++        x = X[::max(1, -(-len(X) // most))].float(); self.S = slope2(x @ W1.T); self.x = x[:, pm]; self.start = f = len(pm) - width; self.prior, self.which = prior, which; xb = self.x[:, f:]; n = len(W1)
++        N = (self.S.T @ (xb[:, :, None] * xb[:, None, :]).flatten(1)).reshape(n, width, width); s2 = (self.S.double() ** 2).sum(0); self.ne = torch.where(s2 > 0, self.S.sum(0, dtype=F64) ** 2 / s2.clamp_min(1e-300), 0 * s2)
++        size = prior[:, f:, f:].diagonal(dim1=1, dim2=2).sum(1)[which]; self.g = size / N.diagonal(dim1=1, dim2=2).sum(1).double().clamp_min(1e-300); self.g = torch.where(self.ne > 0, self.g, 0 * self.g); self.N = N * self.g.float()[:, None, None]
++        self.d = damp * prior.diagonal(dim1=1, dim2=2).mean(1)[which].float()
++
++    def shift(self, err):
++        """err [rows, c] f64: W - Q of the inputs coded so far, c >= start -> [rows, 64] f64, what the next 64 have to add to W so that, with the later ones still free, each row's squared error is least"""
++        c = err.shape[1]; o = c - self.start; free = self.N.shape[1] - o; a = self.ne / (self.ne + 4 * free); b = a.float()[:, None, None]; m = self.N[:, o:, o:] * b
++        own = (((self.x[:, :c] @ err.T.float()) * self.S).T @ self.x[:, c:]).double() * self.g[:, None]; r = torch.empty_like(own)
++        for g in range(len(self.prior)): j = (self.which == g).nonzero()[:, 0]; P = self.prior[g]; m[j] += (1 - b[j]) * P[c:, c:].float(); r[j] = err[j] @ P[:c, c:]
++        m.diagonal(dim1=1, dim2=2).add_(self.d[:, None]); r = r * (1 - a)[:, None] + own * a[:, None]
++        return torch.cholesky_solve(r.float()[:, :, None], torch.linalg.cholesky(m))[:, :64, 0].double()

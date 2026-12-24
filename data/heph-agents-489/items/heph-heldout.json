@@ -1,0 +1,74 @@
+{
+ "item_set": 2,
+ "note": "28 other experts of the same 7 layers x 2 rates, other tokens; never shown to agents",
+ "fold": 0,
+ "rates": [
+  3.0,
+  3.5
+ ],
+ "groups": [
+  {
+   "layer": 9,
+   "family": {
+    "96": "L9.busy",
+    "162": "L9.medium",
+    "335": "L9.medium",
+    "228": "L9.rare"
+   }
+  },
+  {
+   "layer": 18,
+   "family": {
+    "173": "L18.busy",
+    "114": "L18.medium",
+    "263": "L18.medium",
+    "240": "L18.rare"
+   }
+  },
+  {
+   "layer": 27,
+   "family": {
+    "101": "L27.busy",
+    "103": "L27.medium",
+    "258": "L27.medium",
+    "210": "L27.rare"
+   }
+  },
+  {
+   "layer": 36,
+   "family": {
+    "443": "L36.busy",
+    "198": "L36.medium",
+    "433": "L36.medium",
+    "249": "L36.rare"
+   }
+  },
+  {
+   "layer": 45,
+   "family": {
+    "132": "L45.busy",
+    "91": "L45.medium",
+    "261": "L45.medium",
+    "195": "L45.rare"
+   }
+  },
+  {
+   "layer": 54,
+   "family": {
+    "101": "L54.busy",
+    "139": "L54.medium",
+    "349": "L54.medium",
+    "160": "L54.rare"
+   }
+  },
+  {
+   "layer": 64,
+   "family": {
+    "143": "L64.busy",
+    "97": "L64.medium",
+    "299": "L64.medium",
+    "150": "L64.rare"
+   }
+  }
+ ]
+}

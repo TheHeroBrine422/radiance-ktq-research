@@ -1,0 +1,29 @@
+{
+ "item_set": 2,
+ "note": "the fit experts of 2 layers on the held-out tokens; never shown to agents",
+ "fold": 0,
+ "rates": [
+  3.0,
+  3.5
+ ],
+ "groups": [
+  {
+   "layer": 54,
+   "family": {
+    "26": "L54.busy",
+    "59": "L54.medium",
+    "253": "L54.medium",
+    "60": "L54.rare"
+   }
+  },
+  {
+   "layer": 64,
+   "family": {
+    "72": "L64.busy",
+    "38": "L64.medium",
+    "204": "L64.medium",
+    "10": "L64.rare"
+   }
+  }
+ ]
+}

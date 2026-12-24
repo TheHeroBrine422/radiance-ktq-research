@@ -1,0 +1,74 @@
+{
+ "item_set": 2,
+ "note": "28 experts of 7 layers x 2 rates; tools/heph/make_items.py",
+ "fold": 1,
+ "rates": [
+  3.0,
+  3.5
+ ],
+ "groups": [
+  {
+   "layer": 9,
+   "family": {
+    "22": "L9.busy",
+    "70": "L9.medium",
+    "255": "L9.medium",
+    "93": "L9.rare"
+   }
+  },
+  {
+   "layer": 18,
+   "family": {
+    "108": "L18.busy",
+    "10": "L18.medium",
+    "195": "L18.medium",
+    "117": "L18.rare"
+   }
+  },
+  {
+   "layer": 27,
+   "family": {
+    "27": "L27.busy",
+    "20": "L27.medium",
+    "187": "L27.medium",
+    "61": "L27.rare"
+   }
+  },
+  {
+   "layer": 36,
+   "family": {
+    "38": "L36.busy",
+    "1": "L36.medium",
+    "110": "L36.medium",
+    "5": "L36.rare"
+   }
+  },
+  {
+   "layer": 45,
+   "family": {
+    "75": "L45.busy",
+    "18": "L45.medium",
+    "184": "L45.medium",
+    "28": "L45.rare"
+   }
+  },
+  {
+   "layer": 54,
+   "family": {
+    "26": "L54.busy",
+    "59": "L54.medium",
+    "253": "L54.medium",
+    "60": "L54.rare"
+   }
+  },
+  {
+   "layer": 64,
+   "family": {
+    "72": "L64.busy",
+    "38": "L64.medium",
+    "204": "L64.medium",
+    "10": "L64.rare"
+   }
+  }
+ ]
+}
