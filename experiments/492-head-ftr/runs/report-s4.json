@@ -1,0 +1,917 @@
+{
+ "gb-a1e-4": {
+  "kl_step0": 0.04367009065377367,
+  "last_raw": {
+   "kl": 0.043685781316504274,
+   "pooled": 1.0003592999807351,
+   "pooled_ci": [
+    0.9998,
+    1.0009
+   ],
+   "hl": 1.0006822103514263,
+   "hl_ci": [
+    1.0001,
+    1.0013
+   ],
+   "better": 42,
+   "docs": 105,
+   "by_kind": {
+    "books": 1.0013,
+    "code": 1.0006,
+    "encyclopedic": 0.9987,
+    "legal": 1.0025,
+    "math": 1.0007,
+    "multilingual": 1.001,
+    "qa": 1.0046,
+    "web": 1.0012,
+    "xc-chat": 0.9991,
+    "xc-reasoning": 0.9983,
+    "xg-long-chat": 1.0018,
+    "xg-multilingual-chat": 0.9994
+   }
+  },
+  "last_avg": {
+   "kl": 0.04366744924467921,
+   "pooled": 0.9999395144581814,
+   "pooled_ci": [
+    0.9994,
+    1.0005
+   ],
+   "hl": 1.0001219324270436,
+   "hl_ci": [
+    0.9997,
+    1.0007
+   ],
+   "better": 48,
+   "docs": 105,
+   "by_kind": {
+    "books": 1.0008,
+    "code": 1.0002,
+    "encyclopedic": 0.9982,
+    "legal": 1.0023,
+    "math": 1.0001,
+    "multilingual": 1.0,
+    "qa": 1.0032,
+    "web": 1.0006,
+    "xc-chat": 0.999,
+    "xc-reasoning": 0.9979,
+    "xg-long-chat": 1.0016,
+    "xg-multilingual-chat": 0.9995
+   }
+  }
+ },
+ "gb-a1e-3": {
+  "kl_step0": 0.04367009065377367,
+  "last_raw": {
+   "kl": 0.04601044079584813,
+   "pooled": 1.05359160255996,
+   "pooled_ci": [
+    1.0463,
+    1.0618
+   ],
+   "hl": 1.057512700415436,
+   "hl_ci": [
+    1.0515,
+    1.0645
+   ],
+   "better": 1,
+   "docs": 105,
+   "by_kind": {
+    "books": 1.0573,
+    "code": 1.066,
+    "encyclopedic": 1.0486,
+    "legal": 1.0495,
+    "math": 1.0426,
+    "multilingual": 1.0761,
+    "qa": 1.088,
+    "web": 1.0647,
+    "xc-chat": 1.0256,
+    "xc-reasoning": 1.0291,
+    "xg-long-chat": 1.0425,
+    "xg-multilingual-chat": 1.0443
+   }
+  },
+  "last_avg": {
+   "kl": 0.045380022376996496,
+   "pooled": 1.0391556714818742,
+   "pooled_ci": [
+    1.0336,
+    1.0454
+   ],
+   "hl": 1.041866266485684,
+   "hl_ci": [
+    1.0368,
+    1.0477
+   ],
+   "better": 5,
+   "docs": 105,
+   "by_kind": {
+    "books": 1.0384,
+    "code": 1.0508,
+    "encyclopedic": 1.0327,
+    "legal": 1.0311,
+    "math": 1.0312,
+    "multilingual": 1.0613,
+    "qa": 1.0598,
+    "web": 1.0445,
+    "xc-chat": 1.0188,
+    "xc-reasoning": 1.0142,
+    "xg-long-chat": 1.0331,
+    "xg-multilingual-chat": 1.0348
+   }
+  }
+ },
+ "gb-a1e-2": {
+  "kl_step0": 0.04367009065377367,
+  "last_raw": {
+   "kl": 0.07633425653241463,
+   "pooled": 1.7479756828903754,
+   "pooled_ci": [
+    1.6555,
+    1.8606
+   ],
+   "hl": 1.7979345652780097,
+   "hl_ci": [
+    1.7106,
+    1.8995
+   ],
+   "better": 0,
+   "docs": 105,
+   "by_kind": {
+    "books": 1.7128,
+    "code": 1.9237,
+    "encyclopedic": 1.6281,
+    "legal": 1.622,
+    "math": 1.4654,
+    "multilingual": 2.1601,
+    "qa": 1.9151,
+    "web": 1.7715,
+    "xc-chat": 1.4097,
+    "xc-reasoning": 1.4115,
+    "xg-long-chat": 1.5759,
+    "xg-multilingual-chat": 1.7776
+   }
+  },
+  "last_avg": {
+   "kl": 0.06065879699781584,
+   "pooled": 1.389023839651089,
+   "pooled_ci": [
+    1.3304,
+    1.4618
+   ],
+   "hl": 1.3954265656399176,
+   "hl_ci": [
+    1.348,
+    1.458
+   ],
+   "better": 0,
+   "docs": 105,
+   "by_kind": {
+    "books": 1.2826,
+    "code": 1.4903,
+    "encyclopedic": 1.3057,
+    "legal": 1.3096,
+    "math": 1.2026,
+    "multilingual": 1.6873,
+    "qa": 1.425,
+    "web": 1.3436,
+    "xc-chat": 1.189,
+    "xc-reasoning": 1.1459,
+    "xg-long-chat": 1.2857,
+    "xg-multilingual-chat": 1.4833
+   }
+  }
+ },
+ "sh0.3M-a1e-5": {
+  "kl_step0": 0.04367009065377367,
+  "last_raw": {
+   "kl": 0.04367678850761013,
+   "pooled": 1.0001533739393755,
+   "pooled_ci": [
+    0.9999,
+    1.0005
+   ],
+   "hl": 1.000212633622377,
+   "hl_ci": [
+    0.9998,
+    1.0006
+   ],
+   "better": 45,
+   "docs": 105,
+   "by_kind": {
+    "books": 1.001,
+    "code": 1.0,
+    "encyclopedic": 1.0002,
+    "legal": 1.0023,
+    "math": 1.0013,
+    "multilingual": 1.0001,
+    "qa": 1.004,
+    "web": 1.0001,
+    "xc-chat": 0.9992,
+    "xc-reasoning": 0.9998,
+    "xg-long-chat": 0.9993,
+    "xg-multilingual-chat": 0.9997
+   }
+  },
+  "last_avg": {
+   "kl": 0.04364597110294869,
+   "pooled": 0.9994476871821448,
+   "pooled_ci": [
+    0.9993,
+    0.9997
+   ],
+   "hl": 0.9995200729574751,
+   "hl_ci": [
+    0.9993,
+    0.9997
+   ],
+   "better": 73,
+   "docs": 105,
+   "by_kind": {
+    "books": 1.0,
+    "code": 1.0,
+    "encyclopedic": 0.9995,
+    "legal": 0.999,
+    "math": 0.9997,
+    "multilingual": 0.9997,
+    "qa": 1.0011,
+    "web": 0.9991,
+    "xc-chat": 0.9984,
+    "xc-reasoning": 0.999,
+    "xg-long-chat": 0.9987,
+    "xg-multilingual-chat": 0.9995
+   }
+  }
+ },
+ "sh0.3M-p0.03": {
+  "kl_step0": 0.04367009065377367,
+  "last_raw": {
+   "kl": 0.04371162630570315,
+   "pooled": 1.0009511235563668,
+   "pooled_ci": [
+    1.0003,
+    1.0016
+   ],
+   "hl": 1.0009720612565487,
+   "hl_ci": [
+    1.0002,
+    1.0017
+   ],
+   "better": 35,
+   "docs": 105,
+   "by_kind": {
+    "books": 1.0013,
+    "code": 1.0002,
+    "encyclopedic": 1.0026,
+    "legal": 1.0039,
+    "math": 1.0048,
+    "multilingual": 1.0017,
+    "qa": 1.0043,
+    "web": 1.0023,
+    "xc-chat": 0.9966,
+    "xc-reasoning": 0.9986,
+    "xg-long-chat": 0.9993,
+    "xg-multilingual-chat": 0.9991
+   }
+  },
+  "last_avg": {
+   "kl": 0.04365821557235077,
+   "pooled": 0.9997280728927942,
+   "pooled_ci": [
+    0.9992,
+    1.0003
+   ],
+   "hl": 0.9997056479806178,
+   "hl_ci": [
+    0.9991,
+    1.0002
+   ],
+   "better": 52,
+   "docs": 105,
+   "by_kind": {
+    "books": 1.0002,
+    "code": 0.9996,
+    "encyclopedic": 1.0006,
+    "legal": 1.0002,
+    "math": 1.0028,
+    "multilingual": 1.0008,
+    "qa": 1.001,
+    "web": 1.001,
+    "xc-chat": 0.9957,
+    "xc-reasoning": 0.9965,
+    "xg-long-chat": 0.9983,
+    "xg-multilingual-chat": 0.9984
+   }
+  }
+ },
+ "sh3M-a1e-5": {
+  "kl_step0": 0.04367009065377367,
+  "last_raw": {
+   "kl": 0.04366740134475859,
+   "pooled": 0.9999384175994411,
+   "pooled_ci": [
+    0.9999,
+    1.0
+   ],
+   "hl": 0.9999291077645741,
+   "hl_ci": [
+    0.9999,
+    1.0
+   ],
+   "better": 62,
+   "docs": 105,
+   "by_kind": {
+    "books": 1.0,
+    "code": 0.9999,
+    "encyclopedic": 0.9999,
+    "legal": 1.0001,
+    "math": 0.9999,
+    "multilingual": 1.0,
+    "qa": 1.0001,
+    "web": 0.9998,
+    "xc-chat": 0.9999,
+    "xc-reasoning": 1.0,
+    "xg-long-chat": 0.9999,
+    "xg-multilingual-chat": 1.0
+   }
+  },
+  "last_avg": {
+   "kl": 0.043666724155960804,
+   "pooled": 0.9999229106749616,
+   "pooled_ci": [
+    0.9999,
+    1.0
+   ],
+   "hl": 0.9999202323389115,
+   "hl_ci": [
+    0.9999,
+    1.0
+   ],
+   "better": 67,
+   "docs": 105,
+   "by_kind": {
+    "books": 1.0001,
+    "code": 1.0,
+    "encyclopedic": 0.9999,
+    "legal": 0.9996,
+    "math": 0.9999,
+    "multilingual": 1.0,
+    "qa": 1.0001,
+    "web": 0.9998,
+    "xc-chat": 0.9999,
+    "xc-reasoning": 1.0,
+    "xg-long-chat": 0.9999,
+    "xg-multilingual-chat": 1.0
+   }
+  }
+ },
+ "sh3M-p0.03": {
+  "kl_step0": 0.04367009065377367,
+  "last_raw": {
+   "kl": 0.04366740260449053,
+   "pooled": 0.9999384464460024,
+   "pooled_ci": [
+    0.9998,
+    1.0
+   ],
+   "hl": 0.9999112207260947,
+   "hl_ci": [
+    0.9998,
+    1.0
+   ],
+   "better": 59,
+   "docs": 105,
+   "by_kind": {
+    "books": 0.9999,
+    "code": 0.9998,
+    "encyclopedic": 1.0,
+    "legal": 1.0001,
+    "math": 0.9999,
+    "multilingual": 1.0,
+    "qa": 1.0004,
+    "web": 0.9999,
+    "xc-chat": 0.9998,
+    "xc-reasoning": 1.0001,
+    "xg-long-chat": 0.9999,
+    "xg-multilingual-chat": 0.9999
+   }
+  },
+  "last_avg": {
+   "kl": 0.04366490359713441,
+   "pooled": 0.9998812217570057,
+   "pooled_ci": [
+    0.9998,
+    0.9999
+   ],
+   "hl": 0.9998616731401693,
+   "hl_ci": [
+    0.9998,
+    0.9999
+   ],
+   "better": 68,
+   "docs": 105,
+   "by_kind": {
+    "books": 0.9999,
+    "code": 0.9999,
+    "encyclopedic": 0.9999,
+    "legal": 0.9999,
+    "math": 1.0002,
+    "multilingual": 1.0,
+    "qa": 1.0,
+    "web": 0.9999,
+    "xc-chat": 0.9997,
+    "xc-reasoning": 0.9996,
+    "xg-long-chat": 0.9997,
+    "xg-multilingual-chat": 0.9999
+   }
+  }
+ },
+ "sh30M-a1e-5": {
+  "kl_step0": 0.04367009065377367,
+  "last_raw": {
+   "kl": 0.043670018050394575,
+   "pooled": 0.9999983374575594,
+   "pooled_ci": [
+    1.0,
+    1.0
+   ],
+   "hl": 1.0000022417345076,
+   "hl_ci": [
+    1.0,
+    1.0
+   ],
+   "better": 55,
+   "docs": 105,
+   "by_kind": {
+    "books": 1.0,
+    "code": 1.0,
+    "encyclopedic": 1.0,
+    "legal": 1.0,
+    "math": 1.0,
+    "multilingual": 1.0,
+    "qa": 1.0,
+    "web": 1.0,
+    "xc-chat": 1.0,
+    "xc-reasoning": 1.0,
+    "xg-long-chat": 1.0,
+    "xg-multilingual-chat": 1.0
+   }
+  },
+  "last_avg": {
+   "kl": 0.043669967946982476,
+   "pooled": 0.9999971901411387,
+   "pooled_ci": [
+    1.0,
+    1.0
+   ],
+   "hl": 0.9999970108180288,
+   "hl_ci": [
+    1.0,
+    1.0
+   ],
+   "better": 65,
+   "docs": 105,
+   "by_kind": {
+    "books": 1.0,
+    "code": 1.0,
+    "encyclopedic": 1.0,
+    "legal": 1.0,
+    "math": 1.0,
+    "multilingual": 1.0,
+    "qa": 1.0,
+    "web": 1.0,
+    "xc-chat": 1.0,
+    "xc-reasoning": 1.0,
+    "xg-long-chat": 1.0,
+    "xg-multilingual-chat": 1.0
+   }
+  }
+ },
+ "sh30M-p0.03": {
+  "kl_step0": 0.04367009065377367,
+  "last_raw": {
+   "kl": 3.468282040946572,
+   "pooled": 79.42007880047454,
+   "pooled_ci": [
+    69.708,
+    89.3575
+   ],
+   "hl": 81.18468625349963,
+   "hl_ci": [
+    74.1345,
+    89.3534
+   ],
+   "better": 0,
+   "docs": 105,
+   "by_kind": {
+    "books": 100.0483,
+    "code": 69.7296,
+    "encyclopedic": 110.6743,
+    "legal": 167.261,
+    "math": 81.1087,
+    "multilingual": 69.8044,
+    "qa": 122.8436,
+    "web": 112.2994,
+    "xc-chat": 57.7997,
+    "xc-reasoning": 61.1996,
+    "xg-long-chat": 52.2722,
+    "xg-multilingual-chat": 50.3096
+   }
+  },
+  "last_avg": {
+   "kl": 0.04438440205351022,
+   "pooled": 1.0163569937465844,
+   "pooled_ci": [
+    1.0133,
+    1.0196
+   ],
+   "hl": 1.0171900730769958,
+   "hl_ci": [
+    1.0149,
+    1.0199
+   ],
+   "better": 9,
+   "docs": 105,
+   "by_kind": {
+    "books": 1.0247,
+    "code": 1.0096,
+    "encyclopedic": 1.0246,
+    "legal": 1.0566,
+    "math": 1.0193,
+    "multilingual": 1.0113,
+    "qa": 1.0277,
+    "web": 1.0236,
+    "xc-chat": 1.0149,
+    "xc-reasoning": 1.0223,
+    "xg-long-chat": 1.0086,
+    "xg-multilingual-chat": 1.0067
+   }
+  }
+ },
+ "g0-a1e-6": {
+  "kl_step0": 0.04367009065377367,
+  "last_raw": {
+   "kl": 0.0436182863385788,
+   "pooled": 0.9988137346541004,
+   "pooled_ci": [
+    0.9984,
+    0.9992
+   ],
+   "hl": 0.9989079750758317,
+   "hl_ci": [
+    0.9983,
+    0.9995
+   ],
+   "better": 75,
+   "docs": 105,
+   "by_kind": {
+    "books": 0.9999,
+    "code": 0.9993,
+    "encyclopedic": 0.9982,
+    "legal": 1.0002,
+    "math": 1.0004,
+    "multilingual": 0.9994,
+    "qa": 1.0031,
+    "web": 0.9989,
+    "xc-chat": 0.9963,
+    "xc-reasoning": 0.9969,
+    "xg-long-chat": 0.9982,
+    "xg-multilingual-chat": 0.9982
+   }
+  },
+  "last_avg": {
+   "kl": 0.04362005098004656,
+   "pooled": 0.998854143122261,
+   "pooled_ci": [
+    0.9985,
+    0.9992
+   ],
+   "hl": 0.9989390630883254,
+   "hl_ci": [
+    0.9985,
+    0.9994
+   ],
+   "better": 75,
+   "docs": 105,
+   "by_kind": {
+    "books": 0.9997,
+    "code": 0.9995,
+    "encyclopedic": 0.9981,
+    "legal": 1.0,
+    "math": 1.0002,
+    "multilingual": 0.9994,
+    "qa": 1.0025,
+    "web": 0.9989,
+    "xc-chat": 0.997,
+    "xc-reasoning": 0.997,
+    "xg-long-chat": 0.9986,
+    "xg-multilingual-chat": 0.9984
+   }
+  }
+ },
+ "g0-a3e-7": {
+  "kl_step0": 0.04367009065377367,
+  "last_raw": {
+   "kl": 0.04365403642902616,
+   "pooled": 0.999632374824344,
+   "pooled_ci": [
+    0.9995,
+    0.9997
+   ],
+   "hl": 0.9996218464481348,
+   "hl_ci": [
+    0.9995,
+    0.9997
+   ],
+   "better": 89,
+   "docs": 105,
+   "by_kind": {
+    "books": 0.9997,
+    "code": 0.9998,
+    "encyclopedic": 0.9994,
+    "legal": 0.9996,
+    "math": 0.9997,
+    "multilingual": 0.9998,
+    "qa": 1.0002,
+    "web": 0.9995,
+    "xc-chat": 0.9995,
+    "xc-reasoning": 0.9993,
+    "xg-long-chat": 0.9997,
+    "xg-multilingual-chat": 0.9997
+   }
+  },
+  "last_avg": {
+   "kl": 0.04365687612808908,
+   "pooled": 0.9996974010017666,
+   "pooled_ci": [
+    0.9996,
+    0.9998
+   ],
+   "hl": 0.9996929917654878,
+   "hl_ci": [
+    0.9996,
+    0.9998
+   ],
+   "better": 93,
+   "docs": 105,
+   "by_kind": {
+    "books": 0.9998,
+    "code": 0.9998,
+    "encyclopedic": 0.9995,
+    "legal": 0.9997,
+    "math": 0.9998,
+    "multilingual": 0.9999,
+    "qa": 1.0001,
+    "web": 0.9996,
+    "xc-chat": 0.9996,
+    "xc-reasoning": 0.9994,
+    "xg-long-chat": 0.9998,
+    "xg-multilingual-chat": 0.9997
+   }
+  }
+ },
+ "g0-p0.003": {
+  "kl_step0": 0.04367009065377367,
+  "last_raw": {
+   "kl": 0.04362962646717041,
+   "pooled": 0.9990734118936443,
+   "pooled_ci": [
+    0.9987,
+    0.9995
+   ],
+   "hl": 0.9991343909931909,
+   "hl_ci": [
+    0.9986,
+    0.9995
+   ],
+   "better": 73,
+   "docs": 105,
+   "by_kind": {
+    "books": 0.9997,
+    "code": 0.9995,
+    "encyclopedic": 0.9997,
+    "legal": 0.9991,
+    "math": 1.0007,
+    "multilingual": 1.0001,
+    "qa": 1.0007,
+    "web": 0.9995,
+    "xc-chat": 0.9953,
+    "xc-reasoning": 0.9968,
+    "xg-long-chat": 0.9976,
+    "xg-multilingual-chat": 0.9984
+   }
+  },
+  "last_avg": {
+   "kl": 0.04362856761017268,
+   "pooled": 0.9990491651613413,
+   "pooled_ci": [
+    0.9987,
+    0.9994
+   ],
+   "hl": 0.9990898329358167,
+   "hl_ci": [
+    0.9987,
+    0.9995
+   ],
+   "better": 73,
+   "docs": 105,
+   "by_kind": {
+    "books": 0.9997,
+    "code": 0.9993,
+    "encyclopedic": 0.9996,
+    "legal": 0.9991,
+    "math": 1.0003,
+    "multilingual": 1.0,
+    "qa": 1.0006,
+    "web": 0.9994,
+    "xc-chat": 0.9959,
+    "xc-reasoning": 0.9969,
+    "xg-long-chat": 0.9978,
+    "xg-multilingual-chat": 0.9985
+   }
+  }
+ },
+ "g0-p0.001": {
+  "kl_step0": 0.04367009065377367,
+  "last_raw": {
+   "kl": 0.04365088730678776,
+   "pooled": 0.9995602631755872,
+   "pooled_ci": [
+    0.9994,
+    0.9997
+   ],
+   "hl": 0.9995923101001849,
+   "hl_ci": [
+    0.9994,
+    0.9997
+   ],
+   "better": 79,
+   "docs": 105,
+   "by_kind": {
+    "books": 0.9996,
+    "code": 0.9999,
+    "encyclopedic": 0.9997,
+    "legal": 0.9994,
+    "math": 1.0002,
+    "multilingual": 0.9999,
+    "qa": 0.9998,
+    "web": 0.9996,
+    "xc-chat": 0.9985,
+    "xc-reasoning": 0.9989,
+    "xg-long-chat": 0.999,
+    "xg-multilingual-chat": 0.9994
+   }
+  },
+  "last_avg": {
+   "kl": 0.0436526707903267,
+   "pooled": 0.9996011031077293,
+   "pooled_ci": [
+    0.9995,
+    0.9997
+   ],
+   "hl": 0.9996052228573613,
+   "hl_ci": [
+    0.9995,
+    0.9997
+   ],
+   "better": 78,
+   "docs": 105,
+   "by_kind": {
+    "books": 0.9998,
+    "code": 0.9998,
+    "encyclopedic": 0.9997,
+    "legal": 0.9993,
+    "math": 1.0001,
+    "multilingual": 0.9998,
+    "qa": 1.0,
+    "web": 0.9997,
+    "xc-chat": 0.9987,
+    "xc-reasoning": 0.9989,
+    "xg-long-chat": 0.9991,
+    "xg-multilingual-chat": 0.9995
+   }
+  }
+ },
+ "bs4k-p0.01": {
+  "kl_step0": 0.04367009065377367,
+  "last_raw": {
+   "kl": 0.043631030984998466,
+   "pooled": 0.999105573902173,
+   "pooled_ci": [
+    0.9988,
+    0.9994
+   ],
+   "hl": 0.9991456883475044,
+   "hl_ci": [
+    0.9988,
+    0.9994
+   ],
+   "better": 75,
+   "docs": 105,
+   "by_kind": {
+    "books": 0.9997,
+    "code": 0.9995,
+    "encyclopedic": 0.9996,
+    "legal": 0.9991,
+    "math": 1.0002,
+    "multilingual": 0.9999,
+    "qa": 1.0003,
+    "web": 0.9993,
+    "xc-chat": 0.9965,
+    "xc-reasoning": 0.9972,
+    "xg-long-chat": 0.9979,
+    "xg-multilingual-chat": 0.9987
+   }
+  },
+  "last_avg": {
+   "kl": 0.04363733702792136,
+   "pooled": 0.9992499757760526,
+   "pooled_ci": [
+    0.999,
+    0.9995
+   ],
+   "hl": 0.999278765709223,
+   "hl_ci": [
+    0.999,
+    0.9995
+   ],
+   "better": 74,
+   "docs": 105,
+   "by_kind": {
+    "books": 0.9997,
+    "code": 0.9997,
+    "encyclopedic": 0.9996,
+    "legal": 0.9992,
+    "math": 1.0002,
+    "multilingual": 0.9999,
+    "qa": 1.0003,
+    "web": 0.9994,
+    "xc-chat": 0.9969,
+    "xc-reasoning": 0.9978,
+    "xg-long-chat": 0.9982,
+    "xg-multilingual-chat": 0.9989
+   }
+  }
+ },
+ "cos-p0.01": {
+  "kl_step0": 0.04367009065377367,
+  "last_raw": {
+   "kl": 0.04364523740306791,
+   "pooled": 0.9994308862121948,
+   "pooled_ci": [
+    0.9988,
+    1.0
+   ],
+   "hl": 0.9995565328463909,
+   "hl_ci": [
+    0.9988,
+    1.0003
+   ],
+   "better": 56,
+   "docs": 105,
+   "by_kind": {
+    "books": 1.0011,
+    "code": 1.0002,
+    "encyclopedic": 1.0009,
+    "legal": 1.0002,
+    "math": 1.0013,
+    "multilingual": 1.0005,
+    "qa": 1.0034,
+    "web": 1.0002,
+    "xc-chat": 0.9929,
+    "xc-reasoning": 0.9965,
+    "xg-long-chat": 0.9968,
+    "xg-multilingual-chat": 0.9983
+   }
+  },
+  "last_avg": {
+   "kl": 0.04364501554286015,
+   "pooled": 0.9994258058424398,
+   "pooled_ci": [
+    0.9988,
+    1.0
+   ],
+   "hl": 0.9995207086408576,
+   "hl_ci": [
+    0.9988,
+    1.0003
+   ],
+   "better": 56,
+   "docs": 105,
+   "by_kind": {
+    "books": 1.0011,
+    "code": 1.0001,
+    "encyclopedic": 1.0009,
+    "legal": 1.0002,
+    "math": 1.0012,
+    "multilingual": 1.0005,
+    "qa": 1.0033,
+    "web": 1.0001,
+    "xc-chat": 0.993,
+    "xc-reasoning": 0.9966,
+    "xg-long-chat": 0.9969,
+    "xg-multilingual-chat": 0.9982
+   }
+  }
+ }
+}
