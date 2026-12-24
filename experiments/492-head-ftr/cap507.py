@@ -12,6 +12,7 @@ LV, SEL, OUT, *SETS = sys.argv[1:]
 S = json.load(open(SEL)); cum = np.cumsum([x["rows"] for x in S["train"]]); B = {"s0": (0, 3e5), "s1": (3e5, 1e6), "s2": (1e6, 2e6), "s3": (2e6, 3e6)}
 def entries(s):
     if s in ("curve", "final"): return S[s]
+    if s == "slice2": return json.load(open("/hero/q27/w507/code/slice2-s4.json"))["docs"]     # RULE-s4 second slice
     a, b = B[s]; st = cum - np.array([x["rows"] for x in S["train"]]); return [x for x, c in zip(S["train"], st) if a <= c < b]
 os.makedirs(OUT, exist_ok=True); C = f"{Q}/w323/code"
 if os.environ.get("W507_IN") != "1":
