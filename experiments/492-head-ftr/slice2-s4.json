@@ -1,0 +1,689 @@
+{
+ "rule": "RULE-s4.md: second slice, from training shard s1 (never trained on / read), seed 5072, whole documents <= 12k rows, chat <= half by rows",
+ "docs": [
+  {
+   "key": "c:2846",
+   "gold": "calib",
+   "doc": 2846,
+   "kind": "math",
+   "rows": 612
+  },
+  {
+   "key": "c:2234",
+   "gold": "calib",
+   "doc": 2234,
+   "kind": "qa",
+   "rows": 609
+  },
+  {
+   "key": "c:469",
+   "gold": "calib",
+   "doc": 469,
+   "kind": "books",
+   "rows": 1014
+  },
+  {
+   "key": "c:1077",
+   "gold": "calib",
+   "doc": 1077,
+   "kind": "web",
+   "rows": 343
+  },
+  {
+   "key": "c:4757",
+   "gold": "calib",
+   "doc": 4757,
+   "kind": "code",
+   "rows": 391
+  },
+  {
+   "key": "c:2816",
+   "gold": "calib",
+   "doc": 2816,
+   "kind": "code",
+   "rows": 669
+  },
+  {
+   "key": "c:2733",
+   "gold": "calib",
+   "doc": 2733,
+   "kind": "code",
+   "rows": 135
+  },
+  {
+   "key": "t2:1006",
+   "gold": "tset2",
+   "doc": 1006,
+   "kind": "xg-multilingual-chat",
+   "rows": 2563
+  },
+  {
+   "key": "c:4203",
+   "gold": "calib",
+   "doc": 4203,
+   "kind": "code",
+   "rows": 389
+  },
+  {
+   "key": "t2:503",
+   "gold": "tset2",
+   "doc": 503,
+   "kind": "xg-multilingual-chat",
+   "rows": 1315
+  },
+  {
+   "key": "t2:786",
+   "gold": "tset2",
+   "doc": 786,
+   "kind": "xg-long-chat",
+   "rows": 1086
+  },
+  {
+   "key": "c:2553",
+   "gold": "calib",
+   "doc": 2553,
+   "kind": "qa",
+   "rows": 1373
+  },
+  {
+   "key": "c:1324",
+   "gold": "calib",
+   "doc": 1324,
+   "kind": "encyclopedic",
+   "rows": 1194
+  },
+  {
+   "key": "c:3875",
+   "gold": "calib",
+   "doc": 3875,
+   "kind": "legal",
+   "rows": 895
+  },
+  {
+   "key": "c:3042",
+   "gold": "calib",
+   "doc": 3042,
+   "kind": "web",
+   "rows": 1083
+  },
+  {
+   "key": "c:4260",
+   "gold": "calib",
+   "doc": 4260,
+   "kind": "web",
+   "rows": 496
+  },
+  {
+   "key": "c:2026",
+   "gold": "calib",
+   "doc": 2026,
+   "kind": "qa",
+   "rows": 2593
+  },
+  {
+   "key": "c:2424",
+   "gold": "calib",
+   "doc": 2424,
+   "kind": "web",
+   "rows": 218
+  },
+  {
+   "key": "t2:215",
+   "gold": "tset2",
+   "doc": 215,
+   "kind": "xg-long-chat",
+   "rows": 1363
+  },
+  {
+   "key": "c:3015",
+   "gold": "calib",
+   "doc": 3015,
+   "kind": "legal",
+   "rows": 1485
+  },
+  {
+   "key": "c:3254",
+   "gold": "calib",
+   "doc": 3254,
+   "kind": "long",
+   "rows": 1749
+  },
+  {
+   "key": "c:896",
+   "gold": "calib",
+   "doc": 896,
+   "kind": "code",
+   "rows": 774
+  },
+  {
+   "key": "c:2240",
+   "gold": "calib",
+   "doc": 2240,
+   "kind": "multilingual",
+   "rows": 205
+  },
+  {
+   "key": "c:2588",
+   "gold": "calib",
+   "doc": 2588,
+   "kind": "web",
+   "rows": 502
+  },
+  {
+   "key": "c:768",
+   "gold": "calib",
+   "doc": 768,
+   "kind": "qa",
+   "rows": 1019
+  },
+  {
+   "key": "c:2990",
+   "gold": "calib",
+   "doc": 2990,
+   "kind": "web",
+   "rows": 254
+  },
+  {
+   "key": "c:2360",
+   "gold": "calib",
+   "doc": 2360,
+   "kind": "code",
+   "rows": 2089
+  },
+  {
+   "key": "c:3756",
+   "gold": "calib",
+   "doc": 3756,
+   "kind": "multilingual",
+   "rows": 907
+  },
+  {
+   "key": "c:254",
+   "gold": "calib",
+   "doc": 254,
+   "kind": "code",
+   "rows": 1040
+  },
+  {
+   "key": "c:3747",
+   "gold": "calib",
+   "doc": 3747,
+   "kind": "qa",
+   "rows": 215
+  },
+  {
+   "key": "c:1253",
+   "gold": "calib",
+   "doc": 1253,
+   "kind": "math",
+   "rows": 1127
+  },
+  {
+   "key": "t2:97",
+   "gold": "tset2",
+   "doc": 97,
+   "kind": "xg-long-chat",
+   "rows": 2045
+  },
+  {
+   "key": "c:389",
+   "gold": "calib",
+   "doc": 389,
+   "kind": "web",
+   "rows": 201
+  },
+  {
+   "key": "c:3359",
+   "gold": "calib",
+   "doc": 3359,
+   "kind": "code",
+   "rows": 328
+  },
+  {
+   "key": "c:4778",
+   "gold": "calib",
+   "doc": 4778,
+   "kind": "multilingual",
+   "rows": 1071
+  },
+  {
+   "key": "c:1494",
+   "gold": "calib",
+   "doc": 1494,
+   "kind": "code",
+   "rows": 663
+  },
+  {
+   "key": "c:2747",
+   "gold": "calib",
+   "doc": 2747,
+   "kind": "legal",
+   "rows": 1123
+  },
+  {
+   "key": "c:2298",
+   "gold": "calib",
+   "doc": 2298,
+   "kind": "code",
+   "rows": 805
+  },
+  {
+   "key": "c:1352",
+   "gold": "calib",
+   "doc": 1352,
+   "kind": "encyclopedic",
+   "rows": 308
+  },
+  {
+   "key": "c:2613",
+   "gold": "calib",
+   "doc": 2613,
+   "kind": "code",
+   "rows": 509
+  },
+  {
+   "key": "c:2354",
+   "gold": "calib",
+   "doc": 2354,
+   "kind": "web",
+   "rows": 890
+  },
+  {
+   "key": "t2:297",
+   "gold": "tset2",
+   "doc": 297,
+   "kind": "xg-multilingual-chat",
+   "rows": 918
+  },
+  {
+   "key": "c:2878",
+   "gold": "calib",
+   "doc": 2878,
+   "kind": "code",
+   "rows": 758
+  },
+  {
+   "key": "c:3261",
+   "gold": "calib",
+   "doc": 3261,
+   "kind": "qa",
+   "rows": 1270
+  },
+  {
+   "key": "c:2176",
+   "gold": "calib",
+   "doc": 2176,
+   "kind": "qa",
+   "rows": 955
+  },
+  {
+   "key": "c:2775",
+   "gold": "calib",
+   "doc": 2775,
+   "kind": "web",
+   "rows": 356
+  },
+  {
+   "key": "c:4011",
+   "gold": "calib",
+   "doc": 4011,
+   "kind": "encyclopedic",
+   "rows": 205
+  },
+  {
+   "key": "t2:439",
+   "gold": "tset2",
+   "doc": 439,
+   "kind": "xc-reasoning",
+   "rows": 1515
+  },
+  {
+   "key": "c:4375",
+   "gold": "calib",
+   "doc": 4375,
+   "kind": "books",
+   "rows": 1426
+  },
+  {
+   "key": "c:381",
+   "gold": "calib",
+   "doc": 381,
+   "kind": "qa",
+   "rows": 1006
+  },
+  {
+   "key": "c:1915",
+   "gold": "calib",
+   "doc": 1915,
+   "kind": "books",
+   "rows": 1157
+  },
+  {
+   "key": "c:3410",
+   "gold": "calib",
+   "doc": 3410,
+   "kind": "code",
+   "rows": 640
+  },
+  {
+   "key": "c:2156",
+   "gold": "calib",
+   "doc": 2156,
+   "kind": "qa",
+   "rows": 669
+  },
+  {
+   "key": "c:3249",
+   "gold": "calib",
+   "doc": 3249,
+   "kind": "code",
+   "rows": 577
+  },
+  {
+   "key": "c:1071",
+   "gold": "calib",
+   "doc": 1071,
+   "kind": "multilingual",
+   "rows": 215
+  },
+  {
+   "key": "c:2340",
+   "gold": "calib",
+   "doc": 2340,
+   "kind": "books",
+   "rows": 2684
+  },
+  {
+   "key": "t2:211",
+   "gold": "tset2",
+   "doc": 211,
+   "kind": "xc-chat",
+   "rows": 2134
+  },
+  {
+   "key": "t2:403",
+   "gold": "tset2",
+   "doc": 403,
+   "kind": "xg-long-chat",
+   "rows": 4581
+  },
+  {
+   "key": "c:3814",
+   "gold": "calib",
+   "doc": 3814,
+   "kind": "multilingual",
+   "rows": 1233
+  },
+  {
+   "key": "t2:474",
+   "gold": "tset2",
+   "doc": 474,
+   "kind": "xg-long-chat",
+   "rows": 615
+  },
+  {
+   "key": "c:421",
+   "gold": "calib",
+   "doc": 421,
+   "kind": "code",
+   "rows": 1539
+  },
+  {
+   "key": "c:3640",
+   "gold": "calib",
+   "doc": 3640,
+   "kind": "math",
+   "rows": 171
+  },
+  {
+   "key": "c:3318",
+   "gold": "calib",
+   "doc": 3318,
+   "kind": "code",
+   "rows": 712
+  },
+  {
+   "key": "c:2164",
+   "gold": "calib",
+   "doc": 2164,
+   "kind": "multilingual",
+   "rows": 249
+  },
+  {
+   "key": "c:4033",
+   "gold": "calib",
+   "doc": 4033,
+   "kind": "math",
+   "rows": 731
+  },
+  {
+   "key": "c:1833",
+   "gold": "calib",
+   "doc": 1833,
+   "kind": "math",
+   "rows": 1978
+  },
+  {
+   "key": "c:1658",
+   "gold": "calib",
+   "doc": 1658,
+   "kind": "web",
+   "rows": 159
+  },
+  {
+   "key": "c:2825",
+   "gold": "calib",
+   "doc": 2825,
+   "kind": "web",
+   "rows": 686
+  },
+  {
+   "key": "c:2826",
+   "gold": "calib",
+   "doc": 2826,
+   "kind": "web",
+   "rows": 323
+  },
+  {
+   "key": "c:2331",
+   "gold": "calib",
+   "doc": 2331,
+   "kind": "math",
+   "rows": 8191
+  },
+  {
+   "key": "c:1585",
+   "gold": "calib",
+   "doc": 1585,
+   "kind": "code",
+   "rows": 951
+  },
+  {
+   "key": "c:220",
+   "gold": "calib",
+   "doc": 220,
+   "kind": "multilingual",
+   "rows": 946
+  },
+  {
+   "key": "c:902",
+   "gold": "calib",
+   "doc": 902,
+   "kind": "qa",
+   "rows": 661
+  },
+  {
+   "key": "c:18",
+   "gold": "calib",
+   "doc": 18,
+   "kind": "code",
+   "rows": 145
+  },
+  {
+   "key": "t2:791",
+   "gold": "tset2",
+   "doc": 791,
+   "kind": "xg-multilingual-chat",
+   "rows": 407
+  },
+  {
+   "key": "c:1625",
+   "gold": "calib",
+   "doc": 1625,
+   "kind": "books",
+   "rows": 1867
+  },
+  {
+   "key": "t2:122",
+   "gold": "tset2",
+   "doc": 122,
+   "kind": "xc-reasoning",
+   "rows": 847
+  },
+  {
+   "key": "c:617",
+   "gold": "calib",
+   "doc": 617,
+   "kind": "encyclopedic",
+   "rows": 520
+  },
+  {
+   "key": "c:1607",
+   "gold": "calib",
+   "doc": 1607,
+   "kind": "web",
+   "rows": 1174
+  },
+  {
+   "key": "t2:647",
+   "gold": "tset2",
+   "doc": 647,
+   "kind": "xg-multilingual-chat",
+   "rows": 490
+  },
+  {
+   "key": "c:3891",
+   "gold": "calib",
+   "doc": 3891,
+   "kind": "web",
+   "rows": 1733
+  },
+  {
+   "key": "c:2232",
+   "gold": "calib",
+   "doc": 2232,
+   "kind": "encyclopedic",
+   "rows": 201
+  },
+  {
+   "key": "c:945",
+   "gold": "calib",
+   "doc": 945,
+   "kind": "multilingual",
+   "rows": 770
+  },
+  {
+   "key": "c:1399",
+   "gold": "calib",
+   "doc": 1399,
+   "kind": "multilingual",
+   "rows": 551
+  },
+  {
+   "key": "c:1909",
+   "gold": "calib",
+   "doc": 1909,
+   "kind": "code",
+   "rows": 896
+  },
+  {
+   "key": "c:3275",
+   "gold": "calib",
+   "doc": 3275,
+   "kind": "web",
+   "rows": 376
+  },
+  {
+   "key": "c:1029",
+   "gold": "calib",
+   "doc": 1029,
+   "kind": "web",
+   "rows": 2652
+  },
+  {
+   "key": "c:215",
+   "gold": "calib",
+   "doc": 215,
+   "kind": "code",
+   "rows": 585
+  },
+  {
+   "key": "c:3129",
+   "gold": "calib",
+   "doc": 3129,
+   "kind": "web",
+   "rows": 1032
+  },
+  {
+   "key": "c:763",
+   "gold": "calib",
+   "doc": 763,
+   "kind": "encyclopedic",
+   "rows": 1010
+  },
+  {
+   "key": "c:3660",
+   "gold": "calib",
+   "doc": 3660,
+   "kind": "code",
+   "rows": 274
+  },
+  {
+   "key": "c:1810",
+   "gold": "calib",
+   "doc": 1810,
+   "kind": "multilingual",
+   "rows": 629
+  },
+  {
+   "key": "c:2337",
+   "gold": "calib",
+   "doc": 2337,
+   "kind": "code",
+   "rows": 133
+  },
+  {
+   "key": "c:3986",
+   "gold": "calib",
+   "doc": 3986,
+   "kind": "web",
+   "rows": 682
+  },
+  {
+   "key": "c:706",
+   "gold": "calib",
+   "doc": 706,
+   "kind": "multilingual",
+   "rows": 6415
+  }
+ ],
+ "rows": {
+  "chat": 19879,
+  "text": 81371
+ },
+ "kinds": {
+  "math": 6,
+  "qa": 10,
+  "books": 5,
+  "web": 18,
+  "code": 22,
+  "xg-multilingual-chat": 5,
+  "xg-long-chat": 5,
+  "encyclopedic": 6,
+  "legal": 3,
+  "long": 1,
+  "multilingual": 11,
+  "xc-reasoning": 2,
+  "xc-chat": 1
+ }
+}

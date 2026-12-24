@@ -1,0 +1,1 @@
+{"train": "w476:fit:250:/hero/q27/w507/allow-w476fit.json", "curve": "w476:judge:250", "opt": "adam", "lr": 0.001, "rows": 2048, "epochs": 60, "batch": 256, "warm_rows": 2048, "eval_train": true, "eval_rows": 20480}

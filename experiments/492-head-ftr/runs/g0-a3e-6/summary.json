@@ -1,0 +1,23 @@
+{
+ "status": "done",
+ "rows": 299008,
+ "steps": 292,
+ "best_on_curve_points": {
+  "kl": 0.037073245483736555,
+  "which": "avg",
+  "rows": 81920,
+  "rows_read": 30450
+ },
+ "kl_step0": 0.04367009065377367,
+ "final_full": {
+  "raw": 0.04375360991474418,
+  "avg": 0.04371110039782114
+ },
+ "loss": "exact",
+ "curve_loss": "exact",
+ "alpha": 0.0,
+ "Hbar": 3.4666689614770925,
+ "t_train": 155.9,
+ "t_eval": 83.5,
+ "s": 257.6
+}

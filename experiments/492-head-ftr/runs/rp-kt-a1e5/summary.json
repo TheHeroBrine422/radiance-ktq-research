@@ -1,0 +1,18 @@
+{
+ "status": "done",
+ "rows": 194560,
+ "steps": 190,
+ "best": {
+  "kl": 0.050434957998787694,
+  "which": "avg",
+  "rows": 194560
+ },
+ "kl_step0": 0.05279512838793097,
+ "loss": "exact",
+ "curve_loss": "exact",
+ "alpha": 0.0,
+ "Hbar": 3.435209698467972,
+ "t_train": 101.2,
+ "t_eval": 279.9,
+ "s": 397.7
+}
