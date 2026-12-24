@@ -1,0 +1,44 @@
+JUDGE auto/r13g05 all          n=400 rows=471175 typical -1.53 [-1.72,-1.35] pooled -2.11 better 82% top1 91.91 +0.058 [+0.027,+0.095] {'better': 328.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+     p99 0.668 vs 0.686 -2.7 [-4.2,-0.5] | p99.9 2.895 vs 3.006 -3.7 [-6.3,-1.1]
+JUDGE auto/r13g05 books        n= 18 rows=47370 typical -1.20 [-1.60,-0.73] pooled -1.02 better 89% top1 90.23 +0.038 [-0.029,+0.100] {'better': 16.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+JUDGE auto/r13g05 chat         n= 47 rows=40873 typical -3.27 [-4.80,-2.24] pooled -5.67 better 85% top1 90.49 +0.257 [+0.058,+0.493] {'better': 40.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+JUDGE auto/r13g05 code         n=108 rows=108248 typical -1.58 [-2.00,-1.18] pooled -1.69 better 80% top1 95.05 +0.006 [-0.037,+0.049] {'better': 86.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+JUDGE auto/r13g05 encyclopedic n= 18 rows=13446 typical -1.04 [-1.81,-0.24] pooled -0.97 better 72% top1 90.66 +0.164 [+0.012,+0.349] {'better': 13.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+JUDGE auto/r13g05 legal        n=  6 rows=13702 typical -1.23 [-1.71,-0.77] pooled -1.28 better 100% top1 90.42 -0.153 [-0.298,+0.022] {'better': 6.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+JUDGE auto/r13g05 math         n= 25 rows=36228 typical -1.40 [-2.14,-0.63] pooled -1.85 better 84% top1 93.07 +0.030 [-0.086,+0.142] {'better': 21.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+JUDGE auto/r13g05 multilingual n= 56 rows=55577 typical -1.50 [-1.87,-1.17] pooled -1.42 better 89% top1 87.32 +0.178 [+0.104,+0.254] {'better': 50.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+JUDGE auto/r13g05 qa           n= 41 rows=27146 typical -1.77 [-2.34,-1.20] pooled -2.24 better 83% top1 92.64 +0.015 [-0.137,+0.160] {'better': 34.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+JUDGE auto/r13g05 reasoning    n= 11 rows=35034 typical -2.25 [-3.62,-1.40] pooled -2.22 better 91% top1 94.95 -0.009 [-0.098,+0.076] {'better': 10.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+JUDGE auto/r13g05 science      n= 10 rows=37140 typical -1.46 [-2.32,-0.68] pooled -1.49 better 80% top1 92.88 +0.073 [+0.020,+0.116] {'better': 8.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+JUDGE auto/r13g05 web          n= 60 rows=56411 typical -0.83 [-1.18,-0.48] pooled -0.98 better 73% top1 89.87 +0.007 [-0.087,+0.111] {'better': 44.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+JUDGE auto/root all          n=400 rows=471175 typical -4.16 [-4.55,-3.76] pooled -4.59 better 89% top1 91.91 +0.191 [+0.152,+0.240] {'better': 355.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+     p99 0.668 vs 0.699 -4.4 [-6.8,-2.0] | p99.9 2.895 vs 3.016 -4.0 [-7.2,-0.4]
+JUDGE auto/root books        n= 18 rows=47370 typical -3.43 [-4.37,-2.60] pooled -3.24 better 100% top1 90.23 +0.300 [+0.151,+0.418] {'better': 18.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+JUDGE auto/root chat         n= 47 rows=40873 typical -7.40 [-9.13,-6.19] pooled -10.91 better 96% top1 90.49 +0.528 [+0.325,+0.790] {'better': 45.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+JUDGE auto/root code         n=108 rows=108248 typical -3.23 [-4.10,-2.43] pooled -2.42 better 81% top1 95.05 +0.069 [+0.017,+0.127] {'better': 87.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+JUDGE auto/root encyclopedic n= 18 rows=13446 typical -3.20 [-4.27,-1.75] pooled -2.88 better 83% top1 90.66 +0.387 [+0.231,+0.590] {'better': 15.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+JUDGE auto/root legal        n=  6 rows=13702 typical -1.76 [-2.55,-1.16] pooled -1.42 better 100% top1 90.42 -0.197 [-0.387,+0.025] {'better': 6.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+JUDGE auto/root math         n= 25 rows=36228 typical -3.48 [-5.41,-2.27] pooled -3.13 better 84% top1 93.07 +0.091 [-0.034,+0.221] {'better': 21.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+JUDGE auto/root multilingual n= 56 rows=55577 typical -3.97 [-4.71,-3.19] pooled -3.76 better 96% top1 87.32 +0.281 [+0.147,+0.406] {'better': 54.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+JUDGE auto/root qa           n= 41 rows=27146 typical -4.25 [-5.45,-3.04] pooled -4.22 better 78% top1 92.64 +0.166 [+0.013,+0.331] {'better': 32.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+JUDGE auto/root reasoning    n= 11 rows=35034 typical -7.91 [-10.17,-5.94] pooled -8.13 better 100% top1 94.95 +0.217 [+0.087,+0.335] {'better': 11.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+JUDGE auto/root science      n= 10 rows=37140 typical -3.14 [-4.38,-1.63] pooled -2.89 better 90% top1 92.88 +0.118 [-0.008,+0.238] {'better': 9.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+JUDGE auto/root web          n= 60 rows=56411 typical -4.05 [-4.99,-3.25] pooled -4.09 better 95% top1 89.87 +0.154 [+0.064,+0.251] {'better': 57.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+JUDGE r13g05/root all          n=400 rows=471175 typical -2.55 [-2.89,-2.19] pooled -2.53 better 80% top1 91.85 +0.133 [+0.098,+0.170] {'better': 321.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+     p99 0.686 vs 0.699 -1.8 [-3.8,-0.6] | p99.9 3.006 vs 3.016 -0.3 [-4.0,+3.1]
+JUDGE r13g05/root books        n= 18 rows=47370 typical -2.31 [-3.14,-1.61] pooled -2.24 better 100% top1 90.19 +0.262 [+0.133,+0.373] {'better': 18.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+JUDGE r13g05/root chat         n= 47 rows=40873 typical -4.58 [-5.75,-3.10] pooled -5.55 better 81% top1 90.23 +0.272 [+0.126,+0.405] {'better': 38.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+JUDGE r13g05/root code         n=108 rows=108248 typical -1.55 [-2.35,-0.78] pooled -0.75 better 69% top1 95.04 +0.063 [+0.017,+0.113] {'better': 75.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+JUDGE r13g05/root encyclopedic n= 18 rows=13446 typical -1.92 [-2.85,-0.81] pooled -1.93 better 78% top1 90.50 +0.223 [+0.033,+0.368] {'better': 14.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+JUDGE r13g05/root legal        n=  6 rows=13702 typical -0.65 [-1.46,+0.33] pooled -0.14 better 67% top1 90.58 -0.044 [-0.206,+0.105] {'better': 4.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+JUDGE r13g05/root math         n= 25 rows=36228 typical -2.22 [-3.75,-0.79] pooled -1.30 better 68% top1 93.04 +0.061 [-0.034,+0.187] {'better': 17.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+JUDGE r13g05/root multilingual n= 56 rows=55577 typical -2.59 [-3.39,-1.82] pooled -2.38 better 89% top1 87.15 +0.103 [-0.031,+0.222] {'better': 50.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+JUDGE r13g05/root qa           n= 41 rows=27146 typical -2.37 [-3.60,-1.23] pooled -2.03 better 76% top1 92.63 +0.151 [+0.008,+0.317] {'better': 31.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+JUDGE r13g05/root reasoning    n= 11 rows=35034 typical -6.00 [-8.73,-3.29] pooled -6.04 better 91% top1 94.96 +0.225 [+0.101,+0.360] {'better': 10.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+JUDGE r13g05/root science      n= 10 rows=37140 typical -1.86 [-2.95,-0.43] pooled -1.41 better 80% top1 92.81 +0.046 [-0.063,+0.145] {'better': 8.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+JUDGE r13g05/root web          n= 60 rows=56411 typical -3.20 [-4.10,-2.45] pooled -3.14 better 93% top1 89.86 +0.147 [+0.047,+0.231] {'better': 56.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+TOOLS auto/r13g05 own-agent    n= 40 rows=9458 typical -2.53 [-4.66,-0.45] pooled -1.41 better 65% top1 95.93 -0.085 [-0.248,+0.065] {'better': 26.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+     p99 0.255 vs 0.252 +1.1 [-7.9,+4.7] | p99.9 0.779 vs 0.737 +5.7 [-11.8,+15.8]
+TOOLS auto/r13g05 own-tools    n= 49 rows=11197 typical -1.35 [-2.81,+0.23] pooled -1.42 better 63% top1 94.74 +0.018 [-0.126,+0.190] {'better': 31.0, 'over15': 0.0, 'over2': 0.0, 'excess': 0.0}
+     p99 0.451 vs 0.465 -2.9 [-8.8,+5.4] | p99.9 1.399 vs 1.429 -2.1 [-11.1,+11.8]
+TOOLS equal weight ratio [0.9806 0.966  0.9937]
