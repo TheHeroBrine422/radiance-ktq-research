@@ -1,0 +1,45 @@
+{
+ "item_set": 1,
+ "note": "24 other experts of 2 other layers x 2 rates, other tokens; never shown to agents",
+ "fold": 0,
+ "rates": [
+  3.0,
+  3.5
+ ],
+ "groups": [
+  {
+   "layer": 18,
+   "family": {
+    "108": "L18.busy",
+    "281": "L18.busy",
+    "376": "L18.busy",
+    "173": "L18.busy",
+    "10": "L18.medium",
+    "195": "L18.medium",
+    "349": "L18.medium",
+    "114": "L18.medium",
+    "117": "L18.rare",
+    "365": "L18.rare",
+    "240": "L18.rare",
+    "506": "L18.rare"
+   }
+  },
+  {
+   "layer": 54,
+   "family": {
+    "26": "L54.busy",
+    "193": "L54.busy",
+    "387": "L54.busy",
+    "101": "L54.busy",
+    "59": "L54.medium",
+    "253": "L54.medium",
+    "425": "L54.medium",
+    "139": "L54.medium",
+    "60": "L54.rare",
+    "300": "L54.rare",
+    "160": "L54.rare",
+    "419": "L54.rare"
+   }
+  }
+ ]
+}

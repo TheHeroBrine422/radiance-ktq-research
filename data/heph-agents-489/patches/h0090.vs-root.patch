@@ -1,0 +1,616 @@
+diff --git a/cpu/ref.c b/cpu/ref.c
+index 744fab8..e42ac6c 100644
+--- a/cpu/ref.c
++++ b/cpu/ref.c
+@@ -1,39 +1,48 @@
+-// ref.c -- heph/search.hip and heph/psp.hip in plain C: same objective, same two passes, same order of trials. For machines without a card and as a check of the kernels.
++// ref.c -- heph/search.hip and heph/psp.hip in plain C: same objective, same passes (search: two; psp: one, WARM steps longer than the ring), same order of trials. For machines without a card and as a check of the kernels.
+ // Ring of T = 64 r positions (r neighbouring rows, trellis order). J = sum over rows, over j: ( sum_{i <= j} (a_i - z_i) s_i R[i][j] )^2 within the row; s = sg[2 row + group of i]. diagonal: J = sum_j ((a_j - z_j) sg[j])^2, sg one number a position.
+ #include <stdint.h>
+ #include <stdlib.h>
+ #include <string.h>
+ #define BIGV 1e30f
++#ifndef WARM
++#define WARM 128
++#endif
+ static const float V[16] = {0, .5f, 1, 1.5f, 2, 3, 4, 6, 0, -.5f, -1, -1.5f, -2, -3, -4, -6};
+-typedef struct { float *c[2], *u; uint8_t *h[2]; uint16_t *m[2]; } Mem;
++typedef struct { float *c[2], *u, *off; uint8_t *h[2]; uint16_t *m[2]; } Mem;
+ 
+-static float pass(const float* z, const float* sg, const float* R, const uint8_t* kc, const uint8_t* gp, const uint8_t* sid, const uint8_t* sets, int ns, int T, int diag, int r0, int pin, Mem* M, uint8_t* out, int* seam) {
+-  int cur = 0, nodes = 1 << (12 - kc[r0]);
++// lap = 0: one pass over the ring from r0, start node pin (-1: free); *seam = the node half way of the best path. lap > 0 (psp): one run of lap + T steps that starts free, lap steps before row 0, to warm up. Before the last row the best path
++// names the ring's start node (*seam, where row 0 began), survivors that began row 0 elsewhere are dropped and the run ends, closed, at that node; the cost of the warm-up is taken off again.
++static float pass(const float* z, const float* sg, const int32_t* mid, const float* Rm, const uint8_t* kc, const uint8_t* gp, const uint8_t* sid, const uint8_t* sets, int ns, int T, int diag, int r0, int pin, int lap, Mem* M, uint8_t* out, int* seam, float* gap) {
++  const int S = T + lap, half = lap ? lap : T / 2; int cur = 0, nodes = 1 << (12 - kc[r0]);
+   for (int v = 0; v < nodes; v++) M->c[0][v] = pin >= 0 && v != pin ? BIGV : 0.f;
+-  for (int j = 0; j < T; j++) {
+-    const int p = (j + r0) & (T - 1), jj = p & 63, k = kc[p], kn = kc[(p + 1) & (T - 1)], nn = 1 << (12 - kn), nx = cur ^ 1; const float* sr = sg + 2 * (p >> 6); float a[64], cst = 0.f, ajj = diag ? sg[p] : sr[gp[jj]] * R[jj * 64 + jj];
++  for (int j = 0; j < S; j++) {
++    if (lap && j == lap) memcpy(M->off, M->c[cur], nodes * sizeof(float));
++    const int p = (j + r0) & (T - 1), jj = p & 63, k = kc[p], kn = kc[(p + 1) & (T - 1)], nn = 1 << (12 - kn), nx = cur ^ 1; const float* sr = sg + 2 * (p >> 6); const float* R = diag ? Rm : Rm + (int64_t)mid[p >> 6] * 4096; float a[64], cst = 0.f, ajj = diag ? sg[p] : sr[gp[jj]] * R[jj * 64 + jj];
+     if (!diag) for (int i = 0; i < jj; i++) { a[i] = sr[gp[i]] * R[i * 64 + jj]; cst -= z[(p & ~63) + i] * a[i]; }
+-    for (int v = 0; v < nodes; v++) { float u = cst; if (!diag && M->c[cur][v] < BIGV) { const uint8_t* h = M->h[cur] + v * T + j - jj; for (int i = 0; i < jj; i++) u += V[h[i]] * a[i]; } M->u[v] = u; }
++    for (int v = 0; v < nodes; v++) { float u = cst; if (!diag && M->c[cur][v] < BIGV) { const uint8_t* h = M->h[cur] + v * S + j - jj; for (int i = 0; i < jj; i++) u += V[h[i]] * a[i]; } M->u[v] = u; }
+     for (int v = 0; v < nn; v++) {
+       float best = BIGV * 2; int bg = 0, bn = 0;
+       for (int b = 0; b < 1 << kn; b++) { const int s = (b << (12 - kn)) | v, g = s >> k; const uint8_t* f = sets + ((p & 3) * 16 + sid[(p & 3) * 4096 + s]) * 8;
+         for (int x = 0; x < ns; x++) { const float d = M->u[g] + (V[f[x]] - z[p]) * ajj, e = M->c[cur][g] + d * d; if (e < best) { best = e; bg = g; bn = f[x]; } } }
+-      M->c[nx][v] = best; memcpy(M->h[nx] + v * T, M->h[cur] + bg * T, j); M->h[nx][v * T + j] = bn; M->m[nx][v] = j == T / 2 ? bg : j > T / 2 ? M->m[cur][bg] : 0;
++      M->c[nx][v] = best; memcpy(M->h[nx] + v * S, M->h[cur] + bg * S, j); M->h[nx][v * S + j] = bn; M->m[nx][v] = j == half ? bg : j > half ? M->m[cur][bg] : 0;
+     }
+     cur = nx; nodes = nn;
++    if (lap && j == S - 65) { int w = 0; for (int v = 1; v < nodes; v++) if (M->c[cur][v] < M->c[cur][w]) w = v; pin = M->m[cur][w]; for (int v = 0; v < nodes; v++) if (M->m[cur][v] != pin) M->c[cur][v] = BIGV; }
+   }
+   int w = pin >= 0 ? pin : 0; if (pin < 0) for (int v = 1; v < nodes; v++) if (M->c[cur][v] < M->c[cur][w]) w = v;
+-  for (int j = 0; j < T; j++) out[(j + r0) & (T - 1)] = M->h[cur][w * T + j];
+-  *seam = M->m[cur][w]; return M->c[cur][w];
++  if (gap) { float o = M->c[cur][w]; for (int v = 0; v < nodes; v++) if (M->c[cur][v] < o) o = M->c[cur][v]; *gap = M->c[cur][w] - o; }
++  for (int j = lap; j < S; j++) out[(j + r0) & (T - 1)] = M->h[cur][w * S + j];
++  *seam = M->m[cur][w]; return M->c[cur][w] - (lap ? M->off[pin] : 0.f);
+ }
+ 
+-void ref_search(const float* z, const float* sg, const int32_t* mid, const float* R, const uint8_t* kc, const uint8_t* gp, const uint8_t* sid, const uint8_t* sets, int ns, int T, int diag, int64_t n, uint8_t* out, float* cost) {
++void ref_search(const float* z, const float* sg, const int32_t* mid, const float* R, const uint8_t* kc, const uint8_t* gp, const uint8_t* sid, const uint8_t* sets, int ns, int T, int diag, int64_t n, uint8_t* out, float* cost, float* gap) {          // gap [n], psp only: what ending at the seam cost over ending anywhere
+ #pragma omp parallel
+   {
+-    const int N = 2048; Mem M = {{malloc(4 * N), malloc(4 * N)}, malloc(4 * N), {calloc(N, T), calloc(N, T)}, {calloc(N, 2), calloc(N, 2)}};
++    const int N = 2048; Mem M = {{malloc(4 * N), malloc(4 * N)}, malloc(4 * N), malloc(4 * N), {calloc(N, T + WARM), calloc(N, T + WARM)}, {calloc(N, 2), calloc(N, 2)}};
+ #pragma omp for schedule(dynamic, 1)
+-    for (int64_t i = 0; i < n; i++) { int s, x; const float *r = diag ? R : R + (int64_t)mid[i] * 4096, *g = sg + i * (diag ? T : T / 32);
+-      pass(z + i * T, g, r, kc, gp, sid, sets, ns, T, diag, T / 2, -1, &M, out + i * T, &s); cost[i] = pass(z + i * T, g, r, kc, gp, sid, sets, ns, T, diag, 0, s, &M, out + i * T, &x); }
+-    for (int i = 0; i < 2; i++) free(M.c[i]), free(M.h[i]), free(M.m[i]); free(M.u);
++    for (int64_t i = 0; i < n; i++) { int s, x; const float* g = sg + i * (diag ? T : T / 32); const int32_t* m = diag ? mid : mid + i * (T / 64);
++      if (!diag) { cost[i] = pass(z + i * T, g, m, R, kc, gp, sid, sets, ns, T, 0, (T - WARM) & (T - 1), -1, WARM, &M, out + i * T, &x, gap + i); continue; }
++      pass(z + i * T, g, m, R, kc, gp, sid, sets, ns, T, diag, T / 2, -1, 0, &M, out + i * T, &s, 0); cost[i] = pass(z + i * T, g, m, R, kc, gp, sid, sets, ns, T, diag, 0, s, 0, &M, out + i * T, &x, 0); }
++    for (int i = 0; i < 2; i++) free(M.c[i]), free(M.h[i]), free(M.m[i]); free(M.u), free(M.off);
+   }
+ }
+diff --git a/heph/encoder.py b/heph/encoder.py
+index 075e446..03edd2a 100644
+--- a/heph/encoder.py
++++ b/heph/encoder.py
+@@ -1,27 +1,63 @@
+ """encoder.py -- the recipe: one batch of experts in, their codes out. The harness calls encode(); its arguments and result are the contract, everything between is yours."""
+ import torch
+ from . import format as fmt, stats
+-from .feedback import ldlq, storable
++from .feedback import coupled, dequantize, ldlq, storable
+ RECIPE = {}          # one line an entry and a comment between them: git can then merge two ideas that change neighbours
+-# which tokens w1's statistics count, and how much: pool | own | gate (stats.py)
+-RECIPE["w1_stats"] = "gate"
++# which tokens w1's statistics count, and how much: pool | own | gate | score (stats.py)
++RECIPE["w1_stats"] = "score"
++# w1's rows in groups (a number of equal ones, or a tuple of their shares: small ones first, where the rows count most), each corrected for the errors the groups before it make in the expert's output (feedback.coupled, stats.c_w1); 0: rows independent
++RECIPE["w1_coupled_groups"] = (1, 1, 2, 4, 8)
++# the row coupling, the row metrics and the w2 refit count each token by RW^a, a <= 2 as large as this price in noise allows (stats.token_weights); 0: every token the same
++RECIPE["rw_noise"] = .02
++# w1's row metrics and own-row feedback count each token by RW^a instead, a out of these chosen for each expert by a held-out feedback test on its own fit tokens (stats.w1_tokens); () = off: rw_noise's price there too
++RECIPE["w1_rw_powers"] = (0, 1, 2)
++# error feedback between w1's blocks with a metric for each of this many groups of rows that open on similar tokens (stats.row_metrics); 0: the expert's metric for all rows.  The rows' weights inside a ring come from w1_coupled_groups
++RECIPE["w1_row_metrics"] = 8
++# those metrics also in the psp search inside the 64-blocks, each row of a ring its own (needs w1_coupled_groups and w1_block_metric); False: the expert's metric there
++RECIPE["w1_row_search"] = True
++# with both of the above: that feedback is corrected for each row's OWN metric, measured on at most this many of the expert's tokens (feedback.OwnFeedback); 0: off
++RECIPE["w1_own_feedback"] = 1 << 14
+ # search with the 64-block's full metric (psp) instead of its diagonal
+ RECIPE["w1_block_metric"] = True
+-# the same for w2
++# psp for w1: (this share of an expert's rings, those whose seam cost its output most, is searched again; ring starts tried in all), the cheapest codeword stays (search.psp_again); (0, 1): off
++RECIPE["w1_again"] = (.5, 2)
++# the same as w1_block_metric for w2
+ RECIPE["w2_block_metric"] = False
++# without it: w2's diagonal search starts from this many places of each ring and the block's full metric picks the codeword (feedback.best_start); 1: one start
++RECIPE["w2_starts"] = 4
+ # damping, a share of the mean diagonal
+ RECIPE["damp1"] = .01
+ # the same for w2
+ RECIPE["damp2"] = .01
++# w2's statistics and least-squares target from the quantized w1's activations; the ridge towards W2 (shares of the mean diagonal) is chosen for each expert by two-fold test on its fit tokens; () = off
++RECIPE["w2_refit"] = (.01, .1, 1.)
++
++
++def w1_statistics(b, R, tw):
++    """expert by expert, so that act'(W1 x)^2 is worked out once for all three -> H1 [B or 1, inputs, inputs], (row metrics, which one a row has) or None, the row coupling C1 or None, what each token counts in the own-row feedback (a list)"""
++    H1, Hg, which, C1, own = [], [], [], [], []; k = b["W1"].shape[2]
++    for i, (X, W1, W2, rw) in enumerate(zip(b["X"], b["W1"], b["W2"], b["RW"])):
++        s = stats.slopes(X, W1) if R["w1_stats"] == "score" or R["w1_row_metrics"] or R["w1_coupled_groups"] else None
++        h = b["H1"] if R["w1_stats"] == "pool" else stats.h_w1_score(X, W1, W2, b["H1"], rw, s) if R["w1_stats"] == "score" else stats.h_w1(X, W1, W2, b["H1"], R["w1_stats"]); H1.append(h)
++        fit = stats.w1_tokens(X, W2, b["H1"], rw, R["w1_rw_powers"], R["damp1"], s) if R["w1_rw_powers"] and s is not None else None; own.append((fit or stats.token_weights(rw, k, R["rw_noise"]))[0])
++        if R["w1_row_metrics"]: g, w, _ = stats.row_metrics(X, W1, W2, h, R["w1_row_metrics"], R["damp1"], fit or stats.token_weights(rw, R["w1_row_metrics"] * k, R["rw_noise"]), s); Hg.append(g); which.append(w)
++        if R["w1_coupled_groups"]: C1.append(stats.c_w1(X, W1, W2, R["damp1"], tw[i], s))
++        del s
++    return b["H1"][None] if R["w1_stats"] == "pool" else torch.stack(H1), (torch.stack(Hg), torch.stack(which)) if Hg else None, torch.stack(C1) if C1 else None, own
+ 
+ 
+ def encode(b, K, seed=0, R=RECIPE):
+     """b: a batch of B experts of one layer: W1 [B, 4096, 768], W2 [B, 768, 4096] f32 weights, E1 [B, 4096, 24], E2 [B, 768, 128] u8 exponents, X: a list of [n_e, 768] bf16 tokens routed to each expert (for statistics),
+-    RW: what an error of that expert's output counts at each of them, routing weight / rms of the whole MoE output [n_e] f32 (the root ignores it), H1 [768, 768], H2 [4096, 4096] f64 = the layer's pooled input statistics.
++    RW: what an error of that expert's output counts at each of them, routing weight / rms of the whole MoE output [n_e] f32, H1 [768, 768], H2 [4096, 4096] f64 = the layer's pooled input statistics.
+     seed 0 | 1: two equally good solutions, for noise. -> {q1, e1, q2, e2}: atoms x 2 (i8; every ring of 64 columns x rows a codeword of format.table(K)) and exponents as stored; optional g1 / g2 [B, rows] = one f16 gain an output row, paid for in bytes"""
+     B = len(b["X"]); e1, e2 = storable(b["E1"], False), storable(b["E2"], True)
+-    H1 = b["H1"][None] if R["w1_stats"] == "pool" else torch.stack([stats.h_w1(b["X"][i], b["W1"][i], b["W2"][i], b["H1"], R["w1_stats"]) for i in range(B)])
+-    q1 = ldlq(b["W1"], e1, H1, K, fmt.ROWS1, seed, R["damp1"], R["w1_block_metric"]); del H1
+-    H2 = torch.stack([stats.h_w2(b["X"][i], b["W1"][i], b["H2"]) for i in range(B)])
+-    q2 = ldlq(b["W2"], e2, H2, K, fmt.ROWS2, seed, R["damp2"], R["w2_block_metric"])
++    tw = [stats.token_weights(rw, b["W1"].shape[1], R["rw_noise"]) for rw in b["RW"]]          # for sums over the hidden units
++    H1, by_row, C1, own = w1_statistics(b, R, tw)
++    if R["w1_coupled_groups"]: q1 = coupled(b["W1"], e1, H1, K, fmt.ROWS1, seed, R["damp1"], R["w1_block_metric"], C1, R["w1_coupled_groups"], by_row, (b["X"], own, R["w1_own_feedback"]) if R["w1_own_feedback"] else None, R["w1_row_search"], R["w1_again"]); del C1
++    else: q1 = ldlq(b["W1"], e1, H1, K, fmt.ROWS1, seed, R["damp1"], R["w1_block_metric"], again=R["w1_again"])
++    del H1, by_row
++    W2 = b["W2"]
++    if R["w2_refit"]: H2, W2 = map(torch.stack, zip(*[stats.refit_w2(b["X"][i], b["W1"][i], dequantize(q1[i], e1[i]), W2[i], b["H2"], R["w2_refit"], tw[i]) for i in range(B)]))
++    else: H2 = torch.stack([stats.h_w2(b["X"][i], b["W1"][i], b["H2"]) for i in range(B)])
++    q2 = ldlq(W2, e2, H2, K, fmt.ROWS2, seed, R["damp2"], R["w2_block_metric"], starts=1 if R["w2_block_metric"] else R["w2_starts"])
+     return {"q1": q1, "e1": e1, "q2": q2, "e2": e2}
+diff --git a/heph/feedback.py b/heph/feedback.py
+index c96018a..65277cd 100644
+--- a/heph/feedback.py
++++ b/heph/feedback.py
+@@ -1,7 +1,8 @@
+ """feedback.py -- block error feedback (LDLQ) around the searches. H + damping = R R^T, R upper triangular; |E R|^2 splits into 64-column blocks, block b contributes |(E_b + sum_{a<b} E_a A_ab) R_bb|^2 with A_ab = R_ab R_bb^-1:
+ its target is W_b + sum E_a A_ab, its metric R_bb R_bb^T. Columns are first put into the code's trellis order. Rows are independent but for the ring, which spans 2 or 4 of them."""
+ import torch
+-from .search import DEV, plain, psp, tables
++from .search import DEV, plain, psp_again, tables
++from .stats import slope2
+ F64 = torch.float64
+ 
+ 
+@@ -11,6 +12,9 @@ def upper(G): return torch.linalg.cholesky(G.flip(-1, -2)).flip(-1, -2)
+ def group_scales(E): return torch.ldexp(torch.ones(E.shape, device=E.device, dtype=F64), E.int() - 127)
+ 
+ 
++def dequantize(q, e): return q.float() * .5 * group_scales(e).float().repeat_interleave(32, -1)          # atoms x 2 and exponents of one matrix -> f32 weights
++
++
+ def storable(E, halves):
+     """exponents the format can hold: at most 3 steps below the row's largest (halves: w2, each half row has its own largest); smaller ones are raised"""
+     E = E.int(); f = lambda x: torch.maximum(x, x.amax(2, keepdim=True) - 3); g = E.shape[2] // 2; return (torch.cat([f(E[:, :, :g]), f(E[:, :, g:])], 2) if halves else f(E)).to(torch.uint8)
+@@ -18,14 +22,8 @@ def storable(E, halves):
+ 
+ def factor(H, damp, full):
+     """H [B, k, k] f64 -> A [B, k, k] (block columns), the blocks' metrics: full [B, k / 64, 64, 64] or their diagonals [B, k]. damp: share of H's mean diagonal added to its diagonal"""
+-    B, k, _ = H.shape; A = torch.zeros((B, k, k), device=DEV, dtype=F64); M = torch.empty((B, k // 64, 64, 64) if full else (B, k), device=DEV, dtype=F64)
+-    for i in range(B):
+-        h = H[i].clone(); h.diagonal().add_(damp * h.diagonal().mean()); R = upper(h); del h
+-        for c in range(0, k, 64):
+-            Rb = R[c:c + 64, c:c + 64]
+-            if full: M[i, c // 64] = Rb @ Rb.T
+-            else: M[i, c:c + 64] = (Rb * Rb).sum(1)
+-            if c: A[i, :c, c:c + 64] = torch.linalg.solve_triangular(Rb, R[:c, c:c + 64], upper=True, left=False)
++    B, k, _ = H.shape; A = torch.empty((B, k, k), device=DEV, dtype=F64); M = torch.empty((B, k // 64, 64, 64) if full else (B, k), device=DEV, dtype=F64)
++    for i in range(B): R = damped_upper(H[i:i + 1], damp); A[i:i + 1] = feeds(R); Rb = diagonal_blocks(R)[0]; M[i] = Rb @ Rb.mT if full else (Rb * Rb).sum(2).flatten(); del R
+     return A, M
+ 
+ 
+@@ -34,17 +32,117 @@ def rings(x, half):
+     return (x.roll(x.shape[1] // 2, 1) if half else x).reshape(len(x), -1).contiguous()
+ 
+ 
+-def ldlq(W, E, H, K, rows, seed=0, damp=.01, block_metric=False):
+-    """W [B, n, k] f32 weights, E [B, n, k / 32] u8 storable exponents, H [B or 1, k, k] f64 -> atoms x 2 [B, n, k] i8. block_metric: psp with each block's full metric, else its diagonal"""
+-    B, n, k = W.shape; pm = (torch.arange(k // 64, device=DEV)[:, None] * 64 + tables(K)["column"]).flatten(); A, M = factor(H[:, pm][:, :, pm], damp, block_metric); assert n % rows == 0
++def damped_upper(H, damp):
++    """R of H + damping = R R^T for a stack H [m, k, k] f64: feeds(), block_metrics() and OwnFeedback all start from it, so it is worked out once"""
++    h = H.clone(); d = h.diagonal(dim1=1, dim2=2); d += damp * d.mean(1, keepdim=True); return upper(h)
++
++
++def diagonal_blocks(R): m, k, _ = R.shape; return R.reshape(m, k // 64, 64, k // 64, 64).diagonal(dim1=1, dim2=3).permute(0, 3, 1, 2)          # [m, k / 64, 64, 64]
++
++
++def feeds(R):
++    """A of all blocks from damped_upper()'s R [m, k, k], A_ab = R_ab R_bb^-1 for a < b (identity at a = b, 0 below): one batched solve for the 64 x 64 inverses and one batched product instead of a small solve a block"""
++    m, k, _ = R.shape; Rb = diagonal_blocks(R).contiguous(); inv = torch.linalg.solve_triangular(Rb, torch.eye(64, device=R.device, dtype=R.dtype).expand_as(Rb), upper=True)
++    return (R.reshape(m, k, k // 64, 64).transpose(1, 2) @ inv).transpose(1, 2).reshape(m, k, k)
++
++
++class OwnFeedback:
++    """The columns' feedback of ONE expert's w1 corrected row by row (h0036), inside the coupled row groups. An error e of row j, counted from the target the coupling gave it, costs sum_t s_tj (e x_t)^2, s_tj = w_t act'(w_j x_t)^2; the metric Hg of its group is only an average of this over many rows.
++    plan() is the group's feedback for all columns to come. targets() starts there and takes one step down the row's own sum, preconditioned by the expert's metric H, of the length exact for it, times the share of the gradient that is real: g1, g2 from two halves of the tokens,
++    share = 4 <g1, g2> / |g1 + g2|^2 in H's whitened coordinates (noise is not shared by the halves). No matrix a row is ever formed. X tokens, tw their weights (token_weights), evenly spaced, at most `most`; V [n, k] the rows; Rg [G, k, k] = damped_upper() of them in trellis order, which [n]. Columns in trellis order pm"""
++    def __init__(self, X, tw, V, pm, H, Rg, which, damp, most):
++        j = max(1, -(-len(X) // most)); self.x = X[::j].float()[:, pm]; s = slope2(self.x @ V[:, pm].float().T) * tw[::j, None]; s /= s.sum(0).clamp_min(1e-30); self.s = s; k = len(pm); self.which = which
++        inverse = lambda R: torch.linalg.solve_triangular(R, torch.eye(k, device=R.device, dtype=F64).expand_as(R), upper=True)
++        self.Ri = inverse(damped_upper(H[pm][:, pm][None], damp))[0].float(); Ri = inverse(Rg); self.feeds = {c: (Rg[:, :c, c:] @ Ri[:, c:, c:]).float() for c in range(64, k, 64)}
++
++    def rows(self, a, z):
++        """the rows a..z sorted into a padded [metrics, most rows] table, once for all blocks"""
++        w = self.which[a:z]; one = w[:, None] == torch.arange(len(next(iter(self.feeds.values()))), device=w.device); at = (one.cumsum(0) - 1).gather(1, w[:, None])[:, 0]; return a, z, w, at, int(one.sum(0).max())
++
++    def plan(self, e, c, rows):
++        _, _, w, at, m = rows; F = self.feeds[c]; t = torch.zeros((len(F), m, c), device=e.device); t[w, at] = e; return torch.bmm(t, F)[w, at]
++
++    def targets(self, err, c, rows):
++        """err [rows, c] target - Q of the finished columns -> [rows, 64] what to add to the targets of the next block"""
++        e = err.float(); d0 = self.plan(e, c, rows); s = self.s[:, rows[0]:rows[1]]; x = self.x[:, c:]; h = len(x) // 2; Ri = self.Ri[c:, c:]; r = (self.x[:, :c] @ e.T - x @ d0.T) * s
++        v1, v2 = (r[:h].T @ x[:h]) @ Ri.T, (r[h:].T @ x[h:]) @ Ri.T; u = v1 + v2; gain = (u * u).sum(1); real = (4 * (v1 * v2).sum(1) / gain.clamp_min(1e-38)).clamp(0, 1); d = u @ Ri
++        curve = ((x @ d.T) ** 2 * s).sum(0); return (d0[:, :64] + d[:, :64] * torch.where(curve > 0, real * gain / curve.clamp_min(1e-38), 0.)[:, None]).double()
++
++
++def block_metrics(R):
++    """factor()'s full block metrics from damped_upper()'s R [m, k, k] -> [m, k / 64, 64, 64]: each block's metric once the later blocks have answered its error"""
++    Rb = diagonal_blocks(R); return Rb @ Rb.mT
++
++
++def best_start(z, w, d, s, G, K, starts):
++    """search.plain from `starts` evenly spaced places of the ring; the ring's codeword that is cheapest in the block's FULL metric wins. The code repeats every 4 positions, so a rolled ring is a legal ring; each start closes the trellis somewhere else and often ends in another codeword.
++    plain sees only the metric's diagonal, the feedback pays the whole: the choice between the codewords is where the rest comes in. z, w [rings, T] as for plain; for the choice d, s [rings, T] f32 the targets and step sizes in the weights' units (times the root of a row's weight), G [rings, 64, 64] f32 the block's metric"""
++    n, T = z.shape; roll = [i * T // starts for i in range(starts)]; assert T % (4 * starts) == 0
++    q = plain(torch.cat([z.roll(-r, 1) for r in roll]), torch.cat([w.roll(-r, 1) for r in roll]), K).reshape(starts, n, T); q = torch.stack([x.roll(r, 1) for x, r in zip(q, roll)])
++    e = (d - q.float() * .5 * s).transpose(0, 1).reshape(n, -1, 64); cost = (torch.bmm(e, G) * e).reshape(n, starts, T).sum(2); return q[cost.argmin(1), torch.arange(n, device=q.device)]
++
++
++def ldlq(W, E, H, K, rows, seed=0, damp=.01, block_metric=False, factors=None, row_weight=None, row_feeds=None, own=None, row_search=None, starts=1, again=(0., 1)):
++    """W [B, n, k] f32 weights, E [B, n, k / 32] u8 storable exponents, H [B or 1, k, k] f64 -> atoms x 2 [B, n, k] i8. block_metric: psp with each block's full metric, else its diagonal. factors: factor()'s result if the caller has it (coupled); row_weight [B, n]: what the squared error of a row counts against the others of its ring;
++    row_feeds (Ag [B, G, k, k] f64 = feeds() of G metrics in trellis order, which [B, n]): the feedback between blocks takes Ag[i, which[i, j]] for row j, the search inside a block stays with H; own (an OwnFeedback or None an expert, a, z): these are its rows a..z and it gives the feedback instead;
++    row_search [B, G, k / 64, 64, 64] = block_metrics() of row_feeds' metrics: psp takes row j's from there too, instead of H's; starts > 1 (without block_metric): best_start() instead of one plain search;
++    again (share of an expert's rings, ring starts), with block_metric: search.psp_again's second look at the rings whose seam cost the expert most"""
++    B, n, k = W.shape; pm = (torch.arange(k // 64, device=DEV)[:, None] * 64 + tables(K)["column"]).flatten(); A, M = factors or factor(H[:, pm][:, :, pm], damp, block_metric or starts > 1); assert n % rows == 0
+     if len(H) == 1: A, M = A.expand(B, -1, -1), M.expand(B, *[-1] * (M.dim() - 1))
+     W = W[:, :, pm].double(); gs = group_scales(E); sc = gs.repeat_interleave(32, 2)[:, :, pm]; Q = torch.empty((B, n, k), dtype=torch.int8, device=DEV); err = torch.empty((B, n, k), device=DEV, dtype=F64)
+     largest = lambda x: x.reshape(B, n // rows, -1).amax(2).repeat_interleave(rows, 1)[:, :, None]; ring = lambda x: rings(x.float().reshape(-1, rows, x.shape[-1]), seed % 2)
++    if row_weight is not None: rw = row_weight[:, :, None].double(); rw = rw / largest(rw)
++    if row_feeds: Ag, which = row_feeds; members = [None if own and own[0][i] else [(w == g).nonzero()[:, 0] for g in range(Ag.shape[1])] for i, w in enumerate(which)]
++    if own: own, table = own[0], [f.rows(*own[1:]) if f else None for f in own[0]]
+     for c in range(0, k, 64):
+         s = sc[:, :, c:c + 64]; t = W[:, :, c:c + 64]
+-        if c: t = t + torch.matmul(err[:, :, :c], A[:, :c, c:c + 64])
++        if c and row_feeds:
++            t = t.clone()
++            for i in range(B):
++                if own and own[i]: t[i] += own[i].targets(err[i, :, :c], c, table[i]); continue
++                for g, m in enumerate(members[i]): t[i, m] += err[i, m, :c] @ Ag[i, g, :c, c:c + 64]
++        elif c: t = t + torch.matmul(err[:, :, :c], A[:, :c, c:c + 64])
+         big = largest(s); z = ring(t / s)
+-        if block_metric: g = M[:, c // 64]; g = g / g.diagonal(dim1=1, dim2=2).mean(1)[:, None, None]; mid = torch.arange(B, device=DEV, dtype=torch.int32).repeat_interleave(n // rows); q, _ = psp(z, ring(gs[:, :, c // 32:c // 32 + 2] / big), mid, upper(g).float().contiguous(), K)
++        if row_weight is not None: big = big / rw.sqrt()          # only the cost below uses big
++        if block_metric:
++            g = M[:, c // 64]; size = g.diagonal(dim1=1, dim2=2).mean(1)[:, None, None]; mid = torch.arange(B, device=DEV)[:, None].expand(B, n)
++            if row_search is None: g = g / size
++            else: G = row_search.shape[1]; g = (row_search[:, :, c // 64] / size[:, None]).flatten(0, 1); mid = mid * G + which          # one unit an expert, so that a row's metric keeps its size against the others of its ring
++            mid = rings(mid.reshape(-1, rows, 1).to(torch.int32), seed % 2)
++            unit = size[:, :, 0] * largest(s)[:, ::rows, 0] ** 2 * (1. if row_weight is None else largest(row_weight[:, :, None])[:, ::rows, 0])          # psp counts in units of the metric's size and the ring's largest step and row weight
++            q, _ = psp_again(z, ring(gs[:, :, c // 32:c // 32 + 2] / big), mid, upper(g).float().contiguous(), K, unit.flatten().float(), B, *again)
++        elif starts > 1:
++            g = M[:, c // 64]; g = g / g.diagonal(dim1=1, dim2=2).mean(1)[:, None, None]; w = g.diagonal(dim1=1, dim2=2)[:, None] * (s / big) ** 2
++            q = best_start(z, ring(w / largest(w)), ring(t / big), ring(s / big), g.float().repeat_interleave(n // rows, 0), K, starts)
+         else: w = M[:, None, c:c + 64] * (s / big) ** 2; q = plain(z, ring(w / largest(w)), K)
+         q = rings(q.reshape(-1, rows, 64), seed % 2).reshape(B, n, 64); Q[:, :, c:c + 64] = q; err[:, :, c:c + 64] = W[:, :, c:c + 64] - q.double() * .5 * s
+     return Q[:, :, torch.argsort(pm)]
++
++
++def group_borders(n, rows, groups):
++    """the rows 0..n cut into coupled()'s groups of whole rings -> borders [0, .., n]. groups: a number of equal groups, or a tuple of each group's share of the rings, in the order they are searched"""
++    if isinstance(groups, int): return list(range(0, n, max(1, n // rows // groups) * rows)) + [n]
++    total, done, cuts = sum(groups), 0, {0, n}
++    for share in groups: done += share; cuts.add(round(done / total * (n // rows)) * rows)
++    return sorted(cuts)
++
++
++def coupled(W, E, H, K, rows, seed, damp, block_metric, C, groups, row_metrics=None, own=None, row_search=False, again=(0., 1)):
++    """ldlq for the error tr(C D H D^T), D = W - Q, instead of tr(D H D^T): C [B, n, n] f32 positive definite says how the errors of two rows add up in the output (stats.c_w1). C = U U^T, U upper triangular, makes it |U^T D R|^2, the same form as
++    the columns' feedback: rows are taken in groups of rings (group_borders), those that count most first, and the target of group g is W_g + sum_{h<g} A_hg^T D_h, A_hg = U_hg U_gg^-1. Inside a group only the diagonal of U_gg U_gg^T is kept, as the rows' weights.
++    Every ring is searched once, as in ldlq, but in one smaller batch a group. own (X, token weights, most), needs row_metrics: the columns' feedback is corrected for each row's own metric (OwnFeedback). row_search: the search inside a block takes row_metrics as well; again: ldlq's"""
++    B, n, k = W.shape; pm = (torch.arange(k // 64, device=DEV)[:, None] * 64 + tables(K)["column"]).flatten(); F = factor(H[:, pm][:, :, pm], damp, block_metric)
++    if len(H) == 1 < B: F = tuple(x.expand(B, *[-1] * (x.dim() - 1)) for x in F)
++    if row_metrics: Rg = [damped_upper(h[:, pm][:, :, pm], damp) for h in row_metrics[0]]; Ag = torch.stack([feeds(R) for R in Rg])          # one metric a group of rows for the columns' feedback (stats.row_metrics)
++    Mg = torch.stack([block_metrics(R) for R in Rg]) if row_metrics and row_search and block_metric else None
++    s = group_scales(E); noise = (s * s).mean(2)          # a row's error grows with its steps
++    first = (C.diagonal(dim1=1, dim2=2) * noise).reshape(B, n // rows, rows).sum(2).argsort(dim=1, descending=True, stable=True); order = (first[:, :, None] * rows + torch.arange(rows, device=DEV)).reshape(B, n)
++    U = torch.stack([upper(C[i][order[i]][:, order[i]]) for i in range(B)]); at = torch.arange(B, device=DEV)[:, None]; W, E, s = W[at, order], E[at, order], s[at, order].float(); Q = torch.empty((B, n, k), dtype=torch.int8, device=DEV); D = torch.empty((B, n, k), device=DEV)
++    which = row_metrics[1][at, order] if row_metrics else None
++    fix = [OwnFeedback(own[0][i], own[1][i], W[i], pm, H[i % len(H)], Rg[i], which[i], damp, own[2]) if len(own[0][i]) > 1 else None for i in range(B)] if own and row_metrics else None
++    cuts = group_borders(n, rows, groups)
++    for a, z in zip(cuts, cuts[1:]):
++        Ug = U[:, a:z, a:z]; t = W[:, a:z]
++        if a: t = t + torch.linalg.solve_triangular(Ug, U[:, :a, a:z], upper=True, left=False).mT @ D[:, :a]
++        Q[:, a:z] = q = ldlq(t, E[:, a:z], H, K, rows, seed, damp, block_metric, F, (Ug * Ug).sum(2), (Ag, which[:, a:z]) if row_metrics else None, (fix, a, z) if fix else None, Mg, again=again); D[:, a:z] = W[:, a:z] - q.float() * .5 * s[:, a:z].repeat_interleave(32, 2)
++    out = torch.empty_like(Q); out[at, order] = Q; return out
+diff --git a/heph/psp.hip b/heph/psp.hip
+index 791b6ef..d7c59dd 100644
+--- a/heph/psp.hip
++++ b/heph/psp.hip
+@@ -3,6 +3,8 @@
+ //   J = sum_j ( sum_{i <= j} (a_i - t_i) s_i R[i][j] )^2, G = R R^T, positions in trellis order, s = scale of the position's exponent group relative to the ring's largest.
+ // One coded bit a step means 2^11 survivors (the XOR code had 2^9), so a survivor's past is kept differently from heph_psp.hip, where every step moved all 64 bytes of it through memory: the last <= 8 atoms (a u32 of code nibbles) and the
+ // survivor's index at the last multiple of 8 live in LDS; every 8 steps the full histories are written once and the older atoms' share of the next 8 columns is worked out for every node (pre). A step then reads 4 bytes a node from memory.
++// One run instead of two passes (a free pass on the ring rolled by half, then a pass closed at the seam): start free WARM steps before row 0, go once round, WARM + TT steps instead of 2 TT. Before the last row the best survivor names the ring's
++// start node = where it began row 0. Survivors that began row 0 elsewhere are dropped (the others all carry the same warm-up cost, there is one survivor a node) and the run ends at that node, which closes the ring.
+ #include <hip/hip_runtime.h>
+ #include <cstdint>
+ #ifndef TT
+@@ -13,27 +15,27 @@
+ #define NT 256
+ #define NN 2048
+ #define BIGV 1e30f
++#define WARM 128          // whole rows; ~10 times the 12 bits of the state
+ struct PLds { float c[2][NN]; uint32_t rec[2][NN]; uint16_t org[2][NN]; float u[NN]; float at[4][16][8]; uint8_t nb[4][16][8]; float v[16]; float t[TT]; float tap[BL][8]; float cst[8]; float rm[NT]; uint32_t rv[NT]; uint32_t seam; };
+-// scratch a ring, all [NN]: hist [2][8] u32 (word first), pre [2][8] f32, mark [2] u16 (node at the half ring), prow [2] u16 (node at the last row's end), snap [NR][8] u32 (a finished row), par [NR] u16
+-#define SCR (NN * (64 + 64 + 4 + 4 + NR * 34))
++// scratch a ring, all [NN]: hist [2][8] u32 (word first), pre [2][8] f32, mark [2] u16 (node at the start of row 0), prow [2] u16 (node at the last row's end), snap [NR][8] u32 (a finished row), par [NR] u16, off f32 (cost of the warm-up)
++#define SCR (NN * (64 + 64 + 4 + 4 + NR * 34 + 4))
+ __global__ __launch_bounds__(NT, 1) void par_psp(const float* __restrict__ z, const float* __restrict__ sg, const int32_t* __restrict__ mid, const float* __restrict__ Rm, const uint8_t* __restrict__ kc, const uint8_t* __restrict__ gp,
+-                                              const uint8_t* __restrict__ sid, const uint8_t* __restrict__ sets, int ns, uint8_t* __restrict__ scr, uint8_t* __restrict__ out, uint16_t* __restrict__ c_out, float* __restrict__ cost_out) {
++                                              const uint8_t* __restrict__ sid, const uint8_t* __restrict__ sets, int ns, uint8_t* __restrict__ scr, uint8_t* __restrict__ out, uint16_t* __restrict__ c_out, float* __restrict__ cost_out, float* __restrict__ gap_out) {
+     __shared__ PLds L; const int t = threadIdx.x; const int64_t n = blockIdx.x; uint8_t* q = scr + n * (int64_t)SCR;
+     uint32_t* H[2] = {(uint32_t*)q, (uint32_t*)(q + NN * 32)}; float* pre = (float*)(q + NN * 64); uint16_t* mk[2] = {(uint16_t*)(q + NN * 128), (uint16_t*)(q + NN * 130)}; uint16_t* pr[2] = {(uint16_t*)(q + NN * 132), (uint16_t*)(q + NN * 134)};
+-    uint32_t* snap = (uint32_t*)(q + NN * 136); uint16_t* par = (uint16_t*)(q + NN * (136 + 32 * NR));
+-    const float* R = Rm + (int64_t)mid[n] * BL * BL;
++    uint32_t* snap = (uint32_t*)(q + NN * 136); uint16_t* par = (uint16_t*)(q + NN * (136 + 32 * NR)); float* off = (float*)(q + NN * (136 + 34 * NR));
+     if (t < 16) { const int m = t & 7; const float a = m < 5 ? .5f * m : m == 5 ? 3.f : m == 6 ? 4.f : 6.f; L.v[t] = t & 8 ? -a : a; }
+     if (t < TT) L.t[t] = z[n * TT + t];
+     __syncthreads();
+     for (int e = t; e < 512; e += NT) { const uint8_t b = sets[e]; (&L.nb[0][0][0])[e] = b; (&L.at[0][0][0])[e] = L.v[b & 15]; }
+     __syncthreads();
+-    for (int pass = 0; pass < 2; ++pass) {
+-        const int r0 = pass ? 0 : TT / 2; const int sn = pass ? (int)L.seam : -1; int cur = 0, nodes = 1 << (12 - kc[r0]), hb = 0;       // hb: which history buffer is current
+-        for (int v = t; v < nodes; v += NT) { L.c[0][v] = (sn >= 0 && v != sn) ? BIGV : 0.f; L.rec[0][v] = 0; L.org[0][v] = (uint16_t)v; mk[0][v] = 0; pr[0][v] = 0; for (int r = 0; r < 8; ++r) pre[r * NN + v] = 0.f; }
++    {
++        const int r0 = (TT - WARM) & (TT - 1); int cur = 0, nodes = 1 << (12 - kc[r0]), hb = 0;       // hb: which history buffer is current
++        for (int v = t; v < nodes; v += NT) { L.c[0][v] = 0.f; L.rec[0][v] = 0; L.org[0][v] = (uint16_t)v; mk[0][v] = 0; pr[0][v] = 0; for (int r = 0; r < 8; ++r) pre[r * NN + v] = 0.f; }
+         __threadfence(); __syncthreads();
+-        for (int j = 0; j < TT; ++j) {
++        for (int j = 0; j < WARM + TT; ++j) {
+             const int p = (j + r0) & (TT - 1), k = kc[p], kn = kc[(p + 1) & (TT - 1)], nn = 1 << (12 - kn), jj = j & (BL - 1), r = jj & 7, c0 = jj - r, row = p >> 6; const float* sr = sg + n * 2 * NR + 2 * row;
+-            const float s0 = sr[0], s1 = sr[1];
++            const float s0 = sr[0], s1 = sr[1]; const float* R = Rm + (int64_t)mid[n * NR + row] * BL * BL;      // every row of the ring has its own metric
+             if (r == 0) {      // the taps of this chunk's 8 columns
+                 for (int e = t; e < BL * 8; e += NT) { const int i = e >> 3, c = c0 + (e & 7); L.tap[i][e & 7] = i <= c ? (gp[i] ? s1 : s0) * R[i * BL + c] : 0.f; }
+                 __syncthreads(); }
+@@ -54,9 +56,9 @@ __global__ __launch_bounds__(NT, 1) void par_psp(const float* __restrict__ z, co
+                 for (int v = t; v < nodes; v += NT) { const int o = L.org[cur][v]; const uint32_t h = L.rec[cur][v];
+                     if (!last) for (int w = 0; w < (jj >> 3); ++w) H[nb][w * NN + v] = H[hb][w * NN + o]; 
+                     H[nb][(jj >> 3) * NN + v] = h;
+-                    if (last) { if (pass) { for (int w = 0; w < 7; ++w) snap[(row * 8 + w) * NN + v] = H[hb][w * NN + o]; snap[(row * 8 + 7) * NN + v] = h; par[row * NN + v] = pr[hb][o]; } pr[nb][v] = (uint16_t)v; }
++                    if (last) { if (j >= WARM) { for (int w = 0; w < 7; ++w) snap[(row * 8 + w) * NN + v] = H[hb][w * NN + o]; snap[(row * 8 + 7) * NN + v] = h; par[row * NN + v] = pr[hb][o]; } pr[nb][v] = (uint16_t)v; }
+                     else pr[nb][v] = pr[hb][o];
+-                    mk[nb][v] = j == TT / 2 - 1 ? (uint16_t)v : mk[hb][o]; }
++                    mk[nb][v] = j == WARM - 1 ? (uint16_t)v : mk[hb][o]; if (j == WARM - 1) off[v] = L.c[cur][v]; }
+                 __threadfence(); __syncthreads(); hb = nb;
+                 if (!last) {       // the older atoms' share of the next 8 columns
+                     for (int e = t; e < BL * 8; e += NT) { const int i = e >> 3, c = jj + 1 + (e & 7); L.tap[i][e & 7] = i <= jj ? (gp[i] ? s1 : s0) * R[i * BL + c] : 0.f; }
+@@ -77,25 +79,28 @@ __global__ __launch_bounds__(NT, 1) void par_psp(const float* __restrict__ z, co
+                 } else for (int v = t; v < nodes; v += NT) for (int c = 0; c < 8; ++c) pre[c * NN + v] = 0.f;
+                 for (int v = t; v < nodes; v += NT) { L.org[cur][v] = (uint16_t)v; L.rec[cur][v] = 0; }
+                 __threadfence(); __syncthreads();
++                if (j == WARM + TT - BL - 1) {       // one row to go: the best survivor names the seam, the others must have begun there too
++                    float mm = BIGV * 2; int mv = 0; for (int v = t; v < nodes; v += NT) if (L.c[cur][v] < mm) { mm = L.c[cur][v]; mv = v; }
++                    L.rm[t] = mm; L.rv[t] = mv; __syncthreads();
++                    if (t == 0) { for (int i = 1; i < NT; ++i) if (L.rm[i] < mm) { mm = L.rm[i]; mv = L.rv[i]; } L.seam = mk[hb][mv]; }
++                    __syncthreads();
++                    for (int v = t; v < nodes; v += NT) if (mk[hb][v] != L.seam) L.c[cur][v] = BIGV;
++                    __syncthreads(); }
+             }
+         }
+-        int win; float wc;
+-        if (sn >= 0) { win = sn; wc = L.c[cur][sn]; }
+-        else { float mm = BIGV * 2; int mv = 0; for (int v = t; v < nodes; v += NT) if (L.c[cur][v] < mm) { mm = L.c[cur][v]; mv = v; }
+-            L.rm[t] = mm; L.rv[t] = mv; __syncthreads();
+-            if (t == 0) { for (int i = 1; i < NT; ++i) if (L.rm[i] < mm) { mm = L.rm[i]; mv = L.rv[i]; } L.rm[0] = mm; L.rv[0] = mv; }
+-            __syncthreads(); win = L.rv[0]; wc = L.rm[0]; }
+-        __syncthreads();
+-        if (!pass) { if (t == 0) L.seam = mk[hb][win]; }
+-        else { int v = win; for (int r = NR - 1; r >= 0; --r) { if (t < BL) out[n * TT + r * BL + t] = (snap[(r * 8 + (t >> 3)) * NN + v] >> (4 * (t & 7))) & 15; v = par[r * NN + v]; }
+-            if (t == 0) { c_out[n] = (uint16_t)sn; if (cost_out) cost_out[n] = wc; } }
+-        __threadfence(); __syncthreads();
++        const int sn = (int)L.seam; int v = sn;
++        if (gap_out) {       // what ending at the seam costs over ending anywhere
++            float mm = BIGV * 2; for (int w = t; w < nodes; w += NT) if (L.c[cur][w] < mm) mm = L.c[cur][w];
++            L.rm[t] = mm; __syncthreads();
++            if (t == 0) { for (int i = 1; i < NT; ++i) if (L.rm[i] < mm) mm = L.rm[i]; gap_out[n] = L.c[cur][sn] - mm; } }
++        for (int r = NR - 1; r >= 0; --r) { if (t < BL) out[n * TT + r * BL + t] = (snap[(r * 8 + (t >> 3)) * NN + v] >> (4 * (t & 7))) & 15; v = par[r * NN + v]; }
++        if (t == 0) { c_out[n] = (uint16_t)sn; if (cost_out) cost_out[n] = L.c[cur][sn] - off[sn]; }
+     }
+ }
+ extern "C" int64_t heph_par_psp_stride() { return SCR; }
+-// z [nseq, TT], sg [nseq, 2 TT / 64] f32; mid [nseq]; R [M, 64, 64] f32; kc [TT] u8 coded bits a step; gp [64] u8 exponent group of a position; sid [4][4096] u8; sets [4][16][8] u8 MXFP4 code nibbles, the first ns of each used.
+-// out [nseq, TT] u8 code nibbles, c0 [nseq] u16 = the ring's start node (low 12 - kc[0] bits of the state before position 0), cost nullable
+-extern "C" int heph_par_psp_encode(const float* z, const float* sg, const int32_t* mid, const float* R, const uint8_t* kc, const uint8_t* gp, const uint8_t* sid, const uint8_t* sets, int ns, int64_t nseq, uint8_t* out, uint16_t* c0, float* cost, void* scr, int64_t cap, hipStream_t st) {
+-    for (int64_t a = 0; a < nseq; a += cap) { const uint32_t m = (uint32_t)(nseq - a < cap ? nseq - a : cap); par_psp<<<m, NT, 0, st>>>(z + a * TT, sg + a * 2 * (TT / 64), mid + a, R, kc, gp, sid, sets, ns, (uint8_t*)scr, out + a * TT, c0 + a, cost ? cost + a : nullptr); }
++// z [nseq, TT], sg [nseq, 2 TT / 64] f32; mid [nseq, TT / 64] which metric each row has; R [M, 64, 64] f32; kc [TT] u8 coded bits a step; gp [64] u8 exponent group of a position; sid [4][4096] u8; sets [4][16][8] u8 MXFP4 code nibbles, the first ns of each used.
++// out [nseq, TT] u8 code nibbles, c0 [nseq] u16 = the ring's start node (low 12 - kc[0] bits of the state before position 0), cost nullable, gap nullable: the ring's cost less that of the same run ending at any node
++extern "C" int heph_par_psp_encode(const float* z, const float* sg, const int32_t* mid, const float* R, const uint8_t* kc, const uint8_t* gp, const uint8_t* sid, const uint8_t* sets, int ns, int64_t nseq, uint8_t* out, uint16_t* c0, float* cost, float* gap, void* scr, int64_t cap, hipStream_t st) {
++    for (int64_t a = 0; a < nseq; a += cap) { const uint32_t m = (uint32_t)(nseq - a < cap ? nseq - a : cap); par_psp<<<m, NT, 0, st>>>(z + a * TT, sg + a * 2 * (TT / 64), mid + a * (TT / 64), R, kc, gp, sid, sets, ns, (uint8_t*)scr, out + a * TT, c0 + a, cost ? cost + a : nullptr, gap ? gap + a : nullptr); }
+     return (int)hipGetLastError();
+ }
+diff --git a/heph/search.py b/heph/search.py
+index 442d2ff..2ff20eb 100644
+--- a/heph/search.py
++++ b/heph/search.py
+@@ -6,8 +6,8 @@ LIB = os.environ.get("HEPH_LIBS", os.path.join(os.path.dirname(os.path.abspath(_
+ X2 = torch.from_numpy((fmt.ATOMS * 2).astype(np.int8)).to(DEV)          # nibble -> atom x 2
+ if DEV == "cuda":
+     S = {r: ctypes.CDLL(f"{LIB}/libsearch{64 * r}.so") for r in (2, 4)}
+-    for s in S.values(): s.heph_par_encode.argtypes = [P] * 5 + [I] + [P] * 4; s.heph_par_psp_stride.restype = I; s.heph_par_psp_encode.argtypes = [P] * 8 + [N, I] + [P] * 4 + [I, P]
+-else: C = ctypes.CDLL(LIB + "/libcpu.so"); C.ref_search.argtypes = [P] * 8 + [N, N, N, I, P, P]
++    for s in S.values(): s.heph_par_encode.argtypes = [P] * 5 + [I] + [P] * 4; s.heph_par_psp_stride.restype = I; s.heph_par_psp_encode.argtypes = [P] * 8 + [N, I] + [P] * 5 + [I, P]
++else: C = ctypes.CDLL(LIB + "/libcpu.so"); C.ref_search.argtypes = [P] * 8 + [N, N, N, I, P, P, P]
+ _tab, _scr = {}, {}
+ 
+ 
+@@ -19,7 +19,7 @@ def tables(K):
+ 
+ 
+ def _cpu(z, sg, mid, R, K, diagonal):
+-    t = tables(K); n, T = z.shape; o = torch.empty((n, T), dtype=torch.uint8); c = torch.empty(n); C.ref_search(*[x.data_ptr() for x in (z, sg, mid, R, t["coded"], t["group"], t["sid"], t["sets"])], t["places"], T, diagonal, n, o.data_ptr(), c.data_ptr()); return X2[o.long()], c
++    t = tables(K); n, T = z.shape; o = torch.empty((n, T), dtype=torch.uint8); c = torch.empty(n); f = torch.zeros(n); C.ref_search(*[x.data_ptr() for x in (z, sg, mid, R, t["coded"], t["group"], t["sid"], t["sets"])], t["places"], T, diagonal, n, o.data_ptr(), c.data_ptr(), f.data_ptr()); return X2[o.long()], c, f
+ 
+ 
+ def plain(z, w, K):
+@@ -30,10 +30,21 @@ def plain(z, w, K):
+ 
+ 
+ def psp(z, sg, mid, R, K):
+-    """sg [n, 2 rows] f32 the two groups' scales a row, mid [n] i32 which metric, R [M, 64, 64] f32 upper factors in trellis order -> atoms x 2, cost = sum over rows |(c - z) s R|^2. Every survivor carries its own past errors"""
++    """sg [n, 2 rows] f32 the two groups' scales a row, mid [n, rows] i32 which metric each row has, R [M, 64, 64] f32 upper factors in trellis order -> atoms x 2, cost = sum over rows |(c - z) s R|^2. Every survivor carries its own past errors. One run, 128 steps longer than the ring: it finds the seam on the way. Third result: the ring's gap, what ending at the seam cost over ending at any state"""
++    assert mid.shape == (len(z), z.shape[1] // 64) and mid.is_contiguous() and mid.dtype == torch.int32
+     if DEV == "cpu": return _cpu(z, sg, mid, R, K, 0)
+     s = S[z.shape[1] // 64]; t = tables(K); n = len(z); st = s.heph_par_psp_stride(); cap = max(1, min(n, (4 << 30) // st))
+     for x in (z, sg, R): assert x.is_contiguous() and x.dtype == torch.float32
+     if _scr.get("n", 0) < cap * st: _scr.clear(); _scr["b"] = torch.empty(cap * st, dtype=torch.uint8, device=DEV); _scr["n"] = cap * st
+-    o = torch.empty(z.shape, dtype=torch.uint8, device=DEV); c0 = torch.empty(n, dtype=torch.int16, device=DEV); c = torch.empty(n, device=DEV)
+-    r = s.heph_par_psp_encode(*[x.data_ptr() for x in (z, sg, mid, R)], *[t[k].data_ptr() for k in ("coded", "group", "sid", "sets")], t["places"], n, o.data_ptr(), c0.data_ptr(), c.data_ptr(), _scr["b"].data_ptr(), cap, torch.cuda.current_stream().cuda_stream); assert r == 0, r; return X2[o.long()], c
++    o = torch.empty(z.shape, dtype=torch.uint8, device=DEV); c0 = torch.empty(n, dtype=torch.int16, device=DEV); c = torch.empty(n, device=DEV); f = torch.empty(n, device=DEV)
++    r = s.heph_par_psp_encode(*[x.data_ptr() for x in (z, sg, mid, R)], *[t[k].data_ptr() for k in ("coded", "group", "sid", "sets")], t["places"], n, o.data_ptr(), c0.data_ptr(), c.data_ptr(), f.data_ptr(), _scr["b"].data_ptr(), cap, torch.cuda.current_stream().cuda_stream); assert r == 0, r; return X2[o.long()], c, f
++
++
++def psp_again(z, sg, mid, R, K, unit, experts, share, starts):
++    """psp, then other ring starts for the rings that a bad seam cost most. unit [n] turns a ring's cost into the expert's; in each of the `experts` equal stretches of rings the `share` with the largest gap x unit is searched again with the run beginning at other
++    rows (the code repeats every 4 positions, so a ring rolled by whole rows is a ring), starts - 1 times; the codeword cheapest in the same metric stays, so no ring gets worse"""
++    q, c, gap = psp(z, sg, mid, R, K); rows = z.shape[1] // 64; m = len(z) // experts; most = round(share * m); turns = [rows // 2, rows // 4, 3 * rows // 4][:starts - 1]
++    if not most or not turns: return q, c
++    pick = (gap * unit).reshape(experts, m).argsort(dim=1, descending=True, stable=True)[:, :most]; pick = (pick + torch.arange(experts, device=pick.device)[:, None] * m).flatten(); zp, sp, mp, best, new = z[pick], sg[pick], mid[pick], c[pick], q[pick]
++    for r in turns: qr, cr, _ = psp(zp.roll(-64 * r, 1).contiguous(), sp.roll(-2 * r, 1).contiguous(), mp.roll(-r, 1).contiguous(), R, K); take = cr < best; new = torch.where(take[:, None], qr.roll(64 * r, 1), new); best = torch.where(take, cr, best)
++    q[pick] = new; c[pick] = best; return q, c
+diff --git a/heph/stats.py b/heph/stats.py
+index 8b97c55..7eedf62 100644
+--- a/heph/stats.py
++++ b/heph/stats.py
+@@ -9,6 +9,13 @@ def act(x): return (16 * torch.tanh(x.clamp_min(0) / 16)) ** 2          # the mo
+ def slope2(x): t = torch.tanh(x.clamp_min(0) / 16); return (32 * t * (1 - t * t)) ** 2          # act'(x)^2
+ 
+ 
++def slopes(X, W1):
++    """act'(W1 x)^2 [tokens, hidden] f32 of all of an expert's tokens: h_w1_score, row_metrics and c_w1 all weigh by it, so encode() works it out once an expert (98,000 tokens: 1.6 GB, freed before the next)"""
++    s = torch.empty((len(X), len(W1)), device=W1.device)
++    for a in range(0, len(X), CHUNK): s[a:a + CHUNK] = slope2(X[a:a + CHUNK].float() @ W1.T)
++    return s
++
++
+ def pool_share(n): return max(.05, 512 / (512 + n))
+ 
+ 
+@@ -26,3 +33,132 @@ def h_w2(X, W1, pool):
+     n = len(X); h = torch.zeros(pool.shape, device=pool.device)
+     for a in range(0, n, CHUNK): y = act(X[a:a + CHUNK].float() @ W1.T); h.addmm_(y.T, y)
+     p = pool_share(n); h = pool * p + (h.double() * ((1 - p) / n) if n else 0); return (h + h.T) / 2
++
++
++
++def refit_w2(X, W1, Q1, W2, pool, ridges, tokens=None):
++    """w2's problem behind the quantized w1: h = act(W1 x), h_q = act(Q1 x). -> G [hidden, hidden] f64, the statistics of h_q blended with the pool as in h_w2, and the target T [outputs, hidden] f32 that minimises
++    (1 - p) mean |T h_q - W2 h|^2 + p |T - W2|^2_pool + ridge |T - W2|^2 = W2 + C (G + ridge)^-1 with C = (1 - p) mean W2 (h - h_q) h_q^T. Quantizing T in the metric G then minimises the expert's error itself.
++    The ridge: fitted on each half of the tokens (in order, so that neighbours stay together), scored on the other; if none beats T = W2 there, T = W2. ridges in rising order: the held-out error falls to one lowest point and rises again, so the search starts in the middle and goes on only while it falls (two of three ridges when the smallest wins). Sums are never rescaled to a half, so a ridge means the same for half and all tokens. tokens: token_weights(), the means are weighted by them"""
++    n = len(X); k = len(pool)
++    if not n: return pool, W2
++    tw, ne = tokens or (torch.ones(n, device=pool.device), n); p = pool_share(ne); S, C = [], []
++    for part, u in ((X[:n // 2], tw[:n // 2].sqrt()), (X[n // 2:], tw[n // 2:].sqrt())):
++        s = torch.zeros((k, k), device=pool.device); c = torch.zeros_like(W2)
++        for a in range(0, len(part), CHUNK): x = part[a:a + CHUNK].float(); v = u[a:a + CHUNK, None]; y = act(x @ Q1.T) * v; s.addmm_(y.T, y); c.addmm_(W2 @ (act(x @ W1.T) * v - y).T, y)
++        S.append(s.mul_((1 - p) / n)); C.append(c.mul_((1 - p) / n))
++    G = S[0].double() + S[1].double() + pool * p; G = (G + G.T) / 2; m = float(G.diagonal().mean()); prior = (pool * p).float()
++
++    def step(s, c, ridge):          # f32: only a correction to W2 is solved for
++        g = s + prior; g.diagonal().add_(ridge * m); L, bad = torch.linalg.cholesky_ex(g); return None if int(bad) else torch.cholesky_solve(c.T, L).T
++
++    def held_out(ridge):
++        score = 0.
++        for f in (0, 1):
++            d = step(S[f], C[f], ridge); score += float("inf") if d is None else float(((d @ S[1 - f]) * d).sum(dtype=F64) - 2 * (d * C[1 - f]).sum(dtype=F64))
++        return score
++
++    at = len(ridges) // 2; best = held_out(ridges[at])
++    for way in (-1, 1):          # a ridge that wins downwards leaves nothing to look for upwards
++        start = at
++        while 0 <= at + way < len(ridges) and (score := held_out(ridges[at + way])) < best: best = score; at += way
++        if at != start: break
++    use = ridges[at] if best < 0 else None
++    d = None if use is None else step(S[0] + S[1], C[0] + C[1], use); return G, W2 if d is None else W2 + d
++
++
++
++def c_w1(X, W1, W2, damp, tokens=None, slope=None):
++    """[hidden, hidden] f32: how the errors of W1's rows add up in the expert's output, C = (W2^T W2) * mean act'(y) act'(y)^T (elementwise): an error D of W1 costs mean |W2 (act'(y) * D x)|^2 ~ tr(C D H D^T). The means are over the expert's own tokens only
++    (no pool: units of different experts have nothing in common), so everything off the diagonal is shrunk by pool_share. damp, a share of the mean diagonal: rows that hardly ever open must not be used to cancel the errors of others. tokens: token_weights(); slope: slopes()"""
++    n = len(X); tw, ne = tokens or (torch.ones(n, device=W1.device), n); slope = slopes(X, W1) if slope is None else slope; c = torch.zeros((len(W1), len(W1)), device=W1.device)
++    for a in range(0, n, CHUNK): s = (slope[a:a + CHUNK] * tw[a:a + CHUNK, None]).sqrt(); c.addmm_(s.T, s)
++    c = c / max(n, 1) * (W2.T @ W2); c = (c + c.T) / 2; d = c.diagonal().clone(); m = float(d.mean())
++    if not m > 0: return torch.eye(len(c), device=c.device)
++    c *= (1 - pool_share(ne)) / m; c.diagonal().copy_(d / m + damp); return c
++
++
++
++def row_groups(m, a, G):
++    """[rows] group of each row: k-means on m [rows, d], weights a, from evenly spaced rows (no random numbers)"""
++    ids = torch.arange(G, device=m.device); c = m[ids * len(m) // G].clone()
++    for _ in range(10): l = ((c * c).sum(1) - 2 * m @ c.T).argmin(1); o = (l[:, None] == ids).float() * a[:, None]; s = o.sum(0); c = torch.where(s[:, None] > 0, o.T @ m / s.clamp_min(1e-30)[:, None], c)
++    return l
++
++
++def row_metrics(X, W1, W2, H, G, damp, tokens=None, slope=None):
++    """An error e of row j of W1 costs sum_t act'(y_tj)^2 |W2[:, j]|^2 (e x_t)^2: a metric and a weight for every row. -> [G, inputs, inputs] f64 metrics, [rows] which one a row has, [rows] f32 weights (blended with their mean by pool_share).
++    Rows with a similar mean input under those token weights (whitened by H, the expert's metric) form a group. Its metric is (1 - a) H + a own; a = <D1, D2> / |D|^2, D = own - all rows' together, whitened, D1 and D2 the same from the first and the second half
++    of the tokens: noise is not shared by the halves, so a is the part of D that is real. tokens: token_weights(); slope: slopes()"""
++    n, k = X.shape; tw, ne = tokens or (torch.ones(n, device=H.device), n); which = torch.zeros(len(W1), dtype=torch.long, device=H.device); out = H.expand(G, -1, -1).clone(); flat = torch.ones(len(W1), device=H.device); c = (W2 ** 2).sum(0)
++    if n < 2: return out, which, flat
++    slope = slopes(X, W1) if slope is None else slope
++    if G > 1:
++        h = H.clone(); h.diagonal().add_(damp * h.diagonal().mean()); inv = torch.linalg.solve_triangular(torch.linalg.cholesky(h), torch.eye(k, device=H.device, dtype=F64), upper=False)
++        j = -(-n // CHUNK); x = X[::j].float(); s = slope[::j] * tw[::j, None]; a = s.sum(0); which = row_groups((s.T @ x) @ inv.T.float() / a.clamp_min(1e-30)[:, None], a * c, G); del s
++    share = (which[:, None] == torch.arange(G, device=H.device)).float() * c[:, None]; S = torch.zeros((2, G, k, k), device=H.device, dtype=F64); open_ = torch.zeros(len(W1), device=H.device, dtype=F64)
++    for half, lo, hi in ((0, 0, n // 2), (1, n // 2, n)):
++        for i in range(lo, hi, CHUNK):
++            x = X[i:min(i + CHUNK, hi)].float(); s = slope[i:min(i + CHUNK, hi)] * tw[i:min(i + CHUNK, hi), None]; open_ += s.sum(0).double()
++            if G > 1: w = s @ share; S[half] += torch.stack([x.T @ (x * w[:, g:g + 1]) for g in range(G)]).double()
++    r = open_ * c; mean = r.mean()
++    if not float(mean) > 0: return out, which, flat
++    p = pool_share(ne); weight = (r / mean * (1 - p) + p).float()
++    if G == 1: return out, which, weight
++    size = lambda s: s.diagonal(dim1=-2, dim2=-1).sum(-1)[..., None, None].clamp_min(1e-300)
++    def differs(s): v = inv @ s @ inv.T; u = v.sum(0); return v * (k / size(v)) - u * (k / size(u))
++    D1, D2, D = differs(S[0]), differs(S[1]), differs(S.sum(0)); a = ((D1 * D2).sum((1, 2)) / (D * D).sum((1, 2)).clamp_min(1e-30)).clamp(0, 1)[:, None, None]
++    own = S.sum(0); own = own * (size(inv @ H @ inv.T) / size(inv @ own @ inv.T)); a = torch.where(size(own) > 1e-200, a, torch.zeros_like(a)); own = H * (1 - a) + own * a; return (own + own.mT) / 2, which, weight
++
++
++def token_weights(rw, k, noise):
++    """-> [tokens] f32 weights of mean 1, their effective number ne = (sum w)^2 / sum w^2. The score counts an error at a token by rw^2, but uneven weights leave fewer effective tokens, and what is fitted to k inputs pays about k / ne in noise.
++    So w = rw^a with the largest a in 0, .25 .. 2 whose price k / ne - k / n is at most `noise`: experts with many tokens get nearly the score's own weights, rare ones equal weights"""
++    n = len(rw); one = torch.ones(n, device=rw.device)
++    if not n or noise <= 0 or not float(rw.max()) > 0: return one, float(n)
++    a = torch.arange(9, device=rw.device, dtype=F64) / 4; w = (rw.double().clamp_min(0) / rw.max().double())[:, None] ** a; ne = w.sum(0) ** 2 / (w * w).sum(0)
++    j = int((k / ne - k / n <= noise).cumprod(0).sum().clamp_min(1)) - 1; return (w[:, j] / w[:, j].mean()).float(), float(ne[j])
++
++
++def w1_tokens(X, W2, pool, rw, powers, damp, slope):
++    """-> [tokens] f32 what each token counts in w1's row metrics and own-row feedback, rw^a with mean 1, and their effective number; a from rw_power_w1"""
++    a = rw_power_w1(X, W2, pool, rw, powers, damp, slope); w = rw.double().clamp_min(0) ** a; t = float(w.sum())
++    if not t > 0: return torch.ones(len(rw), device=rw.device), float(len(rw))
++    return (w / w.mean()).float(), t * t / float((w * w).sum())
++
++
++def rw_power_w1(X, W2, pool, rw, powers, damp, slope, part=2):
++    """the power of rw that serves this expert's w1 best (h0067's test). The score's own power is 2, but uneven tokens make a noisier metric. On every `part`-th input: a metric from one stretch of 1 / part of the tokens, as noisy as the real one, each token by rw^a and its slope weight; H = L D L^T, and what
++    error feedback would leave on the other tokens, each counted by rw^2 and its slope weight: tr(L^-1 H_other L^-T), summed over the stretches. A tie goes to the first power. slope: slopes()"""
++    n = len(X); m = n // part; j = torch.arange(0, len(pool), part, device=pool.device)
++    if m < 64: return powers[0]
++    s = (slope[:, ::4] @ (W2[:, ::4] ** 2).sum(0)).double(); r = rw.double().clamp_min(0); r = r / r.max().clamp_min(1e-300); true = s * r ** 2; P = pool[j][:, j]; cost = torch.zeros(len(powers), device=pool.device, dtype=F64); eye = torch.eye(len(j), device=pool.device, dtype=F64)
++
++    def gram(w, lo, hi):          # sum over the tokens lo..hi of w x x^T
++        g = torch.zeros_like(P)
++        for a in range(lo, hi, CHUNK): z = min(a + CHUNK, hi); x = X[a:z].float()[:, j]; g += (x.T @ (x * w[a:z, None].float())).double()
++        return g
++    for f in range(part):
++        lo, hi = f * m, (f + 1) * m; o = gram(true, 0, lo) + gram(true, hi, n); hs = []
++        if not float(o.trace()) > 0: continue
++        for a in powers:
++            u = r[lo:hi] ** a; w = torch.zeros_like(true); w[lo:hi] = u * s[lo:hi]; t = float(w.sum()); p = pool_share(part * float(u.sum() ** 2 / (u * u).sum())) if t > 0 else 1.
++            h = gram(w / (t or 1.), lo, hi) * (1 - p) + P * p; h.diagonal().add_(damp * h.diagonal().mean()); hs.append((h + h.T) / 2)
++        R = upper_unit(torch.stack(hs)); Li = torch.linalg.solve_triangular(R, eye.expand_as(R), upper=True); left = ((Li @ o) * Li).sum((1, 2)); cost += left / left[0].clamp_min(1e-300)
++    return powers[int(cost.argmin())]
++
++
++def upper_unit(H): R = torch.linalg.cholesky(H.flip(-1, -2)).flip(-1, -2); return R / R.diagonal(dim1=1, dim2=2)[:, None]          # L of H = L D L^T, L unit upper triangular, for a stack
++
++
++def h_w1_score(X, W1, W2, pool, rw, slope=None):
++    """h_w1 for the error the score counts, rw_t^2 |error at t|^2: each own token weighs rw^2 * sqrt(gate's slope weight); the root is a compromise, bias against effective tokens (full, root and none were not told apart on made-up experts).
++    Uneven weights leave ne = (sum w)^2 / sum w^2 effective tokens (Kish), so the rest, 4 inputs / (4 inputs + ne), comes from the expert's own unweighted statistics (`own`, itself blended with the pool) at the same trace. slope: slopes()"""
++    n = len(X); k = pool.shape[0]
++    if not n: return pool
++    slope = slopes(X, W1) if slope is None else slope
++    c = (W2 ** 2).sum(0); g, o = torch.zeros_like(pool), torch.zeros_like(pool); tw = tw2 = 0.; rw = rw.to(X.device).float()
++    for a in range(0, n, CHUNK): x = X[a:a + CHUNK].float(); w = rw[a:a + CHUNK] ** 2 * (slope[a:a + CHUNK] @ c).sqrt(); g += (x.T @ (x * w[:, None])).double(); o += (x.T @ x).double(); tw += float(w.double().sum()); tw2 += float((w.double() ** 2).sum())
++    p = pool_share(n); o = o / n * (1 - p) + pool * p
++    if tw > 0 and tw2 > 0: g = g / tw; s = 4 * k / (4 * k + tw * tw / tw2); o = g * (1 - s) + o * (s * g.trace() / o.trace())
++    return (o + o.T) / 2
