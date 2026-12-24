@@ -160,6 +160,7 @@ sweep's proposals (`rad-local/workers/out/w251.md` §1A); they are not in v4.md 
   BACKLOG:456-463).
 
 ## Kernels & speed
+- **Dead expert neurons of nemochonk (12-24, user's REAP idea):** no expert of 14,336 is zero (energy .86 to 1.15 of the median), but 2.2 % of all expert neurons are dead (energy < 1e-4 of the layer's median in `up` or `down`), nearly all in the first eight expert layers (18 / 6 / 9 / 10 / 3 / 3 / 7 / 2 %); 45 experts are at least half dead, the trunk has .6 %. Every layer has experts with all neurons alive, so a smaller width for a whole layer doesn't work: it needs a width per expert (record stride + kernels, both TP halves balanced). Upper limit ~2.2 % of the expert bytes = ~.85 GB at K 3.5, exact outputs otherwise. Real REAP (dropping rarely used experts) is a different, lossy thing: 9 experts weren't picked once in 1.05M tokens a layer, about 25 fewer than 50 times.
 - **Two-stage LM head for speed (12-24, user's question about a K 6 head):** a 2 to 3 bit head picks ~100 candidates, the exact rows (int8 / K 6+) rescore only those, as nemochonk's draft head already does. The head is bandwidth-bound: ~60 % of its time saved = about 6 % of nemochonk's c1 step without the draft, 3 to 4 % with it, 2 % at c8. To show first: how much probability outside the candidates sampling needs (min-p, top-p, logprobs), and KL of the resulting distribution.
 Candidates for v4 §1 "one combined set of kernels" [V4 cand. N8]; status open for all unless noted.
 - Wave64 decode from double-rate instructions only: running as #485 (12-23).
