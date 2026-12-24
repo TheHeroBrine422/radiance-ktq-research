@@ -8,7 +8,7 @@ from safetensors import safe_open
 sys.path.insert(0, "/hero/q27/w473/code/ktqkl")
 from rad import Rad
 W = os.environ.get("W473", "/hero/q27/w473"); K, ARM = sys.argv[1:3]; VAR = os.environ.get("VAR", ""); path = f"{W}/rad/K{K}{'-' + VAR if VAR else ''}.rad"; p = ARM.split("-j"); seed = int(p[1]) if len(p) > 1 else None
-i = p[0].index("-"); refit = p[0][:i]; rest = p[0][i + 1:]; j = rest.index("-"); sw = rest[:j]; al = rest[j + 1:].split("_"); assert refit in ("on", "off") and len(al) == 3
+i = p[0].index("-"); refit = p[0][:i]; rest = p[0][i + 1:]; j = rest.index("-"); sw = rest[:j]; al = rest[j + 1:].split("_"); assert refit in ("on", "off", "offx", "offr", "offg") and len(al) == 3
 beta = None if sw == "none" else float(sw); R = Rad(path); fd = os.open(path, os.O_RDWR); rng = np.random.default_rng(seed); chk = path + ".codes-ok"; changed = collections.Counter(); total = collections.Counter(); H = {}
 FAM = {"attn_qg": ["self_attn.q_proj"], "attn_k": ["self_attn.k_proj"], "attn_v": ["self_attn.v_proj"], "attn_output": ["self_attn.o_proj"], "ssm_qkv": ["linear_attn.in_proj_qkv"], "ssm_z": ["linear_attn.in_proj_z"], "ssm_out": ["linear_attn.out_proj"]}
 FAM.update({"ffn_gate_up_shexp": ["mlp.shared_expert.gate_proj", "mlp.shared_expert.up_proj"], "ffn_down_shexp": ["mlp.shared_expert.down_proj"]})
@@ -37,7 +37,9 @@ def alpha(fam):
 
 
 def scales(n, refit, beta, C9, jit):
-    tag, ks, fam = keys(n); S = f("scales", tag, var_of(fam)); v = []; u = [S.get_tensor(f"{k}|suh_{refit}") for k in ks]
+    tag, ks, fam = keys(n); S = f("scales", tag, var_of(fam)); v = []
+    if refit in ("offx", "offr", "offg"):   # refit off on part of the tensors: the routed experts / everything else / the routed gate_up
+        refit = "off" if {"offx": fam.endswith("_exps"), "offr": not fam.endswith("_exps"), "offg": fam == "ffn_gate_up_exps"}[refit] else "on"; u = [S.get_tensor(f"{k}|suh_{refit}") for k in ks]
     for k in ks:
         x = S.get_tensor(f"{k}|svh_{refit}").astype(np.float32); c = None
         if beta is not None and fam.startswith("ffn_gate_up"):

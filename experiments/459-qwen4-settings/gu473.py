@@ -134,7 +134,7 @@ def layer(L):
                 rec, sc, Q, px = ktq(W, H, K); t0 = time.time(); e = {a: row_err(W, scaled(Q, sc[a]), H) for a in ("on",)}; e["off"] = e["on"]; q[part] = (sc, Q); clock("err", t0)
                 for i in range(b): o.put(K, f"{names[i]}.{part}", rec, sc, i, {a: e[a][0] for a in e}, rows=len(rw[i]), proxy_on=float(e["on"][1][i]), tool=px[i].tolist())
             t0 = time.time()
-            for a in ("on",):
+            for a in (("on",) if os.environ.get("KTQ_SUH") == "sign" else ("on", "off")):   # plain: refit off is read too
                 Qg, Qu = (scaled(q[p][1], q[p][0][a]) for p in ("gate_proj", "up_proj"))
                 for i in range(b):
                     x = X[fx[i]].float(); cg, cu, r, rs = swj(x, g[i], u[i], Qg[i], Qu[i]); s = o.sc[K]; s[f"{names[i]}.gate_proj|cg_{a}"], s[f"{names[i]}.gate_proj|r_{a}"], s[f"{names[i]}.up_proj|cu_{a}"] = cg.cpu(), r.cpu(), cu.cpu()

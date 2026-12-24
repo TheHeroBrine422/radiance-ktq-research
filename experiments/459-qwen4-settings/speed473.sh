@@ -11,6 +11,7 @@ for T in "$@"; do
   case $T in *-ssuh0) export KTQI_MOE_SHARED_SUH=0;; *) unset KTQI_MOE_SHARED_SUH;; esac
   $S/bin/radiance --config $o.yaml > $o.log 2>&1 & PID=$!
   for i in $(seq 1 300); do sleep 2; kill -0 $PID 2>/dev/null || { tail -n 20 $o.log; exit 1; }; curl -sf 127.0.0.1:$P/health >/dev/null && break; done
-  python3 -I $W/code/bench473s.py $P $T $o.jsonl warm:1,warm:8 1 && python3 -I $W/code/bench473s.py $P $T $o.jsonl pf:2000,pf:8000,pf:32000,dec:1,dec:8 3
+  python3 -I $W/code/bench473s.py $P $T $o.jsonl warm:1,warm:8 1
+  python3 -I $W/code/bench473s.py $P $T $o.jsonl pf:2000,pf:8000,pf:32000,dec:1,dec:8 3
   kill $PID; wait $PID 2>/dev/null || true; PID=; touch $o.ok
 done
