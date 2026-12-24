@@ -30845,7 +30845,13 @@
 "session": "xcorp-swe-smith-000055"
 }
 ],
-"uses": [],
+"uses": [
+{
+"who": "w475",
+"purpose": "AUTO coarse stage on the 27B against r13g05 (40 of its 100 documents)",
+"date": "2026-12-23"
+}
+],
 "gold_dir": "box2:/hero/q27/queue/ext/gold/tset1"
 },
 "own-agent-judge2": {
@@ -33381,6 +33387,11 @@
 {
 "who": "w506",
 "purpose": "class table of uniform / snap / probe_mix",
+"date": "2026-12-23"
+},
+{
+"who": "w475",
+"purpose": "AUTO coarse stage on the 27B against r13g05",
 "date": "2026-12-23"
 }
 ],

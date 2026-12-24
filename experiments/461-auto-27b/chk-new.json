@@ -1,0 +1,15 @@
+{
+ "level": "/hero/q27/w464/root",
+ "model": "/hero/q27/w250/models/qwen35-2b",
+ "fit": "/hero/q27/w475/slices/FIT2B",
+ "seed": 0,
+ "zones": 3,
+ "work": "/hero/q27/w475/chk/new-w",
+ "out": "/hero/q27/w475/chk/new",
+ "cfg": {
+  "dir_docs": 24,
+  "lens_docs": 12,
+  "fd_windows": 16,
+  "offload": true
+ }
+}

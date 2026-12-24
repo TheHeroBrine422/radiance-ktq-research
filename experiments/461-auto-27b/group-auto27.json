@@ -1,0 +1,58 @@
+{
+ "id": "w475-auto27c",
+ "owner": "w475",
+ "run": "cb83d490",
+ "note": "AUTO coarse stage on the 27B from r13g05 (user OK, limit 1.5 card-h), then the judge reads",
+ "class": "normal",
+ "defaults": {
+  "cwd": "/hero/q27/w475",
+  "machine": "box2",
+  "vram_gb": 29,
+  "ram_gb": 18
+ },
+ "steps": [
+  {
+   "name": "same2b",
+   "minutes": 3,
+   "limit": 8,
+   "vram_gb": 20,
+   "outputs": [
+    "chk/same2b.json"
+   ],
+   "cmd": ". code/env.sh; python3 -W ignore code/noise2b.py code/chk-new.json chk/new.json chk/old.json chk/noise2b.json && python3 code/same2b.py chk/old chk/new /hero/q27/w250/models/qwen35-2b/config.json /data/q27/models/qwen38-27b-bf16/config.json chk/new-w/card.jsonl chk/set27-w/card.jsonl chk/same2b.json /hero/q27/w464/root/model.safetensors chk/noise2b.json"
+  },
+  {
+   "name": "dirs",
+   "cmd": ". code/env.sh; python3 -W ignore code/run_auto27.py dirs code/auto27.json",
+   "minutes": 22,
+   "limit": 45,
+   "resume": true,
+   "tries": 1,
+   "after": [
+    "same2b"
+   ]
+  },
+  {
+   "name": "measure",
+   "cmd": ". code/env.sh; python3 -W ignore code/run_auto27.py measure code/auto27.json && { [ -e auto27/STOP.json ] || [ -e lv/auto.json ]; }",
+   "minutes": 30,
+   "limit": 55,
+   "resume": true,
+   "after": [
+    "dirs"
+   ]
+  },
+  {
+   "name": "judge",
+   "cmd": ". code/env.sh; python3 -W ignore code/judge475.py code/judge27.json",
+   "minutes": 29,
+   "limit": 45,
+   "after": [
+    "measure"
+   ],
+   "outputs": [
+    "reads/VERDICT-GATE.json"
+   ]
+  }
+ ]
+}
