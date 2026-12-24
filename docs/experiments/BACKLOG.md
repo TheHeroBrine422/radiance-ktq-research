@@ -117,6 +117,7 @@ sweep's proposals (`rad-local/workers/out/w251.md` §1A); they are not in v4.md 
 
 ## QAD
 - **Head training against the trunk's error, with real data (#492 follow-up; user, 12-24):** #492 stopped at 0.3M rows with the curve still falling. (1) 1.5M rows: full head (Adam 1e-6, SGD 3e-3) and a 5,120 x 5,120 correction in front of it (26M parameters, folded into the head afterwards; the squared-error version overfitted at 335k rows, #463), plus low rank; does the gain keep growing? ~1.5 to 2 card-h (guess). (2) 15M rows only if it does; the states must be streamed (307 GB stored). K 2.0 has more to correct than 2.5.
+- **Post-encode repair of the LM head (user, 12-24):** AUTO with few knobs: a scale per input channel (5,120) and gains for a handful of token groups (frequency bands, tool / control tokens, end tokens); not per token (0.8B: 88 % of the fit gain kept with scales, 63 % with token rows; per-token gain + bias null in #492; `unbias` 1.5 on the shipped 2.50 head .9952, unconfirmed). Then an LLM planner with the same tools choosing the groups, compared with AUTO. 27B first (#461's code), ~.5 card-h (guess).
 - **QAD cost ladder / library QAD** [V4 cand. N9] · old BACKLOG:451-455, 292-306 (user + lead 11-07, 11-06). (1) mix-independent closed-form fits
   (library, donor-computable), (2) per-level healing, (3) per-mix end-to-end; push as much as possible into (1)–(2) so QAD amortises over sizes.
   0.8B checks: additivity of healed pieces. Status: open, low-med.
