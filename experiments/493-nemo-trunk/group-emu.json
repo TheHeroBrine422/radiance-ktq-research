@@ -1,0 +1,25 @@
+{
+ "id": "w509-emu",
+ "owner": "w509",
+ "run": "79f8ed38",
+ "note": "#493 all-bf16 trunk holding int8-decoded values (int8 weights vs activations)",
+ "class": "normal",
+ "defaults": {
+  "cwd": "/hero/q27/w509",
+  "machine": "box2"
+ },
+ "steps": [
+  {
+   "name": "emu-all",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 4,
+   "limit": 12,
+   "outputs": [
+    "kl/emu-all.done"
+   ],
+   "cmd": "bash code/kl.sh emu-all all"
+  }
+ ]
+}
