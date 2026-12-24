@@ -1,0 +1,221 @@
+{
+ "id": "w509-kl",
+ "owner": "w509",
+ "run": "79f8ed38",
+ "note": "#493 KL of nemochonk trunk roles in bf16",
+ "class": "normal",
+ "defaults": {
+  "cwd": "/hero/q27/w509",
+  "machine": "box2"
+ },
+ "steps": [
+  {
+   "name": "build",
+   "cards": 0,
+   "cores": 2,
+   "ram_gb": 4,
+   "disk_gb": 67,
+   "minutes": 10,
+   "inputs": [
+    {
+     "path": "code/radpatch.py",
+     "file": "/workspace/forks/radiance-ktq-research-w509/experiments/493-nemo-trunk/radpatch.py"
+    },
+    {
+     "path": "code/kl.sh",
+     "file": "/workspace/forks/radiance-ktq-research-w509/experiments/493-nemo-trunk/kl.sh"
+    },
+    {
+     "path": "code/prep.sh",
+     "file": "/workspace/forks/radiance-ktq-research-w509/experiments/493-nemo-trunk/prep.sh"
+    },
+    {
+     "path": "code/subref.py",
+     "file": "/workspace/forks/radiance-ktq-research-w509/experiments/493-nemo-trunk/subref.py"
+    }
+   ],
+   "outputs": [
+    "arms.rad",
+    "arms.rad.map.json",
+    "kl/kl240.jsonl"
+   ],
+   "cmd": "bash code/prep.sh && python3 -I code/radpatch.py build /hero/q27/w463/models/nemochonk-nano-95b/*.rad /hero/q27/w465/rad/ref.rad /hero/q27/w509/arms.rad && python3 -I code/radpatch.py arm /hero/q27/w509/arms.rad base"
+  },
+  {
+   "name": "allbf",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 6,
+   "limit": 20,
+   "after": [
+    "build"
+   ],
+   "outputs": [
+    "kl/allbf.done",
+    "kl/allbf.n.json.rows"
+   ],
+   "cmd": "bash code/kl.sh allbf all record"
+  },
+  {
+   "name": "base",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 6,
+   "limit": 20,
+   "after": [
+    "allbf"
+   ],
+   "outputs": [
+    "kl/base.done",
+    "kl/base.n.json.rows"
+   ],
+   "cmd": "bash code/kl.sh base base"
+  },
+  {
+   "name": "aa",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 6,
+   "limit": 20,
+   "after": [
+    "base"
+   ],
+   "outputs": [
+    "kl/aa.done",
+    "kl/aa.n.json.rows"
+   ],
+   "cmd": "bash code/kl.sh aa all"
+  },
+  {
+   "name": "gdp_in",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 6,
+   "limit": 20,
+   "after": [
+    "aa"
+   ],
+   "outputs": [
+    "kl/gdp_in.done",
+    "kl/gdp_in.n.json.rows"
+   ],
+   "cmd": "bash code/kl.sh gdp_in gdp_in"
+  },
+  {
+   "name": "head",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 6,
+   "limit": 20,
+   "after": [
+    "gdp_in"
+   ],
+   "outputs": [
+    "kl/head.done",
+    "kl/head.n.json.rows"
+   ],
+   "cmd": "bash code/kl.sh head head"
+  },
+  {
+   "name": "shexp",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 6,
+   "limit": 20,
+   "after": [
+    "head"
+   ],
+   "outputs": [
+    "kl/shexp.done",
+    "kl/shexp.n.json.rows"
+   ],
+   "cmd": "bash code/kl.sh shexp shexp"
+  },
+  {
+   "name": "dffn",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 6,
+   "limit": 20,
+   "after": [
+    "shexp"
+   ],
+   "outputs": [
+    "kl/dffn.done",
+    "kl/dffn.n.json.rows"
+   ],
+   "cmd": "bash code/kl.sh dffn dffn"
+  },
+  {
+   "name": "gdp_out",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 6,
+   "limit": 20,
+   "after": [
+    "dffn"
+   ],
+   "outputs": [
+    "kl/gdp_out.done",
+    "kl/gdp_out.n.json.rows"
+   ],
+   "cmd": "bash code/kl.sh gdp_out gdp_out"
+  },
+  {
+   "name": "attn_qkv",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 6,
+   "limit": 20,
+   "after": [
+    "gdp_out"
+   ],
+   "outputs": [
+    "kl/attn_qkv.done",
+    "kl/attn_qkv.n.json.rows"
+   ],
+   "cmd": "bash code/kl.sh attn_qkv attn_qkv"
+  },
+  {
+   "name": "attn_out",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 6,
+   "limit": 20,
+   "after": [
+    "attn_qkv"
+   ],
+   "outputs": [
+    "kl/attn_out.done",
+    "kl/attn_out.n.json.rows"
+   ],
+   "cmd": "bash code/kl.sh attn_out attn_out"
+  },
+  {
+   "name": "latent",
+   "cards": 2,
+   "vram_gb": 31,
+   "ram_gb": 30,
+   "minutes": 6,
+   "limit": 20,
+   "after": [
+    "attn_out"
+   ],
+   "outputs": [
+    "kl/latent.done",
+    "kl/latent.n.json.rows"
+   ],
+   "cmd": "bash code/kl.sh latent latent"
+  }
+ ]
+}

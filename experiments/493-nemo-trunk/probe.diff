@@ -1,0 +1,22 @@
+--- /hero/q27/w463/src-ktq-main/plugins/nemochonk_ktq/nemochonk_ktq.cpp	2026-12-21 22:46:52.000000000 +0000
++++ src/plugins/nemochonk_ktq/nemochonk_ktq.cpp	2026-12-23 20:07:42.468994121 +0000
+@@ -412,7 +412,18 @@
+                            e.plane[0].dtype == RAD_BF16;
+         m.trunk_i8 = lay.dense.mlp.down.probed_i8;
+         m.trunk_g8 = lay.dense.mlp.down.probed_g8;
+-        m.g.w_bf16 = plain;
++        /* w509 measurement build: a bf16 dense FFN in front of an int8 mixer leaves the trunk int8. */
++        bool w509_mixed = false;
++        if (plain) for (Layer& ml : m.layers) {
++            if (ml.bl.mixer != 'M') continue;
++            const char* pre = m.nm.ckpt("layers.%d.attention", ml.bl.mix);
++            RAD_ARCH_TRY(ml.gdp.in.probe(b, m.nm, m.g, m.nm.f("blk.%d.gdp_in", ml.bl.mix),
++                                         { m.nm.ckpt("%s.wq.weight", pre), m.nm.ckpt("%s.wk.weight", pre),
++                                           m.nm.ckpt("%s.wv.weight", pre), m.nm.ckpt("%s.wo_gate.weight", pre) }));
++            if (ml.gdp.in.probed_i8) { m.trunk_i8 = true; m.trunk_g8 = ml.gdp.in.probed_g8; w509_mixed = true; }
++            break;
++        }
++        m.g.w_bf16 = plain && !w509_mixed;
+         if (!plain && !m.trunk_i8) {
+             fprintf(stderr, "radiance: mistrallarge5: the trunk linears are served as plain bf16 "
+                             "(the release as stored) or int8 (the IQ8R recipe); '%s' is neither\n",
